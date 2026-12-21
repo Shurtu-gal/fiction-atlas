@@ -1,0 +1,1482 @@
+{
+  "gardens-of-the-moon": [
+    {
+      "place": "malaz-city",
+      "section": "prologue",
+      "paragraph": 3
+    },
+    {
+      "place": "korel",
+      "section": "prologue",
+      "paragraph": 10
+    },
+    {
+      "place": "unta",
+      "section": "prologue",
+      "paragraph": 10
+    },
+    {
+      "place": "seven-cities",
+      "section": "prologue",
+      "paragraph": 15
+    },
+    {
+      "place": "yghatan",
+      "section": "prologue",
+      "paragraph": 15
+    },
+    {
+      "place": "itko-kan",
+      "section": "chapter-1",
+      "paragraph": 33
+    },
+    {
+      "place": "wickan-plains",
+      "section": "chapter-1",
+      "paragraph": 116
+    },
+    {
+      "place": "li-heng",
+      "section": "chapter-1",
+      "paragraph": 124
+    },
+    {
+      "place": "genabackis",
+      "section": "chapter-1",
+      "paragraph": 214
+    },
+    {
+      "place": "pale",
+      "section": "chapter-2",
+      "paragraph": 24
+    },
+    {
+      "place": "rhivi-plain",
+      "section": "chapter-2",
+      "paragraph": 108
+    },
+    {
+      "place": "blackdog-forest",
+      "section": "chapter-2",
+      "paragraph": 108
+    },
+    {
+      "place": "aren",
+      "section": "chapter-2",
+      "paragraph": 172
+    },
+    {
+      "place": "genabaris",
+      "section": "chapter-2",
+      "paragraph": 203
+    },
+    {
+      "place": "jhag-odhan",
+      "section": "chapter-2",
+      "paragraph": 220
+    },
+    {
+      "place": "nathilog",
+      "section": "chapter-2",
+      "paragraph": 222
+    },
+    {
+      "place": "darujhistan",
+      "section": "chapter-2",
+      "paragraph": 318
+    },
+    {
+      "place": "raraku",
+      "section": "chapter-3",
+      "paragraph": 35
+    },
+    {
+      "place": "lake-azur",
+      "section": "chapter-3",
+      "paragraph": 184
+    },
+    {
+      "place": "falar",
+      "section": "chapter-3",
+      "paragraph": 200
+    },
+    {
+      "place": "quon-tali",
+      "section": "chapter-3",
+      "paragraph": 248
+    },
+    {
+      "place": "callows",
+      "section": "chapter-5",
+      "paragraph": 65
+    },
+    {
+      "place": "elingarth",
+      "section": "chapter-7",
+      "paragraph": 28
+    },
+    {
+      "place": "gadrobi-hills",
+      "section": "chapter-7",
+      "paragraph": 138
+    },
+    {
+      "place": "one-eye-cat",
+      "section": "chapter-9",
+      "paragraph": 204
+    },
+    {
+      "place": "apple",
+      "section": "chapter-9",
+      "paragraph": 206
+    }
+  ],
+  "deadhouse-gates": [
+    {
+      "place": "unta",
+      "section": "prologue",
+      "paragraph": 9
+    },
+    {
+      "place": "genabackis",
+      "section": "prologue",
+      "paragraph": 77
+    },
+    {
+      "place": "darujhistan",
+      "section": "prologue",
+      "paragraph": 81
+    },
+    {
+      "place": "aren",
+      "section": "prologue",
+      "paragraph": 84
+    },
+    {
+      "place": "malaz-city",
+      "section": "prologue",
+      "paragraph": 95
+    },
+    {
+      "place": "ehrlitan",
+      "section": "chapter-1",
+      "paragraph": 16
+    },
+    {
+      "place": "seven-cities",
+      "section": "chapter-1",
+      "paragraph": 17
+    },
+    {
+      "place": "raraku",
+      "section": "chapter-1",
+      "paragraph": 41
+    },
+    {
+      "place": "li-heng",
+      "section": "chapter-1",
+      "paragraph": 69
+    },
+    {
+      "place": "hissar",
+      "section": "chapter-1",
+      "paragraph": 89
+    },
+    {
+      "place": "quon-tali",
+      "section": "chapter-1",
+      "paragraph": 112
+    },
+    {
+      "place": "seekers-deep",
+      "section": "chapter-1",
+      "paragraph": 143
+    },
+    {
+      "place": "karakarang",
+      "section": "chapter-1",
+      "paragraph": 198
+    },
+    {
+      "place": "otataral-sea",
+      "section": "chapter-1",
+      "paragraph": 198
+    },
+    {
+      "place": "dosin-pali",
+      "section": "chapter-2",
+      "paragraph": 16
+    },
+    {
+      "place": "wickan-plains",
+      "section": "chapter-2",
+      "paragraph": 50
+    },
+    {
+      "place": "yghatan",
+      "section": "chapter-2",
+      "paragraph": 211
+    },
+    {
+      "place": "nemil",
+      "section": "chapter-2",
+      "paragraph": 425
+    },
+    {
+      "place": "jhag-odhan",
+      "section": "chapter-3",
+      "paragraph": 321
+    },
+    {
+      "place": "itko-kan",
+      "section": "chapter-5",
+      "paragraph": 139
+    },
+    {
+      "place": "cawn",
+      "section": "chapter-6",
+      "paragraph": 232
+    },
+    {
+      "place": "falar",
+      "section": "chapter-6",
+      "paragraph": 332
+    },
+    {
+      "place": "karas-sea",
+      "section": "chapter-8",
+      "paragraph": 14
+    },
+    {
+      "place": "drift-avalii",
+      "section": "chapter-8",
+      "paragraph": 309
+    },
+    {
+      "place": "ubaryd",
+      "section": "chapter-9",
+      "paragraph": 210
+    },
+    {
+      "place": "rhivi-plain",
+      "section": "chapter-16",
+      "paragraph": 456
+    },
+    {
+      "place": "vathar-forest",
+      "section": "chapter-19",
+      "paragraph": 41
+    },
+    {
+      "place": "geleen",
+      "section": "chapter-20",
+      "paragraph": 379
+    },
+    {
+      "place": "clatar-sea",
+      "section": "chapter-20",
+      "paragraph": 379
+    }
+  ],
+  "memories-of-ice": [
+    {
+      "place": "jacuruku",
+      "section": "prologue",
+      "paragraph": 139
+    },
+    {
+      "place": "darujhistan",
+      "section": "chapter-1",
+      "paragraph": 10
+    },
+    {
+      "place": "gadrobi-hills",
+      "section": "chapter-1",
+      "paragraph": 10
+    },
+    {
+      "place": "saltoan",
+      "section": "chapter-1",
+      "paragraph": 15
+    },
+    {
+      "place": "pale",
+      "section": "chapter-1",
+      "paragraph": 122
+    },
+    {
+      "place": "rhivi-plain",
+      "section": "chapter-1",
+      "paragraph": 154
+    },
+    {
+      "place": "seven-cities",
+      "section": "chapter-1",
+      "paragraph": 210
+    },
+    {
+      "place": "nathilog",
+      "section": "chapter-1",
+      "paragraph": 250
+    },
+    {
+      "place": "elingarth",
+      "section": "chapter-2",
+      "paragraph": 29
+    },
+    {
+      "place": "blackdog-forest",
+      "section": "chapter-3",
+      "paragraph": 78
+    },
+    {
+      "place": "one-eye-cat",
+      "section": "chapter-3",
+      "paragraph": 88
+    },
+    {
+      "place": "mott",
+      "section": "chapter-3",
+      "paragraph": 88
+    },
+    {
+      "place": "capustan",
+      "section": "chapter-3",
+      "paragraph": 147
+    },
+    {
+      "place": "genabackis",
+      "section": "chapter-3",
+      "paragraph": 170
+    },
+    {
+      "place": "coral",
+      "section": "chapter-3",
+      "paragraph": 179
+    },
+    {
+      "place": "jhag-odhan",
+      "section": "chapter-3",
+      "paragraph": 266
+    },
+    {
+      "place": "itko-kan",
+      "section": "chapter-4",
+      "paragraph": 199
+    },
+    {
+      "place": "unta",
+      "section": "chapter-4",
+      "paragraph": 218
+    },
+    {
+      "place": "malaz-city",
+      "section": "chapter-4",
+      "paragraph": 411
+    },
+    {
+      "place": "quon-tali",
+      "section": "chapter-5",
+      "paragraph": 52
+    },
+    {
+      "place": "karakarang",
+      "section": "chapter-5",
+      "paragraph": 196
+    },
+    {
+      "place": "aren",
+      "section": "chapter-5",
+      "paragraph": 230
+    },
+    {
+      "place": "callows",
+      "section": "chapter-7",
+      "paragraph": 242
+    },
+    {
+      "place": "raraku",
+      "section": "chapter-8",
+      "paragraph": 83
+    },
+    {
+      "place": "gredfallan",
+      "section": "chapter-9",
+      "paragraph": 193
+    },
+    {
+      "place": "genabaris",
+      "section": "chapter-18",
+      "paragraph": 277
+    },
+    {
+      "place": "assail",
+      "section": "chapter-20",
+      "paragraph": 726
+    },
+    {
+      "place": "li-heng",
+      "section": "chapter-21",
+      "paragraph": 71
+    },
+    {
+      "place": "korel",
+      "section": "chapter-23",
+      "paragraph": 173
+    },
+    {
+      "place": "drift-avalii",
+      "section": "chapter-23",
+      "paragraph": 274
+    }
+  ],
+  "house-of-chains": [
+    {
+      "place": "darujhistan",
+      "section": "chapter-2",
+      "paragraph": 652
+    },
+    {
+      "place": "nathilog",
+      "section": "chapter-2",
+      "paragraph": 693
+    },
+    {
+      "place": "genabaris",
+      "section": "chapter-2",
+      "paragraph": 693
+    },
+    {
+      "place": "pale",
+      "section": "chapter-2",
+      "paragraph": 862
+    },
+    {
+      "place": "seven-cities",
+      "section": "chapter-3",
+      "paragraph": 23
+    },
+    {
+      "place": "gadrobi-hills",
+      "section": "chapter-3",
+      "paragraph": 29
+    },
+    {
+      "place": "genabackis",
+      "section": "chapter-3",
+      "paragraph": 71
+    },
+    {
+      "place": "quon-tali",
+      "section": "chapter-3",
+      "paragraph": 682
+    },
+    {
+      "place": "otataral-sea",
+      "section": "chapter-3",
+      "paragraph": 703
+    },
+    {
+      "place": "ehrlitan",
+      "section": "chapter-3",
+      "paragraph": 703
+    },
+    {
+      "place": "aren",
+      "section": "chapter-3",
+      "paragraph": 775
+    },
+    {
+      "place": "li-heng",
+      "section": "chapter-4",
+      "paragraph": 93
+    },
+    {
+      "place": "raraku",
+      "section": "chapter-4",
+      "paragraph": 331
+    },
+    {
+      "place": "unta",
+      "section": "chapter-5",
+      "paragraph": 26
+    },
+    {
+      "place": "seekers-deep",
+      "section": "chapter-5",
+      "paragraph": 40
+    },
+    {
+      "place": "malaz-city",
+      "section": "chapter-5",
+      "paragraph": 296
+    },
+    {
+      "place": "hissar",
+      "section": "chapter-5",
+      "paragraph": 400
+    },
+    {
+      "place": "itko-kan",
+      "section": "chapter-6",
+      "paragraph": 3
+    },
+    {
+      "place": "jhag-odhan",
+      "section": "chapter-6",
+      "paragraph": 191
+    },
+    {
+      "place": "dosin-pali",
+      "section": "chapter-8",
+      "paragraph": 332
+    },
+    {
+      "place": "otataral-island",
+      "section": "chapter-8",
+      "paragraph": 351
+    },
+    {
+      "place": "drift-avalii",
+      "section": "chapter-8",
+      "paragraph": 393
+    },
+    {
+      "place": "falar",
+      "section": "chapter-9",
+      "paragraph": 500
+    },
+    {
+      "place": "yghatan",
+      "section": "chapter-10",
+      "paragraph": 126
+    },
+    {
+      "place": "karakarang",
+      "section": "chapter-10",
+      "paragraph": 237
+    },
+    {
+      "place": "ugarat",
+      "section": "chapter-14",
+      "paragraph": 144
+    },
+    {
+      "place": "ubaryd",
+      "section": "chapter-15",
+      "paragraph": 296
+    },
+    {
+      "place": "clatar-sea",
+      "section": "chapter-16",
+      "paragraph": 231
+    },
+    {
+      "place": "karashimesh",
+      "section": "chapter-21",
+      "paragraph": 66
+    },
+    {
+      "place": "lether",
+      "section": "chapter-23",
+      "paragraph": 79
+    }
+  ],
+  "midnight-tides": [
+    {
+      "place": "nemil",
+      "section": "prologue",
+      "paragraph": 93
+    },
+    {
+      "place": "trate",
+      "section": "chapter-1",
+      "paragraph": 137
+    },
+    {
+      "place": "lether",
+      "section": "chapter-1",
+      "paragraph": 137
+    },
+    {
+      "place": "letheras",
+      "section": "chapter-1",
+      "paragraph": 199
+    },
+    {
+      "place": "dracons-sea",
+      "section": "chapter-4",
+      "paragraph": 54
+    },
+    {
+      "place": "gedry",
+      "section": "chapter-14",
+      "paragraph": 143
+    },
+    {
+      "place": "assail",
+      "section": "chapter-16",
+      "paragraph": 97
+    },
+    {
+      "place": "dresh",
+      "section": "chapter-19",
+      "paragraph": 165
+    },
+    {
+      "place": "ouster-sea",
+      "section": "chapter-20",
+      "paragraph": 78
+    },
+    {
+      "place": "unta",
+      "section": "chapter-25",
+      "paragraph": 252
+    }
+  ],
+  "the-bonehunters": [
+    {
+      "place": "raraku",
+      "section": "prologue",
+      "paragraph": 1
+    },
+    {
+      "place": "kartool",
+      "section": "prologue",
+      "paragraph": 2
+    },
+    {
+      "place": "korel",
+      "section": "prologue",
+      "paragraph": 82
+    },
+    {
+      "place": "genabackis",
+      "section": "prologue",
+      "paragraph": 82
+    },
+    {
+      "place": "seven-cities",
+      "section": "prologue",
+      "paragraph": 82
+    },
+    {
+      "place": "otataral-sea",
+      "section": "prologue",
+      "paragraph": 139
+    },
+    {
+      "place": "hissar",
+      "section": "prologue",
+      "paragraph": 140
+    },
+    {
+      "place": "karashimesh",
+      "section": "prologue",
+      "paragraph": 140
+    },
+    {
+      "place": "ehrlitan",
+      "section": "prologue",
+      "paragraph": 140
+    },
+    {
+      "place": "jhag-odhan",
+      "section": "chapter-1",
+      "paragraph": 36
+    },
+    {
+      "place": "yghatan",
+      "section": "chapter-1",
+      "paragraph": 36
+    },
+    {
+      "place": "ugarat",
+      "section": "chapter-1",
+      "paragraph": 53
+    },
+    {
+      "place": "quon-tali",
+      "section": "chapter-1",
+      "paragraph": 119
+    },
+    {
+      "place": "itko-kan",
+      "section": "chapter-1",
+      "paragraph": 119
+    },
+    {
+      "place": "gris",
+      "section": "chapter-1",
+      "paragraph": 119
+    },
+    {
+      "place": "darujhistan",
+      "section": "chapter-1",
+      "paragraph": 373
+    },
+    {
+      "place": "mersin",
+      "section": "chapter-2",
+      "paragraph": 235
+    },
+    {
+      "place": "otataral-island",
+      "section": "chapter-2",
+      "paragraph": 293
+    },
+    {
+      "place": "aren",
+      "section": "chapter-2",
+      "paragraph": 430
+    },
+    {
+      "place": "lake-azur",
+      "section": "chapter-2",
+      "paragraph": 474
+    },
+    {
+      "place": "unta",
+      "section": "chapter-3",
+      "paragraph": 312
+    },
+    {
+      "place": "nemil",
+      "section": "chapter-5",
+      "paragraph": 78
+    },
+    {
+      "place": "yath-alban",
+      "section": "chapter-5",
+      "paragraph": 82
+    },
+    {
+      "place": "sepik",
+      "section": "chapter-5",
+      "paragraph": 85
+    },
+    {
+      "place": "coral",
+      "section": "chapter-5",
+      "paragraph": 115
+    },
+    {
+      "place": "pale",
+      "section": "chapter-5",
+      "paragraph": 116
+    },
+    {
+      "place": "malaz-city",
+      "section": "chapter-6",
+      "paragraph": 339
+    },
+    {
+      "place": "assail",
+      "section": "chapter-7",
+      "paragraph": 95
+    },
+    {
+      "place": "falar",
+      "section": "chapter-8",
+      "paragraph": 103
+    },
+    {
+      "place": "blackdog-forest",
+      "section": "chapter-8",
+      "paragraph": 331
+    },
+    {
+      "place": "mott",
+      "section": "chapter-8",
+      "paragraph": 331
+    },
+    {
+      "place": "genabaris",
+      "section": "chapter-8",
+      "paragraph": 331
+    },
+    {
+      "place": "nathilog",
+      "section": "chapter-8",
+      "paragraph": 331
+    },
+    {
+      "place": "seekers-deep",
+      "section": "chapter-10",
+      "paragraph": 35
+    },
+    {
+      "place": "li-heng",
+      "section": "chapter-11",
+      "paragraph": 76
+    },
+    {
+      "place": "jacuruku",
+      "section": "chapter-11",
+      "paragraph": 109
+    },
+    {
+      "place": "kokakal-sea",
+      "section": "chapter-13",
+      "paragraph": 517
+    },
+    {
+      "place": "shal-morzinn",
+      "section": "chapter-15",
+      "paragraph": 81
+    },
+    {
+      "place": "karas-sea",
+      "section": "chapter-15",
+      "paragraph": 347
+    },
+    {
+      "place": "drift-avalii",
+      "section": "chapter-16",
+      "paragraph": 65
+    },
+    {
+      "place": "dosin-pali",
+      "section": "chapter-16",
+      "paragraph": 187
+    },
+    {
+      "place": "callows",
+      "section": "chapter-17",
+      "paragraph": 14
+    },
+    {
+      "place": "perish",
+      "section": "chapter-17",
+      "paragraph": 14
+    },
+    {
+      "place": "elingarth",
+      "section": "chapter-17",
+      "paragraph": 14
+    },
+    {
+      "place": "stratem",
+      "section": "chapter-17",
+      "paragraph": 14
+    },
+    {
+      "place": "wickan-plains",
+      "section": "chapter-17",
+      "paragraph": 56
+    },
+    {
+      "place": "lether",
+      "section": "chapter-17",
+      "paragraph": 91
+    },
+    {
+      "place": "letheras",
+      "section": "chapter-17",
+      "paragraph": 95
+    }
+  ],
+  "reapers-gale": [
+    {
+      "place": "awldan",
+      "section": "prologue",
+      "paragraph": 107
+    },
+    {
+      "place": "drene",
+      "section": "prologue",
+      "paragraph": 116
+    },
+    {
+      "place": "letheras",
+      "section": "chapter-1",
+      "paragraph": 6
+    },
+    {
+      "place": "lether",
+      "section": "chapter-1",
+      "paragraph": 264
+    },
+    {
+      "place": "jacuruku",
+      "section": "chapter-3",
+      "paragraph": 283
+    },
+    {
+      "place": "bluerose-sea",
+      "section": "chapter-6",
+      "paragraph": 184
+    },
+    {
+      "place": "bluerose-city",
+      "section": "chapter-6",
+      "paragraph": 284
+    },
+    {
+      "place": "callows",
+      "section": "chapter-7",
+      "paragraph": 24
+    },
+    {
+      "place": "sepik",
+      "section": "chapter-7",
+      "paragraph": 24
+    },
+    {
+      "place": "nemil",
+      "section": "chapter-7",
+      "paragraph": 24
+    },
+    {
+      "place": "perish",
+      "section": "chapter-7",
+      "paragraph": 24
+    },
+    {
+      "place": "shal-morzinn",
+      "section": "chapter-7",
+      "paragraph": 24
+    },
+    {
+      "place": "drift-avalii",
+      "section": "chapter-7",
+      "paragraph": 24
+    },
+    {
+      "place": "seven-cities",
+      "section": "chapter-7",
+      "paragraph": 194
+    },
+    {
+      "place": "ehrlitan",
+      "section": "chapter-7",
+      "paragraph": 194
+    },
+    {
+      "place": "stratem",
+      "section": "chapter-10",
+      "paragraph": 121
+    },
+    {
+      "place": "pale",
+      "section": "chapter-10",
+      "paragraph": 260
+    },
+    {
+      "place": "rennis",
+      "section": "chapter-12",
+      "paragraph": 332
+    },
+    {
+      "place": "ouster-sea",
+      "section": "chapter-13",
+      "paragraph": 89
+    },
+    {
+      "place": "gedry",
+      "section": "chapter-13",
+      "paragraph": 89
+    },
+    {
+      "place": "malaz-city",
+      "section": "chapter-13",
+      "paragraph": 168
+    },
+    {
+      "place": "korel",
+      "section": "chapter-13",
+      "paragraph": 169
+    },
+    {
+      "place": "li-heng",
+      "section": "chapter-13",
+      "paragraph": 193
+    },
+    {
+      "place": "yghatan",
+      "section": "chapter-13",
+      "paragraph": 193
+    },
+    {
+      "place": "aren",
+      "section": "chapter-13",
+      "paragraph": 195
+    },
+    {
+      "place": "raraku",
+      "section": "chapter-13",
+      "paragraph": 203
+    },
+    {
+      "place": "quon-tali",
+      "section": "chapter-13",
+      "paragraph": 367
+    },
+    {
+      "place": "unta",
+      "section": "chapter-16",
+      "paragraph": 317
+    },
+    {
+      "place": "kartool",
+      "section": "chapter-16",
+      "paragraph": 321
+    },
+    {
+      "place": "genabackis",
+      "section": "chapter-17",
+      "paragraph": 276
+    },
+    {
+      "place": "mott",
+      "section": "chapter-17",
+      "paragraph": 276
+    },
+    {
+      "place": "darujhistan",
+      "section": "chapter-17",
+      "paragraph": 414
+    },
+    {
+      "place": "coral",
+      "section": "chapter-17",
+      "paragraph": 453
+    },
+    {
+      "place": "assail",
+      "section": "chapter-17",
+      "paragraph": 467
+    },
+    {
+      "place": "falar",
+      "section": "chapter-22",
+      "paragraph": 91
+    },
+    {
+      "place": "elingarth",
+      "section": "chapter-22",
+      "paragraph": 628
+    }
+  ],
+  "toll-the-hounds": [
+    {
+      "place": "pale",
+      "section": "prologue",
+      "paragraph": 58
+    },
+    {
+      "place": "darujhistan",
+      "section": "chapter-1",
+      "paragraph": 18
+    },
+    {
+      "place": "mengal",
+      "section": "chapter-1",
+      "paragraph": 217
+    },
+    {
+      "place": "coral",
+      "section": "chapter-1",
+      "paragraph": 322
+    },
+    {
+      "place": "elingarth",
+      "section": "chapter-1",
+      "paragraph": 326
+    },
+    {
+      "place": "jacuruku",
+      "section": "chapter-2",
+      "paragraph": 125
+    },
+    {
+      "place": "drift-avalii",
+      "section": "chapter-2",
+      "paragraph": 184
+    },
+    {
+      "place": "gadrobi-hills",
+      "section": "chapter-2",
+      "paragraph": 234
+    },
+    {
+      "place": "assail",
+      "section": "chapter-2",
+      "paragraph": 260
+    },
+    {
+      "place": "genabackis",
+      "section": "chapter-2",
+      "paragraph": 321
+    },
+    {
+      "place": "gredfallan",
+      "section": "chapter-3",
+      "paragraph": 104
+    },
+    {
+      "place": "capustan",
+      "section": "chapter-3",
+      "paragraph": 160
+    },
+    {
+      "place": "seven-cities",
+      "section": "chapter-3",
+      "paragraph": 209
+    },
+    {
+      "place": "one-eye-cat",
+      "section": "chapter-3",
+      "paragraph": 228
+    },
+    {
+      "place": "genabaris",
+      "section": "chapter-5",
+      "paragraph": 80
+    },
+    {
+      "place": "nathilog",
+      "section": "chapter-5",
+      "paragraph": 80
+    },
+    {
+      "place": "nemil",
+      "section": "chapter-5",
+      "paragraph": 344
+    },
+    {
+      "place": "jhag-odhan",
+      "section": "chapter-5",
+      "paragraph": 344
+    },
+    {
+      "place": "aren",
+      "section": "chapter-5",
+      "paragraph": 407
+    },
+    {
+      "place": "saltoan",
+      "section": "chapter-6",
+      "paragraph": 311
+    },
+    {
+      "place": "lether",
+      "section": "chapter-7",
+      "paragraph": 127
+    },
+    {
+      "place": "korel",
+      "section": "chapter-7",
+      "paragraph": 489
+    },
+    {
+      "place": "rhivi-plain",
+      "section": "chapter-8",
+      "paragraph": 124
+    },
+    {
+      "place": "raraku",
+      "section": "chapter-9",
+      "paragraph": 378
+    },
+    {
+      "place": "otataral-island",
+      "section": "chapter-9",
+      "paragraph": 526
+    },
+    {
+      "place": "otataral-sea",
+      "section": "chapter-9",
+      "paragraph": 587
+    },
+    {
+      "place": "ugarat",
+      "section": "chapter-10",
+      "paragraph": 77
+    },
+    {
+      "place": "letheras",
+      "section": "chapter-10",
+      "paragraph": 151
+    },
+    {
+      "place": "quon-tali",
+      "section": "chapter-10",
+      "paragraph": 161
+    },
+    {
+      "place": "malaz-city",
+      "section": "chapter-10",
+      "paragraph": 374
+    },
+    {
+      "place": "falar",
+      "section": "chapter-15",
+      "paragraph": 149
+    }
+  ],
+  "dust-of-dreams": [
+    {
+      "place": "awldan",
+      "section": "prologue",
+      "paragraph": 135
+    },
+    {
+      "place": "letheras",
+      "section": "chapter-1",
+      "paragraph": 3
+    },
+    {
+      "place": "yghatan",
+      "section": "chapter-1",
+      "paragraph": 156
+    },
+    {
+      "place": "malaz-city",
+      "section": "chapter-1",
+      "paragraph": 688
+    },
+    {
+      "place": "lether",
+      "section": "chapter-2",
+      "paragraph": 55
+    },
+    {
+      "place": "perish",
+      "section": "chapter-2",
+      "paragraph": 273
+    },
+    {
+      "place": "seven-cities",
+      "section": "chapter-3",
+      "paragraph": 99
+    },
+    {
+      "place": "darujhistan",
+      "section": "chapter-4",
+      "paragraph": 179
+    },
+    {
+      "place": "korel",
+      "section": "chapter-5",
+      "paragraph": 158
+    },
+    {
+      "place": "aren",
+      "section": "chapter-5",
+      "paragraph": 174
+    },
+    {
+      "place": "raraku",
+      "section": "chapter-5",
+      "paragraph": 304
+    },
+    {
+      "place": "dresh",
+      "section": "chapter-6",
+      "paragraph": 173
+    },
+    {
+      "place": "li-heng",
+      "section": "chapter-9",
+      "paragraph": 233
+    },
+    {
+      "place": "ehrlitan",
+      "section": "chapter-11",
+      "paragraph": 191
+    },
+    {
+      "place": "genabackis",
+      "section": "chapter-12",
+      "paragraph": 274
+    },
+    {
+      "place": "coral",
+      "section": "chapter-12",
+      "paragraph": 338
+    },
+    {
+      "place": "quon-tali",
+      "section": "chapter-14",
+      "paragraph": 211
+    },
+    {
+      "place": "mott",
+      "section": "chapter-15",
+      "paragraph": 107
+    },
+    {
+      "place": "assail",
+      "section": "chapter-16",
+      "paragraph": 95
+    },
+    {
+      "place": "pale",
+      "section": "chapter-16",
+      "paragraph": 138
+    },
+    {
+      "place": "dracons-sea",
+      "section": "chapter-16",
+      "paragraph": 184
+    },
+    {
+      "place": "falar",
+      "section": "chapter-16",
+      "paragraph": 346
+    },
+    {
+      "place": "trate",
+      "section": "chapter-16",
+      "paragraph": 487
+    },
+    {
+      "place": "capustan",
+      "section": "chapter-17",
+      "paragraph": 412
+    },
+    {
+      "place": "estobanse",
+      "section": "chapter-19",
+      "paragraph": 156
+    },
+    {
+      "place": "nathilog",
+      "section": "chapter-19",
+      "paragraph": 719
+    },
+    {
+      "place": "one-eye-cat",
+      "section": "chapter-19",
+      "paragraph": 719
+    },
+    {
+      "place": "unta",
+      "section": "chapter-19",
+      "paragraph": 743
+    },
+    {
+      "place": "drene",
+      "section": "chapter-22",
+      "paragraph": 429
+    }
+  ],
+  "the-crippled-god": [
+    {
+      "place": "aren",
+      "section": "chapter-1",
+      "paragraph": 297
+    },
+    {
+      "place": "pale",
+      "section": "chapter-1",
+      "paragraph": 310
+    },
+    {
+      "place": "awldan",
+      "section": "chapter-2",
+      "paragraph": 187
+    },
+    {
+      "place": "seven-cities",
+      "section": "chapter-2",
+      "paragraph": 414
+    },
+    {
+      "place": "estobanse",
+      "section": "chapter-3",
+      "paragraph": 163
+    },
+    {
+      "place": "genabackis",
+      "section": "chapter-3",
+      "paragraph": 384
+    },
+    {
+      "place": "malaz-city",
+      "section": "chapter-4",
+      "paragraph": 21
+    },
+    {
+      "place": "yghatan",
+      "section": "chapter-4",
+      "paragraph": 24
+    },
+    {
+      "place": "letheras",
+      "section": "chapter-4",
+      "paragraph": 27
+    },
+    {
+      "place": "kolanse-bay",
+      "section": "chapter-5",
+      "paragraph": 195
+    },
+    {
+      "place": "unta",
+      "section": "chapter-7",
+      "paragraph": 261
+    },
+    {
+      "place": "coral",
+      "section": "chapter-11",
+      "paragraph": 40
+    },
+    {
+      "place": "darujhistan",
+      "section": "chapter-11",
+      "paragraph": 42
+    },
+    {
+      "place": "kartool",
+      "section": "chapter-11",
+      "paragraph": 567
+    },
+    {
+      "place": "lether",
+      "section": "chapter-12",
+      "paragraph": 22
+    },
+    {
+      "place": "ehrlitan",
+      "section": "chapter-13",
+      "paragraph": 67
+    },
+    {
+      "place": "falar",
+      "section": "chapter-13",
+      "paragraph": 372
+    },
+    {
+      "place": "capustan",
+      "section": "chapter-14",
+      "paragraph": 118
+    },
+    {
+      "place": "li-heng",
+      "section": "chapter-14",
+      "paragraph": 594
+    },
+    {
+      "place": "nathilog",
+      "section": "chapter-17",
+      "paragraph": 205
+    },
+    {
+      "place": "otataral-island",
+      "section": "chapter-22",
+      "paragraph": 291
+    },
+    {
+      "place": "raraku",
+      "section": "chapter-24",
+      "paragraph": 1182
+    },
+    {
+      "place": "itko-kan",
+      "section": "epilogue-2",
+      "paragraph": 21
+    }
+  ]
+}

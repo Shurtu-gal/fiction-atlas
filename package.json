@@ -1,0 +1,26 @@
+{
+  "name": "fiction-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "atlas:build": "node scripts/build-snapshots.ts",
+    "atlas:report": "node scripts/report-story.ts",
+    "dev": "npm run atlas:build && vite --host 127.0.0.1 --port 4173 --strictPort",
+    "build": "npm run atlas:build && tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "preview:pilot": "vite preview --host 127.0.0.1 --port 4175 --strictPort --outDir .comparison/pilot",
+    "test:unit": "npm run atlas:build && node --test tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "test": "npm run test:unit && npm run test:e2e"
+  },
+  "dependencies": { "three": "^0.183.0" },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^24.10.0",
+    "@types/three": "^0.183.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.2.0"
+  }
+}

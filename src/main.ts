@@ -1,0 +1,722 @@
+import './styles.css';
+import { book } from '../malazan/book.ts';
+import { library } from '../malazan/library.ts';
+import { nameKind, type MapName, type PrintedName } from './chart-names.ts';
+import { checkpointsFor, clearPlaces, fileFor, isReading, type Reading } from './reading.ts';
+import type { AtlasEntry, MapPanel as Panel, MapSnapshot as Snapshot, PhysicalSheet } from './atlas-types.ts';
+import { geography } from '../malazan/geography.ts';
+import { composeMap } from './geographic-atlas.ts';
+import { isSnapshot } from './checkpoint.ts';
+import { WorldMap } from './world-map.ts';
+import { storyCoverage } from './coverage.ts';
+import { fieldNotes, type ChapterNotes } from './field-notes.ts';
+
+function element<T extends HTMLElement = HTMLElement>(id: string): T {
+  const match = document.getElementById(id);
+  if (!match) throw new Error('Missing atlas element ' + id);
+  return match as T;
+}
+
+function node<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) {
+  const result = document.createElement(tag);
+  result.className = className;
+  if (text) result.textContent = text;
+  return result;
+}
+
+const shell = element('atlas');
+const viewport = element('map');
+const picker = element<HTMLSelectElement>('checkpoint');
+const volumePicker = element<HTMLSelectElement>('volume');
+const coverage = element<HTMLButtonElement>('coverage');
+const clouds = element<HTMLButtonElement>('clouds');
+const readingNote = element('reading-note');
+const notesButton=element<HTMLButtonElement>('field-notes');
+const cityMarkers=element<HTMLButtonElement>('city-markers');
+const search = element<HTMLInputElement>('search');
+const searchResults = element('search-results');
+const detail = element('details');
+const list = element('entries');
+const searchStatus = element('empty-search');
+const count = element('result-count');
+const loadError = element('load-error');
+const mapView = element('map-view');
+const mapTitle = element('map-title');
+const mapNote = element('map-note');
+const kindLabels = { place: 'Place', character: 'Character', army: 'Army', route: 'Route' };
+const prefix = 'fiction-atlas:' + book.id + ':';
+function read(key: string) {
+  try { return localStorage.getItem(prefix + key); } catch { return null; }
+}
+function save(key: string, value: string) {
+  try { localStorage.setItem(prefix + key, value); } catch { /* Private, temporary session. */ }
+}
+let volume = library[0];
+let positions = checkpointsFor(volume);
+let reading: Reading | undefined;
+let charted = new Set<string>();
+let cloudy = read('clouds') === 'on';
+const progressKey = () => volume === library[0] ? 'checkpoint' : 'checkpoint:' + volume.id;
+
+let checkpointId = '';
+let snapshot: Snapshot | undefined;
+let pending: AbortController | undefined;
+let permanent: Promise<Record<string, PhysicalSheet>> | undefined;
+
+function loadLandscape() {
+  permanent ??= fetch(import.meta.env.BASE_URL + 'landscapes.json').then(async (response) => {
+    if (!response.ok) throw new Error('Map unavailable');
+    return await response.json() as Record<string, PhysicalSheet>;
+  }).catch((error) => { permanent = undefined; throw error; });
+  return permanent;
+}
+
+const atlas = new WorldMap(viewport, element('labels'), showDetails, showName,showSiteGroup);
+
+for (const [index, entry] of library.entries()) volumePicker.add(new Option((index + 1) + ' · ' + entry.title, entry.id));
+function selectVolume(id: string | null) {
+  volume = library.find(v => v.id === id) ?? library[0];
+  positions = checkpointsFor(volume);
+  volumePicker.value = volume.id;
+  document.title = volume.title + ' · Malazan Atlas';
+  save('volume', volume.id);
+  picker.replaceChildren(...positions.map(c => new Option(c.before, c.id)));
+  const last = read(progressKey());
+  void selectCheckpoint(positions.find(c => c.id === last)?.id ?? 'start', true);
+}
+volumePicker.addEventListener('change', () => selectVolume(volumePicker.value));
+clouds.setAttribute('aria-pressed', String(cloudy));
+clouds.addEventListener('click', () => {
+  cloudy = !cloudy;
+  save('clouds', cloudy ? 'on' : 'off');
+  clouds.setAttribute('aria-pressed', String(cloudy));
+  atlas.setClouds(cloudy ? charted : undefined);
+  updateCaption();
+});
+
+picker.addEventListener('change', () => void selectCheckpoint(picker.value));
+element('overview').addEventListener('click', () => {
+  hideDetails();
+  hideIndex();
+  atlas.overview();
+});
+element('zoom-in').addEventListener('click', () => atlas.zoom(1.4));
+element('zoom-out').addEventListener('click', () => atlas.zoom(1 / 1.4));
+element('retry').addEventListener('click', () => void selectCheckpoint(checkpointId, true));
+element('close-search').addEventListener('click', hideIndex);
+cityMarkers.addEventListener('click',()=>{
+  const city=currentPanel();
+  if(!city || !viewport.dataset.isolated) return;
+  hideDetails();
+  hideIndex();
+  atlas.focusPanel(city.id);
+  viewport.focus({preventScroll:true});
+});
+
+search.addEventListener('focus', openIndex);
+search.addEventListener('input', openIndex);
+search.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    hideIndex();
+    viewport.focus({ preventScroll: true });
+  }
+  if (event.key === 'ArrowDown') {
+    const first = list.querySelector('button');
+    if (!first) return;
+    event.preventDefault();
+    first.focus();
+  }
+});
+element('lookup').addEventListener('focusout', (event) => {
+  if (!element('lookup').contains(event.relatedTarget as Node | null)) hideIndex();
+});
+viewport.addEventListener('pointerdown', (event) => {
+  if (!(event.target as HTMLElement).closest('button')) hideIndex();
+});
+new MutationObserver(updateCaption).observe(viewport, { attributes: true, attributeFilter: ['data-view', 'data-panel', 'data-feature','data-journey','data-stop','data-street','data-isolated'] });
+
+function currentPanel() {
+  return snapshot?.panels.find((panel) => panel.id === viewport.dataset.panel);
+}
+
+let scope:ReturnType<typeof storyCoverage>|undefined;
+let notes:ChapterNotes | undefined;
+let noteKey='';
+notesButton.addEventListener('click',()=>{if(notes) showNotes(notes);});
+
+function refreshNotes(area?:string) {
+  const key=[volume.id,checkpointId,area].join('/');
+  if (!snapshot || !reading || checkpointId==='start') {
+    noteKey='';
+    notes=undefined;
+    notesButton.textContent='';
+    notesButton.hidden=true;
+    return;
+  }
+  if (key===noteKey) return;
+  noteKey=key;
+  const title=area ? snapshot.panels.find(p=>p.id===area)?.name : positions.find(p=>p.id===checkpointId)?.completed;
+  notes=fieldNotes(snapshot.entries,checkpointId,title ?? '',area);
+  const n=notes.people.length, total=notes.scenes.size;
+  if(n) notes.people.sort((a,b)=>positions.findIndex(p=>p.id===b.references[0].after)-
+    positions.findIndex(p=>p.id===a.references[0].after));
+  notesButton.hidden=!n && !total;
+  notesButton.textContent=n ? n+' last seen here' : total ? notes.title+' · '+total+(total===1?' scene':' scenes') : '';
+}
+
+function showSiteGroup(entries:AtlasEntry[],title:string,scroll=0) {
+  const at=snapshot;
+  if(!at || !entries.every(e=>at.entries.includes(e))) return;
+  openCard('At this map location',title);
+  detail.append(node('p','reference-text','These records share the same mapped area. They may come from different times.'));
+  for(const kind of ['place','army','character'] as const) {
+    const items=entries.filter(e=>e.kind===kind).sort((a,b)=>a.name.localeCompare(b.name));
+    if(!items.length) continue;
+    detail.append(node('h4','scene-heading',kind==='place'?'Places and rooms':kind==='army'?'Forces':'People'));
+    for(const entry of items) {
+      const source=entry.references[0].source;
+      const button=node('button','local-sighting',entry.name);
+      button.type='button';
+      if (entry.lastSeen) button.append(node('span','',sightingStatus(entry)));
+      button.append(node('small','',source.section+' · Scene '+source.scene));
+      button.addEventListener('click',()=>{
+        if(snapshot!==at) return;
+        const y=detail.scrollTop;
+        atlas.focusEntry(entry);
+        showDetails(entry);
+        const back=node('button','notes-back','Back to '+title);
+        back.type='button';
+        back.addEventListener('click',()=>showSiteGroup(entries,title,y));
+        detail.querySelector('.detail-heading')?.after(back);
+      });
+      detail.append(button);
+    }
+  }
+  detail.scrollTop=scroll;
+}
+
+function showNotes(bookmark:ChapterNotes, scroll=0) {
+  if (!snapshot) return;
+  const at=snapshot;
+  const local=!!bookmark.people.length;
+  openCard(local?'Last confirmed in this area':'Scenes in reading order',bookmark.title);
+  if(scope?.warning) detail.append(node('p','location-note coverage-warning',scope.warning));
+  const visit=(entry:AtlasEntry, style='note-person')=>{
+    const button=node('button',style,entry.name);
+    button.type='button';
+    button.addEventListener('click',()=>{
+      if(at!==snapshot) return;
+      const y=detail.scrollTop;
+      atlas.focusEntry(entry);
+      showDetails(entry);
+      const back=node('button','notes-back','Back to '+bookmark.title);
+      back.type='button';
+      back.addEventListener('click',()=>{if(at===snapshot) showNotes(bookmark,y);});
+      detail.querySelector('.detail-heading')?.after(back);
+    });
+    return button;
+  };
+  for(const entry of bookmark.people) {
+    const row=visit(entry,'local-sighting');
+    const ref=entry.references[0];
+    row.append(node('span','',sightingStatus(entry)),node('small','',ref.source.section+' · Scene '+ref.source.scene));
+    detail.append(row);
+  }
+  for(const [scene,stops] of bookmark.scenes) {
+    const section=node('section','notes-scene');
+    section.append(node('h4','scene-heading','Scene '+scene));
+    for(const stop of stops) {
+      const text=stop.passage;
+      const block=node('div','notes-stop');
+      if(stop.site) block.append(visit(stop.site,'stop-name'));
+      const range='¶ '+text.source.paragraph+(text.source.end?'–'+text.source.end:'');
+      block.append(node('small','', (text.certainty==='reported'?'Report · ':'')+range));
+      if (text.text!=='Named in this scene.') block.append(node('p','reference-text',text.text));
+      for(const entry of stop.subjects) if(entry!==stop.site) block.append(visit(entry));
+      section.append(block);
+    }
+    detail.append(section);
+  }
+  detail.scrollTop=scroll;
+}
+coverage.addEventListener('click',()=>{
+  if(!scope) return;
+  openCard('Story coverage',volume.title);
+  if(scope.warning) detail.append(node('p','location-note coverage-warning',scope.warning));
+  detail.append(node('p','reference-text','Reviewed sections cover the main settings, encounters and movements. Smaller details may be missing. Partial sections cover selected scenes only.'));
+  for(const group of scope.groups) {
+    const row=node('div','reference coverage-row '+group.status);
+    const title={reviewed:'Reviewed',partial:'Partial',pending:'Maps only'}[group.status];
+    row.append(node('span','',group.label),node('strong','',title));
+    detail.append(row);
+  }
+});
+
+function updateCaption() {
+  const panel = currentPanel();
+  const view = viewport.dataset.view ?? 'world';
+  readingNote.textContent = '';
+  const feature = view === 'terrain' && snapshot?.names?.find(f => f.id === viewport.dataset.feature);
+  const journey = view==='terrain' && snapshot?.entries.find(e=>e.id===viewport.dataset.journey);
+  const street=view==='terrain' && panel && viewport.dataset.street;
+  cityMarkers.hidden=!(panel && view==='terrain' && viewport.dataset.isolated);
+  if(!cityMarkers.hidden) cityMarkers.textContent=panel?.geography?.kind==='city' ? 'Show city markers' : 'Show nearby markers';
+  refreshNotes(view==='world'?undefined:(feature && !feature.city ? feature.id : panel?.id));
+  if (street && panel) {
+    mapView.textContent='City route';
+    mapTitle.textContent=panel.name;
+    mapNote.textContent='Dotted line · Approximate course through an illustrative city plan.';
+  } else if (journey && journey.route?.regional) {
+    const trace=journey.route.regional;
+    const stop=trace.stops[Number(viewport.dataset.stop)];
+    detail.querySelectorAll('.route-stop').forEach((s,i)=>s.setAttribute('aria-pressed',String(i===Number(viewport.dataset.stop))));
+    mapView.textContent=stop ? 'Regional route · '+(Number(viewport.dataset.stop)+1)+' of '+trace.stops.length : 'Regional route';
+    mapTitle.textContent=stop ? stop.name : journey.name;
+    mapNote.textContent='Dotted line · Approximate course';
+  } else if (feature) {
+    mapView.textContent = nameKind[feature.kind];
+    mapTitle.textContent = feature.name;
+    mapNote.textContent = feature.note;
+    readingNote.textContent = 'Approximate placement · ' + (feature.maps.length
+      ? 'Opening map ' + feature.maps.join(' & ') : 'Published map series');
+  } else if (!panel && view === 'terrain') {
+    mapView.textContent = 'Terrain view';
+    mapTitle.textContent = 'Open landscape';
+    mapNote.textContent = 'Schematic relief · Drag to explore or select a city.';
+  } else if (!panel || view === 'world') {
+    mapView.textContent = volume.title;
+    mapTitle.textContent = 'World overview';
+    mapNote.textContent = !reading ? '' : cloudy ? 'Opening maps and confirmed scenes are clear. Zoom through clouds to explore.'
+      : 'Select a place or zoom into the landscape.';
+    if (reading) {
+      readingNote.textContent = scope?.warning || (cloudy ? '' : 'Gold rings mark the book’s geography. Red marks show story locations.');
+    }
+  } else {
+    mapView.textContent = view === 'region' ? 'Regional view' : view === 'inset' ? 'Local inset' : 'Terrain view';
+    mapTitle.textContent = panel.name;
+    mapNote.textContent = panel.id === 'letheras' && view === 'terrain'
+      ? 'Docks and canals on the north bank, South Tiers and Peaks across the river. Streets and buildings are illustrative.'
+      : panel.schematicTown ? (panel.geography?.note ?? '') + ' Illustrative city layout.'
+      : !panel.terrain.length ? panel.geography?.note ?? 'Regional map · schematic scale' : panel.anchor?.certainty === 'approximate'
+      ? 'Approximate world position · schematic relief'
+      : panel.anchor ? 'Schematic relief' : 'World position unresolved · schematic relief';
+    const maps = reading?.plates.filter(p => p.places.includes(panel.id)).map(p => p.reference.split(' ').at(-1)) ?? [];
+    const refs = maps.length ? ['Opening ' + (maps.length === 1 ? 'map ' : 'maps ') + maps.join(' & ')] : [];
+    const mention = mentionAt(panel.id);
+    if (mention) refs.unshift(mention);
+    if (scope?.warning) refs.push(scope.warning);
+    readingNote.textContent = refs.join('  ·  ');
+    if (panel.geography?.kind === 'city' && !panel.schematicTown) {
+      mapNote.textContent = panel.id === 'genabaris' ? 'West coast of Genabackis · Illustrative harbour and streets'
+        : (panel.geography.note + ' Illustrative city layout.');
+    }
+    if (panel.anchor && ['headland','avenue','approach'].includes(panel.profile ?? '')) mapNote.textContent=panel.anchor.evidence;
+    if (panel.anchor && panel.relief?.source?.volume && view==='terrain') {
+      const r=panel.relief.source;
+      readingNote.textContent='Terrain · '+r.section+', scene '+r.scene+', ¶'+r.paragraph+(r.end?'–'+r.end:'');
+    }
+    if (!panel.anchor && panel.relief && panel.relief.source?.volume) {
+      const r=panel.relief.source;
+      mapNote.textContent='World position unresolved · Schematic relief · '+r.section+', scene '+r.scene+', ¶'+r.paragraph;
+      if (panel.id==='oasis-basin') readingNote.textContent='Opening map 3 · Local features only · Edges are approximate';
+    }
+    if (view === 'terrain' && panel.sightline) {
+      const { from, to, source } = panel.sightline;
+      const label = (at: readonly number[]) => snapshot?.entries.find(entry => entry.kind === 'place'
+        && entry.plot?.panel === panel.id && entry.plot.at.every((v,i) => v === at[i]))?.name;
+      const low = label(from), high = label(to);
+      if (low && high) {
+        mapNote.textContent = 'Looking uphill from ' + low + ' toward ' + high + ' · Illustrative city layout';
+        readingNote.textContent = source.section + ' · Scene ' + source.scene + ' · ¶ ' + source.paragraph
+          + (scope?.warning ? ' · '+scope.warning : '');
+      }
+    }
+  }
+  if (!atlas.available) mapNote.textContent = 'Search and source cards are available while map rendering is unavailable.';
+}
+
+function mentionAt(place: string) {
+  const mention = reading?.mentions.find(m => m.place === place);
+  if (!mention) return;
+  const name = volume.sections.find(c => c.id === mention.section)?.name;
+  return 'Mentioned in ' + name + ' · Omnibus ¶ ' + mention.paragraph;
+}
+
+async function selectCheckpoint(id: string, retry = false) {
+  if (!positions.some((checkpoint) => checkpoint.id === id) || (checkpointId === id && !retry)) return;
+  pending?.abort();
+  const request = new AbortController();
+  pending = request;
+  checkpointId = id;
+  picker.value = id;
+  save(progressKey(), id);
+
+  snapshot = undefined;
+  reading = undefined;
+  refreshNotes();
+  scope = undefined;
+  coverage.disabled = true;
+  coverage.textContent = '';
+  charted = new Set();
+  clouds.disabled = true;
+  hideDetails();
+  hideIndex();
+  search.value = '';
+  search.disabled = true;
+  list.replaceChildren();
+  count.textContent = 'Atlas index';
+  search.placeholder = 'Find a place, character, or army';
+  searchStatus.hidden = true;
+  loadError.hidden = true;
+  atlas.setSnapshot(undefined);
+  updateCaption();
+
+  try {
+    const url = import.meta.env.BASE_URL + fileFor(volume, id);
+    const [response, sheets] = await Promise.all([
+      fetch(url, { signal: request.signal, cache: 'no-store' }), loadLandscape(),
+    ]);
+    if (!response.ok) throw new Error('Checkpoint request failed');
+    const loaded: unknown = await response.json();
+    if (pending !== request) return;
+    if (!isSnapshot(loaded, id, positions, volume.id) || !('reading' in loaded)
+      || !isReading(loaded.reading, volume, id, loaded.panels)
+      || !loaded.reading.scenes.every(s => loaded.panels.some(p => p.id === s.place))) throw new Error('Checkpoint data failed validation');
+    reading = loaded.reading;
+    scope = storyCoverage(volume,id,reading.coverage);
+    coverage.textContent = scope.label;
+    coverage.disabled = false;
+    snapshot = composeMap(geography, sheets, loaded);
+    snapshot.names = reading.names;
+    charted = clearPlaces(reading);
+    for (const area of snapshot.panels) area.charted = charted.has(area.id);
+    atlas.setSnapshot(snapshot, cloudy ? charted : undefined);
+    clouds.disabled = !atlas.available;
+    search.disabled = false;
+    updateCaption();
+  } catch {
+    if (pending !== request) return;
+    snapshot = undefined;
+    reading = undefined;
+    atlas.setSnapshot(undefined);
+    loadError.hidden = false;
+    updateCaption();
+  }
+}
+
+function searchable(value: string) {
+  return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[’']/g, '')
+    .replace(/[-‐‑–.()]+/g,' ').replace(/\s+/g,' ').trim()
+    .replace(/\bm(?:t|tn)s\b/g,'mountains').replace(/\brd\b/g,'road')
+    .replace(/^l blued$/,'lake blued')
+    .replace(/^([nsew]) (caravan road|inside tower|stick in hole)$/,(_,direction:string,site:string)=>
+      ({n:'north',s:'south',w:'west',e:'east'}[direction] ?? direction)+' '+site);
+}
+
+function openIndex() {
+  if (!snapshot || search.disabled) return;
+  searchResults.hidden = false;
+  drawIndex(snapshot);
+}
+
+function hideIndex() {
+  searchResults.hidden = true;
+}
+
+function addSearchRow(name: string, kind: string, symbolKind: string, activate: () => void) {
+  const row = node('li', 'index-row');
+  const button = node('button', 'index-entry');
+  button.type = 'button';
+  const symbol = node('span', 'key ' + symbolKind);
+  symbol.setAttribute('aria-hidden', 'true');
+  const text = node('span', 'entry-text');
+  text.append(node('span', 'entry-name', name), node('span', 'entry-kind', kind));
+  const arrow = node('span', 'entry-arrow', '›');
+  arrow.setAttribute('aria-hidden', 'true');
+  button.append(symbol, text, arrow);
+  button.addEventListener('click', activate);
+  row.append(button);
+  list.append(row);
+}
+
+function sightingStatus(entry: AtlasEntry) {
+  if (entry.kind==='place' && entry.references.every(r=>r.mention)) return 'Mention only';
+  if (entry.kind==='place' && entry.references.every(r=>r.mention || r.certainty==='reported')) return 'Report only';
+  if (entry.kind !== 'character' && entry.kind !== 'army') return '';
+  const latest = entry.references.find(r => r.sighting === 'last');
+  if (!latest) return entry.references.some(r => r.sighting === 'reported') ? 'Report only' : 'Mention only';
+  const scope = latest.scope === 'members' ? 'Members last seen' : latest.scope === 'remnants' ? 'Remnants last seen' : 'Last seen';
+  return scope + ' · ' + (latest.place ?? 'Location unresolved');
+}
+
+const searchKeys=new WeakMap<AtlasEntry,string>();
+function drawnCourse(entry:AtlasEntry) {
+  return Boolean(entry.route?.points?.length || entry.route?.regional);
+}
+function routeDescription(entry:AtlasEntry) {
+  const ref=entry.references.find(r=>r.certainty==='approximate') ?? entry.references[0];
+  const status=drawnCourse(entry) ? 'On map' : entry.route?.certainty==='reported' ? 'Report only' : 'Text only';
+  return status+' · '+ref.source.section+' · scene '+ref.source.scene;
+}
+function drawIndex(current: Snapshot) {
+  const query = searchable(search.value.trim()).replace(/^r (.+)$/, '$1 river');
+  const regional = currentPanel();
+  const titles=new Map(current.panels.map(p=>[p.id,p.name]));
+  const entries = current.entries.filter(entry=>{
+    if(!query) return true;
+    if(query==='mapped routes') return drawnCourse(entry);
+    let key=searchKeys.get(entry);
+    if(key===undefined) {
+      key=searchable([entry.name,...entry.aliases,entry.affiliation,entry.lastSeen?.place,kindLabels[entry.kind],
+        titles.get(entry.plot?.panel ?? entry.route?.panel ?? entry.area ?? '')].join(' '));
+      searchKeys.set(entry,key);
+    }
+    return key.includes(query);
+  });
+  const areaLabels = new Set(current.names?.map(f=>f.id));
+  const areas = current.panels.filter((panel) => !areaLabels.has(panel.id) && searchable(panel.name).includes(query));
+  const names = (current.names ?? []).filter(f => searchable([f.name,nameKind[f.kind],f.region].join(' ')).includes(query));
+  const print = reading?.index.filter(f => searchable(f.name).includes(query)) ?? [];
+  const total = entries.length + areas.length + names.length + print.length;
+  const score = (entry: AtlasEntry) => {
+    const name = searchable(entry.name);
+    if (query && (name === query || entry.aliases.some(a=>searchable(a)===query))) return 3;
+    if (query && name.startsWith(query)) return 2;
+    if (regional && (entry.plot?.panel === regional.id || entry.route?.panel === regional.id || entry.area === regional.id)) return 1.5;
+    return Number(entry.references.some(r=>r.after===checkpointId));
+  };
+  entries.sort((left, right) => score(right) - score(left));
+  list.replaceChildren();
+  const featured=new Set<string>();
+  const directArea=query && areas.find(a=>searchable(a.name)===query);
+  if(directArea) addAreaRow(directArea);
+  count.textContent = query ? total + (total === 1 ? ' match' : ' matches') : 'Atlas index';
+  searchStatus.hidden = total > 0;
+  searchStatus.textContent = scope?.warning ? 'No matches. '+scope.warning : 'No matches at this checkpoint.';
+  if (!query) {
+    const heading = (text: string) => list.append(node('li', 'entry-group', text));
+    const now = positions.find(p=>p.id===checkpointId)?.completed;
+    const routes=entries.filter(drawnCourse);
+    if (routes.length) {
+      addSearchRow('Mapped routes',routes.length+(routes.length===1?' course':' courses')+' available here','route',()=>{
+        search.value='Mapped routes';
+        search.focus({preventScroll:true});
+        search.select();
+        openIndex();
+      });
+    }
+    if (entries.length && now && !regional) {
+      const sites = entries.filter(e=>e.kind==='place' && e.references.some(r=>r.after===checkpointId && !r.mention && r.certainty!=='reported'));
+      if (sites.length) {
+        heading('Places in '+now);
+        for(const site of sites) {
+          featured.add(site.id);
+          const ref=site.references.find(r=>r.after===checkpointId && !r.mention && r.certainty!=='reported')!;
+          addSearchRow(site.name,'Scene '+ref.source.scene+' · ¶ '+ref.source.paragraph,'place',()=>{atlas.focusEntry(site); showDetails(site);});
+        }
+      }
+    }
+    if (reading?.plates.length) {
+      heading('Opening maps');
+      for (const plate of reading.plates) {
+        addSearchRow(plate.title, plate.reference, 'place', () => {
+          hideDetails();
+          hideIndex();
+          atlas.focusPanel(plate.places[0]);
+          viewport.focus({ preventScroll: true });
+        });
+      }
+    }
+    if (reading?.mentions.length) {
+      heading('Mentioned so far');
+      for (const m of reading.mentions) {
+        const area = areas.find(a => a.id === m.place);
+        if (area) addAreaRow(area);
+      }
+    }
+    if (entries.length) heading('Story index');
+  }
+  for (const entry of entries) {
+    if(featured.has(entry.id)) continue;
+    const description = [kindLabels[entry.kind],entry.route ? routeDescription(entry) : sightingStatus(entry)].filter(Boolean).join(' · ');
+    addSearchRow(entry.name, description, entry.kind, () => {
+      const namedArea = entry.kind==='place' && !entry.plot && !entry.route?.panel && !entry.area
+        ? current.panels.find((panel) => searchable(panel.name) === searchable(entry.name))
+        : undefined;
+      if (namedArea) atlas.focusPanel(namedArea.id);
+      else atlas.focusEntry(entry);
+      showDetails(entry);
+    });
+  }
+  const exact = print.filter(f=>searchable(f.name)===query);
+  for (const f of exact) addPrintedRow(f);
+  names.sort((a,b) => Number(searchable(b.name)===query)-Number(searchable(a.name)===query)
+    || Number(!!b.maps.length)-Number(!!a.maps.length) || a.name.localeCompare(b.name));
+  if (!query && names.length) list.append(node('li','entry-group','Terrain, waterways and districts'));
+  for (const f of names) {
+    const scale = names.some(other => other !== f && other.name === f.name) ? (f.city ? ' · City plan' : ' · Regional map') : '';
+    const region = f.region ? ' · '+f.region : '';
+    addSearchRow(f.name,nameKind[f.kind]+region+scale+(f.maps.length?' · Opening map '+f.maps.join(' & '):''),'place',()=>showName(f));
+  }
+  if (!query) list.append(node('li', 'entry-group', 'World geography'));
+  for (const area of areas) if (area!==directArea && (query || !mentionAt(area.id))) addAreaRow(area);
+  if (!query && print.length) list.append(node('li','entry-group','On the printed maps'));
+  for (const f of print) if (!exact.includes(f)) addPrintedRow(f);
+  list.scrollTop = 0;
+}
+
+function addPrintedRow(f:PrintedName) {
+  const plate = reading?.plates[f.map-1];
+  if (!plate) return;
+  const target = f.place ? snapshot?.panels.find(p=>p.id===f.place) : undefined;
+  const location = target ? 'Also called '+target.name : 'Position unresolved';
+  addSearchRow(f.name,plate.title+' · '+location,'place',()=>{
+    if (target) atlas.focusPanel(target.id);
+    openCard('Printed name',f.name);
+    detail.append(node('p','reference-text',target ? 'The '+plate.title+' map gives this name for '+target.name+'.'
+      : 'Look for this name on the printed map of '+plate.title+'. Its position on the 3D map is unresolved.'),
+      node('p','citation',plate.reference));
+  });
+}
+
+function addAreaRow(area: Panel) {
+  const type = area.geography?.kind;
+  const title = type ? type[0].toUpperCase() + type.slice(1) : area.anchor ? 'Map area' : 'Local inset';
+  const note = (!area.geography && area.hasStory ? 'Chapter location' : mentionAt(area.id)) ?? (charted.has(area.id) && reading?.plates.some(p => p.places.includes(area.id))
+    ? 'On the opening map' : undefined);
+  addSearchRow(area.name, note ? title + ' · ' + note : title, 'place', () => {
+    hideDetails();
+    hideIndex();
+    atlas.focusPanel(area.id);
+    viewport.focus({ preventScroll: true });
+  });
+}
+
+function hideDetails() {
+  detail.replaceChildren();
+  detail.hidden = true;
+  delete shell.dataset.detailOpen;
+}
+
+function openCard(kind:string, name:string) {
+  hideIndex();
+  const heading = node('div', 'detail-heading');
+  const title = node('div', '');
+  title.append(node('p', 'eyebrow', kind), node('h3', '', name));
+  const close = node('button', 'icon-close', '×');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Close source card');
+  close.addEventListener('click', () => { hideDetails(); viewport.focus({ preventScroll: true }); });
+  heading.append(title, close);
+  detail.replaceChildren(heading);
+  shell.dataset.detailOpen = 'true';
+  detail.hidden = false;
+  detail.scrollTop = 0;
+  detail.focus({preventScroll:true});
+}
+
+function showName(f:MapName) {
+  if (!snapshot?.names?.includes(f)) return;
+  atlas.focusName(f);
+  openCard(nameKind[f.kind],f.name);
+  detail.append(node('p','reference-text',f.note),node('p','location-note','Approximate placement · '+(f.city ? 'City plan' : 'Regional map')));
+  const source = f.maps.map(m=>reading?.plates[m-1]?.reference).join(' · ');
+  const ref = node('div','reference');
+  ref.append(node('p','citation',source || 'Physical atlas · Published map series'));
+  detail.append(ref);
+}
+
+function showDetails(entry: AtlasEntry) {
+  openCard(kindLabels[entry.kind],entry.name);
+  if (scope?.warning) detail.append(node('p', 'location-note coverage-warning', scope.warning));
+  if (entry.aliases.length) detail.append(node('p', 'affiliation', 'Also in the text as ' + entry.aliases.join(', ')));
+  if (entry.affiliation) detail.append(node('p', 'affiliation', entry.affiliation));
+  if (entry.condition === 'fallen') detail.append(node('p', 'location-note', 'Fallen at the last sighting'));
+  const status = sightingStatus(entry);
+  if (status && entry.lastSeen) {
+    detail.append(node('p', 'last-seen', status + ' · ' + entry.lastSeen.when));
+    if (!entry.plot) detail.append(node('p','location-note','Exact position unresolved'));
+  } else if (status && entry.kind==='place') {
+    detail.append(node('p','location-note',status+' · No visit established'));
+  } else if (status) {
+    detail.append(node('p','location-note',status + (entry.references.some(r => r.sighting === 'last') ? '' : ' · No confirmed sighting')));
+  } else if (!entry.plot && !entry.route?.points && !entry.route?.regional) {
+    detail.append(node('p', 'location-note',entry.route?.certainty==='reported' ? 'Reported route · No confirmed journey here'
+      : entry.kind === 'route' ? 'Connection described in the text' : 'Local position unresolved'));
+  }
+  if (entry.plot?.radius) detail.append(node('p', 'location-note', 'Approximate area'));
+  if (entry.route?.points) detail.append(node('p','location-note','Approximate course'));
+  if (entry.plot?.evidence) detail.append(node('p','location-note plan-evidence',entry.plot.evidence));
+  if(entry.route?.regional) {
+    const trace=entry.route.regional;
+    detail.append(node('p','location-note','Approximate course'),node('p','reference-text',trace.note));
+    const group=node('div','route-steps');
+    const reset=node('button','route-all','Show full route');
+    reset.type='button';
+    const steps=trace.stops.map(({name},i)=>{
+      const step=node('button','route-stop',name);
+      step.type='button';
+      step.setAttribute('aria-pressed','false');
+      step.addEventListener('click',()=>{
+        atlas.focusJourney(entry,i);
+        steps.forEach((s,n)=>s.setAttribute('aria-pressed',String(i===n)));
+      });
+      return step;
+    });
+    reset.addEventListener('click',()=>{
+      atlas.focusJourney(entry);
+      steps.forEach(s=>s.setAttribute('aria-pressed','false'));
+    });
+    group.append(...steps,reset);
+    detail.append(group);
+  }
+  const area=entry.area && snapshot?.panels.find(p=>p.id===entry.area);
+  if (area && !entry.plot && !entry.route?.regional && !entry.route?.points) {
+    const link=node('button','source-link location-note','Explore '+area.name+' · Area only');
+    link.type='button';
+    link.addEventListener('click',()=>atlas.focusPanel(area.id));
+    detail.append(link);
+  }
+  const previousAreas=new Set([entry.area,entry.plot?.panel]);
+  for (const reference of entry.references) {
+    const card = node('div', 'reference');
+    if (reference.sighting) {
+      const label = { last: 'Last confirmed sighting', earlier: 'Earlier sighting', reported: 'Reported' }[reference.sighting];
+      const location = reference.sighting !== 'last' && reference.place ? ' · ' + reference.place : '';
+      card.append(node('p','evidence-label',label + location));
+    } else if (reference.mention) {
+      card.append(node('p','evidence-label','Mention'));
+    } else if (reference.certainty !== 'stated') {
+      card.append(node('p', 'evidence-label', reference.certainty === 'reported' ? 'Reported' : 'Approximate'));
+    }
+    card.append(
+      node('p', 'reference-text', reference.text),
+      node('p', 'citation', volume.title + ' · ' + reference.source.section
+        + ' · scene ' + reference.source.scene + ' · ¶ ' + reference.source.paragraph
+        + (reference.source.end ? '–'+reference.source.end : '')
+        + (reference.source.volume ? ' · Omnibus' : '')
+        + ' · ' + positions.find((checkpoint) => checkpoint.id === reference.after)?.before),
+    );
+    if (reference.when && reference.when !== entry.lastSeen?.when) card.append(node('p', 'citation', reference.when));
+    if(reference.sighting==='earlier' && reference.area && !previousAreas.has(reference.area)) {
+      const earlier=snapshot?.panels.find(p=>p.id===reference.area);
+      if (earlier) {
+        const jump=node('button','source-link prior-area','View earlier area · '+earlier.name);
+        jump.type='button';
+        jump.addEventListener('click',()=>atlas.focusPanel(earlier.id));
+        card.append(jump);
+        previousAreas.add(earlier.id);
+      }
+    }
+    detail.append(card);
+  }
+}
+
+detail.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    hideDetails();
+    viewport.focus({ preventScroll: true });
+  }
+});
+
+selectVolume(read('volume'));

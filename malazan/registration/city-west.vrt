@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<VRTDataset rasterXSize="1039" rasterYSize="1507">
+  <GeoTransform>-1411.2913396107806, 0.8387796617216736, 0.5444710084859707, -319.0279811155493, 0.5444710084860844, -0.8387796617218441</GeoTransform>
+  <VRTRasterBand dataType="Byte" band="1">
+    <ColorInterp>Red</ColorInterp>
+    <SimpleSource>
+      <SourceFilename relativeToVRT="0">/vsizip/{/Users/aspadhy/Books/Fiction/Malazan Book of the Fallen/01 - Gardens of the Moon - Steven Erikson.epub}/OEBPS/Images/Gardens_of_the_Moon_03.jpg</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SrcRect xOff="0" yOff="0" xSize="1039" ySize="1507" />
+      <DstRect xOff="0" yOff="0" xSize="1039" ySize="1507" />
+    </SimpleSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Byte" band="2">
+    <ColorInterp>Green</ColorInterp>
+    <SimpleSource>
+      <SourceFilename relativeToVRT="0">/vsizip/{/Users/aspadhy/Books/Fiction/Malazan Book of the Fallen/01 - Gardens of the Moon - Steven Erikson.epub}/OEBPS/Images/Gardens_of_the_Moon_03.jpg</SourceFilename>
+      <SourceBand>2</SourceBand>
+      <SrcRect xOff="0" yOff="0" xSize="1039" ySize="1507" />
+      <DstRect xOff="0" yOff="0" xSize="1039" ySize="1507" />
+    </SimpleSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Byte" band="3">
+    <ColorInterp>Blue</ColorInterp>
+    <SimpleSource>
+      <SourceFilename relativeToVRT="0">/vsizip/{/Users/aspadhy/Books/Fiction/Malazan Book of the Fallen/01 - Gardens of the Moon - Steven Erikson.epub}/OEBPS/Images/Gardens_of_the_Moon_03.jpg</SourceFilename>
+      <SourceBand>3</SourceBand>
+      <SrcRect xOff="0" yOff="0" xSize="1039" ySize="1507" />
+      <DstRect xOff="0" yOff="0" xSize="1039" ySize="1507" />
+    </SimpleSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Byte" band="4">
+    <ColorInterp>Alpha</ColorInterp>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="0">/vsizip/{/Users/aspadhy/Books/Fiction/Malazan Book of the Fallen/01 - Gardens of the Moon - Steven Erikson.epub}/OEBPS/Images/Gardens_of_the_Moon_03.jpg</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SrcRect xOff="0" yOff="0" xSize="1039" ySize="1507" />
+      <DstRect xOff="0" yOff="0" xSize="1039" ySize="1507" />
+      <ScaleOffset>255</ScaleOffset>
+      <ScaleRatio>0</ScaleRatio>
+    </ComplexSource>
+  </VRTRasterBand>
+</VRTDataset>

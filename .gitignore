@@ -1,0 +1,14 @@
+node_modules/
+dist/
+public/checkpoints/
+playwright-report/
+test-results/
+.comparison/
+.review/
+
+.DS_Store
+__pycache__/
+.env*
+*.epub
+*.pdf
+malazan/research/*.html

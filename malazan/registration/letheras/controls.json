@@ -1,0 +1,32 @@
+{
+  "source": {
+    "entry": "OPS/120.jpg",
+    "size": [371, 550],
+    "sha256": "a602fefa211c875ee708d49486d709b58b7f4704234f9746a5cf500a7a0409c2"
+  },
+  "target": {
+    "entry": "OEBPS/Images/Midnight_Tides_04.jpg",
+    "size": [773, 1263],
+    "sha256": "7e69584d5c9f05967cadabcaeb330aaf48d57cb611f03ce80991b5eecc721e42"
+  },
+  "coordinates": "Both sheets rotated 90 degrees clockwise. Continuous pixel coordinates from the upper left, east right and south down.",
+  "fit": [
+    ["Northwest wall, centre of round bastion", [31,44.5], [87.5,81.5]],
+    ["Far Reaches, junction at the centre of the northern arc", [244,43], [530,80]],
+    ["Creeper Canal, northeast elbow at the road junction", [357,104], [768.5,209.5]],
+    ["Great Drain, centre of the closed basin at its western head", [415.5,226], [887.5,462]],
+    ["Peaks, southeast crossroads on the southern perimeter", [347,351], [746,723]],
+    ["Peaks, southwest crossroads below the shipyards", [148,322], [330,661]],
+    ["Up Markets, western canal junction", [74.5,195.5], [176,395.5]]
+  ],
+  "check": [
+    ["Northwest spur, centre of terminal pool above Creeper Canal", [130.5,88.5], [294.5,173]],
+    ["Creeper Canal, western intersection below the spur", [111.5,126.5], [253.5,252.5]],
+    ["Main Canal, tee into the short central canal", [187.5,187.5], [413,381]],
+    ["Settle Lake, centre of its printed water patch", [291,154], [629,311]],
+    ["Quillas Canal, junction with Sludge Canal", [291.5,232.5], [629,477]],
+    ["Lether River, north bank corner below eastern end of shipyards", [134,298.5], [300,614]],
+    ["Lether River, road bridge immediately west of the docks", [198.5,259.5], [435,530]],
+    ["Great Drain, southern tip alongside the north bank", [465.5,266], [991,545]]
+  ]
+}

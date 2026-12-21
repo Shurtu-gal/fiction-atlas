@@ -1,0 +1,418 @@
+{
+  "engine": "QGIS 3.44.16-Solothurn QgsGcpTransformerInterface",
+  "coordinates": "Source measurements are JPEG pixels from the upper left. Atlas x and z are abstract chart units increasing east and south.",
+  "fits": {
+    "campaign-corridor": {
+      "method": "Helmert",
+      "purpose": "Test transfer of the printed regional layout to the overview between distant positions.",
+      "source": "plate-1.jpg",
+      "target": "world chart",
+      "controlResidualRms": 0.0,
+      "controls": [
+        {
+          "label": "Genabaris city mark",
+          "pixel": [
+            442,
+            365
+          ],
+          "target": [
+            694,
+            174
+          ],
+          "fitted": [
+            694.0000000000001,
+            174.0
+          ],
+          "residual": 1.1368683772161603e-13
+        },
+        {
+          "label": "Darujhistan city mark",
+          "pixel": [
+            505,
+            927
+          ],
+          "target": [
+            708,
+            232
+          ],
+          "fitted": [
+            708.0,
+            231.99999999999994
+          ],
+          "residual": 5.684341886080802e-14
+        }
+      ],
+      "checks": [
+        {
+          "label": "Pale city mark",
+          "pixel": [
+            460,
+            816
+          ],
+          "target": [
+            700,
+            211
+          ],
+          "fitted": [
+            701.8268175465037,
+            220.9734688708714
+          ],
+          "residual": 10.139395626291254
+        },
+        {
+          "label": "Lake Azur west tip",
+          "pixel": [
+            402,
+            876
+          ],
+          "target": [
+            686,
+            221
+          ],
+          "fitted": [
+            696.545969050664,
+            228.01849830994982
+          ],
+          "residual": 12.667943074719396
+        },
+        {
+          "label": "Lake Azur east tip",
+          "pixel": [
+            553,
+            893
+          ],
+          "target": [
+            717,
+            226
+          ],
+          "fitted": [
+            712.5766369722306,
+            227.808413041371
+          ],
+          "residual": 4.778754880053773
+        }
+      ]
+    },
+    "campaign-lake": {
+      "method": "Helmert",
+      "purpose": "Align both ends of the lake and independently audit the sites close to it.",
+      "source": "plate-1.jpg",
+      "target": "world chart",
+      "controlResidualRms": 0.0,
+      "controls": [
+        {
+          "label": "Lake Azur west tip",
+          "pixel": [
+            402,
+            876
+          ],
+          "target": [
+            686,
+            221
+          ],
+          "fitted": [
+            685.9999999999999,
+            220.99999999999983
+          ],
+          "residual": 2.0495186137532011e-13
+        },
+        {
+          "label": "Lake Azur east tip",
+          "pixel": [
+            553,
+            893
+          ],
+          "target": [
+            717,
+            226
+          ],
+          "fitted": [
+            717.0000000000001,
+            226.00000000000014
+          ],
+          "residual": 1.8198773652309366e-13
+        }
+      ],
+      "checks": [
+        {
+          "label": "Darujhistan city mark",
+          "pixel": [
+            505,
+            927
+          ],
+          "target": [
+            708,
+            232
+          ],
+          "fitted": [
+            706.7566045907319,
+            232.54395842356007
+          ],
+          "residual": 1.3571746056978289
+        },
+        {
+          "label": "Pale city mark",
+          "pixel": [
+            460,
+            816
+          ],
+          "target": [
+            700,
+            211
+          ],
+          "fitted": [
+            698.5642269380685,
+            209.1881333910782
+          ],
+          "residual": 2.3117752688992046
+        },
+        {
+          "label": "Lake Azur south edge",
+          "pixel": [
+            438,
+            912
+          ],
+          "target": [
+            694,
+            232
+          ],
+          "fitted": [
+            693.075270679948,
+            228.7862278042442
+          ],
+          "residual": 3.344167466138178
+        },
+        {
+          "label": "Genabaris city mark (outside fit area)",
+          "pixel": [
+            442,
+            365
+          ],
+          "target": [
+            694,
+            174
+          ],
+          "fitted": [
+            699.3022087483769,
+            115.91961888263225
+          ],
+          "residual": 58.32190058931595
+        }
+      ]
+    },
+    "city-seam": {
+      "method": "Helmert",
+      "purpose": "Join four visible boundary crossings on the adjacent city plates with a uniform similarity transform.",
+      "source": "plate-3.jpg",
+      "target": "plate-2.jpg",
+      "controlResidualRms": 14.819,
+      "controls": [
+        {
+          "label": "Bay shoreline at cut",
+          "pixel": [
+            2,
+            604
+          ],
+          "target": [
+            1038,
+            631
+          ],
+          "fitted": [
+            1038.0,
+            641.4860870124029
+          ],
+          "residual": 10.48608701240289
+        },
+        {
+          "label": "Second tier road at cut",
+          "pixel": [
+            2,
+            775
+          ],
+          "target": [
+            1038,
+            818
+          ],
+          "fitted": [
+            1038.0,
+            796.680226206542
+          ],
+          "residual": 21.319773793458012
+        },
+        {
+          "label": "Outer city wall at cut",
+          "pixel": [
+            2,
+            991
+          ],
+          "target": [
+            1038,
+            976
+          ],
+          "fitted": [
+            1038.0,
+            992.7149283465072
+          ],
+          "residual": 16.714928346507236
+        },
+        {
+          "label": "Southern road at cut",
+          "pixel": [
+            2,
+            1084
+          ],
+          "target": [
+            1038,
+            1083
+          ],
+          "fitted": [
+            1038.0,
+            1077.1187584345478
+          ],
+          "residual": 5.881241565452228
+        }
+      ],
+      "checks": []
+    }
+  },
+  "city": {
+    "eastSouthUnits": "joined plate pixels, aligned to the printed compass",
+    "features": [
+      {
+        "id": "majesty-hill",
+        "label": "Majesty Hill",
+        "plate": 3,
+        "pixel": [
+          354,
+          449
+        ],
+        "precision": "Printed hill mark 6",
+        "joinedPixel": [
+          1357.464,
+          500.813
+        ],
+        "northUpFromMajesty": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "kruls-hill",
+        "label": "K\u2019rul\u2019s Hill",
+        "plate": 3,
+        "pixel": [
+          372,
+          622
+        ],
+        "precision": "Printed hill mark 8",
+        "joinedPixel": [
+          1373.8,
+          657.822
+        ],
+        "northUpFromMajesty": [
+          99.189,
+          122.802
+        ]
+      },
+      {
+        "id": "phoenix-inn",
+        "label": "Phoenix Inn",
+        "plate": 3,
+        "pixel": [
+          112,
+          753
+        ],
+        "precision": "Printed inn mark 4",
+        "joinedPixel": [
+          1137.832,
+          776.714
+        ],
+        "northUpFromMajesty": [
+          -34.002,
+          351.003
+        ]
+      },
+      {
+        "id": "two-ox-gate",
+        "label": "Two Ox Gate",
+        "plate": 2,
+        "pixel": [
+          468,
+          539
+        ],
+        "precision": "Printed gate mark",
+        "joinedPixel": [
+          468,
+          539
+        ],
+        "northUpFromMajesty": [
+          -725.273,
+          516.318
+        ]
+      },
+      {
+        "id": "maiten-bridge",
+        "label": "Maiten River crossing approach",
+        "plate": 2,
+        "pixel": [
+          420,
+          445
+        ],
+        "precision": "Printed road and river intersection",
+        "joinedPixel": [
+          420,
+          445
+        ],
+        "northUpFromMajesty": [
+          -816.714,
+          463.607
+        ]
+      },
+      {
+        "id": "shore-sample",
+        "label": "Lakefront shore sample",
+        "plate": 3,
+        "pixel": [
+          238,
+          460
+        ],
+        "precision": "Sample of the shoreline facing the hill, not a precise identification of the viewpoint",
+        "joinedPixel": [
+          1252.186,
+          510.796
+        ],
+        "northUpFromMajesty": [
+          -82.869,
+          65.695
+        ]
+      }
+    ]
+  },
+  "chapter-one": {
+    "placement": "The three plates do not cover the opening coastal province. The atlas keeps the broad published/draft alignment and renders its local scene with a schematic scale.",
+    "worldAnchor": [
+      530,
+      293
+    ],
+    "chapter": 1,
+    "scene": 2,
+    "entry": "OEBPS/Text/Gardens_of_the_Moon_019.html",
+    "paragraph": 110,
+    "coastalLandformParagraphs": [
+      168,
+      169
+    ],
+    "relation": "The road reaches a crest, drops and climbs again to a promontory. The later coastal path skirts the bluff and overlooks a crescent beach and grassy shelf. The local heights and lengths are schematic."
+  },
+  "chapter-five": {
+    "worldAnchor": [
+      708,
+      232
+    ],
+    "chapter": 5,
+    "scene": 2,
+    "entry": "OEBPS/Text/Gardens_of_the_Moon_024_chapter02.html",
+    "paragraph": 41,
+    "relation": "The shore is below the tiered city and Majesty Hill in the prose. The plates corroborate the shore and labelled hill. The staging camera uses an illustrative viewpoint on the shore."
+  }
+}

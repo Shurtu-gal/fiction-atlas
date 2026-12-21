@@ -1,0 +1,179 @@
+{
+  "engine": "QGIS 3.44.16-Solothurn QgsGcpTransformerInterface",
+  "coordinates": "Both sheets rotated 90 degrees clockwise. Continuous pixel coordinates from the upper left, east right and south down.",
+  "units": "Standalone plate pixels. Multiply each matrix by [omnibus x, omnibus y, 1].",
+  "fit_count": 7,
+  "check_count": 8,
+  "Helmert": {
+    "matrix": [
+      [
+        2.08640948,
+        -0.00641945,
+        22.86161
+      ],
+      [
+        0.00641945,
+        2.08640948,
+        -11.57183
+      ]
+    ],
+    "fit": {
+      "rms_px": 1.429,
+      "max_px": 2.311,
+      "residuals_px": [
+        [
+          "Northwest wall, centre of round bastion",
+          0.247
+        ],
+        [
+          "Far Reaches, junction at the centre of the northern arc",
+          1.694
+        ],
+        [
+          "Creeper Canal, northeast elbow at the road junction",
+          2.311
+        ],
+        [
+          "Great Drain, centre of the closed basin at its western head",
+          1.026
+        ],
+        [
+          "Peaks, southeast crossroads on the southern perimeter",
+          1.408
+        ],
+        [
+          "Peaks, southwest crossroads below the shipyards",
+          0.463
+        ],
+        [
+          "Up Markets, western canal junction",
+          1.667
+        ]
+      ]
+    },
+    "check": {
+      "rms_px": 1.374,
+      "max_px": 1.989,
+      "residuals_px": [
+        [
+          "Northwest spur, centre of terminal pool above Creeper Canal",
+          0.916
+        ],
+        [
+          "Creeper Canal, western intersection below the spur",
+          1.316
+        ],
+        [
+          "Main Canal, tee into the short central canal",
+          0.218
+        ],
+        [
+          "Settle Lake, centre of its printed water patch",
+          0.604
+        ],
+        [
+          "Quillas Canal, junction with Sludge Canal",
+          1.704
+        ],
+        [
+          "Lether River, north bank corner below eastern end of shipyards",
+          1.989
+        ],
+        [
+          "Lether River, road bridge immediately west of the docks",
+          1.178
+        ],
+        [
+          "Great Drain, southern tip alongside the north bank",
+          1.965
+        ]
+      ]
+    }
+  },
+  "PolynomialOrder1": {
+    "matrix": [
+      [
+        2.08760746,
+        -0.00329829,
+        22.01148
+      ],
+      [
+        0.00969737,
+        2.08268023,
+        -11.64392
+      ]
+    ],
+    "fit": {
+      "rms_px": 1.249,
+      "max_px": 1.896,
+      "residuals_px": [
+        [
+          "Northwest wall, centre of round bastion",
+          0.934
+        ],
+        [
+          "Far Reaches, junction at the centre of the northern arc",
+          1.276
+        ],
+        [
+          "Creeper Canal, northeast elbow at the road junction",
+          1.896
+        ],
+        [
+          "Great Drain, centre of the closed basin at its western head",
+          1.584
+        ],
+        [
+          "Peaks, southeast crossroads on the southern perimeter",
+          0.79
+        ],
+        [
+          "Peaks, southwest crossroads below the shipyards",
+          0.592
+        ],
+        [
+          "Up Markets, western canal junction",
+          1.162
+        ]
+      ]
+    },
+    "check": {
+      "rms_px": 1.647,
+      "max_px": 2.772,
+      "residuals_px": [
+        [
+          "Northwest spur, centre of terminal pool above Creeper Canal",
+          1.001
+        ],
+        [
+          "Creeper Canal, western intersection below the spur",
+          0.949
+        ],
+        [
+          "Main Canal, tee into the short central canal",
+          0.37
+        ],
+        [
+          "Settle Lake, centre of its printed water patch",
+          0.911
+        ],
+        [
+          "Quillas Canal, junction with Sludge Canal",
+          1.776
+        ],
+        [
+          "Lether River, north bank corner below eastern end of shipyards",
+          2.772
+        ],
+        [
+          "Lether River, road bridge immediately west of the docks",
+          0.917
+        ],
+        [
+          "Great Drain, southern tip alongside the north bank",
+          2.672
+        ]
+      ]
+    }
+  }
+}

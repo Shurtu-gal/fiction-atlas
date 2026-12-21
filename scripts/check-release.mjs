@@ -1,0 +1,164 @@
+// Inspect the files the reader will receive, without calling the story compiler.
+import { readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { relative, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+import { library } from '../malazan/library.ts';
+import { checkpointsFor, fileFor } from '../src/reading.ts';
+
+const root=new URL('../',import.meta.url);
+const get=path=>readFileSync(new URL(path,root));
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const normalized=name=>name.toLowerCase().replaceAll('’',"'");
+const release=createHash('sha256');
+const builds=new Set();
+let reviewed=0,mentions=0,reports=0,passageCount=0,confirmed=0;
+let subjects=0,affiliations=0,movements=0;
+let timelines=0,disclosureDifferences=0;
+const offsets=new Map();
+const expectedFiles=new Set(['index.html','landscapes.json']);
+const terrain=get('dist/landscapes.json').toString();
+const folder=fileURLToPath(new URL('dist/',root));
+const files=readdirSync(folder,{recursive:true,withFileTypes:true})
+  .filter(item=>item.isFile()).map(item=>relative(folder,join(item.parentPath,item.name))).sort();
+for(const file of files) if(/^assets\/index-[\w-]+\.(css|js)$/.test(file)) expectedFiles.add(file);
+for(const [n,volume] of library.entries()){
+  const raw=JSON.parse(get('malazan/story/'+String(n+1).padStart(2,'0')+'.json'));
+  const eligible=new Set();
+  const events=new Map();
+  const eventKey=(chapter,scene,p,end,text)=>JSON.stringify([chapter,scene,p,end ?? p,text]);
+  for(const [idx,sec] of volume.sections.entries()) {
+    const ordinal=sec.id==='prologue' ? 0 : sec.id.startsWith('chapter-') ? Number(sec.id.slice(8)) : idx+1;
+    for(const row of raw[sec.id] ?? []) {
+      if(!row.seen?.length && !row.units?.length) continue;
+      const key=eventKey(sec.id,row.s,row.p,row.end,row.text);
+      const value=row.order ?? ordinal*100000+row.p;
+      if(events.has(key)) assert.equal(events.get(key),value);
+      events.set(key,value);
+    }
+  }
+  let rows=0;
+  for(const step of checkpointsFor(volume)){
+    const path=fileFor(volume,step.id);
+    const bytes=get('dist/'+path);
+    assert.equal(hash(bytes),hash(get('public/'+path)),path+' is stale');
+    expectedFiles.add(path);
+    builds.add(path);
+    eligible.add(step.id);
+    const data=JSON.parse(bytes);
+    assert.equal(data.checkpoint,step.id);
+    assert.equal(data.reading.volume,volume.id);
+    if(step.id==='start') assert.equal(data.entries.length,0);
+    if(data.reading.coverage.reviewed.includes(step.id)) reviewed++;
+    for(const note of [...data.reading.scenes,...data.reading.mentions]) assert.ok(eligible.has(note.section),path);
+    const seen=new Map();
+    const cite=(r)=>[r.section,r.scene,r.paragraph,r.end ?? r.paragraph].join('/');
+    for(const entry of data.entries){
+      assert.ok(entry.references.length>0);
+      for(const ref of entry.references){
+        assert.ok(eligible.has(ref.after),path+' future reference');
+        if(ref.source.volume) {
+          assert.equal(ref.source.volume,volume.id,path);
+          assert.equal(ref.source.section,volume.sections.find(s=>s.id===ref.after).name,path);
+        }
+        if(ref.after===step.id) {
+          const key=cite(ref.source);
+          if(!seen.has(key)) seen.set(key,[]);
+          seen.get(key).push({entry,ref});
+          if(ref.mention) mentions++;
+          if(ref.certainty==='reported') reports++;
+        }
+      }
+      if(entry.route?.certainty==='reported') assert.ok(!entry.route?.regional&&!entry.route?.points,path);
+      if(entry.lastSeen) {
+        const direct=entry.references.filter(r=>r.sighting==='last');
+        assert.equal(direct.length,1,path);
+        assert.equal(direct[0].place,entry.lastSeen.place);
+        assert.equal(direct[0].certainty,'stated');
+        if(direct[0].after===step.id) confirmed++;
+        // Select the highest supported story order again from the private
+        // rows, independent of which observation the UI leads with. Pilot
+        // ordinals belong to the standalone edition and are checked separately.
+        const history=entry.references.filter(r=>r.sighting==='earlier'||r.sighting==='last');
+        if(history.length>1 && history.every(r=>r.source.volume)) {
+          const rank=history.map(r=>events.get(eventKey(r.after,r.source.scene,r.source.paragraph,r.source.end,r.text)));
+          assert.ok(rank.every(Number.isFinite),path+' unresolved event rank');
+          assert.equal(rank[history.indexOf(direct[0])],Math.max(...rank),path+' wrong chronology for '+entry.name);
+          timelines++;
+          if(history.some(r=>volume.sections.findIndex(s=>s.id===r.after)>volume.sections.findIndex(s=>s.id===direct[0].after))) {
+            disclosureDifferences++;
+          }
+        }
+      }
+    }
+    for(const row of raw[step.id] ?? []) {
+      const section=volume.sections.find(s=>s.id===step.id).name;
+      const key=cite({section,scene:row.s,paragraph:row.p,end:row.end});
+      assert.ok(seen.has(key),path+' missing evidence '+key);
+      const records=seen.get(key);
+      // Several claims can use the same paragraph span. Compare the actual
+      // card, actor and kind of observation before crediting each row.
+      const match=(entry,name)=>[entry.name,...entry.aliases].some(n=>normalized(n)===normalized(name));
+      const own=(entry,name)=>match(entry,name) || (row.rename?.[name] && match(entry,row.rename[name]));
+      assert.ok(records.some(({entry,ref})=>entry.kind==='place' && match(entry,row.site)
+        && ref.text===row.text),path+' missing setting '+key+' '+row.site);
+      for(const [group,kind,role] of [
+        ['seen','character','direct'],['units','army','direct'],
+        ['reports','character','reported'],['reportedUnits','army','reported'],
+        ['mentions','character','mention'],['mentionedUnits','army','mention'],
+        ['mentionedPlaces','place','mention'],
+      ]) for(const name of row[group] ?? []) {
+        const present=records.some(({entry,ref})=>entry.kind===kind && own(entry,name)
+          && ref.text===row.text && (role==='direct'
+            ? (ref.sighting==='last'||ref.sighting==='earlier') && ref.place && normalized(ref.place)===normalized(row.site)
+            : role==='reported' ? ref.sighting==='reported' : ref.mention));
+        assert.ok(present,path+' '+key+' '+group+' '+name);
+        subjects++;
+      }
+      for(const [name,affiliation] of Object.entries(row.aff ?? {})) {
+        assert.ok(records.some(({entry,ref})=>own(entry,name) && ref.text===affiliation),
+          path+' '+key+' missing affiliation for '+name);
+        affiliations++;
+      }
+      if(row.route || row.reportedRoute) {
+        assert.ok(records.some(({entry,ref})=>entry.kind==='route' && match(entry,row.route ?? row.reportedRoute)
+          && ref.text.startsWith(row.text) && Boolean(row.reportedRoute)===(ref.certainty==='reported')),
+          path+' '+key+' missing journey');
+        movements++;
+      }
+      rows++; passageCount++;
+    }
+    for(const panel of data.panels) {
+      assert.ok(eligible.has(panel.after));
+      for(const layer of [panel.relief,panel.sightline,...panel.terrain]) {
+        if(layer?.after) assert.ok(eligible.has(layer.after),path+' future geometry');
+      }
+      if(panel.relief?.source?.volume) {
+        const src=panel.relief.source;
+        assert.equal(src.volume,volume.id);
+        const version=hash(JSON.stringify(panel.relief));
+        if(!offsets.has(version)) {
+          assert.equal(panel.relief.after,step.id,path+' late or early terrain');
+          // Terrain can use just part of a sighting, or span neighbouring
+          // observations in one scene. Check every paragraph in the range.
+          for(let p=src.paragraph;p<=(src.end ?? src.paragraph);p++){
+            const covered=data.entries.some(e=>e.references.some(r=>r.after===step.id
+              && r.source.section===src.section && r.source.scene===src.scene
+              && r.source.paragraph<=p && (r.source.end ?? r.source.paragraph)>=p));
+            assert.ok(covered,path+' no terrain evidence for paragraph '+p);
+          }
+          assert.ok(!terrain.includes(JSON.stringify(panel.relief.field)),path+' terrain in shared bundle');
+          offsets.set(version,path);
+        }
+      }
+    }
+  }
+  console.log(volume.title,eligible.size,'checkpoints,',rows,'new observations');
+}
+assert.deepEqual(files,[...expectedFiles].sort());
+for(const path of files) release.update(path+' '+hash(get('dist/'+path))+'\n');
+assert.equal(builds.size,273);
+assert.equal(reviewed,263);
+console.log({checkpoints:builds.size,reviewed,passageCount,protectedVersions:offsets.size,subjects,affiliations,movements,mentions,reports,confirmed,timelines,disclosureDifferences});
+console.log('SHA-256 of the sorted production file manifest',release.digest('hex'));

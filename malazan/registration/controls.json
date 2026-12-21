@@ -1,0 +1,85 @@
+{
+  "edition": "Local Gardens of the Moon EPUB, three JPEG plates in the front matter",
+  "coordinates": "Source measurements are JPEG pixels from the upper left. Atlas x and z are abstract chart units increasing east and south.",
+  "plates": [
+    {"id": "campaign", "entry": "OEBPS/Images/Gardens_of_the_Moon_02.jpg", "size": [1141, 1510]},
+    {"id": "city-west", "entry": "OEBPS/Images/Gardens_of_the_Moon_03.jpg", "size": [1071, 1507], "crop": [0, 0, 1039, 1507]},
+    {"id": "city-east", "entry": "OEBPS/Images/Gardens_of_the_Moon_04.jpg", "size": [1012, 1509], "crop": [2, 0, 1010, 1509]}
+  ],
+  "fits": [
+    {
+      "id": "campaign-corridor",
+      "source": "plate-1.jpg",
+      "target": "world chart",
+      "method": "Helmert",
+      "purpose": "Test transfer of the printed regional layout to the overview between distant positions.",
+      "controls": [
+        {"label": "Genabaris city mark", "pixel": [442, 365], "target": [694, 174]},
+        {"label": "Darujhistan city mark", "pixel": [505, 927], "target": [708, 232]}
+      ],
+      "checks": [
+        {"label": "Pale city mark", "pixel": [460, 816], "target": [700, 211]},
+        {"label": "Lake Azur west tip", "pixel": [402, 876], "target": [686, 221]},
+        {"label": "Lake Azur east tip", "pixel": [553, 893], "target": [717, 226]}
+      ]
+    },
+    {
+      "id": "campaign-lake",
+      "source": "plate-1.jpg",
+      "target": "world chart",
+      "method": "Helmert",
+      "purpose": "Align both ends of the lake and independently audit the sites close to it.",
+      "controls": [
+        {"label": "Lake Azur west tip", "pixel": [402, 876], "target": [686, 221]},
+        {"label": "Lake Azur east tip", "pixel": [553, 893], "target": [717, 226]}
+      ],
+      "checks": [
+        {"label": "Darujhistan city mark", "pixel": [505, 927], "target": [708, 232]},
+        {"label": "Pale city mark", "pixel": [460, 816], "target": [700, 211]},
+        {"label": "Lake Azur south edge", "pixel": [438, 912], "target": [694, 232]},
+        {"label": "Genabaris city mark (outside fit area)", "pixel": [442, 365], "target": [694, 174]}
+      ]
+    },
+    {
+      "id": "city-seam",
+      "source": "plate-3.jpg",
+      "target": "plate-2.jpg",
+      "method": "Helmert",
+      "purpose": "Join four visible boundary crossings on the adjacent city plates with a uniform similarity transform.",
+      "controls": [
+        {"label": "Bay shoreline at cut", "pixel": [2, 604], "target": [1038, 631]},
+        {"label": "Second tier road at cut", "pixel": [2, 775], "target": [1038, 818]},
+        {"label": "Outer city wall at cut", "pixel": [2, 991], "target": [1038, 976]},
+        {"label": "Southern road at cut", "pixel": [2, 1084], "target": [1038, 1083]}
+      ],
+      "checks": []
+    }
+  ],
+  "northArrow": {"plate": 3, "tail": [299, 1241], "tip": [373, 1127]},
+  "cityFeatures": [
+    {"id": "majesty-hill", "label": "Majesty Hill", "plate": 3, "pixel": [354, 449], "precision": "Printed hill mark 6"},
+    {"id": "kruls-hill", "label": "K’rul’s Hill", "plate": 3, "pixel": [372, 622], "precision": "Printed hill mark 8"},
+    {"id": "phoenix-inn", "label": "Phoenix Inn", "plate": 3, "pixel": [112, 753], "precision": "Printed inn mark 4"},
+    {"id": "two-ox-gate", "label": "Two Ox Gate", "plate": 2, "pixel": [468, 539], "precision": "Printed gate mark"},
+    {"id": "maiten-bridge", "label": "Maiten River crossing approach", "plate": 2, "pixel": [420, 445], "precision": "Printed road and river intersection"},
+    {"id": "shore-sample", "label": "Lakefront shore sample", "plate": 3, "pixel": [238, 460], "precision": "Sample of the shoreline facing the hill, not a precise identification of the viewpoint"}
+  ],
+  "chapter-one": {
+    "placement": "The three plates do not cover the opening coastal province. The atlas keeps the broad published/draft alignment and renders its local scene with a schematic scale.",
+    "worldAnchor": [530, 293],
+    "chapter": 1,
+    "scene": 2,
+    "entry": "OEBPS/Text/Gardens_of_the_Moon_019.html",
+    "paragraph": 110,
+    "coastalLandformParagraphs": [168, 169],
+    "relation": "The road reaches a crest, drops and climbs again to a promontory. The later coastal path skirts the bluff and overlooks a crescent beach and grassy shelf. The local heights and lengths are schematic."
+  },
+  "chapter-five": {
+    "worldAnchor": [708, 232],
+    "chapter": 5,
+    "scene": 2,
+    "entry": "OEBPS/Text/Gardens_of_the_Moon_024_chapter02.html",
+    "paragraph": 41,
+    "relation": "The shore is below the tiered city and Majesty Hill in the prose. The plates corroborate the shore and labelled hill. The staging camera uses an illustrative viewpoint on the shore."
+  }
+}
