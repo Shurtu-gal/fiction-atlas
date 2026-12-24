@@ -2,6 +2,14 @@
 
 Make every built atlas readable and convincing through the full descent, from a moving overview to the closest supported view. Use the measurements from Goal 9 and the city and terrain captures from [Goal 2B](docs/goal2b-verification.md) as baselines. Passing the earlier material checks established that surfaces could be shared. The user's later assessment leaves visual quality open.
 
+## Match the reader’s three references
+
+Keep the [Goal 2B view hierarchy](GOAL-2B.md#one-drawing-at-four-distances). Use **B** for distant ink, coastlines and selective lettering. Use **A** as the primary standard for regional and city scenes. Borrow **C** for close surfaces, light and shadows. Follow the book’s geography and the culture’s construction methods. The example is a style reference for a continuous map.
+
+At the same oblique framing as A, hide all labels. A reviewer should be able to trace the approach road through an open gate into the connected street network, pick out a landmark, distinguish neighbourhoods by roof mass and building shape, and find how the settlement reaches the water where applicable. Look for small courtyards, planted streets, grouped trees with low growth, dry gaps between buildings, and shadows that make contact with the ground. Check that lanes reach their destinations and piers meet the shore. For settlements without a harbour or fortifications use the site’s own defining feature.
+
+Then rotate to the opposite side and descend. Check for blank backs, repeating blocks, floating steps, sharp cutoffs, material scale, moiré and planting embedded in houses. Keep the same test for smaller settlements. Omit unsupported named sites. A high-resolution scan on top of an unfinished town layout still leaves the layout incomplete.
+
 ## Inspect before changing assets
 
 - Generate a contact sheet from every released map and every settlement. Include a comparable minor town and at least one non-city environment in each series. Group defects by the renderer or local artwork responsible for them. Repeat overview, regional and local views at 1440 × 900 and 680 × 870. Inspect matched motion during zoom, orbit and return as well as stills.
