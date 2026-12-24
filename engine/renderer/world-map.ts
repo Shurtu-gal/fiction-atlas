@@ -199,7 +199,7 @@ export class WorldMap {
     this.worldTexture.colorSpace = THREE.SRGBColorSpace;
     this.worldTexture.anisotropy = 8;
     this.world = new THREE.Mesh(worldGeometry(this.atlasGrid), profile.worldMaterial(this.worldTexture, this.cut));
-    this.waterInk = new WaterInk(atlas.water, (x,z)=>this.worldHeight(x,z));
+    this.waterInk = new WaterInk(atlas.water, (x,z)=>this.worldHeight(x,z), profile.channelCoverage);
     this.world.add(this.waterInk.object);
     this.scene.background = new THREE.Color(0x0b2232);
     this.camera.up.set(0, 0, -1);

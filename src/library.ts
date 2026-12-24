@@ -3,7 +3,7 @@ import { activeSeries } from './series-registry.ts';
 import { profile } from '../series/malazan/scene/profile.ts';
 import { defineSeries, type SeriesPack } from '../engine/series/pack.ts';
 import { chartScene } from '../engine/terrain/chart.ts';
-import { waterLineDistance } from '../engine/terrain/water.ts';
+import {chartRelief} from '../engine/terrain/chart-relief.ts';
 import type { SceneProfile } from '../engine/series/scene.ts';
 import type { ChartData } from '../importer/model.ts';
 
@@ -62,18 +62,11 @@ async function switchTo(id:string,launch:Launch){
       const pack=defineSeries(chart.source);
       const palette=chart.palette;
       const recipe={
-        ...palette,water:chart.water,
+        ...palette,water:chart.water,cover:chart.cover,
         highlights:pack.geography.map(p=>p.id),
         framing:Object.fromEntries(pack.geography.filter(p=>p.kind==='city').map(p=>
           [p.id,{fit:.7,streets:true,scale:.16}])),
-        relief:(x:number,z:number)=>{
-          let elevation=0;
-          for(const r of chart.ridges){
-            const d=waterLineDistance(r.points,x,z)/r.width;
-            if(d<3)elevation=Math.max(elevation,r.height*Math.exp(-1.6*d*d));
-          }
-          return elevation;
-        }
+        relief:chartRelief(chart.ridges)
       };
       launch(pack,chartScene(pack,recipe));
     }

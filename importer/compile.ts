@@ -5,6 +5,7 @@ import { checkpointsFor, makeReading, validateReading } from '../engine/reading/
 import { validateSnapshot } from '../engine/reading/checkpoint.ts';
 import type { AtlasEntry, Panel, Point, Reference, SourceRef } from '../engine/series/atlas-types.ts';
 import type { Observation, ChartData, Review, Volume } from './model.ts';
+import { fairWater } from './water-controls.ts';
 import { unique } from './evidence.ts';
 
 function checkPoint(p:Point){
@@ -39,7 +40,16 @@ export function compileReview(review:Review) {
     line.points.forEach(checkPoint);
     if('height' in line) assert.ok(line.height>0 && line.height<=12 && line.width>0 && Number.isFinite(line.width));
   }
+  if(review.cover){
+    unique(review.cover,'land cover');
+    for(const area of review.cover){
+      attribution(area.plate);
+      assert.ok(['forest','desert','marsh','tundra','steppe'].includes(area.kind) && area.points.length>=3,'Invalid cover · '+area.id);
+      area.points.forEach(checkPoint);
+    }
+  }
   const chart:ChartData={
+    ...(review.cover?{cover:review.cover.map(({kind,points})=>({kind,points}))}:{}),
     source:{
       schemaVersion:1,assetCatalogVersion:1,id:review.id,title:review.label??review.title,subtitle:'Fiction Atlas',
       bounds:[0,0,1000,600],landscapeUrl:'landscapes/'+review.id+'.json',
@@ -56,8 +66,9 @@ export function compileReview(review:Review) {
       assert.ok(['lake','coast','river','canal'].includes(kind));
       const area=kind==='coast'||kind==='lake';
       assert.ok(area ? points.length>=3 : width && width>0 && Number.isFinite(width),'Invalid water course · '+id);
+      const drawing=kind==='canal'?points:fairWater(points,area);
       return {id,kind,source:attribution(plate),release:'permanent',precision:'schematic',importance:'major',
-        geometry:area?{type:'polygon',rings:[points]}:{type:'line',points,width:width!}};
+        geometry:area?{type:'polygon',rings:[drawing]}:{type:'line',points:drawing,width:width!}};
     }),
     palette:review.palette,ridges:review.ridges.map(({points,width,height})=>({points,width,height})),
   };
@@ -90,9 +101,15 @@ export function compileReview(review:Review) {
   const output=new Map<string,unknown>();
   output.set('worlds/'+review.id+'.json',chart);
   output.set(pack.landscapeUrl,{});
+  for(const plate of review.plates)for(const id of plate.repeats??[]){
+    const original=review.plates.find(p=>p.id===id);
+    assert.ok(original && review.volumes.findIndex(b=>b.id===(original.volume??review.volumes[0].id))
+      < review.volumes.findIndex(b=>b.id===plate.volume),'A repeated plate must cite an earlier printing · '+id);
+  }
   for(const [index,book] of review.volumes.entries()){
-    const plates=review.plates.filter(p=>(p.volume??review.volumes[0].id)===book.id)
-      .map(p=>({title:p.title,places:review.places.filter(s=>!s.learned && s.plate===p.id).map(s=>s.id)}))
+    const printing=review.plates.filter(p=>(p.volume??review.volumes[0].id)===book.id);
+    const plates=printing
+      .map(p=>({title:p.title,places:review.places.filter(s=>!s.learned && (s.plate===p.id || p.repeats?.includes(s.plate))).map(s=>s.id)}))
       .filter(p=>p.places.length).map((p,i)=>({...p,reference:book.title+' · Opening map '+(i+1)}));
     const steps=checkpointsFor(book);
     const candidates=review.events.filter(e=>e.volume===book.id);
@@ -119,6 +136,14 @@ export function compileReview(review:Review) {
       const prior=index===0?[]:review.plates.filter(p=>review.volumes.slice(0,index).some(b=>b.id===(p.volume??review.volumes[0].id)))
         .flatMap(p=>review.places.filter(s=>!s.learned && s.plate===p.id).map(s=>[s.at[0],s.at[1],s.radius??10] as const));
       const reading=makeReading(book,id,plates,mentions,visits,prior);
+      for(const line of review.water)if(line.label){
+        assert.ok((line.kind==='river'||line.kind==='canal') && line.label.trim(),'Invalid water label');
+        const maps=plates.flatMap((_,i)=>printing[i].id===line.plate || printing[i].repeats?.includes(line.plate)?[i+1]:[]);
+        if(maps.length || review.volumes.slice(0,index).some(v=>v.id===(review.plates.find(p=>p.id===line.plate)?.volume??review.volumes[0].id))){
+          reading.names.push({id:line.id,name:line.label,kind:line.kind,maps,path:line.points,
+            note:'Approximate course · '+attribution(line.plate)});
+        }
+      }
       reading.coverage.partial=[...new Set(visible.map(e=>e.section))];
       const data={checkpoint:id,entries:records.map(r=>r.entry),panels:[...panels.values()],reading};
       assert.ok(validateSnapshot(undefined,data,id,steps,book.id),'Invalid story · '+id);

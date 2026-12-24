@@ -46,6 +46,7 @@ export interface SceneProfile {
   waterfront?: { city:string; anchor:Point; scale:number; hill:string; relief:Point };
   alternateLabels?: Readonly<Record<string,string>>;
   createWorldArt(adaptive?:boolean):WorldArt;
+  channelCoverage?(point: Point, cut: THREE.Vector4, blend: number): number;
   worldMaterial(texture:THREE.Texture,cut:THREE.Vector4):THREE.MeshStandardMaterial;
   buildOpenTerrain(x:number,z:number,grid:ReliefGrid,texture:THREE.Texture,sample:LocalField):RegionalTerrain;
   buildRegionalTerrain(panel:MapPanel,origin:Point,scale:number,grid:ReliefGrid,texture:THREE.Texture,inset:boolean,

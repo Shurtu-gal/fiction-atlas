@@ -1,5 +1,6 @@
 import type { AtlasBook, SeriesSource } from '../engine/series/manifest.ts';
 import type { Certainty, EntryKind, Geography, Point } from '../engine/series/atlas-types.ts';
+import type { LandCover } from '../engine/terrain/cover.ts';
 import type { WaterFeature } from '../engine/terrain/water.ts';
 
 type Id = string;
@@ -40,9 +41,10 @@ export interface Review {
   era:string;
   calendar:string;
   palette:{land:string;sea:string;mountain:string;roof:string};
-  plates:{id:Id;title:string;file:string;volume?:Id}[];
+  plates:{id:Id;title:string;file:string;volume?:Id;repeats?:Id[]}[];
   places:(Omit<Geography,'source'> & {plate:Id;learned?:Pick<Observation,'volume'|'section'|'scene'|'paragraph'|'file'|'end'>})[];
-  water:{id:Id;kind:'lake'|'coast'|'river'|'canal';points:Point[];plate:Id;width?:number}[];
+  water:{id:Id;kind:'lake'|'coast'|'river'|'canal';points:Point[];plate:Id;width?:number;label?:string}[];
+  cover?:(LandCover & {id:Id;plate:Id})[];
   ridges:{id:Id;points:Point[];width:number;height:number;plate:Id}[];
   volumes:Volume[];
   events:Observation[];
@@ -52,6 +54,7 @@ export interface ChartData {
   source:SeriesSource;
   palette:Review['palette'];
   water:WaterFeature[];
+  cover?:LandCover[];
   ridges:Pick<Review['ridges'][number],'points'|'width'|'height'>[];
 }
 

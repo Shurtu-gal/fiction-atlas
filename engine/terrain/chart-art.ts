@@ -1,3 +1,4 @@
+import type { CoverField } from './cover.ts';
 import * as THREE from 'three';
 import { chartDepth, chartWidth } from '../camera/frame.ts';
 import type { Point } from '../series/atlas-types.ts';
@@ -17,14 +18,14 @@ export function paperNoise(x:number,z:number) {
   return lerp(lerp(fleck(i,j),fleck(i+1,j),u),lerp(fleck(i,j+1),fleck(i+1,j+1),u),v)-.5;
 }
 
-export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:string; sea:string; mountain:string},relief:Elevation) {
-  const step = 2, columns = chartWidth/step+1, rows = chartDepth/step+1;
+export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:string; sea:string; mountain:string},relief:Elevation,cover?:CoverField) {
+  const step = 1, columns = chartWidth/step+1, rows = chartDepth/step+1;
   const elevations = new Float32Array(columns*rows);
   for (let j=0; j<rows; j++) for (let i=0; i<columns; i++) {
     const x = i*step, z = j*step;
     const hill = relief(x,z);
     elevations[j*columns+i] = Math.max(0,hill + smoothstep(hill,.5,5)*(
-      paperNoise(x*.056,z*.056)*2.7 + paperNoise(x*.144,z*.144)*1.02));
+      paperNoise(x*.056,z*.056)*1.7 + paperNoise(x*.29,z*.29)*.92));
   }
   // Canvas image data is sRGB. Use the same colors that drew the outline
   // to recover fractional land coverage from its antialiased edge pixels.
@@ -37,14 +38,24 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
   const contrastSq = contrast.reduce((sum,c)=>sum+c*c,0);
   const lit = new Float32Array(elevations.length), exposed = new Float32Array(elevations.length);
   const wash = new Float32Array(elevations.length);
+  const pigments=cover ? [0,1,2].map(()=>new Float32Array(wash.length)) : undefined;
+  const inks = {forest:[-95,-60,-39],desert:[47,1,-24],steppe:[10,-8,-21],tundra:[34,33,56],marsh:[-46,-24,-4]};
   for (let j=0; j<rows; j++) for (let i=0; i<columns; i++) {
     const k = j*columns+i, x = i*step, z = j*step, h = elevations[k];
     const dx = (elevations[k+Number(i<columns-1)]-elevations[k-Number(i>0)])/(2*step);
     const dz = (elevations[k+(j<rows-1?columns:0)]-elevations[k-(j>0?columns:0)])/(2*step);
     const slope = Math.hypot(dx,dz);
     const hill = smoothstep(h,.4,3.7);
-    lit[k] = Math.tanh((dx*.72 + dz*.69)*4.6)*hill;
+    lit[k] = Math.tanh((dx*.72 + dz*.69)*1.65)*hill;
     exposed[k] = hill*(.3+.52*smoothstep(h,2.2,11));
+    if(cover && pigments){
+      const {kind,weight}=cover(x+paperNoise(x*.055,z*.055)*15,z+paperNoise(x*.08,z*.08)*11);
+      if(kind){
+        const flecks=kind==='forest'?paperNoise(x*.24,z*.24)*.52:kind==='desert'?Math.sin(.89*z+.32*x+14*paperNoise(x*.037,z*.037))*.072:0;
+        const blend=smoothstep(weight,.05,.95)*(1+flecks-.4*hill);
+        for(let c=0;c<3;c++)pigments[c][k]=inks[kind][c]*blend;
+      }
+    }
     const contour = (h+.1*paperNoise(x*.105,z*.105))/1.85;
     const stroke = 1-smoothstep(Math.abs(contour-Math.round(contour)),.008,.044+slope*.1);
     wash[k] = paperNoise(x*.013,z*.013)*17 + paperNoise(x*.048,z*.048)*9
@@ -65,10 +76,11 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
         +(px[p+2]-sea[2])*contrast[2])/contrastSq,0,1) : 1;
       const grain = (fleck(x,y)+fleck(x>>1,y>>1)*.55-.775)*5.4;
       const light = at(lit), stone = at(exposed), stain = at(wash);
+      const summit = smoothstep(at(elevations),5.4,13);
       for (let c=0; c<3; c++) {
-        const shadedStone = (rock[c]-land[c])*stone + light*(light>0 ? 44-c*3 : 29+c*2);
+        const shadedStone = (rock[c]-land[c])*stone + light*(light>0 ? 68-c*4 : 47+c*4)+summit*(61+17*c);
         const paper = (shadedStone+stain)*dry + stain*(1-dry)*.31;
-        px[p+c] += paper + grain;
+        px[p+c] += paper + grain + (pigments ? dry*at(pigments[c]) : 0);
       }
     }
   }

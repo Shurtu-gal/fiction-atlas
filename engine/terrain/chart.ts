@@ -1,3 +1,5 @@
+import { buildChartWoods } from './chart-woods.ts';
+import { compileCover, type LandCover } from './cover.ts';
 import { registerShelf,shelfField,withSeaContours } from './coastal-ink.ts';
 import { bindPaperDetail,buildSettlement,paintChartPaper,paperNoise } from './chart-art.ts';
 import * as THREE from 'three';
@@ -16,6 +18,7 @@ export interface ChartRecipe {
   // Ring vertices and centreline points are in source coordinates. Line widths
   // are drawing units, independent of distortion in a source plate.
   water: readonly WaterFeature[];
+  cover?: readonly LandCover[];
   land: string;
   sea: string;
   mountain?: string;
@@ -42,6 +45,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const water=compileWater(recipe.water.map(f=>({...f, anchor:f.anchor && toChart(f.anchor),
     geometry:f.geometry.type==='polygon' ? {type:'polygon',rings:f.geometry.rings.map(r=>r.map(toChart))} :
       {...f.geometry,points:f.geometry.points.map(toChart)}})));
+  const cover=recipe.cover?.length?compileCover(recipe.cover.map(area=>({...area,points:area.points.map(toChart)}))):undefined;
   const [w,d]=[120,90];
   const mountain=recipe.mountain;
   const heightAt=(x:number,z:number)=>{
@@ -95,18 +99,19 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     }
     const surface=new THREE.Mesh(mesh,material);
     surface.receiveShadow=true;
-    if(panel) {
-      const landmark=recipe.builders?.[panel.id]?.(panel,redraw);
-      if(landmark) details.add(landmark);
-      else if(recipe.roof && (panel.profile==='city' || panel.geography?.kind==='city' || panel.schematicTown)) {
-        const center=recipe.framing?.[panel.id]?.anchor??(panel.profile==='coast' ? [81,45] : [w/2,d/2]);
-        const dry=(x:number,z:number)=>{
-          const east=origin[0]+x*scale, south=origin[1]+z*scale;
-          const chartDry=Math.min(east,chartWidth-east,south,chartDepth-south,-water.shoreDistance(east,south))/scale;
-          return Math.min(chartDry,x,w-x,z,d-z,bank ? bank(x,z) : Infinity);
-        };
-        details.add(buildSettlement(panel.id,center,recipe.roof,dry,height));
-      }
+    const landmark=panel && recipe.builders?.[panel.id]?.(panel,redraw);
+    const dry=(x:number,z:number)=>{
+      const east=origin[0]+x*scale, south=origin[1]+z*scale;
+      const chartDry=Math.min(east,chartWidth-east,south,chartDepth-south,-water.shoreDistance(east,south))/scale;
+      return Math.min(chartDry,x,w-x,z,d-z,bank ? bank(x,z) : Infinity);
+    };
+    if(landmark)details.add(landmark);
+    else if(panel && recipe.roof && (panel.profile==='city' || panel.geography?.kind==='city' || panel.schematicTown)) {
+      const center=recipe.framing?.[panel.id]?.anchor??(panel.profile==='coast' ? [81,45] : [w/2,d/2]);
+      details.add(buildSettlement(panel.id,center,recipe.roof,dry,height));
+    }else if(cover && (!panel || panel.anchor || panel.geography)){
+      const woods=buildChartWoods(origin,scale,cover,height,dry);
+      if(woods.children.length)details.add(woods);
     }
     const cut=new THREE.Vector4(...origin,origin[0]+w*scale,origin[1]+d*scale);
     return {surface,water:drawWater(mesh,pigment,false),details,cut,pigment,height};
@@ -114,6 +119,13 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   return {
     id:pack.id,bounds:pack.bounds,assets:pack.requires,sheetSize:[w,d],framing:recipe.framing??{},
     principal:new Set(recipe.highlights),worldMaterial,
+    channelCoverage([x,z],cut,blend){
+      if(x<=cut.x || x>=cut.z || z<=cut.y || z>=cut.w) return 1;
+      const coverage=apronWeight(x-cut.x,z-cut.y,cut.z-cut.x,cut.w-cut.y)*blend;
+      // The bed's shader also feathers its coverage. Keep the chart stroke
+      // solid until the regional water underneath is substantially opaque.
+      return 1-THREE.MathUtils.smoothstep(coverage,.72,.94);
+    },
     createWorldArt(adaptive=true){
       const canvas=document.createElement('canvas');
       canvas.width=chartWidth*2;canvas.height=chartDepth*2;
@@ -163,7 +175,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         const raster=ink.getImageData(0,0,mask.width,mask.height);
         registerShelf(canvas,shelfField(raster.data,mask.width,mask.height,2));
       }
-      if(mountain) paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain},recipe.relief??(()=>0));
+      if(mountain) paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain},recipe.relief??(()=>0),cover);
       const grid={columns:321,rows:193,heights:Array.from({length:321*193},(_,i)=>heightAt((i%321)*chartWidth/320,Math.floor(i/321)*chartDepth/192))};
       return {canvas,grid,water,cityCoast:()=>undefined,hillside:(left,top,step)=>(i,j)=>heightAt(left+i*step,top+j*step)};
     },

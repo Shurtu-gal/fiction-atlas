@@ -354,6 +354,7 @@ function updateCaption() {
       : panel.anchor ? 'Schematic relief' : 'World position unresolved · schematic relief';
     const maps = reading?.plates.filter(p => p.places.includes(panel.id)).map(p => p.reference.split(' ').at(-1)) ?? [];
     const refs = maps.length ? ['Opening ' + (maps.length === 1 ? 'map ' : 'maps ') + maps.join(' & ')] : [];
+    if(!maps.length && !pack.legacy && panel.geography)refs.push(panel.geography.source);
     const mention = mentionAt(panel.id);
     if (mention) refs.unshift(mention);
     if (scope?.warning) refs.push(scope.warning);
