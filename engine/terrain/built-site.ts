@@ -1,3 +1,4 @@
+import {appendCascade} from './cascade.ts';
 import {plantFootprint} from './ground-cover.ts';
 import {boardwalks} from './boardwalk.ts';
 import * as THREE from 'three';
@@ -355,31 +356,29 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
     const a=path[k-1],b=path[k],dx=b[0]-a[0],dz=b[1]-a[1];
     const length=Math.hypot(dx,dz),yaw=-Math.atan2(dz,dx);
     const position=(t:number,side=0):Point=>[a[0]+dx*t-dz*side/length,a[1]+dz*t+dx*side/length];
-    if(kind==='stream'||kind==='fall'||kind==='dyke'){
-      const river=kind==='stream'||kind==='fall';
-      const pigment=tone??(river?'#8ac6cb':'#655943');
+    if(kind==='fall'){
+      if(k!==1)continue;
+      appendCascade(path,w,h,tone??'#b5dadd',height,{positions,dyes,indices});
+      if(h>1){
+        // Broken ledge supporting the crest, smaller rocks beside it.
+        for(const sign of [-1,1]){
+          for(const [fraction,offset,rise] of [[.22,.17,.95],[.46,.42,.78],[.57,.72,.4]]){
+            const [x,z]=position(fraction,sign*offset*w);
+            const level=Math.max(0,height(...b));
+            add('crown',x,level+h*rise*.34,z,w*.93,h*rise*1.3,w*.99,
+              shade(c.stone,.85+fraction*.41),yaw+sign*.23);
+          }
+        }
+      }
+      continue;
+    }
+    if(kind==='stream'||kind==='dyke'){
+      const pigment=tone??(kind==='stream'?'#8ac6cb':'#655943');
       const seam=k*.0007;
       strip(a,b,w*1.08,shade(pigment,.65),.068+seam);
       strip(a,b,w*.89,pigment,.108+seam);
       if(kind==='dyke')strip(a,b,w*.24,shade(c.soil,1.25),.12,-.37*w);
-      if(river)strip(a,b,w*.22,shade(pigment,1.32),.119);
-      if(kind==='fall'){
-        // Let a drop terminate at the local stream, including the landing spray.
-        // A fall drawn down a slope already follows that slope. Only a
-        // specified free drop needs a vertical curtain at the end.
-        if(h===0 && k<path.length-1)continue;
-        const drop=h===0 ? .12 : Math.max(h,height(...a)-height(...b));
-        if(h>1){
-          const [x,z]=position(.57);
-          add('crown',x,Math.max(0,height(...b))+drop*.23,z,w*1.12,drop*1.49,w*1.67,c.stone,yaw);
-        }
-        for(let j=0;j<8;j++){
-          const [x,z]=position(1.02+(random()-.5)*.095,w*(j/8-.43));
-          const foot=Math.max(.05,height(x,z));
-          add('block',x,foot+drop*.5,z,.33,Math.max(.2,drop),w*.15,shade(pigment,.92+.48*random()),yaw);
-          add('crown',x,foot+.15,z,.84,.46,.91,'#e2f0ec');
-        }
-      }
+      else strip(a,b,w*.22,shade(pigment,1.32),.119);
       continue;
     }
 
