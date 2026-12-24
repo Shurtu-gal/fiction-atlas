@@ -367,8 +367,7 @@ function updateCaption() {
     mapView.textContent = nameKind[feature.kind];
     mapTitle.textContent = feature.name;
     mapNote.textContent = feature.note;
-    readingNote.textContent = 'Approximate placement · ' + (feature.maps.length
-      ? mapReferences(feature.maps).join(' · ') : 'Published map series');
+    readingNote.textContent = 'Approximate placement · ' + (nameCitation(feature) || 'Published map series');
   } else if (!panel && view === 'terrain') {
     mapView.textContent = 'Terrain view';
     mapTitle.textContent = 'Open landscape';
@@ -644,7 +643,8 @@ function drawIndex(current: Snapshot) {
   for (const f of names) {
     const scale = names.some(other => other !== f && other.name === f.name) ? (f.city ? ' · City plan' : ' · Regional map') : '';
     const region = f.region ? ' · '+f.region : '';
-    addSearchRow(f.name,nameKind[f.kind]+region+scale+(f.maps.length?' · '+mapReferences(f.maps).join(' · '):''),'place',()=>showName(f));
+    const citation=nameCitation(f);
+    addSearchRow(f.name,nameKind[f.kind]+region+scale+(citation?' · '+citation:''),'place',()=>showName(f));
   }
   if (query) {
     for (const area of areas) if (area!==directArea) addAreaRow(area);
@@ -712,6 +712,15 @@ function openCard(kind:string, name:string) {
   detail.focus({preventScroll:true});
 }
 
+function nameCitation(feature:MapName) {
+  if(!feature.passage)return mapReferences(feature.maps).join(' · ');
+  const ref=feature.passage;
+  const book=pack.volumes.find(b=>b.id===ref.volume);
+  const section=book?.sections.find(s=>s.id===ref.section);
+  if(!book || !section)return 'Chapter evidence';
+  return book.title+' · '+section.name+' · Scene '+ref.scene+' · ¶ '+ref.paragraph+(ref.end?'–'+ref.end:'');
+}
+
 function mapReferences(indices:readonly number[]){
   const late=(i:number)=>reading?.plates[i-1]?.reference.includes(' · Reference map ');
   return [false,true].flatMap(reference=>{
@@ -727,8 +736,8 @@ function showName(f:MapName) {
   if (!snapshot?.names?.includes(f)) return;
   atlas.focusName(f);
   openCard([nameKind[f.kind], f.region].filter(Boolean).join(' · '),f.name);
-  detail.append(node('p','reference-text',f.note),node('p','location-note','Approximate placement · '+(f.city ? 'City plan' : 'Regional map')));
-  const source = f.maps.map(m=>reading?.plates[m-1]?.reference).join(' · ')
+  detail.append(node('p','reference-text',f.note),node('p','location-note','Approximate placement · '+(f.passage ? 'Described in the text' : f.city ? 'City plan' : 'Regional map')));
+  const source = f.passage ? nameCitation(f) : f.maps.map(m=>reading?.plates[m-1]?.reference).join(' · ')
     || reading?.towns?.find(t=>t.city===f.city)?.source;
   const ref = node('div','reference');
   ref.append(node('p','citation',source || 'Physical atlas · Published map series'));

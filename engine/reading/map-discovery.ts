@@ -14,7 +14,21 @@ export function discoveryAreas(panels: readonly MapPanel[], places: ReadonlySet<
   // settlement. Local lettering uses city coordinates and must stay local.
   const guides:DiscoveryArea[] = [];
   for (const name of names) {
-    if (name.city || !name.maps.length) continue;
+    if (name.city) continue;
+    if(name.roadRank){
+      // A known corridor crosses several map windows. Follow its actual
+      // bends so cloud clipping can't turn it into isolated fragments.
+      for(let i=1;i<name.path.length;i++){
+        const [x,z]=name.path[i-1],dx=name.path[i][0]-x,dz=name.path[i][1]-z;
+        const steps=Math.max(1,Math.min(120,Math.ceil(Math.hypot(dx,dz)/10)));
+        for(let j=i===1?0:1;j<=steps;j++){
+          const a=x+dx*j/steps,b=z+dz*j/steps;
+          if(a>=0 && a<=1000 && b>=0 && b<=600)guides.push([a,b,12]);
+        }
+      }
+      continue;
+    }
+    if (!name.maps.length) continue;
     const [x,z] = along(name.path,.5);
     if (x >= 0 && x <= 1000 && z >= 0 && z <= 600) guides.push([x,z,16]);
   }
