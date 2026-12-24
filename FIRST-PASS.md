@@ -1,6 +1,6 @@
 # What a first atlas must show
 
-[Goal index](GOAL.md) · [Roadmap](ROADMAP.md) · [Source and time rules](docs/reading-and-time.md)
+[Goal index](GOAL.md) · [Roadmap](ROADMAP.md) · [Fourteen additional approaches](docs/settlement-comparison.md) · [Source and time rules](docs/reading-and-time.md)
 
 A reader should be able to recognize the place by its setting, tell where the approach goes and understand what is still uncertain. Passing an import test establishes a technical baseline. Goals 5, 6 and 7 each require a separate visual and source review before Goal 8.
 

@@ -2,7 +2,7 @@
 
 [Goal 6](../../GOAL-6.md) · [Map checklist](MAP-CHECKS.md) · [Shared review criteria](../../FIRST-PASS.md)
 
-**Internal review. Spoilers for all three volumes, including the end of the war and the return to the Shire.** This is a planning audit. Proposed changes await implementation and review.
+**Internal review. Spoilers for all three volumes, including the end of the war and the return to the Shire.** See the [implemented approaches and passage notes](SITE-PLANS.md) and [visual review](../../docs/settlement-comparison.md). The wider geographic checks remain open.
 
 The reviewed chart has 82 places, including 12 tagged `city`, 17 ridge traces, 20 water features, 11 cover shapes and 14 story records. The story records cover selected opening Shire scenes and a few later journeys. There is no standing road layer in the review data. In the saved Goal 6 captures, the Fellowship overview (`.review/goal6/blended-views/1280-fellowship-overview.png`) conveys the major ranges, rivers and woods but leaves the road network implicit. The local Hobbiton (`.review/goal6/blended-views/680-fellowship-place.png`) and Minas Tirith (`.review/goal6/blended-views/680-return-of-the-king-place.png`) views both use scattered roofs and schematic lanes despite their different forms. Isengard (`.review/goal6/blended-views/680-two-towers-place.png`) reads as a point on a slope. The saved route views show separate dashed episode paths. Treat these captures as a historical baseline.
 

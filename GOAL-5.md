@@ -6,6 +6,8 @@ Make all four novels readable as one Alagaësia. A reader should be able to foll
 
 **Internal design notes below include later geography.** [Settlement review and passages](series/inheritance/FIRST-PASS.md) · [Map checklist](series/inheritance/MAP-CHECKS.md) · [Local sources](series/inheritance/SOURCES.md)
 
+[New site studies](series/inheritance/SITE-PLANS.md) · [Second browser comparison](docs/settlement-comparison.md)
+
 ## Compare the illustrated map to the atlas
 
 The saved *Eragon* overview has a recognizable coast and a clear interior desert. Compared with the supplied color map, the forest reads as a soft strip, valleys between the Beors lose contrast and identical dots flatten the settlement hierarchy. The small southwestern islands compete with the interface. Use the [author’s chart](https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf) and the local panels for positions. Check the full footprint of the northern woods, especially the eastern arc, gaps and isolated stands. Give the western coastal range and the much higher mountain system in the southeast different ridge profiles. Preserve the open desert between them. Verify lakes, island order, tributaries and river mouths through the panel join.

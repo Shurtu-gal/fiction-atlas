@@ -2,10 +2,10 @@
 
 Build a private, source-backed reading atlas in `/Users/aspadhy/personal/fiction-atlas`. Follow the [goal index](GOAL.md), [roadmap](ROADMAP.md), [shared engine plan](docs/superpowers/plans/2026-12-24-shared-engine.md) and [first-pass requirements](FIRST-PASS.md). Preserve the functioning reader, saves, spoiler boundaries, original editions and in-progress work. Keep one canvas with direct map navigation. Preserve the [engine](GOAL-2.md), [art foundations](GOAL-2B.md), [Malazan inventory](GOAL-3.md) and [three opening trials](GOAL-4.md).
 
-## Next on resume
+## Current work
 
-1. Read the [partial handoff](docs/goal7-verification.md). Review the working tree and preserve the unfinished city-plan changes. Verify the plan and fallback as part of the first joint batch.
-2. Reopen [Inheritance](GOAL-5.md) and [Middle-earth](GOAL-6.md) alongside [Ice and Fire](GOAL-7.md). Give each series a parallel source review and a visible improvement in the first implementation batch. Bring back one tested approach from each before polishing any single city further. Work across contrasting regions in each round. Use the three settlement briefs and plate checklists, including omitted features and destinations classified as regions.
+1. Read the [first comparison](docs/first-pass-comparison.md) and the [additional site studies](docs/settlement-comparison.md) for the completed work and the limits of the evidence.
+2. Keep [Inheritance](GOAL-5.md), [Middle-earth](GOAL-6.md) and [Ice and Fire](GOAL-7.md) open together. All eighteen focal settings have a first illustrated approach. Continue across the remaining settlement and regional records. Review each series in parallel and integrate in small, verified changes.
 3. Check every printed sheet against the atlas. Use local editions, author maps and passages to support each geographic relationship, first safe checkpoint and certainty. Consult wikis and artist studies as leads. Make supported settings recognizable now with inexpensive terrain, silhouettes and landmarks. Confirm these at overview, region and approach at both reading widths. Record a separate source and visual verdict for each series. All three must pass before Goal 8.
 4. Continue to [story and history](GOAL-8.md), [full geography beginning with Seven Cities](GOAL-8B.md), [performance and reader validation](GOAL-9.md) and [artwork across all worlds](GOAL-9B.md). Reserve Stormlight for the last import and realm exercise. Respect [independent spaces](docs/map-spaces.md) and [story time versus reading progress](docs/reading-and-time.md).
 

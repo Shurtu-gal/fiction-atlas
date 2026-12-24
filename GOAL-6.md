@@ -6,6 +6,8 @@ Make the three volumes legible by their roads, crossings, changing countryside a
 
 **Internal design notes below include later geography.** [Settlement review and passages](series/middle-earth/FIRST-PASS.md) · [Map checklist](series/middle-earth/MAP-CHECKS.md) · [Local sources](series/middle-earth/SOURCES.md)
 
+[New site studies](series/middle-earth/SITE-PLANS.md) · [Second browser comparison](docs/settlement-comparison.md)
+
 ## Compare the sheets to the atlas
 
 The saved overview establishes the long ranges, but the reader cannot follow the standing roads. Saved village and capital approaches share generic houses. Inspect the Shire detail, three sets of West maps and four quadrants, and the larger contour sheet against their individual release points. Check the road east through the settlements and crossings, the lake towns, forest edges, passes, Gap, wetlands, Anduin branches and mouths. Draw supported stretches of standing roads separately from dotted story travel. Indicate where the source ends.

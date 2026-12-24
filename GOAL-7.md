@@ -6,6 +6,8 @@ Make both shores of the Narrow Sea usable across all five numbered novels. The r
 
 **Internal design notes below include later geography.** [Settlement review and passages](series/asoiaf/FIRST-PASS.md) · [Map checklist](series/asoiaf/MAP-CHECKS.md) · [Local sources](series/asoiaf/SOURCES.md)
 
+[New site studies](series/asoiaf/SITE-PLANS.md) · [Second browser comparison](docs/settlement-comparison.md)
+
 ## Compare the sheets to the atlas
 
 The saved overview draws a long, straight edge across the eastern landmass. Check that outline against the limits of the Free Cities and Valyria sheets. Use an open, fading survey edge wherever the coast is unknown. Verify the North and South join across the Neck, roads and river forks, the Wall approaches, island channels, the two eastern sheets and southern fragments. Check early eastern labels individually. Keep ordinary physical terrain available while withholding later discoveries, names, plans and political conditions until supported.

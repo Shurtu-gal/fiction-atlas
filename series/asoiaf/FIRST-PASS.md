@@ -2,7 +2,7 @@
 
 [Goal 7](../../GOAL-7.md) · [Map checklist](MAP-CHECKS.md) · [Shared review criteria](../../FIRST-PASS.md)
 
-**Internal planning · Spoilers through book 5.** Implementation is paused. This brief records evidence and acceptance criteria for a future pass.
+**Internal planning · Spoilers through book 5.** See the [implemented approaches and passage notes](SITE-PLANS.md) and [visual review](../../docs/settlement-comparison.md). The wider geographic checks remain open.
 
 ## What the saved views show
 

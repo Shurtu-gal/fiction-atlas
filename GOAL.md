@@ -2,7 +2,7 @@
 
 [Overarching goal](OVERARCHING-GOAL.md) · [Roadmap and credit limits](ROADMAP.md) · [What a first atlas must show](FIRST-PASS.md) · [Original Malazan brief](GOAL-ORIGINAL.md)
 
-**In progress** — Goals 5, 6 and 7 share a [first comparison](docs/first-pass-comparison.md). Four approaches now have matched captures, and the revised source registers track the next corrections. All three reviews remain open under the original credit allocation.
+**In progress** — Goals 5, 6 and 7 share a [first comparison](docs/first-pass-comparison.md). The [second comparison](docs/settlement-comparison.md) adds fourteen places. All eighteen focal places have an illustrated approach at a supported checkpoint. All three reviews remain open under the original credit allocation.
 
 | Goal | Current scope | Evidence or next review |
 | --- | --- | --- |
