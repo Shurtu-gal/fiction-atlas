@@ -607,7 +607,7 @@ function openCard(kind:string, name:string) {
 function showName(f:MapName) {
   if (!snapshot?.names?.includes(f)) return;
   atlas.focusName(f);
-  openCard(nameKind[f.kind],f.name);
+  openCard([nameKind[f.kind], f.region].filter(Boolean).join(' · '),f.name);
   detail.append(node('p','reference-text',f.note),node('p','location-note','Approximate placement · '+(f.city ? 'City plan' : 'Regional map')));
   const source = f.maps.map(m=>reading?.plates[m-1]?.reference).join(' · ');
   const ref = node('div','reference');

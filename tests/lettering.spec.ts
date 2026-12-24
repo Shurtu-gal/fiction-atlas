@@ -69,7 +69,14 @@ test('homonyms open the selected book’s reference first and aliases use its pl
     await expect(match).toContainText(region);
     await match.click();
     await expect(page.locator('#details')).toContainText(region);
-    await expect(page.locator('#map')).toHaveAttribute('data-view','world');
+    if (term==='The Reach') {
+      await expect(page.locator('#map-title')).toHaveText(term);
+      await expect(page.locator('#details')).toContainText('Approximate placement');
+      await page.locator('#overview').click();
+    } else {
+      await expect(page.locator('#map')).toHaveAttribute('data-view','world');
+      await expect(page.locator('#details')).toContainText(/unresolved|exact location|position/i);
+    }
   }
   await search.fill('Cawn Sea');
   await page.locator('#entries').getByText('Cawn Sea',{exact:true}).click();
