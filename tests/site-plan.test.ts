@@ -50,14 +50,14 @@ test('site discoveries, condition changes and edition citations follow all 696 s
         assert.equal(view.section,source.section);
         assert.equal(view.note,source.note);
         assert.deepEqual(view.site,source.site);
-        assert.match(view.source,/Scene \d+ · ¶ \d+/);
+        assert.match(view.source,/Scenes? \d+(?:–\d+)? · ¶ \d+/);
         assert(clearPlaces(reading).has(view.place),step);
       }
       steps++;
     }
   }
   assert.equal(steps,696);
-  assert(total>=13);
+  assert(total>=16);
 });
 
 test('authored islets interrupt a channel without filling the passage between them',()=>{
@@ -69,7 +69,7 @@ test('authored islets interrupt a channel without filling the passage between th
   assert(terrain.bank(x,z)<0);
 });
 
-test('the same thirteen sheets generate stable, finite silhouettes within the draw budget',()=>{
+test('the same local sheets generate stable, finite silhouettes within the draw budget',()=>{
   for(const id of worlds)for(const a of load(id).approaches??[]){
     if(!a.site)continue;
     const site=a.site;
@@ -127,4 +127,31 @@ test('the valley, its buildings and a later volume’s changed terrain use the a
   assert(ring.site!.water?.length);
   assert(ring.site!.pieces.some(([kind])=>kind==='ruin'));
   assert.match(ring.source,/Scene 10 · ¶ 113–117/);
+});
+
+test('terraces accumulate on land and a projecting shelf has a separate occupied deck',()=>{
+  const plan=load('inheritance').approaches!.find(a=>a.place==='uru-baen')!.site!;
+  const [,under,thickness,deck]=plan.shelves![0];
+  assert(deck?.pieces.length);
+  assert(validSitePlan(plan));
+  const bad=structuredClone(plan);
+  bad.shelves![0][3]!.paths[0][0]='bridge';
+  assert(!validSitePlan(bad));
+  const terrain=siteRelief(plan,()=>50,6.25,'#224466');
+  const scene=buildSite(plan,terrain.bank,terrain.level);
+  const slab=new THREE.Box3().setFromObject(scene.getObjectByName('Rock ledge')!);
+  assert.equal(slab.min.y,under);
+  assert.equal(slab.max.y,under+thickness);
+  const top=scene.children.find(o=>o.name==='Chapter approach');
+  assert(top && new THREE.Box3().setFromObject(top).max.y>slab.max.y);
+  const citadel=plan.pieces.filter(([kind])=>kind==='keep');
+  assert(citadel.length);
+  for(const [,x,z,,,h] of citadel)assert(terrain.level(x,z)+h<under);
+
+  const city=load('middle-earth').approaches!.find(a=>a.place==='minas-tirith')!.site!;
+  assert.equal(city.terraces?.length,6);
+  const profile=siteRelief({...city,hills:[],pieces:[]},()=>10,3,'#123456');
+  const flooded=siteRelief(city,()=>-1,3,'#123456');
+  assert(profile.level(47,45)>profile.level(82,45)+18);
+  assert(flooded.level(47,45)<0);
 });
