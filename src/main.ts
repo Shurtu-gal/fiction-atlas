@@ -142,8 +142,8 @@ plans.addEventListener('click',()=>{
   searchStatus.hidden=true;
   for(const id of profile.cityPlans){
     const location=snapshot.panels.find(p=>p.id===id);
-    if(location?.geography?.kind!=='city') continue;
-    addSearchRow(location.name, location.geography.note,'place',()=>visitPlan(id));
+    if(!location || (!location.plan && location.geography?.kind!=='city')) continue;
+    addSearchRow(location.name, location.plan?.note ?? location.geography?.note ?? '','place',()=>visitPlan(id));
   }
   list.scrollTop=0;
 });
@@ -348,9 +348,7 @@ function updateCaption() {
   } else {
     mapView.textContent = view === 'region' ? 'Regional view' : view === 'inset' ? 'Local inset' : 'Terrain view';
     mapTitle.textContent = panel.name;
-    mapNote.textContent = panel.id === 'letheras' && view === 'terrain'
-      ? 'Docks and canals on the north bank, South Tiers and Peaks across the river. Streets and buildings are illustrative.'
-      : panel.schematicTown ? (panel.geography?.note ?? '') + ' Illustrative city layout.'
+    mapNote.textContent = panel.schematicTown ? (panel.geography?.note ?? '') + ' Illustrative city layout.'
       : !panel.terrain.length ? panel.geography?.note ?? 'Regional map · schematic scale' : panel.anchor?.certainty === 'approximate'
       ? 'Approximate world position · schematic relief'
       : panel.anchor ? 'Schematic relief' : 'World position unresolved · schematic relief';
@@ -363,6 +361,10 @@ function updateCaption() {
     if (panel.geography?.kind === 'city' && !panel.schematicTown) {
       mapNote.textContent = panel.id === 'genabaris' ? 'West coast of Genabackis · Illustrative harbour and streets'
         : (panel.geography.note + ' Illustrative city layout.');
+    }
+    if (panel.plan && (view==='terrain' || view==='inset')) {
+      mapNote.textContent=panel.plan.note;
+      readingNote.textContent=panel.plan.source;
     }
     if (panel.anchor && ['headland','avenue','approach'].includes(panel.profile ?? '')) mapNote.textContent=panel.anchor.evidence;
     if (panel.anchor && panel.relief?.source?.volume && view==='terrain') {
@@ -604,7 +606,7 @@ function addPrintedRow(f:PrintedName) {
 function addAreaRow(area: Panel) {
   const type = area.geography?.kind;
   const title = type ? type[0].toUpperCase() + type.slice(1) : area.anchor ? 'Map area' : 'Local inset';
-  const note = (!area.geography && area.hasStory ? 'Chapter location' : mentionAt(area.id)) ?? (charted.has(area.id) && reading?.plates.some(p => p.places.includes(area.id))
+  const note = area.plan?.source ?? (!area.geography && area.hasStory ? 'Chapter location' : mentionAt(area.id)) ?? (charted.has(area.id) && reading?.plates.some(p => p.places.includes(area.id))
     ? 'On the opening map' : undefined);
   addSearchRow(area.name, note ? title + ' · ' + note : title, 'place', () => {
     hideDetails();

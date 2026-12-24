@@ -16,6 +16,7 @@ import { dressCity } from '../../../assets/architecture/city-surfaces.ts';
 import { buildCityArt, hasIllustratedFootprint } from './city-art.ts';
 import { apronWeight, sampleElevation } from '../../../engine/terrain/relief-grid.ts';
 import { blackdogBounds, blackdogCanopyAt, lakeOutline, woodlandBeltAt, woodlandStandAt } from './world-art.ts';
+import { kharkanasHeight } from './kharkanas-art.ts';
 import { wardHeight } from '../letheras-plan.ts';
 import { bindGroundMaterial, pathMargins } from '../../../engine/terrain/ground.ts';
 import type { GroundDetail } from '../../../engine/terrain/ground.ts';
@@ -683,6 +684,7 @@ export function buildRegionalTerrain(
     return (southRidge*3.25+eastRidge*7.5)*(.63+.37*ribs)*THREE.MathUtils.smoothstep(edgeDistance(x,z),1,13);
   };
   const height = (x: number, z: number, bank = basinDistance(x, z), river = riverDistance(x,z)) => {
+    if(inset && panel.id==='kharkanas') return kharkanasHeight(x,z);
     const parent = base(x, z);
     const shore = bank < 0 ? 1.1 * (1 - Math.exp(bank * 1.4)) : Math.max(-2.7, -bank * 1.34);
     const registered = THREE.MathUtils.lerp(parent, shore, basinBlend(bank));
@@ -709,6 +711,10 @@ export function buildRegionalTerrain(
         const town = THREE.MathUtils.smoothstep(Math.min(x+27,147-x,z+12,104-z),0,20);
         const level = town ? THREE.MathUtils.lerp(outskirts,wardHeight(x,z),town) : outskirts;
         return THREE.MathUtils.lerp(parent,level,local);
+      }
+      if(panel.id==='coral' && panel.plan?.edition==='later' && rise>0){
+        const ridge=Math.exp(-(((z-16+1.5*Math.sin(x*.27))/4)**2+((x-32)/22)**4));
+        return THREE.MathUtils.lerp(parent, rise+ridge*2.2*THREE.MathUtils.smoothstep(rise,0,.6),local);
       }
       return THREE.MathUtils.lerp(parent, rise, local);
     }
@@ -785,7 +791,7 @@ export function buildRegionalTerrain(
   const uv = geometry.getAttribute('uv');
   const detailedPositions = new Float32Array(position.count * 3);
   const pigments = new Float32Array(position.count * 4);
-  const masks = (panel.geography?.kind === 'city' || panel.id === 'darujhistan' || port) ? new Float32Array(position.count * 4) : undefined;
+  const masks = (panel.schematicTown || panel.geography?.kind === 'city' || panel.id === 'darujhistan' || port) ? new Float32Array(position.count * 4) : undefined;
   const color = new THREE.Color();
 
   for (let i = 0; i < position.count; i++) {
@@ -905,8 +911,8 @@ export function buildRegionalTerrain(
   const surface = new THREE.Mesh(geometry, nearMaterial(texture, pigment, datum));
   surface.receiveShadow = true;
   const details = buildStructures(panel, height, redraw);
-  if (panel.geography?.kind === 'city' && !panel.relief?.details && panel.id !== 'darujhistan') {
-    details.add(dressCity(buildCityArt(panel.id, height, panel.terrain,true), redraw));
+  if ((panel.schematicTown || panel.geography?.kind === 'city') && !panel.relief?.details && panel.id !== 'darujhistan') {
+    details.add(dressCity(buildCityArt(panel.id, height, panel.terrain,true,panel.plan?.edition), redraw));
   }
   // The apron overlaps the chart by a narrow band. Its recessed rim prevents
   // a grazing-angle gap or coplanar fragments along the depth boundary.

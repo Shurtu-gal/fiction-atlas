@@ -41,6 +41,7 @@ export interface SceneProfile {
   assets: readonly string[];
   principal: ReadonlySet<string>;
   cityPlans?: ReadonlySet<string>;
+  preparePlans?(panels: readonly MapPanel[], volume:string, checkpoint:string):readonly MapPanel[];
   framing: Readonly<Record<string,Framing>>;
   waterfront?: { city:string; anchor:Point; scale:number; hill:string; relief:Point };
   alternateLabels?: Readonly<Record<string,string>>;

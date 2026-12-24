@@ -68,6 +68,7 @@ export function mountAtlas(root:HTMLElement, pack:SeriesPack, scene:SceneProfile
           || !loaded.reading.scenes.every(s=>loaded.panels.some(p=>p.id===s.place))) throw new Error('Invalid snapshot');
         const reading=loaded.reading;
         const snapshot=composeMap(geography,land,loaded);
+        if (scene.preparePlans) snapshot.panels=scene.preparePlans(snapshot.panels,volumeId,id);
         snapshot.names=reading.names;
         const charted=clearPlaces(reading);
         const discovery={charted,prior:reading.priorDiscovery,mentioned:new Set(reading.mentions.map(m=>m.place))};

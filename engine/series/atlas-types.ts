@@ -158,6 +158,7 @@ export interface MapPanel extends PhysicalSheet {
   hasStory?: boolean;
   charted?: boolean;
   schematicTown?: boolean;
+  plan?: { note: string; source: string; edition?: string };
 }
 export interface MapSnapshot extends Omit<Snapshot, 'panels'> {
   panels: readonly MapPanel[];

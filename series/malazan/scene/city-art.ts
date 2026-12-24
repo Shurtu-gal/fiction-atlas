@@ -7,6 +7,9 @@ import * as THREE from 'three';
 import type { Point, Terrain } from '../../../engine/series/atlas-types.ts';
 import { citySites } from '../city-sites.ts';
 import { sitePlan } from '../../../engine/terrain/site-plan.ts';
+import { buildKharkanas } from './kharkanas-art.ts';
+import { buildLiHeng } from './li-heng-art.ts';
+import { buildCoral } from './coral-art.ts';
 import { buildLetheras, buildCentralLetheras } from './letheras-art.ts';
 
 type Vertex = readonly [x: number, y: number, z: number];
@@ -180,7 +183,7 @@ function mesh(batch: Batch, name: string, shadow: boolean, blend = false) {
   return object;
 }
 
-export function buildCityArt(id: string, height: Elevation, reserved: readonly Terrain[], closePlan = false): THREE.Group {
+export function buildCityArt(id: string, height: Elevation, reserved: readonly Terrain[], closePlan = false, edition?:string): THREE.Group {
   const group = new THREE.Group();
   group.name = 'Illustrative city';
   const random = randomFor(id);
@@ -1090,11 +1093,11 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
       if ([end, (end+edge)/2,edge-.45].some(d => path(d).some(pt => ground(pt) >= .03))) continue;
       const corners = [...path(end), ...path(start).reverse()];
       const deck = Math.max(.33, ground(project(x,start))+.055);
-      box(quay,corners.map(p => vertex(p,-.31)),corners.map(p => vertex(p,deck)),timber);
+      box(quay,corners.map(p => vertex(p,-.31)),corners.map(p => vertex(p,deck)),timber,surface.timber);
       for (const z of [end+.16, edge-1.4, start-.34]) {
         for (const p of path(z)) {
           const post = [0,1,2,3].map(i => [p[0]+(i===0||i===3?-.13:.13),p[1]+(i<2?-.13:.13)] as Point);
-          box(quay,post.map(s => vertex(s,-.15)),post.map(s => vertex(s,deck+.31)),shadow);
+          box(quay,post.map(s => vertex(s,-.15)),post.map(s => vertex(s,deck+.31)),shadow,surface.timber);
         }
       }
     }
@@ -1232,12 +1235,16 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
     }
     group.add(mesh(stonework,'River crossings, central quays and southern wall',true));
   }
-  if (id==='capustan') capustan();
+  const placeHouse:Parameters<typeof buildLetheras>[1]=(lot,roof,project,wallHeight,paints)=>
+    house(lot,roof,project,undefined,wallHeight,paints);
+  if(closePlan && id==='kharkanas') group.add(buildKharkanas(height,placeHouse));
+  else if(closePlan && id==='li-heng') group.add(buildLiHeng(height,placeHouse));
+  else if(closePlan && id==='coral') group.add(buildCoral(height,placeHouse,edition==='later'));
+  else if (id==='capustan') capustan();
   else if (paleFootprint) walledTown(paleFootprint);
   else if (portSite) port(portSite);
   else {
-    const riverCity = id === 'letheras' && (closePlan ? buildCentralLetheras : buildLetheras)(height,
-      (lot, roof, project, wallHeight, paints) => house(lot, roof, project, undefined, wallHeight, paints));
+    const riverCity = id === 'letheras' && (closePlan ? buildCentralLetheras : buildLetheras)(height,placeHouse);
     if (riverCity) group.add(riverCity);
     else {
       neighborhoods();

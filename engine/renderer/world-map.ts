@@ -340,7 +340,7 @@ export class WorldMap {
   focusCityPlan(id: string) {
     if (!this.profile.cityPlans?.has(id)) return;
     const panel = this.snapshot?.panels.find(candidate => candidate.id === id);
-    if (!panel || panel.geography?.kind !== 'city' || !hasTerrain(panel)) return;
+    if (!panel || (!panel.plan && panel.geography?.kind !== 'city') || !hasTerrain(panel)) return;
     this.selection = '';
     this.openTerrain(panel);
   }
@@ -656,7 +656,7 @@ export class WorldMap {
     if (panel.relief) this.viewport.dataset.relief = 'authored';
     if (panel.sightline) this.viewport.dataset.sightline = panel.id;
     if (panel.schematicTown) this.viewport.dataset.town = panel.id;
-    if (panel.geography?.kind === 'city') {
+    if (panel.geography?.kind === 'city' || panel.plan) {
       let vertices = 0;
       surface.details.traverse((mesh) => {
         if (mesh instanceof THREE.Mesh && mesh.castShadow) vertices += mesh.geometry.getAttribute('position').count;

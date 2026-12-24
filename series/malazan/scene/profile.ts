@@ -1,4 +1,5 @@
 import type { SceneProfile } from '../../../engine/series/scene.ts';
+import { preparePlans } from './city-plans.ts';
 import { malazan } from '../series.ts';
 import { createWorldArt } from './world-art.ts';
 import { daruScale, daruWharf, gadrobiRelief, daruRoadHeight } from './daru-art.ts';
@@ -9,7 +10,8 @@ export const profile: SceneProfile = {
   id:malazan.id, bounds:malazan.bounds, assets:malazan.requires, sheetSize:[sceneWidth,sceneDepth],
   principal:new Set(['malaz-city','itko-kan','unta','darujhistan','genabaris','pale','letheras','aren',
     'capustan','kolanse-city','ehrlitan','yghatan']),
-  cityPlans:new Set(['darujhistan','genabaris','capustan','letheras','malaz-city','pale','unta']),
+  cityPlans:new Set(['darujhistan','genabaris','capustan','letheras','malaz-city','pale','unta','li-heng','coral','kharkanas']),
+  preparePlans,
   waterfront:{city:'darujhistan',anchor:daruWharf,scale:daruScale,hill:'gadrobi-hills',relief:gadrobiRelief},
   alternateLabels:{'owndos-sea':'lake-blued'},
   framing:{
@@ -19,6 +21,9 @@ export const profile: SceneProfile = {
     genabaris:{focus:[72,46],fit:.82},
     pale:{focus:[83,41],anchor:[95,38],fit:.76,scale:.108},
     capustan:{streets:true,scale:.098,focus:[60,24],fit:.62,pointFit:.47},
+    'li-heng':{streets:true,focus:[60,51],fit:.93},
+    coral:{streets:true,anchor:[76,53],scale:.085,focus:[76,43],fit:.78},
+    kharkanas:{streets:true,scale:1,fit:.98},
     letheras:{streets:true,fit:.97,pointFit:.64},
     darujhistan:{streets:true,scale:daruScale,anchor:daruWharf,localBounds:[20,16,115,74],
       crossings:{'two-ox-gate':[25.5,48],'maiten-bridge':[22.7,45.7]}},
