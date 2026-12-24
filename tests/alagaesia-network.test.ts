@@ -63,3 +63,13 @@ test('the open sea reaches Teirm’s quays without going inland to the river',()
     assert.ok(coast.distance(x+(38-60)*.16,z+(row-45)*.16)>0,'dry foot of quay');
   }
 });
+
+test('a continuous strait separates Nía from the eastern spur of Beirland',()=>{
+  for(let y=483;y<=500;y+=.1)
+    assert.ok(water.shoreDistance(126,y)>.75,'open channel at '+y);
+  for(const id of ['nia','beirland','eoam']){
+    const at=chart.source.geography.find(p=>p.id===id)!.at;
+    const coast=water.features.find(f=>f.id===(id==='nia'?'nia':'beirland')+'-coast')!;
+    assert.ok(coast.distance(...at)>0,id);
+  }
+});
