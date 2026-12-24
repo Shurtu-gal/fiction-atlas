@@ -68,3 +68,9 @@ The two country indexes from the original survey and the five fresh island check
 2. Follow each of the outstanding water and road transitions listed above in motion and inspect them at native resolution. Give each regional sheet a named set of independent control points, a measured or qualitative error and a disposition for every missing feature.
 3. Complete per-place visual research, especially for places with little published plan detail. Check silhouettes without labels and materials, then retest the actual reading boundary. Escalate an unresolved source conflict to a specialist reviewer. Leave an unsupported layout illustrative.
 4. Record a separate acceptance decision for each world. Only then start Goal 8. Keep the following geographic review, including all Malazan sheets, the performance and first-time reader study, and the final artwork and transfer exercise in order.
+
+### Matched result
+
+[Open the private comparison](../.review/latest.html) only when ready for later-book locations. Both widths passed for 95 settlement records plus three world views, for 196 before-and-after pairs and 190 current regional views. The gallery starts behind a warning. Its test checked switching widths, opening the regional link control and decoding the comparison images. The earlier [country and close-up comparison](../.review/joint.html) remains available on the original machine.
+
+I inspected all three final split-window contact sheets. The falls are distinct and the landing foam now lies against the water. Some steep foundations, repeated square keeps, angular mountain clusters and hard transitions from a broad local waterway to a thin regional line remain visible. Include the short water joins near Bywater, the outer harbour at Teirm and the abrupt boundary at Lorath in the next native-resolution review. These findings keep the artistic review open even where the camera tests passed.
