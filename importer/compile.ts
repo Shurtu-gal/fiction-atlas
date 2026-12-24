@@ -52,6 +52,10 @@ export function compileReview(review:Review) {
       attribution(area.plate);
       assert.ok(['forest','desert','marsh','tundra','steppe'].includes(area.kind) && area.points.length>=3,'Invalid cover · '+area.id);
       area.points.forEach(checkPoint);
+      for(const ring of area.holes??[]){
+        assert.ok(ring.length>=3,'Invalid opening · '+area.id);
+        ring.forEach(checkPoint);
+      }
     }
   }
   if(review.overview){
@@ -84,7 +88,7 @@ export function compileReview(review:Review) {
     ...(strokes?{strokes}:{}),
     ...(survey?{survey}:{}),
     ...(review.overview?{overview:review.overview}:{}),
-    ...(review.cover?{cover:review.cover.map(({kind,points})=>({kind,points}))}:{}),
+    ...(review.cover?{cover:review.cover.map(({kind,points,holes})=>({kind,points,...(holes?{holes}:{})}))}:{}),
     source:{
       schemaVersion:1,assetCatalogVersion:1,id:review.id,title:review.label??review.title,subtitle:'Fiction Atlas',
       bounds:[0,0,1000,600],landscapeUrl:'landscapes/'+review.id+'.json',

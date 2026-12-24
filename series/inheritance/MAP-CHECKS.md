@@ -10,6 +10,14 @@ Read the observations below as the initial comparison. The current register refl
 
 The [paired survey](../../docs/settlement-survey.md) adds the first checkpoint at both widths for Eoam, Hedarth and Surda. Continue checking the small lake mouths, offshore fragments and forest pockets flagged below. The new symbol changes the count of towns by one.
 
+## Follow-up on the western Ardwen clearing and Sharktooth
+
+The opening *Eragon* plates and the higher-resolution *Brisingr* reprints agree on the internal clearing west of Ardwen, the isolated peak west of Nädindel and the short uplands west of Kirtan. The clearing and low relief controls are now in the eastern data. The corresponding western plates agree on Sharktooth’s taper at the north end and fuller southeast shoulder. The revised coast keeps the channel open between it and the mainland. All seven cached images still match their library EPUB members byte for byte. [Forest registration](FOREST-CHECK.md)
+
+At Ceris the large roof in the prior approach read as a fourth hut. The higher roofed platform and a clearer approach from the river side make the watch oak’s trunk visible alongside the three separate huts. The approach follows the same chapter gate. Check the new framing with labels on and off at both widths. [Ceris’s passage and approach](SITE-PLANS.md#ceris)
+
+The northern shoreline fragments require better separation from the printed lettering and adjacent coastline before tracing. The small marks east of Tüdosten are still ambiguous between trees and relief. Keep Tarnag’s prose-based local basin while the regional tributary and Farthen Dûr rim undergo a separate registration pass.
+
 ## Printed sheets
 
 Counts use the primary plate field on places, water, ridges and ground cover. Zero means the records point elsewhere. I opened all seven cached EPUB maps and compared them with the saved [1280 overview](../../.review/towns-after/inheritance/1280-world.png), [680 overview](../../.review/towns-after/inheritance/680-world.png) and [settlement contact sheet](../../.review/towns-after/inheritance-1280.png). The [private plate inventory](../../.review/goal5/plates.md) identifies the EPUB members. The reprints corroborate the same geography. Only the *Inheritance* overview makes the panel join visible on a single sheet.
@@ -37,7 +45,7 @@ The opening pair uses a `767 × 497` joined frame with `x = 384` at the east-pan
 
 ## Features to inspect on the atlas
 
-The [settlement register](FIRST-PASS.md) accounts for 38 city records. The groups below cover the remaining 31 place records and all 53 terrain records. Each item uses its original ID within its layer. Split a group if some items pass and others need work. For a failed item record its ID, evidence, checkpoint, required change and retest. Reconcile new and retired IDs every time the review data changes.
+The [settlement register](FIRST-PASS.md) accounts for 38 city records. The groups below cover the remaining 31 place records and all 55 terrain records. Each item uses its original ID within its layer. Split a group if some items pass and others need work. For a failed item record its ID, evidence, checkpoint, required change and retest. Reconcile new and retired IDs every time the review data changes.
 
 ### Alagaësia · West · west
 
@@ -58,6 +66,6 @@ The [settlement register](FIRST-PASS.md) accounts for 38 city records. The group
 - [ ] **Places · lake** · `ardwen`, `rona`, `eldor`
 - [ ] **Water · lake** · `ardwen-shore`, `rona-shore`, `eldor-shore`, `beartooth-pool`
 - [ ] **Water · river** · `gaena-river`, `az-ragni-river`, `edda-river`, `beartooth-river`
-- [ ] **Relief** · `beor-west`, `beor-south`, `beor-north`, `beor-inner`, `beor-east`, `beor-far`, `desert-hills`, `farthen-shoulders`
+- [ ] **Relief** · `kirtan-wooded-uplands`, `peak-west-of-niadindel`, `beor-west`, `beor-south`, `beor-north`, `beor-inner`, `beor-east`, `beor-far`, `desert-hills`, `farthen-shoulders`
 - [ ] **Cover · forest** · `forest-north`, `forest-south-of-ardwen-large`, `forest-south-of-ardwen-small`, `forest-northeast-pocket-west`, `forest-northeast-pocket-east` · [forest controls](FOREST-CHECK.md)
 - [ ] **Cover · desert** · `hadarac`

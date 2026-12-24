@@ -40,7 +40,7 @@ The chart pin at `[340.29, 333.2]` sits south of the Ramr. The compiled Ramr ban
 
 *Eldest*, “Ceris” (`eldest` / `chapter-20` / scene 1), `content/Eldest_split_22.html`, ¶28, 44–52 and 76–80. Release at chapter completion. A narrow trail follows the Edda where it approaches the forest fringe. The party stops in a meadow between the river and trees, then enters the canopy to reach three small huts around a large oak. The roofed platform in its branches overlooks both the river and the forest. [SuperSummary’s “Ceris” recap](https://www.supersummary.com/eldest-christopher-paolini/chapters-11-23-summary/#:~:text=Chapter%2020%20Summary)
 
-The approach opens a strip of meadow on the river side of the woods. A narrow spur leads into the trees to the three huts and the oak. The chart pin projects to `[42, 45]` on the approach sheet and the existing Edda trace runs east of the oak. The two local openings, path alignment, hut roofs and platform construction are illustrative. [Paolini’s printable Alagaësia map](https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf)
+The approach opens a strip of meadow on the river side of the woods. A narrow spur leads into the trees to the three huts and the oak. The chart pin projects to `[42, 45]` on the approach sheet and the existing Edda trace runs east of the oak. The oak carries a raised timber deck and a warm-toned roof toward the river. Low trees near the trail and the larger opening between the huts keep the deck and supporting trunk legible from the south. The opening, path alignment, hut roofs, platform dimensions and construction are illustrative. [Paolini’s printable Alagaësia map](https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf)
 
 ## Sílthrim
 

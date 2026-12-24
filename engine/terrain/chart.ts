@@ -64,7 +64,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const water=compileWater(recipe.water.map(f=>({...f, anchor:f.anchor && toChart(f.anchor),
     geometry:f.geometry.type==='polygon' ? {type:'polygon',rings:f.geometry.rings.map(r=>r.map(toChart))} :
       {...f.geometry,points:f.geometry.points.map(toChart)}})));
-  const cover=recipe.cover?.length?compileCover(recipe.cover.map(area=>({...area,points:area.points.map(toChart)}))):undefined;
+  const cover=recipe.cover?.length?compileCover(recipe.cover.map(area=>({...area,points:area.points.map(toChart),holes:area.holes?.map(ring=>ring.map(toChart))}))):undefined;
   const [w,d]=[120,90];
   const mountain=recipe.mountain;
   const east=recipe.survey && compileSurvey(recipe.survey);
