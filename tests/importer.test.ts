@@ -64,7 +64,13 @@ test('route bends cross the Water west of Hobbiton without adding unverified sto
   const files=compileReview(review);
   const data=files.get('checkpoints/middle-earth/fellowship/chapter-3.json') as import('../engine/series/atlas-types.ts').Snapshot;
   const {path,stops}=data.entries.find(e=>e.id==='walk-to-green-hills')!.route!.regional!;
-  assert.ok(path.some(([x,y])=>x<120 && y>=96 && y<=110));
+  const water=review.water.find(w=>w.id==='the-water')!.points;
+  const village=review.places.find(p=>p.id==='hobbiton')!.at;
+  type Point=readonly [number,number];
+  const side=([x,y]:Point,[a,b]:Point,[c,d]:Point)=>(a-x)*(d-y)-(b-y)*(c-x);
+  const crosses=(a:Point,b:Point,c:Point,d:Point)=>side(a,b,c)*side(a,b,d)<0 && side(c,d,a)*side(c,d,b)<0;
+  assert.ok(path.slice(1).some((b,i)=>Math.max(path[i][0],b[0])<village[0]
+    && water.slice(1).some((d,j)=>crosses(path[i],b,water[j],d))));
   assert.deepEqual(stops.map(s=>s.index),[0,path.length-1]);
   review.events.find(e=>e.id==='walk-to-green-hills')!.via=[];
   assert.throws(()=>compileReview(review),/bends per leg/);

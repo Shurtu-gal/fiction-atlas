@@ -1,11 +1,21 @@
 {
   "version": 1,
-  "review": "c9c0ca676b87f8f30dfe73fe902383a49a748fb3fd647a8073a0947468b415ab",
+  "review": "3d5e1a39d9d700b2327b11b063c6a631a75ca0fc210ea635af8c1f3ce409662c",
   "editions": [
     {
       "volume": "fellowship",
       "title": "The Fellowship of the Ring",
       "digest": "4e09f1436f24f86e5775a9a1fef5529b4afc0371e42bc8e777767c3ba64f3238"
+    },
+    {
+      "volume": "two-towers",
+      "title": "The Two Towers",
+      "digest": "16f33154ff179f03b926111d14b90432f6648c0e56f929d2a594c4a1c71b6268"
+    },
+    {
+      "volume": "return-of-the-king",
+      "title": "The Return of the King",
+      "digest": "e3c837d9a0d3c4213ecb069674a8da9154aa08a9c39a1aad2db09ba3dd5c50d8"
     }
   ]
 }

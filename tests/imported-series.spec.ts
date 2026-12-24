@@ -31,7 +31,7 @@ for(const width of [1280,680])for(const [id,volume,town,step,route,earlier,befor
     await search.fill(town);
     await list.getByText(town,{exact:true}).first().click();
     await expect(page.locator('#map-title')).toHaveText(town);
-    await expect(page.locator('#reading-note')).toContainText('Opening map');
+    await expect(page.locator('#reading-note')).toContainText(id==='middle-earth'?'A Part of the Shire':'Opening map');
     await search.fill(town);
     await list.getByText(town,{exact:true}).first().click();
     await expect(map).toHaveAttribute('data-view','terrain');

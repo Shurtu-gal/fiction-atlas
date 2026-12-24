@@ -4,6 +4,11 @@ import type {Review} from '../importer/model.ts';
 
 type Check = [volume:string,place:string,section:string,event:string];
 const samples:Record<string,Check[]>={
+  'middle-earth':[
+    ['fellowship','Hobbiton','chapter-3','From Hobbiton into the Green Hills'],
+    ['two-towers','Isengard','book-3-chapter-8','Théoden’s ride'],
+    ['return-of-the-king','Minas Tirith','book-5-chapter-1','Minas Tirith'],
+  ],
   inheritance:[
     ['eragon','Carvahall','discovery','Eragon tracks a doe'],
     ['eldest','Farthen Dûr','chapter-4','Roran returns to the farm'],

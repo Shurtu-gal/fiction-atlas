@@ -2,35 +2,153 @@
   "id": "middle-earth",
   "title": "The Lord of the Rings",
   "label": "Middle-earth",
-  "space": "shire",
+  "space": "westlands",
   "era": "Third Age",
-  "calendar": "Shire-reckoning",
-  "palette": {"land": "#a7ad78", "sea": "#456d78", "mountain": "#8b775a", "roof": "#71503a"},
+  "calendar": "Shire-reckoning and Third Age",
+  "palette": {"land": "#a9b477", "sea": "#275466", "mountain": "#838378", "roof": "#5b7450"},
   "plates": [
-    {"id": "shire", "title": "A Part of the Shire", "file": "OEBPS/images/Art_P024.jpg"}
+    {"id": "shire", "title": "A Part of the Shire", "file": "OEBPS/images/Art_P024.jpg", "after": "prologue", "bounds": [236, 146, 289, 178]},
+    {"id": "west", "title": "The West of Middle-earth", "file": "OEBPS/images/Art_P535.jpg", "reference": true, "volume": "fellowship", "after": "book-2-chapter-10", "bounds": [0, 0, 1000, 600]},
+    {"id": "northwest", "title": "Eriador and the north", "file": "OEBPS/images/Art_P536.jpg", "reference": true, "volume": "fellowship", "also": ["hobbiton", "brandywine-bridge"], "after": "book-2-chapter-10", "bounds": [2.769, 0, 595.769, 338.511]},
+    {"id": "northeast", "title": "Rhovanion and Rhûn", "file": "OEBPS/images/Art_P537.jpg", "reference": true, "volume": "fellowship", "after": "book-2-chapter-10", "bounds": [386.769, 0, 986.769, 339.386]},
+    {"id": "southwest", "title": "Rohan and the western coast", "file": "OEBPS/images/Art_P538.jpg", "reference": true, "volume": "fellowship", "after": "book-2-chapter-10", "bounds": [2.154, 258.592, 596.154, 595.201]},
+    {"id": "southeast", "title": "Gondor and the east", "file": "OEBPS/images/Art_P539.jpg", "reference": true, "volume": "fellowship", "after": "book-2-chapter-10", "bounds": [398.154, 260.765, 989.154, 597.374]},
+    {"id": "west-2", "title": "The West of Middle-earth", "file": "OEBPS/images/Art_p453.jpg", "reference": true, "volume": "two-towers", "repeats": ["west"], "after": "book-4-chapter-10", "bounds": [0, 0, 1000, 600]},
+    {"id": "northwest-2", "title": "Eriador and the north", "file": "OEBPS/images/Art_p454.jpg", "reference": true, "volume": "two-towers", "repeats": ["northwest"], "also": ["hobbiton", "brandywine-bridge"], "after": "book-4-chapter-10", "bounds": [2.769, 0, 595.769, 338.511]},
+    {"id": "northeast-2", "title": "Rhovanion and Rhûn", "file": "OEBPS/images/Art_p455.jpg", "reference": true, "volume": "two-towers", "repeats": ["northeast"], "after": "book-4-chapter-10", "bounds": [386.769, 0, 986.769, 339.386]},
+    {"id": "southwest-2", "title": "Rohan and the western coast", "file": "OEBPS/images/Art_p456.jpg", "reference": true, "volume": "two-towers", "repeats": ["southwest"], "after": "book-4-chapter-10", "bounds": [2.154, 258.592, 596.154, 595.201]},
+    {"id": "southeast-2", "title": "Gondor and the east", "file": "OEBPS/images/Art_p457.jpg", "reference": true, "volume": "two-towers", "repeats": ["southeast"], "after": "book-4-chapter-10", "bounds": [398.154, 260.765, 989.154, 597.374]},
+    {"id": "gondor", "title": "Gondor, Rohan and Mordor", "file": "OEBPS/images/Art_Pxiv.jpg", "volume": "return-of-the-king", "also": ["minas-tirith", "anorien", "rohan", "pelargir", "ithilien", "dagorlad", "mordor", "udun", "anduin-mouth", "cair-andros", "osgiliath", "minas-morgul"], "bounds": [470, 325, 757, 539], "waters": ["anduin", "entwash"]},
+    {"id": "west-3", "title": "The West of Middle-earth", "file": "OEBPS/images/Art_P1571.jpg", "reference": true, "volume": "return-of-the-king", "repeats": ["west"], "after": "appendix-f", "bounds": [0, 0, 1000, 600]},
+    {"id": "northwest-3", "title": "Eriador and the north", "file": "OEBPS/images/Art_P1572.jpg", "reference": true, "volume": "return-of-the-king", "repeats": ["northwest"], "also": ["hobbiton", "brandywine-bridge"], "after": "appendix-f", "bounds": [2.769, 0, 595.769, 338.511]},
+    {"id": "northeast-3", "title": "Rhovanion and Rhûn", "file": "OEBPS/images/Art_P1573.jpg", "reference": true, "volume": "return-of-the-king", "repeats": ["northeast"], "after": "appendix-f", "bounds": [386.769, 0, 986.769, 339.386]},
+    {"id": "southwest-3", "title": "Rohan and the western coast", "file": "OEBPS/images/Art_P1574.jpg", "reference": true, "volume": "return-of-the-king", "repeats": ["southwest"], "after": "appendix-f", "bounds": [2.154, 258.592, 596.154, 595.201]},
+    {"id": "southeast-3", "title": "Gondor and the east", "file": "OEBPS/images/Art_P1575.jpg", "reference": true, "volume": "return-of-the-king", "repeats": ["southeast"], "after": "appendix-f", "bounds": [398.154, 260.765, 989.154, 597.374]}
   ],
   "places": [
-    {"id": "the-hill", "name": "The Hill", "kind": "region", "at": [133, 65], "note": "Low rise immediately north of Hobbiton.", "plate": "shire", "approximate": true},
-    {"id": "hobbiton", "name": "Hobbiton", "kind": "city", "at": [139, 103], "note": "Village on the Water, northwest of Bywater.", "plate": "shire", "approximate": true},
-    {"id": "bywater", "name": "Bywater", "kind": "city", "at": [200, 139], "note": "Village by Bywater Pool, north of the East Road.", "plate": "shire", "approximate": true},
-    {"id": "bywater-pool", "name": "Bywater Pool", "kind": "lake", "at": [208, 126], "note": "Bulge in the Water beside Bywater.", "plate": "shire", "approximate": true},
-    {"id": "green-hill-country", "name": "Green Hill Country", "kind": "region", "at": [331, 354], "note": "Hills south of the East Road, extending east toward Woody End.", "plate": "shire", "approximate": true},
-    {"id": "woody-end", "name": "Woody End", "kind": "region", "at": [629, 364], "note": "Wooded upland east of the Green Hill Country, above the western edge of the Marish.", "plate": "shire", "approximate": true},
-    {"id": "woodhall", "name": "Woodhall", "kind": "city", "at": [731, 307], "note": "Village on the northeast edge of Woody End.", "plate": "shire", "approximate": true},
-    {"id": "stock", "name": "Stock", "kind": "city", "at": [855, 244], "note": "Village west of the Brandywine and northwest of Bucklebury Ferry.", "plate": "shire", "approximate": true},
-    {"id": "the-marish", "name": "The Marish", "kind": "region", "at": [848, 324], "note": "Low country between the wooded hills and the Brandywine, south of Stock.", "plate": "shire", "approximate": true},
-    {"id": "bucklebury-ferry", "name": "Bucklebury Ferry", "kind": "region", "at": [909, 276], "note": "Crossing of the Brandywine southeast of Stock.", "plate": "shire", "approximate": true},
-    {"id": "buckland", "name": "Buckland", "kind": "region", "at": [943, 293], "note": "Narrow country east of the Brandywine and west of the Old Forest.", "plate": "shire", "approximate": true}
+    {"id": "the-hill", "name": "The Hill", "kind": "region", "at": [243.927, 160.912], "note": "Low rise immediately north of Hobbiton.", "plate": "shire", "approximate": true, "radius": 2.3},
+    {"id": "hobbiton", "name": "Hobbiton", "kind": "city", "at": [244.531, 162.203], "note": "Village on the Water, northwest of Bywater.", "plate": "shire", "approximate": true, "radius": 2.3},
+    {"id": "bywater", "name": "Bywater", "kind": "city", "at": [247.181, 162.786], "note": "Village by Bywater Pool, north of the East Road.", "plate": "shire", "approximate": true, "radius": 2.3},
+    {"id": "bywater-pool", "name": "Bywater Pool", "kind": "lake", "at": [247.352, 162.121], "note": "Bulge in the Water beside Bywater.", "plate": "shire", "approximate": true, "radius": 2.3},
+    {"id": "green-hill-country", "name": "Green Hill Country", "kind": "region", "at": [254.246, 167.872], "note": "Hills south of the East Road, extending east toward Woody End.", "plate": "shire", "approximate": true, "radius": 2.3},
+    {"id": "woody-end", "name": "Woody End", "kind": "region", "at": [265.542, 165.839], "note": "Wooded upland east of the Green Hill Country, above the western edge of the Marish.", "plate": "shire", "approximate": true, "radius": 2.3},
+    {"id": "woodhall", "name": "Woodhall", "kind": "city", "at": [268.806, 163.365], "note": "Village on the northeast edge of Woody End.", "plate": "shire", "approximate": true, "radius": 2.3},
+    {"id": "stock", "name": "Stock", "kind": "city", "at": [272.837, 160.543], "note": "Village west of the Brandywine and northwest of Bucklebury Ferry.", "plate": "shire", "approximate": true, "radius": 2.3},
+    {"id": "the-marish", "name": "The Marish", "kind": "region", "at": [273.371, 162.952], "note": "Low country between the wooded hills and the Brandywine, south of Stock.", "plate": "shire", "approximate": true, "radius": 2.3},
+    {"id": "bucklebury-ferry", "name": "Bucklebury Ferry", "kind": "region", "at": [275.185, 161.063], "note": "Crossing of the Brandywine southeast of Stock.", "plate": "shire", "approximate": true, "radius": 2.3},
+    {"id": "buckland", "name": "Buckland", "kind": "region", "at": [276.632, 161.298], "note": "Narrow country east of the Brandywine and west of the Old Forest.", "plate": "shire", "approximate": true, "radius": 2.3},
+    {"id": "eriador", "name": "Eriador", "kind": "region", "at": [313.846, 165.392], "plate": "west", "note": "West of the Misty Mountains.", "approximate": true, "radius": 13},
+    {"id": "misty-mountains", "name": "Misty Mountains", "kind": "region", "at": [486.154, 196.781], "plate": "west", "note": "Long north–south chain dividing the western lands from the Anduin valley.", "approximate": true, "radius": 13},
+    {"id": "gondor-region", "name": "Gondor", "kind": "region", "at": [504.615, 437.022], "plate": "west", "note": "Along the south side of the White Mountains.", "approximate": true, "radius": 13},
+    {"id": "rhovanion", "name": "Rhovanion", "kind": "region", "at": [656.923, 230.584], "plate": "west", "note": "East of the Anduin, around the great wood.", "approximate": true, "radius": 13},
+    {"id": "shire-region", "name": "The Shire", "kind": "region", "at": [252.742, 168.415], "plate": "northwest", "note": "West of the Brandywine and east of the Tower Hills.", "approximate": true, "radius": 13},
+    {"id": "brandywine-bridge", "name": "Brandywine Bridge", "kind": "region", "at": [270.988, 157.695], "plate": "northwest", "note": "The East Road crosses the river here, upstream of the ferry.", "approximate": true, "radius": 2},
+    {"id": "bree", "name": "Bree", "kind": "city", "at": [317.515, 164.127], "plate": "northwest", "note": "At the meeting of the East Road and the Greenway.", "approximate": true, "radius": 5},
+    {"id": "old-forest", "name": "Old Forest", "kind": "region", "at": [283.76, 164.842], "plate": "northwest", "note": "On the east side of Buckland, west of the downs.", "approximate": true, "radius": 13},
+    {"id": "barrow-downs", "name": "Barrow-downs", "kind": "region", "at": [305.655, 174.133], "plate": "northwest", "note": "Between the Old Forest and the Greenway.", "approximate": true, "radius": 13},
+    {"id": "weather-hills", "name": "Weather Hills", "kind": "region", "at": [358.569, 143.401], "plate": "northwest", "note": "A ridge north of the East Road.", "approximate": true, "radius": 13},
+    {"id": "weathertop", "name": "Weathertop", "kind": "region", "at": [367.692, 158.41], "plate": "northwest", "note": "At the southern end of the Weather Hills.", "approximate": true, "radius": 13},
+    {"id": "rivendell", "name": "Rivendell", "kind": "city", "at": [478.082, 152.692], "plate": "northwest", "note": "A sheltered valley on the western flank of the Misty Mountains.", "approximate": true, "radius": 5},
+    {"id": "last-bridge", "name": "Last Bridge", "kind": "region", "at": [417.869, 156.98], "plate": "northwest", "note": "Crossing of the Hoarwell on the road east from Bree.", "approximate": true, "radius": 13},
+    {"id": "ford-bruinen", "name": "Ford of Bruinen", "kind": "region", "at": [464.397, 162.698], "plate": "northwest", "note": "River crossing below the valley of Rivendell.", "approximate": true, "radius": 13},
+    {"id": "evendim", "name": "Lake Evendim", "kind": "lake", "at": [250.005, 117.672], "plate": "northwest", "note": "An upland lake north of the Shire.", "approximate": true, "radius": 13},
+    {"id": "fornost", "name": "Fornost", "kind": "city", "at": [306.568, 120.531], "plate": "northwest", "note": "South of the North Downs, above Bree.", "approximate": true, "radius": 5},
+    {"id": "mithlond", "name": "Grey Havens", "kind": "city", "at": [164.248, 145.545], "plate": "northwest", "note": "At the head of the Gulf of Lune.", "approximate": true, "radius": 5},
+    {"id": "gulf-of-lune", "name": "Gulf of Lune", "kind": "sea", "at": [119.545, 161.268], "plate": "northwest", "note": "An inlet funnelling inland toward the Grey Havens.", "approximate": true, "radius": 13},
+    {"id": "lindon", "name": "Lindon", "kind": "region", "at": [88.526, 117.672], "plate": "northwest", "note": "Coastal strip west of the Blue Mountains.", "approximate": true, "radius": 13},
+    {"id": "blue-mountains", "name": "Blue Mountains", "kind": "region", "at": [119.545, 103.379], "plate": "northwest", "note": "The Ered Luin run north and south on either side of the gulf.", "approximate": true, "radius": 13},
+    {"id": "tharbad", "name": "Tharbad", "kind": "region", "at": [351.271, 237.025], "plate": "northwest", "note": "At the river crossing on the old road.", "approximate": true, "radius": 13},
+    {"id": "sarn-ford", "name": "Sarn Ford", "kind": "region", "at": [289.234, 197.718], "plate": "northwest", "note": "The downstream crossing of the Brandywine.", "approximate": true, "radius": 13},
+    {"id": "moria", "name": "Moria", "kind": "region", "at": [472.608, 224.876], "plate": "northwest", "note": "Under the central Misty Mountains, west of Lórien.", "approximate": true, "radius": 13},
+    {"id": "lorien", "name": "Lórien", "kind": "region", "at": [513.662, 254.178], "plate": "northwest", "note": "West of the Anduin, south of the Gladden.", "approximate": true, "radius": 13},
+    {"id": "hollin", "name": "Hollin", "kind": "region", "at": [441.589, 200.576], "plate": "northwest", "note": "Between the Misty Mountains and the upper Greyflood.", "approximate": true, "radius": 13},
+    {"id": "angmar", "name": "Angmar", "kind": "region", "at": [440.677, 47.633], "plate": "northwest", "note": "North of the Ettenmoors.", "approximate": true, "radius": 13},
+    {"id": "mirkwood", "name": "Mirkwood", "kind": "region", "at": [625.846, 171.618], "plate": "northeast", "note": "East of the Anduin, extending toward the Brown Lands.", "approximate": true, "radius": 13},
+    {"id": "dol-guldur", "name": "Dol Guldur", "kind": "region", "at": [610.154, 249.717], "plate": "northeast", "note": "Hill in the southern arm of the wood.", "approximate": true, "radius": 13},
+    {"id": "erebor", "name": "Lonely Mountain", "kind": "region", "at": [668.308, 104.366], "plate": "northeast", "note": "East of the northern forest and north of the Long Lake.", "approximate": true, "radius": 13},
+    {"id": "long-lake", "name": "Long Lake", "kind": "lake", "at": [670.154, 124.614], "plate": "northeast", "note": "Below the Lonely Mountain on the Running River.", "approximate": true, "radius": 13},
+    {"id": "iron-hills", "name": "Iron Hills", "kind": "region", "at": [793.846, 112.321], "plate": "northeast", "note": "High ground northeast of the Running River.", "approximate": true, "radius": 13},
+    {"id": "sea-of-rhun", "name": "Sea of Rhûn", "kind": "lake", "at": [903.692, 258.395], "plate": "northeast", "note": "Inland water east of the forest, fed from the northwest.", "approximate": true, "radius": 13},
+    {"id": "grey-mountains", "name": "Grey Mountains", "kind": "region", "at": [612.0, 71.102], "plate": "northeast", "note": "North of Mirkwood.", "approximate": true, "radius": 13},
+    {"id": "carrock", "name": "Carrock", "kind": "region", "at": [544.615, 141.246], "plate": "northeast", "note": "A landmark on the upper Anduin.", "approximate": true, "radius": 13},
+    {"id": "brown-lands", "name": "Brown Lands", "kind": "region", "at": [641.538, 299.614], "plate": "northeast", "note": "South of Mirkwood.", "approximate": true, "radius": 13},
+    {"id": "gladden-fields", "name": "Gladden Fields", "kind": "region", "at": [529.846, 199.821], "plate": "northeast", "note": "West bank near the junction of the Gladden and Anduin.", "approximate": true, "radius": 13},
+    {"id": "fangorn", "name": "Fangorn Forest", "kind": "region", "at": [470.043, 297.567], "plate": "southwest", "note": "Woodland on the east side of the last Misty Mountain spurs.", "approximate": true, "radius": 13},
+    {"id": "rohan", "name": "Rohan", "kind": "region", "at": [495.631, 340.087], "plate": "southwest", "note": "Between the forest and the White Mountains.", "approximate": true, "radius": 13},
+    {"id": "isengard", "name": "Isengard", "kind": "region", "at": [432.575, 321.662], "plate": "southwest", "note": "Just above the upper Isen beneath the last northern peaks.", "approximate": true, "radius": 13},
+    {"id": "fords-of-isen", "name": "Fords of Isen", "kind": "region", "at": [432.575, 347.173], "plate": "southwest", "note": "Crossing on the road through the Gap of Rohan.", "approximate": true, "radius": 13},
+    {"id": "helms-deep", "name": "Helm’s Deep", "kind": "region", "at": [457.249, 367.015], "plate": "southwest", "note": "Mountain recess southeast of the fords.", "approximate": true, "radius": 13},
+    {"id": "edoras", "name": "Edoras", "kind": "city", "at": [484.665, 372.685], "plate": "southwest", "note": "At the edge of the plain below the White Mountains.", "approximate": true, "radius": 5},
+    {"id": "white-mountains", "name": "White Mountains", "kind": "region", "at": [438.058, 386.149], "plate": "southwest", "note": "The long divide between Rohan and the southern lands.", "approximate": true, "radius": 13},
+    {"id": "dunland", "name": "Dunland", "kind": "region", "at": [375.917, 303.237], "plate": "southwest", "note": "West of the southern end of the Misty Mountains.", "approximate": true, "radius": 13},
+    {"id": "anfalas", "name": "Anfalas", "kind": "region", "at": [398.763, 446.384], "plate": "southwest", "note": "The long shore south of the hills.", "approximate": true, "radius": 13},
+    {"id": "belfalas", "name": "Belfalas", "kind": "region", "at": [507.511, 475.439], "plate": "southwest", "note": "Peninsula west of the mouths of Anduin.", "approximate": true, "radius": 13},
+    {"id": "dol-amroth", "name": "Dol Amroth", "kind": "city", "at": [475.526, 470.478], "plate": "southwest", "note": "On the western shore of Belfalas.", "approximate": true, "radius": 5},
+    {"id": "anduin-mouth", "name": "Ethir Anduin", "kind": "channel", "at": [526.702, 528.588], "plate": "southwest", "note": "Many mouths of the Anduin opening toward the bay.", "approximate": true, "radius": 13},
+    {"id": "dead-marshes", "name": "Dead Marshes", "kind": "region", "at": [635.463, 367.062], "plate": "southeast", "note": "A broad wetland east of the Anduin.", "approximate": true, "radius": 13},
+    {"id": "dagorlad", "name": "Dagorlad", "kind": "region", "at": [674.56, 350.055], "plate": "southeast", "note": "Plain north of the mountain gate.", "approximate": true, "radius": 13},
+    {"id": "morannon", "name": "Morannon", "kind": "region", "at": [668.195, 369.188], "plate": "southeast", "note": "The northern entrance between the mountain ranges.", "approximate": true, "radius": 13},
+    {"id": "udun", "name": "Udûn", "kind": "region", "at": [680.925, 380.527], "plate": "southeast", "note": "Basin inside the northwest corner of the encircling ranges.", "approximate": true, "radius": 13},
+    {"id": "mordor", "name": "Mordor", "kind": "region", "at": [817.309, 446.431], "plate": "southeast", "note": "East of the mountains of shadow.", "approximate": true, "radius": 13},
+    {"id": "ephel-duath", "name": "Ephel Dúath", "kind": "region", "at": [670.014, 438.636], "plate": "southeast", "note": "Mountain barrier east of Ithilien.", "approximate": true, "radius": 13},
+    {"id": "ered-lithui", "name": "Ered Lithui", "kind": "region", "at": [846.405, 374.149], "plate": "southeast", "note": "Northern range along the edge of the Gorgoroth plateau.", "approximate": true, "radius": 13},
+    {"id": "orodruin", "name": "Orodruin", "kind": "region", "at": [707.292, 405.33], "plate": "southeast", "note": "Isolated summit in the northern part of the plateau.", "approximate": true, "radius": 13},
+    {"id": "barad-dur", "name": "Barad-dûr", "kind": "region", "at": [743.662, 401.078], "plate": "southeast", "note": "At a spur of the Ash Mountains.", "approximate": true, "radius": 13},
+    {"id": "nurnen", "name": "Sea of Núrnen", "kind": "lake", "at": [816.4, 482.573], "plate": "southeast", "note": "Inland basin in the south.", "approximate": true, "radius": 13},
+    {"id": "emyn-muil", "name": "Emyn Muil", "kind": "region", "at": [603.64, 348.637], "plate": "southeast", "note": "Broken hills around the falls of the Anduin.", "approximate": true, "radius": 13},
+    {"id": "rauros", "name": "Falls of Rauros", "kind": "region", "at": [589.092, 366.354], "plate": "southeast", "note": "Where the river leaves the hill country to enter the wetlands.", "approximate": true, "radius": 13},
+    {"id": "cair-andros", "name": "Cair Andros", "kind": "region", "at": [637.282, 406.038], "plate": "southeast", "note": "Island in the Anduin just north of the crossing.", "approximate": true, "radius": 13},
+    {"id": "anorien", "name": "Anórien", "kind": "region", "at": [571.817, 403.204], "plate": "southeast", "note": "Northern foothills of the White Mountains west of the Anduin.", "approximate": true, "radius": 13},
+    {"id": "minas-tirith", "name": "Minas Tirith", "kind": "city", "at": [632.735, 424.463], "plate": "southeast", "note": "At the eastern end of the White Mountains, west of the Anduin.", "approximate": true, "radius": 5},
+    {"id": "osgiliath", "name": "Osgiliath", "kind": "region", "at": [642.737, 421.629], "plate": "southeast", "note": "A river crossing on the east road from the city.", "approximate": true, "radius": 13},
+    {"id": "minas-morgul", "name": "Minas Morgul", "kind": "region", "at": [660.922, 423.755], "plate": "southeast", "note": "On the western slopes of the mountains of shadow.", "approximate": true, "radius": 13},
+    {"id": "ithilien", "name": "Ithilien", "kind": "region", "at": [647.283, 445.723], "plate": "southeast", "note": "Between the Anduin and the western slopes of Ephel Dúath.", "approximate": true, "radius": 13},
+    {"id": "pelargir", "name": "Pelargir", "kind": "city", "at": [590.002, 486.116], "plate": "southeast", "note": "Just north of the lower Anduin, above the delta.", "approximate": true, "radius": 5},
+    {"id": "lebennin", "name": "Lebennin", "kind": "region", "at": [580.909, 457.77], "plate": "southeast", "note": "Lowlands south of the White Mountains.", "approximate": true, "radius": 13},
+    {"id": "near-harad", "name": "Near Harad", "kind": "region", "at": [817.309, 580.367], "plate": "southeast", "note": "South of the Harnen and the southern mountains.", "approximate": true, "radius": 13},
+    {"id": "morannon-approach", "name": "Hollow near the Morannon", "kind": "region", "at": [654.557, 367.771], "plate": "southeast", "note": "The general area outside the Gate, near the northern spur. The hollow is unmarked.", "approximate": true, "radius": 4, "learned": {"volume": "two-towers", "section": "book-4-chapter-3", "paragraph": 1, "scene": 1}},
+    {"id": "approach-appendix", "name": "Hollow near the Morannon", "kind": "region", "at": [654.557, 367.771], "plate": "southeast", "note": "The general area outside the Gate, near the northern spur. The hollow is unmarked.", "approximate": true, "radius": 4, "learned": {"volume": "return-of-the-king", "section": "appendix-b", "paragraph": 14, "scene": 1}}
   ],
   "water": [
-    {"id": "the-water", "kind": "river", "points": [[0, 17], [15, 55], [48, 93], [74, 99], [135, 101], [158, 105], [187, 124], [208, 126], [259, 139], [299, 137], [354, 128], [400, 124], [453, 107]], "width": 2, "plate": "shire"},
-    {"id": "bywater-pool-water", "kind": "lake", "points": [[192, 120], [208, 118], [223, 124], [221, 133], [206, 135], [194, 128]], "plate": "shire"},
-    {"id": "stock-brook", "kind": "river", "points": [[651, 379], [678, 371], [722, 347], [760, 312], [796, 301], [834, 280], [865, 251]], "width": 1.5, "plate": "shire"},
-    {"id": "brandywine", "kind": "river", "points": [[792, 0], [808, 34], [823, 82], [834, 118], [857, 154], [872, 200], [891, 219], [905, 257], [920, 280], [928, 324], [931, 362], [941, 394], [949, 438], [966, 480], [994, 514], [1000, 528]], "width": 3, "plate": "shire"}
+    {"id": "westlands", "kind": "coast", "plate": "west", "points": [[0, 0], [201.538, 0], [193.846, 13.28], [235.385, 12.072], [253.846, 24.145], [301.538, 26.559], [315.385, 18.109], [300.0, 0], [1000, 0], [1000, 600], [503.077, 600], [535.385, 571.026], [529.231, 521.529], [523.077, 505.835], [536.923, 492.555], [555.385, 491.348], [533.846, 478.068], [507.692, 494.97], [492.308, 501.006], [466.154, 469.618], [472.308, 452.716], [418.462, 455.131], [364.615, 462.374], [333.846, 473.239], [329.231, 450.302], [318.462, 476.861], [264.615, 469.618], [223.077, 484.105], [230.769, 469.618], [270.769, 440.644], [278.462, 411.67], [260.0, 404.427], [280.0, 351.308], [258.462, 369.416], [260.0, 339.235], [269.231, 317.505], [247.692, 335.614], [229.231, 325.956], [224.615, 309.054], [209.231, 295.775], [206.154, 280.08], [181.538, 269.215], [146.154, 264.386], [112.308, 272.837], [93.846, 254.728], [56.923, 248.692], [50.769, 220.926], [63.077, 199.195], [56.923, 171.429], [104.615, 175.05], [152.308, 150.905], [90.769, 160.563], [56.923, 150.905], [50.769, 172.636], [21.538, 158.149], [13.846, 126.761], [9.231, 108.652], [21.538, 97.787], [56.923, 92.958], [84.615, 72.435], [61.538, 67.606], [58.462, 51.911], [100.0, 32.596], [140.0, 27.767], [172.308, 16.901], [190.769, 0]]},
+    {"id": "the-water", "kind": "river", "points": [[238.451, 160.537], [239.394, 161.539], [241.012, 162.399], [242.049, 162.373], [244.361, 161.955], [245.265, 161.894], [246.543, 162.226], [247.352, 162.121], [249.398, 162.106], [250.881, 161.735], [252.858, 161.04], [254.546, 160.563], [256.368, 159.649], [261.208, 159.336], [266.465, 158.59], [270.604, 157.037], [272.015, 157.878]], "width": 0.135, "plate": "shire", "label": "The Water"},
+    {"id": "bywater-pool-water", "kind": "lake", "points": [[246.691, 162.07], [247.273, 161.886], [247.896, 161.945], [247.911, 162.226], [247.367, 162.402], [246.846, 162.289]], "plate": "shire"},
+    {"id": "stock-brook", "kind": "river", "points": [[266.518, 166.109], [267.453, 165.663], [268.867, 164.613], [269.946, 163.286], [271.188, 162.681], [272.407, 161.766], [273.283, 160.671], [274.845, 160.535]], "width": 0.135, "plate": "shire"},
+    {"id": "brandywine", "kind": "river", "points": [[250.005, 116.958], [257.303, 117.672], [266.426, 121.246], [274.637, 126.963], [274.637, 136.254], [270.075, 141.972], [268.038, 153.853], [268.978, 154.729], [270.02, 156.024], [270.792, 156.998], [272.015, 157.878], [273.037, 159.115], [273.94, 159.526], [274.845, 160.535], [275.638, 161.095], [276.377, 162.327], [276.869, 163.422], [277.563, 164.286], [278.302, 165.519], [279.36, 166.622], [280.75, 167.404], [281.115, 167.769], [291.971, 197.003], [288.322, 202.006], [269.163, 213.441], [242.706, 224.161], [239.057, 238.455], [223.548, 244.887], [199.828, 242.028], [192.529, 263.469], [188.834, 272.195]], "width": 0.45, "plate": "shire", "label": "Brandywine"},
+    {"id": "evendim-lake", "kind": "lake", "plate": "northwest", "points": [[234.495, 126.963], [244.531, 114.814], [252.742, 110.526], [260.04, 111.24], [253.654, 119.816], [242.706, 125.534]]},
+    {"id": "rhun-basin", "kind": "lake", "plate": "northeast", "points": [[864.0, 222.961], [893.538, 237.424], [933.231, 226.577], [947.077, 237.424], [926.769, 264.903], [927.692, 293.829], [896.308, 278.643], [870.462, 291.659], [855.692, 263.457], [875.077, 248.271]]},
+    {"id": "long-lake-water", "kind": "lake", "plate": "northeast", "points": [[667.385, 115.936], [672.0, 113.044], [672.923, 126.06], [670.154, 134.015], [667.385, 128.953]]},
+    {"id": "nurnen-basin", "kind": "lake", "plate": "southeast", "points": [[779.122, 485.407], [804.58, 478.321], [834.585, 470.526], [841.858, 464.856], [854.588, 471.234], [830.948, 488.242], [804.58, 488.951]]},
+    {"id": "lhun", "kind": "river", "plate": "northwest", "points": [[152.388, 44.06], [170.634, 50.492], [178.845, 69.788], [191.617, 87.656], [184.318, 116.958], [168.809, 133.396], [155.125, 149.833], [151.077, 152.137]], "width": 1, "label": "Lune"},
+    {"id": "greyflood", "kind": "river", "plate": "northwest", "points": [[478.082, 154.122], [464.397, 162.698], [449.8, 181.994], [413.308, 196.288], [374.991, 217.014], [351.271, 237.025], [316.603, 264.898], [280.111, 284.909], [268.251, 314.212], [250.917, 327.076], [236.336, 333.68]], "width": 1.35, "label": "Greyflood"},
+    {"id": "hoarwell", "kind": "river", "plate": "northwest", "points": [[489.029, 107.667], [444.326, 119.816], [419.694, 146.975], [417.869, 164.842], [413.308, 196.288]], "width": 1, "label": "Hoarwell"},
+    {"id": "glanduin", "kind": "river", "plate": "northwest", "points": [[462.572, 232.023], [434.291, 247.031], [406.922, 241.313], [380.465, 237.74], [351.271, 237.025]], "width": 0.94, "label": "Glanduin"},
+    {"id": "running", "kind": "river", "plate": "northeast", "points": [[672.0, 106.536], [670.154, 125.337], [674.769, 144.862], [694.154, 160.771], [747.692, 176.68], [795.692, 189.697], [804.0, 217.176], [864.0, 222.961], [879.692, 235.254]], "width": 1.14, "label": "Running River"},
+    {"id": "carnen", "kind": "river", "plate": "northeast", "points": [[766.154, 114.49], [799.385, 136.184], [798.462, 165.833], [795.692, 189.697]], "width": 1, "label": "Redwater"},
+    {"id": "anduin", "kind": "river", "plate": "west", "points": [[549.231, 76.056], [543.077, 89.336], [555.385, 113.481], [550.769, 140.04], [564.615, 182.294], [560.0, 205.231], [540.0, 234.205], [530.769, 252.314], [552.308, 272.837], [569.231, 283.702], [564.615, 303.018], [584.615, 315.091], [575.385, 339.235], [589.231, 367.002], [610.769, 392.354], [636.923, 404.427], [643.077, 420.121], [633.846, 438.229], [632.308, 462.374], [609.231, 482.897], [567.692, 494.97], [532.308, 502.213], [521.103, 506.505]], "width": 2.75, "label": "Anduin"},
+    {"id": "gladden", "kind": "river", "plate": "northwest", "points": [[476.257, 209.153], [500.889, 214.155], [530.995, 212.011], [553.803, 207.723], [560.93, 203.092]], "width": 1, "label": "Gladden"},
+    {"id": "isen", "kind": "river", "plate": "southwest", "points": [[435.317, 322.37], [432.575, 347.173], [405.16, 347.882], [376.831, 346.464], [347.588, 357.803], [320.172, 352.842], [292.757, 356.386], [274.187, 365.778]], "width": 1.45, "label": "Isen"},
+    {"id": "entwash", "kind": "river", "plate": "southeast", "points": [[500.897, 325.961], [520.9, 333.756], [519.082, 369.188], [544.54, 384.07], [577.272, 391.157], [600.912, 393.282], [610.768, 392.354]], "width": 1.37, "label": "Entwash"},
+    {"id": "harnen", "kind": "river", "plate": "southeast", "points": [[708.202, 518.005], [695.472, 528.635], [688.198, 547.769], [691.835, 563.359], [681.834, 581.784], [643.646, 584.619], [605.458, 578.949], [578.182, 584.619], [533.19, 571.949]], "width": 1, "label": "Harnen"}
   ],
   "ridges": [
-    {"id": "green-hills", "points": [[67, 324], [120, 322], [171, 331], [221, 343], [276, 360], [331, 352], [373, 354], [432, 364], [482, 349]], "width": 26, "height": 5, "plate": "shire"},
-    {"id": "woody-end-hills", "points": [[499, 345], [560, 341], [617, 339], [663, 343], [705, 328]], "width": 22, "height": 4, "plate": "shire"}
+    {"id": "green-hills", "points": [[244.028, 169.05], [246.0, 168.577], [248.006, 168.444], [250.004, 168.407], [252.24, 168.478], [254.226, 167.813], [255.824, 167.544], [258.14, 167.377], [259.87, 166.545]], "width": 1.15, "height": 0.56, "plate": "shire"},
+    {"id": "woody-end-hills", "points": [[260.468, 166.295], [262.72, 165.701], [264.842, 165.197], [266.61, 164.956], [268.039, 164.186]], "width": 1.15, "height": 0.56, "plate": "shire"},
+    {"id": "ered-luin", "plate": "northwest", "points": [[179.757, 17.616], [102.211, 47.633], [125.931, 66.215], [114.071, 119.102], [129.58, 145.545]], "width": 11, "height": 8},
+    {"id": "south-luin", "plate": "northwest", "points": [[153.3, 178.421], [131.405, 202.006], [139.615, 232.023], [163.335, 238.455]], "width": 9, "height": 7},
+    {"id": "hills-of-evendim", "plate": "northwest", "points": [[230.846, 79.794], [234.495, 110.526], [217.162, 128.393], [259.128, 129.822]], "width": 6, "height": 4},
+    {"id": "downs", "plate": "northwest", "points": [[296.532, 119.816], [317.515, 93.373], [350.358, 89.8]], "width": 5, "height": 3},
+    {"id": "weather", "plate": "northwest", "points": [[343.06, 129.822], [377.728, 151.977], [369.517, 159.124]], "width": 6, "height": 4},
+    {"id": "misty", "plate": "west", "points": [[387.692, 36.217], [443.077, 57.948], [487.692, 73.642], [509.231, 115.895], [490.769, 170.221], [460.0, 196.781], [476.923, 207.646], [458.462, 242.656], [432.308, 277.666], [421.538, 305.433], [421.538, 333.199]], "width": 14, "height": 10.4},
+    {"id": "grey", "plate": "northeast", "points": [[497.538, 74.718], [557.538, 72.548], [624.0, 68.932], [697.846, 84.118]], "width": 9, "height": 7},
+    {"id": "iron", "plate": "northeast", "points": [[744.0, 105.089], [783.692, 111.598], [851.077, 104.366]], "width": 9, "height": 5},
+    {"id": "erebor", "plate": "northeast", "points": [[660.923, 102.197], [669.231, 102.92], [676.615, 106.536]], "width": 5, "height": 7},
+    {"id": "white", "plate": "west", "points": [[293.846, 426.157], [340.0, 393.561], [398.462, 382.696], [444.615, 369.416], [476.923, 391.147], [536.923, 408.048], [592.308, 420.121], [621.538, 427.364]], "width": 13, "height": 10},
+    {"id": "emyn", "plate": "southeast", "points": [[614.551, 334.464], [590.911, 355.724], [600.003, 366.354]], "width": 7, "height": 4.3},
+    {"id": "ephel", "plate": "southeast", "points": [[665.468, 372.732], [661.831, 384.07], [665.468, 413.833], [667.286, 436.51], [678.197, 471.943], [677.288, 508.084], [695.472, 515.879], [828.22, 515.879], [863.68, 503.124], [895.503, 479.738]], "width": 10, "height": 9},
+    {"id": "lithui", "plate": "southeast", "points": [[666.377, 372.023], [681.834, 369.188], [711.838, 382.653], [744.571, 381.944], [790.032, 377.692], [850.042, 376.984], [885.502, 366.354]], "width": 10, "height": 8.3},
+    {"id": "ash-spur", "plate": "southeast", "points": [[740.934, 383.361], [742.752, 397.534]], "width": 6, "height": 5},
+    {"id": "orodruin-cone", "plate": "southeast", "points": [[705.474, 403.912], [707.292, 406.038]], "width": 5, "height": 8}
   ],
   "volumes": [
     {
@@ -38,22 +156,432 @@
       "title": "The Fellowship of the Ring",
       "epub": "Fiction/The Lord of the Rings & Middle-earth/01 - The Fellowship of the Ring - J. R. R. Tolkien.epub",
       "sections": [
-        {"id": "chapter-1", "name": "A Long-Expected Party", "file": "OEBPS/Fellowshipofth_chap-1.html"},
-        {"id": "chapter-2", "name": "The Shadow of the Past", "file": "OEBPS/Fellowshipofth_chap-2.html"},
-        {"id": "chapter-3", "name": "Three Is Company", "file": "OEBPS/Fellowshipofth_chap-3.html"},
-        {"id": "chapter-4", "name": "A Short Cut to Mushrooms", "file": "OEBPS/Fellowshipofth_chap-4.html"},
-        {"id": "chapter-5", "name": "A Conspiracy Unmasked", "file": "OEBPS/Fellowshipofth_chap-5.html"}
+        {
+          "id": "prologue",
+          "name": "Prologue",
+          "file": "OEBPS/Fellowshipofth_prol-1.html"
+        },
+        {
+          "id": "chapter-1",
+          "name": "A Long-Expected Party",
+          "file": "OEBPS/Fellowshipofth_chap-1.html"
+        },
+        {
+          "id": "chapter-2",
+          "name": "The Shadow of the Past",
+          "file": "OEBPS/Fellowshipofth_chap-2.html"
+        },
+        {
+          "id": "chapter-3",
+          "name": "Three Is Company",
+          "file": "OEBPS/Fellowshipofth_chap-3.html"
+        },
+        {
+          "id": "chapter-4",
+          "name": "A Short Cut to Mushrooms",
+          "file": "OEBPS/Fellowshipofth_chap-4.html"
+        },
+        {
+          "id": "chapter-5",
+          "name": "A Conspiracy Unmasked",
+          "file": "OEBPS/Fellowshipofth_chap-5.html"
+        },
+        {
+          "id": "book-1-chapter-6",
+          "name": "Book One, Chapter 6",
+          "file": "OEBPS/Fellowshipofth_chap-6.html"
+        },
+        {
+          "id": "book-1-chapter-7",
+          "name": "Book One, Chapter 7",
+          "file": "OEBPS/Fellowshipofth_chap-7.html"
+        },
+        {
+          "id": "book-1-chapter-8",
+          "name": "Book One, Chapter 8",
+          "file": "OEBPS/Fellowshipofth_chap-8.html"
+        },
+        {
+          "id": "book-1-chapter-9",
+          "name": "Book One, Chapter 9",
+          "file": "OEBPS/Fellowshipofth_chap-9.html"
+        },
+        {
+          "id": "book-1-chapter-10",
+          "name": "Book One, Chapter 10",
+          "file": "OEBPS/Fellowshipofth_chap-10.html"
+        },
+        {
+          "id": "book-1-chapter-11",
+          "name": "Book One, Chapter 11",
+          "file": "OEBPS/Fellowshipofth_chap-11.html"
+        },
+        {
+          "id": "book-1-chapter-12",
+          "name": "Book One, Chapter 12",
+          "file": "OEBPS/Fellowshipofth_chap-12.html"
+        },
+        {
+          "id": "book-2-chapter-1",
+          "name": "Book Two, Chapter 1",
+          "file": "OEBPS/Fellowshipofth_chap-13.html"
+        },
+        {
+          "id": "book-2-chapter-2",
+          "name": "Book Two, Chapter 2",
+          "file": "OEBPS/Fellowshipofth_chap-14.html"
+        },
+        {
+          "id": "book-2-chapter-3",
+          "name": "Book Two, Chapter 3",
+          "file": "OEBPS/Fellowshipofth_chap-15.html"
+        },
+        {
+          "id": "book-2-chapter-4",
+          "name": "Book Two, Chapter 4",
+          "file": "OEBPS/Fellowshipofth_chap-16.html"
+        },
+        {
+          "id": "book-2-chapter-5",
+          "name": "Book Two, Chapter 5",
+          "file": "OEBPS/Fellowshipofth_chap-17.html"
+        },
+        {
+          "id": "book-2-chapter-6",
+          "name": "Book Two, Chapter 6",
+          "file": "OEBPS/Fellowshipofth_chap-18.html"
+        },
+        {
+          "id": "book-2-chapter-7",
+          "name": "Book Two, Chapter 7",
+          "file": "OEBPS/Fellowshipofth_chap-19.html"
+        },
+        {
+          "id": "book-2-chapter-8",
+          "name": "Book Two, Chapter 8",
+          "file": "OEBPS/Fellowshipofth_chap-20.html"
+        },
+        {
+          "id": "book-2-chapter-9",
+          "name": "Book Two, Chapter 9",
+          "file": "OEBPS/Fellowshipofth_chap-21.html"
+        },
+        {
+          "id": "book-2-chapter-10",
+          "name": "Book Two, Chapter 10",
+          "file": "OEBPS/Fellowshipofth_chap-22.html"
+        }
+      ]
+    },
+    {
+      "id": "two-towers",
+      "title": "The Two Towers",
+      "epub": "Fiction/The Lord of the Rings & Middle-earth/02 - The Two Towers - J. R. R. Tolkien.epub",
+      "sections": [
+        {
+          "id": "synopsis",
+          "name": "Synopsis",
+          "file": "OEBPS/TwoTowers_pref-2.html"
+        },
+        {
+          "id": "book-3-chapter-1",
+          "name": "Book Three, Chapter 1",
+          "file": "OEBPS/TwoTowers_chap-1.html"
+        },
+        {
+          "id": "book-3-chapter-2",
+          "name": "Book Three, Chapter 2",
+          "file": "OEBPS/TwoTowers_chap-2.html"
+        },
+        {
+          "id": "book-3-chapter-3",
+          "name": "Book Three, Chapter 3",
+          "file": "OEBPS/TwoTowers_chap-3.html"
+        },
+        {
+          "id": "book-3-chapter-4",
+          "name": "Book Three, Chapter 4",
+          "file": "OEBPS/TwoTowers_chap-4.html"
+        },
+        {
+          "id": "book-3-chapter-5",
+          "name": "Book Three, Chapter 5",
+          "file": "OEBPS/TwoTowers_chap-5.html"
+        },
+        {
+          "id": "book-3-chapter-6",
+          "name": "Book Three, Chapter 6",
+          "file": "OEBPS/TwoTowers_chap-6.html"
+        },
+        {
+          "id": "book-3-chapter-7",
+          "name": "Book Three, Chapter 7",
+          "file": "OEBPS/TwoTowers_chap-7.html"
+        },
+        {
+          "id": "book-3-chapter-8",
+          "name": "Book Three, Chapter 8",
+          "file": "OEBPS/TwoTowers_chap-8.html"
+        },
+        {
+          "id": "book-3-chapter-9",
+          "name": "Book Three, Chapter 9",
+          "file": "OEBPS/TwoTowers_chap-9.html"
+        },
+        {
+          "id": "book-3-chapter-10",
+          "name": "Book Three, Chapter 10",
+          "file": "OEBPS/TwoTowers_chap-10.html"
+        },
+        {
+          "id": "book-3-chapter-11",
+          "name": "Book Three, Chapter 11",
+          "file": "OEBPS/TwoTowers_chap-11.html"
+        },
+        {
+          "id": "book-4-chapter-1",
+          "name": "Book Four, Chapter 1",
+          "file": "OEBPS/TwoTowers_chap-12.html"
+        },
+        {
+          "id": "book-4-chapter-2",
+          "name": "Book Four, Chapter 2",
+          "file": "OEBPS/TwoTowers_chap-13.html"
+        },
+        {
+          "id": "book-4-chapter-3",
+          "name": "Book Four, Chapter 3",
+          "file": "OEBPS/TwoTowers_chap-14.html"
+        },
+        {
+          "id": "book-4-chapter-4",
+          "name": "Book Four, Chapter 4",
+          "file": "OEBPS/TwoTowers_chap-15.html"
+        },
+        {
+          "id": "book-4-chapter-5",
+          "name": "Book Four, Chapter 5",
+          "file": "OEBPS/TwoTowers_chap-16.html"
+        },
+        {
+          "id": "book-4-chapter-6",
+          "name": "Book Four, Chapter 6",
+          "file": "OEBPS/TwoTowers_chap-17.html"
+        },
+        {
+          "id": "book-4-chapter-7",
+          "name": "Book Four, Chapter 7",
+          "file": "OEBPS/TwoTowers_chap-18.html"
+        },
+        {
+          "id": "book-4-chapter-8",
+          "name": "Book Four, Chapter 8",
+          "file": "OEBPS/TwoTowers_chap-19.html"
+        },
+        {
+          "id": "book-4-chapter-9",
+          "name": "Book Four, Chapter 9",
+          "file": "OEBPS/TwoTowers_chap-20.html"
+        },
+        {
+          "id": "book-4-chapter-10",
+          "name": "Book Four, Chapter 10",
+          "file": "OEBPS/TwoTowers_chap-21.html"
+        }
+      ]
+    },
+    {
+      "id": "return-of-the-king",
+      "title": "The Return of the King",
+      "epub": "Fiction/The Lord of the Rings & Middle-earth/03 - The Return of the King - J. R. R. Tolkien.epub",
+      "sections": [
+        {
+          "id": "synopsis",
+          "name": "Synopsis",
+          "file": "OEBPS/ReturnoftheKin_intr-1.html"
+        },
+        {
+          "id": "book-5-chapter-1",
+          "name": "Book Five, Chapter 1",
+          "file": "OEBPS/ReturnoftheKin_chap-1.html"
+        },
+        {
+          "id": "book-5-chapter-2",
+          "name": "Book Five, Chapter 2",
+          "file": "OEBPS/ReturnoftheKin_chap-2.html"
+        },
+        {
+          "id": "book-5-chapter-3",
+          "name": "Book Five, Chapter 3",
+          "file": "OEBPS/ReturnoftheKin_chap-3.html"
+        },
+        {
+          "id": "book-5-chapter-4",
+          "name": "Book Five, Chapter 4",
+          "file": "OEBPS/ReturnoftheKin_chap-4.html"
+        },
+        {
+          "id": "book-5-chapter-5",
+          "name": "Book Five, Chapter 5",
+          "file": "OEBPS/ReturnoftheKin_chap-5.html"
+        },
+        {
+          "id": "book-5-chapter-6",
+          "name": "Book Five, Chapter 6",
+          "file": "OEBPS/ReturnoftheKin_chap-6.html"
+        },
+        {
+          "id": "book-5-chapter-7",
+          "name": "Book Five, Chapter 7",
+          "file": "OEBPS/ReturnoftheKin_chap-7.html"
+        },
+        {
+          "id": "book-5-chapter-8",
+          "name": "Book Five, Chapter 8",
+          "file": "OEBPS/ReturnoftheKin_chap-8.html"
+        },
+        {
+          "id": "book-5-chapter-9",
+          "name": "Book Five, Chapter 9",
+          "file": "OEBPS/ReturnoftheKin_chap-9.html"
+        },
+        {
+          "id": "book-5-chapter-10",
+          "name": "Book Five, Chapter 10",
+          "file": "OEBPS/ReturnoftheKin_chap-10.html"
+        },
+        {
+          "id": "book-6-chapter-1",
+          "name": "Book Six, Chapter 1",
+          "file": "OEBPS/ReturnoftheKin_chap-11.html"
+        },
+        {
+          "id": "book-6-chapter-2",
+          "name": "Book Six, Chapter 2",
+          "file": "OEBPS/ReturnoftheKin_chap-12.html"
+        },
+        {
+          "id": "book-6-chapter-3",
+          "name": "Book Six, Chapter 3",
+          "file": "OEBPS/ReturnoftheKin_chap-13.html"
+        },
+        {
+          "id": "book-6-chapter-4",
+          "name": "Book Six, Chapter 4",
+          "file": "OEBPS/ReturnoftheKin_chap-14.html"
+        },
+        {
+          "id": "book-6-chapter-5",
+          "name": "Book Six, Chapter 5",
+          "file": "OEBPS/ReturnoftheKin_chap-15.html"
+        },
+        {
+          "id": "book-6-chapter-6",
+          "name": "Book Six, Chapter 6",
+          "file": "OEBPS/ReturnoftheKin_chap-16.html"
+        },
+        {
+          "id": "book-6-chapter-7",
+          "name": "Book Six, Chapter 7",
+          "file": "OEBPS/ReturnoftheKin_chap-17.html"
+        },
+        {
+          "id": "book-6-chapter-8",
+          "name": "Book Six, Chapter 8",
+          "file": "OEBPS/ReturnoftheKin_chap-18.html"
+        },
+        {
+          "id": "book-6-chapter-9",
+          "name": "Book Six, Chapter 9",
+          "file": "OEBPS/ReturnoftheKin_chap-19.html"
+        },
+        {
+          "id": "appendix-a",
+          "name": "Appendix A",
+          "file": "OEBPS/ReturnoftheKin_appe-1.html"
+        },
+        {
+          "id": "appendix-b",
+          "name": "Appendix B",
+          "file": "OEBPS/ReturnoftheKin_appe-2.html"
+        },
+        {
+          "id": "appendix-c",
+          "name": "Appendix C",
+          "file": "OEBPS/ReturnoftheKin_appe-3.html"
+        },
+        {
+          "id": "appendix-d",
+          "name": "Appendix D",
+          "file": "OEBPS/ReturnoftheKin_appe-4.html"
+        },
+        {
+          "id": "appendix-e",
+          "name": "Appendix E",
+          "file": "OEBPS/ReturnoftheKin_appe-5.html"
+        },
+        {
+          "id": "appendix-f",
+          "name": "Appendix F",
+          "file": "OEBPS/ReturnoftheKin_appe-6.html"
+        }
       ]
     }
   ],
   "events": [
     {"id": "party-field", "kind": "place", "name": "The birthday field", "volume": "fellowship", "section": "chapter-1", "scene": 6, "paragraph": 43, "end": 47, "text": "Bilbo welcomes the party guests to the pavilion field south of his front door at Bag End.", "time": "22 September 1401 S.R.", "certainty": "stated", "at": "the-hill"},
     {"id": "gandalf-returns", "kind": "character", "name": "Gandalf returns to Bag End", "volume": "fellowship", "section": "chapter-2", "scene": 5, "paragraph": 35, "end": 39, "text": "Gandalf arrives at Frodo’s study window at twilight, and the two talk into the night.", "time": "Early April 1418 S.R.", "certainty": "stated", "at": "the-hill"},
-    {"id": "walk-to-green-hills", "kind": "route", "name": "From Hobbiton into the Green Hills", "volume": "fellowship", "section": "chapter-3", "scene": 6, "paragraph": 48, "end": 61, "text": "Frodo and Pippin meet Sam below the Hill. They cross the Water west of Hobbiton and the East Road farther south, then turn southeast into the Green Hill Country and stop in a fir wood.", "time": "Night of 23–24 September 1418 S.R.", "certainty": "approximate", "stops": ["the-hill", "green-hill-country"], "via": [[[112,80],[105,96],[106,110],[123,147],[173,196],[249,264]]]},
+    {"id": "walk-to-green-hills", "kind": "route", "name": "From Hobbiton into the Green Hills", "volume": "fellowship", "section": "chapter-3", "scene": 6, "paragraph": 48, "end": 61, "text": "Frodo and Pippin meet Sam below the Hill. They cross the Water west of Hobbiton and the East Road farther south, then turn southeast into the Green Hill Country and stop in a fir wood.", "time": "Night of 23–24 September 1418 S.R.", "certainty": "approximate", "stops": ["the-hill", "green-hill-country"], "via": [[[243.287, 161.517], [243.184, 162.043], [243.361, 162.447], [244.368, 163.403], [246.735, 164.455], [250.268, 165.863]]]},
     {"id": "black-rider-on-road", "kind": "character", "name": "A Black Rider on the road", "volume": "fellowship", "section": "chapter-3", "scene": 8, "paragraph": 86, "end": 95, "text": "On the road toward Woody End, Frodo watches a cloaked horseman halt beside his hiding place and sniff the air before riding on.", "time": "Late afternoon, 24 September 1418 S.R.", "certainty": "approximate", "at": "woody-end"},
     {"id": "gildor-in-the-lane", "kind": "character", "name": "Gildor and the Elves", "volume": "fellowship", "section": "chapter-3", "scene": 9, "paragraph": 174, "end": 183, "text": "A company of Elves passes the hobbits’ hiding place in the lane. The last Elf greets Frodo by name and introduces himself as Gildor Inglorion.", "time": "Night of 24–25 September 1418 S.R.", "certainty": "approximate", "at": "woody-end"},
     {"id": "lights-of-woodhall", "kind": "place", "name": "Lights below the clearing", "volume": "fellowship", "section": "chapter-3", "scene": 10, "paragraph": 193, "end": 194, "text": "The Elves lead the hobbits to a clearing on a wooded shoulder above the lowlands, where the lights of Woodhall are visible below.", "time": "Night of 24–25 September 1418 S.R.", "certainty": "stated", "at": "woodhall"},
-    {"id": "shortcut-to-marish", "kind": "route", "name": "Across the Stock-brook into the Marish", "volume": "fellowship", "section": "chapter-4", "scene": 2, "paragraph": 45, "end": 71, "text": "From the hills above Woodhall the hobbits descend through thickets, wade the Stock-brook and come out too far south. They cross the fields to the gate of Farmer Maggot’s land.", "time": "25 September 1418 S.R.", "certainty": "approximate", "stops": ["woody-end", "the-marish"], "via": [[[674,349],[715,342],[745,344],[797,350]]]},
-    {"id": "ferry-to-buckland", "kind": "route", "name": "Across the Brandywine", "volume": "fellowship", "section": "chapter-5", "scene": 1, "paragraph": 4, "end": 10, "text": "Merry leads the group onto the ferry at the west landing. They cross the Brandywine and step ashore in Buckland.", "time": "Night of 25 September 1418 S.R.", "certainty": "approximate", "stops": ["bucklebury-ferry", "buckland"]}
+    {"id": "shortcut-to-marish", "kind": "route", "name": "Across the Stock-brook into the Marish", "volume": "fellowship", "section": "chapter-4", "scene": 2, "paragraph": 45, "end": 71, "text": "From the hills above Woodhall the hobbits descend through thickets, wade the Stock-brook and come out too far south. They cross the fields to the gate of Farmer Maggot’s land.", "time": "25 September 1418 S.R.", "certainty": "approximate", "stops": ["woody-end", "the-marish"], "via": [[[267.083, 165.046], [268.554, 164.52], [269.701, 164.345], [271.714, 164.115]]]},
+    {"id": "ferry-to-buckland", "kind": "route", "name": "Across the Brandywine", "volume": "fellowship", "section": "chapter-5", "scene": 1, "paragraph": 4, "end": 10, "text": "Merry leads the group onto the ferry at the west landing. They cross the Brandywine and step ashore in Buckland.", "time": "Night of 25 September 1418 S.R.", "certainty": "approximate", "stops": ["bucklebury-ferry", "buckland"]},
+    {"id": "theoden-rides-to-isengard", "kind": "route", "name": "Théoden’s ride to Isengard", "volume": "two-towers", "section": "book-3-chapter-8", "scene": 3, "file": "OEBPS/TwoTowers_chap-8.html", "paragraph": 39, "end": 114, "text": "Théoden and Gandalf ride out of Helm’s Deep, take the northward road to the Fords of Isen and cross the river. They camp beside the Isen and follow the road through the Wizard’s Vale to the doors of Isengard the next day.", "time": "From the afternoon after the battle to just after noon the next day", "certainty": "approximate", "stops": ["helms-deep", "fords-of-isen", "isengard"], "interval": [4, 5], "via": [[[442.628, 357.094], [435.317, 352.842]], [[427.092, 339.378], [428.006, 329.457]]]},
+    {"id": "frodo-crosses-to-the-morannon", "kind": "route", "name": "Through the Dead Marshes to the Black Gate", "volume": "two-towers", "section": "book-4-chapter-3", "scene": 1, "file": "OEBPS/TwoTowers_chap-14.html", "paragraph": 1, "end": 4, "text": "Gollum leads Frodo and Sam through the Dead Marshes and the waste beyond. They reach a rocky hollow below the northern spur of the Mountains of Shadow and watch the Black Gate from cover.", "time": "From the morning they enter the marshes to the predawn arrival within sight of the Gate", "certainty": "approximate", "stops": ["dead-marshes", "morannon-approach"], "interval": [1, 5], "via": [[[638.191, 362.81], [645.465, 361.393], [650.011, 362.81]]]},
+    {"id": "gandalf-rides-through-anorien", "kind": "route", "name": "From Anórien to Minas Tirith", "volume": "return-of-the-king", "section": "book-5-chapter-1", "scene": 1, "file": "OEBPS/ReturnoftheKin_chap-1.html", "paragraph": 5, "end": 31, "text": "Gandalf and Pippin ride through Anórien as the beacons are lit. After another day in hiding and a night on the road, they pass through the outer wall, cross the fields of the Pelennor and reach the Great Gate of Minas Tirith at sunrise.", "time": "From the night they see the beacons to sunrise after another night of riding", "certainty": "approximate", "stops": ["anorien", "minas-tirith"], "via": [[[594.548, 408.164], [615.46, 414.542], [629.098, 416.668]]]},
+    {"id": "minas-tirith-at-sunrise", "kind": "place", "name": "Minas Tirith at sunrise", "volume": "return-of-the-king", "section": "book-5-chapter-1", "scene": 3, "file": "OEBPS/ReturnoftheKin_chap-1.html", "paragraph": 29, "end": 38, "text": "Pippin sees the morning light strike the Tower of Ecthelion. He and Gandalf enter by the Great Gate and climb through the walled levels to the Citadel.", "time": "At sunrise and shortly afterward", "certainty": "stated", "at": "minas-tirith", "interval": [9, 9]},
+    {"id": "appendix-theoden-to-isengard", "kind": "route", "name": "Théoden’s ride to Isengard (Appendix B)", "volume": "return-of-the-king", "section": "appendix-b", "scene": 4, "file": "OEBPS/ReturnoftheKin_appe-2.html", "paragraph": 14, "table": "March table", "text": "The Tale of Years records Théoden setting out from Helm’s Deep on 4 March and reaching Isengard on 5 March.", "time": "Third Age 3019", "certainty": "approximate", "stops": ["helms-deep", "fords-of-isen", "isengard"], "comparisonOf": "theoden-rides-to-isengard", "comparisonWith": "appendix-frodo-to-the-morannon", "calendarMonth": "March", "interval": [4, 5]},
+    {"id": "appendix-frodo-to-the-morannon", "kind": "route", "name": "Through the Dead Marshes to the Black Gate (Appendix B)", "volume": "return-of-the-king", "section": "appendix-b", "scene": 4, "file": "OEBPS/ReturnoftheKin_appe-2.html", "paragraph": 14, "table": "March table", "text": "The Tale of Years places Frodo in the Dead Marshes on 1 March, in the slag mounds on 4 March and within sight of the Black Gate on 5 March.", "time": "Third Age 3019", "certainty": "approximate", "stops": ["dead-marshes", "approach-appendix"], "comparisonOf": "frodo-crosses-to-the-morannon", "comparisonWith": "appendix-theoden-to-isengard", "calendarMonth": "March", "interval": [1, 5]}
+  ],
+  "overview": [
+    "shire-region",
+    "mithlond",
+    "bree",
+    "rivendell",
+    "misty-mountains",
+    "moria",
+    "lorien",
+    "fangorn",
+    "rohan",
+    "minas-tirith",
+    "dol-amroth",
+    "mordor",
+    "mirkwood",
+    "sea-of-rhun",
+    "erebor",
+    "iron-hills",
+    "eriador",
+    "grey-mountains",
+    "gondor-region",
+    "nurnen",
+    "isengard",
+    "white-mountains",
+    "pelargir",
+    "lindon",
+    "blue-mountains"
+  ],
+  "cover": [
+    {"id": "lindon-west", "kind": "forest", "plate": "northwest", "points": [[99.474, 76.221], [135.054, 74.791], [142.352, 149.119], [95.825, 149.119], [112.246, 127.678], [93.088, 105.523]]},
+    {"id": "old-wood", "kind": "forest", "plate": "northwest", "points": [[272.812, 159.839], [291.971, 157.695], [298.357, 171.989], [290.146, 176.992], [274.637, 169.13]]},
+    {"id": "wood-end", "kind": "forest", "plate": "northwest", "points": [[261.865, 166.986], [267.338, 164.842], [274.637, 164.842], [275.549, 172.703], [267.338, 173.418]]},
+    {"id": "golden-wood", "kind": "forest", "plate": "northwest", "points": [[499.065, 245.602], [537.382, 245.602], [526.434, 257.751], [500.889, 253.463]]},
+    {"id": "mirkwood-cover", "kind": "forest", "plate": "northeast", "points": [[590.769, 89.903], [649.846, 89.903], [675.692, 149.201], [647.077, 197.651], [669.231, 230.915], [612.0, 274.304], [562.154, 251.163], [597.231, 211.391], [559.385, 101.474]]},
+    {"id": "fangorn-cover", "kind": "forest", "plate": "southwest", "points": [[449.025, 274.182], [502.942, 282.686], [505.683, 316.701], [463.646, 321.662], [440.8, 313.158]]},
+    {"id": "riddermark", "kind": "steppe", "plate": "southwest", "points": [[445.369, 321.662], [507.511, 315.284], [566.911, 333.0], [590.671, 389.692], [523.96, 374.102], [445.369, 354.26]]},
+    {"id": "dead-marsh", "kind": "marsh", "plate": "southeast", "points": [[609.095, 355.724], [643.646, 351.472], [656.375, 364.936], [644.555, 376.984], [617.278, 372.023]]},
+    {"id": "gorgoroth", "kind": "steppe", "plate": "southeast", "points": [[680.925, 389.031], [783.668, 390.448], [816.4, 417.377], [752.754, 452.101], [687.289, 440.054]]},
+    {"id": "nindalf", "kind": "marsh", "plate": "southeast", "points": [[601.822, 371.314], [626.371, 379.818], [620.006, 391.865], [603.64, 386.196]]},
+    {"id": "forodwaith", "kind": "tundra", "plate": "northwest", "points": [[239.057, 0.464], [594.857, 0.464], [577.523, 71.932], [446.151, 55.495], [350.358, 41.201]]}
   ]
 }
