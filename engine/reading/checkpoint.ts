@@ -1,4 +1,4 @@
-import type { Snapshot } from '../series/atlas-types.ts';
+import type { AtlasEntry, Snapshot } from '../series/atlas-types.ts';
 import { isReliefGrid, isTerrainMesh } from '../terrain/relief-grid.ts';
 
 const kinds = ['place', 'character', 'army', 'route'];
@@ -33,6 +33,7 @@ export function validateSnapshot(
   const source = (item: unknown): item is Record<string,unknown> => record(item)
     && positiveInteger(item.scene) && positiveInteger(item.paragraph)
     && (item.end === undefined || positiveInteger(item.end) && item.end >= item.paragraph)
+    && (item.table === undefined || typeof item.table === 'string' && Boolean(item.table.trim()))
     && (volume === undefined || item.volume === volume
       || (item.volume === undefined && volume === legacy?.volume && checkpoints.slice(1,1+checkpoints.findIndex(c=>c.id===legacy.unscopedSourcesThrough)).some(c=>c.completed===item.section)))
     && visible.some((checkpoint) => checkpoint.completed === item.section);
@@ -97,7 +98,7 @@ export function validateSnapshot(
       record(s) && typeof s.name==='string' && typeof s.index==='number' && Number.isInteger(s.index)
       && s.index>=0 && s.index<count);
   }
-  return value.entries.every((entry) => record(entry)
+  const validEntries=value.entries.every((entry) => record(entry)
     && (entry.area === undefined || panels.has(entry.area))
     && typeof entry.id === 'string' && typeof entry.name === 'string'
     && typeof entry.kind === 'string' && kinds.includes(entry.kind)
@@ -114,5 +115,25 @@ export function validateSnapshot(
         && entry.route.points===undefined && regional(entry.route.regional)))
       && (entry.route.points === undefined || (panels.has(entry.route.panel) && Array.isArray(entry.route.points)
         && entry.route.points.length >= 2 && entry.route.points.every(point)))))
-    && validReferences(entry.references, entry.lastSeen));
+    && validReferences(entry.references, entry.lastSeen)
+    && (entry.comparison===undefined || (record(entry.comparison) && entry.kind==='route'
+      && record(entry.route) && entry.route.regional!==undefined
+      && typeof entry.comparison.with==='string' && entry.comparison.with!==entry.id
+      && typeof entry.comparison.month==='string' && Boolean(entry.comparison.month.trim())
+      && Array.isArray(entry.comparison.interval) && entry.comparison.interval.length===2
+      && entry.comparison.interval.every(day=>positiveInteger(day) && day<=31)
+      && entry.comparison.interval[0]<=entry.comparison.interval[1])));
+  if(!validEntries)return false;
+  const entries=value.entries as AtlasEntry[];
+  return entries.every(({id,comparison,references})=>{
+    if(!comparison)return true;
+    const other=entries.find(entry=>entry.id===comparison.with);
+    const source=references[0];
+    const shared=other?.references[0];
+    return other?.comparison?.with===id && other.comparison.month===comparison.month
+      && comparison.interval[0]<=other.comparison.interval[1] && other.comparison.interval[0]<=comparison.interval[1]
+      && Boolean(source.source.table) && shared!==undefined && shared.source.table===source.source.table
+      && shared.source.section===source.source.section && shared.source.paragraph===source.source.paragraph
+      && shared.source.volume===source.source.volume && shared.after===source.after && shared.storyTime===source.storyTime;
+  });
 }

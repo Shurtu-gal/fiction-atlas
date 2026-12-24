@@ -67,7 +67,10 @@ export function validateReading(pack: SeriesPack, value: unknown, volume: AtlasB
   const located = (m: Mention) => m && (places.has(m.place) || guides.has(m.place)) && visible.has(m.section)
     && Number.isSafeInteger(m.paragraph) && m.paragraph > 0;
   return r.plates.every((p: BookPlate) => p && typeof p.title === 'string'
-    && typeof p.reference === 'string' && p.reference.startsWith(volume.title + ' · Opening map ')
+    && typeof p.reference === 'string' && (p.reference.startsWith(volume.title + ' · Opening map ') || (!pack.legacy && p.reference.startsWith(volume.title + ' · Reference map ')))
+    && (p.bounds===undefined || (Array.isArray(p.bounds) && p.bounds.length===4 && p.bounds.every(Number.isFinite)
+      && p.bounds[0]>=0 && p.bounds[1]>=0 && p.bounds[2]<=1000 && p.bounds[3]<=600
+      && p.bounds[0]<p.bounds[2] && p.bounds[1]<p.bounds[3]))
     && Array.isArray(p.places) && p.places.length && p.places.every((place: string) => places.has(place)))
     && r.mentions.every(located)
     && r.scenes.every((s: SceneSetting) => located(s) && Number.isSafeInteger(s.scene) && s.scene > 0);

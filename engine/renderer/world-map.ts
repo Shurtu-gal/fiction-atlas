@@ -272,7 +272,7 @@ export class WorldMap {
     this.renderer?.domElement.remove();
     this.viewport.classList.remove('webgl-unavailable');
     this.viewport.style.backgroundImage = '';
-    for(const key of ['view','pitch','yaw','distance','lakeDetail','cityVertices','relief','town','sightline','journey','street','isolated','stop','selection']) delete this.viewport.dataset[key];
+    for(const key of ['view','pitch','yaw','distance','lakeDetail','cityVertices','relief','town','sightline','journey','street','isolated','stop','selection','sheet']) delete this.viewport.dataset[key];
   }
 
   get available() {
@@ -320,6 +320,23 @@ export class WorldMap {
     this.frame = 0;
     // A rewind clears both chapter geometry and the old GPU frame before a later callback can paint.
     this.draw(performance.now());
+  }
+
+  focusSheet(index:number,bounds:readonly [number,number,number,number]) {
+    const [west,north,east,south]=bounds;
+    this.rememberWorld();
+    const fromInset=this.mode==='inset';
+    this.exploringClouds=false;
+    this.named='';
+    this.selection='';
+    this.activePanel=undefined;
+    this.height=undefined;
+    this.mode='world';
+    this.clearDetail();
+    this.state();
+    this.viewport.dataset.sheet=String(index);
+    const distance=distanceFor((east-west)*1.09,(south-north)*1.19,this.aspect());
+    this.flyTo({x:(west+east)/2,y:0,z:(north+south)/2,distance,yaw:0},fromInset?0:660);
   }
 
   focusPanel(id: string) {
@@ -596,6 +613,7 @@ export class WorldMap {
   }
 
   private interruptFlight() {
+    delete this.viewport.dataset.sheet;
     if (this.flight?.returning) this.clearDetail();
     this.flight = undefined;
   }
@@ -812,6 +830,7 @@ export class WorldMap {
   }
 
   private state() {
+    delete this.viewport.dataset.sheet;
     this.leaveSightline();
     this.viewport.dataset.view = this.mode;
     if (this.activePanel) this.viewport.dataset.panel = this.activePanel.id;

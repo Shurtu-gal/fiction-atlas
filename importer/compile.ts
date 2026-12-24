@@ -48,7 +48,12 @@ export function compileReview(review:Review) {
       area.points.forEach(checkPoint);
     }
   }
+  if(review.overview){
+    const physical=new Set(review.places.filter(p=>!p.learned).map(p=>p.id));
+    assert.ok(review.overview.every(id=>physical.has(id)),'Unreleased overview location');
+  }
   const chart:ChartData={
+    ...(review.overview?{overview:review.overview}:{}),
     ...(review.cover?{cover:review.cover.map(({kind,points})=>({kind,points}))}:{}),
     source:{
       schemaVersion:1,assetCatalogVersion:1,id:review.id,title:review.label??review.title,subtitle:'Fiction Atlas',
@@ -98,6 +103,30 @@ export function compileReview(review:Review) {
       for(const leg of e.via)leg.forEach(checkPoint);
     }
   }
+  const eventById=new Map(review.events.map(e=>[e.id,e]));
+  const chronologyOrigins=new Map<string,Observation>();
+  for(const event of review.events){
+    const {comparisonOf,comparisonWith,calendarMonth,table,interval}=event;
+    if([comparisonOf,comparisonWith,calendarMonth,table].every(value=>value===undefined))continue;
+    const origin=eventById.get(comparisonOf??'');
+    const other=eventById.get(comparisonWith??'');
+    const bookIndex=review.volumes.findIndex(book=>book.id===event.volume);
+    assert.ok(event.kind==='route' && origin?.kind==='route' && origin.comparisonOf===undefined
+      && review.volumes.slice(0,bookIndex).some(book=>book.id===origin.volume)
+      && !event.via,'Comparison must derive from an earlier volume route · '+event.id);
+    assert.deepEqual(event.stops!.map(id=>mapped.get(id)!.at),origin.stops!.map(id=>mapped.get(id)!.at),
+      'Comparison changed the original stops · '+event.id);
+    assert.ok(calendarMonth?.trim() && table?.trim() && interval && interval.every(day=>Number.isInteger(day) && day>=1 && day<=31),
+      'Missing calendar table evidence · '+event.id);
+    if(origin.interval)assert.deepEqual(interval,origin.interval,'Comparison changed reviewed dates · '+event.id);
+    assert.ok(other && other.id!==event.id && other.comparisonWith===event.id && other.comparisonOf!==comparisonOf
+      && other.volume===event.volume && other.section===event.section && other.paragraph===event.paragraph
+      && other.file===event.file && other.table===table && other.calendarMonth===calendarMonth
+      && other.time===event.time && (other.after??other.section)===(event.after??event.section)
+      && other.interval && interval[0]<=other.interval[1] && other.interval[0]<=interval[1],
+      'Comparison needs a reciprocal route dated in the same table · '+event.id);
+    chronologyOrigins.set(event.id,origin);
+  }
   const output=new Map<string,unknown>();
   output.set('worlds/'+review.id+'.json',chart);
   output.set(pack.landscapeUrl,{});
@@ -108,13 +137,22 @@ export function compileReview(review:Review) {
   }
   for(const [index,book] of review.volumes.entries()){
     const printing=review.plates.filter(p=>(p.volume??review.volumes[0].id)===book.id);
-    const plates=printing
-      .map(p=>({title:p.title,places:review.places.filter(s=>!s.learned && (s.plate===p.id || p.repeats?.includes(s.plate))).map(s=>s.id)}))
-      .filter(p=>p.places.length).map((p,i)=>({...p,reference:book.title+' · Opening map '+(i+1)}));
+    const registered=printing.map((p,i)=>{
+      assert.ok(!p.after || book.sections.some(s=>s.id===p.after),'Unknown plate release · '+p.id);
+      for(const water of p.waters??[])assert.ok(review.water.some(w=>w.id===water && w.label),'Missing mapped river · '+water);
+      for(const id of p.also??[])assert.ok(mapped.has(id) && !mapped.get(id)?.learned,'Missing neutral landmark · '+id);
+      const places=review.places.filter(s=>!s.learned && (s.plate===p.id || p.repeats?.includes(s.plate) || p.also?.includes(s.id))).map(s=>s.id);
+      assert.ok(places.length,'Map without destinations · '+p.id);
+      return {title:p.title,places,...(p.bounds?{bounds:p.bounds}:{}),reference:book.title+(p.reference?' · Reference map ':' · Opening map ')+(i+1)};
+    });
     const steps=checkpointsFor(book);
     const candidates=review.events.filter(e=>e.volume===book.id);
     for(const [n,{id}] of steps.entries()){
       const safe=new Set(steps.slice(1,n+1).map(s=>s.id));
+      // Keep neutral geography available. A reader sees a sheet and discovers
+      // its places under clouds only once the edition reaches that sheet.
+      const available=printing.map((p,i)=>({plate:registered[i],source:p})).filter(({source:p})=>!p.after || safe.has(p.after));
+      const plates=available.map(row=>row.plate);
       const visible=candidates.filter(e=>safe.has(e.after??e.section));
       const panels=new Map<string,Panel>();
       for(const place of review.places){
@@ -128,7 +166,7 @@ export function compileReview(review:Review) {
       for(const e of visible)for(const stop of e.stops??[e.at!]){
         assert.ok(!mapped.get(stop)?.learned || panels.has(stop),'Event precedes the location · '+e.id);
       }
-      const records=visible.map(e=>createEntry(e,book,mapped));
+      const records=visible.map(e=>createEntry(e,book,mapped,chronologyOrigins.get(e.id)));
       for(const {panel} of records)if(panel && !panels.has(panel.id))panels.set(panel.id,panel);
       const mentions=visible.flatMap(e=>e.at?[{place:e.at,section:e.section,paragraph:e.paragraph,scene:e.scene}]:[]);
       const visits=visible.flatMap(e=>e.at && !e.mention && e.certainty!=='reported'?
@@ -138,7 +176,7 @@ export function compileReview(review:Review) {
       const reading=makeReading(book,id,plates,mentions,visits,prior);
       for(const line of review.water)if(line.label){
         assert.ok((line.kind==='river'||line.kind==='canal') && line.label.trim(),'Invalid water label');
-        const maps=plates.flatMap((_,i)=>printing[i].id===line.plate || printing[i].repeats?.includes(line.plate)?[i+1]:[]);
+        const maps=available.flatMap(({source:p},i)=>p.id===line.plate || p.repeats?.includes(line.plate) || p.waters?.includes(line.id)?[i+1]:[]);
         if(maps.length || review.volumes.slice(0,index).some(v=>v.id===(review.plates.find(p=>p.id===line.plate)?.volume??review.volumes[0].id))){
           reading.names.push({id:line.id,name:line.label,kind:line.kind,maps,path:line.points,
             note:'Approximate course · '+attribution(line.plate)});
@@ -154,11 +192,11 @@ export function compileReview(review:Review) {
   return output;
 }
 
-function createEntry(event:Observation,book:Volume,locations:Map<string,ChartData['source']['geography'][number]>) {
+function createEntry(event:Observation,book:Volume,locations:Map<string,ChartData['source']['geography'][number]>,origin?:Observation) {
   const {kind,id,name,scene,paragraph,end,certainty,text,time}=event;
   const after=event.after??event.section;
   const section=book.sections.find(s=>s.id===event.section)!.name;
-  const source:SourceRef={volume:book.id,section,scene,paragraph,...(end?{end}:{})};
+  const source:SourceRef={volume:book.id,section,scene,paragraph,...(end?{end}:{}),...(event.table?{table:event.table}:{})};
   const ref:Reference={source,after,certainty,text,storyTime:time};
   const entry:AtlasEntry={id,kind,name,aliases:[],references:[ref]};
   let panel:Panel|undefined;
@@ -166,13 +204,14 @@ function createEntry(event:Observation,book:Volume,locations:Map<string,ChartDat
     const stops=event.stops!.map(key=>locations.get(key)!);
     const path:Point[]=[];
     const waypoints=stops.map(({name,at},i)=>{
-      if(i)path.push(...(event.via?.[i-1]??[]));
+      if(i)path.push(...((origin??event).via?.[i-1]??[]));
       const index=path.length;
       path.push(at);
       return {name,index};
     });
     entry.route={certainty,regional:{note:'Approximate connection between the named stops. The exact track is unknown.',
       path,stops:waypoints}};
+    if(origin)entry.comparison={with:event.comparisonWith!,interval:event.interval!,month:event.calendarMonth!};
   } else {
     const place=locations.get(event.at!)!;
     if(event.mention)ref.mention=true;

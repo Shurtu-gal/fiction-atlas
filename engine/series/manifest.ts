@@ -9,6 +9,7 @@ export interface BookPlate {
   title: string;
   reference: string;
   places: readonly string[];
+  bounds?: readonly [west:number,north:number,east:number,south:number];
 }
 export interface Manifest {
   schemaVersion: number;

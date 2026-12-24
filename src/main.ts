@@ -184,7 +184,7 @@ viewport.addEventListener('pointerdown', (event) => {
   if (!(event.target as HTMLElement).closest('button')) hideIndex();
 });
 const observer=new MutationObserver(updateCaption);
-observer.observe(viewport, { attributes: true, attributeFilter: ['data-view', 'data-panel', 'data-feature','data-journey','data-stop','data-street','data-isolated','data-sightline-active'] });
+observer.observe(viewport, { attributes: true, attributeFilter: ['data-view', 'data-panel', 'data-sheet', 'data-feature','data-journey','data-stop','data-street','data-isolated','data-sightline-active'] });
 
 function currentPanel() {
   return snapshot?.panels.find((panel) => panel.id === viewport.dataset.panel);
@@ -316,7 +316,13 @@ function updateCaption() {
   cityMarkers.hidden=!(panel && view==='terrain' && viewport.dataset.isolated);
   if(!cityMarkers.hidden) cityMarkers.textContent=panel?.geography?.kind==='city' ? 'Show city markers' : 'Show nearby markers';
   refreshNotes(view==='world'?undefined:(feature && !feature.city ? feature.id : panel?.id));
-  if (street && panel) {
+  const sheet=reading?.plates[Number(viewport.dataset.sheet)];
+  if (sheet && view==='world') {
+    mapView.textContent=volume.title;
+    mapTitle.textContent=sheet.title;
+    mapNote.textContent='Approximate sheet extent · Zoom in to explore.';
+    readingNote.textContent=sheet.reference;
+  } else if (street && panel) {
     mapView.textContent='City route';
     mapTitle.textContent=panel.name;
     mapNote.textContent='Dashed line · Approximate course through an illustrative city plan.';
@@ -332,7 +338,7 @@ function updateCaption() {
     mapTitle.textContent = feature.name;
     mapNote.textContent = feature.note;
     readingNote.textContent = 'Approximate placement · ' + (feature.maps.length
-      ? 'Opening map ' + feature.maps.join(' & ') : 'Published map series');
+      ? mapReferences(feature.maps).join(' · ') : 'Published map series');
   } else if (!panel && view === 'terrain') {
     mapView.textContent = 'Terrain view';
     mapTitle.textContent = 'Open landscape';
@@ -352,8 +358,8 @@ function updateCaption() {
       : !panel.terrain.length ? panel.geography?.note ?? panel.anchor?.evidence ?? 'Regional map · schematic scale' : panel.anchor?.certainty === 'approximate'
       ? 'Approximate world position · schematic relief'
       : panel.anchor ? 'Schematic relief' : 'World position unresolved · schematic relief';
-    const maps = reading?.plates.filter(p => p.places.includes(panel.id)).map(p => p.reference.split(' ').at(-1)) ?? [];
-    const refs = maps.length ? ['Opening ' + (maps.length === 1 ? 'map ' : 'maps ') + maps.join(' & ')] : [];
+    const maps = reading?.plates.flatMap((p,i) => p.places.includes(panel.id)?[i+1]:[]) ?? [];
+    const refs = mapReferences(maps);
     if(!maps.length && !pack.legacy && panel.geography)refs.push(panel.geography.source);
     const mention = mentionAt(panel.id);
     if (mention) refs.unshift(mention);
@@ -542,12 +548,13 @@ function drawIndex(current: Snapshot) {
       }
     }
     if (reading?.plates.length) {
-      heading('Opening maps');
-      for (const plate of reading.plates) {
+      heading(reading.plates.some(p=>p.reference.includes(' · Reference map ')) ? 'Book maps' : 'Opening maps');
+      for (const [i,plate] of reading.plates.entries()) {
         addSearchRow(plate.title, plate.reference, 'place', () => {
           hideDetails();
           hideIndex();
-          atlas.focusPanel(plate.places[0]);
+          if(plate.bounds) atlas.focusSheet(i,plate.bounds);
+          else atlas.focusPanel(plate.places[0]);
           viewport.focus({ preventScroll: true });
         });
       }
@@ -581,7 +588,7 @@ function drawIndex(current: Snapshot) {
   for (const f of names) {
     const scale = names.some(other => other !== f && other.name === f.name) ? (f.city ? ' · City plan' : ' · Regional map') : '';
     const region = f.region ? ' · '+f.region : '';
-    addSearchRow(f.name,nameKind[f.kind]+region+scale+(f.maps.length?' · Opening map '+f.maps.join(' & '):''),'place',()=>showName(f));
+    addSearchRow(f.name,nameKind[f.kind]+region+scale+(f.maps.length?' · '+mapReferences(f.maps).join(' · '):''),'place',()=>showName(f));
   }
   if (query) {
     for (const area of areas) if (area!==directArea) addAreaRow(area);
@@ -617,7 +624,7 @@ function addAreaRow(area: Panel) {
   const type = area.geography?.kind;
   const title = type ? type[0].toUpperCase() + type.slice(1) : area.anchor ? 'Map area' : 'Local inset';
   const note = (!area.geography && area.hasStory ? 'Chapter location' : mentionAt(area.id)) ?? area.plan?.source ?? (charted.has(area.id) && reading?.plates.some(p => p.places.includes(area.id))
-    ? 'On the opening map' : undefined);
+    ? (pack.legacy?'On the opening map':'On a book map') : undefined);
   addSearchRow(area.name, note ? title + ' · ' + note : title, 'place', () => {
     hideDetails();
     hideIndex();
@@ -647,6 +654,17 @@ function openCard(kind:string, name:string) {
   detail.hidden = false;
   detail.scrollTop = 0;
   detail.focus({preventScroll:true});
+}
+
+function mapReferences(indices:readonly number[]){
+  const late=(i:number)=>reading?.plates[i-1]?.reference.includes(' · Reference map ');
+  return [false,true].flatMap(reference=>{
+    const maps=indices.filter(i=>Boolean(late(i))===reference).map(i=>{
+      const number=reading?.plates[i-1]?.reference.match(/ map (\d+)$/);
+      return number?Number(number[1]):i;
+    });
+    return maps.length?[(reference?'Reference':'Opening')+(maps.length===1?' map ':' maps ')+maps.join(' & ')]:[];
+  });
 }
 
 function showName(f:MapName) {
@@ -704,6 +722,25 @@ function showDetails(entry: AtlasEntry) {
     group.append(...steps,reset);
     detail.append(group);
   }
+  const comparison=entry.comparison;
+  const companion=comparison && snapshot?.entries.find(e=>e.id===comparison.with);
+  if(comparison && companion?.comparison){
+    const days=(first:number,last:number)=>comparison.month+' '+first+(first===last?'':'–'+last);
+    const first=Math.max(comparison.interval[0],companion.comparison.interval[0]);
+    const last=Math.min(comparison.interval[1],companion.comparison.interval[1]);
+    const group=node('section','reference');
+    const show=node('button','source-link','Show '+companion.name);
+    show.type='button';
+    show.addEventListener('click',()=>{
+      atlas.focusEntry(companion);
+      showDetails(companion);
+    });
+    group.append(node('h4','evidence-label','Journey comparison'),
+      node('p','reference-text','Overlap · '+days(first,last)),
+      node('p','citation',entry.name+' · '+days(...comparison.interval)),
+      node('p','citation',companion.name+' · '+days(...companion.comparison.interval)),show);
+    detail.append(group);
+  }
   const area=entry.area && snapshot?.panels.find(p=>p.id===entry.area);
   if (area && !entry.plot && !entry.route?.regional && !entry.route?.points) {
     const link=node('button','source-link location-note','Explore '+area.name+' · Area only');
@@ -726,8 +763,9 @@ function showDetails(entry: AtlasEntry) {
     card.append(
       node('p', 'reference-text', reference.text),
       node('p', 'citation', volume.title + ' · ' + reference.source.section
-        + ' · scene ' + reference.source.scene + ' · ¶ ' + reference.source.paragraph
-        + (reference.source.end ? '–'+reference.source.end : '')
+        + (reference.source.table ? ' · '+reference.source.table+' after ¶ '+reference.source.paragraph
+          : ' · scene ' + reference.source.scene + ' · ¶ ' + reference.source.paragraph
+            + (reference.source.end ? '–'+reference.source.end : ''))
         + (reference.source.volume && pack.legacy ? ' · Omnibus' : '')
         + ' · Read through ' + positions.find((checkpoint) => checkpoint.id === reference.after)?.completed),
     );

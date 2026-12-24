@@ -16,6 +16,8 @@ export interface SourceRef {
   /** Present for citations counted in the ten-book omnibus. */
   volume?: string;
   end?: number;
+  /** A table after the cited paragraph, within the same section. */
+  table?: string;
 }
 
 export interface Terrain {
@@ -110,6 +112,12 @@ export interface Reference {
   scope?: SightingScope;
 }
 
+export interface JourneyComparison {
+  with: string;
+  interval: readonly [first: number, last: number];
+  month: string;
+}
+
 export interface AtlasEntry {
   id: string;
   kind: EntryKind;
@@ -121,6 +129,7 @@ export interface AtlasEntry {
   area?: string;
   plot?: Plot;
   route?: { panel?: string; points?: readonly Point[]; regional?:RegionalJourney; certainty: Certainty };
+  comparison?: JourneyComparison;
   lastSeen?: { place: string; when: string; scope?: SightingScope };
   references: Reference[];
 }

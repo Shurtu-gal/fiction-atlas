@@ -29,6 +29,10 @@ export interface Observation {
   via?:Point[][];
   // An order on a supported calendar, independent of release order.
   interval?:[number,number];
+  comparisonOf?:Id;
+  comparisonWith?:Id;
+  calendarMonth?:string;
+  table?:string;
   after?:Id;
   subject?:Id;
 }
@@ -37,11 +41,12 @@ export interface Review {
   id:Id;
   title:string;
   label?:string;
+  overview?:Id[];
   space:Id;
   era:string;
   calendar:string;
   palette:{land:string;sea:string;mountain:string;roof:string};
-  plates:{id:Id;title:string;file:string;volume?:Id;repeats?:Id[]}[];
+  plates:{id:Id;title:string;file:string;volume?:Id;repeats?:Id[];also?:Id[];waters?:Id[];reference?:boolean;after?:Id;bounds?:[number,number,number,number]}[];
   places:(Omit<Geography,'source'> & {plate:Id;learned?:Pick<Observation,'volume'|'section'|'scene'|'paragraph'|'file'|'end'>})[];
   water:{id:Id;kind:'lake'|'coast'|'river'|'canal';points:Point[];plate:Id;width?:number;label?:string}[];
   cover?:(LandCover & {id:Id;plate:Id})[];
@@ -52,6 +57,7 @@ export interface Review {
 
 export interface ChartData {
   source:SeriesSource;
+  overview?:Id[];
   palette:Review['palette'];
   water:WaterFeature[];
   cover?:LandCover[];
