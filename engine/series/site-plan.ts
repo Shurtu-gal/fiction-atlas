@@ -3,7 +3,7 @@ import type { Point } from './atlas-types.ts';
 // All coordinates are on a 120 × 90 local sheet with north at the top.
 // Recipes are carried by reading snapshots. The engine contains no place IDs.
 export const designs=['house','rowhouse','hall','inn','keep','tower','spire','dome','ruin','statue','tree','pine','orchard','field','pool','rock','mill'] as const;
-export const lines=['road','wall','hedge','dyke','palisade','bridge','rope','pier','steps','stream','fall'] as const;
+export const lines=['road','wall','hedge','dyke','palisade','bridge','gallery','rope','pier','steps','stream','fall'] as const;
 export type PaletteKeys='stone'|'roof'|'wood'|'light'|'green'|'soil';
 export interface SitePlan {
   colors:Record<PaletteKeys,string>;
@@ -53,7 +53,7 @@ export function validSitePlan(plan:SitePlan|undefined):plan is SitePlan {
       range(w,.1,100) && range(d,.1,90) && range(h,.01,75) && range(r,-360,360) && (tint===undefined || color(tint))) &&
     list(plan.paths,72,([kind,p,w,h,tint])=>{
       if(!lines.includes(kind) || !trace(p,2) || !range(w,.1,25) || !range(h,0,40) ||
-        (tint!==undefined && !color(tint)) || (['bridge','rope','pier'].includes(kind) && p.length!==2))return false;
+        (tint!==undefined && !color(tint)) || (['bridge','gallery','rope','pier'].includes(kind) && p.length!==2))return false;
       for(let i=1;i<p.length;i++){
         const length=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);
         if(length<.01 || (runs+=Math.ceil(length))>2400)return false;

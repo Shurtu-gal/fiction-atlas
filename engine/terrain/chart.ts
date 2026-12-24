@@ -16,6 +16,7 @@ import { compileWater,type WaterFeature } from './water.ts';
 import { sheetWaterDistance } from './water-sheet.ts';
 import { apronWeight,sampleElevation } from './relief-grid.ts';
 import { siteRelief } from './site-relief.ts';
+import { dressInstances } from '../../assets/architecture/instance-surfaces.ts';
 import { buildSite } from './built-site.ts';
 import { buildPrintedTown } from './printed-town.ts';
 import { signedDistance,worldGeometry } from './geometry.ts';
@@ -62,6 +63,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const [w,d]=[120,90];
   const mountain=recipe.mountain;
   const survey=recipe.survey && compileSurvey(recipe.survey);
+  const undressed=new WeakMap<RegionalTerrain,()=>void>();
   const groundLayers=new WeakMap<RegionalTerrain,{ground:GroundDetail; bounds:THREE.Box3}>();
   const heightAt=(x:number,z:number)=>{
     const dry=-water.shoreDistance(x,z);
@@ -233,7 +235,12 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     };
     if(printed && recipe.roof)details.add(buildPrintedTown(printed,recipe.roof,height));
     else if(landmark)details.add(landmark);
-    else if(site && relief)details.add(buildSite(site,relief.bank,height));
+    else if(site && relief){
+      // Sample the same triangle heights the GPU sees. Thin raised paths can
+      // otherwise sink behind an interpolated shoulder on a steep slope.
+      const samples={columns:mesh.parameters.widthSegments+1,rows:mesh.parameters.heightSegments+1,heights:Array.from({length:p.count},(_,i)=>target.getY(i))};
+      details.add(buildSite(site,relief.bank,(x,z)=>sampleElevation(samples,x/w,z/d)));
+    }
     else if(port)details.add(buildTerracedPort(center,dry,height,form));
     else if(form==='wood'||form==='glade'||form==='loft'){
       details.add(buildWoodlandSite(center,dry,height,form));
@@ -261,6 +268,10 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     }
     const cut=new THREE.Vector4(...origin,origin[0]+w*scale,origin[1]+d*scale);
     const patch={surface,water:drawWater(mesh,pigment,false),details,cut,pigment,height};
+    if(site && details.children[0] instanceof THREE.Group){
+      const model=details.children[0];
+      undressed.set(patch,()=>dressInstances(model,redraw));
+    }
     if(groundMask){
       // Use the height of this site. A fixed atlas-wide altitude can be
       // above the eye during a descent and turn off the ground scans.
@@ -277,6 +288,10 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     id:pack.id,bounds:pack.bounds,assets:pack.requires,sheetSize:[w,d],framing:recipe.framing??{},
     principal:new Set(recipe.highlights),worldMaterial,
     updateDetail(patch,camera,cssHeight,filter,enabled){
+      if(enabled && cssHeight && patch.pigment.value>.98 && undressed.has(patch)){
+        undressed.get(patch)!();
+        undressed.delete(patch);
+      }
       const entry=groundLayers.get(patch);
       if(!entry)return;
       const pixels=landscapeScreenScale(camera,entry.bounds,cssHeight);

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { buildVegetation,type PlantInstance } from '../renderer/vegetation.ts';
 import type { SitePlan } from '../series/site-plan.ts';
 import type { Point } from '../series/atlas-types.ts';
 import { signedDistance } from './geometry.ts';
@@ -23,7 +24,7 @@ const shapes={
   block:()=>new THREE.BoxGeometry(),round:()=>new THREE.CylinderGeometry(.5,.5,1,12),
   peak:()=>new THREE.ConeGeometry(.5,1,10),gable,
   crown:()=>new THREE.IcosahedronGeometry(.53,0),
-  bough:()=>new THREE.ConeGeometry(.5,1,7),
+
   dome:()=>new THREE.SphereGeometry(.5,14,8),
 };
 type Shape=keyof typeof shapes;
@@ -33,6 +34,7 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
   const group=new THREE.Group();
   group.name='Chapter approach';
   const parts=new Map<Shape,{matrix:THREE.Matrix4;color:THREE.Color}[]>();
+  const trees:PlantInstance[]=[];
   const pose=new THREE.Object3D();
   let seed=739391;
   const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
@@ -50,7 +52,7 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
   const positions:number[]=[],dyes:number[]=[],indices:number[]=[];
   function strip(a:Point,b:Point,width:number,color:Dye,lift:number,offset=0){
     const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
-    const n=Math.ceil(length/.6),across=Math.max(1,Math.ceil(width/1.1));
+    const n=Math.ceil(length/.36),across=Math.max(1,Math.ceil(width/.42));
     if(!n)return;
     const ink=new THREE.Color(color);
     for(let i=0;i<=n;i++){
@@ -92,19 +94,15 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
       return;
     }
     if(kind==='tree'||kind==='pine'){
-      const leaf=shade(tone??c.green,.74+random()*.48);
-      part('round',0,0,.24*h,w*.12,h*.63,w*.12,c.wood);
-      if(kind==='pine'){
-        for(let k=0;k<4;k++){
-          const span=1-.18*k;
-          part('bough',0,0,h*(.37+.156*k),w*span,h*(.44-.04*k),d*span,
-            shade(leaf,.7+k*.17),k*1.15);
-        }
+      if(!tone || kind==='pine'){
+        trees.push({x,y:base,z,height:h,form:kind==='pine'?1:0,shade:random(),bearing:random()*tau});
       }else{
-        for(let k=0;k<6;k++){
-          const angle=k*tau/5;
-          part('crown',k===5?0:Math.sin(angle)*w*.25,k===5?0:Math.cos(angle)*d*.25,
-            (k===5?.81:.57+.11*random())*h,w*.63,h*.45,d*.64,shade(leaf,.68+.11*k),angle);
+        // A tree with an explicitly specified crown colour is a landmark.
+        part('round',0,0,.24*h,w*.12,h*.63,w*.12,c.wood);
+        for(let k=0;k<9;k++){
+          const angle=k*tau/8;
+          part('crown',k===8?0:Math.sin(angle)*w*.25,k===8?0:Math.cos(angle)*d*.25,
+            (k===8?.81:.57+.15*random())*h,w*.56,h*.39,d*.59,shade(tone,.65+.085*k),angle);
         }
       }
       return;
@@ -227,8 +225,9 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
     if(kind==='road'||kind==='stream'||kind==='fall'||kind==='dyke'){
       const river=kind==='stream'||kind==='fall';
       const pigment=tone??(river?'#8ac6cb':kind==='dyke'?'#655943':'#dfbf87');
-      strip(a,b,w*1.08,shade(pigment,.65),.061);
-      strip(a,b,w*.89,pigment,.089);
+      const seam=k*.0007;
+      strip(a,b,w*1.08,shade(pigment,.65),.068+seam);
+      strip(a,b,w*.89,pigment,.108+seam);
       if(kind==='dyke')strip(a,b,w*.24,shade(c.soil,1.25),.12,-.37*w);
       if(river)strip(a,b,w*.22,shade(pigment,1.32),.119);
       if(kind==='fall'){
@@ -244,6 +243,24 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
       continue;
     }
 
+    if(kind==='gallery'){
+      // A roofed passage between two occupied floors. Endpoints lie inside
+      // their buildings so neither the sill nor the ridge ends in midair.
+      const floor=Math.max(height(...a),height(...b))+h;
+      const [x,z]=position(.5);
+      add('block',x,floor,z,length,.32,w,c.wood,yaw);
+      add('gable',x,floor+1.76,z,length,.89,w*1.34,tone??c.roof,yaw);
+      for(const sign of [-1,1]){
+        const [east,south]=position(.5,.45*w*sign);
+        add('block',east,floor+.45,south,length,.68,.19,c.wood,yaw);
+        const posts=Math.ceil(length/1.15);
+        for(let j=0;j<=posts;j++){
+          const [u,v]=position(j/posts,.45*w*sign);
+          add('block',u,floor+.78,v,.14,1.52,.14,c.wood,yaw);
+        }
+      }
+      continue;
+    }
     const span=kind==='bridge'||kind==='pier'||kind==='rope';
     const start=Math.max(.1,height(...a)),end=kind==='pier'?start:Math.max(.1,height(...b));
     const n=Math.ceil(length/(kind==='steps'||kind==='palisade'?.56:kind==='hedge'?1.02:1.45));
@@ -315,7 +332,8 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
     ground.setAttribute('color',new THREE.Float32BufferAttribute(dyes,3));
     ground.setIndex(indices);
     ground.computeVertexNormals();
-    const strokes=new THREE.Mesh(ground,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide}));
+    const strokes=new THREE.Mesh(ground,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,
+      polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,side:THREE.DoubleSide}));
     strokes.name='Ground paths';
     strokes.receiveShadow=true;
     group.add(strokes);
@@ -330,6 +348,12 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
     mesh.castShadow=mesh.receiveShadow=true;
     mesh.computeBoundingSphere();
     group.add(mesh);
+  }
+  if(trees.length){
+    const forest=buildVegetation(trees,[],height);
+    forest.update(14,0);
+    forest.object.traverse(o=>{if(o instanceof THREE.InstancedMesh)o.castShadow=true});
+    group.add(forest.object);
   }
   return group;
 }
