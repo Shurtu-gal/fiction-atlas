@@ -37,7 +37,7 @@ The approved sequence covers 2, 2B, 3, 4, the coordinated 5–7 reviews, 8, 8B, 
 
 ### Revised plan for the remaining work
 
-The reader offered **7,000 credits** and asked to protect the later stages. The proposed interpretation is a ceiling across the remaining sequence, starting at the offer. It replaces the remaining part of the old allowance only on approval. Keep the existing limits until then. Never add the two budgets. Include the agreed transfer of up to 500 unused credits from Goals 2–4 in the ceiling. Do not assume savings twice.
+The reader offered **7,000 credits** and asked to protect the later stages. The approved ceiling covers the remaining sequence, starting at the offer. It replaces the unspent portion of the earlier allowance. Never add the two budgets. Include the agreed transfer of up to 500 unused credits from Goals 2–4 in the ceiling. Do not assume savings twice.
 
 | Stage | Maximum credits within 7,000 | What remains protected |
 | --- | ---: | --- |
@@ -53,7 +53,7 @@ Share the usable 5–7 pool across all three worlds. Start with 30% each for Inh
 
 ### Original allocation for reconciliation
 
-The original 9,000 included all earlier work. Retain this table for reconciliation. Until acceptance of the revised ceiling, keep the 9,000 cumulative limit and the same live stop. Reassign at most 500 of confirmed earlier savings within that total.
+The original 9,000 included all earlier work. Retain this table for reconciliation. The revised limit above supersedes the original cumulative cap. The original table records the source of the approved transfer and the protected later allocations.
 
 | Goal | Planning envelope in credits | First evidence to collect |
 | --- | ---: | --- |
