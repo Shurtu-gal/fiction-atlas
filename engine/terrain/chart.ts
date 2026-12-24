@@ -8,7 +8,7 @@ import { buildOuterCanopy } from './outer-canopy.ts';
 import { buildWoodlandSite } from './woodland-site.ts';
 import { buildChartWoods } from './chart-woods.ts';
 import { compileCover, type LandCover } from './cover.ts';
-import { registerShelf,shelfField,withSeaContours } from './coastal-ink.ts';
+import { registerShelf,shelfField,shorelineCoverage,withSeaContours } from './coastal-ink.ts';
 import { bindPaperDetail,buildSettlement,paintChartPaper,paintSurveyMargin,paperNoise } from './chart-art.ts';
 import * as THREE from 'three';
 import { chartWidth,chartDepth,frameFor } from '../camera/frame.ts';
@@ -319,7 +319,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         }
         ctx.fill('evenodd');
       }
-      let shelf:Uint8Array|undefined;
+      let shelf:Uint8Array|undefined,shore:Uint8Array|undefined;
       if(coasts.length){
         const mask=document.createElement('canvas');
         mask.width=canvas.width; mask.height=canvas.height;
@@ -338,10 +338,11 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         }
         const raster=ink.getImageData(0,0,mask.width,mask.height);
         shelf=shelfField(raster.data,mask.width,mask.height,2);
+        shore=shorelineCoverage(raster.data,mask.width,mask.height);
       }
       if(mountain) paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain},recipe.relief??(()=>0),cover);
       const unknown=survey && paintSurveyMargin(ctx,survey);
-      if(shelf) registerShelf(canvas,shelf,unknown);
+      if(shelf) registerShelf(canvas,shelf,shore,unknown);
       const grid={columns:321,rows:193,heights:Array.from({length:321*193},(_,i)=>heightAt((i%321)*chartWidth/320,Math.floor(i/321)*chartDepth/192))};
       return {canvas,grid,water,cityCoast:()=>undefined,hillside:(left,top,step)=>(i,j)=>heightAt(left+i*step,top+j*step)};
     },

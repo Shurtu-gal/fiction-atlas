@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { shelfField } from '../engine/terrain/coastal-ink.ts';
+import { shelfField, shorelineCoverage } from '../engine/terrain/coastal-ink.ts';
 
 test('shelf distances have no plate seams, inland rings or spurious frame bands',()=>{
   const width=161, height=83;
@@ -29,4 +29,16 @@ test('sea rings wrap a small island symmetrically and close up across narrow wat
   mask[(mid+5)*4+3]=255;
   const narrow=shelfField(mask,w,w,3);
   assert.ok(narrow[mid+2]<22);
+});
+
+test('fractional shores cross at the painted edge with no row wrap or border frame',()=>{
+  const w=32, h=12, mask=new Uint8ClampedArray(4*w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)mask[(y*w+x)*4+3]=x<10?255:x===10?128:0;
+  const coverage=shorelineCoverage(mask,w,h);
+  assert.equal(coverage[0],255);
+  assert.equal(coverage[w-1],0);
+  assert.ok(Math.abs(coverage[10]-127.5)<1);
+  assert.ok(coverage[9]>coverage[10] && coverage[11]<coverage[10]);
+  for(let y=0;y<h;y++)assert.deepEqual(coverage.slice(y*w,y*w+w),coverage.slice(0,w));
+  assert.throws(()=>shorelineCoverage(mask,w+1,h));
 });

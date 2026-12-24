@@ -51,13 +51,30 @@ export function shelfField(mask:Uint8ClampedArray,w:number,h:number,ratio:number
 const fields=new WeakMap<HTMLCanvasElement,Uint8Array>();
 const leases=new WeakMap<THREE.Texture,THREE.DataTexture>();
 
-export function registerShelf(canvas:HTMLCanvasElement,field:Uint8Array,unknown?:Uint8Array){
-  if(!unknown){fields.set(canvas,field);return;}
-  if(unknown.length!==field.length)throw Error('Incompatible survey mask');
-  const channels=new Uint8Array(2*field.length);
+// A smoothed coverage field preserves the subpixel position of the inked
+// edge. Its half-coverage contour can be resampled at the current zoom.
+export function shorelineCoverage(mask:Uint8ClampedArray,width:number,height:number){
+  if(mask.length!==width*height*4)throw Error('Invalid shoreline mask');
+  const horizontal=new Uint16Array(width*height),result=new Uint8Array(width*height);
+  for(let y=0,i=0;y<height;y++)for(let x=0;x<width;x++,i++){
+    const k=4*i+3;
+    horizontal[i]=mask[x?k-4:k]+mask[k]*2+mask[x+1<width?k+4:k];
+  }
+  for(let y=0,i=0;y<height;y++)for(let x=0;x<width;x++,i++){
+    result[i]=Math.round((horizontal[y?i-width:i]+2*horizontal[i]+horizontal[y+1<height?i+width:i])/16);
+  }
+  return result;
+}
+
+export function registerShelf(canvas:HTMLCanvasElement,field:Uint8Array,shore?:Uint8Array,unknown?:Uint8Array){
+  if(!shore){fields.set(canvas,field);return;}
+  if(shore.length!==field.length || (unknown && unknown.length!==field.length))throw Error('Incompatible shelf channels');
+  const stride=unknown?4:2;
+  const channels=new Uint8Array(stride*field.length);
   for(let i=0;i<field.length;i++){
-    channels[2*i]=field[i];
-    channels[2*i+1]=unknown[i];
+    channels[stride*i]=field[i];
+    channels[stride*i+1]=shore[i];
+    if(unknown) channels[stride*i+2]=unknown[i];
   }
   fields.set(canvas,channels);
 }
@@ -68,10 +85,11 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
   const image=chart.image as HTMLCanvasElement;
   const field=fields.get(image);
   if(!field)return material;
+  const stride=field.length/(image.width*image.height);
   let map=leases.get(chart);
   if(!map){
-    const surveyed=field.length===image.width*image.height*2;
-    map=new THREE.DataTexture(field,image.width,image.height,surveyed?THREE.RGFormat:THREE.RedFormat);
+    const format=stride===4?THREE.RGBAFormat:stride===2?THREE.RGFormat:THREE.RedFormat;
+    map=new THREE.DataTexture(field,image.width,image.height,format);
     map.flipY=true;
     map.minFilter=THREE.LinearMipmapLinearFilter;
     map.magFilter=THREE.LinearFilter;
@@ -88,11 +106,15 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
   const compile=material.onBeforeCompile, key=material.customProgramCacheKey();
   const ratio={value:1};
   material.onBeforeRender=renderer=>{ratio.value=renderer.getPixelRatio();};
-  material.customProgramCacheKey=()=>key+'/shelf';
+  material.customProgramCacheKey=()=>key+'/shelf-'+stride;
   material.onBeforeCompile=(shader,renderer)=>{
     compile.call(material,shader,renderer);
     shader.uniforms.coastField={value:map};
     shader.uniforms.coastPixelRatio=ratio;
+    if(stride>1){
+      shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',
+        '#include <map_fragment>\n diffuseColor.rgb=refineShore(diffuseColor.rgb, vMapUv, map);');
+    }
     shader.fragmentShader=seaContours+shader.fragmentShader.replace('#include <color_fragment>',
       'diffuseColor.rgb = engraveCoast(diffuseColor.rgb, vMapUv);\n#include <color_fragment>');
   };
