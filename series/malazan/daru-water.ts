@@ -10,7 +10,12 @@ export const cityWharf:Point=[52,32];
 function chart([x,z]:Point):Point {
   return [708 + (x-cityWharf[0])*cityScale,232 + (z-cityWharf[1])*cityScale];
 }
-const urbanMaiten:readonly Point[]=[[21.5,31],[22.5,43],[19.5,52],[20,59]];
+// Ease the two schematic elbows below the bridge. The straight reach
+// through the bridge and the outflow into the countryside stay fixed.
+const urbanMaiten:readonly Point[] = [
+  [21.5,31],[22.5,43],[20.2,49.9],[19.76,51.4],[19.68,52.45],
+  [19.91,57.8],[19.87,59.05],[19.6,60],
+];
 export const maiten:readonly Point[] = [...urbanMaiten,...maitenLocal].map(chart);
 export const catlin:readonly Point[] = [[723,235.5],[723.4,234.9],[724,233.7],[726.3,232.9],[728.3,230.75],
   [729.8,230.82],[732.7,232.65],[735.5,233.1],[737,234.15],[740,236.17],[741.5,236.63],[744,236.45],[746,236]];

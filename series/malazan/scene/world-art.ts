@@ -71,7 +71,14 @@ export function canopyAt(x: number, z: number) {
     // The narrow Moranth belt runs up the western shore of Greenwater.
     const moranth=Math.hypot((x-678.4-(z-208)*.56)/5.1,(z-208)/4.8);
     const cloud=Math.hypot((x-683.5)/7.4,(z-212.8+(x-683.5)*.13)/2.85);
-    radius=Math.min(moranth,cloud);
+    // Open glades between stands, keeping a continuous main belt. The
+    // detail uses this same density field as the distant painted canopy.
+    const spur=Math.hypot((x-687.5)/3.2,(z-214.9)/2.45);
+    const tongue=Math.hypot((x-674.5)/2.5,(z-207.1)/2.3);
+    const gap=Math.min(Math.hypot((x-678.3)/1.4,(z-206.1)/.82),
+      Math.hypot((x-682.7)/1.95,(z-213.5)/.96),Math.hypot((x-686.1)/1.15,(z-211.2)/1.8));
+    const density=noise(x*.64,z*.57,156);
+    radius=Math.min(moranth,cloud,spur,tongue)+.58*(density-.44)+.78*(1-smooth(.25,1.55,gap));
   } else if (x>736 && x<755 && z>261 && z<270) {
     radius=Math.hypot((x-744)/6.55,(z-265.7+(x-744)*.15)/2.45);
   } else if (x>500 && x<545 && z>252 && z<270) {

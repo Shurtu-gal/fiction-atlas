@@ -485,8 +485,35 @@ export function buildDaru(elevation:(x:number,z:number)=>number, redraw?:()=>voi
     return Math.min(elevation(x-radius,z),elevation(x+radius,z),
       elevation(x,z-radius),elevation(x,z+radius)) < .055;
   };
-  const grass = scatterVegetation({left:9,top:28,right:118,bottom:82},1937,{
-    spacing:1.08,
+  // Groups along the two approaches, separated by breaks in the valley.
+  // Keep the path, bridge, burial ground and each foundation clear. Use
+  // a separate seed so planting never changes street or building choices.
+  const orchard = scatterVegetation({left:1,top:22,right:126,bottom:95},3409,{
+    spacing:1.19,
+    density(x,z) {
+      const drifts=.53+.24*Math.sin(x*.46-z*.26)+.24*Math.cos(z*.57+x*.21);
+      const fringe=Math.max(
+        1-Math.hypot((x-8)/14,(z-53)/13),
+        1-Math.hypot((x-16)/12,(z-69)/11),
+        1-Math.hypot((x-35)/15,(z-81.6)/6.9),
+        1-Math.hypot((x-57)/19,(z-83)/9.2),
+        1-Math.hypot((x-116)/10,(z-42)/24),
+        1-Math.hypot((x-110)/12,(z-81)/10),
+      );
+      const verge=1-Math.min(1,daruRoadMargin(x,z)/3.2);
+      return Math.min(.94,Math.max(0,1.75*fringe+.59*verge)*drifts);
+    },
+    elevation,
+    excludes:(x,z,r)=>excludes(x,z,r) || inside(x,z)
+      || Math.hypot(x-20.36,z-66.5)<3.2 || Math.hypot(x-22,z-45)<5.3
+      || nearOuterRoad(x,z,r+.25)
+      || hamlets.some(([u,v,n,m])=>Math.abs(x-u)<n+.9 && Math.abs(z-v)<m+1.2),
+    height:(_x,_z,roll)=>1.25+roll*1.75,
+    form:(x,z,roll)=>elevation(x,z)<.35 ? 2 : roll<.14 ? 1:0,
+  });
+  planted.push(...orchard);
+  const grass = scatterVegetation({left:1,top:28,right:121,bottom:89},1937,{
+    spacing:.81,
     density(x,z) {
       const waves = .32*Math.sin(x*.47+z*.29) + .23*Math.cos(z*.64-x*.12);
       return (inside(x,z) ? .15 : .53) * Math.max(0,.50+waves);
