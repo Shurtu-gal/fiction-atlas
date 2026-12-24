@@ -138,53 +138,71 @@ function leafSpray(
   mesh.face(f, a, vein);
 }
 
+function crownShell(
+  mesh: PlantGeometry, lower: number, rim: number[], upper: number, shoulder?: number[],
+) {
+  const top = shoulder ?? rim;
+  for (let i = 0; i < rim.length; i++) {
+    const next = (i + 1) % rim.length;
+    mesh.face(lower, rim[i], rim[next]);
+    if (shoulder) {
+      mesh.face(rim[i], shoulder[i], rim[next]);
+      mesh.face(rim[next], shoulder[i], shoulder[next]);
+    }
+    mesh.face(upper, top[next], top[i]);
+  }
+}
+
+function foliageLobe(
+  mesh: PlantGeometry, [x, y, z, width, depth, thickness, bearing]: BroadleafForm['crown'][number],
+  paint: ReturnType<typeof pigment>, tone: number, seed: number, sides: number,
+  detailed: boolean, tilt = .12,
+) {
+  const cos = Math.cos(bearing), sin = Math.sin(bearing);
+  const point = (angle: number, reach: number, lift: number, light: number) => {
+    const a = Math.cos(angle) * width * reach, b = Math.sin(angle) * depth * reach;
+    return mesh.vertex([x + cos * a - sin * b, y + lift + a * tilt, z + sin * a + cos * b], paint(light));
+  };
+  const lower = point(2.4, .23, -thickness * .84, tone - .36);
+  const upper = point(.7, .17, thickness, tone + .26);
+  const rim = Array.from({ length: sides }, (_, i) => {
+    const angle = (i + .21 * signed(seed, i, 0)) * tau / sides;
+    return point(angle, .95 + .14 * signed(seed, i, 2), thickness * (.02 + .25 * signed(seed, i, 3)),
+      tone - .07 + .12 * signed(seed, i, 6) - .07 * Math.cos(angle));
+  });
+  const shoulder = detailed ? Array.from({ length: sides }, (_, i) => {
+    const angle = (i + .27) * tau / sides;
+    return point(angle, .68 + .15 * signed(seed, i, 4), thickness * (.62 + .19 * signed(seed, i, 5)),
+      tone + .14 + .13 * signed(seed, i, 7));
+  }) : undefined;
+  crownShell(mesh, lower, rim, upper, shoulder);
+}
+
 function broadleaf(mesh: PlantGeometry, form: BroadleafForm, detailed: boolean) {
   const paint = pigment(form.foliage), grain = pigment(form.bark);
   const [radius, fork, tip, leanX, leanZ] = form.trunk;
-  if (detailed) bark(mesh, [[0, -.10, 0], [-leanX * .28, fork * .61, 0],
-    [leanX * .30, fork, leanZ * .30], [leanX, tip, leanZ]], radius, 6, grain, form.seed);
-  else bark(mesh, [[0, -.085, 0], [leanX*.43, .76, leanZ*.43]], radius, 3, grain, form.seed);
-  const sides = detailed ? 7 : 5;
-
-  for (const [i, [x, y, z, width, depth, thickness, bearing]] of form.crown.entries()) {
+  if (detailed) bark(mesh, [[0, -.10, 0], [0, .022, 0], [-leanX * .33, fork * .64, -.005],
+    [leanX * .30, fork, leanZ * .33], [leanX, tip, leanZ]], radius, 6, grain, form.seed);
+  else bark(mesh, [[0, -.085, 0], [leanX * .46, .69, leanZ * .43]], radius, 3, grain, form.seed);
+  const tilt = form.id === 'riparian' ? -.30 : .12;
+  for (const [i, profile] of form.crown.entries()) {
+    const [x, y, z, width, depth, thickness, bearing] = profile;
     const seed = form.seed + i * 17;
-    const lean = form.id === 'riparian' ? -.42 : .20;
-    const color = .44 + (y - .62) * .55 + signed(seed, i, 1) * .1;
+    const tone = .52 + (y - .66) * .61 + signed(seed, i, 1) * .10;
     if (detailed && i > 0) {
-      const bend = .46 + signed(seed, i, 4) * .12;
-      bark(mesh, [[leanX * .23, fork + i * .017, leanZ * .23], [x * bend, y * .79, z * bend],
-        [x, y + thickness * .12, z]], radius * (i < 4 ? .48 : .34), 4, grain, seed);
-      if (i < 4) bark(mesh, [[x * bend, y * .79, z * bend], [x + z * .23, y, z - x * .26]], radius * .22, 3, grain, seed);
+      const bend = .51 + signed(seed, i, 4) * .14;
+      const elbow: Vec = [x * bend - z * .11, (fork + y) * .52, z * bend + x * .14];
+      bark(mesh, [[leanX * .20, fork - .04 + i * .014, leanZ * .20], elbow, [x, y, z]],
+        radius * (i < 4 ? .63 : .47), 4, grain, seed);
+      if (i < 4) bark(mesh, [elbow, [x + z * .26, y - .035, z - x * .27]], radius * .31, 3, grain, seed + 11);
     }
-    const point = (angle: number, reach: number, lift: number): Vec => {
-      const l = Math.cos(angle) * width * reach, t = Math.sin(angle) * depth * reach;
-      return [x + Math.cos(bearing) * l - Math.sin(bearing) * t, y + lift + l * lean,
-        z + Math.sin(bearing) * l + Math.cos(bearing) * t];
-    };
-    const upper = mesh.vertex(point(bearing, .19, thickness * .92), paint(color + .23));
-    const lower = mesh.vertex(point(bearing + 2.4, .13, -thickness * .65), paint(color - .36));
-    const rings = Array.from({length: detailed ? 2 : 1}, (_, j) => Array.from({length:sides}, (_, k) => {
-      const angle = (k + j * .27) * tau / sides;
-      const reach = (j ? .62 : 1) * (.89 + .13 * signed(seed, k, 2));
-      const lift = thickness * ((j ? .67 : .02) + .24 * signed(seed, k, 3));
-      return mesh.vertex(point(angle, reach, lift), paint(color + (j ? .16 : -.07)
-        + .17 * signed(seed, k, 6) - .08 * Math.cos(angle - bearing)));
-    }));
-    for (let k = 0; k < sides; k++) {
-      const n = (k + 1) % sides;
-      mesh.face(lower, rings[0][k], rings[0][n]);
-      if (detailed) {
-        mesh.face(rings[0][k], rings[1][k], rings[0][n]);
-        mesh.face(rings[0][n], rings[1][k], rings[1][n]);
-        if ((k + i) % 2 === 0) {
-          const spot = k * tau / sides + signed(seed, k, 7) * .24;
-          leafSpray(mesh, point(spot + .22, .58 + .07 * signed(seed, k, 11), thickness * .23),
-            point(spot, .94 + .08 * signed(seed, k, 8), thickness * (.08 + .54 * signed(seed, k, 9))),
-            width * (.16 + .06 * signed(seed, k, 10)), paint, color + .08 + .16 * signed(seed, k, 6));
-        }
-      }
-      const rim = rings[rings.length - 1];
-      mesh.face(upper, rim[n], rim[k]);
+    foliageLobe(mesh, profile, paint, tone, seed, detailed ? 7 : 5, detailed, tilt);
+    if (detailed) {
+      const angle = bearing + .70 * signed(seed, i, 9);
+      const direction = x * Math.cos(angle) + z * Math.sin(angle) < 0 ? -1 : 1;
+      const dx = Math.cos(angle) * width * .69 * direction, dz = Math.sin(angle) * depth * .69 * direction;
+      foliageLobe(mesh, [x + dx, y + thickness * .17, z + dz, width * .48, depth * .51,
+        thickness * .56, bearing + .7], paint, tone + .09, seed + 35, 5, false, tilt);
     }
   }
 }
@@ -193,42 +211,39 @@ function conifer(mesh: PlantGeometry, form: ConiferForm, detailed: boolean) {
   const paint = pigment(form.foliage), grain = pigment(form.bark);
   const [radius, fork, tip, leanX, leanZ] = form.trunk;
   const stem = (y: number): Vec => [leanX * y ** 2, y, leanZ * y ** 2];
-  if (detailed) bark(mesh, [stem(-.085), stem(fork), stem(.66), stem(tip)], radius, 5, grain, form.seed);
-  else bark(mesh, [stem(-.085), stem(.57)], radius, 3, grain, form.seed);
+  if (detailed) bark(mesh, [stem(-.085), stem(.015), stem(fork), stem(.64), stem(tip)], radius, 5, grain, form.seed);
+  else bark(mesh, [stem(-.085), stem(.53)], radius, 3, grain, form.seed);
   for (const [tier, [y, width, rise, bearing]] of form.tiers.entries()) {
     const seed = form.seed + tier * 13;
-    const count = detailed ? (tier < 3 ? 5 : 4) : 4;
-    const top = mesh.vertex(stem(y + rise), paint(.46 + .045 * tier));
-    const core = mesh.vertex(stem(y + rise * .20), paint(.16));
+    const count = detailed && tier < 3 ? 5 : 4;
+    const tone = .43 + .059 * tier;
+    const upper = mesh.vertex(stem(y + rise), paint(tone + .24));
+    const lower = mesh.vertex(stem(y - rise * .19), paint(tone - .29));
     const trace = (angle: number, reach: number, lift: number): Vec =>
       [leanX * y ** 2 + Math.cos(angle) * width * reach, y + lift, leanZ * y ** 2 + Math.sin(angle) * width * reach];
+    const rim: number[] = [], shoulder: number[] = [];
     for (let i = 0; i < count; i++) {
-      const angle = bearing + i * tau / count + .19 * signed(seed, i, 0);
-      const reach = .87 + .13 * signed(seed, i, 1), side = 2.08 / count;
-      const droop = rise * (-.13 + .17 * signed(seed, i, 2));
-      const tone = .46 + .06 * tier + .13 * signed(seed, i, 3);
-      const twig = trace(angle, reach, droop);
-      const end = mesh.vertex(twig, paint(tone + .11));
-      const left = mesh.vertex(trace(angle - side, reach * .66, rise * .08), paint(tone - .06));
-      const right = mesh.vertex(trace(angle + side, reach * .63, rise * .10), paint(tone - .14));
+      const angle = bearing + (i + .15 * signed(seed, i, 0)) * tau / count;
+      const gap = bearing + (i + .49 + .09 * signed(seed, i, 5)) * tau / count;
+      const reach = .91 + .13 * signed(seed, i, 1);
+      const droop = rise * (-.17 + .16 * signed(seed, i, 2));
+      const boughTone = tone + .13 * signed(seed, i, 3);
+      rim.push(mesh.vertex(trace(angle, reach, droop), paint(boughTone + .07)),
+        mesh.vertex(trace(gap, .63 + .12 * signed(seed, i, 6), rise * .14), paint(boughTone - .13)));
       if (detailed) {
-        const ridge = mesh.vertex(trace(angle - .06, reach * .55, rise * .32), paint(tone + .10));
-        mesh.face(top, ridge, left);
-        mesh.face(top, right, ridge);
-        mesh.face(ridge, end, left);
-        mesh.face(ridge, right, end);
-        leafSpray(mesh, trace(angle, reach * .42, rise * .18),
-          trace(angle - side * .92, reach * .84, droop + .012), width * .14, paint, tone + .03);
-        if ((i + tier) % 2 === 0) leafSpray(mesh, trace(angle, reach * .62, rise * .09),
-          trace(angle + side * 1.08, reach * .86, droop), width * .12, paint, tone + .08);
-        if (tier < 2) bark(mesh, [stem(y - .06), trace(angle, reach * .66, droop)], radius * .23, 3, grain, seed + i);
-      } else {
-        mesh.face(top, end, left);
-        mesh.face(top, right, end);
+        shoulder.push(mesh.vertex(trace(angle - .06, reach * .56, rise * .50), paint(boughTone + .20)),
+          mesh.vertex(trace(gap, .45, rise * .54), paint(boughTone + .08)));
+        if (i % 3 !== tier % 3) {
+          const [x, boughY, z] = trace(angle, reach * .84, droop + rise * .13);
+          foliageLobe(mesh, [x, boughY, z, width * .28, width * .20, rise * .19, angle],
+            paint, boughTone + .09, seed + i, 5, false, -.60);
+        }
+        if (tier < 2 && i % 2 === tier) {
+          bark(mesh, [stem(y - .045), trace(angle, reach * .65, droop + .006)], radius * .34, 3, grain, seed + i);
+        }
       }
-      mesh.face(core, left, end);
-      mesh.face(core, end, right);
     }
+    crownShell(mesh, lower, rim, upper, detailed ? shoulder : undefined);
   }
 }
 
@@ -288,27 +303,34 @@ function instances(geometry: THREE.BufferGeometry, material: THREE.Material, pla
 }
 
 function contactShadows(plants: readonly PlantInstance[], elevation: GroundMask['elevation']) {
-  const positions: number[] = [], alphas: number[] = [];
+  const positions: number[] = [], alphas: number[] = [], triangles: number[] = [];
   const segments = 8;
   for (const { x, y, z, height, form, bearing, shade } of plants) {
-    const radius = height * (form === 1 ? .27 : .34), lift = Math.max(.009, height * .022);
-    const around = (i: number) => {
-      const angle = bearing + i * tau / segments;
-      const a = x + Math.cos(angle) * radius, b = z + Math.sin(angle) * radius;
-      const ground = elevation(a,b);
-      return [a, Number.isFinite(ground) ? ground + lift : y + lift, b];
-    };
-    let previous = around(0);
-    for (let i = 1; i <= segments; i++) {
-      const next = around(i);
-      positions.push(x,y+lift,z,...next,...previous);
-      alphas.push(.38 - shade * .09,0,0);
-      previous = next;
+    const radius = height * (form === 1 ? .31 : .38), lift = Math.max(.008, height * .018);
+    const center = alphas.length, strength = .42 - shade * .09;
+    positions.push(x, y + lift, z);
+    alphas.push(strength);
+    for (const reach of [.40, 1]) {
+      for (let i = 0; i < segments; i++) {
+        const angle = i * tau / segments;
+        const offset = .91 + .09 * Math.cos(3 * angle + bearing);
+        const dx = Math.cos(angle + bearing) * radius * reach * offset;
+        const dz = Math.sin(angle + bearing) * radius * reach * offset * .92;
+        const ground = elevation(x + dx, z + dz);
+        positions.push(x + dx, (Number.isFinite(ground) ? ground : y) + lift, z + dz);
+        alphas.push(reach < 1 ? strength * .43 : 0);
+      }
+    }
+    for (let i = 0; i < segments; i++) {
+      const a = center + 1 + i, b = center + 1 + (i + 1) % segments;
+      const outerA = a + segments, outerB = b + segments;
+      triangles.push(center, b, a, a, b, outerA, b, outerB, outerA);
     }
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
   geometry.setAttribute('shadowAlpha',new THREE.Float32BufferAttribute(alphas,1));
+  geometry.setIndex(triangles);
   const material = new THREE.ShaderMaterial({
     depthWrite: false, transparent: true,
     vertexShader: `

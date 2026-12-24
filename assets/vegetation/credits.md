@@ -1,5 +1,5 @@
 # Shared vegetation
 
-The atlas uses original broadleaf, conifer and riparian forms. `forms.ts` defines hand-placed crowns and boughs and authored pigment palettes. The shared renderer builds their meshes and understory in memory using only local data. No models, scans or foliage textures are distributed or downloaded.
+The atlas uses original broadleaf, conifer and riparian forms. `forms.ts` defines the crown and bough profiles and pigment palettes. The shared renderer builds the meshes and understory in memory from these local sources.
 
-Tree coordinates are normalized to a nominal height of one. Vertex colours use sRGB hex palettes converted to linear RGB through Three.js for lighting. Secondary shading is baked into the vertices so small crowns keep some depth under the same directional light as the terrain.
+Tree coordinates are normalized to a nominal height of one. Vertex colours use sRGB hex palettes converted to linear RGB through Three.js for lighting, with deeper greens in the crown interior and warmer greens around lit shoulders. Overlapping crown lobes and connected bough tiers carry the silhouette from the aerial models through to the rooted models. The rooted models add forks, smaller foliage lobes and soft contact shadows sampled against the terrain.

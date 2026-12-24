@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { InstancedMesh, Matrix4, Vector3 } from 'three';
+import { InstancedMesh, Matrix4, Mesh, Raycaster, Vector3 } from 'three';
 import { buildVegetation } from '../engine/renderer/vegetation.ts';
 import { blackdogTrees } from '../series/malazan/scene/terrain-scene.ts';
 import { blackdogBounds, blackdogCanopyAt } from '../series/malazan/scene/world-art.ts';
@@ -37,6 +37,43 @@ test('canopy and rooted models fit the scatter exclusion radius at all specimen 
         }
       }
     }
+  }
+});
+
+test('both levels of detail keep a full lower crown and mid-canopy silhouette', () => {
+  const { object } = buildVegetation(trees, [], elevation);
+  const ray = new Raycaster();
+  for (const group of object.children.slice(0, 2)) {
+    for (const [form, specimen] of group.children.slice(0, 3).entries()) {
+      assert.ok(specimen instanceof InstancedMesh);
+      const mesh = new Mesh(specimen.geometry, specimen.material);
+      const levels = form === 1 ? [.37, .47, .62] : [.57, .68, .77];
+      for (const y of levels) {
+        for (const x of [-.09, .09]) {
+          ray.set(new Vector3(x, y, 1), new Vector3(0, 0, -1));
+          assert.ok(ray.intersectObject(mesh).length, `${group.name}, form ${form}, x ${x}, y ${y}`);
+        }
+      }
+    }
+  }
+});
+
+test('rooted trees cast a fading contact wash that follows sloped terrain', () => {
+  const tree = { ...trees[0], x: 12, z: -8, y: elevation(12, -8) };
+  const { object } = buildVegetation([tree], [], elevation);
+  const wash = object.children[1].children[1];
+  assert.ok(wash instanceof Mesh && !(wash instanceof InstancedMesh));
+  const positions = wash.geometry.getAttribute('position');
+  const alpha = wash.geometry.getAttribute('shadowAlpha');
+  assert.equal(positions.count, 17);
+  assert.equal(wash.geometry.index!.count / 3, 24);
+  for (let i = 0; i < positions.count; i++) {
+    const y = elevation(positions.getX(i), positions.getZ(i));
+    assert.ok(Math.abs(positions.getY(i) - y - .018) < 1e-5);
+    const opacity = alpha.getX(i);
+    if (i === 0) assert.ok(opacity > .3);
+    else if (i <= 8) assert.ok(opacity > 0 && opacity < alpha.getX(0) / 2);
+    else assert.equal(opacity, 0);
   }
 });
 
