@@ -45,6 +45,7 @@ export function validateSnapshot(
       if (!record(ref) || !source(ref.source) || !revealed(ref.after)
         || typeof ref.text !== 'string' || typeof ref.certainty !== 'string' || !certainties.includes(ref.certainty)) return false;
       const section = ref.source.section;
+      if (ref.storyTime!==undefined && typeof ref.storyTime!=='string') return false;
       if (ref.mention!==undefined && (ref.mention!==true || ref.sighting!==undefined)) return false;
       if (ref.area!==undefined && (ref.sighting!=='earlier' || !panels.has(ref.area))) return false;
       if (visible.findIndex(c => c.completed === section) > visible.findIndex(c => c.id === ref.after)) return false;

@@ -1,0 +1,155 @@
+import assert from 'node:assert/strict';
+import { defineSeries } from '../engine/series/pack.ts';
+import { compileWater } from '../engine/terrain/water.ts';
+import { checkpointsFor, makeReading, validateReading } from '../engine/reading/reading.ts';
+import { validateSnapshot } from '../engine/reading/checkpoint.ts';
+import type { AtlasEntry, Panel, Point, Reference, SourceRef } from '../engine/series/atlas-types.ts';
+import type { Observation, ChartData, Review, Volume } from './model.ts';
+import { unique } from './evidence.ts';
+
+function checkPoint(p:Point){
+  assert.ok(p.length===2 && p.every(Number.isFinite) && p[0]>=0 && p[0]<=1000 && p[1]>=0 && p[1]<=600, 'Off-sheet point '+p);
+}
+
+const assets=['shared:material/limestone','shared:material/timber','shared:material/plaster',
+  'shared:material/clay-tile','shared:material/cobbles','shared:architecture/stone-arch','shared:shader/water'];
+
+export function compileReview(review:Review) {
+  unique([review],'series');
+  assert.ok(review.id!=='malazan' && review.space && review.era && review.calendar);
+  unique(review.plates,'plate');
+  unique(review.events,'observation');
+  unique(review.volumes,'volume');
+  unique(review.ridges,'ridge');
+  unique(review.water,'water');
+  for(const key of ['land','sea','mountain','roof'] as const) assert.match(review.palette[key],/^#[A-Fa-f0-9]{6}$/);
+  const sources=new Map(review.plates.map(plate=>{
+    const book=review.volumes.find(b=>b.id===(plate.volume??review.volumes[0].id));
+    assert.ok(book && plate.title.trim(),'Unknown plate volume');
+    return [plate.id,book.title+' · '+plate.title];
+  }));
+  function attribution(id:string){
+    const title=sources.get(id);
+    assert.ok(title,'Unregistered source plate · '+id);
+    return title;
+  }
+  for (const line of [...review.water,...review.ridges]){
+    attribution(line.plate);
+    assert.ok(line.points.length>=2,'Missing path · '+line.id);
+    line.points.forEach(checkPoint);
+    if('height' in line) assert.ok(line.height>0 && line.height<=12 && line.width>0 && Number.isFinite(line.width));
+  }
+  const chart:ChartData={
+    source:{
+      schemaVersion:1,assetCatalogVersion:1,id:review.id,title:review.label??review.title,subtitle:'Fiction Atlas',
+      bounds:[0,0,1000,600],landscapeUrl:'landscapes/'+review.id+'.json',
+      styleProfile:review.id,requires:assets,
+      volumes:review.volumes.map(({id,title,sections})=>({id,title,sections:sections.map(({id,name})=>({id,name}))})),
+      geography:review.places.filter(p=>!p.learned).map(({id,name,kind,at,note,plate,approximate,radius})=>{
+        assert.ok(['city','region','continent','lake','sea','island','channel'].includes(kind)&&
+          typeof approximate==='boolean' && note.trim(),'Bad location · '+id);
+        checkPoint(at);
+        return {id,name,kind,at,note,source:attribution(plate),approximate,...(approximate?{radius:radius??10}:{})};
+      })
+    },
+    water:review.water.map(({id,kind,plate,points,width})=>{
+      assert.ok(['lake','coast','river','canal'].includes(kind));
+      const area=kind==='coast'||kind==='lake';
+      assert.ok(area ? points.length>=3 : width && width>0 && Number.isFinite(width),'Invalid water course · '+id);
+      return {id,kind,source:attribution(plate),release:'permanent',precision:'schematic',importance:'major',
+        geometry:area?{type:'polygon',rings:[points]}:{type:'line',points,width:width!}};
+    }),
+    palette:review.palette,ridges:review.ridges.map(({points,width,height})=>({points,width,height})),
+  };
+  const pack=defineSeries(chart.source);
+  unique(review.places,'place');
+  const mapped=new Map(review.places.map(p=>[p.id,{...p,source:attribution(p.plate)}]));
+  for(const place of review.places)if(place.learned){
+    checkPoint(place.at);
+    assert.ok(review.volumes.find(v=>v.id===place.learned?.volume)?.sections.some(s=>s.id===place.learned?.section),'Invalid place release');
+  }
+  const water=compileWater(chart.water);
+  for(const place of pack.geography){
+    if(place.kind==='city')assert.ok(water.shoreDistance(...place.at)<0,'Wet city centre · '+place.id);
+  }
+  for(const e of review.events){
+    const book=review.volumes.find(v=>v.id===e.volume);
+    const learned=book?.sections.findIndex(s=>s.id===(e.after??e.section))??-1;
+    const cited=book?.sections.findIndex(s=>s.id===e.section)??-1;
+    assert.ok(cited>=0 && learned>=cited,'Invalid disclosure · '+e.id);
+    assert.ok(e.name.trim() && e.text.trim() && e.time.trim(),'Missing context · '+e.id);
+    if(e.interval) assert.ok(e.interval.length===2 && e.interval.every(Number.isFinite) && e.interval[1]>=e.interval[0]);
+    if(e.kind==='route')assert.ok(e.certainty==='approximate' && e.stops && e.stops.length>=2 &&
+      e.stops.every(id=>mapped.has(id)) && !e.at,'Unverified route · '+e.id);
+    else assert.ok(e.at && mapped.has(e.at) && !e.stops,'Unknown location · '+e.id);
+  }
+  const output=new Map<string,unknown>();
+  output.set('worlds/'+review.id+'.json',chart);
+  output.set(pack.landscapeUrl,{});
+  for(const [index,book] of review.volumes.entries()){
+    const plates=review.plates.filter(p=>(p.volume??review.volumes[0].id)===book.id)
+      .map(p=>({title:p.title,places:review.places.filter(s=>!s.learned && s.plate===p.id).map(s=>s.id)}))
+      .filter(p=>p.places.length).map((p,i)=>({...p,reference:book.title+' · Opening map '+(i+1)}));
+    const steps=checkpointsFor(book);
+    const candidates=review.events.filter(e=>e.volume===book.id);
+    for(const [n,{id}] of steps.entries()){
+      const safe=new Set(steps.slice(1,n+1).map(s=>s.id));
+      const visible=candidates.filter(e=>safe.has(e.after??e.section));
+      const panels=new Map<string,Panel>();
+      for(const place of review.places){
+        const when=place.learned;
+        if(!when || when.volume!==book.id || !safe.has(when.section))continue;
+        const section=book.sections.find(s=>s.id===when.section)!.name;
+        panels.set(place.id,{id:place.id,name:place.name,period:section,after:when.section,
+          source:{volume:book.id,section,scene:when.scene,paragraph:when.paragraph,...(when.end?{end:when.end}:{})},
+          anchor:{at:place.at,certainty:'approximate',radius:place.radius??12,evidence:place.note},terrain:[]});
+      }
+      for(const e of visible)for(const stop of e.stops??[e.at!]){
+        assert.ok(!mapped.get(stop)?.learned || panels.has(stop),'Event precedes the location · '+e.id);
+      }
+      const records=visible.map(e=>createEntry(e,book,mapped));
+      for(const {panel} of records)if(panel && !panels.has(panel.id))panels.set(panel.id,panel);
+      const mentions=visible.flatMap(e=>e.at?[{place:e.at,section:e.section,paragraph:e.paragraph,scene:e.scene}]:[]);
+      const visits=visible.flatMap(e=>e.at && !e.mention && e.certainty!=='reported'?
+        [{place:e.at,section:e.section,paragraph:e.paragraph,scene:e.scene}]:[]);
+      const prior=index===0?[]:review.plates.filter(p=>review.volumes.slice(0,index).some(b=>b.id===(p.volume??review.volumes[0].id)))
+        .flatMap(p=>review.places.filter(s=>!s.learned && s.plate===p.id).map(s=>[s.at[0],s.at[1],s.radius??10] as const));
+      const reading=makeReading(book,id,plates,mentions,visits,prior);
+      reading.coverage.partial=[...new Set(visible.map(e=>e.section))];
+      const data={checkpoint:id,entries:records.map(r=>r.entry),panels:[...panels.values()],reading};
+      assert.ok(validateSnapshot(undefined,data,id,steps,book.id),'Invalid story · '+id);
+      assert.ok(validateReading(pack,reading,book,id,data.panels),'Invalid reading · '+id);
+      output.set(pack.checkpointUrl(book.id,id),data);
+    }
+  }
+  return output;
+}
+
+function createEntry(event:Observation,book:Volume,locations:Map<string,ChartData['source']['geography'][number]>) {
+  const {kind,id,name,scene,paragraph,end,certainty,text,time}=event;
+  const after=event.after??event.section;
+  const section=book.sections.find(s=>s.id===event.section)!.name;
+  const source:SourceRef={volume:book.id,section,scene,paragraph,...(end?{end}:{})};
+  const ref:Reference={source,after,certainty,text,storyTime:time};
+  const entry:AtlasEntry={id,kind,name,aliases:[],references:[ref]};
+  let panel:Panel|undefined;
+  if(kind==='route'){
+    const stops=event.stops!.map(key=>locations.get(key)!);
+    entry.route={certainty,regional:{note:'Approximate connection between the named stops. The exact track is unknown.',
+      path:stops.map(stop=>stop.at),stops:stops.map(({name},index)=>({name,index}))}};
+  } else {
+    const place=locations.get(event.at!)!;
+    if(event.mention)ref.mention=true;
+    if(!event.mention && (kind==='character'||kind==='army') && certainty!=='approximate'){
+      ref.when=time;
+      ref.place=place.name;
+      ref.sighting=certainty==='reported'?'reported':'last';
+      if(certainty==='stated')entry.lastSeen={place:place.name,when:time};
+    }
+    if(!event.mention && certainty!=='reported'){
+      panel={id:place.id,name:place.name,period:time,after,source,terrain:[]};
+      entry.area=place.id;
+    }
+  }
+  return {panel,entry};
+}

@@ -1,0 +1,68 @@
+import type { AtlasBook, SeriesSource } from '../engine/series/manifest.ts';
+import type { Certainty, EntryKind, Geography, Point } from '../engine/series/atlas-types.ts';
+import type { WaterFeature } from '../engine/terrain/water.ts';
+
+type Id = string;
+export interface Volume extends AtlasBook {
+  epub:string;
+  sections:{id:Id;name:string;file:string;first?:number}[];
+}
+
+export interface Observation {
+  id:Id;
+  kind:EntryKind;
+  name:string;
+  volume:Id;
+  section:Id;
+  scene:number;
+  file?:string;
+  paragraph:number;
+  end?:number;
+  text:string;
+  time:string;
+  certainty:Certainty;
+  mention?:boolean;
+  at?:Id;
+  stops?:Id[];
+  // An order on a supported calendar, independent of release order.
+  interval?:[number,number];
+  after?:Id;
+  subject?:Id;
+}
+
+export interface Review {
+  id:Id;
+  title:string;
+  label?:string;
+  space:Id;
+  era:string;
+  calendar:string;
+  palette:{land:string;sea:string;mountain:string;roof:string};
+  plates:{id:Id;title:string;file:string;volume?:Id}[];
+  places:(Omit<Geography,'source'> & {plate:Id;learned?:Pick<Observation,'volume'|'section'|'scene'|'paragraph'|'file'|'end'>})[];
+  water:{id:Id;kind:'lake'|'coast'|'river'|'canal';points:Point[];plate:Id;width?:number}[];
+  ridges:{id:Id;points:Point[];width:number;height:number;plate:Id}[];
+  volumes:Volume[];
+  events:Observation[];
+}
+
+export interface ChartData {
+  source:SeriesSource;
+  palette:Review['palette'];
+  water:WaterFeature[];
+  ridges:Pick<Review['ridges'][number],'points'|'width'|'height'>[];
+}
+
+export interface Inventory {
+  title:string;
+  creator:string;
+  digest:string;
+  spine:{file:string;paragraphs:number;images:string[]}[];
+  images:string[];
+}
+
+export interface Approval {
+  version:1;
+  review:string;
+  editions:{volume:string;title:string;digest:string}[];
+}

@@ -99,6 +99,7 @@ export interface Reference {
   source: SourceRef;
   after: string;
   mention?: true;
+  storyTime?: string;
   text: string;
   certainty: Certainty;
   when?: string;
