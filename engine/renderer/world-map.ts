@@ -593,7 +593,7 @@ export class WorldMap {
   // Preserve the authored centre and reserve space for tall landmarks above
   // the skyline and the reading controls. Fit the group in camera coordinates.
   private fitApproach(site:import('../series/site-plan.ts').SitePlan,focus:Point,level:number) {
-    const angle=this.pose.pitch??.66,s=Math.sin(angle),c=Math.cos(angle);
+    const angle=this.pose.pitch??(site.shelves?.length ? .87 : .66),s=Math.sin(angle),c=Math.cos(angle);
     const yaw=this.pose.yaw,cy=Math.cos(yaw),sy=Math.sin(yaw);
     const slope=Math.tan(THREE.MathUtils.degToRad(this.camera.fov/2));
     let reach=0;
@@ -606,6 +606,18 @@ export class WorldMap {
         const depth=s*ahead+c*dy,up=c*dy-s*ahead;
         reach=Math.max(reach,depth+Math.max((Math.abs(lateral)+w*.5)/(this.aspect()*.94),
           (Math.abs(up)+d*.25)/(up>0?.70:.90))/slope);
+      }
+    }
+    for(const [outline,floor,thickness,deck] of site.shelves??[]){
+      for(const [x,z] of outline){
+        const dy=floor+thickness-level;
+        const ahead=(z-focus[1])*cy+(x-focus[0])*sy;
+        reach=Math.max(reach,s*ahead+c*dy+(c*dy-s*ahead)/(.76*slope));
+      }
+      for(const [,x,z,,,h] of deck?.pieces??[]){
+        const dy=floor+thickness+h-level;
+        const ahead=(z-focus[1])*cy+(x-focus[0])*sy;
+        reach=Math.max(reach,s*ahead+c*dy+(c*dy-s*ahead)/(.71*slope));
       }
     }
     return reach;
@@ -1002,7 +1014,8 @@ export class WorldMap {
     if (this.mode === 'world' || this.mode === 'region') return 0;
     const scale = Math.max(this.sceneScale / landscapeScale, this.fitScene() / 94);
     const detail = this.detailDistance();
-    const cap=this.activePanel?.approach?.site ? .66 : 1.02;
+    const site=this.activePanel?.approach?.site;
+    const cap=site ? (site.shelves?.length ? .87 : .66) : 1.02;
     return Math.min(cap,pitchFor(pose.distance / scale)) * (1 - THREE.MathUtils.smoothstep(pose.distance, detail * .84, detail));
   }
 

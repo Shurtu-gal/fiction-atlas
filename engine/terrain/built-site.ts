@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { buildLedge } from './ledge.ts';
 import { buildVegetation,type PlantInstance } from '../renderer/vegetation.ts';
 import type { SitePlan } from '../series/site-plan.ts';
 import type { Point } from '../series/atlas-types.ts';
@@ -234,11 +235,11 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
         // Let a drop terminate at the local stream, including the landing spray.
         const drop=Math.max(h,height(...a)-height(...b));
         if(h>1){
-          const [x,z]=position(.78);
+          const [x,z]=position(.57);
           add('crown',x,Math.max(0,height(...b))+drop*.23,z,w*1.12,drop*1.49,w*1.67,c.stone,yaw);
         }
         for(let j=0;j<8;j++){
-          const [x,z]=position(.94+(random()-.5)*.12,w*(j/8-.43));
+          const [x,z]=position(1.02+(random()-.5)*.095,w*(j/8-.43));
           const foot=Math.max(.05,height(x,z));
           add('block',x,foot+drop*.5,z,.33,Math.max(.2,drop),w*.15,shade(pigment,.92+.48*random()),yaw);
           add('crown',x,foot+.15,z,.84,.46,.91,'#e2f0ec');
@@ -352,6 +353,10 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
     mesh.castShadow=mesh.receiveShadow=true;
     mesh.computeBoundingSphere();
     group.add(mesh);
+  }
+  for(const [polygon,bottom,thickness,deck] of plan.shelves??[]){
+    group.add(buildLedge(polygon,bottom,thickness,c.stone));
+    if(deck)group.add(buildSite({pieces:deck.pieces,paths:deck.paths,colors:c},()=>1,()=>bottom+thickness));
   }
   if(trees.length){
     const forest=buildVegetation(trees,[],height);

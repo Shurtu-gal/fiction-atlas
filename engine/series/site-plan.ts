@@ -10,6 +10,10 @@ export interface SitePlan {
   // Elliptical relief [x,z, east-west radius, north-south radius, rise, optional rotation in degrees].
   // Negative heights carve a valley. Rise decays to zero at the edge.
   hills?:[number,number,number,number,number,number?][];
+  // Each terrace adds rise from its outline inward. A projecting ledge has
+  // two surfaces at the same coordinate, unlike an ordinary heightfield.
+  terraces?:[Point[],number][];
+  shelves?:[Point[],number,number,Pick<SitePlan,'pieces'|'paths'>?][];
   // Water polygons define local inlets only. Land polygons are raised islets
   // [shore polygon, height]. The surrounding chart takes over at the margins.
   water?:Point[][];
@@ -48,6 +52,15 @@ export function validSitePlan(plan:SitePlan|undefined):plan is SitePlan {
   return [c.green,c.stone,c.soil,c.light,c.wood,c.roof].every(color) &&
     list(plan.hills,64,([x,z,w,d,h,r=0])=>point(x,z) && range(w,.1,160) && range(d,.1,160) &&
       range(h,-40,50) && range(r,-360,360)) &&
+    list(plan.terraces,12,([p,h])=>trace(p,3) && range(h,.1,24)) &&
+    list(plan.shelves,3,([p,floor,thickness,deck])=>{
+      if(!trace(p,3) || !range(floor,.1,55) || !range(thickness,.1,30))return false;
+      if(deck===undefined)return true;
+      if(!Array.isArray(deck?.pieces) || !Array.isArray(deck?.paths) ||
+        deck.pieces.length>24 || deck.paths.length>12)return false;
+      return validSitePlan({colors:c,pieces:deck.pieces,paths:deck.paths}) &&
+        deck.pieces.every(([k])=>k==='tower'||k==='keep') && deck.paths.every(([k])=>k==='wall');
+    }) &&
     list(plan.water,20,p=>trace(p,3)) && list(plan.islands,32,([p,h])=>trace(p,3) && range(h,.1,32)) &&
     list(plan.pieces,180,([kind,x,z,w,d,h,r=0,tint])=>designs.includes(kind) && point(x,z) &&
       range(w,.1,100) && range(d,.1,90) && range(h,.01,75) && range(r,-360,360) && (tint===undefined || color(tint))) &&

@@ -6,6 +6,7 @@ import {surfaceRepeat} from '../../engine/materials/catalog.ts';
 // so the same stone course fits a round tower and a short section of wall.
 export function dressInstances(object:THREE.Group,redraw?:()=>void){
   for(const mesh of object.children){
+    if(mesh instanceof THREE.Group && mesh.name==='Chapter approach')dressInstances(mesh,redraw);
     if(!(mesh instanceof THREE.InstancedMesh))continue;
     const roof=mesh.name==='gable';
     if(!roof && mesh.name!=='block' && mesh.name!=='round')continue;

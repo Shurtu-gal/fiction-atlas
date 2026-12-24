@@ -30,6 +30,9 @@ export function siteRelief(site:SitePlan,chartBank:Sample,base:number,sea:string
       const q=((dx*hill.c+dz*hill.s)/hill.w)**2+((dz*hill.c-dx*hill.s)/hill.d)**2;
       if(q<1)ground+=hill.h*(1-q)**2;
     }
+    for(const [ring,rise] of site.terraces??[]){
+      ground+=rise*smoothstep(signedDistance(ring,x,z),0,.85);
+    }
     const grain=paperNoise(.18*x,.18*z)*.36+paperNoise(.57*x,.57*z)*.09;
     const width=site.islands?.length ? 1.25 : 4.2;
     return Math.max(.28,ground+grain)*smoothstep(dry,-.05,width);
