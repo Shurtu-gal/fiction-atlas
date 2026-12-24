@@ -24,6 +24,8 @@ export interface Observation {
   mention?:boolean;
   at?:Id;
   stops?:Id[];
+  // Per-leg shaping points do not become named stops.
+  via?:Point[][];
   // An order on a supported calendar, independent of release order.
   interval?:[number,number];
   after?:Id;

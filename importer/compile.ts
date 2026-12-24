@@ -81,7 +81,11 @@ export function compileReview(review:Review) {
     if(e.interval) assert.ok(e.interval.length===2 && e.interval.every(Number.isFinite) && e.interval[1]>=e.interval[0]);
     if(e.kind==='route')assert.ok(e.certainty==='approximate' && e.stops && e.stops.length>=2 &&
       e.stops.every(id=>mapped.has(id)) && !e.at,'Unverified route · '+e.id);
-    else assert.ok(e.at && mapped.has(e.at) && !e.stops,'Unknown location · '+e.id);
+    else assert.ok(e.at && mapped.has(e.at) && !e.stops && !e.via,'Unknown location · '+e.id);
+    if(e.via){
+      assert.equal(e.via.length,e.stops!.length-1,'Expected one set of bends per leg · '+e.id);
+      for(const leg of e.via)leg.forEach(checkPoint);
+    }
   }
   const output=new Map<string,unknown>();
   output.set('worlds/'+review.id+'.json',chart);
@@ -135,8 +139,15 @@ function createEntry(event:Observation,book:Volume,locations:Map<string,ChartDat
   let panel:Panel|undefined;
   if(kind==='route'){
     const stops=event.stops!.map(key=>locations.get(key)!);
+    const path:Point[]=[];
+    const waypoints=stops.map(({name,at},i)=>{
+      if(i)path.push(...(event.via?.[i-1]??[]));
+      const index=path.length;
+      path.push(at);
+      return {name,index};
+    });
     entry.route={certainty,regional:{note:'Approximate connection between the named stops. The exact track is unknown.',
-      path:stops.map(stop=>stop.at),stops:stops.map(({name},index)=>({name,index}))}};
+      path,stops:waypoints}};
   } else {
     const place=locations.get(event.at!)!;
     if(event.mention)ref.mention=true;

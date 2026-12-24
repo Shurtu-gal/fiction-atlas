@@ -33,7 +33,7 @@ export function verifyEdition(review:Review, volumeIndex:number, book:Inventory)
     assert.ok(positive(event.scene) && positive(event.paragraph) && positive(end) &&
       end>=event.paragraph && end<=limit,'Missing passage · '+event.id+' in '+file);
     assert.ok(location(file,event.paragraph)>=boundaries[i] &&
-      location(file,end)<(boundaries[i+1]??Infinity),'Passage outside its section · '+event.id);
+      (boundaries[i+1]!==undefined ? location(file,end)<boundaries[i+1] : file===section.file),'Passage outside its section · '+event.id);
   }
   return {volume:volume.id,title:book.title,digest:book.digest};
 }
