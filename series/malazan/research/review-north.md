@@ -37,3 +37,9 @@ The second printing confirms the complete Clatar Sea outline, Ugarat Odhan east 
 ## 6.3 · Malaz City
 
 Key 8 names the lesser channel at its northeastern mouth. Key 6 puts Riverwalk (N) on that channel’s south bank, toward the city. The revised guide follows the dry bank south of the lesser channel. Key 7 is south of the main channel. Raven Hill Park and the Old Upper Estates are printed between the channels, with the park farther south. The schematic fork compresses that span. The ridge wall is above the Redcave River, and the offshore islands and South Harbour stay tied to this city plan. Preserve Tiller and Autumn as bare names. The plan has no category for them. Farms and Pastures is a legible land-use label above Mock’s Cliff. Keep uncertain harbour lettering and existing access controls on keyed sites.
+
+## Unta at three reading positions
+
+The Quon Tali printing (6.1) locates the capital on the east coast. The wharves and access lanes connect the drawn city to that side of the sampled shore. They are illustrative. The plate does not supply their number, scale, street layout or a house plan. Do not use this reconstruction as evidence for the course of a character's walk.
+
+*Gardens of the Moon*, Chapter 1, paragraphs 385–392 support the approach to the estates and their gardens. The completed chapter releases this detail. *Deadhouse Gates*, Prologue, paragraph 44 supports the painted skyline. The completed prologue adds that detail to the earlier city. These are points of discovery. They do not establish when buildings were constructed.

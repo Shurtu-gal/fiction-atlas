@@ -18,6 +18,7 @@ export const profile: SceneProfile = {
     'lake-azur':{region:[44,29]}, 'gadrobi-hills':{region:46},
     'malaz-city':{streets:true,anchor:[28,45],scale:.079},
     'itko-kan':{pin:true,reach:8},
+    unta:{focus:[77,43],fit:1.04},
     genabaris:{focus:[72,46],fit:.82},
     pale:{focus:[83,41],anchor:[95,38],fit:.76,scale:.108},
     capustan:{streets:true,scale:.098,focus:[60,24],fit:.62,pointFit:.47},

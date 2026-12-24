@@ -2,6 +2,8 @@ import type { MapPanel } from '../../../engine/series/atlas-types.ts';
 import { library } from '../library.ts';
 
 const plans:Record<string,NonNullable<MapPanel['plan']>>={
+  capustan:{note:'The walled core stands on the north bank of the Catlin. Individual roofs are illustrative.',
+    source:'Memories of Ice · Opening maps 1 and 2'},
   letheras:{note:'Docks and canals on the north bank, South Tiers and Peaks across the river. Streets and buildings are illustrative.',
     source:'Midnight Tides · Central Letheras'},
   'malaz-city':{note:'Two river channels, the eastern wharves and the Hold. Buildings are illustrative.',
@@ -19,6 +21,10 @@ const plans:Record<string,NonNullable<MapPanel['plan']>>={
   coral:{note:'Coastal city on Coral Bay. Illustrative harbour and upland quarters.',
     source:'Genabackis · Earlier coastline'},
 };
+const skyline={note:'Painted spires and domes beyond the walled courts. Colour and positioning are illustrative.',
+  source:'Deadhouse Gates · Prologue · ¶ 44',edition:'skyline'};
+const estates={note:'Cobbles lead from compact streets to the gardens of the walled estates. The street course is illustrative.',
+  source:'Gardens of the Moon · Chapter 1 · ¶ 385–392',edition:'estates'};
 const laterCoral={note:'Western forest, harbour and eastern approach. The buildings and shoreline are approximate.',
   source:'Toll the Hounds · Opening map 2',edition:'later'};
 
@@ -28,9 +34,12 @@ export function preparePlans(panels:readonly MapPanel[],volume:string,checkpoint
   const book=library.findIndex(b=>b.id===volume);
   const section=library[book]?.sections.find(s=>s.id===checkpoint);
   if(book<0 || (!section && checkpoint!=='start'))return [...panels];
-  const reached=(index:number,from:string)=>book>index || (book===index && !!section
-    && library[book].sections.indexOf(section)>=library[book].sections.findIndex(s=>s.id===from));
+  function reached(index:number,from:string){
+    const target=library[index]?.sections.findIndex(s=>s.id===from) ?? -1;
+    return target>=0 && (book>index || (book===index && !!section && library[book].sections.indexOf(section)>=target));
+  }
   const mapped:MapPanel[]=panels.map(p=>{
+    if(p.id==='unta' && reached(0,'chapter-1'))return {...p,plan:reached(1,'prologue')?skyline:estates};
     const plan=p.id==='coral' && book>=7 ? laterCoral : plans[p.id];
     return plan ? {...p,plan} : p;
   });

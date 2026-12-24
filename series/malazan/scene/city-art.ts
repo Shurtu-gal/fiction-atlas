@@ -70,6 +70,8 @@ const settlementStyles: Record<(typeof citySites)[string] | 'arid', SettlementSt
   arid: { flatShare: .92, hipShare: .05, pitch: .58, wallScale: .82, parapet: .28,
     walls: ['d6ba96', 'ddc4a3', 'c6a985'], roofs: ['c4a17a', 'b99874', 'cbaa80'] },
 };
+const capitalApproach: Point[] = [[60,39],[57,34],[58,27],[64,23],[73,22],[84,26],[91,30]];
+const capitalFountains: Point[] = [[32,41],[42,39],[75,24],[98,43]];
 const citiesWithPlans = new Set(['capustan', 'darujhistan', 'genabaris', 'letheras', 'malaz-city', 'pale', 'unta']);
 
 function randomFor(id: string) {
@@ -241,6 +243,10 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
         for (let north = z; north >= 4; north -= .8) if (height(x, north) <= 0) return false;
       }
     }
+    // Preserve the open southern edge of the estate district even when the
+    // current volume has no street overlay. Otherwise houses fill the walk.
+    if (id==='unta' && closePlan && probes.some(([x,z])=>
+      x>=28 && x<101 && z>Math.min(65, 86-.43*x) - (x>89 ? .9*(x-89) : 0))) return false;
     if (dryLand.length && probes.some((point) => !dryLand.some((land) => inside(point, land.shape)))) return false;
     if (interior && footprint.some((point) => !inside(point, interior))) return false;
     if (exclusions.some((item) => (!authored || !hasIllustratedFootprint(id, item)) && overlaps(footprint, item.shape))) return false;
@@ -365,7 +371,7 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
     }
   }
 
-  function opening(a: Point, b: Point, low: number, high: number, center: number, width: number, tint = shadow, projection = .018) {
+  function opening(a: Point, b: Point, low: number, high: number, center: number, width: number, tint = shadow, projection = .018, target = buildings) {
     const dx = b[0] - a[0];
     const dz = b[1] - a[1];
     const side = Math.hypot(dx, dz);
@@ -373,7 +379,7 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
       y, a[1] + dz * along - dx * projection / side];
     const start = center - width / 2;
     const end = center + width / 2;
-    face(buildings, tint, at(start, low), at(start, high), at(end, high), at(end, low));
+    face(target, tint, at(start, low), at(start, high), at(end, high), at(end, low));
   }
 
   function house(rect: Rect, roof: Roof, project = toSite, interior?: readonly Point[], wallHeight?: number,
@@ -529,7 +535,7 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
     const shape = corners({ x, z, width, depth });
     const levels = shape.map(ground);
     const top = Math.max(...levels) + heightOfTower;
-    box(buildings, shape.map((point, i) => vertex(point, levels[i] - .51)), shape.map((point) => vertex(point, top)), masonry);
+    box(buildings, shape.map((point, i) => vertex(point, levels[i] - .51)), shape.map((point) => vertex(point, top)), masonry,surface.masonry);
     const cornice = corners({ x, z, width: width + .23, depth: depth + .23 });
     levelStone(cornice, top - .23, top + .06, ashlar);
     const crown = new THREE.Color(0x766f64);
@@ -659,6 +665,66 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
           width: 1.64 + variation() * .57, depth: 1.64 + variation() * .59 }, top, local, footprint);
       }
     }
+  }
+
+  function capitalGardens() {
+    // The chapter supplies the order of the landmarks, but no bearings.
+    // Fit the promenade to the gap between the two existing estate groups.
+    const floor = (x:number,z:number)=>ground([x,z])>.1;
+    const approach = capitalApproach;
+    groundedRoad(approach,2.03,.075,ashlar,p=>floor(...p),[1,1]);
+    const civic=newBatch();
+    function roof(x:number,z:number,r:number,tall:boolean,paint:number){
+      const n=tall?8:16;
+      const circle=(radius:number):Point[]=>Array.from({length:n},(_,i)=>{
+        const angle=i*2*Math.PI/n;
+        return [x+radius*Math.cos(angle),z+radius*Math.sin(angle)];
+      });
+      const foot=circle(r);
+      if(foot.some(p=>!floor(...p)))return;
+      const eave=Math.max(...foot.map(ground))+(tall?4.5:3.3);
+      const drum=circle(r*.90);
+      box(civic,foot.map(p=>vertex(p,ground(p)-.25)),foot.map(p=>vertex(p,eave-.97)),ashlar,surface.masonry);
+      box(civic,drum.map(p=>vertex(p,eave-1)),drum.map(p=>vertex(p,eave)),new THREE.Color(0xe6cc98),surface.plaster);
+      for(const y of [eave-.98,eave-.1])box(civic,foot.map(p=>vertex(p,y)),foot.map(p=>vertex(p,y+.17)),masonry,surface.masonry);
+      for(let i=0;i<n;i+=tall?1:2) opening(drum[i],drum[(i+1)%n],eave-.81,eave-.23,.5,.31,shadow,.018,civic);
+      const contour=tall?[[1,0],[.51,1.32],[.12,3.1]]:[[1,0],[.98,.36],[.84,.82],[.63,1.19],[.33,1.46],[.09,1.55]];
+      const tint=new THREE.Color(paint);
+      for(let j=1;j<contour.length;j++){
+        const a=circle(contour[j-1][0]*r),b=circle(contour[j][0]*r);
+        const y=eave+contour[j-1][1],cap=eave+contour[j][1];
+        for(let i=0;i<n;i++){
+          const k=(i+1)%n;
+          panel(civic,tint.clone().multiplyScalar(i%2?.93:1.08),surface.tile,
+            [vertex(a[i],y),vertex(b[i],cap),vertex(b[k],cap),vertex(a[k],y)]);
+        }
+      }
+      const finial=circle(r*.096),peak=eave+contour.at(-1)![1];
+      box(civic,finial.map(p=>vertex(p,peak-.08)),finial.map(p=>vertex(p,peak+.54)),new THREE.Color(0xd3a347));
+    }
+    // The later view adds the painted skyline beyond the walls, keeping
+    // ordinary houses, courtyards and the road in their earlier positions.
+    if(edition==='skyline'){
+      roof(52,22,1.05,true,0x327276);
+      roof(63,18,2.13,false,0x539b8e);
+      roof(70,17,1.21,true,0xcd692b);
+      roof(82,19,1.7,false,0x994731);
+      roof(90,20,.91,true,0x267975);
+    }
+    for(const [x,z] of capitalFountains){
+      if(!floor(x,z))continue;
+      const y=height(x,z);
+      const bowl=(r:number)=>Array.from({length:12},(_,j):Point=>[x+r*Math.cos(Math.PI*j/6),z+r*Math.sin(Math.PI*j/6)]);
+      box(civic,bowl(1.24).map(p=>vertex(p,ground(p)-.22)),bowl(1.24).map(p=>vertex(p,y+.28)),ashlar,surface.masonry);
+      face(civic,new THREE.Color(0x44959d),...bowl(1.04).reverse().map(p=>vertex(p,y+.31)));
+      box(civic,bowl(.23).map(p=>vertex(p,y+.31)),bowl(.16).map(p=>vertex(p,y+1.04)),ashlar,surface.masonry);
+      for(let j=0;j<12;j++){
+        const angle=j*Math.PI/6,px=x+3.1*Math.cos(angle),pz=z+2.4*Math.sin(angle);
+        if(!floor(px,pz)||waterLineDistance(approach,px,pz)<1.4) continue;
+        gardens.push({x:px,y:height(px,pz),z:pz,height:1.64+.54*Math.cos(j*2.4),bearing:angle,form:j%4===1?0:1,shade:(j*.69)%1});
+      }
+    }
+    group.add(mesh(civic,'Estate fountains and skyline',true));
   }
 
   function palace(footprint: readonly Point[], start: Point) {
@@ -1063,6 +1129,12 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
           for (let parcel = -1; parcel <= 1; parcel++) {
             const tx = x + parcel * (dense ? 2.36 : 3.07) + (random() - .5) * .39;
             const tz = z + side * (courtyard ? 2.48 : 1.99) + (random() - .5) * .32;
+            // Reserve the same open parcels at every checkpoint to keep the seeded blocks stable.
+            if (id === 'unta' && closePlan) {
+              const [x,z]=toSite([tx,tz]);
+              if (waterLineDistance(capitalApproach,x,z) < 2.95 ||
+                capitalFountains.some(([cx,cz])=>Math.hypot(cx-x,cz-z) < 4.8)) continue;
+            }
             if (Math.hypot(tx / 34, tz / 23) > 1.07 || random() < .065) continue;
             if (Math.abs(tx) < 4.35 && Math.abs(tz) < 4.45) continue;
             if (Math.abs(tx - (style < .5 ? blockWidth : -blockWidth)) < 2.95 && Math.abs(tz - blockDepth) < 3.1) continue;
@@ -1076,6 +1148,37 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
           }
         }
       }
+    }
+  }
+
+  // The regional coast establishes which side of Unta faces the water.
+  // Keep the illustrative wharves anchored to the sampled bank across eras.
+  function easternWharves() {
+    const timber = new THREE.Color(0x987456);
+    const landings: Point[] = [];
+    for (const z of [44,50,56]) {
+      let x=96;
+      while (x<146 && height(x,z)>.02) x+=.28;
+      if (x>=146 || x<102) continue;
+      const end=x+(z===50?10:7), start=x-1.7;
+      const width=z===50?2.4:1.7;
+      if ([z-width/2,z+width/2].some(v=>height(start,v)<=.12 || height(x+2,v)>.03 || height(end,v)>.03)) continue;
+      const y=Math.max(.45,height(start,z)+.14);
+      const deck=corners({x:(end+start)/2,z,width:end-start,depth:width});
+      box(quay,deck.map(p=>vertex(p,y-.32)),deck.map(p=>vertex(p,y)),timber,surface.timber);
+      for (let i=0;i<4;i++) for(const side of [-1,1]) {
+        const post=corners({x:start+.24+i*(end-start-.48)/3,z:z+side*(width/2-.09),width:.26,depth:.26});
+        box(quay,post.map(p=>vertex(p,-1)),post.map(p=>vertex(p,y+.36)),shadow,surface.timber);
+      }
+      landings.push([start-2,z]);
+      groundedRoad([[start-2,z],[start+.15,z]],width,.08,ashlar,p=>ground(p)>.03,[0,0]);
+      if(start>113) for(const at of [start-7,start-12]) {
+        house({x:at,z:z-2.1,width:4.25,depth:2.6},'gable',p=>p,undefined,1.7);
+      }
+    }
+    if (landings.length>1) groundedRoad(landings,2.5,.09,ashlar,p=>ground(p)>.04,[0,0]);
+    for (const [x,z] of landings) {
+      groundedRoad([[90,z+2],[99,z],[x,z]],1.65,.075,stone,p=>ground(p)>.04,[4,0]);
     }
   }
 
@@ -1252,7 +1355,8 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
     if (riverCity) group.add(riverCity);
     else {
       neighborhoods();
-      shoreLandings();
+      if (id==='unta' && closePlan) easternWharves();
+      else shoreLandings();
       if (dense && closePlan) harbourDistrict();
     }
   }
@@ -1261,6 +1365,7 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
     if (id === 'unta') palace(terrain.shape, terrain.shape[0]);
   }
 
+  if(closePlan && id==='unta' && edition) capitalGardens();
   if(gardens.length) {
     const grove=buildVegetation(gardens,[],height);
     grove.object.name='Courtyard gardens';
