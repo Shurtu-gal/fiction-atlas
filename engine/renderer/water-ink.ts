@@ -66,6 +66,13 @@ function lineBatch(size: number, color: number, linewidth: number, worldUnits: b
     + useChannelWidth(material.fragmentShader).replace('gl_FragColor = vec4( diffuseColor.rgb, alpha );',
       'gl_FragColor = vec4( diffuseColor.rgb, alpha * vWaterWeight );');
   if (blendOnce) {
+    // Project a continuous pen at each shared vertex. A section-by-section
+    // switch between a hairline and a world-space tube leaves holes at bends.
+    if(!worldUnits) material.vertexShader=material.vertexShader.replace('offset *= linewidth;',`
+      float clipDepth = position.y < .5 ? clipStart.w : clipEnd.w;
+      float projectedWidth = vWaterWidth * .5 * resolution.y * projectionMatrix[1][1] / max(.001, clipDepth);
+      offset *= max(linewidth, projectedWidth);
+    `);
     // Preserve the derivative-based soft edge without also sending the
     // faded opacity to multisample coverage during normal alpha blending.
     material.defines.WATER_SOFT_EDGE = '';
@@ -98,6 +105,7 @@ export class WaterInk {
   private readonly density = { value: 1 };
   private readonly vector = new THREE.Vector3();
   private readonly groundHeight: GroundHeight;
+  private readonly projectedInk: boolean;
   private readonly channelCoverage: NonNullable<SceneProfile['channelCoverage']>;
 
   visibleMode(id: string) {
@@ -109,6 +117,7 @@ export class WaterInk {
   constructor(network: WaterNetwork, groundHeight: GroundHeight,
     channelCoverage?: SceneProfile['channelCoverage']) {
     this.groundHeight = groundHeight;
+    this.projectedInk = Boolean(channelCoverage);
     this.channelCoverage = channelCoverage ?? chartCoverage;
     const field = basinField(network.features);
     this.depths = new THREE.DataTexture(field.data,field.width,field.height,THREE.RedFormat);
@@ -167,7 +176,7 @@ export class WaterInk {
       }
     }
     this.strokes = lineBatch(segments, 0x286075, 1.45, false, Boolean(channelCoverage));
-    this.banks = lineBatch(segments, waterColor, 1, true, Boolean(channelCoverage));
+    this.banks = lineBatch(this.projectedInk?0:segments, waterColor, 1, true, Boolean(channelCoverage));
     this.object.add(this.strokes.mesh, this.banks.mesh);
   }
 
@@ -252,18 +261,19 @@ export class WaterInk {
       if (channel.style.mode === 'hidden') continue;
       for (let i = 1; i < channel.points.length; i++) {
         const a = channel.points[i - 1], b = channel.points[i];
-        const local = measureWater([a, b], project, viewport, { channelWidth: channel.width });
+        const local = measureWater([a, b], project, viewport, this.projectedInk ? {} : { channelWidth: channel.width });
         if (!local.visibleLength) continue;
         // At regional scale keep one narrow pen instead of a thick flat
         // ribbon. Let the actual banks take over at the relief handoff.
         const width = local.width * bankScale;
-        const style = chooseWaterStyle({ ...local, width, kind: 'channel', importance: 'major' }, channel.styles[i - 1]);
+        const style = this.projectedInk ? undefined : chooseWaterStyle({ ...local, width, kind: 'channel', importance: 'major' }, channel.styles[i - 1]);
         channel.styles[i - 1] = style;
+        const bankWeight = style?.bankWeight ?? 0;
         const startCoverage = this.channelCoverage(a, cut, blend, channel.width);
         const endCoverage = this.channelCoverage(b, cut, blend, channel.width);
         if (startCoverage <= 0 && endCoverage <= 0) continue;
-        if (style.bankWeight > 0) bankCount = writeReach(this.banks, bankCount, style.bankWeight);
-        if (style.bankWeight < 1) strokeCount = writeReach(this.strokes, strokeCount, 1 - style.bankWeight);
+        if (bankWeight > 0) bankCount = writeReach(this.banks, bankCount, bankWeight);
+        if (bankWeight < 1) strokeCount = writeReach(this.strokes, strokeCount, 1 - bankWeight);
 
         function writeReach(batch: ReturnType<typeof lineBatch>, index: number, opacity: number) {
           const positions = batch.buffer.array;

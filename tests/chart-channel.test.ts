@@ -43,8 +43,9 @@ test('the imported chart passes the seam opacity to both ends of each river reac
   camera.updateMatrixWorld();
   const cut = new Vector4(0, -7.2, 19.2, 7.2);
   ink.update(camera, 600, 450, cut, 1);
-  const bank = ink.object.children.find(item => item instanceof LineSegments2 && item.material.worldUnits);
+  const bank = ink.object.children.find(item => item instanceof LineSegments2 && !item.material.worldUnits);
   assert.ok(bank instanceof LineSegments2);
+  assert.match(bank.material.vertexShader,/max\(linewidth, projectedWidth\)/);
   assert.equal(bank.material.alphaToCoverage, false);
   assert.equal(bank.material.defines.WATER_SOFT_EDGE, '');
   const parameters = bank.geometry.getAttribute('waterParameters');
@@ -52,6 +53,7 @@ test('the imported chart passes the seam opacity to both ends of each river reac
   const ends = bank.geometry.getAttribute('instanceEnd');
   let translucent = 0;
   for (let i = 0; i < bank.geometry.instanceCount; i++) {
+    assert.equal(parameters.getZ(i),1);
     if (parameters.getX(i) > 0 && parameters.getX(i) < 1) translucent++;
     if (i > 0 && ends.getX(i - 1) === starts.getX(i)) {
       assert.equal(parameters.getY(i - 1), parameters.getX(i));
