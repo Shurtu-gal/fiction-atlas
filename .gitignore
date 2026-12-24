@@ -12,3 +12,5 @@ __pycache__/
 *.epub
 *.pdf
 series/malazan/research/*.html
+public/worlds/
+public/landscapes/

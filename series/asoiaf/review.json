@@ -1,0 +1,119 @@
+{
+  "id": "asoiaf",
+  "title": "A Song of Ice and Fire",
+  "label": "Ice & Fire",
+  "space": "the-north",
+  "era": "Undated",
+  "calendar": "Unknown",
+  "palette": {"land": "#a6ad8e", "sea": "#37596a", "mountain": "#81796c", "roof": "#624b44"},
+  "plates": [{"id": "north", "title": "The North", "file": "00001.jpg"}],
+  "places": [
+    {"id": "haunted-forest", "name": "The Haunted Forest", "kind": "region", "at": [623, 43], "note": "The wooded country beyond the Wall. The point represents the region.", "plate": "north", "approximate": true},
+    {"id": "the-wall", "name": "The Wall", "kind": "region", "at": [669, 100], "note": "An east–west barrier across the northern edge of the Gift. The point represents a stretch of the Wall.", "plate": "north", "approximate": true},
+    {"id": "shadow-tower", "name": "The Shadow Tower", "kind": "city", "at": [550, 111], "note": "A castle at the western end of the Wall on this sheet.", "plate": "north", "approximate": false},
+    {"id": "castle-black", "name": "Castle Black", "kind": "city", "at": [644, 114], "note": "A castle just south of the Wall and east of the Shadow Tower.", "plate": "north", "approximate": false},
+    {"id": "eastwatch-by-the-sea", "name": "Eastwatch by the Sea", "kind": "city", "at": [743, 117], "note": "A castle where the Wall reaches the eastern shore.", "plate": "north", "approximate": false},
+    {"id": "the-gift", "name": "The Gift", "kind": "region", "at": [688, 159], "note": "The band of land directly south of the Wall.", "plate": "north", "approximate": true},
+    {"id": "bay-of-seals", "name": "Bay of Seals", "kind": "sea", "at": [840, 169], "note": "The bay east of the Wall and northwest of Karhold.", "plate": "north", "approximate": true},
+    {"id": "bear-island", "name": "Bear Island", "kind": "island", "at": [256, 263], "note": "An island off the northwestern mainland coast.", "plate": "north", "approximate": false},
+    {"id": "last-hearth", "name": "Last Hearth", "kind": "city", "at": [693, 281], "note": "A castle inland and south of the Gift.", "plate": "north", "approximate": false},
+    {"id": "deepwood-motte", "name": "Deepwood Motte", "kind": "city", "at": [309, 395], "note": "A castle in the western woodland near the coast.", "plate": "north", "approximate": false},
+    {"id": "karhold", "name": "Karhold", "kind": "city", "at": [900, 393], "note": "A castle in the forest on the eastern peninsula.", "plate": "north", "approximate": false},
+    {"id": "the-dreadfort", "name": "The Dreadfort", "kind": "city", "at": [727, 490], "note": "A castle east and slightly north of Winterfell.", "plate": "north", "approximate": false},
+    {"id": "wolfswood", "name": "Wolfswood", "kind": "region", "at": [360, 462], "note": "The woodland west and northwest of Winterfell.", "plate": "north", "approximate": true},
+    {"id": "winterfell", "name": "Winterfell", "kind": "city", "at": [471, 537], "note": "A castle on the kingsroad, west of the White Knife.", "plate": "north", "approximate": false}
+  ],
+  "water": [
+    {
+      "id": "northern-mainland", "kind": "coast", "plate": "north",
+      "points": [
+        [52, 0], [798, 0], [802, 23], [795, 36], [784, 33], [780, 64], [764, 80],
+        [745, 94], [747, 110], [753, 128], [757, 152], [782, 176], [792, 200], [790, 262],
+        [796, 275], [812, 268], [830, 278], [856, 287], [877, 297], [894, 307], [908, 300],
+        [925, 284], [950, 284], [969, 296], [975, 326], [984, 358], [977, 389], [966, 413],
+        [963, 429], [941, 444], [916, 442], [910, 431], [899, 449], [902, 475], [893, 500],
+        [877, 513], [863, 519], [858, 543], [849, 547], [826, 532], [810, 520], [800, 520],
+        [804, 530], [816, 542], [803, 549], [813, 562], [805, 575], [825, 585], [833, 600],
+        [99, 600], [96, 582], [88, 567], [101, 557], [100, 545], [90, 537], [98, 520],
+        [117, 528], [132, 520], [127, 510], [105, 500], [99, 490], [101, 479], [120, 475],
+        [121, 460], [139, 447], [141, 407], [132, 386], [114, 379], [99, 374], [94, 364],
+        [109, 354], [120, 354], [125, 334], [135, 333], [143, 346], [164, 354], [174, 375],
+        [192, 381], [200, 413], [218, 426], [231, 420], [244, 411], [255, 407], [273, 388],
+        [271, 377], [260, 358], [259, 336], [265, 329], [271, 334], [270, 353], [280, 369],
+        [297, 375], [314, 367], [325, 372], [340, 375], [346, 362], [360, 369], [365, 360],
+        [379, 361], [392, 337], [397, 322], [387, 315], [389, 303], [401, 281], [402, 258],
+        [385, 241], [386, 229], [404, 221], [423, 205], [437, 198], [460, 188], [467, 171],
+        [481, 155], [487, 139], [468, 146], [446, 152], [414, 148], [393, 147], [367, 126],
+        [353, 116], [364, 104], [380, 92], [391, 85], [420, 85], [426, 76], [406, 68],
+        [390, 62], [372, 61], [365, 55], [355, 61], [346, 58], [344, 71], [324, 82],
+        [305, 111], [284, 131], [277, 147], [262, 155], [251, 156], [240, 171], [230, 179],
+        [215, 175], [202, 165], [191, 151], [174, 130], [153, 114], [147, 103], [137, 110],
+        [125, 103], [114, 87], [123, 73], [109, 70], [91, 72], [69, 75], [55, 69]
+      ]
+    },
+    {"id": "bear-island-shore", "kind": "coast", "points": [[220, 259], [235, 249], [246, 237], [259, 236], [280, 243], [285, 252], [284, 261], [292, 272], [282, 280], [265, 287], [254, 285], [248, 278], [247, 287], [234, 293], [225, 286]], "plate": "north"},
+    {"id": "inland-lake", "kind": "lake", "points": [[584, 440], [585, 418], [584, 400], [589, 379], [588, 365], [593, 353], [603, 352], [610, 367], [608, 380], [602, 403], [595, 422]], "plate": "north"},
+    {"id": "white-knife", "kind": "river", "points": [[650, 417], [639, 437], [623, 453], [604, 462], [590, 472], [577, 491], [574, 510], [567, 537], [553, 554], [548, 578], [540, 600]], "width": 2.5, "plate": "north"},
+    {"id": "last-river", "kind": "river", "points": [[546, 240], [568, 255], [583, 264], [600, 268], [606, 287], [635, 290], [652, 298], [660, 322], [688, 331], [704, 341], [719, 361], [738, 382], [761, 392], [770, 415], [781, 441], [786, 469], [796, 489], [800, 520]], "width": 2.5, "plate": "north"}
+  ],
+  "ridges": [
+    {"id": "frostfangs", "points": [[375, 4], [407, 19], [438, 24], [457, 45], [480, 70], [499, 88]], "width": 30, "height": 9, "plate": "north"},
+    {"id": "western-uplands", "points": [[436, 235], [472, 222], [512, 226], [556, 241], [602, 247]], "width": 36, "height": 7, "plate": "north"},
+    {"id": "wolfswood-uplands", "points": [[411, 352], [442, 341], [464, 356], [484, 378], [505, 399]], "width": 28, "height": 7, "plate": "north"},
+    {"id": "lake-east-uplands", "points": [[620, 413], [644, 396], [670, 406], [690, 391], [713, 404]], "width": 22, "height": 5, "plate": "north"}
+  ],
+  "volumes": [
+    {
+      "id": "a-game-of-thrones",
+      "title": "A Game of Thrones",
+      "epub": "Fiction/A Song of Ice and Fire/01 - A Game of Thrones - George R. R. Martin.epub",
+      "sections": [
+        {"id": "prologue", "name": "Prologue", "file": "game-of-thrones-04.html"},
+        {"id": "bran-one", "name": "Bran I", "file": "game-of-thrones-05.html"},
+        {"id": "catelyn-one", "name": "Catelyn I", "file": "game-of-thrones-06.html"}
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "ranging-beyond-the-wall", "kind": "route", "name": "Ranging beyond the Wall", "volume": "a-game-of-thrones", "section": "prologue",
+      "scene": 1, "paragraph": 12, "text": "Will recalls nine days of riding north, northwest, and north again away from the Wall while tracking wildling raiders in the haunted forest.",
+      "time": "The preceding nine days", "certainty": "approximate", "stops": ["the-wall", "haunted-forest"]
+    },
+    {
+      "id": "will-reaches-the-clearing", "kind": "place", "name": "A clearing in the haunted forest", "volume": "a-game-of-thrones", "section": "prologue",
+      "scene": 1, "paragraph": 69, "text": "Will looks down from the ridge toward the clearing he scouted earlier. Its exact location within the forest is unknown.",
+      "time": "After nightfall", "certainty": "approximate", "at": "haunted-forest"
+    },
+    {
+      "id": "castle-black-mentioned", "kind": "place", "name": "Castle Black mentioned", "volume": "a-game-of-thrones", "section": "prologue",
+      "scene": 1, "paragraph": 78, "text": "Waymar Royce speaks of returning to Castle Black after finding the people Will tracked.",
+      "time": "That night", "certainty": "stated", "at": "castle-black", "mention": true
+    },
+    {
+      "id": "other-confronts-royce", "kind": "character", "name": "An Other confronts Royce", "volume": "a-game-of-thrones", "section": "prologue",
+      "scene": 1, "paragraph": 86, "text": "A tall, pale figure emerges from the woods and stands before Royce as Will watches from a tree.",
+      "time": "That night", "certainty": "approximate", "at": "haunted-forest"
+    },
+    {
+      "id": "will-sees-royce-again", "kind": "character", "name": "Will sees Royce standing", "volume": "a-game-of-thrones", "section": "prologue",
+      "scene": 1, "paragraph": 106, "text": "After climbing down and finding Royce lying in the snow, Will looks up to find him standing over him.",
+      "time": "Later that night", "certainty": "approximate", "at": "haunted-forest"
+    },
+    {
+      "id": "bran-rides-toward-winterfell", "kind": "place", "name": "Winterfell is the party’s destination", "volume": "a-game-of-thrones", "section": "bran-one",
+      "scene": 1, "paragraph": 13, "text": "Bran rides with his brothers toward Winterfell after the execution at a holdfast in the hills.",
+      "time": "The ninth year of summer, later that morning", "certainty": "stated", "at": "winterfell", "mention": true
+    },
+    {
+      "id": "winterfell-godswood", "kind": "place", "name": "Winterfell’s godswood", "volume": "a-game-of-thrones", "section": "catelyn-one",
+      "scene": 1, "paragraph": 3, "end": 4, "text": "Catelyn seeks her husband in the old woodland enclosed by Winterfell.",
+      "time": "That evening", "certainty": "stated", "at": "winterfell"
+    },
+    {
+      "id": "royal-visit-reported", "kind": "character", "name": "Robert’s visit is announced", "volume": "a-game-of-thrones", "section": "catelyn-one",
+      "scene": 1, "paragraph": 37, "text": "Catelyn tells Ned that the king’s letter announces a visit to Winterfell.",
+      "time": "That evening", "certainty": "reported", "at": "winterfell", "mention": true
+    }
+  ]
+}

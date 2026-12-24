@@ -1,0 +1,59 @@
+{
+  "id": "middle-earth",
+  "title": "The Lord of the Rings",
+  "label": "Middle-earth",
+  "space": "shire",
+  "era": "Third Age",
+  "calendar": "Shire-reckoning",
+  "palette": {"land": "#a7ad78", "sea": "#456d78", "mountain": "#8b775a", "roof": "#71503a"},
+  "plates": [
+    {"id": "shire", "title": "A Part of the Shire", "file": "OEBPS/images/Art_P024.jpg"}
+  ],
+  "places": [
+    {"id": "the-hill", "name": "The Hill", "kind": "region", "at": [133, 65], "note": "Low rise immediately north of Hobbiton.", "plate": "shire", "approximate": true},
+    {"id": "hobbiton", "name": "Hobbiton", "kind": "city", "at": [139, 103], "note": "Village on the Water, northwest of Bywater.", "plate": "shire", "approximate": true},
+    {"id": "bywater", "name": "Bywater", "kind": "city", "at": [200, 139], "note": "Village by Bywater Pool, north of the East Road.", "plate": "shire", "approximate": true},
+    {"id": "bywater-pool", "name": "Bywater Pool", "kind": "lake", "at": [208, 126], "note": "Bulge in the Water beside Bywater.", "plate": "shire", "approximate": true},
+    {"id": "green-hill-country", "name": "Green Hill Country", "kind": "region", "at": [331, 354], "note": "Hills south of the East Road, extending east toward Woody End.", "plate": "shire", "approximate": true},
+    {"id": "woody-end", "name": "Woody End", "kind": "region", "at": [629, 364], "note": "Wooded upland east of the Green Hill Country, above the western edge of the Marish.", "plate": "shire", "approximate": true},
+    {"id": "woodhall", "name": "Woodhall", "kind": "city", "at": [731, 307], "note": "Village on the northeast edge of Woody End.", "plate": "shire", "approximate": true},
+    {"id": "stock", "name": "Stock", "kind": "city", "at": [855, 244], "note": "Village west of the Brandywine and northwest of Bucklebury Ferry.", "plate": "shire", "approximate": true},
+    {"id": "the-marish", "name": "The Marish", "kind": "region", "at": [848, 324], "note": "Low country between the wooded hills and the Brandywine, south of Stock.", "plate": "shire", "approximate": true},
+    {"id": "bucklebury-ferry", "name": "Bucklebury Ferry", "kind": "region", "at": [909, 276], "note": "Crossing of the Brandywine southeast of Stock.", "plate": "shire", "approximate": true},
+    {"id": "buckland", "name": "Buckland", "kind": "region", "at": [943, 293], "note": "Narrow country east of the Brandywine and west of the Old Forest.", "plate": "shire", "approximate": true}
+  ],
+  "water": [
+    {"id": "the-water", "kind": "river", "points": [[0, 17], [15, 55], [48, 93], [74, 99], [135, 101], [158, 105], [187, 124], [208, 126], [259, 139], [299, 137], [354, 128], [400, 124], [453, 107]], "width": 2, "plate": "shire"},
+    {"id": "bywater-pool-water", "kind": "lake", "points": [[192, 120], [208, 118], [223, 124], [221, 133], [206, 135], [194, 128]], "plate": "shire"},
+    {"id": "stock-brook", "kind": "river", "points": [[651, 379], [678, 371], [722, 347], [760, 312], [796, 301], [834, 280], [865, 251]], "width": 1.5, "plate": "shire"},
+    {"id": "brandywine", "kind": "river", "points": [[792, 0], [808, 34], [823, 82], [834, 118], [857, 154], [872, 200], [891, 219], [905, 257], [920, 280], [928, 324], [931, 362], [941, 394], [949, 438], [966, 480], [994, 514], [1000, 528]], "width": 3, "plate": "shire"}
+  ],
+  "ridges": [
+    {"id": "green-hills", "points": [[67, 324], [120, 322], [171, 331], [221, 343], [276, 360], [331, 352], [373, 354], [432, 364], [482, 349]], "width": 26, "height": 5, "plate": "shire"},
+    {"id": "woody-end-hills", "points": [[499, 345], [560, 341], [617, 339], [663, 343], [705, 328]], "width": 22, "height": 4, "plate": "shire"}
+  ],
+  "volumes": [
+    {
+      "id": "fellowship",
+      "title": "The Fellowship of the Ring",
+      "epub": "Fiction/The Lord of the Rings & Middle-earth/01 - The Fellowship of the Ring - J. R. R. Tolkien.epub",
+      "sections": [
+        {"id": "chapter-1", "name": "A Long-Expected Party", "file": "OEBPS/Fellowshipofth_chap-1.html"},
+        {"id": "chapter-2", "name": "The Shadow of the Past", "file": "OEBPS/Fellowshipofth_chap-2.html"},
+        {"id": "chapter-3", "name": "Three Is Company", "file": "OEBPS/Fellowshipofth_chap-3.html"},
+        {"id": "chapter-4", "name": "A Short Cut to Mushrooms", "file": "OEBPS/Fellowshipofth_chap-4.html"},
+        {"id": "chapter-5", "name": "A Conspiracy Unmasked", "file": "OEBPS/Fellowshipofth_chap-5.html"}
+      ]
+    }
+  ],
+  "events": [
+    {"id": "party-field", "kind": "place", "name": "The birthday field", "volume": "fellowship", "section": "chapter-1", "scene": 6, "paragraph": 43, "end": 47, "text": "Bilbo welcomes the party guests to the pavilion field south of his front door at Bag End.", "time": "22 September 1401 S.R.", "certainty": "stated", "at": "the-hill"},
+    {"id": "gandalf-returns", "kind": "character", "name": "Gandalf returns to Bag End", "volume": "fellowship", "section": "chapter-2", "scene": 5, "paragraph": 35, "end": 39, "text": "Gandalf arrives at Frodo’s study window at twilight, and the two talk into the night.", "time": "Early April 1418 S.R.", "certainty": "stated", "at": "the-hill"},
+    {"id": "walk-to-green-hills", "kind": "route", "name": "From Hobbiton into the Green Hills", "volume": "fellowship", "section": "chapter-3", "scene": 6, "paragraph": 48, "end": 61, "text": "Frodo and Pippin meet Sam below the Hill. They cross the Water west of Hobbiton and the East Road farther south, then turn southeast into the Green Hill Country and stop in a fir wood.", "time": "Night of 23–24 September 1418 S.R.", "certainty": "approximate", "stops": ["the-hill", "green-hill-country"]},
+    {"id": "black-rider-on-road", "kind": "character", "name": "A Black Rider on the road", "volume": "fellowship", "section": "chapter-3", "scene": 8, "paragraph": 86, "end": 95, "text": "On the road toward Woody End, Frodo watches a cloaked horseman halt beside his hiding place and sniff the air before riding on.", "time": "Late afternoon, 24 September 1418 S.R.", "certainty": "approximate", "at": "woody-end"},
+    {"id": "gildor-in-the-lane", "kind": "character", "name": "Gildor and the Elves", "volume": "fellowship", "section": "chapter-3", "scene": 9, "paragraph": 174, "end": 183, "text": "A company of Elves passes the hobbits’ hiding place in the lane. The last Elf greets Frodo by name and introduces himself as Gildor Inglorion.", "time": "Night of 24–25 September 1418 S.R.", "certainty": "approximate", "at": "woody-end"},
+    {"id": "lights-of-woodhall", "kind": "place", "name": "Lights below the clearing", "volume": "fellowship", "section": "chapter-3", "scene": 10, "paragraph": 193, "end": 194, "text": "The Elves lead the hobbits to a clearing on a wooded shoulder above the lowlands, where the lights of Woodhall are visible below.", "time": "Night of 24–25 September 1418 S.R.", "certainty": "stated", "at": "woodhall"},
+    {"id": "shortcut-to-marish", "kind": "route", "name": "Across the Stock-brook into the Marish", "volume": "fellowship", "section": "chapter-4", "scene": 2, "paragraph": 45, "end": 71, "text": "From the hills above Woodhall the hobbits descend through thickets, wade the Stock-brook and come out too far south. They cross the fields to the gate of Farmer Maggot’s land.", "time": "25 September 1418 S.R.", "certainty": "approximate", "stops": ["woody-end", "the-marish"]},
+    {"id": "ferry-to-buckland", "kind": "route", "name": "Across the Brandywine", "volume": "fellowship", "section": "chapter-5", "scene": 1, "paragraph": 4, "end": 10, "text": "Merry leads the group onto the ferry at the west landing. They cross the Brandywine and step ashore in Buckland.", "time": "Night of 25 September 1418 S.R.", "certainty": "approximate", "stops": ["bucklebury-ferry", "buckland"]}
+  ]
+}

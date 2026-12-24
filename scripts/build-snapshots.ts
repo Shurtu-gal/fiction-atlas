@@ -1,3 +1,4 @@
+import { published, write } from '../importer/files.ts';
 import { capustanNames } from '../series/malazan/capustan-plan.ts';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { library } from '../series/malazan/library.ts';
@@ -102,3 +103,5 @@ for (const [index, volume] of library.entries()) {
   }));
   priorDiscovery = mergeDiscovery([...priorDiscovery,...(discoveries.at(-1) ?? [])]);
 }
+
+for (const [name,data] of published()) write('public/'+name,data);

@@ -1,0 +1,116 @@
+{
+  "id": "inheritance",
+  "title": "The Inheritance Cycle",
+  "label": "Inheritance",
+  "space": "alagaesia",
+  "era": "Undated",
+  "calendar": "Unknown",
+  "palette": {
+    "land": "#a4ad81",
+    "sea": "#365967",
+    "mountain": "#797565",
+    "roof": "#674a36"
+  },
+  "plates": [
+    {"id": "west", "title": "Alagaësia", "file": "content/resources/image001_3_3.jpg"}
+  ],
+  "places": [
+    {"id": "the-spine", "name": "The Spine", "kind": "region", "at": [204, 299], "note": "Mountain range along the western coast.", "plate": "west", "approximate": true},
+    {"id": "hunting-glen", "name": "Hunting glen", "kind": "region", "at": [272, 100], "note": "A forest clearing in the Spine. Its position within the range is schematic.", "plate": "west", "approximate": true,
+      "learned": {"volume": "eragon", "section": "discovery", "paragraph": 16, "scene": 1}},
+    {"id": "anora-ravine", "name": "Anora ravine", "kind": "region", "at": [343, 76], "note": "The Anora runs below a steep ravine above the valley. The approach is schematic.", "plate": "west", "approximate": true,
+      "learned": {"volume": "eragon", "section": "palancar-valley", "paragraph": 12, "scene": 1}},
+    {"id": "igualda-falls", "name": "Igualda Falls", "kind": "region", "at": [390, 83], "note": "The falls mark the north end of Palancar Valley.", "plate": "west", "approximate": true,
+      "learned": {"volume": "eragon", "section": "palancar-valley", "paragraph": 20, "scene": 2}},
+    {"id": "carvahall", "name": "Carvahall", "kind": "city", "at": [414, 102], "note": "Village near the north end of Palancar Valley.", "plate": "west", "approximate": true},
+    {"id": "palancar-valley", "name": "Palancar Valley", "kind": "region", "at": [393, 179], "note": "A settled valley along the Anora River.", "plate": "west", "approximate": true,
+      "learned": {"volume": "eragon", "section": "palancar-valley", "paragraph": 20, "scene": 2}},
+    {"id": "garrows-farm", "name": "Garrow’s farm", "kind": "region", "at": [402, 136], "note": "A farmstead off the southbound road from Carvahall, with fields beside the Anora.", "plate": "west", "approximate": true,
+      "learned": {"volume": "eragon", "section": "palancar-valley", "paragraph": 144, "scene": 2}},
+    {"id": "therinsford", "name": "Therinsford", "kind": "city", "at": [357, 167], "note": "Village downriver from Carvahall.", "plate": "west", "approximate": true},
+    {"id": "utgard", "name": "Utgard", "kind": "region", "at": [448, 190], "note": "A mountain near the bend in the lower valley.", "plate": "west", "approximate": true},
+    {"id": "narda", "name": "Narda", "kind": "city", "at": [33, 276], "note": "Coastal settlement west of the Spine.", "plate": "west", "approximate": true},
+    {"id": "ceunon", "name": "Ceunon", "kind": "city", "at": [686, 38], "note": "Settlement northeast of Carvahall.", "plate": "west", "approximate": true},
+    {"id": "isenstar", "name": "Isenstar", "kind": "lake", "at": [762, 424], "note": "Lake southeast of Palancar Valley.", "plate": "west", "approximate": true}
+  ],
+  "water": [
+    {
+      "id": "western-coast", "kind": "coast", "plate": "west",
+      "points": [[271,0],[252,19],[210,33],[219,48],[195,57],[186,81],[157,95],[119,110],[95,105],[62,124],[33,143],[19,167],[33,186],[14,210],[19,238],[5,262],[0,271],[0,376],[14,395],[14,433],[5,462],[19,495],[0,524],[0,600],[1000,600],[1000,0]]
+    },
+    {
+      "id": "anora-river", "kind": "river", "width": 2.5, "plate": "west",
+      "points": [[333,71],[343,76],[362,76],[376,81],[390,83],[405,93],[405,105],[390,119],[381,138],[367,152],[367,171],[390,190],[433,219],[476,238],[510,233],[533,219],[548,205],[562,186],[571,162],[586,133]]
+    },
+    {
+      "id": "isenstar-shore", "kind": "lake", "plate": "west",
+      "points": [[729,348],[748,352],[771,362],[805,357],[829,333],[857,333],[871,352],[900,338],[914,352],[905,376],[881,395],[881,424],[852,452],[829,471],[814,500],[790,510],[767,495],[748,500],[729,490],[700,490],[686,476],[667,481],[662,467],[681,443],[719,438],[724,419],[705,395],[710,367]]
+    }
+  ],
+  "ridges": [
+    {
+      "id": "spine-crest", "width": 25, "height": 8, "plate": "west",
+      "points": [[452,0],[414,24],[376,43],[343,57],[300,71],[252,90],[238,119],[229,157],[210,181],[200,219],[186,252],[176,290],[181,333],[195,381],[205,438],[219,500],[238,552],[257,600]]
+    },
+    {
+      "id": "utgard-relief", "width": 21, "height": 5, "plate": "west",
+      "points": [[519,81],[490,100],[476,119],[457,138],[442,162],[448,190]]
+    }
+  ],
+  "volumes": [
+    {
+      "id": "eragon",
+      "title": "Eragon",
+      "epub": "Fiction/The Inheritance Cycle/01 - Eragon - Christopher Paolini.epub",
+      "sections": [
+        {"id": "shade-of-fear", "name": "Prologue: Shade of Fear", "file": "content/Eragon_split_4.html"},
+        {"id": "discovery", "name": "Discovery", "file": "content/Eragon_split_5.html"},
+        {"id": "palancar-valley", "name": "Palancar Valley", "file": "content/Eragon_split_6.html"},
+        {"id": "dragon-tales", "name": "Dragon Tales", "file": "content/Eragon_split_7.html", "first": 5},
+        {"id": "fates-gift", "name": "Fate’s Gift", "file": "content/Eragon_split_7.html", "first": 234}
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "hunting-in-the-spine", "kind": "character", "name": "Eragon tracks a doe", "volume": "eragon", "section": "discovery", "scene": 1, "paragraph": 12, "end": 16,
+      "text": "Eragon follows a limping doe deep into the Spine to find meat for his family.",
+      "time": "Third night of the hunt", "certainty": "stated", "at": "the-spine"
+    },
+    {
+      "id": "blue-stone-in-the-glen", "kind": "place", "name": "A stone in the scorched glen", "volume": "eragon", "section": "discovery", "scene": 1, "paragraph": 24, "end": 26,
+      "text": "After a blast scatters the deer, Eragon finds a polished blue stone amid the scorched grass.",
+      "time": "That night", "certainty": "stated", "at": "hunting-glen"
+    },
+    {
+      "id": "trail-to-the-anora", "kind": "route", "name": "From the glen to the Anora ravine", "volume": "eragon", "section": "palancar-valley", "scene": 1, "paragraph": 6, "end": 14,
+      "text": "Eragon leaves the glen on a rough game trail and camps above the Anora River that evening.",
+      "time": "The day after the discovery", "certainty": "approximate", "stops": ["hunting-glen", "anora-ravine"]
+    },
+    {
+      "id": "descent-to-carvahall", "kind": "route", "name": "Past Igualda Falls to Carvahall", "volume": "eragon", "section": "palancar-valley", "scene": 2, "paragraph": 18, "end": 24,
+      "text": "After another day and a half of travel, Eragon reaches a lookout beside the falls and descends to Carvahall by dusk.",
+      "time": "From shortly after noon to dusk", "certainty": "approximate", "stops": ["anora-ravine", "igualda-falls", "carvahall"]
+    },
+    {
+      "id": "valley-from-the-falls", "kind": "place", "name": "The valley from above", "volume": "eragon", "section": "palancar-valley", "scene": 2, "paragraph": 20,
+      "text": "From the falls, Eragon looks over the valley and sees the Anora winding past fields toward its southern end.",
+      "time": "Shortly after noon", "certainty": "stated", "at": "palancar-valley", "mention": true
+    },
+    {
+      "id": "home-from-carvahall", "kind": "route", "name": "From Carvahall to the farm", "volume": "eragon", "section": "palancar-valley", "scene": 2, "paragraph": 134, "end": 146,
+      "text": "Eragon leaves the village with the meat and turns from the southbound road onto the footpath up to his family’s farm.",
+      "time": "That evening", "certainty": "approximate", "stops": ["carvahall", "garrows-farm"]
+    },
+    {
+      "id": "merlock-examines-the-stone", "kind": "character", "name": "Merlock examines the stone", "volume": "eragon", "section": "dragon-tales", "scene": 2, "paragraph": 84, "end": 88,
+      "text": "Merlock says the stone is hollow and shows Eragon and Garrow how it rings when struck.",
+      "time": "During the traders’ visit", "certainty": "reported", "at": "carvahall"
+    },
+    {
+      "id": "dragon-at-the-farm", "kind": "character", "name": "A dragon hatches", "volume": "eragon", "section": "fates-gift", "scene": 2, "paragraph": 256,
+      "text": "A dragon breaks out of the blue shell in Eragon’s room at the farm.",
+      "time": "Later that night", "certainty": "stated", "at": "garrows-farm"
+    }
+  ]
+}

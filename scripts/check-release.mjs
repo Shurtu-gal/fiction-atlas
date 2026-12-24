@@ -193,6 +193,43 @@ for(const [n,volume] of library.entries()){
   }
   console.log(volume.title,eligible.size,'checkpoints,',rows,'new observations');
 }
+// Check the independent edition gates and the exact allowlist of public files.
+for (const {id} of JSON.parse(get('series/library.json'))) {
+  assert.match(id,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+  const data=JSON.parse(get('series/'+id+'/review.json'));
+  const world='worlds/'+id+'.json', land='landscapes/'+id+'.json';
+  const chart=JSON.parse(get('dist/'+world));
+  assert.equal(chart.source.id,id);
+  assert.deepEqual(chart.source.geography.map(p=>p.id),data.places.filter(p=>!p.learned).map(p=>p.id));
+  assert.ok(!JSON.stringify(chart).match(/\.epub|\.xhtml|\.html|"events":/));
+  assert.deepEqual(JSON.parse(get('dist/'+land)),{});
+  expectedFiles.add(world);
+  expectedFiles.add(land);
+  for(const book of data.volumes){
+    const finished=new Set();
+    for(const step of checkpointsFor(book)){
+      const path='checkpoints/'+id+'/'+book.id+'/'+step.id+'.json';
+      expectedFiles.add(path);
+      if(step.id!=='start')finished.add(step.id);
+      const frame=JSON.parse(get('dist/'+path));
+      assert.equal(frame.reading.volume,book.id);
+      assert.equal(frame.checkpoint,step.id);
+      const released=data.events.filter(e=>e.volume===book.id && finished.has(e.after??e.section));
+      assert.deepEqual(frame.entries.map(e=>e.id),released.map(e=>e.id));
+      for(const p of data.places.filter(p=>p.learned)){
+        assert.equal(frame.panels.some(a=>a.id===p.id),p.learned.volume===book.id && finished.has(p.learned.section));
+      }
+      for(const e of frame.entries){
+        const original=released.find(r=>r.id===e.id);
+        const source=e.references[0].source;
+        assert.equal(source.section,book.sections.find(s=>s.id===original.section).name);
+        assert.equal(source.paragraph,original.paragraph);
+        assert.equal(source.scene,original.scene);
+        if(original.mention || original.certainty==='reported')assert.ok(!e.plot && !e.area && !e.lastSeen);
+      }
+    }
+  }
+}
 assert.deepEqual(files,[...expectedFiles].sort());
 for(const path of files) release.update(path+' '+hash(get('dist/'+path))+'\n');
 assert.equal(builds.size,273);
