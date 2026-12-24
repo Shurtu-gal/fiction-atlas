@@ -1375,6 +1375,12 @@ export class WorldMap {
     // Set type around the principal cities before their captions are laid out.
     // Once placed, a city's button and leader take over its reservation.
     for (const { label, x, y, active, broad, pin } of visible) {
+      // A selected islet can be much smaller than its caption. Keep the
+      // centre and its immediate shoreline clear of every label.
+      if (active && this.mode==='region' && (label.sheet?.geography?.kind==='island' || label.sheet?.geography?.kind==='lake')) {
+        const half=Math.min(46,width*.11);
+        occupied.push({left:x-half,top:y-half,right:x+half,bottom:y+half});
+      }
       pins.delete(label);
       const obstacles = pins.size && !active ? [...occupied, ...pins.values()] : occupied;
       const size = label.element.getBoundingClientRect();
@@ -1473,11 +1479,13 @@ export class WorldMap {
     const continent = label.sheet?.geography?.kind === 'continent';
     const street=(this.onStreet() || this.isolatedMarker()) && label.ids.includes(this.selection);
     const trace=label.element.classList.contains('route-label') && label.ids.includes(this.selection) && (!this.activePanel?.geography || street);
-    const offsets = continent ? [0, 17, -17, 37, -37] : trace
+    const shore=label.anchor && this.mode==='region' && label.panel===this.activePanel?.id &&
+      (label.sheet?.geography?.kind==='lake' || label.sheet?.geography?.kind==='island');
+    const offsets = shore ? [itemWidth/2+60,-itemWidth/2-60,0] : continent ? [0, 17, -17, 37, -37] : trace
       ? [-(itemWidth/2+34), itemWidth/2+34, -92, 92, 0]
       : [0, 17, -17, 37, -37, 58, -58, 84, -84, 108, -108, -itemWidth - 16, -itemWidth - 42];
     const crossing=this.crossingSelected() && !label.anchor;
-    const rows = crossing ? [-74,-103,-54,79,-123,-32,0] : street ? [-100,-83,-67,-39,0,itemHeight+110] : continent ? [0, -18, 18, -31, 31, -46, 46, -64, 64] : [0, -18, itemHeight + 29, -35, 35, -57, 57, -79, 79];
+    const rows = shore ? [0,-28,28,-72,72,-105,105] : crossing ? [-74,-103,-54,79,-123,-32,0] : street ? [-100,-83,-67,-39,0,itemHeight+110] : continent ? [0, -18, 18, -31, 31, -46, 46, -64, 64] : [0, -18, itemHeight + 29, -35, 35, -57, 57, -79, 79];
     for (const dy of rows) {
       for (const dx of offsets) {
         const left = THREE.MathUtils.clamp(preferredLeft + dx, 7, Math.max(7, width - itemWidth - 7));

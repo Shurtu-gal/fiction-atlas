@@ -52,3 +52,26 @@ for (const width of [680, 1280]) {
     await expect(page.locator('#entries').getByText('Halifirien', { exact: true })).toHaveCount(0);
   });
 }
+
+for (const width of [680, 1280]) {
+  test('selected lake and island names leave the feature visible at '+width+'px',async({page})=>{
+    await page.setViewportSize({ width, height:850 });
+    await page.emulateMedia({ reducedMotion:'reduce' });
+    for(const [world,id,name] of [
+      ['inheritance','nia','Nía'],['asoiaf','isle-of-faces','Isle of Faces'],['asoiaf','gods-eye','Gods Eye'],
+    ]){
+      await page.goto('/?world='+world);
+      const search=page.locator('#search');
+      await expect(search).toBeEnabled();
+      await search.fill(name);
+      await page.locator('#entries').getByText(name,{exact:true}).first().click();
+      const caption=page.locator('[data-map-panel="'+id+'"].focused');
+      await expect(caption).toBeVisible();
+      const box=(await caption.boundingBox())!;
+      const dx=Math.max(0,box.x-width/2,width/2-box.x-box.width);
+      const dy=Math.max(0,box.y-425,425-box.y-box.height);
+      expect(Math.hypot(dx,dy),id).toBeGreaterThan(38);
+      await expect(page.locator('.geographic-stem:visible').first()).toBeVisible();
+    }
+  });
+}
