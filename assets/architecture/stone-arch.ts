@@ -1,6 +1,6 @@
 import { Mesh, type BufferGeometry } from 'three';
 import { limestoneId } from '../../engine/materials/catalog.ts';
-import { Facades, facadeMaterial, type FacadeOptions, type Vertex } from './facades.ts';
+import { Facades, facadeMaterial, opaqueShadow, type FacadeOptions, type Vertex } from './facades.ts';
 
 export interface ArchProfile {
   radius: number;
@@ -96,6 +96,7 @@ export function buildStoneArch(options: StoneArchOptions = {}) {
     tint: options.tint, surfaceId, cache: options.cache, tier: options.textures === false ? 'overview' : options.tier,
   });
   const mesh = new Mesh(lease.geometry, material);
+  mesh.onBeforeShadow=opaqueShadow;
   mesh.name = stoneArchId;
   mesh.position.set(...(options.position ?? [0, 0, 0]));
   mesh.rotation.y = -(options.bearing ?? 0);

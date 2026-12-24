@@ -1,11 +1,30 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { Mesh, RepeatWrapping, SRGBColorSpace, Texture, Vector3 } from 'three';
+import { Camera, Mesh, MeshDepthMaterial, Scene, WebGLRenderer, RepeatWrapping, SRGBColorSpace, Texture, Vector3 } from 'three';
 import { Facades } from '../assets/architecture/facades.ts';
 import { buildStoneArch, stoneArchId } from '../assets/architecture/stone-arch.ts';
 import { limestoneId, SurfaceCache, type LoadSurfaceTexture } from '../engine/materials/catalog.ts';
 import { drawCrossing } from '../src/daru-crossing.ts';
 import { buildFord } from './fixtures/estuary/bridge.ts';
+
+test('opaque architectural shadows cannot retain a released colour map', () => {
+  const camera = new Camera();
+  const scene = new Scene();
+  const texture = new Texture();
+  const depth = new MeshDepthMaterial();
+  for (const mesh of [new Facades('Limestone').draw(), buildStoneArch({ textures: false })]) {
+    for (const cutoff of [0, .5]) {
+      depth.map = texture;
+      depth.alphaTest = cutoff;
+      mesh.onBeforeShadow({} as WebGLRenderer, scene, camera, camera, mesh.geometry, depth, null!);
+      assert.equal(depth.map, cutoff ? texture : null);
+    }
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+  }
+  texture.dispose();
+  depth.dispose();
+});
 
 function deferredScans() {
   const requests: { url: string; deliver: (texture: Texture) => void; fail: () => void }[] = [];

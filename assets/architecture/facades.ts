@@ -56,6 +56,12 @@ export function facadeMaterial(surface: Surface, redraw?: () => void, options: F
   return material;
 }
 
+export const opaqueShadow: THREE.Mesh['onBeforeShadow'] = (_renderer,_object,_camera,_light,_geometry,depth) => {
+  // The shadow pass needs the solid silhouette only. Three reuses the
+  // depth material across scenes, including after this lease has ended.
+  if ('map' in depth && !depth.alphaTest) depth.map=null;
+};
+
 // Planar faces keep their own corners so the normals stay crisp at the eaves.
 // The first edge sets the direction of the masonry courses or roof tiles.
 export class Facades {
@@ -112,6 +118,7 @@ export class Facades {
   draw(redraw?: () => void) {
     const mesh = new THREE.Mesh(this.geometry(), facadeMaterial(this.surface, redraw, { surfaceId: this.surfaceId }));
     for (const build of this.details) mesh.add(build(redraw));
+    mesh.onBeforeShadow=opaqueShadow;
     mesh.name = this.surface;
     mesh.castShadow = this.surface !== 'Paving';
     mesh.receiveShadow = true;
