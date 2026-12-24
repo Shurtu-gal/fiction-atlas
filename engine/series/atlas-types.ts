@@ -119,6 +119,7 @@ export interface JourneyComparison {
 }
 
 export interface AtlasEntry {
+  control?:{holder:string;order:number};
   id: string;
   kind: EntryKind;
   name: string;

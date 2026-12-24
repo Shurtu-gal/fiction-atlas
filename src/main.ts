@@ -387,6 +387,9 @@ function updateCaption() {
     const maps = reading?.plates.flatMap((p,i) => p.places.includes(panel.id)?[i+1]:[]) ?? [];
     const refs = mapReferences(maps);
     if(!maps.length && !pack.legacy && panel.geography)refs.push(panel.geography.source);
+    const control=snapshot?.entries.filter(e=>e.area===panel.id && e.control)
+      .sort((a,b)=>b.control!.order-a.control!.order)[0];
+    if(control?.control)refs.unshift('Last recorded control · '+control.control.holder+' · '+sourceLabel(control.references[0].source));
     const mention = mentionAt(panel.id);
     if (mention) refs.unshift(mention);
     if (scope?.warning) refs.push(scope.warning);
@@ -525,7 +528,7 @@ function drawIndex(current: Snapshot) {
     if(query==='mapped routes') return drawnCourse(entry);
     let key=searchKeys.get(entry);
     if(key===undefined) {
-      key=searchable([entry.name,...entry.aliases,entry.affiliation,entry.lastSeen?.place,kindLabels[entry.kind],
+      key=searchable([entry.name,...entry.aliases,entry.control?.holder,entry.affiliation,entry.lastSeen?.place,kindLabels[entry.kind],
         titles.get(entry.plot?.panel ?? entry.route?.panel ?? entry.area ?? '')].join(' '));
       searchKeys.set(entry,key);
     }
@@ -709,6 +712,7 @@ function showDetails(entry: AtlasEntry) {
   openCard(kindLabels[entry.kind],entry.name);
   if (scope?.warning) detail.append(node('p', 'location-note coverage-warning', scope.warning));
   if (entry.aliases.length) detail.append(node('p', 'affiliation', 'Also in the text as ' + entry.aliases.join(', ')));
+  if(entry.control)detail.append(node('p','affiliation','Control at this scene · '+entry.control.holder));
   if (entry.affiliation) detail.append(node('p', 'affiliation', entry.affiliation));
   if (entry.condition === 'fallen') detail.append(node('p', 'location-note', 'Fallen at the last sighting'));
   const status = sightingStatus(entry);

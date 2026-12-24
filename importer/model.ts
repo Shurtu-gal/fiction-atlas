@@ -35,6 +35,7 @@ export interface Observation {
   table?:string;
   after?:Id;
   subject?:Id;
+  control?:{holder:string;order:number};
 }
 
 export interface Review {

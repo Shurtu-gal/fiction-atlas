@@ -88,7 +88,16 @@ export function compileReview(review:Review) {
   for(const place of pack.geography){
     if(place.kind==='city')assert.ok(water.shoreDistance(...place.at)<0,'Wet city centre · '+place.id);
   }
+  const administrations=new Set<string>();
   for(const e of review.events){
+    if(e.control){
+      const key=[e.volume,e.at,e.control.order].join('/');
+      assert.ok(e.at && e.kind==='place' && !e.mention && e.certainty==='stated'
+        && typeof e.control.holder==='string' && e.control.holder.trim()
+        && Number.isSafeInteger(e.control.order) && e.control.order>0 && !administrations.has(key),
+        'Invalid change of control · '+e.id);
+      administrations.add(key);
+    }
     const book=review.volumes.find(v=>v.id===e.volume);
     const learned=book?.sections.findIndex(s=>s.id===(e.after??e.section))??-1;
     const cited=book?.sections.findIndex(s=>s.id===e.section)??-1;
@@ -207,6 +216,7 @@ function createEntry(event:Observation,book:Volume,locations:Map<string,ChartDat
   const source:SourceRef={volume:book.id,section,scene,paragraph,...(end?{end}:{}),...(event.table?{table:event.table}:{})};
   const ref:Reference={source,after,certainty,text,storyTime:time};
   const entry:AtlasEntry={id,kind,name,aliases:[],references:[ref]};
+  if(event.control)entry.control=event.control;
   let panel:Panel|undefined;
   if(kind==='route'){
     const stops=event.stops!.map(key=>locations.get(key)!);

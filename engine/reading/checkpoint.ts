@@ -116,6 +116,9 @@ export function validateSnapshot(
       && (entry.route.points === undefined || (panels.has(entry.route.panel) && Array.isArray(entry.route.points)
         && entry.route.points.length >= 2 && entry.route.points.every(point)))))
     && validReferences(entry.references, entry.lastSeen)
+    && (entry.control===undefined || (record(entry.control) && entry.kind==='place' && typeof entry.area==='string'
+      && typeof entry.control.holder==='string' && Boolean(entry.control.holder.trim()) && positiveInteger(entry.control.order)
+      && Array.isArray(entry.references) && entry.references.some(r=>r.certainty==='stated' && !r.mention)))
     && (entry.comparison===undefined || (record(entry.comparison) && entry.kind==='route'
       && record(entry.route) && entry.route.regional!==undefined
       && typeof entry.comparison.with==='string' && entry.comparison.with!==entry.id

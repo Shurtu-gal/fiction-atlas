@@ -228,6 +228,7 @@ for (const {id} of JSON.parse(get('series/library.json'))) {
       }
       for(const e of frame.entries){
         const original=released.find(r=>r.id===e.id);
+        assert.deepEqual(e.control,original.control);
         const source=e.references[0].source;
         assert.equal(source.section,book.sections.find(s=>s.id===original.section).name);
         assert.equal(source.paragraph,original.paragraph);
