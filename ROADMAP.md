@@ -1,0 +1,63 @@
+# Fiction Atlas roadmap
+
+Approved 24 December 2026 · [Goal 2 evidence](docs/goal2-verification.md) · [Current goal](GOAL-2B.md) · [Overarching goal](OVERARCHING-GOAL.md) · [Earlier roadmap](ROADMAP-ORIGINAL.md) · [Malazan baseline](GOAL-1.md)
+
+Build one reader and renderer that can open a folder for any series. The [target layout and example style recipe](GOAL-2.md#how-a-series-uses-the-engine-and-library) explain how the worlds reuse the same assets. Keep Malazan usable throughout. Move the artwork and engine work forward together. Run the expensive story review after each world has a usable map.
+
+| Goal | Outcome | Evidence needed to finish |
+| --- | --- | --- |
+| 1 · Malazan baseline | Keep the current build as the reference for reading, navigation, and Darujhistan. | Ten books and 273 positions already available. Preserve the current checks and carry open visual and source issues forward. |
+| **2 · Shared engine and visual foundations** | Extract the common reader, camera, terrain and materials. Move Malazan into `series/malazan/` and prove two worlds can reuse the same assets. Apply one scale-aware water renderer to every mapped region. Set the ground, vegetation and architecture standard in Darujhistan and the Greenwater area. | Malazan and an invented test world work through the same interface. Existing saves and spoiler behavior survive. Matched captures, continuous zoom tests and performance results satisfy [Goal 2](GOAL-2.md). |
+| **[2B · Medieval artwork](GOAL-2B.md)** | Improve sea contours, ground, trees, architecture, lighting and shared materials. Keep the illustrated chart, painted city and close detail in one continuous scene. | Compare Darujhistan, Genabaris, Greenwater and Capustan at desktop and split widths. Verify motion, resource stability, chapter safety and visual quality before extending the work. |
+| 3 · Malazan geographic pass | Compare all 20 opening maps with the live terrain. Extend the shared improvements across the world. Give cities distinct silhouettes and regional materials. | A per-sheet register reconciles every legible neutral feature with geography, aliases, deliberate exclusions and unresolved evidence. Verify coast, relief, roads and settlements at multiple scales. |
+| 4 · Import with Codex | Use `importer/` to produce staged series folders from local editions and plates. Reuse the shared catalogue and preserve manual decisions on reimport. Exercise the openings of *Eragon*, *The Fellowship of the Ring* and *A Game of Thrones*. | All three openings load without renderer edits. Reimport preserves reviewed decisions. Trace one place, route and reveal back to each edition and rewind safely. |
+| 5 · Inheritance Cycle | First geographic atlas of the four core novels, starting with *Eragon*. | Each book opens with its own checkpoints, mapped places, source register and distinct art direction. |
+| 6 · The Lord of the Rings | First geographic atlas of the three volumes. | Same checks as Goal 5, plus a sample parallel journey that separates narrative order from story time. |
+| 7 · A Song of Ice and Fire | First geographic atlas of the five numbered novels. | Same checks as Goal 5, plus viewpoint checkpoints and a test that hides later changes of control. |
+| 8 · Deeper story coverage | Audit characters, groups, journeys and world changes across all four worlds. Expand local artwork where it improves orientation. | Compare independent annotations with the rendered states. Track uncertainties, last confirmed sightings and claims learned out of order. Resolve or explicitly record gaps. |
+| 9 · Performance and reader validation | Measure and refine startup, memory, navigation, visual consistency and accessibility across the library. | Performance and spoiler regression report. A first-time reader completes matched orientation tasks on both builds at the same checkpoint. Record accuracy, time and unassisted return to overview. |
+
+Each row has a separate finish line and a working build. Performance measurement, source tracking and spoiler protection apply throughout. The sequence is approved. Goal 2 passed on 24 December 2026. [Goal 2B](GOAL-2B.md) is active in the project. The partial [Goal 3](#what-counts-as-coverage) geography review resumes next.
+
+## Sequential execution and credit reserve
+
+The target workflow is one authorization for Goals 2–9, with one goal in progress at a time. The active overarching goal covers Goals 2–9. Use the same roadmap for each handoff. The execution environment must support continuing the thread. Do not assume it will restart itself after a session ends.
+
+**Hard reserve.** Protect the greater of 3,000 credits and 10% of the full individual allowance, rounded up. Keep the starting allowance as the reference throughout the run. The available status check reads the member's remaining allowance across work. It does not expose an enforceable per-project credit cap. A token budget cannot guarantee a credit reserve. A check between batches cannot prevent an in-flight charge. If an absolute guarantee is required, begin unattended execution only once an enforceable limit protecting that reserve has been confirmed. Never change workspace billing controls automatically.
+
+**Monitored execution approved.** Use the following planning envelopes. These are maximum proposed allocations for decisions between batches, not price estimates or a guarantee of completion. The updated stop threshold is 4,000 remaining, or earlier to stay under the original 9,000 total. Leave headroom for outstanding work and measurement lag. The planned pool is the smaller of 9,000 credits and the current remaining allowance less the reserve and buffer, with a minimum of zero. Recalculate before launch. Do not spend anticipated resets or assume the full allowance belongs to this project.
+
+| Goal | Planning envelope in credits | First evidence to collect |
+| --- | ---: | --- |
+| 2 · Engine, water and art | 700 | Compare the 273 positions, both world fixtures and two real landscape traversals |
+| 2B · Medieval artwork | 1,500 | Compare the four landscapes on the shared engine |
+| 3 · Malazan geography | 1,300 | Inventory one sheet, calibrate the review cost, then reconcile all 20 |
+| 4 · Importer | 1,100 | Reimport the three opening sequences with reviewed choices preserved |
+| 5 · Inheritance | 650 | Compare the imported geography with the first published map |
+| 6 · Middle-earth | 750 | Match the shared geography and one parallel journey |
+| 7 · A Song of Ice and Fire | 900 | Validate a viewpoint checkpoint and its release rules |
+| 8 · Story depth | 1,450 | Sample one annotated section per world before scaling up |
+| 9 · Optimisation and reader study | 650 | Repeat matched camera paths and measure lookup accuracy and time |
+| **Total** | **9,000** | **Review estimates against measured use after every goal** |
+
+Goal 2 and 2B split the original 2,200 allocation. Goal 3 retains its original allocation including work already performed. Pauses, resumes and account resets never replenish the 9,000 total.
+
+### Handoff between goals
+
+1. Verify a fresh remaining amount before a goal, after each small batch, before extra agents or expensive work and at handoff. Include all observed decreases conservatively, even if another task contributed. Keep exact account readings in private session notes. Avoid a committed account ledger.
+2. Calibrate using the first small batch. Forecast the next batch plus verification and handoff. Do not begin if it could exceed the remaining stage allocation, total allocation or early stop threshold. Hold on missing or stale data, a reset, an unexplained balance increase or a changed limit. Preserve a handoff, retry readings for 5–10 minutes and reconcile the original spend before continuing. A reset does not grant a fresh budget.
+3. Save the working build, verification results, remaining uncertainties and next action. If the goal passes, the budget check passes and the sequence has standing authorization, advance to the next goal without another routine approval. Keep the original acceptance criteria. When a goal needs more budget, leave it unfinished and report the gap. Never spend the reserve to force a pass.
+4. Stop for a required human action, an unavailable safeguard or evidence that cannot be obtained independently. For example, the final first-time reader study requires a real participant. Never infer a reader result from an automated test.
+
+See [OpenAI's Business spend controls](https://help.openai.com/en/articles/20001155-managing-credits-and-spend-controls-in-chatgpt-business) for the distinction between a member limit and the workspace balance.
+
+## What counts as coverage
+
+- The ten Malazan books have a first pass of 263 reading sections and ten starting positions. A checkpoint count does not establish complete story coverage.
+- The current generated index contains 402 entries without direct map targets across books. Count these by sheet, then reconcile aliases and repeated names. A directional arrow, a protected site or illegible lettering can legitimately remain unplaced.
+- Use the actual plates and scene text, the [Malazan Maps campaign sheet](https://www.malazanmaps.com/static/img/maps/genabackis-the-malazan-campaign.webp), [Darujhistan plan](https://www.malazanmaps.com/static/img/maps/darujhistan.webp), other published maps and source-linked research. Search engines and fan wikis provide leads. Record disagreements and precision. The local reading order determines release.
+- A visible name alone does not count as a rendered feature. Sample the terrain, follow rivers through crossings, compare adjacent places and inspect the running map. Keep permanent geography separate from changing political and narrative layers.
+
+## Working method
+
+Use deterministic scripts for inventories, checkpoint comparisons, topology and bulk checks. Use small, focused assignments for bounded source checks and isolated edits. Start with a capable low or medium effort model, such as GPT-6.2 Sol when available. Increase effort only after a reproducible failure or a documented ambiguity. No Ultra subagents. The main session owns the design, integrated map, spoiler decisions and final visual review. Keep image generation out of routine verification. Use selected browser captures and share only the evidence needed to make a decision.
