@@ -1150,8 +1150,10 @@ export class WorldMap {
         if(line instanceof THREE.Mesh)line.material.depthTest=pitch>.04;
       }
     }
+    const channelHeight=this.profile.channelCoverage && this.stage.visible && this.mode!=='inset'
+      ? (x:number,z:number)=>this.surfaceHeight(x,z,this.pose.distance) : undefined;
     this.waterInk.update(this.camera,width,height,this.cut,this.stage.visible ? this.surfaceBlend(this.pose.distance) : 0,
-      this.renderer?.getPixelRatio() ?? 1,Boolean(this.activePanel?.town?.waterReturn || this.activePanel?.approach?.site));
+      this.renderer?.getPixelRatio() ?? 1,Boolean(this.activePanel?.town?.waterReturn || this.activePanel?.approach?.site),channelHeight);
     const animating=this.settleFigures(time);
     const seeingThrough = this.exploringClouds || this.mode === 'terrain' || this.flight?.returning;
     const mist = this.clearPlaces && this.mode !== 'inset'

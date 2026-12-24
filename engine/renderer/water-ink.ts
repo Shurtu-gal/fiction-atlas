@@ -216,14 +216,16 @@ export class WaterInk {
     }
   }
 
-  update(camera: THREE.Camera, width: number, height: number, cut: THREE.Vector4, blend: number, pixelRatio = 1, localBank = false) {
+  update(camera: THREE.Camera, width: number, height: number, cut: THREE.Vector4, blend: number, pixelRatio = 1, localBank = false,
+    regionalHeight?: GroundHeight) {
     // On a tilted local shore, a chart-wide translucent lake can otherwise
     // paint over a tower, even when its whole shore lies behind the tower.
     const occluded=localBank && blend>.92;
     this.inkMaterial.depthTest=this.symbolMaterial.depthTest=occluded;
-    // The local surface now carries the taper. A distant channel must not
-    // draw across a nearer rampart or rock shelf when the view is pitched.
-    this.strokes.material.depthTest=this.banks.material.depthTest=occluded;
+    // Once the regional surface is up, a distant channel can pass behind
+    // either an authored rampart or an ordinary settlement's rooftops.
+    const channelOccluded=occluded || Boolean(regionalHeight) && blend>.92;
+    this.strokes.material.depthTest=this.banks.material.depthTest=channelOccluded;
     this.cut.value.copy(cut);
     this.blend.value = blend;
     this.density.value = pixelRatio;
@@ -281,6 +283,8 @@ export class WaterInk {
         const startCoverage = this.channelCoverage(a, cut, blend, channel.width,localBank);
         const endCoverage = this.channelCoverage(b, cut, blend, channel.width,localBank);
         if (startCoverage <= 0 && endCoverage <= 0) continue;
+        const startHeight = channelHeight(a, channel.heights[i - 1]);
+        const endHeight = channelHeight(b, channel.heights[i]);
         if (bankWeight > 0) bankCount = writeReach(this.banks, bankCount, bankWeight);
         if (bankWeight < 1) strokeCount = writeReach(this.strokes, strokeCount, 1 - bankWeight);
 
@@ -288,15 +292,21 @@ export class WaterInk {
           const positions = batch.buffer.array;
           const at = index * 6;
           positions[at] = a[0];
-          positions[at + 1] = channel.heights[i - 1];
+          positions[at + 1] = startHeight;
           positions[at + 2] = a[1];
           positions[at + 3] = b[0];
-          positions[at + 4] = channel.heights[i];
+          positions[at + 4] = endHeight;
           positions[at + 5] = b[1];
           batch.parameters.setXYZ(index, startCoverage * opacity, endCoverage * opacity, channel.width * bankScale);
           return index + 1;
         }
       }
+    }
+
+    function channelHeight([x, z]: WaterPoint, chartHeight: number) {
+      // Follow the apron where the chart still draws this course.
+      if(!regionalHeight || x<=cut.x || x>=cut.z || z<=cut.y || z>=cut.w) return chartHeight;
+      return regionalHeight(x,z)+depthOffset;
     }
 
     this.strokes.geometry.instanceCount = strokeCount;

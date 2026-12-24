@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { signedDistance } from './geometry.ts';
 import { paperNoise } from './chart-art.ts';
+import { apronWeight } from './relief-grid.ts';
+import type { WaterNetwork } from './water.ts';
 import type { SitePlan } from '../series/site-plan.ts';
 
 type Sample=(x:number,z:number)=>number;
@@ -73,28 +75,53 @@ export function siteRelief(site:SitePlan,chartBank:Sample,base:number,sea:string
   return {bank,level,ink};
 }
 
-// A chart river may still run above the local water plane at the sheet edge.
-// Continue its centreline on that slope and widen it into the modelled bed.
-// Work from the compiled channels so this cannot invent a new connection.
-export function siteChannels(water:import('./water.ts').WaterNetwork,origin:readonly number[],scale:number,
-    bank:Sample,width:number,depth:number){
-  const channels=water.features.flatMap(({geometry:g,bounds:b,distance})=>{
+function sheetChannels(water:WaterNetwork,origin:readonly number[],scale:number,width:number,depth:number){
+  return water.features.flatMap(({geometry:g,bounds:b,distance})=>{
     if(g.type!=='line' || b.right+g.width<origin[0] || b.left-g.width>origin[0]+width*scale ||
         b.bottom+g.width<origin[1] || b.top-g.width>origin[1]+depth*scale)return [];
-    return [{distance,radius:g.width/(2*scale)}];
+    return [{distance,bounds:b,radius:g.width/(2*scale)}];
   });
-  return (x:number,z:number)=>{
-    const edge=Math.min(x,width-x,z,depth-z);
-    if(!channels.length || edge>23)return 0;
-    // Increase gradually from the narrow chart line. A squared ramp
-    // leaves a pinched neck just before the wide local bank.
-    const grow=1-(1-Math.min(edge/20,1))**1.35;
-    let ink=0;
+}
+
+// At a surveyed site the banks themselves can narrow through the apron.
+// Keep registered basins when the centreline's modelled width recedes.
+export function siteChannelBank(water:WaterNetwork,origin:readonly number[],scale:number,
+    chartBank:Sample,basinBank:Sample,width:number,depth:number):Sample {
+  const channels=sheetChannels(water,origin,scale,width,depth);
+  if(!channels.length)return chartBank;
+  return (x,z)=>{
+    const dry=chartBank(x,z),apron=apronWeight(x,z,width,depth);
+    if(apron===1 || dry>=4.2)return dry;
+    const east=origin[0]+x*scale,south=origin[1]+z*scale;
+    let channel=Infinity;
     for(const {radius,distance} of channels){
-      const fromCenter=radius-distance(origin[0]+x*scale,origin[1]+z*scale)/scale;
-      const breadth=THREE.MathUtils.lerp(Math.min(.32,radius),radius,grow);
-      ink=Math.max(ink,1-smoothstep(fromCenter,breadth-.28,breadth+.28));
+      const narrow=(radius-Math.min(radius,.65))*(1-apron);
+      channel=Math.min(channel,narrow-distance(east,south)/scale);
     }
-    return ink>0 && bank(x,z)<0 ? ink*(1-smoothstep(edge,18,23)):0;
+    return Math.max(dry,Math.min(channel,basinBank(x,z)));
+  };
+}
+
+// Open the registered course through the rising terrain. The same footprint
+// keeps the incoming channel clear of cross-bank foam.
+export function siteChannels(water:WaterNetwork,origin:readonly number[],scale:number,
+    bank:Sample,width:number,depth:number){
+  const channels=sheetChannels(water,origin,scale,width,depth);
+  if(!channels.length)return undefined;
+  return (x:number,z:number)=>{
+    const coverage=apronWeight(x,z,width,depth);
+    if(coverage>=1)return 0;
+    const east=origin[0]+x*scale,south=origin[1]+z*scale;
+    let ink=0;
+    for(const {radius,bounds:b,distance} of channels){
+      const reach=(radius+.35)*scale;
+      if(east<b.left-reach || east>b.right+reach || south<b.top-reach || south>b.bottom+reach)continue;
+      const fromCenter=radius-distance(east,south)/scale;
+      const breadth=THREE.MathUtils.lerp(Math.min(.65,radius),radius,1-(1-coverage)**2);
+      const feather=Math.min(.35,breadth);
+      ink=Math.max(ink,1-smoothstep(fromCenter,breadth-feather,breadth+feather));
+    }
+    if(ink<=0)return 0;
+    return ink*(1-smoothstep(bank(x,z),-.12,0))*(1-smoothstep(coverage,.72,1));
   };
 }

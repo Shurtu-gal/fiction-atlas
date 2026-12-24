@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { MathUtils, OrthographicCamera, Vector4 } from 'three';
+import { MathUtils, OrthographicCamera, Texture, Vector4 } from 'three';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { frameFor } from '../engine/camera/frame.ts';
 import { WaterInk } from '../engine/renderer/water-ink.ts';
 import { chartScene } from '../engine/terrain/chart.ts';
 import { apronWeight } from '../engine/terrain/relief-grid.ts';
@@ -21,6 +22,7 @@ test('imported river ink overlaps the regional water apron at city and open-grou
         for (let step = 0; step <= 50; step++) {
           const x = depth * .4 * step / 50;
           const ink = profile.channelCoverage([x, z], cut, blend);
+          assert.equal(profile.channelCoverage([x, z], cut, blend, Infinity, true), ink);
           const bed = MathUtils.smoothstep(apronWeight(x, z, width, depth) * blend, .04, .94);
           assert.ok(ink + bed * (1 - ink) > .94);
         }
@@ -61,6 +63,17 @@ test('the imported chart passes the seam opacity to both ends of each river reac
   }
   assert.ok(translucent > 0, 'the reach opacity interpolates at the sheet boundary');
   assert.equal(bank.material.depthTest,false);
+  ink.update(camera, 600, 450, cut, 1, 1, false, () => .3);
+  let grounded = 0;
+  for (let i = 0; i < bank.geometry.instanceCount; i++) {
+    const inside = starts.getX(i) > cut.x && starts.getX(i) < cut.z;
+    assert.ok(Math.abs(starts.getY(i) - (inside ? .36 : .06)) < 1e-6);
+    if (inside) grounded++;
+  }
+  assert.ok(grounded > 0, 'the chart pen follows the close ground as it fades');
+  assert.equal(bank.material.depthTest,true,'ordinary settlement roofs can hide distant ink');
+  ink.update(camera, 600, 450, cut, .8, 1, false, () => .3);
+  assert.equal(bank.material.depthTest,false,'the chart still draws a full course during approach');
   ink.update(camera,600,450,cut,1,1,true);
   assert.equal(bank.material.depthTest,true,'a foreground shelf can hide distant chart ink');
   ink.update(camera,600,450,cut,0);
@@ -73,19 +86,54 @@ test('narrow brooks stay inked until both banks are resolved by the local grid',
   assert.equal(profile.channelCoverage([3,2],new Vector4(0,0,6,4.5),1,.135),0);
 });
 
+test('an ordinary settlement lowers the registered river bed quickly after a raised parent seam', () => {
+  const { fromChart } = frameFor(estuary.bounds);
+  const scene = chartScene(estuary, {
+    water: [{
+      id: 'brook', kind: 'river', source: 'Fixture', release: 'permanent', importance: 'major', precision: 'schematic',
+      geometry: { type: 'line', width: 1.2, points: [fromChart([95, 103.5]), fromChart([116, 103.5])] },
+    }],
+    land: '#adbf90', sea: '#357785', mountain: '#8b8d75', roof: '#875d44', highlights: [],
+  });
+  const geography = estuary.geography.find(place => place.id === 'chalk-ford');
+  const patch = scene.buildRegionalTerrain({ id: 'ford', name: 'Ford', geography, profile: 'city', terrain: [] },
+    [100, 100], .1, { columns: 2, rows: 2, heights: [.15, .15, .15, .15] }, new Texture(), false);
+  assert.ok(patch.details.getObjectByName('Illustrated settlement'));
+  const bed = patch.water.geometry.getAttribute('bed');
+  const at = (x: number, z: number) => Math.round(z * 2.4) * 289 + Math.round(x * 2.4);
+  for (const edge of [0, 120]) {
+    const inward = edge === 0 ? 1 : -1;
+    assert.equal(bed.getY(at(edge, 35)), 1.5, 'terrain still meets the parent height');
+    assert.ok(bed.getY(at(edge + 6 * inward, 35)) < 0, 'the bed submerges within the apron');
+    assert.ok(bed.getY(at(edge + 6 * inward, 27)) > 0, 'the adjacent bank stays dry');
+    assert.equal(bed.getW(at(edge + 6 * inward, 35)), 0, 'no foam crosses the incoming course');
+    assert.equal(bed.getW(at(edge + 22 * inward, 35)), 1);
+  }
+});
+
 test('a local river widens from the chart stroke and leaves dry islands intact',async()=>{
-  const {siteChannels}=await import('../engine/terrain/site-relief.ts');
+  const {siteChannelBank,siteChannels}=await import('../engine/terrain/site-relief.ts');
   const network=compileWater([{
     id:'headwater',kind:'river',source:'Fixture',release:'permanent',importance:'major',precision:'schematic',
     geometry:{type:'line',points:[[5,10],[25,10]],width:1.2},
   }]);
   const trace=siteChannels(network,[6,6],.1,(x,z)=>x===10?1:Math.abs(z-40)-6,120,90);
+  assert.ok(trace);
   assert.equal(trace(0,40),1);
   assert.equal(trace(0,42),0);
   assert.equal(trace(10,40),0);
-  assert.equal(trace(16,44),1);
+  assert.ok(trace(12,44)>.9);
+  assert.ok(trace(16,44)>0 && trace(16,44)<trace(12,44));
   assert.equal(trace(30,40),0);
+  assert.equal(siteChannels(network,[40,6],.1,()=>-1,120,90),undefined);
   for(let i=0;i<=23;i++)if(i!==10)assert(trace(i,40)+apronWeight(i,40,120,90)>.93);
+
+  const chartBank=(x:number,z:number)=>-network.shoreDistance(6+x*.1,6+z*.1)/.1;
+  const shaped=siteChannelBank(network,[6,6],.1,chartBank,(x,z)=>Math.abs(z-37)-1,120,90);
+  assert.ok(shaped(0,40)<0, 'the course stays wet');
+  assert.ok(shaped(0,43)>0, 'the shoulder narrows at the seam');
+  assert.ok(shaped(0,37)<0, 'intersecting basin water stays wet');
+  assert.equal(shaped(22,43),chartBank(22,43), 'the full bed returns inside the site');
 });
 
 test('inked water fades into relief without drawing a shoreline across the channel',async()=>{
