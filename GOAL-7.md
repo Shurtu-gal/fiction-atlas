@@ -1,5 +1,7 @@
 # Goal 7 · A Song of Ice and Fire
 
+[Joint review and remaining evidence](docs/joint-review.md) · [Settlement findings](docs/asoiaf-town-review.md) · [Country findings](docs/asoiaf-country-review.md)
+
 Require a [web and artwork review](FIRST-PASS.md#research-before-modelling-important-places) for every important place before modelling or signing it off. Verify the result against the book and the visual references.
 
 **Open.** [Goal index](GOAL.md) · [Partial evidence](docs/goal7-verification.md) · [First-pass standard](FIRST-PASS.md)

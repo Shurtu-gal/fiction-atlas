@@ -1,5 +1,7 @@
 # Goal 5 · Inheritance Cycle
 
+[Joint review and remaining evidence](docs/joint-review.md) · [Settlement findings](docs/inheritance-town-review.md) · [Country findings](docs/inheritance-country-review.md)
+
 Require a [web and artwork review](FIRST-PASS.md#research-before-modelling-important-places) for every important place before modelling or signing it off. Verify the result against the book and the visual references.
 
 **Reopened for geography and visual identity.** [Goal index](GOAL.md) · [Technical baseline](docs/goal5-verification.md) · [First-pass standard](FIRST-PASS.md)

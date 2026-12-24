@@ -1,6 +1,6 @@
 # Fiction Atlas roadmap
 
-[All goal files](GOAL.md) · [First-pass review](FIRST-PASS.md) · [Goal 2 evidence](docs/goal2-verification.md) · [Goal 2B evidence](docs/goal2b-verification.md) · [Overarching goal](OVERARCHING-GOAL.md) · [Earlier roadmap](ROADMAP-ORIGINAL.md) · [Malazan baseline](GOAL-1.md)
+[All goal files](GOAL.md) · [Joint review of Goals 5–7](docs/joint-review.md) · [First-pass review](FIRST-PASS.md) · [Goal 2 evidence](docs/goal2-verification.md) · [Goal 2B evidence](docs/goal2b-verification.md) · [Overarching goal](OVERARCHING-GOAL.md) · [Earlier roadmap](ROADMAP-ORIGINAL.md) · [Malazan baseline](GOAL-1.md)
 
 Build one reader and renderer that can open a folder for any series. The [target layout and example style recipe](GOAL-2.md#how-a-series-uses-the-engine-and-library) explain how the worlds reuse the same assets. Keep Malazan usable throughout. Move the artwork and engine work forward together. Apply the [quality standard for every place](OVERARCHING-GOAL.md#the-standard-applies-to-every-place) to all four worlds, including companion and derivative research. Run the expensive story review after each world has a usable map.
 

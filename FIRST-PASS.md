@@ -1,6 +1,6 @@
 # What a first atlas must show
 
-[Latest settlement survey](docs/settlement-survey.md) · [Goal index](GOAL.md) · [Roadmap](ROADMAP.md) · [Fourteen additional approaches](docs/settlement-comparison.md) · [Source and time rules](docs/reading-and-time.md)
+[Joint review and outstanding checks](docs/joint-review.md) · [Earlier settlement survey](docs/settlement-survey.md) · [Goal index](GOAL.md) · [Roadmap](ROADMAP.md) · [Fourteen additional approaches](docs/settlement-comparison.md) · [Source and time rules](docs/reading-and-time.md)
 
 A reader should be able to recognize the place by its setting, tell where the approach goes and understand what is still uncertain. Passing an import test establishes a technical baseline. Goals 5, 6 and 7 each require a separate visual and source review before Goal 8.
 
@@ -8,16 +8,16 @@ A reader should be able to recognize the place by its setting, tell where the ap
 
 | Series | Volumes | Sheet occurrences | City records | Other place records | Water / ridges / cover | Evidence and review queue |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| [Inheritance](GOAL-5.md) | 4 | 7 | 38 | 31 | 27 / 16 / 10 | [Settlements](series/inheritance/FIRST-PASS.md) · [Each sheet](series/inheritance/MAP-CHECKS.md) |
-| [Middle-earth](GOAL-6.md) | 3 | 17 | 12 | 71 | 25 / 17 / 11 | [Settlements](series/middle-earth/FIRST-PASS.md) · [Each sheet](series/middle-earth/MAP-CHECKS.md) |
-| [Ice and Fire](GOAL-7.md) | 5 | 14 | 45 | 53 | 61 / 15 / 12 | [Settlements](series/asoiaf/FIRST-PASS.md) · [Each sheet](series/asoiaf/MAP-CHECKS.md) |
+| [Inheritance](GOAL-5.md) | 4 | 7 | 38 | 31 | 30 / 18 / 12 | [Settlements](series/inheritance/FIRST-PASS.md) · [Each sheet](series/inheritance/MAP-CHECKS.md) |
+| [Middle-earth](GOAL-6.md) | 3 | 17 | 12 | 79 | 43 / 27 / 15 | [Settlements](series/middle-earth/FIRST-PASS.md) · [Each sheet](series/middle-earth/MAP-CHECKS.md) |
+| [Ice and Fire](GOAL-7.md) | 5 | 14 | 45 | 54 | 64 / 15 / 12 | [Settlements](series/asoiaf/FIRST-PASS.md) · [Each sheet](series/asoiaf/MAP-CHECKS.md) |
 
-These counts describe the working review data. They include repeated plates, alternate releases and castles classified as cities. They exclude the separate town plan and six standing roads. [The first matched comparison](docs/first-pass-comparison.md) records four approaches, the review with labels hidden and the remaining problems. The **95 settlement records are a floor**. The Eoam mark remains uncertain. Inspect other classifications for settlements, crossings, gates, ruins and landmarks. Begin with the printed sheets to find omissions that a database comparison cannot catch.
+These counts describe the working review data. They include repeated plates, alternate releases and castles classified as cities. The separate town plan and 41 road records sit outside the terrain counts. Three roads belong to Inheritance, 23 to Middle-earth and 15 to Ice and Fire. Their release follows the evidence for each road. [The first matched comparison](docs/first-pass-comparison.md) records four approaches, the review with labels hidden and the remaining problems. The **95 settlement records are a floor**. The Eoam mark remains uncertain. Inspect other classifications for settlements, crossings, gates, ruins and landmarks. Begin with the printed sheets to find omissions that a database comparison cannot catch.
 
 ## Work across all three before polishing one
 
 1. In parallel, assign one source reviewer per world. Each checks a complete region at a time against the user's edition, its plates, relevant author material and saved views. Rotate reviewers for the independent comparison. Follow the [model selection rules](ROADMAP.md#choosing-subagent-models). Choose a stronger reviewer from the outset for hard cases or upgrade a specific assignment when the evidence or visual quality warrants it. Return to a lighter model for routine work.
-2. Give each world one complete route from overview to approach in the first batch. Work across woodland or valley, coastal or river, and fortified or mountain settings in the next batches. Make a second circuit for outlying regions and small settlements. Save the remaining gaps per sheet after each circuit. Finish and sign off in goal order. The original budget remains in force.
+2. Give each world one complete route from overview to approach in the first batch. Work across woodland or valley, coastal or river, and fortified or mountain settings in the next batches. Make a second circuit for outlying regions and small settlements. Save the remaining gaps per sheet after each circuit. Finish and sign off in goal order. Use the revised ceiling and protected allocations in the [roadmap](ROADMAP.md#sequential-execution-and-credit-reserve).
 3. Record a source decision for **every** settlement and defining non-city feature. Give each supported place an immediately legible form. For a known settlement without a plan, illustrate anonymous houses, gardens and local paths using its region’s forms and materials. Follow the known shore, road, slope or valley. Keep illustrative features separate from named places, verified roads and journeys. Label the layout as illustrative. Use an area or local inset for an uncertain site and explain every omission.
 4. Keep a working table for the next reviewer. Assign each finding to one place or feature ID and record it alongside that series’ checklist. Reconcile the list against new imports and remove stale approvals when geometry changes.
 

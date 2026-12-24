@@ -2,7 +2,7 @@
 
 **Internal evidence through volume five.** [Sheet comparisons](MAP-CHECKS.md) · [Primary register](review.json) · [Search tool](../../importer/plate-mentions.py)
 
-Of 98 place records, 28 cite a plate first printed after book one. The five numbered local editions supply 19 earlier name references for those places and two earlier geographic settings. The release distinguishes the printable name and a searchable text mention from a geographic anchor. Neutral terrain can remain visible at the opening. A mention supplies a locatable source reference while the map marker and jump target await placement. The first registered plate releases the anchor at its volume’s opening except for the two settings below. Coordinates remain schematic.
+Of 99 place records, 28 cite a plate first printed after book one. The five numbered local editions supply 19 earlier name references for those places and two earlier geographic settings. The release distinguishes the printable name and a searchable text mention from a geographic anchor. Neutral terrain can remain visible at the opening. A mention supplies a locatable source reference while the map marker and jump target await placement. The first registered plate releases the anchor at its volume’s opening except for the two settings below. Coordinates remain schematic.
 
 The 14 registered map occurrences match the ten private images by content. This batch uses the existing North and South transcriptions, including the earlier Frostfangs correction. An independent inventory of every label on those images remains open. The independent Valyria registration and browser checks of map labels, search, jump targets, cloud discovery and source cards at both widths also remain open.
 
