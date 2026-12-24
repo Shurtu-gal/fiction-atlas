@@ -133,6 +133,9 @@ export class WorldMap {
   private exploringClouds = false;
   private readonly camera = new THREE.PerspectiveCamera(36, 1, .1, 4500);
   private readonly stage = new THREE.Group();
+  // Regional journeys can span more than one close-range terrain patch.
+  private readonly journeyLayer = new THREE.Group();
+  private journeyInk?:THREE.Group;
   private readonly anchorShapes = new THREE.Group();
   private readonly waterInk: WaterInk;
   private readonly lifetime = new AbortController();
@@ -205,7 +208,7 @@ export class WorldMap {
     this.lightOverview();
     this.scene.add(
       new THREE.HemisphereLight(0xf3eccf, 0x41626a, 1.45),
-      this.light, this.light.target, this.world, this.stage, this.anchorShapes, this.clouds.mesh,
+      this.light, this.light.target, this.world, this.stage, this.journeyLayer, this.anchorShapes, this.clouds.mesh,
     );
     this.pose = this.fitWorld();
     this.viewport.dataset.view = 'world';
@@ -398,14 +401,15 @@ export class WorldMap {
     if(this.viewport.dataset.journey!==entry.id || !this.regional) {
       this.exploreGround(cx,cz);
       const height=this.height!;
-      const floor=(x:number,z:number)=>Math.max(.035,height(x,z));
-      this.regional!.details.add(drawRoute(entry,floor));
+      const floor=(x:number,z:number)=>Math.max(.035,height(x,z),this.worldHeight(x,z));
+      this.journeyInk=drawRoute(entry,floor);
+      this.journeyLayer.add(this.journeyInk);
       for(const [i,s] of trace.stops.entries()) {
         const [x,z]=trace.path[s.index];
         const token=new THREE.Mesh(new THREE.CylinderGeometry(.3,.41,.21,20),
           new THREE.MeshStandardMaterial({color:0xffdf97,roughness:.58}));
         token.position.set(x,floor(x,z)+.14,z);
-        this.regional!.details.add(token);
+        this.journeyLayer.add(token);
         const button=document.createElement('button');
         button.type='button';
         button.className='map-label journey-waypoint';
@@ -424,11 +428,13 @@ export class WorldMap {
       this.stopRing=new THREE.Mesh(new THREE.RingGeometry(.69,.83,36),new THREE.MeshBasicMaterial({
         color:0xffdfa2,side:THREE.DoubleSide,transparent:true,opacity:.87,depthWrite:false}));
       this.stopRing.rotation.x=-Math.PI/2;
-      this.regional!.details.add(this.stopRing);
+      this.journeyLayer.add(this.stopRing);
     }
     const [x,z]=waypoint ? trace.path[waypoint.index] : [cx,cz];
     const y=Math.max(.035,this.height!(x,z));
-    const distance=waypoint ? 29 : THREE.MathUtils.clamp(distanceFor(spanX*1.45,spanZ*2.25,this.aspect()),46,106);
+    const c=Math.abs(Math.cos(this.pose.yaw)),s=Math.abs(Math.sin(this.pose.yaw));
+    const across=spanX*c+spanZ*s, depth=spanZ*c+spanX*s;
+    const distance=waypoint ? 29 : Math.max(46,distanceFor(across*1.55,depth*(depth>50?1.66:2.25),this.aspect()));
     this.selection=entry.id;
     this.viewport.dataset.journey=entry.id;
     if(waypoint) this.viewport.dataset.stop=String(stop);
@@ -759,6 +765,8 @@ export class WorldMap {
     delete this.viewport.dataset.street;
     this.tokens=[];
     this.appeared=0;
+    dispose(this.journeyLayer);
+    this.journeyInk=undefined;
     this.stopRing=undefined;
     delete this.viewport.dataset.stop;
     delete this.viewport.dataset.journey;
@@ -1042,6 +1050,13 @@ export class WorldMap {
     this.autoTilt?.setAttribute('aria-pressed', String(this.pose.pitch === undefined));
     const nearby = this.pose.distance < this.detailDistance();
     this.updateSurface();
+    if (this.journeyInk) {
+      // On a flat, distant chart the ink must survive very small depth
+      // differences. Restore occlusion by hills and buildings during descent.
+      for (const line of this.journeyInk.children) {
+        if(line instanceof THREE.Mesh)line.material.depthTest=pitch>.04;
+      }
+    }
     this.waterInk.update(this.camera,width,height,this.cut,this.stage.visible ? this.surfaceBlend(this.pose.distance) : 0,this.renderer?.getPixelRatio() ?? 1);
     const animating=this.settleFigures(time);
     const seeingThrough = this.exploringClouds || this.mode === 'terrain' || this.flight?.returning;
@@ -1194,7 +1209,8 @@ export class WorldMap {
       const show = label.anchor
         ? !(superseded(label.panel) && !active) && this.mode !== 'inset' && !regionalOnCity && (!(sceneMode && nearby) || Boolean(this.openCenter)) && (active ||
           (underCloud ? broadInFog && zoom < 5 : broad ? zoom < 3.8 : kind === 'city' || detailed || zoom > 1.55))
-        : Boolean(sceneMode && nearby && this.stage.visible && (!isolate || label.ids.includes(this.selection)));
+        : Boolean(sceneMode && (label.element.dataset.waypoint!==undefined || (nearby && this.stage.visible))
+          && (!isolate || label.ids.includes(this.selection)));
       if (label.stem) label.stem.hidden = true;
       label.element.hidden = !show;
       if (!show) continue;

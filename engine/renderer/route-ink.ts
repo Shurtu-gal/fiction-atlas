@@ -32,7 +32,10 @@ export function drawRoute(entry: AtlasEntry, height: (x: number, z: number) => n
   // CSS pixels as the camera moves, with roofs and foliage occluding both passes.
   const geometry = new LineGeometry().setPositions(positions);
   const dashed = route.certainty !== 'stated';
-  const dashSize = street ? 1.1 : route.regional ? .85 : 1.65;
+  const extent = route.regional ? Math.max(
+    Math.max(...points.map(p=>p[0]))-Math.min(...points.map(p=>p[0])),
+    Math.max(...points.map(p=>p[1]))-Math.min(...points.map(p=>p[1]))) : 0;
+  const dashSize = street ? 1.1 : route.regional ? Math.max(.85,extent/54) : 1.65;
   function stroke(color: number, linewidth: number, order: number) {
     const material = new LineMaterial({
       color, linewidth, worldUnits: false, dashed, dashSize, gapSize: dashSize * .36,

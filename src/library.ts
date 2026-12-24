@@ -1,0 +1,95 @@
+import catalog from '../series/library.json' with { type:'json' };
+import { activeSeries } from './series-registry.ts';
+import { profile } from '../series/malazan/scene/profile.ts';
+import { defineSeries, type SeriesPack } from '../engine/series/pack.ts';
+import { chartScene } from '../engine/terrain/chart.ts';
+import { waterLineDistance } from '../engine/terrain/water.ts';
+import type { SceneProfile } from '../engine/series/scene.ts';
+import type { ChartData } from '../importer/model.ts';
+
+const library=[{id:activeSeries.id,title:activeSeries.title},...catalog];
+const storageKey='fiction-atlas:library';
+type Launch=(pack:SeriesPack,scene:SceneProfile)=>void;
+let request:AbortController|undefined;
+let reset:()=>void;
+
+export function chooseWorld(id:string,launch:Launch){
+  const picker=document.querySelector<HTMLSelectElement>('#library')!;
+  picker.replaceChildren(...library.map(w=>new Option(w.title,w.id)));
+  picker.value=id;
+  picker.onchange=()=>void switchTo(picker.value,launch);
+}
+
+export function startLibrary(launch:Launch,clear:()=>void){
+  reset=clear;
+  let saved:string|null=null;
+  try {saved=localStorage.getItem(storageKey);} catch { /* temporary session */ }
+  const requested=new URL(location.href).searchParams.get('world') ?? saved;
+  void switchTo(library.find(item=>item.id===requested)?.id??activeSeries.id,launch);
+}
+
+async function switchTo(id:string,launch:Launch){
+  request?.abort();
+  request=new AbortController();
+  const {signal}=request;
+  reset();
+  chooseWorld(id,launch);
+  const current=document.querySelector<HTMLElement>('#atlas')!;
+  const choice=library.find(item=>item.id===id)!;
+  current.querySelector('#title')!.textContent=id===activeSeries.id?activeSeries.title:'Loading…';
+  current.querySelector('#series')!.textContent='Fiction Atlas';
+  const error=current.querySelector<HTMLElement>('#load-error')!;
+  error.hidden=true;
+  current.dataset.switching=id;
+  current.setAttribute('aria-busy','true');
+  // Only store a choice once the chart belongs to this world.
+  const persist=()=>{
+    try {localStorage.setItem(storageKey,id);} catch { /* temporary session */ }
+    const url=new URL(location.href);
+    if(url.searchParams.has('world')) {
+      url.searchParams.set('world',id);
+      history.replaceState(null,'',url);
+    }
+  };
+  try {
+    if(id===activeSeries.id)launch(activeSeries,profile);
+    else {
+      const response=await fetch(import.meta.env.BASE_URL+'worlds/'+id+'.json',{signal});
+      if(!response.ok)throw new Error('World data unavailable');
+      const chart:ChartData=await response.json();
+      if(signal.aborted)return;
+      if(chart.source.id!==choice.id || chart.source.landscapeUrl!=='landscapes/'+id+'.json')throw new Error('Different world');
+      const pack=defineSeries(chart.source);
+      const palette=chart.palette;
+      const recipe={
+        ...palette,water:chart.water,
+        highlights:pack.geography.map(p=>p.id),
+        framing:Object.fromEntries(pack.geography.filter(p=>p.kind==='city').map(p=>
+          [p.id,{fit:.7,streets:true,scale:.16}])),
+        relief:(x:number,z:number)=>{
+          let elevation=0;
+          for(const r of chart.ridges){
+            const d=waterLineDistance(r.points,x,z)/r.width;
+            if(d<3)elevation=Math.max(elevation,r.height*Math.exp(-1.6*d*d));
+          }
+          return elevation;
+        }
+      };
+      launch(pack,chartScene(pack,recipe));
+    }
+    persist();
+  } catch(e) {
+    if(signal.aborted)return;
+    console.error(e);
+    current.querySelector('#title')!.textContent='Atlas library';
+    current.dataset.unavailable='true';
+    error.hidden=false;
+    error.querySelector('span')!.textContent='Couldn’t load '+choice.title+'.';
+    error.querySelector('button')!.onclick=()=>void switchTo(id,launch);
+  } finally {
+    if(!signal.aborted){
+      current.removeAttribute('aria-busy');
+      delete current.dataset.switching;
+    }
+  }
+}

@@ -2,8 +2,7 @@ import './styles.css';
 import type { SeriesPack } from '../engine/series/pack.ts';
 import type { SceneProfile } from '../engine/series/scene.ts';
 import { mountAtlas } from '../engine/renderer/atlas.ts';
-import { activeSeries } from './series-registry.ts';
-import { profile as activeScene } from '../series/malazan/scene/profile.ts';
+import { startLibrary,chooseWorld } from './library.ts';
 import { storageKeys } from '../engine/reading/progress.ts';
 import { nameKind, type MapName, type PrintedName } from './chart-names.ts';
 import { checkpointsFor, type Reading } from '../engine/reading/reading.ts';
@@ -30,6 +29,7 @@ let release:(()=>void)|undefined;
 
 export function openSeries(pack: SeriesPack, profile: SceneProfile) {
   release?.();
+  chooseWorld(pack.id,openSeries);
   const library=pack.volumes;
   element('title').textContent=pack.title;
   element('series').textContent=pack.subtitle ?? 'Fiction Atlas';
@@ -339,7 +339,7 @@ function updateCaption() {
     mapNote.textContent = 'Schematic relief · Drag to explore or select a city.';
   } else if (!panel || view === 'world') {
     mapView.textContent = volume.title;
-    mapTitle.textContent = 'World overview';
+    mapTitle.textContent = !pack.legacy && reading?.plates.length===1 ? reading.plates[0].title : 'World overview';
     mapNote.textContent = !reading ? '' : cloudy ? 'Clouds lift over opening maps and confirmed scenes. Zoom in to explore farther.'
       : 'Select a place or zoom into the landscape.';
     if (reading) {
@@ -349,7 +349,7 @@ function updateCaption() {
     mapView.textContent = view === 'region' ? 'Regional view' : view === 'inset' ? 'Local inset' : 'Terrain view';
     mapTitle.textContent = panel.name;
     mapNote.textContent = panel.schematicTown ? (panel.geography?.note ?? '') + ' Illustrative city layout.'
-      : !panel.terrain.length ? panel.geography?.note ?? 'Regional map · schematic scale' : panel.anchor?.certainty === 'approximate'
+      : !panel.terrain.length ? panel.geography?.note ?? panel.anchor?.evidence ?? 'Regional map · schematic scale' : panel.anchor?.certainty === 'approximate'
       ? 'Approximate world position · schematic relief'
       : panel.anchor ? 'Schematic relief' : 'World position unresolved · schematic relief';
     const maps = reading?.plates.filter(p => p.places.includes(panel.id)).map(p => p.reference.split(' ').at(-1)) ?? [];
@@ -395,7 +395,7 @@ function mentionAt(place: string) {
   const mention = reading?.mentions.find(m => m.place === place);
   if (!mention) return;
   const name = volume.sections.find(c => c.id === mention.section)?.name;
-  return 'Mentioned in ' + name + ' · Omnibus ¶ ' + mention.paragraph;
+  return 'Mentioned in ' + name + (pack.legacy ? ' · Omnibus ¶ ' : ' · ¶ ') + mention.paragraph;
 }
 
 async function selectCheckpoint(id: string, retry = false) {
@@ -717,7 +717,7 @@ function showDetails(entry: AtlasEntry) {
       const label = { last: 'Last confirmed sighting', earlier: 'Earlier sighting', reported: 'Reported' }[reference.sighting];
       const location = reference.sighting !== 'last' && reference.place ? ' · ' + reference.place : '';
       card.append(node('p','evidence-label',label + location));
-    } else if (reference.mention) {
+    } else if (reference.mention && reference.certainty!=='reported') {
       card.append(node('p','evidence-label','Mention'));
     } else if (reference.certainty !== 'stated') {
       card.append(node('p', 'evidence-label', reference.certainty === 'reported' ? 'Reported' : 'Approximate'));
@@ -727,9 +727,10 @@ function showDetails(entry: AtlasEntry) {
       node('p', 'citation', volume.title + ' · ' + reference.source.section
         + ' · scene ' + reference.source.scene + ' · ¶ ' + reference.source.paragraph
         + (reference.source.end ? '–'+reference.source.end : '')
-        + (reference.source.volume ? ' · Omnibus' : '')
+        + (reference.source.volume && pack.legacy ? ' · Omnibus' : '')
         + ' · Read through ' + positions.find((checkpoint) => checkpoint.id === reference.after)?.completed),
     );
+    if(reference.storyTime && !reference.when)card.append(node('p','citation',reference.storyTime));
     if (reference.when && reference.when !== entry.lastSeen?.when) card.append(node('p', 'citation', reference.when));
     if(reference.sighting==='earlier' && reference.area && !previousAreas.has(reference.area)) {
       const earlier=snapshot?.panels.find(p=>p.id===reference.area);
@@ -760,4 +761,8 @@ release=()=>{
 selectVolume(read('volume'));
 }
 
-openSeries(activeSeries,activeScene);
+startLibrary(openSeries,()=>{
+  if(release) release();
+  else element('atlas').replaceWith(template.cloneNode(true));
+  release=undefined;
+});

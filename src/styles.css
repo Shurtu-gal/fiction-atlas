@@ -470,3 +470,36 @@ h1 {
   font: italic 600 16px/1.2 Georgia,serif; letter-spacing:.05em; color:#fff1ca;
 }
 .map-anchor[data-map-panel="gadrobi-hills"]:not(.focused) .anchor-dot { display:none; }
+
+/* Native menu over the masthead, with a compact shelf button beside mobile search. */
+.world-name { position:relative; pointer-events:auto; padding-right:22px; cursor:pointer; }
+.world-name:focus-within { outline:2px solid #efce89; outline-offset:5px; border-radius:2px; }
+.world-name::after {
+  content:''; position:absolute; right:3px; bottom:34%; width:7px; height:7px;
+  border:solid #f2d79f; border-width:0 2px 2px 0; transform:rotate(45deg);
+}
+.world-name:hover::after { border-color: white; }
+#library { position:absolute; inset:0; width:100%; height:100%; opacity:0; z-index:1; }
+.world-name h1 { white-space:nowrap; }
+.atlas-shell[data-switching] .reading-position, .atlas-shell[data-switching] .lookup,
+.atlas-shell[data-switching] .map-controls, .atlas-shell[data-switching] .map-caption { visibility:hidden; }
+@media (min-width:1080px) and (max-width:1230px) {
+  .book-heading h1 {font-size:30px}
+  .lookup { left:calc(50% - 258px); width:min(22vw,252px); }
+}
+@media (min-width:566px) and (max-width:720px) {
+  .book-heading h1 { font-size:clamp(18px,3.6vw,25px); }
+  .book-heading .atlas-mark { display:none; }
+  .reading-position { grid-template-columns:minmax(150px,1.2fr) minmax(132px,1fr); width:63%; }
+  .book-series {letter-spacing:.1em}
+}
+@media(max-width:565px) {
+  .book-heading {display:block; position:absolute; top:82px; right:16px}
+  .world-name {padding:0; width:42px; height:39px; border:1px solid #bc9d68bd; border-radius:5px; background:#0c2835ee}
+  .world-name h1,.world-name .book-series {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  .world-name::before,.world-name::after {content:''; position:absolute; top:11px; width:7px; height:13px; border:1.5px solid #e7cb92; border-radius:2px}
+  .world-name::before {left:9px; transform:skewY(10deg)}
+  .world-name::after {right:9px; transform:skewY(-10deg)}
+  .lookup {width:min(300px,calc(100% - 84px))}
+}
+.atlas-shell[data-unavailable] :is(.reading-position,.lookup,.map-controls,.map-caption) { display:none; }
