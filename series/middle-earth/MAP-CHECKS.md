@@ -2,6 +2,14 @@
 
 **Internal working file. Contains later geography.** [Goal 6](../../GOAL-6.md) · [Settlement designs and evidence](FIRST-PASS.md) · [Source decisions](SOURCES.md) · [Reviewed records](review.json)
 
+## Gondor and adjoining road and river networks
+
+The new traces connect Tharbad, the Fords of Isen, Edoras and Minas Tirith, with separate branches to Isengard and Helm’s Deep. At the other end of the Great West Road, the Pelennor link reaches the Anduin crossing at Osgiliath. The east-bank junction connects the Harad Road with the Morgul Vale. The Harad Road crosses the Poros and Harnen. A separate cross-river link joins Pelargir to the Poros crossing, and inland roads reach Pelargir from Minas Tirith and Lamedon. The standing Old Forest Road now joins the High Pass route on the east bank of the Old Ford and continues to the River Running.
+
+The water additions distinguish the Adorn from the Isen, and widen the Entwash delta into branches with the Mering Stream joining from the foothills. The five rivers of Lebennin have separate reaches and junctions. The Poros and Morgulduin join the Anduin from the east, the Lefnui and Morthond reach the coast, and the Forest River reaches Long Lake. The terrain traces add the beacon woods, Emyn Arnen inside the Anduin bend, Mindolluin behind Minas Tirith, the paired spurs on either side of Isenmouthe, the Belfalas uplands, Pinnath Gelin, the Grey Mountains’ northern arm and a separate line of hills east of the Anduin at Emyn Muil. The coastal Eryn Vorn wood and forest on the northeastern shore of the Sea of Rhûn now have their own footprints.
+
+The [network checks](../../tests/gondor-network.test.ts) sample compiled channels, road crossings, regional joins, beacon woodland placement and checkpoint release. The [source notes](SOURCES.md#gondor-rohan-and-adjoining-sheets) record the edition and placement decisions. Earlier counts and screenshots below describe the original captures. The new outlines and lines still need regional captures at both widths. The Rammas Echor and its gates, the precise fords and landings, road elevations and the individual channels of the Entwash and Ethir Anduin remain open.
+
 ## Shire and Eriador road joins
 
 The Shire plate and *Fellowship* I.4–5 establish the west landing approach at Bucklebury Ferry. Ferry Lane now joins the Causeway south of the Stock-brook. The Causeway continues down the west bank past the turn. The chapter I.5 journey begins at the same landing and crosses the channel once. The Brandywine Bridge marker now sits on the road crossing.
