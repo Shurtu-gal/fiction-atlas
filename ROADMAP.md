@@ -15,10 +15,11 @@ Build one reader and renderer that can open a folder for any series. The [target
 | 6 · The Lord of the Rings | First geographic atlas of the three volumes. | Use [separate map spaces](docs/map-spaces.md) for distinct realms, historical sheets and unresolved placements as the sources require. Same checks as Goal 5, plus a sample parallel journey that separates narrative order from story time. |
 | 7 · A Song of Ice and Fire | First geographic atlas of the five numbered novels. | Same checks as Goal 5, plus viewpoint checkpoints and a test that hides later changes of control. |
 | 8 · Deeper story coverage | Audit characters, groups, journeys and world changes across all four worlds. Add [place history and parallel timelines](docs/reading-and-time.md). Expand local artwork where it improves orientation. | Compare independent annotations with the rendered states. Track uncertainties, last confirmed sightings and claims learned out of order. Resolve or explicitly record gaps. |
+| **[8B · Geographic completeness](GOAL-8B.md)** | Rebuild missing and oversimplified geography across all four atlases, starting with Seven Cities. | Compare every sheet with the rendered terrain, topology, settlements, zoom levels and actual search destinations. Record omissions and verify fixes per sheet. |
 | 9 · Performance and reader validation | Measure and refine startup, memory, navigation, visual consistency and accessibility across the library. | Performance and spoiler regression report. A first-time reader completes matched orientation tasks on both builds at the same checkpoint. Record accuracy, time and unassisted return to overview. |
 | **[9B · Final artwork and performance](GOAL-9B.md)** | Improve material quality across every built atlas and audit motion at desktop and split widths. Run the previously untouched Stormlight import and realm test last. | Review every map and settlement, compare matched paths, document texture and memory costs, verify spoiler-safe history, then record the final transfer result. |
 
-Each row has a separate finish line and a working build. Performance measurement, source tracking and spoiler protection apply throughout. The sequence is approved. Goal 2 passed on 24 December 2026. [Goal 2B passed](docs/goal2b-verification.md) on the same day. [Goal 3](docs/goal3-verification.md) passed its geographic review. [Goal 4](importer/README.md) is active.
+Each row has a separate finish line and a working build. Performance measurement, source tracking and spoiler protection apply throughout. The sequence is approved. Goal 2 passed on 24 December 2026. [Goal 2B passed](docs/goal2b-verification.md) on the same day. [Goal 3](docs/goal3-verification.md) completed a first inventory. [Goal 8B](GOAL-8B.md) remains open for geographic completeness. [Goal 4](importer/README.md) is active.
 
 ## Sequential execution and credit reserve
 
@@ -34,19 +35,20 @@ The target workflow is one authorization for Goals 2–9, with one goal in progr
 
 | Goal | Planning envelope in credits | First evidence to collect |
 | --- | ---: | --- |
-| 2 · Engine, water and art | 700 | Compare the 273 positions, both world fixtures and two real landscape traversals |
-| 2B · Medieval artwork | 600 | Compare the four landscapes on the shared engine |
-| 3 · Malazan geography | 1,300 | Inventory one sheet, calibrate the review cost, then reconcile all 20 |
-| 4 · Importer | 1,100 | Reimport the three opening sequences with reviewed choices preserved |
+| 2 · Engine, water and art | 600 | Compare the 273 positions, both world fixtures and two real landscape traversals |
+| 2B · Medieval artwork | 450 | Compare the four landscapes on the shared engine |
+| 3 · Malazan geography | 1,000 | Inventory one sheet, calibrate the review cost, then reconcile all 20 |
+| 4 · Importer | 750 | Reimport the three opening sequences with reviewed choices preserved |
 | 5 · Inheritance | 650 | Compare the imported geography with the first published map |
 | 6 · Middle-earth | 750 | Match the shared geography and one parallel journey |
 | 7 · A Song of Ice and Fire | 900 | Validate a viewpoint checkpoint and its release rules |
 | 8 · Story depth | 1,450 | Sample one annotated section per world before scaling up |
+| 8B · Geographic completeness | 900 | Reconcile the Seven Cities coastline, islands, waterways and sites, then repeat across every atlas |
 | 9 · Optimisation and reader study | 650 | Repeat matched camera paths and measure lookup accuracy and time |
 | 9B · Final art, performance and transfer | 900 | Compare all map types and test Stormlight last |
 | **Total** | **9,000** | **Review estimates against measured use after every goal** |
 
-Goals 2, 2B and 9B split the original 2,200 allocation. After verifying 2B, 900 of its unspent allocation moved to 9B. This records a planned allocation, not a new credit grant. Goal 3 retains its original allocation including work already performed. Pauses, resumes and account resets never replenish the 9,000 total.
+The 900 for 8B comes from the existing envelopes for Goals 2 (100), 2B (150), 3 (300) and 4 (350). These allocations include work already performed. The earlier 900 moved to 9B stays in place. Pauses, resumes and account resets never replenish the 9,000 total.
 
 ### Handoff between goals
 
