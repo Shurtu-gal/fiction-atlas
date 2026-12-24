@@ -7,6 +7,8 @@ import * as THREE from 'three';
 import type { Point, Terrain } from '../../../engine/series/atlas-types.ts';
 import { citySites } from '../city-sites.ts';
 import { sitePlan } from '../../../engine/terrain/site-plan.ts';
+import { buildGateTown } from './gate-towns.ts';
+import { buildSevenPort } from './seven-ports.ts';
 import { buildKharkanas } from './kharkanas-art.ts';
 import { buildLiHeng } from './li-heng-art.ts';
 import { buildCoral } from './coral-art.ts';
@@ -1238,6 +1240,8 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
   const placeHouse:Parameters<typeof buildLetheras>[1]=(lot,roof,project,wallHeight,paints)=>
     house(lot,roof,project,undefined,wallHeight,paints);
   if(closePlan && id==='kharkanas') group.add(buildKharkanas(height,placeHouse));
+  else if(closePlan && (id==='hissar'||id==='ehrlitan')) group.add(buildSevenPort(id,height,placeHouse));
+  else if(closePlan && (id==='aren'||id==='saltoan')) group.add(buildGateTown(id,height,placeHouse));
   else if(closePlan && id==='li-heng') group.add(buildLiHeng(height,placeHouse));
   else if(closePlan && id==='coral') group.add(buildCoral(height,placeHouse,edition==='later'));
   else if (id==='capustan') capustan();

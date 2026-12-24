@@ -110,7 +110,7 @@ export function buildLiHeng(height: Height, house: Architecture): THREE.Group {
         const outline = strip(p, q, width);
         if (!dryLand(outline)) continue;
         streets.face(tint, surface.paving, outline.reverse().map(v => level(v, ground(v) + .065)), true);
-        occupied.push({ p: mix(p, q, .5), clearance: width / 2 + .23 });
+        occupied.push({ p: mix(p, q, .5), clearance: width / 2 + .12 });
       }
     }
   }
@@ -312,16 +312,16 @@ export function buildLiHeng(height: Height, house: Architecture): THREE.Group {
   openCourt([64.5, 35.2], 4.9, 3.4, 0xd0b896);
   openCourt([74.4, 74.4], 4.7, 3.3, 0xc4aa86);
 
-  for (let x = 23; x < 98; x += 2.02) {
-    for (let z = 17; z < 85; z += 2.05) {
+  for (let x = 23; x < 98; x += 1.76) {
+    for (let z = 17; z < 85; z += 1.78) {
       const p: Point = [x + random(x, z) * .78, z + random(z, x) * .67];
       const r = radial(p);
       const precinct = r < radius[0];
-      if (r > radius[2] - 1.45 || radius.some(wall => Math.abs(r - wall) < 1.44)) continue;
+      if (r > radius[2] - 1.45 || radius.some(wall => Math.abs(r - wall) < 1.36)) continue;
       const angle = Math.atan2((p[1] - center[1]) / .91, p[0] - center[0]);
       const rotation = angle + Math.PI / 2 + (random(x, z + 1) - .5) * .68;
       const size = random(x + 1, z);
-      const width = 1.01 + size * .53, depth = 1.08 + size * .61;
+      const width = .94 + size * .45, depth = 1.01 + size * .52;
       const setback = Math.hypot(width, depth) / 2 + .10;
       if (occupied.some(item => distance(p, item.p) < setback + item.clearance)) continue;
       const cos = Math.cos(rotation), sin = Math.sin(rotation);
