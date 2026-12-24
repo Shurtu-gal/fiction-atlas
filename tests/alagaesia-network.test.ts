@@ -38,3 +38,28 @@ test('the Tüdosten woods sit on dry ground with an open strip between them', ()
   assert.ok(water.shoreDistance(386, 439) > 0);
   assert.equal(cover(386, 439).kind, undefined);
 });
+
+test('the west panel keeps the Ninor running past both village marks to Isenstar',()=>{
+  const river=water.features.find(f=>f.id==='ninor-river')!;
+  const lake=water.features.find(f=>f.id==='isenstar-shore')!;
+  assert.ok(river.geometry.type==='line');
+  for(const id of ['yazuac','daret']){
+    const at=chart.source.geography.find(p=>p.id===id)!.at;
+    const gap=-river.distance(...at);
+    assert.ok(gap>.2 && gap<4,id+' is just clear of the bank, '+gap);
+    for(const end of [river.geometry.points[0],river.geometry.points.at(-1)!]){
+      assert.ok(Math.abs(end[0]-at[0])>9.6 || Math.abs(end[1]-at[1])>7.2,id+' has a through channel');
+    }
+  }
+  assert.ok(lake.distance(...river.geometry.points.at(-1)!)>0,'the chart reaches the western lake arm');
+});
+
+test('the open sea reaches Teirm’s quays without going inland to the river',()=>{
+  const coast=water.features.find(f=>f.id==='western-coast')!;
+  const [x,z]=chart.source.geography.find(p=>p.id==='teirm')!.at;
+  for(const row of [49,52,57]){
+    for(let u=-20;u<=25;u+=.5)
+      assert.ok(coast.distance(x+(u-60)*.16,z+(row-45)*.16)<0,'open water on row '+row);
+    assert.ok(coast.distance(x+(38-60)*.16,z+(row-45)*.16)>0,'dry foot of quay');
+  }
+});

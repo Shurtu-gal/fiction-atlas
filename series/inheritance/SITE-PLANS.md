@@ -14,7 +14,7 @@ The plan uses the chart river west of the village, a north-side falls accent, wo
 
 *Eragon*, “A Taste of Teirm” (`eragon` / `chapter-24` / scene 1), `content/Eragon_split_24.html`, ¶6–10 and 42–58. Release at chapter completion. The sea approach supplies docked ships, the pale enclosure, the gate facing the sea to the west and the road gate to the south. A massive citadel sits against the northeast wall and carries a lantern on its highest tower. The city street, slate surfaces and roof heights rising from the outer wall towards the citadel belong to the view after entry. The roofs are flat in the prose.
 
-The local tile lies east of the chart’s open coast. A small illustrative harbour inlet connects to the Toark’s wet reach at the southwest edge. Three short piers face the sea gate. The southbound road stays east of the mapped river on this tile. The two gate axes and northeast citadel follow the passage. The inlet cut, quays, gate towers, streets, grades and blocks are illustrative. Fog is specific to the arrival scene. [Paolini’s map history and print](https://www.paolini.net/2017/11/10/map-alagaesia-prints-2017/)
+The retraced [outer coast](NETWORK-CHECK.md#approach-review--western-river-and-coast) reaches the illustrated harbour from the west. The Toark crosses the southwest corner. Three short piers face the sea gate. The southbound road stays east of the mapped river on this tile. The two gate axes and northeast citadel follow the passage. The inlet cut, quays, gate towers, streets, grades and blocks are illustrative. Fog is specific to the arrival scene. [Paolini’s map history and print](https://www.paolini.net/2017/11/10/map-alagaesia-prints-2017/)
 
 ## Dras-Leona
 
