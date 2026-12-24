@@ -129,6 +129,11 @@ export function validateReading(pack: SeriesPack, value: unknown, volume: AtlasB
       && (label.roadRank===undefined || (label.kind==='road' && !label.city && ['lane','road','trunk'].includes(label.roadRank)))
       && (label.region === undefined || typeof label.region === 'string')
       && Array.isArray(label.maps) && label.maps.every(hasMap) && (!label.city || places.has(label.city))
+      && (label.passage===undefined || (!pack.legacy && label.roadRank && !label.maps.length
+        && safe(label.passage) && label.passage.section!=='start'
+        && [label.passage.scene,label.passage.paragraph,label.passage.end??label.passage.paragraph]
+          .every(n=>Number.isSafeInteger(n) && n>0)
+        && (label.passage.end??label.passage.paragraph)>=label.passage.paragraph))
       && Array.isArray(label.path) && label.path.length >= 2 && label.path.every(p => Array.isArray(p)
         && p.length === 2 && p.every(Number.isFinite)))) return false;
   for(const a of r.approaches??[])if(a.crossing){

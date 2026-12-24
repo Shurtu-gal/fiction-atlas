@@ -40,6 +40,9 @@ export interface Observation {
 
 export type Passage = Pick<Observation,'volume'|'section'|'scene'|'paragraph'|'file'|'end'>;
 
+type Road = {id:Id;name:string;points:Point[];rank:'lane'|'trunk'|'road';note:string} &
+  ({plate:Id;passage?:never} | {passage:Passage;plate?:never});
+
 export interface Review {
   gatePlatePlaces?:boolean;
   id:Id;
@@ -58,7 +61,7 @@ export interface Review {
     ({plate:Id} | (Pick<Observation,'volume'|'section'|'scene'|'paragraph'|'file'|'end'> & {lastScene?:number})))[];
   towns?:{city:Id;plate:Id;plan:import('../engine/terrain/printed-town.ts').PrintedTown}[];
   places:(Omit<Geography,'source'> & {plate:Id;learned?:Passage;mentioned?:Passage;located?:Passage})[];
-  roads?:{id:Id;name:string;plate:Id;points:Point[];rank:'lane'|'trunk'|'road';note:string}[];
+  roads?:Road[];
   water:{id:Id;kind:'lake'|'coast'|'river'|'canal';points:Point[];plate:Id;width?:number;label?:string}[];
   cover?:(LandCover & {id:Id;plate:Id})[];
   ridges:{id:Id;points:Point[];width:number;height:number;plate:Id}[];

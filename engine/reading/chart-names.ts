@@ -1,4 +1,4 @@
-import type { Point } from '../series/atlas-types.ts';
+import type { Point, SourceRef } from '../series/atlas-types.ts';
 
 export interface ChartName {
   id: string;
@@ -13,7 +13,10 @@ export interface ChartName {
   region?: string;
 }
 
-export type MapName = Omit<ChartName,'sheets'> & { maps: number[] };
+export type MapName = Omit<ChartName,'sheets'> & {
+  maps: number[];
+  passage?: Pick<SourceRef,'section'|'scene'|'paragraph'|'end'> & {volume:string};
+};
 export interface PrintedName { name: string; map: number; place?: string }
 
 export function chartKey(text: string) {

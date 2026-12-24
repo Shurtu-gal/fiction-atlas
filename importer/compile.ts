@@ -39,9 +39,26 @@ export function compileReview(review:Review) {
   }
   const roads=review.roads??[];
   unique([...review.water,...roads],'physical line');
-  for (const road of roads)assert.ok(road.name.trim() && road.note.trim() && ['trunk','road','lane'].includes(road.rank),'Missing road context');
+  const roadSources=roads.map(road=>{
+    assert.ok(road.name.trim() && road.note.trim() && ['trunk','road','lane'].includes(road.rank),'Missing road context');
+    const {plate,passage}=road;
+    assert.ok((plate===undefined)!==(passage===undefined),'Expected one road source · '+road.id);
+    if(passage){
+      const {volume,section,scene,paragraph,end}=passage;
+      const order=review.volumes.findIndex(book=>book.id===volume);
+      const book=review.volumes[order];
+      const cited=book?.sections.find(chapter=>chapter.id===section);
+      assert.ok(cited && [scene,paragraph,end??paragraph].every(n=>Number.isSafeInteger(n) && n>0)
+        && (end??paragraph)>=paragraph,'Invalid road passage · '+road.id);
+      return {road,order,passage:{volume,section,scene,paragraph,...(end?{end}:{})}};
+    }
+    assert.ok(plate,'Missing road plate · '+road.id);
+    const source=attribution(plate);
+    const owner=review.plates.find(p=>p.id===plate)?.volume??review.volumes[0].id;
+    return {road,source,order:review.volumes.findIndex(book=>book.id===owner),plate};
+  });
   for (const line of [...review.water,...review.ridges,...roads]){
-    attribution(line.plate);
+    if(!('rank' in line))attribution(line.plate);
     assert.ok(line.points.length>=2,'Missing path · '+line.id);
     line.points.forEach(checkPoint);
     if('height' in line) assert.ok(line.height>0 && line.height<=12 && line.width>0 && Number.isFinite(line.width));
@@ -284,12 +301,12 @@ export function compileReview(review:Review) {
       }
       const revealed=viewpoints.filter(([section])=>safe.has(section));
       if(revealed.length)reading.viewpoints=Object.fromEntries(revealed);
-      for(const road of roads){
-        const maps=available.flatMap(({source:p},i)=>p.id===road.plate || p.repeats?.includes(road.plate)?[i+1]:[]);
-        const owner=review.plates.find(p=>p.id===road.plate)?.volume??review.volumes[0].id;
-        if(!maps.length && !review.volumes.slice(0,index).some(v=>v.id===owner))continue;
+      for(const {road,source,order,passage,plate} of roadSources){
+        if(order>index || (passage && order===index && !safe.has(passage.section)))continue;
+        const maps=plate?available.flatMap(({source:p},i)=>p.id===plate || p.repeats?.includes(plate)?[i+1]:[]):[];
+        if(plate && order===index && !maps.length)continue;
         reading.names.push({id:road.id,name:road.name,kind:'road',roadRank:road.rank,maps,path:road.points,
-          note:road.note+' · '+attribution(road.plate)});
+          note:source?road.note+' · '+source:road.note,...(passage?{passage}:{})});
       }
       for(const line of review.water)if(line.label){
         assert.ok((line.kind==='river'||line.kind==='canal') && line.label.trim(),'Invalid water label');
