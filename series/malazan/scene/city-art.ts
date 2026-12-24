@@ -40,6 +40,33 @@ const capustanPaints = { walls: ['e1c7a2', 'd3b089', 'ceb198', 'dfd2b2'], roofs:
 const portRoofs = { walls: ['c7b496', 'd6c39e', 'ae987e'], roofs: ['536767', '466263', '72695a', '7a564c'], stone: 'a49a83' };
 const harbourStreets = { walls: ['cdb793', 'c1ad94', 'dbbf96'], roofs: ['a3654d', '81736b', '65807a', '906254'], stone: 'a59b82' };
 
+type HouseStyle = Pick<(typeof palettes)[number], 'walls' | 'roofs'> & {
+  pitch?: number;
+  wallScale?: number;
+  parapet?: number;
+};
+type SettlementStyle = HouseStyle & { flatShare: number; hipShare: number };
+
+// Use broad forms and colours that survive the regional view. The parcels,
+// shore landings and water exclusions are independent of these choices.
+const settlementStyles: Record<(typeof citySites)[string] | 'arid', SettlementStyle> = {
+  ridge: { flatShare: .03, hipShare: .08, pitch: 1.53,
+    walls: ['aea797', 'bab39f', 'c3baa8'], roofs: ['524f51', '595559', '6b6460'] },
+  river: { flatShare: .07, hipShare: .78, pitch: .74,
+    walls: ['c6aa89', 'd4bb9d', 'bfa48a'], roofs: ['a76a52', '996048', 'b07559'] },
+  coast: { flatShare: .05, hipShare: .11, pitch: 1.07,
+    walls: ['d8c4a3', 'bfaa91', 'cbbcaa'], roofs: ['45656b', '557174', '647578'] },
+  island: { flatShare: .17, hipShare: .63, pitch: 1.03, wallScale: .90,
+    walls: ['d2c4ad', 'd8cbb0', 'c2b69d'], roofs: ['626465', '706b68', '665c57'] },
+  lake: { flatShare: .26, hipShare: .51, pitch: .88,
+    walls: ['c9ba9b', 'd8c7aa', 'bfb195'], roofs: ['69725e', '746f55', '808064'] },
+  inland: { flatShare: .32, hipShare: .22, pitch: .92,
+    walls: ['bbaa94', 'c6b393', 'cdbda4'], roofs: ['8c6757', '84745d', '836e58'] },
+  arid: { flatShare: .92, hipShare: .05, pitch: .58, wallScale: .82, parapet: .28,
+    walls: ['d6ba96', 'ddc4a3', 'c6a985'], roofs: ['c4a17a', 'b99874', 'cbaa80'] },
+};
+const citiesWithPlans = new Set(['capustan', 'darujhistan', 'genabaris', 'letheras', 'malaz-city', 'pale', 'unta']);
+
 function randomFor(id: string) {
   let seed = 2166136261;
   for (const letter of id) seed = Math.imul(seed ^ letter.charCodeAt(0), 16777619);
@@ -337,14 +364,16 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
     face(buildings, tint, at(start, low), at(start, high), at(end, high), at(end, low));
   }
 
-  function house(rect: Rect, roof: Roof, project = toSite, interior?: readonly Point[], wallHeight?: number, paints = palette) {
+  function house(rect: Rect, roof: Roof, project = toSite, interior?: readonly Point[], wallHeight?: number,
+    paints: HouseStyle = palette) {
     if (!available(rect, .37, project, interior, Boolean(interior))) return;
     const variation = randomFor(id + ':house:' + rect.x + ',' + rect.z);
     const site = corners(rect).map(project);
     const levels = site.map(ground);
     const base = Math.max(...levels);
     const central = 1 - Math.min(1, Math.hypot(rect.x / 33, rect.z / 23));
-    const top = base + (wallHeight ?? (roof === 'tower' ? 2.65 + variation() * 1.35 : .91 + central * .46 + variation() * .55));
+    const top = base + (wallHeight ?? (roof === 'tower' ? 2.65 + variation() * 1.35
+      : (.91 + central * .46 + variation() * .55) * (paints.wallScale ?? 1)));
     const wall = new THREE.Color('#' + paints.walls[Math.floor(variation() * paints.walls.length)]);
     const cap = new THREE.Color('#' + paints.roofs[Math.floor(variation() * paints.roofs.length)]);
     wall.multiplyScalar(.93 + variation() * .12);
@@ -396,7 +425,8 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
       for (let i = 0; i < 4; i++) opening(site[i], site[(i + 1) % 4], top - 1.09, top - .51, .5, .19);
     }
 
-    const overhang = illustrated ? Math.min(.19, rect.width * .105) : .12;
+    const parapet = roof === 'flat' ? paints.parapet : undefined;
+    const overhang = parapet ? 0 : illustrated ? Math.min(.19, rect.width * .105) : .12;
     const eaves = corners(rect, overhang).map(project);
     if (illustrated && roof !== 'flat') {
       const fascia = cap.clone().multiplyScalar(.62);
@@ -407,12 +437,18 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
     const dark = cap.clone().multiplyScalar(.61);
     if (roof === 'flat') {
       face(buildings, cap, a, d, c, b);
-      const rim: Vertex[] = eaves.map((point) => vertex(point, top + .15));
+      const rimHeight = top + (parapet ?? .15);
+      const rim: Vertex[] = eaves.map((point) => vertex(point, rimHeight));
       const inset = corners({ ...rect, width: rect.width - .24, depth: rect.depth - .24 }).map(project);
-      const trim = inset.map((point) => vertex(point, top + .15));
+      const trim = inset.map((point) => vertex(point, rimHeight));
+      const trimColor = wall.clone().multiplyScalar(.82);
       for (let i = 0; i < 4; i++) {
         const next = (i + 1) % 4;
-        face(buildings, wall.clone().multiplyScalar(.82), rim[i], trim[i], trim[next], rim[next]);
+        face(buildings, trimColor, rim[i], trim[i], trim[next], rim[next]);
+        if (parapet) {
+          face(buildings, wall, vertex(eaves[i], top), rim[i], rim[next], vertex(eaves[next], top));
+          face(buildings, trimColor, vertex(inset[next], top + .024), trim[next], trim[i], vertex(inset[i], top + .024));
+        }
       }
     } else if (roof === 'tower') {
       const peak = vertex(project([rect.x, rect.z]), top + 1.08 + variation() * .59);
@@ -422,7 +458,7 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
       panel(buildings, muted, surface.tile, [d, peak, a]);
     } else {
       const ridgeX = (rect.width / 2 + overhang) * (roof === 'hip' ? .55 : 1);
-      const ridgeY = top + Math.min(1.28, .34 + rect.depth * .27);
+      const ridgeY = top + Math.min(1.28, .34 + rect.depth * .27) * (paints.pitch ?? 1);
       const left = vertex(project([rect.x - ridgeX, rect.z]), ridgeY);
       const right = vertex(project([rect.x + ridgeX, rect.z]), ridgeY);
       panel(buildings, cap, surface.tile, [a, left, right, b]);
@@ -938,6 +974,8 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
 
   function neighborhoods() {
     lanes();
+    const styleKey = id === 'yghatan' || id === 'ugarat' ? 'arid' : site;
+    const profile = styleKey && !citiesWithPlans.has(id) ? settlementStyles[styleKey] : undefined;
     const rowCount = dense ? 3 : 2;
     const columnCount = dense ? 4 : 3;
     for (let row = -rowCount; row <= rowCount; row++) {
@@ -959,9 +997,11 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
             if (Math.abs(tx - (style < .5 ? blockWidth : -blockWidth)) < 2.95 && Math.abs(tz - blockDepth) < 3.1) continue;
             const kind = random();
             const flat = site === 'inland' ? .55 : site === 'coast' || site === 'island' ? .10 : .23 + style * .31;
-            const roof = kind > .962 ? 'tower' : kind < flat ? 'flat' : kind > .79 ? 'hip' : 'gable';
+            const roof = profile
+              ? kind < profile.flatShare ? 'flat' : kind < profile.flatShare + profile.hipShare ? 'hip' : 'gable'
+              : kind > .962 ? 'tower' : kind < flat ? 'flat' : kind > .79 ? 'hip' : 'gable';
             const width = dense ? 1.56 + random() * .55 : 1.87 + random() * .82;
-            house({ x: tx, z: tz, width, depth: 1.48 + random() * .95 }, roof);
+            house({ x: tx, z: tz, width, depth: 1.48 + random() * .95 }, roof, toSite, undefined, undefined, profile);
           }
         }
       }
