@@ -207,12 +207,12 @@ h1 {
   color: #fff4d9; font-size: clamp(27px, 3.2vw, 41px); line-height: 1.02;
   letter-spacing: -.028em; margin: 0;
 }
-#field-notes, #city-markers {
+#field-notes, #city-markers, #plans {
   pointer-events:auto; margin-top:10px; padding:6px 11px; font-size:12px; font-weight:650;
   color:#ffefd1; background:#142d37ec; border:1px solid #e2c38f99; border-radius:5px;
 }
-#field-notes::after { content:"  ›"; margin-left:9px; color:#edc98b; }
-#field-notes:hover, #city-markers:hover { background:#214957; border-color:#edc98b; }
+#field-notes::after, #plans::after { content:"  ›"; margin-left:9px; color:#edc98b; }
+#field-notes:hover, #city-markers:hover, #plans:hover { background:#214957; border-color:#edc98b; }
 .notes-scene { margin:0 0 18px; }
 .scene-heading { font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:#85432d;
   margin:14px 0 5px; border-bottom:1px solid #c8b68f; padding-bottom:4px; }

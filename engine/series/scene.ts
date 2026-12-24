@@ -40,6 +40,7 @@ export interface SceneProfile {
   sheetSize: Point;
   assets: readonly string[];
   principal: ReadonlySet<string>;
+  cityPlans?: ReadonlySet<string>;
   framing: Readonly<Record<string,Framing>>;
   waterfront?: { city:string; anchor:Point; scale:number; hill:string; relief:Point };
   alternateLabels?: Readonly<Record<string,string>>;

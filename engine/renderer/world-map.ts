@@ -337,6 +337,14 @@ export class WorldMap {
     }
   }
 
+  focusCityPlan(id: string) {
+    if (!this.profile.cityPlans?.has(id)) return;
+    const panel = this.snapshot?.panels.find(candidate => candidate.id === id);
+    if (!panel || panel.geography?.kind !== 'city' || !hasTerrain(panel)) return;
+    this.selection = '';
+    this.openTerrain(panel);
+  }
+
   focusName(label: MapName) {
     if (!this.snapshot?.names?.includes(label)) return;
     const [x,z] = along(label.path,.5);
@@ -1419,9 +1427,8 @@ export class WorldMap {
     const min = this.openCenter ? (overLake && !this.viewport.dataset.journey ? (this.profile.waterfront?.scale ?? landscapeScale)*31 : 23)
       : this.regional ? this.sceneScale * 31 : 28;
     const max = this.mode === 'inset' ? 168 : this.fitWorld().distance * 1.36;
-    const distance = THREE.MathUtils.clamp(this.pose.distance / factor, Math.min(min, this.pose.distance), max);
-    if (distance === this.pose.distance) return;
-    this.leaveSightline();
+    const requested = this.pose.distance / factor;
+    let distance = THREE.MathUtils.clamp(requested, Math.min(min, this.pose.distance), max);
     if (factor > 1 && distance < this.detailDistance() && this.snapshot && !this.viewport.dataset.journey) {
       if (groundBefore && (this.mode === 'world' || this.mode === 'region' || this.openCenter)) {
         const box = this.viewport.getBoundingClientRect();
@@ -1450,13 +1457,19 @@ export class WorldMap {
           this.named = '';
           this.rememberWorld();
           this.selectPanel(target, false);
+          // The destination can use a much smaller scale than the parent map.
+          // Apply its zoom limit on the same wheel step that opens the sheet.
+          distance = THREE.MathUtils.clamp(requested, Math.min(this.sceneScale * 31, this.pose.distance), max);
           this.mode = distance < this.detailDistance() ? 'terrain' : 'region';
           this.state();
-        } else if (!this.openCenter) {
+          if (distance === this.pose.distance) this.queue();
+        } else if (!this.openCenter && distance !== this.pose.distance) {
           this.exploreGround(groundBefore.x, groundBefore.z, selected && !hasTerrain(selected) ? selected : undefined);
         }
       }
     }
+    if (distance === this.pose.distance) return;
+    this.leaveSightline();
     if (factor < 1 && this.mode === 'terrain' && distance > this.detailDistance() * (this.openCenter ? 1.02 : 1.51)) {
       this.named = '';
       this.mode = this.activePanel ? 'region' : 'world';

@@ -41,6 +41,7 @@ const coverage = element<HTMLButtonElement>('coverage');
 const clouds = element<HTMLButtonElement>('clouds');
 const readingNote = element('reading-note');
 const notesButton=element<HTMLButtonElement>('field-notes');
+const plans=element<HTMLButtonElement>('plans');
 const cityMarkers=element<HTMLButtonElement>('city-markers');
 const search = element<HTMLInputElement>('search');
 const searchResults = element('search-results');
@@ -125,6 +126,34 @@ element('zoom-in').addEventListener('click', () => atlas.zoom(1.4));
 element('zoom-out').addEventListener('click', () => atlas.zoom(1 / 1.4));
 element('retry').addEventListener('click', () => void selectCheckpoint(checkpointId, true));
 element('close-search').addEventListener('click', hideIndex);
+plans.addEventListener('click',()=>{
+  if (!snapshot || search.disabled || !profile.cityPlans) return;
+  const city=currentPanel();
+  if(viewport.dataset.view==='region' && city && profile.cityPlans.has(city.id)){
+    visitPlan(city.id);
+    return;
+  }
+  hideDetails();
+  search.value='';
+  search.focus({preventScroll:true});
+  searchResults.hidden=false;
+  list.replaceChildren();
+  count.textContent='City plans';
+  searchStatus.hidden=true;
+  for(const id of profile.cityPlans){
+    const location=snapshot.panels.find(p=>p.id===id);
+    if(location?.geography?.kind!=='city') continue;
+    addSearchRow(location.name, location.geography.note,'place',()=>visitPlan(id));
+  }
+  list.scrollTop=0;
+});
+function visitPlan(id:string){
+  hideDetails();
+  hideIndex();
+  search.value='';
+  atlas.focusCityPlan(id);
+  viewport.focus({preventScroll:true});
+}
 cityMarkers.addEventListener('click',()=>{
   const city=currentPanel();
   if(!city || !viewport.dataset.isolated) return;
@@ -281,6 +310,9 @@ function updateCaption() {
   const feature = view === 'terrain' && snapshot?.names?.find(f => f.id === viewport.dataset.feature);
   const journey = view==='terrain' && snapshot?.entries.find(e=>e.id===viewport.dataset.journey);
   const street=view==='terrain' && panel && viewport.dataset.street;
+  const localPlan = view==='region' && panel && profile.cityPlans?.has(panel.id);
+  plans.hidden = !snapshot || !atlas.available || !profile.cityPlans?.size || (view!=='world' && !localPlan);
+  plans.textContent = localPlan ? 'Explore city' : 'City plans';
   cityMarkers.hidden=!(panel && view==='terrain' && viewport.dataset.isolated);
   if(!cityMarkers.hidden) cityMarkers.textContent=panel?.geography?.kind==='city' ? 'Show city markers' : 'Show nearby markers';
   refreshNotes(view==='world'?undefined:(feature && !feature.city ? feature.id : panel?.id));
@@ -383,6 +415,7 @@ async function selectCheckpoint(id: string, retry = false) {
   hideIndex();
   search.value = '';
   search.disabled = true;
+  plans.hidden=true;
   list.replaceChildren();
   count.textContent = 'Atlas index';
   search.placeholder = 'Find a place, character, or army';
