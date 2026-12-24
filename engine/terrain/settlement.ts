@@ -1,3 +1,4 @@
+import {districts,type District} from '../../assets/architecture/vernacular.ts';
 import type { Point, SettlementMark } from '../series/atlas-types.ts';
 import type { Elevation } from '../series/scene.ts';
 import type { SitePlan } from '../series/site-plan.ts';
@@ -13,7 +14,7 @@ const tau=Math.PI*2;
 // Use only the printed mark, terrain and released approaches. No lookup by
 // story, book or city name. A revealed plan takes precedence over this sketch.
 export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevation,height:Elevation,
-    mark:SettlementMark='town',cover?:Setting,roads:readonly (readonly Point[])[]=[]){
+    mark:SettlementMark='town',cover?:Setting,roads:readonly (readonly Point[])[]=[],vernacular?:District){
   let seed=17;
   for(const char of id)seed=Math.imul(seed,31)+char.charCodeAt(0)|0;
   const roll=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
@@ -26,6 +27,8 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
     colors:{stone:fort?'#b3a38a':wood?'#ba996f':'#cab48c',wood:'#5c412b',green:'#587340',
       light:'#ddcc99',soil:'#a8885d',roof},pieces:[],paths:[]
   };
+  const style=vernacular && districts[vernacular];
+  if(style)Object.assign(plan.colors,{stone:style.stone,light:style.light,wood:style.timber,roof:style.roofs[0]});
   const [cx,cz]=center;
   // Face dry land. A gradient at the marker can be flat on a headland or
   // discontinuous at a fork, so measure several transects on the same bank.
@@ -88,7 +91,17 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
       const corners=[height(x-r,z),height(x+r,z),height(x,z-r),height(x,z+r)];
       if(Math.min(...corners)<.02 || (!primary && Math.max(...corners)-Math.min(...corners)>3.3))return false;
     }
-    plan.pieces.push([type,x,z,w,d,h,wrap(turn)]);
+    // Use position for cosmetic variation so changing a finish cannot
+    // disturb the roads, scatter, or the next building's footprint.
+    const home=type==='house'||type==='rowhouse'||type==='hall';
+    if(style && home){
+      const choice=(Math.sin(x*61+z*47)*75643.293)%1;
+      const roofIndex=Math.floor(Math.abs(choice)*style.roofs.length);
+      const flat=type!=='hall' && Math.abs(Math.sin(x*122+z*27)*323.217%1)<style.flat;
+      const kind=type==='hall'?type:flat?'rowhouse':'house';
+      const rise=style.rise*(.965+choice*.13);
+      plan.pieces.push([kind,x,z,w,d,h*rise,wrap(turn),style.roofs[roofIndex]]);
+    }else plan.pieces.push([type,x,z,w,d,h,wrap(turn)]);
     lots.push({x,z,r});
     return true;
   };
@@ -125,10 +138,16 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
       else if(j!==2 && (!steep || j!==4))place('tower',p,4,4,(steep?7:5)+roll()*4,degree,true);
     }
     lane(walls,1.05,'wall');
+    if(vernacular==='woodland')for(const wall of plan.paths){
+      if(wall[0]==='wall'){
+        wall[0]='palisade';wall[3]=3.05;wall[4]=plan.colors.wood;
+      }
+    }
     const seat=steep?0:coast?-3:3;
-    const keepHeight=steep?13:wood?7.2:9;
+    const keepHeight=steep?13:wood?7.2:vernacular==='slate'?11.8:vernacular==='sandstone'?7:9;
     const keepWidth=steep?6:coast?8:10;
-    if(!place('keep',local(seat,2.6),keepWidth,6,keepHeight+roll()*3,degree,true))
+    const seatForm=vernacular==='woodland'?'hall':'keep';
+    if(!place(seatForm,local(seat,2.6),keepWidth,6,keepHeight+roll()*3,degree,true))
       place('keep',local(0,2.6),7,5.5,keepHeight,degree,true);
     if(!steep){
       const wing=coast?6:-7;
@@ -203,9 +222,9 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
         place('hall',local(out,arc(out)+20),8.6,5,7,degree+173);
       }
     }
-    const rows=urban?[6.6,-5.4,20.4,-12.8]:small?[-7,7]:[6,-6,14];
+    const rows=urban?[6.6,-5.4,20.4,-12.8,27]:small?[-7,7]:[6,-6,14];
     for(const row of rows){
-      const spacing=small?10:urban?5.7:7.8;
+      const spacing=small?10:urban?5.55:coast?6.65:7.8;
       const span=length-(Math.abs(row)>10?9:4);
       for(let u=-span+roll()*spacing;u<span;u+=spacing){
         if(roll()<(small?.2:urban?.04:.15))continue;
@@ -215,7 +234,15 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
         const width=(hall?6.7:3.2)+roll()*1.6;
         const size=(small?3.1:urban?4.3:3.6)+roll()*(urban?3.3:1.45);
         const yaw=degree+Math.atan(arc(u+.5)-arc(u-.5))*180/Math.PI+(row>0?180:0);
-        place(kind,local(u,v),width,3.25+roll(),hall?size+1.4:size,yaw+(roll()-.5)*(small?50:13));
+        const depth=3.25+roll(),turn=yaw+(roll()-.5)*(small?50:13);
+        if(!place(kind,local(u,v),width,depth,hall?size+1.4:size,turn))continue;
+        if(Math.abs(row)<=7 || urban && row>14 && row<23){
+          const side=row<0?-1:1,street=row>14?14:0;
+          const path=[local(u,arc(u)+street+side*.85),local(u,v-depth*.49*side)];
+          if(path.every(([x,z])=>clear([x,z],.45)) && !lots.slice(0,-1).some(a=>waterLineDistance(path,a.x,a.z)<a.r+.12)){
+            lane(path,.64);
+          }
+        }
       }
     }
   }
@@ -232,7 +259,7 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
   }
   // Anonymous productive plots are illustrative. Keep the broad footprint
   // off walls, paths, steep banks, open water, woodland and arid ground.
-  if(frontage && !wet && !wood && !exposed && cover?.kind!=='tundra'){
+  if(frontage && !wet && !wood && !exposed && vernacular!=='sandstone' && vernacular!=='brick' && cover?.kind!=='tundra'){
     let count=0;
     const limit=urban?3:small?7:6;
     for(let j=0;j<54 && count<limit;j++){

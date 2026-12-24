@@ -1,3 +1,4 @@
+import {districts} from '../../assets/architecture/vernacular.ts';
 import { settlementMarks,type Geography } from './atlas-types.ts';
 
 export interface AtlasBook {
@@ -51,6 +52,8 @@ export function validateManifest(data: SeriesSource, assets: ReadonlySet<string>
   if (data.legacy && !data.volumes.find(v=>v.id===data.legacy?.volume)?.sections
     .some(s=>s.id===data.legacy?.unscopedSourcesThrough)) throw new Error('Invalid compatibility settings');
   for (const place of data.geography) {
+    if (place.vernacular!==undefined && (place.kind!=='city'||!Object.hasOwn(districts,place.vernacular)))
+      throw new Error('Invalid regional style '+place.id);
     if (place.mark!==undefined && (place.kind!=='city'||!settlementMarks.includes(place.mark)))
       throw new Error('Invalid settlement mark '+place.id);
     if (!place.source.trim() || !place.name.trim() || !place.at.every(Number.isFinite) ||

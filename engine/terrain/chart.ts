@@ -290,7 +290,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     else if(form==='meadow'){ /* Site on the early chart, before the inhabited bank is described. */ }
     else if(panel && recipe.roof && town) {
       const streets=roads?.map(path=>path.map(([x,z]):Point=>[(x-origin[0])/scale,(z-origin[1])/scale]));
-      details.add(buildSettlement(panel.id,center,recipe.roof,dry,sampledHeight(),panel.geography?.mark,setting||undefined,streets));
+      details.add(buildSettlement(panel.id,center,recipe.roof,dry,sampledHeight(),panel.geography?.mark,setting||undefined,streets,panel.geography?.vernacular));
     }else if(cover && (!panel || panel.anchor || panel.geography)){
       const woods=buildChartWoods(origin,scale,cover,height,dry);
       if(woods.children.length)details.add(woods);

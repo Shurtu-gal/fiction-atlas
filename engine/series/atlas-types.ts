@@ -156,6 +156,8 @@ export interface Geography {
   approximate: boolean;
   radius?: number;
   mark?: SettlementMark;
+  // Palette and roof forms for the illustrative layer only.
+  vernacular?: import('../../assets/architecture/vernacular.ts').District;
   prominent?: boolean;
 }
 

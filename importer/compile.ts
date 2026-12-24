@@ -111,11 +111,11 @@ export function compileReview(review:Review) {
       bounds:[0,0,1000,600],landscapeUrl:'landscapes/'+review.id+'.json',
       styleProfile:review.id,requires:assets,
       volumes:review.volumes.map(({id,title,sections})=>({id,title,sections:sections.map(({id,name})=>({id,name}))})),
-      geography:review.places.filter(p=>!p.learned).map(({id,name,kind,at,note,plate,approximate,radius,mark})=>{
+      geography:review.places.filter(p=>!p.learned).map(({id,name,kind,at,note,plate,approximate,radius,mark,vernacular})=>{
         assert.ok(['city','region','continent','lake','sea','island','channel'].includes(kind)&&
           typeof approximate==='boolean' && note.trim(),'Bad location · '+id);
         checkPoint(at);
-        return {id,name,kind,at,note,source:attribution(plate),approximate,...(mark!==undefined?{mark}:{}),...(approximate?{radius:radius??10}:{})};
+        return {id,name,kind,at,note,source:attribution(plate),approximate,...(mark!==undefined?{mark}:{}),...(vernacular!==undefined?{vernacular}:{}),...(approximate?{radius:radius??10}:{})};
       })
     },
     water:review.water.map(({id,kind,plate,points,width})=>{
