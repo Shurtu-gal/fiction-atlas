@@ -103,7 +103,8 @@ function inside(x:number,z:number) {
 
 export function buildDaru(elevation:(x:number,z:number)=>number, redraw?:()=>void) {
   const group=new Group();
-  const stone=new Facades('Limestone',waterfront.roles['wall.stone']), tile=new Facades('Tile',waterfront.roles['roof.tile']), wood=new Facades('Carpentry');
+  const stone=new Facades('Limestone',waterfront.roles['wall.stone']), tile=new Facades('Tile',waterfront.roles['roof.tile']), wood=new Facades('Carpentry',waterfront.roles['beams.wood']);
+  const limewash=new Facades('Plaster',waterfront.roles['wall.finish']);
   const paving=new Facades('Paving',waterfront.roles['road.paving']), leaves=new Facades('Gardens');
   const planted: PlantInstance[] = [];
   const foundations: [number,number,number][] = [];
@@ -169,7 +170,7 @@ export function buildDaru(elevation:(x:number,z:number)=>number, redraw?:()=>voi
         const step=(p:Point)=>Math.min(floor+.43,grade(p)+.26);
         const u=up(left,step(left)),v=up(right,step(right));
         stone.shadedPanel(plinth,tint,up(right,bottom),up(left,bottom),u,v);
-        stone.shadedPanel(tint,upper,v,u,up(left,y),up(right,y));
+        limewash.shadedPanel(tint,upper,v,u,up(left,y),up(right,y));
       };
       if(i!==entrance) { wall(a,b); return; }
       const width=Math.hypot(b[0]-a[0],b[1]-a[1]);
@@ -179,7 +180,7 @@ export function buildDaru(elevation:(x:number,z:number)=>number, redraw?:()=>voi
       const head=Math.min(floor+.54,sill+.53);
       wall(a,left); wall(right,b);
       stone.panel(plinth,up(right,bottom),up(left,bottom),up(left,sill),up(right,sill));
-      stone.shadedPanel(tint,upper,up(right,head),up(left,head),up(left,y),up(right,y));
+      limewash.shadedPanel(tint,upper,up(right,head),up(left,head),up(left,y),up(right,y));
       const innerLeft=interpolate(left,[x,z],.14),innerRight=interpolate(right,[x,z],.14);
       const a0=up(left,sill),a1=up(left,head),b0=up(right,sill),b1=up(right,head);
       const c0=up(innerLeft,sill),c1=up(innerLeft,head),d0=up(innerRight,sill),d1=up(innerRight,head);
@@ -476,7 +477,7 @@ export function buildDaru(elevation:(x:number,z:number)=>number, redraw?:()=>voi
   solid(wood,ring(75,15.8,1.05,10),4.25,4.44,beam);
   solid(wood,ring(75,15.8,.68,8),4.44,5.19,0xffcc71);
   spire(tile,75,15.8,.96,5.19,.82,jade);
-  for(const batch of [stone,tile,paving,wood,leaves]) group.add(batch.draw(redraw));
+  for(const batch of [stone,limewash,tile,paving,wood,leaves]) group.add(batch.draw(redraw));
   const excludes = (x:number,z:number,radius:number) => {
     if (elevation(x,z)<.12 || daruRoadMargin(x,z)<radius+.15 || architectureMargin(x,z)<radius+.08
       || (z>81 && x>75 && x<110)

@@ -147,6 +147,105 @@
         "shared:material/forest-soil"
       ],
       "tier": "close"
+    },
+    {
+      "id": "shared:material/plaster",
+      "source": "https://polyhaven.com/a/rough_plaster_broken",
+      "author": "Rob Tuytel",
+      "licence": "CC0-1.0",
+      "widthMeters": 1.5,
+      "repeatDrawingUnits": 2.1,
+      "tier": "close",
+      "processing": "1K source to 512 px with sips, JPEG quality 87. ARM packs ambient occlusion, roughness and metalness.",
+      "files": [
+        {
+          "path": "assets/materials/rough_plaster_broken_diff.jpg",
+          "sha256": "265f6bf5ebd154b461fc64bf5d1ed1ccb66e5540a97d9a067edb303303fe0ebd",
+          "space": "sRGB",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_plaster_broken/rough_plaster_broken_diff_1k.jpg",
+          "originalSha256": "ef13cbf8529f8b4b6a5b9628111a96f262f30c68d265964277b1976336885db1"
+        },
+        {
+          "path": "assets/materials/rough_plaster_broken_nor_gl.jpg",
+          "sha256": "49436cd2578ba22a39f0ec3cc752eeae74fa9aa0879e3536a1e4cdf563fdfc84",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_plaster_broken/rough_plaster_broken_nor_gl_1k.jpg",
+          "originalSha256": "f0534b35c0304a0c7f969095a014bea616bcb4b4eb0646a669e9062692ae16f6"
+        },
+        {
+          "path": "assets/materials/rough_plaster_broken_arm.jpg",
+          "sha256": "80bd76441d6280978272329658b137f7943b4cafc9b9776b54e11b9af52d2e19",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_plaster_broken/rough_plaster_broken_arm_1k.jpg",
+          "originalSha256": "573f433b4a32a4e76fdb400f42a0ff24c10dd1aeb21a1ee31c7a4cb1356976a3"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/timber",
+      "source": "https://polyhaven.com/a/wood_planks_dirt",
+      "author": "Rob Tuytel",
+      "licence": "CC0-1.0",
+      "widthMeters": 2.0,
+      "repeatDrawingUnits": 1.95,
+      "tier": "close",
+      "processing": "1K source to 512 px with sips, JPEG quality 87. ARM packs ambient occlusion, roughness and metalness.",
+      "files": [
+        {
+          "path": "assets/materials/wood_planks_dirt_diff.jpg",
+          "sha256": "1fa527bd08a583985f8b79562c0df633d3642854e5ed6ba26d11dea58ac9b31e",
+          "space": "sRGB",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_dirt/wood_planks_dirt_diff_1k.jpg",
+          "originalSha256": "230bb4aabaebde24ead3ae593a48f8f45e93705aaf3cfdc438589bb49c2a7af3"
+        },
+        {
+          "path": "assets/materials/wood_planks_dirt_nor_gl.jpg",
+          "sha256": "76159aa1827e91024ac42e798a3e4d5b73c3def2a548f8d7484ecf08b6328f9b",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_dirt/wood_planks_dirt_nor_gl_1k.jpg",
+          "originalSha256": "877bf561c0bc83a583238c5133c221026ff25052f8f567174c6b285af4b74f0e"
+        },
+        {
+          "path": "assets/materials/wood_planks_dirt_arm.jpg",
+          "sha256": "43d699924fd8f970ccf0603e29177705422b360c53f9118bd783430b3886122f",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_dirt/wood_planks_dirt_arm_1k.jpg",
+          "originalSha256": "a07318d2e53dfd574dd2751a9ea9367ab6a9e891e2f7f55aa4d7aea9f5e2fc27"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/rock-face",
+      "source": "https://polyhaven.com/a/rock_face_03",
+      "author": "Dario Barresi, Rico Cilliers",
+      "licence": "CC0-1.0",
+      "widthMeters": 2.7,
+      "repeatDrawingUnits": 1.48,
+      "tier": "close",
+      "processing": "1K source to 512 px with sips, JPEG quality 87. ARM packs ambient occlusion, roughness and metalness.",
+      "files": [
+        {
+          "path": "assets/materials/rock_face_03_diff.jpg",
+          "sha256": "2b17882430c83e680db9fee697e15692e0752d051118356aa0987ef90317b96b",
+          "space": "sRGB",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_diff_1k.jpg",
+          "originalSha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d"
+        },
+        {
+          "path": "assets/materials/rock_face_03_nor_gl.jpg",
+          "sha256": "69f246bf84e7e70ccb0f15ec02cfbe23bd642f550cf62e5355b977f70b567f36",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_nor_gl_1k.jpg",
+          "originalSha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0"
+        },
+        {
+          "path": "assets/materials/rock_face_03_arm.jpg",
+          "sha256": "0624e257411b96a19a1361104b472721eb9ced7748511a5bc671a28391d6211a",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_arm_1k.jpg",
+          "originalSha256": "a1f8e60eaf4f119071840e36e165d3a9185be62bd3ac7068ab6d886aa639d29f"
+        }
+      ]
     }
   ]
 }

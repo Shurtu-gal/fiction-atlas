@@ -113,7 +113,10 @@ test('the neutral city loads its surfaces on demand and the printed harbour stay
   await openChapterFive(page);
   expect(surfaces.size).toBe(0);
   await city(page).click();
-  await expect.poll(()=>surfaces.size).toBe(10);
+  await expect.poll(()=>surfaces.size).toBe(19);
+  for(const id of ['rough_plaster_broken','wood_planks_dirt','rock_face_03']){
+    for(const map of ['diff','nor_gl','arm']) expect([...surfaces].filter(url=>url.includes(id+'_'+map))).toHaveLength(1);
+  }
   for(const id of ['medieval_blocks_02','clay_roof_tiles_02','cobblestone_color','aerial_grass_rock','forest_ground_04']){
     for(const map of ['diff','nor_gl']) expect([...surfaces].filter(url=>url.includes(id+'_'+map))).toHaveLength(1);
   }

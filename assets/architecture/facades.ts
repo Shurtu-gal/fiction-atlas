@@ -1,10 +1,12 @@
 import * as THREE from 'three';
 import { acquireSurface, surfaceRepeat, type DetailTier, type SurfaceCache } from '../../engine/materials/catalog.ts';
 
-export type Surface = 'Limestone' | 'Tile' | 'Paving' | 'Carpentry' | 'Gardens';
+export type Surface = 'Limestone' | 'Tile' | 'Paving' | 'Carpentry' | 'Gardens' | 'Plaster';
 export type Vertex = readonly [number, number, number];
 
 const surfaceIds: Partial<Record<Surface, string>> = {
+  Carpentry: 'shared:material/timber',
+  Plaster: 'shared:material/plaster',
   Limestone: 'shared:material/limestone',
   Tile: 'shared:material/clay-tile',
   Paving: 'shared:material/cobbles',
@@ -28,7 +30,9 @@ export function facadeMaterial(surface: Surface, redraw?: () => void, options: F
   const lease = options.cache ? options.cache.acquire(id, tier) : acquireSurface(id, tier);
   material.userData.leased = true;
   lease.subscribe(() => {
-    if (material.map === lease.map && material.normalMap === lease.normalMap) return;
+    if (material.map === lease.map && material.normalMap === lease.normalMap && material.roughnessMap === lease.packed) return;
+    material.roughnessMap = material.aoMap = lease.packed;
+    material.aoMapIntensity = .62;
     material.map = lease.map;
     material.normalMap = lease.normalMap;
     if (material.normalMap) material.normalScale.setScalar(.56);
@@ -37,7 +41,7 @@ export function facadeMaterial(surface: Surface, redraw?: () => void, options: F
   });
   material.addEventListener('dispose', () => {
     lease.release();
-    material.map = material.normalMap = null;
+    material.map = material.normalMap = material.roughnessMap = material.aoMap = null;
   });
   // Use the scan's luminance as weathering, so the pigment of a copper
   // ridge or a red tile roof remains legible in the coarsest mip level.

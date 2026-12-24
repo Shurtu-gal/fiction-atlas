@@ -126,8 +126,8 @@ async function open(browser, url, size, pixelRatio, options = {}) {
   await context.route('**/*', (route) => {
     const asset = new URL(route.request().url());
     if (asset.origin !== new URL(url).origin) return route.abort();
-    if (/aerial_grass_rock|forest_ground_04/.test(asset.pathname)) groundRequests.push(asset.pathname);
-    const material = /(?:clay_roof_tiles_02|cobblestone_color|medieval_blocks_02)_(diff|nor_gl)[^/]*\.(?:jpg|png|webp)$/.exec(asset.pathname);
+    if (/aerial_grass_rock|forest_ground_04|rock_face_03/.test(asset.pathname)) groundRequests.push(asset.pathname);
+    const material = /(?:clay_roof_tiles_02|cobblestone_color|medieval_blocks_02|wood_planks_dirt|rough_plaster_broken)_(diff|nor_gl|arm)[^/]*\.(?:jpg|png|webp)$/.exec(asset.pathname);
     if (!options.flatMaterials || !material) return route.continue();
     substituted.push(asset.pathname);
     const fill = material[1] === 'nor_gl' ? '#8080ff' : '#ffffff';

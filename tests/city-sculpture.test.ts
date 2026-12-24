@@ -10,11 +10,11 @@ test('the city has stable, grounded districts and finite texture coordinates', (
   const ground = (x: number, z: number) => Math.min(9, Math.max(-2,(z-32)*.2 + Math.sin(.2*x)));
   const city = buildDaru(ground);
   const batches = city.children.filter((item) => item instanceof Mesh);
-  assert.equal(batches.length, 5, 'house and courtyard details reuse the existing batches');
+  assert.equal(batches.length, 6, 'one additional plaster batch for all houses');
   const faces = (mesh:Mesh) => mesh.geometry.index!.count/3;
   assert.ok(batches.reduce((sum,mesh)=>sum+faces(mesh),0)<84_000, 'stay within 8% of the 77,921-triangle architecture baseline');
   assert.ok(faces(batches.find(mesh=>mesh.name==='Gardens')!)>7*3*9*4*2, 'courtyards add beds beyond the farm plots');
-  for (const name of ['Limestone','Tile','Paving','Carpentry','Gardens']) {
+  for (const name of ['Limestone','Plaster','Tile','Paving','Carpentry','Gardens']) {
     const mesh = batches.find((item) => item.name === name);
     assert.ok(mesh, name);
     const pos = mesh.geometry.getAttribute('position');
@@ -31,7 +31,7 @@ test('the city has stable, grounded districts and finite texture coordinates', (
 
 test('the barracks entrance is cut into the facade and its door sits behind the jambs', () => {
   const city = buildDaru(()=>.65);
-  const stone = city.children.find(item=>item.name==='Limestone')!;
+  const walls = city.children.filter(item=>item.name==='Limestone' || item.name==='Plaster');
   const wood = city.children.find(item=>item.name==='Carpentry')!;
   const outward = new Vector3(-Math.sin(.06),0,Math.cos(.06));
   const side = new Vector3(Math.cos(.06),0,Math.sin(.06));
@@ -39,9 +39,9 @@ test('the barracks entrance is cut into the facade and its door sits behind the 
   const direction = outward.clone().negate();
   const opening = new Raycaster(start,direction,0,.85);
   const jamb = new Raycaster(start.clone().addScaledVector(side,.24),direction,0,.85);
-  const [wall] = jamb.intersectObject(stone,false);
+  const [wall] = jamb.intersectObjects(walls,false);
   const [door] = opening.intersectObject(wood,false);
-  assert.equal(opening.intersectObject(stone,false).length,0);
+  assert.equal(opening.intersectObjects(walls,false).length,0);
   assert.ok(wall && door && door.distance-wall.distance>.15);
 });
 

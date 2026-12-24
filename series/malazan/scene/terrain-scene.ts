@@ -864,7 +864,7 @@ export function buildRegionalTerrain(
       new THREE.Vector3(origin[0]+scale*128,scale*14,origin[1]+scale*89),
     ),
     plantScale:1.85*scale,
-    ground:bindGroundMaterial(surface.material,temperateGroundScans,chartSize,redraw),
+    ground:bindGroundMaterial(surface.material,temperateGroundScans,chartSize,redraw,undefined,scale),
     garden:daruVegetation(details),
   });
   return terrain;

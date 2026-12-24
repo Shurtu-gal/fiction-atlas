@@ -1,4 +1,5 @@
 export const temperateGroundScans = {
+  cliff:'shared:material/rock-face',
   meadow: {
     color: new URL('./aerial_grass_rock_diff.jpg', import.meta.url).href,
     normal: new URL('./aerial_grass_rock_nor_gl.jpg', import.meta.url).href,

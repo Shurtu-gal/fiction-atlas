@@ -1,6 +1,24 @@
 import * as THREE from 'three';
 
 const surfaces = {
+  'shared:material/rock-face': {
+    repeat: 1.48,
+    diffuse: new URL('../../assets/materials/rock_face_03_diff.jpg', import.meta.url).href,
+    normal: new URL('../../assets/materials/rock_face_03_nor_gl.jpg', import.meta.url).href,
+    packed: new URL('../../assets/materials/rock_face_03_arm.jpg', import.meta.url).href,
+  },
+  'shared:material/timber': {
+    repeat: 1.95,
+    diffuse: new URL('../../assets/materials/wood_planks_dirt_diff.jpg', import.meta.url).href,
+    normal: new URL('../../assets/materials/wood_planks_dirt_nor_gl.jpg', import.meta.url).href,
+    packed: new URL('../../assets/materials/wood_planks_dirt_arm.jpg', import.meta.url).href,
+  },
+  'shared:material/plaster': {
+    repeat: 2.1,
+    diffuse: new URL('../../assets/materials/rough_plaster_broken_diff.jpg', import.meta.url).href,
+    normal: new URL('../../assets/materials/rough_plaster_broken_nor_gl.jpg', import.meta.url).href,
+    packed: new URL('../../assets/materials/rough_plaster_broken_arm.jpg', import.meta.url).href,
+  },
   'shared:material/limestone': {
     repeat: 2.2,
     diffuse: new URL('../../assets/materials/medieval_blocks_02_diff.jpg', import.meta.url).href,
@@ -24,11 +42,12 @@ export const assetIds: ReadonlySet<string> = new Set([
 
 export const limestoneId = 'shared:material/limestone';
 export type DetailTier = 'overview' | 'region' | 'close';
-type MapSlot = 'map' | 'normalMap';
+type MapSlot = 'map' | 'normalMap' | 'packed';
 export type LoadSurfaceTexture = (url: string, loaded: (texture: THREE.Texture) => void, failed: () => void) => void;
 
 export interface SurfaceLease {
   readonly map: THREE.Texture | null;
+  readonly packed: THREE.Texture | null;
   readonly normalMap: THREE.Texture | null;
   subscribe(update: () => void): void;
   release(): void;
@@ -51,7 +70,7 @@ export function surfaceRepeat(id: string): number {
   return definition(id).repeat;
 }
 
-const blankLease: SurfaceLease = Object.freeze({ map: null, normalMap: null, subscribe() {}, release() {} });
+const blankLease: SurfaceLease = Object.freeze({ map: null, normalMap: null, packed: null, subscribe() {}, release() {} });
 
 function loadInBrowser(url: string, loaded: (texture: THREE.Texture) => void, failed: () => void) {
   new THREE.TextureLoader().load(url, loaded, undefined, failed);
@@ -76,11 +95,12 @@ export class SurfaceCache {
     let entry = this.entries.get(id);
     if (!entry) {
       const fresh: SurfaceEntry = {
-        maps: { map: null, normalMap: null }, owners: new Set(), pending: 2, failed: false, evicted: false,
+        maps: { map: null, normalMap: null, packed: null }, owners: new Set(), pending: 'packed' in spec ? 3 : 2, failed: false, evicted: false,
       };
       this.entries.set(id, fresh);
       this.request(fresh, 'map', spec.diffuse, load);
       this.request(fresh, 'normalMap', spec.normal, load);
+      if ('packed' in spec) this.request(fresh,'packed',spec.packed,load);
       entry = fresh;
     }
     const active = entry;
@@ -90,6 +110,7 @@ export class SurfaceCache {
     active.owners.add(update);
     return {
       get map() { return released ? null : active.maps.map; },
+      get packed() { return released ? null : active.maps.packed; },
       get normalMap() { return released ? null : active.maps.normalMap; },
       // Subscribers receive the current state even when a scan was already cached.
       subscribe(next) {
@@ -151,7 +172,7 @@ export class SurfaceCache {
     this.entries.delete(id);
     entry.evicted = true;
     for (const texture of Object.values(entry.maps)) texture?.dispose();
-    entry.maps.map = entry.maps.normalMap = null;
+    entry.maps.map = entry.maps.normalMap = entry.maps.packed = null;
   }
 }
 

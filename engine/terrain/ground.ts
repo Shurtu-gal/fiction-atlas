@@ -1,8 +1,9 @@
+import { acquireSurface,type SurfaceLease } from '../materials/catalog.ts';
 import * as THREE from 'three';
 import { groundColor, groundFragment, groundNormal, groundVaryings } from '../../assets/shaders/ground.ts';
 
 type Scan = Readonly<{ color: string; normal: string }>;
-export type GroundScans = Readonly<{ meadow: Scan; earth: Scan }>;
+export type GroundScans = Readonly<{ meadow: Scan; earth: Scan; cliff?: string }>;
 type GroundTextures = readonly [THREE.Texture, THREE.Texture, THREE.Texture, THREE.Texture];
 
 interface GroundTextureLease {
@@ -92,6 +93,7 @@ export function bindGroundMaterial(
   chartSize: THREE.Vector2,
   redraw: (() => void) | undefined,
   acquireScans = acquire,
+  unitScale = 1,
 ): GroundDetail {
   type TextureUniform = { value: THREE.Texture | null };
   const uniforms = {
@@ -99,15 +101,25 @@ export function bindGroundMaterial(
     groundMeadowNormal: { value: null } as TextureUniform,
     groundEarthColor: { value: null } as TextureUniform,
     groundEarthNormal: { value: null } as TextureUniform,
+    rockScan: {value:null} as TextureUniform,
+    rockNormals: {value:null} as TextureUniform,
+    rockPacked: {value:null} as TextureUniform,
+    rockReady: {value:0},
+    groundUnitScale:{value:unitScale},
     groundScanWeight: { value: 0 },
     groundChartSize: { value: chartSize },
   };
+  let cliff: SurfaceLease | undefined;
   let request: GroundTextureLease | undefined;
   let disposed = false;
   let ready = false;
   let weight = 0;
   let failures = 0;
   function release() {
+    cliff?.release();
+    cliff=undefined;
+    uniforms.rockScan.value=uniforms.rockNormals.value=uniforms.rockPacked.value=null;
+    uniforms.rockReady.value=0;
     request?.release();
     request = undefined;
     ready = false;
@@ -130,6 +142,7 @@ export function bindGroundMaterial(
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGroundMask = terrainGround;');
     shader.fragmentShader = groundFragment + shader.fragmentShader
       .replace('#include <color_fragment>', groundColor + '\n#include <color_fragment>')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor,rockRoughness,rockWeight);')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + groundNormal);
   };
 
@@ -145,6 +158,17 @@ export function bindGroundMaterial(
       if (request || failures >= 2 || pixels < 7.5) {
         if (ready) uniforms.groundScanWeight.value = weight;
         return;
+      }
+      if(scans.cliff && !cliff) {
+        const stone=cliff=acquireSurface(scans.cliff,'close');
+        stone.subscribe(()=>{
+          if(!stone.map || !stone.normalMap || !stone.packed || cliff!==stone)return;
+          uniforms.rockScan.value=stone.map;
+          uniforms.rockNormals.value=stone.normalMap;
+          uniforms.rockPacked.value=stone.packed;
+          uniforms.rockReady.value=1;
+          redraw?.();
+        });
       }
       const lease = acquireScans(scans, anisotropy);
       request = lease;

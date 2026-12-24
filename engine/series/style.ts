@@ -1,6 +1,7 @@
 import { assetIds } from '../materials/catalog.ts';
 
 const defaults = {
+  'wall.finish':'shared:material/plaster', 'beams.wood':'shared:material/timber',
   'wall.stone':'shared:material/limestone', 'roof.tile':'shared:material/clay-tile',
   'road.paving':'shared:material/cobbles', 'bridge.span':'shared:architecture/stone-arch',
   'water.surface':'shared:shader/water',
