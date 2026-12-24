@@ -1,9 +1,10 @@
 import { registerShelf,shelfField,withSeaContours } from './coastal-ink.ts';
+import { bindPaperDetail,buildSettlement,paintChartPaper,paperNoise } from './chart-art.ts';
 import * as THREE from 'three';
 import { chartWidth,chartDepth,frameFor } from '../camera/frame.ts';
 import { compileWater,type WaterFeature } from './water.ts';
 import { sheetWaterDistance } from './water-sheet.ts';
-import { sampleElevation } from './relief-grid.ts';
+import { apronWeight,sampleElevation } from './relief-grid.ts';
 import { drawWater } from '../renderer/water-surface.ts';
 import type { MapPanel, Point, ReliefGrid } from '../series/atlas-types.ts';
 import type { SceneProfile, RegionalTerrain } from '../series/scene.ts';
@@ -17,6 +18,8 @@ export interface ChartRecipe {
   water: readonly WaterFeature[];
   land: string;
   sea: string;
+  mountain?: string;
+  roof?: string;
   highlights: readonly string[];
   framing?: SceneProfile['framing'];
   relief?: (x:number,z:number)=>number;
@@ -29,7 +32,7 @@ function worldMaterial(texture:THREE.Texture,cut:THREE.Vector4) {
     s.uniforms.cut={value:cut};
     s.vertexShader='varying vec2 xy;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nxy=position.xz;');
     s.fragmentShader='uniform vec4 cut; varying vec2 xy;\n'+s.fragmentShader.replace('#include <alphatest_fragment>',
-      'if (xy.x>cut.x && xy.y>cut.y && xy.x<cut.z && xy.y<cut.w) discard;');
+      'if (xy.x>cut.x+0.06 && xy.y>cut.y+0.06 && xy.x<cut.z-0.06 && xy.y<cut.w-0.06) discard;');
   };
   return withSeaContours(m,texture);
 }
@@ -40,38 +43,70 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     geometry:f.geometry.type==='polygon' ? {type:'polygon',rings:f.geometry.rings.map(r=>r.map(toChart))} :
       {...f.geometry,points:f.geometry.points.map(toChart)}})));
   const [w,d]=[120,90];
+  const mountain=recipe.mountain;
   const heightAt=(x:number,z:number)=>{
     const dry=-water.shoreDistance(x,z);
     return dry<0 ? Math.max(-1.5,.35*dry) : Math.min(1,dry*.24)+(recipe.relief?.(x,z)??0)*THREE.MathUtils.smoothstep(dry,0,9);
   };
-  function build(panel:MapPanel|undefined,origin:Point,scale:number,grid:ReliefGrid,redraw?:()=>void):RegionalTerrain {
+  function build(panel:MapPanel|undefined,origin:Point,scale:number,grid:ReliefGrid,texture:THREE.Texture,redraw?:()=>void):RegionalTerrain {
     const mesh=new THREE.PlaneGeometry(w,d,180,135).rotateX(-Math.PI/2).translate(w/2,0,d/2);
     const p=mesh.getAttribute('position'), target=p.clone();
-    const attributes=new Float32Array(p.count*4);
+    const attributes=new Float32Array(p.count*4), uv=mesh.getAttribute('uv');
     const bank=panel?.terrain.some(shape=>shape.tone==='river'||shape.tone==='water') && sheetWaterDistance(panel);
+    const chartHeight=(x:number,z:number)=>
+      sampleElevation(grid,(origin[0]+x*scale)/chartWidth,(origin[1]+z*scale)/chartDepth)/scale;
     const height=(x:number,z:number)=>{
-      const parent=heightAt(origin[0]+x*scale,origin[1]+z*scale)/scale;
-      if(!bank)return parent;
+      const east=origin[0]+x*scale, south=origin[1]+z*scale;
+      const parent=heightAt(east,south)/scale;
       const edge=Math.min(x,w-x,z,d-z);
-      return THREE.MathUtils.lerp(parent,Math.max(-1.5,Math.min(1,bank(x,z)*.45)),THREE.MathUtils.smoothstep(edge,0,12));
+      let local=bank ? THREE.MathUtils.lerp(parent,Math.max(-1.5,Math.min(1,bank(x,z)*.45)),
+        THREE.MathUtils.smoothstep(edge,0,12)) : parent;
+      if(mountain) {
+        const roughness=paperNoise(east*1.3,south*1.3)*.55+paperNoise(east*3.2,south*3.2)*.16;
+        local+=roughness*THREE.MathUtils.smoothstep(local,.08,1.8);
+        return THREE.MathUtils.lerp(chartHeight(x,z),local,apronWeight(x,z,w,d));
+      }
+      return local;
     };
     for(let i=0;i<p.count;i++){
       const x=p.getX(i),z=p.getZ(i);
-      const base=sampleElevation(grid,(origin[0]+x*scale)/chartWidth,(origin[1]+z*scale)/chartDepth);
-      p.setY(i,base/scale);
+      p.setY(i,chartHeight(x,z));
       target.setY(i,height(x,z));
-      attributes[i*4+3]=1;
+      attributes[i*4+3]=mountain ? apronWeight(x,z,w,d) : 1;
+      if(mountain) uv.setXY(i,(origin[0]+x*scale)/chartWidth,1-(origin[1]+z*scale)/chartDepth);
     }
     mesh.morphAttributes.position=[target];
     mesh.setAttribute('terrainPigment',new THREE.BufferAttribute(attributes,4));
     mesh.computeVertexNormals();
-    const material=new THREE.MeshStandardMaterial({color:recipe.land,roughness:1});
+    const details=new THREE.Group(), pigment={value:0};
+    const material=new THREE.MeshStandardMaterial({color:mountain ? 'white' : recipe.land,
+      map:mountain ? texture : null,roughness:mountain ? .98 : 1});
+    if(mountain) {
+      // The textured apron meets the chart at both the base and the target.
+      // Interior slopes also need target normals when the relief comes up.
+      const normals=mesh.getAttribute('normal').clone();
+      mesh.setAttribute('position',target);
+      mesh.computeVertexNormals();
+      mesh.morphAttributes.normal=[mesh.getAttribute('normal')];
+      mesh.setAttribute('position',p);
+      mesh.setAttribute('normal',normals);
+      bindPaperDetail(material,pigment);
+      withSeaContours(material,texture);
+    }
     const surface=new THREE.Mesh(mesh,material);
     surface.receiveShadow=true;
-    const details=new THREE.Group(), pigment={value:0};
     if(panel) {
       const landmark=recipe.builders?.[panel.id]?.(panel,redraw);
       if(landmark) details.add(landmark);
+      else if(recipe.roof && (panel.profile==='city' || panel.geography?.kind==='city' || panel.schematicTown)) {
+        const center=recipe.framing?.[panel.id]?.anchor??(panel.profile==='coast' ? [81,45] : [w/2,d/2]);
+        const dry=(x:number,z:number)=>{
+          const east=origin[0]+x*scale, south=origin[1]+z*scale;
+          const chartDry=Math.min(east,chartWidth-east,south,chartDepth-south,-water.shoreDistance(east,south))/scale;
+          return Math.min(chartDry,x,w-x,z,d-z,bank ? bank(x,z) : Infinity);
+        };
+        details.add(buildSettlement(panel.id,center,recipe.roof,dry,height));
+      }
     }
     const cut=new THREE.Vector4(...origin,origin[0]+w*scale,origin[1]+d*scale);
     return {surface,water:drawWater(mesh,pigment,false),details,cut,pigment,height};
@@ -128,15 +163,23 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         const raster=ink.getImageData(0,0,mask.width,mask.height);
         registerShelf(canvas,shelfField(raster.data,mask.width,mask.height,2));
       }
+      if(mountain) paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain},recipe.relief??(()=>0));
       const grid={columns:321,rows:193,heights:Array.from({length:321*193},(_,i)=>heightAt((i%321)*chartWidth/320,Math.floor(i/321)*chartDepth/192))};
       return {canvas,grid,water,cityCoast:()=>undefined,hillside:(left,top,step)=>(i,j)=>heightAt(left+i*step,top+j*step)};
     },
-    buildRegionalTerrain:(panel,origin,scale,grid,_texture,_inset,_coast,_roads,redraw)=>build(panel,origin,scale,grid,redraw),
-    buildOpenTerrain:(x,z,grid)=>build(undefined,[x-w/2,z-d/2],1,grid),
-    populateLandscape(terrain){
-      for(const obj of [terrain.surface,terrain.water,terrain.details]) obj.position.set(terrain.cut.x,0,terrain.cut.y);
+    buildRegionalTerrain:(panel,origin,scale,grid,texture,_inset,_coast,_roads,redraw)=>build(panel,origin,scale,grid,texture,redraw),
+    buildOpenTerrain:(x,z,grid,texture)=>build(undefined,[x-w/2,z-d/2],1,grid,texture),
+    populateLandscape(terrain,_places,{grid}){
+      const {x:left,y:top,z:right,w:bottom}=terrain.cut;
+      for(const obj of [terrain.surface,terrain.water]) obj.position.set(left,0,top);
+      // Routes and waypoints arrive in chart coordinates after this call.
+      for(const obj of terrain.details.children) {
+        obj.position.x+=left;
+        obj.position.z+=top;
+      }
       const height=terrain.height;
-      terrain.height=(x,z)=>height(x-terrain.cut.x,z-terrain.cut.y);
+      terrain.height=(x,z)=>x<left || x>right || z<top || z>bottom
+        ? sampleElevation(grid,x/chartWidth,z/chartDepth) : height(x-left,z-top);
     },
   };
 }
