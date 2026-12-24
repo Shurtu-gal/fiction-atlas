@@ -10,13 +10,13 @@ Build one reader and renderer that can open a folder for any series. The [target
 | **2 · Shared engine and visual foundations** | Extract the common reader, camera, terrain and materials. Move Malazan into `series/malazan/` and prove two worlds can reuse the same assets. Apply one scale-aware water renderer to every mapped region. Set the ground, vegetation and architecture standard in Darujhistan and the Greenwater area. | Malazan and an invented test world work through the same interface. Existing saves and spoiler behavior survive. Matched captures, continuous zoom tests and performance results satisfy [Goal 2](GOAL-2.md). |
 | **[2B · Medieval artwork](GOAL-2B.md)** | Improve sea contours, ground, trees, architecture, lighting and shared materials. Keep the illustrated chart, painted city and close detail in one continuous scene. | Compare Darujhistan, Genabaris, Greenwater and Capustan at desktop and split widths. Verify motion, resource stability, chapter safety and visual quality before extending the work. |
 | 3 · Malazan geographic pass | Compare all 20 opening maps with the live terrain. Extend the shared improvements across the world. Give cities distinct silhouettes and regional materials. | A per-sheet register reconciles every legible neutral feature with geography, aliases, deliberate exclusions and unresolved evidence. Verify coast, relief, roads and settlements at multiple scales. Track all [31 catalogue sheets](series/malazan/research/map-catalogue.md), including separate eras and unresolved placement. |
-| 4 · Import with Codex | Use `importer/` to produce staged series folders from local editions and plates. Reuse the shared catalogue and preserve manual decisions on reimport. Exercise the openings of *Eragon*, *The Fellowship of the Ring* and *A Game of Thrones*. | Keep the map’s coordinate space, era and first safe checkpoint independent. All three openings load without renderer edits. Reimport preserves reviewed decisions. Trace one place, route and reveal back to each edition and rewind safely. |
+| 4 · Import with Codex | Use `importer/` to produce staged series folders from local editions and plates. Reuse the shared catalogue and preserve manual decisions on reimport. Exercise the openings of *Eragon*, *The Fellowship of the Ring* and *A Game of Thrones*. | Keep the map’s coordinate space, era, calendar, in-world interval and first safe checkpoint independent. All three openings load without renderer edits. Reimport preserves reviewed decisions. Trace one place, route and reveal back to each edition and rewind safely. |
 | 5 · Inheritance Cycle | First geographic atlas of the four core novels, starting with *Eragon*. | Each book opens with its own checkpoints, mapped places, source register and distinct art direction. |
 | 6 · The Lord of the Rings | First geographic atlas of the three volumes. | Use [separate map spaces](docs/map-spaces.md) for distinct realms, historical sheets and unresolved placements as the sources require. Same checks as Goal 5, plus a sample parallel journey that separates narrative order from story time. |
 | 7 · A Song of Ice and Fire | First geographic atlas of the five numbered novels. | Same checks as Goal 5, plus viewpoint checkpoints and a test that hides later changes of control. |
-| 8 · Deeper story coverage | Audit characters, groups, journeys and world changes across all four worlds. Expand local artwork where it improves orientation. | Compare independent annotations with the rendered states. Track uncertainties, last confirmed sightings and claims learned out of order. Resolve or explicitly record gaps. |
+| 8 · Deeper story coverage | Audit characters, groups, journeys and world changes across all four worlds. Add [place history and parallel timelines](docs/reading-and-time.md). Expand local artwork where it improves orientation. | Compare independent annotations with the rendered states. Track uncertainties, last confirmed sightings and claims learned out of order. Resolve or explicitly record gaps. |
 | 9 · Performance and reader validation | Measure and refine startup, memory, navigation, visual consistency and accessibility across the library. | Performance and spoiler regression report. A first-time reader completes matched orientation tasks on both builds at the same checkpoint. Record accuracy, time and unassisted return to overview. |
-| **9 · Final test with Stormlight** | After the four planned atlases, use a small, previously untouched Stormlight sample to test the importer and multiple realms. | Import without a series-specific engine edit. Verify independent coordinates, discovery and progress, a gated relationship, an accurate return, and a clean rewind. Keep unverified connections out. Charge the trial to the existing Goal 9 allocation. |
+| **[9B · Final artwork and performance](GOAL-9B.md)** | Improve material quality across every built atlas and audit motion at desktop and split widths. Run the previously untouched Stormlight import and realm test last. | Review every map and settlement, compare matched paths, document texture and memory costs, verify spoiler-safe history, then record the final transfer result. |
 
 Each row has a separate finish line and a working build. Performance measurement, source tracking and spoiler protection apply throughout. The sequence is approved. Goal 2 passed on 24 December 2026. [Goal 2B passed](docs/goal2b-verification.md) on the same day. [Goal 3](#what-counts-as-coverage) is active.
 
@@ -24,9 +24,9 @@ Each row has a separate finish line and a working build. Performance measurement
 
 ### Separate realms and historical geography
 
-Follow [the map-space rules](docs/map-spaces.md) in the importer, map views and reviews. The three Goal 4 opening sequences remain the development cases. Keep Stormlight out of implementation, development fixtures and calibration until the end of Goal 9. A final test means a small source-backed trial. A full fifth atlas has no allocation here.
+Follow [the map-space rules](docs/map-spaces.md) in the importer, map views and reviews. The three Goal 4 opening sequences remain the development cases. Keep Stormlight out of implementation, development fixtures and calibration until the end of Goal 9B. A final test means a small source-backed trial. A full fifth atlas has no allocation here.
 
-The target workflow is one authorization for Goals 2–9, with one goal in progress at a time. The active overarching goal covers Goals 2–9. Use the same roadmap for each handoff. The execution environment must support continuing the thread. Do not assume it will restart itself after a session ends.
+The target workflow is one authorization for Goals 2–9, with one goal in progress at a time. The active overarching goal covers Goals 2–9, including 2B and 9B. Use the same roadmap for each handoff. The execution environment must support continuing the thread. Do not assume it will restart itself after a session ends.
 
 **Hard reserve.** Protect the greater of 3,000 credits and 10% of the full individual allowance, rounded up. Keep the starting allowance as the reference throughout the run. The available status check reads the member's remaining allowance across work. It does not expose an enforceable per-project credit cap. A token budget cannot guarantee a credit reserve. A check between batches cannot prevent an in-flight charge. If an absolute guarantee is required, begin unattended execution only once an enforceable limit protecting that reserve has been confirmed. Never change workspace billing controls automatically.
 
@@ -35,7 +35,7 @@ The target workflow is one authorization for Goals 2–9, with one goal in progr
 | Goal | Planning envelope in credits | First evidence to collect |
 | --- | ---: | --- |
 | 2 · Engine, water and art | 700 | Compare the 273 positions, both world fixtures and two real landscape traversals |
-| 2B · Medieval artwork | 1,500 | Compare the four landscapes on the shared engine |
+| 2B · Medieval artwork | 600 | Compare the four landscapes on the shared engine |
 | 3 · Malazan geography | 1,300 | Inventory one sheet, calibrate the review cost, then reconcile all 20 |
 | 4 · Importer | 1,100 | Reimport the three opening sequences with reviewed choices preserved |
 | 5 · Inheritance | 650 | Compare the imported geography with the first published map |
@@ -43,9 +43,10 @@ The target workflow is one authorization for Goals 2–9, with one goal in progr
 | 7 · A Song of Ice and Fire | 900 | Validate a viewpoint checkpoint and its release rules |
 | 8 · Story depth | 1,450 | Sample one annotated section per world before scaling up |
 | 9 · Optimisation and reader study | 650 | Repeat matched camera paths and measure lookup accuracy and time |
+| 9B · Final art, performance and transfer | 900 | Compare all map types and test Stormlight last |
 | **Total** | **9,000** | **Review estimates against measured use after every goal** |
 
-Goal 2 and 2B split the original 2,200 allocation. Goal 3 retains its original allocation including work already performed. Pauses, resumes and account resets never replenish the 9,000 total.
+Goals 2, 2B and 9B split the original 2,200 allocation. After verifying 2B, 900 of its unspent allocation moved to 9B. This records a planned allocation, not a new credit grant. Goal 3 retains its original allocation including work already performed. Pauses, resumes and account resets never replenish the 9,000 total.
 
 ### Handoff between goals
 
