@@ -90,3 +90,31 @@ test('the head of the delta, the island beyond it and Cair Andros stay distinct'
     assert(trunk.distance(...g.points[0])>0,id);
   }
 });
+
+test('the Bucklebury crossing reaches the opposite bank once and only after the crossing chapter',()=>{
+  const review:Review=JSON.parse(readFileSync('series/middle-earth/review.json','utf8'));
+  const files=compileReview(review);
+  const chart=files.get('worlds/middle-earth.json') as ChartData;
+  const network=compileWater(chart.water);
+  const river=network.features.find(f=>f.id==='brandywine')!;
+  const crossing=(n:number)=>(files.get('checkpoints/middle-earth/fellowship/chapter-'+n+'.json') as Snapshot)
+    .entries.find(e=>e.id==='ferry-to-buckland')?.route;
+  assert.equal(crossing(4),undefined);
+  const route=crossing(5)!;
+  assert.equal(route.certainty,'approximate');
+  const path=route.regional!.path;
+  const [west,east]=[path[0],path.at(-1)!];
+  const point=(id:string)=>chart.source.geography.find(p=>p.id===id)!.at;
+  assert(west[0]>point('stock')[0] && west[1]>point('brandywine-bridge')[1]);
+  assert(east[0]>west[0] && east[1]<point('sarn-ford')[1]);
+  assert(network.shoreDistance(...west)<0 && network.shoreDistance(...east)<0);
+  const changes:boolean[]=[];
+  for(let k=1;k<path.length;k++){
+    const [x,z]=path[k-1],[u,v]=path[k];
+    for(let i=0;i<=128;i++){
+      const wet=river.distance(x+(u-x)*i/128,z+(v-z)*i/128)>0;
+      if(changes.at(-1)!==wet)changes.push(wet);
+    }
+  }
+  assert.deepEqual(changes,[false,true,false]);
+});

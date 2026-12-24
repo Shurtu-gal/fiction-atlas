@@ -8,6 +8,10 @@ The earlier comparison below prompted three changes on the rotated Fellowship sh
 
 The opening checkpoint at 1280 and 680 now has [regional captures](../../docs/settlement-survey.md) of each correction. Check the ferry, other tributaries and the eastward route over the mountains next. Remaining findings below refer to the earlier captures.
 
+### Bucklebury crossing
+
+*Fellowship* I.5, `OEBPS/Fellowshipofth_chap-5.html` ¶4–5 and ¶9–10, establishes the lane and gangway, the boat crossing and arrival on the Buckland side. The Prologue plate `Art_P024.jpg` locates the crossing downstream of the bridge and southeast of Stock. A [regression test](../../tests/middle-earth-chronology.test.ts) samples the compiled journey against the Brandywine. The western point is just on land, the path intersects a single channel, and the eastern point is on the Buckland bank. The journey first appears at the end of I.5. The two endpoints are approximate. This verifies the crossing and its release. The short approach lane and the shapes of the landings still need a visual pass.
+
 ## Scope and method
 
 Visually compared 17 local EPUB map occurrences, representing seven distinct sheets. I turned the Shire plate and the three sets of general sheets clockwise. The Return opening contour sheet was already north-up. I compared the five general-map families side by side in Fellowship, Two Towers and Return order. Borders and scan resolution vary. Matching linework, symbols and labels establish the reprints. [Edition, assets and exact spine locations](../../.review/goal6/plates.md)
