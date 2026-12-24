@@ -41,7 +41,10 @@ export function makeReading(volume: AtlasBook, id: string, plates: readonly Book
 
 export function clearPlaces(reading: Reading) {
   // Neither a name in the index nor the existence of a story card is a visit.
-  return new Set([...reading.plates.flatMap(p => p.places), ...reading.scenes.map(s => s.place)]);
+  return new Set([...reading.plates.flatMap(p => p.places), ...reading.scenes.map(s => s.place),
+    // A surveyed approach has its own on-site passage, sometimes earlier
+    // than the first printed city plate. Reveal only this visited place.
+    ...(reading.approaches??[]).filter(a=>a.form==='site' && a.section).map(a=>a.place)]);
 }
 
 export function validateReading(pack: SeriesPack, value: unknown, volume: AtlasBook, id: string,

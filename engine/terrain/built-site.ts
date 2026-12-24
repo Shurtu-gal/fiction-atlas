@@ -1,0 +1,335 @@
+import * as THREE from 'three';
+import type { SitePlan } from '../series/site-plan.ts';
+import type { Point } from '../series/atlas-types.ts';
+import { signedDistance } from './geometry.ts';
+import { waterLineDistance } from './water.ts';
+
+type Sample=(x:number,z:number)=>number;
+type Design=SitePlan['pieces'][number];
+type Dye=string|THREE.Color;
+const tau=Math.PI*2;
+const shade=(color:Dye,value:number)=>new THREE.Color(color).multiplyScalar(value);
+const {lerp}=THREE.MathUtils;
+
+function gable(){
+  const face=new THREE.Shape();
+  face.moveTo(-.5,-.5);face.lineTo(.5,-.5);face.lineTo(0,.5);face.closePath();
+  return new THREE.ExtrudeGeometry(face,{depth:1,bevelEnabled:false}).center().rotateY(Math.PI/2);
+}
+
+// Keep roofs, timber, stone and foliage in a handful of shared draw calls.
+// Unit meshes have their origin at the middle, with Y as the vertical axis.
+const shapes={
+  block:()=>new THREE.BoxGeometry(),round:()=>new THREE.CylinderGeometry(.5,.5,1,12),
+  peak:()=>new THREE.ConeGeometry(.5,1,10),gable,
+  crown:()=>new THREE.IcosahedronGeometry(.53,0),
+  bough:()=>new THREE.ConeGeometry(.5,1,7),
+  dome:()=>new THREE.SphereGeometry(.5,14,8),
+};
+type Shape=keyof typeof shapes;
+
+export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
+  const c=plan.colors,shadow='#302c27';
+  const group=new THREE.Group();
+  group.name='Chapter approach';
+  const parts=new Map<Shape,{matrix:THREE.Matrix4;color:THREE.Color}[]>();
+  const pose=new THREE.Object3D();
+  let seed=739391;
+  const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  function add(shape:Shape,x:number,y:number,z:number,w:number,h:number,d:number,tint:Dye,yaw=0,pitch=0){
+    pose.position.set(x,y,z);
+    pose.rotation.set(0,yaw,pitch,'YXZ');
+    pose.scale.set(w,h,d);
+    pose.updateMatrix();
+    if(!parts.has(shape))parts.set(shape,[]);
+    parts.get(shape)!.push({matrix:pose.matrix.clone(),color:new THREE.Color(tint)});
+  }
+
+  // Narrow roads, planted fields and streams follow the actual ground along
+  // both edges, even on a hillside where a level ribbon would cut through it.
+  const positions:number[]=[],dyes:number[]=[],indices:number[]=[];
+  function strip(a:Point,b:Point,width:number,color:Dye,lift:number,offset=0){
+    const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
+    const n=Math.ceil(length/.6),across=Math.max(1,Math.ceil(width/1.1));
+    if(!n)return;
+    const ink=new THREE.Color(color);
+    for(let i=0;i<=n;i++){
+      for(let j=0;j<=across;j++){
+        const t=i/n,v=(j/across-.5)*width+offset;
+        const x=a[0]+dx*t-dz*v/length,z=a[1]+dz*t+dx*v/length;
+        const index=positions.length/3;
+        positions.push(x,height(x,z)+lift,z);
+        dyes.push(ink.r,ink.g,ink.b);
+        if(i && j){
+          const k=index-across-2;
+          indices.push(k,k+1,index,k,index,index-1);
+        }
+      }
+    }
+  }
+
+  function structure([kind,x,z,w,d,h,turn=0,tone]:Design){
+    const yaw=-turn*Math.PI/180,cos=Math.cos(yaw),sin=Math.sin(yaw);
+    const point=(u:number,v:number):Point=>[x+cos*u+sin*v,z-sin*u+cos*v];
+    let base=height(x,z);
+    function part(shape:Shape,u:number,v:number,y:number,sx:number,sy:number,sz:number,ink:Dye,spin=0,pitch=0){
+      const [east,south]=point(u,v);
+      add(shape,east,base+y,south,sx,sy,sz,ink,yaw+spin,pitch);
+    }
+    function box(u:number,v:number,y:number,sx:number,sy:number,sz:number,ink:Dye){
+      part('block',u,v,y,sx,sy,sz,ink);
+    }
+    if(kind==='field'||kind==='orchard'){
+      const pigment=tone??c.soil;
+      const rows=Math.min(18,Math.ceil(w/(kind==='orchard'?3:.95)));
+      for(let i=0;i<rows;i++){
+        const u=w*((i+.5)/rows-.5);
+        strip(point(u,-d*.5),point(u,d*.5),w/rows*.97,shade(pigment,i%2?.88:1.06),.075);
+        if(kind==='orchard')for(let v=-d/2+1;v<d/2;v+=3){
+          structure(['tree',...point(u,v),2.1,2.1,2.8+random()*.8]);
+        }
+      }
+      return;
+    }
+    if(kind==='tree'||kind==='pine'){
+      const leaf=shade(tone??c.green,.74+random()*.48);
+      part('round',0,0,.24*h,w*.12,h*.63,w*.12,c.wood);
+      if(kind==='pine'){
+        for(let k=0;k<4;k++){
+          const span=1-.18*k;
+          part('bough',0,0,h*(.37+.156*k),w*span,h*(.44-.04*k),d*span,
+            shade(leaf,.7+k*.17),k*1.15);
+        }
+      }else{
+        for(let k=0;k<6;k++){
+          const angle=k*tau/5;
+          part('crown',k===5?0:Math.sin(angle)*w*.25,k===5?0:Math.cos(angle)*d*.25,
+            (k===5?.81:.57+.11*random())*h,w*.63,h*.45,d*.64,shade(leaf,.68+.11*k),angle);
+        }
+      }
+      return;
+    }
+    if(kind==='rock'){
+      part('crown',0,0,h*.3,w,h*1.35,d,tone??c.stone,0,.25);
+      return;
+    }
+    if(kind==='pool'){
+      part('round',0,0,0,w*1.15,.23,d*1.15,c.stone);
+      part('round',0,0,.12,w,.15,d,tone??'#49777c');
+      return;
+    }
+    if(kind==='statue'){
+      const bronze=tone??c.stone;
+      const feet=[-1,1].map(s=>height(...point(s*w*.36,0)));
+      base=Math.max(...feet);
+      for(const [i,s] of [-1,1].entries()){
+        const gap=base-feet[i];
+        box(s*w*.36,0,.033*h-gap/2,.18*w,.085*h+gap,.55*d,bronze);
+        part('block',s*.25*w,0,.25*h,.135*w,.51*h,.42*d,bronze,0,s*.36);
+      }
+      part('round',0,0,.45*h,.58*w,.15*h,.8*d,shade(bronze,.69));
+      part('crown',0,0,.64*h,.55*w,.43*h,.84*d,bronze);
+      part('dome',0,0,.86*h,.24*w,.21*h,.58*d,bronze);
+      part('round',0,0,.928*h,.3*w,.055*h,.68*d,shade(bronze,.82));
+      part('peak',0,0,.97*h,.24*w,.1*h,.59*d,bronze);
+      part('block',-.34*w,0,.82*h,.12*w,.4*h,.36*d,bronze,0,.62);
+      box(-.45*w,0,1.11*h,.044*w,.29*h,.12*d,c.light);
+      box(-.45*w,0,1.01*h,.15*w,.04*h,.14*d,bronze);
+      part('dome',.31*w,.18*d,.59*h,.41*w,.42*h,.38*d,shade(bronze,.8));
+      part('dome',.31*w,.33*d,.59*h,.11*w,.11*h,.18*d,c.light);
+      return;
+    }
+
+    const corners=[[-1,-1],[-1,1],[1,-1],[1,1]].map(([i,j])=>height(...point(w*i*.49,d*j*.49)));
+    const bottom=Math.min(...corners,base)-.22;
+    base=Math.max(base,...corners)+.03;
+    const plinth=base-bottom;
+    const circular=['tower','spire','mill','dome'].includes(kind);
+    const fixed=circular || kind==='keep' || kind==='ruin';
+    const stone=fixed ? tone??c.stone : shade(c.stone,.95+random()*.3);
+    const roof=fixed ? c.roof : tone??shade(c.roof,.72+random()*.56);
+    const shape=circular?'round':'block';
+    part(shape,0,0,-plinth*.5,w*1.035,plinth+.14,d*1.035,shade(stone,.72));
+    if(kind==='ruin'){
+      for(let k=0;k<10;k++){
+        const a=k*tau/10,span=h*(.19+.76*random());
+        part('block',Math.sin(a)*w*.38,Math.cos(a)*d*.38,span*.5,w*.28,span,d*.2,stone,a);
+      }
+      return;
+    }
+    const cap=kind==='dome'?.59:kind==='tower'?.86:kind==='spire'?.73:
+      kind==='keep'?.93:kind==='rowhouse'?.92:kind==='inn'?.73:.65;
+    const eaves=h*cap;
+    part(shape,0,0,eaves/2,w,eaves,d,stone);
+    part(shape,0,0,eaves-.09,w*1.055,.21,d*1.055,fixed?shade(stone,1.17):c.wood);
+    const door=Math.min(eaves*.83,2.4);
+    box(0,d*.5,.5*door,Math.min(w*.23,1.24),door,.13,shadow);
+    if(circular){
+      if(kind==='tower'){
+        part('round',0,0,eaves*.96,w*1.14,.105*h,d*1.14,stone);
+        part('round',0,0,eaves*1.025,w*.89,.034*h,d*.89,shade(stone,.55));
+        for(let k=0;k<10;k++){
+          const a=k*tau/10;
+          part('block',Math.sin(a)*w*.48,Math.cos(a)*d*.48,.944*h,.17*w,.115*h,.145*d,stone,a);
+        }
+      }else if(kind==='dome'){
+        part('dome',0,0,eaves,w*1.06,h*.78,d*1.06,roof);
+        part('peak',0,0,h,w*.08,.16*h,d*.08,c.light);
+      }else{
+        part('peak',0,0,(eaves+h)/2,w*1.08,h-eaves,d*1.08,kind==='spire'?stone:roof);
+      }
+      for(let k=0;k<8;k++){
+        const a=k*tau/8;
+        part('block',Math.sin(a)*w*.49,Math.cos(a)*d*.49,.7*eaves,w*.09,eaves*.17,.12,shadow,a);
+      }
+      return;
+    }
+    if(kind==='keep'||kind==='rowhouse'){
+      const battlement=kind==='keep';
+      const top=battlement?stone:c.wood;
+      box(0,0,eaves,w,.13,d,shade(battlement?stone:roof,.74));
+      for(const s of [-1,1]){
+        box(0,s*d*.47,eaves+.2,w,.17,.14,top);
+        box(s*w*.47,0,eaves+.2,.14,.17,d,top);
+        const n=Math.min(14,Math.ceil(w/1.5));
+        for(let i=0;i<=n;i++){
+          const u=i/n-.5;
+          box(w*u*.94,s*d*.47,eaves+.2,battlement?.7:.11,battlement?.68:.45,battlement?.46:.11,top);
+          box(s*w*.47,d*u*.94,eaves+.2,battlement?.46:.11,battlement?.68:.45,battlement?.7:.11,top);
+        }
+      }
+    }else{
+      part('gable',0,0,(eaves+h)/2,w*1.13,h-eaves,d*1.15,roof);
+      box(0,0,h,w*1.14,.14,.2,shade(roof,1.32));
+      if(kind==='hall'||kind==='inn'){
+        for(const s of [-1,1]){
+          for(const u of [-.45,-.28,.28,.45])box(u*w,s*d*.5,eaves*.5,.23,eaves,.24,c.wood);
+          box(0,s*d*.505,eaves*.62,w,.14,.16,c.wood);
+        }
+        part('gable',0,d*.45,eaves*.81,d*.62,h*.26,w*.32,roof,Math.PI/2);
+        for(const s of [-1,1])box(s*.131*w,d*.7,eaves*.36,.27,eaves*.72,.27,c.wood);
+      }else box(w*.28,-d*.24,h*.8,.39,h*.45,.48,c.stone);
+    }
+    const bays=Math.min(8,Math.max(2,Math.floor(w/1.8)));
+    for(const s of [-1,1])for(let f=0;f<Math.max(1,Math.floor(eaves/2.3));f++){
+      for(let i=0;i<bays;i++){
+        const u=(i/(bays-1)-.5)*w*.75,y=eaves-.75-f*2.3;
+        if(s===1 && Math.abs(u)<.8 && y<door+.35)continue;
+        box(u,s*d*.502,Math.max(.35,y),.47,Math.min(.73,eaves*.29),.105,shadow);
+      }
+    }
+  }
+
+  for(const [kind,path,w,h,tone] of plan.paths)for(let k=1;k<path.length;k++){
+    const a=path[k-1],b=path[k],dx=b[0]-a[0],dz=b[1]-a[1];
+    const length=Math.hypot(dx,dz),yaw=-Math.atan2(dz,dx);
+    const position=(t:number,side=0):Point=>[a[0]+dx*t-dz*side/length,a[1]+dz*t+dx*side/length];
+    if(kind==='road'||kind==='stream'||kind==='fall'||kind==='dyke'){
+      const river=kind==='stream'||kind==='fall';
+      const pigment=tone??(river?'#8ac6cb':kind==='dyke'?'#655943':'#dfbf87');
+      strip(a,b,w*1.08,shade(pigment,.65),.061);
+      strip(a,b,w*.89,pigment,.089);
+      if(kind==='dyke')strip(a,b,w*.24,shade(c.soil,1.25),.12,-.37*w);
+      if(river)strip(a,b,w*.22,shade(pigment,1.32),.119);
+      if(kind==='fall'){
+        // Let a drop terminate at the local stream, including the landing spray.
+        const drop=Math.max(h,height(...a)-height(...b));
+        for(let j=0;j<8;j++){
+          const [x,z]=position(.94+(random()-.5)*.12,w*(j/8-.43));
+          const foot=Math.max(.05,height(x,z));
+          add('block',x,foot+drop*.5,z,.33,Math.max(.2,drop),w*.15,shade(pigment,.92+.48*random()),yaw);
+          add('crown',x,foot+.15,z,.84,.46,.91,'#e2f0ec');
+        }
+      }
+      continue;
+    }
+
+    const span=kind==='bridge'||kind==='pier'||kind==='rope';
+    const start=Math.max(.1,height(...a)),end=kind==='pier'?start:Math.max(.1,height(...b));
+    const n=Math.ceil(length/(kind==='steps'||kind==='palisade'?.56:kind==='hedge'?1.02:1.45));
+    const advance=length/n;
+    const deck=(t:number)=>lerp(start,end,t)+.12+Math.sin(t*Math.PI)*
+      (kind==='rope'?-Math.min(.6,length*.05):kind==='bridge'?h*.36:0);
+    for(let i=0;i<n;i++){
+      const t=(i+.5)/n,[x,z]=position(t),level=height(x,z);
+      if(span){
+        const l=deck(i/n),r=deck((i+1)/n),y=(l+r)*.5;
+        const tilt=Math.atan2(r-l,advance),size=Math.hypot(r-l,advance)+.045;
+        const stone=kind==='bridge',ink=tone??(stone?c.stone:c.wood);
+        const thick=stone?.58:kind==='pier'?.28:.14;
+        add('block',x,y-thick*.5,z,size,thick,w,ink,yaw,tilt);
+        for(const sign of [-1,1]){
+          const [u,v]=position(t,sign*w*.45);
+          if(kind!=='pier')add('block',u,y+.46,v,size,stone?.37:.094,stone?.23:.1,ink,yaw,tilt);
+          if(i%3===0 || i===n-1){
+            const depth=kind==='rope'?.09:Math.max(.2,y+.25);
+            add('round',u,y+(.68-depth)/2,v,stone?.36:.17,depth+.68,stone?.36:.17,ink);
+          }
+        }
+        if(stone && length>12 && i%4===2)add('round',x,(y-.55)/2,z,1.15,y+.55,w*.96,ink,yaw);
+      }else if(kind==='steps'){
+        add('block',x,level-.11,z,advance+.12,.46,w,tone??c.stone,yaw);
+      }else if(kind==='hedge'){
+        add('crown',x,level+.39*h,z,advance*1.96,h*(1.1+.28*random()),w*1.12,
+          shade(tone??c.green,.67+random()*.5),yaw);
+      }else if(kind==='palisade'){
+        add('round',x,level+h*.45,z,advance*1.08,h*1.13,w,tone??c.wood,yaw);
+        add('peak',x,level+h,z,advance,.55,w,tone??c.wood,yaw);
+      }else{
+        const bottom=Math.min(level,height(...position(i/n)),height(...position((i+1)/n)))-.6;
+        const top=level+h,stone=tone??c.stone;
+        add('block',x,(bottom+top)/2,z,advance+.16,top-bottom,w,stone,yaw);
+        add('block',x,top,z,advance+.13,.19,w*1.09,shade(stone,1.18),yaw);
+        if(h>2){
+          const [u,v]=position(t,.28*w);
+          add('block',u,top+.31,v,advance*.63,.69,w*.4,stone,yaw);
+        }
+      }
+    }
+  }
+  const reserved:[number,number,number][]=[];
+  for(const piece of plan.pieces){
+    structure(piece);
+    reserved.push([piece[1],piece[2],Math.max(piece[3],piece[4])*.53]);
+  }
+  // Deterministic rejection sampling leaves sightlines, streets and banks clear.
+  for(const [kind,polygon,count,size,tone] of plan.groups??[]){
+    const xs=polygon.map(p=>p[0]),zs=polygon.map(p=>p[1]);
+    const left=Math.min(...xs),right=Math.max(...xs),north=Math.min(...zs),south=Math.max(...zs);
+    const wood=kind==='tree'||kind==='pine';
+    let placed=0;
+    for(let i=0;i<count*34 && placed<count;i++){
+      const x=lerp(left,right,random()),z=lerp(north,south,random());
+      const h=size*(.73+.51*random()),w=h*(wood?.42:.97),d=w*(.72+.23*random());
+      const radius=w*(wood?.34:.625);
+      if(signedDistance(polygon,x,z)<radius*.27 || dry(x,z)<radius || height(x,z)<.08 ||
+         reserved.some(([u,v,r])=>(x-u)**2+(z-v)**2<(r+radius)**2) ||
+         plan.paths.some(([,points,breadth])=>waterLineDistance(points,x,z)<breadth*.5+radius))continue;
+      structure([kind,x,z,w,d,h,(random()-.5)*(wood?180:30),tone]);
+      reserved.push([x,z,radius]);placed++;
+    }
+  }
+  if(positions.length){
+    const ground=new THREE.BufferGeometry();
+    ground.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    ground.setAttribute('color',new THREE.Float32BufferAttribute(dyes,3));
+    ground.setIndex(indices);
+    ground.computeVertexNormals();
+    const strokes=new THREE.Mesh(ground,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide}));
+    strokes.name='Ground paths';
+    strokes.receiveShadow=true;
+    group.add(strokes);
+  }
+  for(const [key,items] of parts){
+    const mesh=new THREE.InstancedMesh(shapes[key](),new THREE.MeshStandardMaterial({roughness:.89}),items.length);
+    mesh.name=key;
+    for(const [index,item] of items.entries()){
+      mesh.setMatrixAt(index,item.matrix);
+      mesh.setColorAt(index,item.color);
+    }
+    mesh.castShadow=mesh.receiveShadow=true;
+    mesh.computeBoundingSphere();
+    group.add(mesh);
+  }
+  return group;
+}

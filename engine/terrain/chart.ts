@@ -15,6 +15,8 @@ import { chartWidth,chartDepth,frameFor } from '../camera/frame.ts';
 import { compileWater,type WaterFeature } from './water.ts';
 import { sheetWaterDistance } from './water-sheet.ts';
 import { apronWeight,sampleElevation } from './relief-grid.ts';
+import { siteRelief } from './site-relief.ts';
+import { buildSite } from './built-site.ts';
 import { buildPrintedTown } from './printed-town.ts';
 import { signedDistance,worldGeometry } from './geometry.ts';
 import { drawWater } from '../renderer/water-surface.ts';
@@ -87,10 +89,11 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     const attributes=new Float32Array(p.count*4), uv=mesh.getAttribute('uv');
     const groundMask=mountain && panel ? new Float32Array(p.count*4) : undefined;
     const bank=panel?.terrain.some(shape=>shape.tone==='river'||shape.tone==='water') && sheetWaterDistance(panel);
+    const site=panel?.approach?.site;
     const town=panel && recipe.roof && !recipe.builders?.[panel.id] &&
       (panel.profile==='city' || panel.geography?.kind==='city' || panel.schematicTown);
     const center=panel && recipe.framing?.[panel.id]?.anchor || (panel?.profile==='coast' ? [81,45] : [w/2,d/2]) as Point;
-    const siteLevel=town ? heightAt(origin[0]+center[0]*scale,origin[1]+center[1]*scale)/scale : 0;
+    const siteLevel=town || site ? heightAt(origin[0]+center[0]*scale,origin[1]+center[1]*scale)/scale : 0;
     const form=panel?.approach?.form;
     const printed=panel?.town;
     const port=form==='citadel'||form==='terraces';
@@ -98,7 +101,10 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     const summits=printed?.sites.filter(s=>s.kind!=='gate');
     const chartHeight=(x:number,z:number)=>
       sampleElevation(grid,(origin[0]+x*scale)/chartWidth,(origin[1]+z*scale)/chartDepth)/scale;
+    const relief=site && siteRelief(site,(x,z)=>
+      -water.shoreDistance(origin[0]+x*scale,origin[1]+z*scale)/scale,siteLevel,recipe.sea);
     const height=(x:number,z:number)=>{
+      if(relief)return THREE.MathUtils.lerp(chartHeight(x,z),relief.level(x,z),apronWeight(x,z,w,d));
       const east=origin[0]+x*scale, south=origin[1]+z*scale;
       const parent=heightAt(east,south)/scale;
       const edge=Math.min(x,w-x,z,d-z);
@@ -171,12 +177,13 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
           .lerp(new THREE.Color('#d8ba88'),1-THREE.MathUtils.smoothstep(shore,0,1.5)).multiplyScalar(1+grain);
         ink.toArray(attributes,i*4);
       }
+      if(relief)relief.ink(x,z,target.getY(i)).toArray(attributes,i*4);
       if(groundMask){
         const weight=attributes[i*4+3];
         const wooded=form==='wood'||form==='glade'||form==='loft';
         const inside=printed ? THREE.MathUtils.smoothstep(signedDistance(printed.wall,x,z),-1,1) : 0;
         groundMask[i*4]=weight*(1-.8*inside);
-        groundMask[i*4+2]=wooded ? .73 : port ? .91 : printed ? .48 : .08;
+        groundMask[i*4+2]=wooded ? .73 : site ? .55 : port ? .91 : printed ? .48 : .08;
         groundMask[i*4+3]=1-THREE.MathUtils.smoothstep(target.getY(i),0,.7);
       }
       if(mountain) uv.setXY(i,(origin[0]+x*scale)/chartWidth,1-(origin[1]+z*scale)/chartDepth);
@@ -226,6 +233,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     };
     if(printed && recipe.roof)details.add(buildPrintedTown(printed,recipe.roof,height));
     else if(landmark)details.add(landmark);
+    else if(site && relief)details.add(buildSite(site,relief.bank,height));
     else if(port)details.add(buildTerracedPort(center,dry,height,form));
     else if(form==='wood'||form==='glade'||form==='loft'){
       details.add(buildWoodlandSite(center,dry,height,form));

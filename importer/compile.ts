@@ -152,9 +152,9 @@ export function compileReview(review:Review) {
   // The neutral ground and each later architectural disclosure can come
   // from different volumes. Sort by reading order, never by file order.
   const approaches=(review.approaches??[]).map(a=>{
-    const {place,form,note,anchor,fit,focus,crossing}=a;
+    const {place,form,note,anchor,fit,focus,crossing,site}=a;
     assert.ok(pack.geography.some(p=>p.id===place),'Unknown approach · '+place);
-    const base={place,form,note,...(anchor!==undefined?{anchor}:{}),
+    const base={place,form,note,...(site!==undefined?{site}:{}),...(anchor!==undefined?{anchor}:{}),
       ...(fit!==undefined?{fit}:{}),...(focus!==undefined?{focus}:{}),...(crossing?{crossing}:{})};
     if('plate' in a) {
       assert.ok(!('volume' in a) && !('section' in a),'Conflicting approach sources · '+place);

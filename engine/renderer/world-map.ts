@@ -38,7 +38,7 @@ type Label = {
 };
 
 function hasTerrain(panel: Panel) {
-  return Boolean(panel.terrain.length || panel.schematicTown);
+  return Boolean(panel.terrain.length || panel.schematicTown || panel.approach?.site);
 }
 
 function drawFormation(entry: AtlasEntry, point: Point, height: (x: number, z: number) => number) {
@@ -577,14 +577,38 @@ export class WorldMap {
     }
     if(panel.profile==='headland' && !point) local=[55,44];
     if(panel.profile==='headland' && point && point[0]<50) local=[55,local[1]];
-    const y = panel.profile==='headland' ? 8.5*sceneScale : point ? this.placementHeight(local) * sceneScale * .63
+    const y = panel.approach?.site && !point ? (this.placementHeight(local)+4)*sceneScale : panel.profile==='headland' ? 8.5*sceneScale : point ? this.placementHeight(local) * sceneScale * .63
       : panel.schematicTown ? this.placementHeight(local) * sceneScale : 0;
+    if(panel.approach?.site && !point){
+      distance=Math.max(distance,this.fitApproach(panel.approach.site,local,y/sceneScale)*sceneScale);
+    }
     const target: Pose = {
       ...this.pose,
       x: this.origin[0] + local[0] * sceneScale, y, z: this.origin[1] + local[1] * sceneScale, distance,
     };
     if (intoInset) this.pose = { ...target, distance: Math.max(159, target.distance) };
     this.flyTo(target, outOfInset ? 0 : 810);
+  }
+
+  // Preserve the authored centre and reserve space for tall landmarks above
+  // the skyline and the reading controls. Fit the group in camera coordinates.
+  private fitApproach(site:import('../series/site-plan.ts').SitePlan,focus:Point,level:number) {
+    const angle=this.pose.pitch??.66,s=Math.sin(angle),c=Math.cos(angle);
+    const yaw=this.pose.yaw,cy=Math.cos(yaw),sy=Math.sin(yaw);
+    const slope=Math.tan(THREE.MathUtils.degToRad(this.camera.fov/2));
+    let reach=0;
+    for(const [kind,x,z,w,d,h] of site.pieces){
+      if(['tree','pine','orchard','rock','field','pool'].includes(kind))continue;
+      const lateral=(x-focus[0])*cy-(z-focus[1])*sy;
+      const ahead=(z-focus[1])*cy+(x-focus[0])*sy;
+      const ground=(this.height?.(x,z)??0)-level;
+      for(const dy of [ground,ground+(kind==='statue'?1.6:1)*h]){
+        const depth=s*ahead+c*dy,up=c*dy-s*ahead;
+        reach=Math.max(reach,depth+Math.max((Math.abs(lateral)+w*.5)/(this.aspect()*.94),
+          (Math.abs(up)+d*.25)/(up>0?.70:.90))/slope);
+      }
+    }
+    return reach;
   }
 
   private enterTerrain(panel: Panel) {
@@ -655,14 +679,14 @@ export class WorldMap {
     const center = panel.anchor?.at ?? insetCenter;
     const framing = this.profile.framing[panel.id];
     const localAnchor = panel.approach?.anchor ?? panel.town?.anchor ?? framing?.anchor ?? (panel.profile === 'coast' ? [81,45] : [this.sceneWidth/2, this.sceneDepth/2]);
-    const sceneScale = framing?.scale ?? (panel.profile==='headland' || panel.profile==='avenue' ? .065 :
+    const sceneScale = framing?.scale ?? (panel.approach?.site ? .16 : panel.profile==='headland' || panel.profile==='avenue' ? .065 :
       panel.profile==='approach' ? .085 : panel.schematicTown ? .125 : panel.profile==='coast' ? .44 :
       panel.geography?.kind==='city' ? .22 : landscapeScale);
     this.sceneScale = sceneScale;
     this.origin = [center[0] - localAnchor[0] * sceneScale, center[1] - localAnchor[1] * sceneScale];
     this.stage.position.set(this.origin[0], 0, this.origin[1]);
     this.stage.scale.setScalar(sceneScale);
-    this.light.position.set(center[0] - 53, 69, center[1] - 72);
+    this.light.position.set(center[0] - 53, 69, center[1] + (panel.approach?.site ? 54 : -72));
     const shadow = this.light.shadow.camera;
     const extent = sceneScale * 80;
     shadow.left = shadow.bottom = -extent;
@@ -978,7 +1002,8 @@ export class WorldMap {
     if (this.mode === 'world' || this.mode === 'region') return 0;
     const scale = Math.max(this.sceneScale / landscapeScale, this.fitScene() / 94);
     const detail = this.detailDistance();
-    return pitchFor(pose.distance / scale) * (1 - THREE.MathUtils.smoothstep(pose.distance, detail * .84, detail));
+    const cap=this.activePanel?.approach?.site ? .66 : 1.02;
+    return Math.min(cap,pitchFor(pose.distance / scale)) * (1 - THREE.MathUtils.smoothstep(pose.distance, detail * .84, detail));
   }
 
   private applyCamera(pose: Pose, pitch = this.pitch(pose)) {
@@ -1084,7 +1109,7 @@ export class WorldMap {
       }
     }
     this.waterInk.update(this.camera,width,height,this.cut,this.stage.visible ? this.surfaceBlend(this.pose.distance) : 0,
-      this.renderer?.getPixelRatio() ?? 1,Boolean(this.activePanel?.town?.waterReturn));
+      this.renderer?.getPixelRatio() ?? 1,Boolean(this.activePanel?.town?.waterReturn || this.activePanel?.approach?.site));
     const animating=this.settleFigures(time);
     const seeingThrough = this.exploringClouds || this.mode === 'terrain' || this.flight?.returning;
     const mist = this.clearPlaces && this.mode !== 'inset'

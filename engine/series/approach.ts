@@ -1,8 +1,9 @@
+import { validSitePlan,type SitePlan } from './site-plan.ts';
 import type { Point } from './atlas-types.ts';
 
 // Structural forms belong to the shared renderer. A world chooses when and
 // where the reader can see each form in the current checkpoint.
-export const forms = ['wood','glade','loft','meadow','hill-village','citadel','terraces'] as const;
+export const forms = ['wood','glade','loft','meadow','hill-village','citadel','terraces','site'] as const;
 export type SiteForm = typeof forms[number];
 
 export interface Approach {
@@ -12,6 +13,7 @@ export interface Approach {
   source: string;
   anchor?: Point;
   focus?: Point;
+  site?: SitePlan;
   fit?: number;
   crossing?: {bridge:string;southRoad:string};
   volume?: string;
@@ -27,6 +29,7 @@ export function validApproach(a:Approach) {
   return a && forms.includes(a.form) && typeof a.place==='string' &&
     typeof a.source==='string' && a.source.trim().length>0 &&
     typeof a.note==='string' && a.note.trim().length>0 &&
+    (a.form==='site' ? validSitePlan(a.site) : a.site===undefined) &&
     (a.anchor===undefined || localPoint(a.anchor)) &&
     (a.focus===undefined || localPoint(a.focus)) &&
     (a.fit===undefined || (Number.isFinite(a.fit) && a.fit>=.2 && a.fit<=1.5)) &&

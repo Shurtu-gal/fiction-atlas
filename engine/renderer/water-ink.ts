@@ -217,6 +217,11 @@ export class WaterInk {
   }
 
   update(camera: THREE.Camera, width: number, height: number, cut: THREE.Vector4, blend: number, pixelRatio = 1, localBank = false) {
+    // On a tilted local shore, a chart-wide translucent lake can otherwise
+    // paint over a tower, even when its whole shore lies behind the tower.
+    const occluded=localBank && blend>.92;
+    this.inkMaterial.depthTest=this.symbolMaterial.depthTest=occluded;
+    this.strokes.material.depthTest=this.banks.material.depthTest=occluded;
     this.cut.value.copy(cut);
     this.blend.value = blend;
     this.density.value = pixelRatio;
