@@ -3,7 +3,7 @@ import type { Approach } from '../engine/series/approach.ts';
 import assert from 'node:assert/strict';
 import { defineSeries } from '../engine/series/pack.ts';
 import { compileSurvey,northernMargin,type SurveyBounds } from '../engine/terrain/survey.ts';
-import { compileWater } from '../engine/terrain/water.ts';
+import { compileWater, waterPolygonSampler } from '../engine/terrain/water.ts';
 import { checkpointsFor, makeReading, validateReading } from '../engine/reading/reading.ts';
 import { validateSnapshot } from '../engine/reading/checkpoint.ts';
 import type { AtlasEntry, Panel, Point, Reference, SourceRef } from '../engine/series/atlas-types.ts';
@@ -13,6 +13,23 @@ import { unique } from './evidence.ts';
 
 function checkPoint(p:Point){
   assert.ok(p.length===2 && p.every(Number.isFinite) && p[0]>=0 && p[0]<=1000 && p[1]>=0 && p[1]<=600, 'Off-sheet point '+p);
+}
+
+// Check the interpolated edges too. Two inland stations can straddle a
+// narrow spit or cut across a neighbouring island in a concave basin.
+function clearShoreline(island:Point[], prior:Point[][]){
+  const side=([x,y]:Point,[u,v]:Point,[a,b]:Point)=>(u-x)*(b-y)-(v-y)*(a-x);
+  return island.every((a,i)=>{
+    const b=island[(i+1)%island.length];
+    if(a[0]===b[0] && a[1]===b[1])return false;
+    return [...prior,island].every(ring=>ring.every((c,j)=>{
+      const d=ring[(j+1)%ring.length];
+      if(ring===island && (i===j || a===d || b===c))return true;
+      if(([0,1] as const).some(k=>Math.max(a[k],b[k])<Math.min(c[k],d[k]) ||
+        Math.max(c[k],d[k])<Math.min(a[k],b[k])))return true;
+      return side(a,b,c)*side(a,b,d)>0 || side(c,d,a)*side(c,d,b)>0;
+    }));
+  });
 }
 
 const assets=['shared:material/limestone','shared:material/timber','shared:material/plaster',
@@ -118,13 +135,25 @@ export function compileReview(review:Review) {
         return {id,name,kind,at,note,source:attribution(plate),approximate,...(mark!==undefined?{mark}:{}),...(vernacular!==undefined?{vernacular}:{}),...(approximate?{radius:radius??10}:{})};
       })
     },
-    water:review.water.map(({id,kind,plate,points,width})=>{
+    water:review.water.map(({id,kind,plate,points,width,holes})=>{
       assert.ok(['lake','coast','river','canal'].includes(kind));
       const area=kind==='coast'||kind==='lake';
       assert.ok(area ? points.length>=3 : width && width>0 && Number.isFinite(width),'Invalid water course · '+id);
       const drawing=kind==='canal'?points:fairWater(points,area);
+      const rings=[drawing];
+      for(const hole of holes??[]){
+        assert.ok(kind==='lake' && hole.length>=3,'Expected a lake island · '+id);
+        hole.forEach(checkPoint);
+        const island=fairWater(hole,true);
+        const inside=waterPolygonSampler(rings);
+        const withinIsland=waterPolygonSampler([island]);
+        assert.ok(island.every(p=>inside(...p)>0) &&
+          rings.every(ring=>ring.every(p=>withinIsland(...p)<0)) &&
+          clearShoreline(island,rings),'Invalid island shoreline · '+id);
+        rings.push(island);
+      }
       return {id,kind,source:attribution(plate),release:'permanent',precision:'schematic',importance:'major',
-        geometry:area?{type:'polygon',rings:[drawing]}:{type:'line',points:drawing,width:width!}};
+        geometry:area?{type:'polygon',rings}:{type:'line',points:drawing,width:width!}};
     }),
     palette:review.palette,ridges:review.ridges.map(({points,width,height})=>({points,width,height})),
   };

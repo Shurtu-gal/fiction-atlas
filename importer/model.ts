@@ -62,7 +62,7 @@ export interface Review {
   towns?:{city:Id;plate:Id;plan:import('../engine/terrain/printed-town.ts').PrintedTown}[];
   places:(Omit<Geography,'source'> & {plate:Id;learned?:Passage;mentioned?:Passage;located?:Passage})[];
   roads?:Road[];
-  water:{id:Id;kind:'lake'|'coast'|'river'|'canal';points:Point[];plate:Id;width?:number;label?:string}[];
+  water:{id:Id;kind:'lake'|'coast'|'river'|'canal';points:Point[];plate:Id;width?:number;label?:string;holes?:Point[][]}[];
   cover?:(LandCover & {id:Id;plate:Id})[];
   ridges:{id:Id;points:Point[];width:number;height:number;plate:Id}[];
   volumes:Volume[];

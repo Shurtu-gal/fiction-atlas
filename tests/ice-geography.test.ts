@@ -141,3 +141,21 @@ test('the Frostfangs are charted on the first North sheet and again on the north
   }
   assert(!book('a-game-of-thrones').plates.some(s=>s.places.includes('thenn')));
 });
+
+test('a basin rejects misplaced, crossing and overlapping islands',()=>{
+  const broken=structuredClone(review);
+  const basin=broken.water.find(f=>f.id==='gods-eye-basin')!;
+  for(const ring of [
+    [[200,285],[250,295],[250,296]],
+    [[251,293],[253,295],[253,293],[251,295]],
+    [[251,293],[251,293],[252,295]],
+  ] as NonNullable<typeof basin.holes>){
+    basin.holes=[ring];
+    assert.throws(()=>compileReview(broken),/Invalid island shoreline/);
+  }
+  basin.holes=[[[251,293],[252,295],[253,293]],[[251,294],[253,294],[252,292]]];
+  assert.throws(()=>compileReview(broken),/Invalid island shoreline/);
+  basin.holes=undefined;
+  broken.water.find(f=>f.id==='gods-eye-run')!.holes=[[[251,293],[252,295],[253,293]]];
+  assert.throws(()=>compileReview(broken),/Expected a lake island/);
+});
