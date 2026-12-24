@@ -1,6 +1,6 @@
 # Fiction Atlas roadmap
 
-Approved 24 December 2026 · [Goal 2 evidence](docs/goal2-verification.md) · [Current goal](GOAL-2B.md) · [Overarching goal](OVERARCHING-GOAL.md) · [Earlier roadmap](ROADMAP-ORIGINAL.md) · [Malazan baseline](GOAL-1.md)
+Approved 24 December 2026 · [Goal 2 evidence](docs/goal2-verification.md) · [Goal 2B evidence](docs/goal2b-verification.md) · [Overarching goal](OVERARCHING-GOAL.md) · [Earlier roadmap](ROADMAP-ORIGINAL.md) · [Malazan baseline](GOAL-1.md)
 
 Build one reader and renderer that can open a folder for any series. The [target layout and example style recipe](GOAL-2.md#how-a-series-uses-the-engine-and-library) explain how the worlds reuse the same assets. Keep Malazan usable throughout. Move the artwork and engine work forward together. Run the expensive story review after each world has a usable map.
 
@@ -17,7 +17,7 @@ Build one reader and renderer that can open a folder for any series. The [target
 | 8 · Deeper story coverage | Audit characters, groups, journeys and world changes across all four worlds. Expand local artwork where it improves orientation. | Compare independent annotations with the rendered states. Track uncertainties, last confirmed sightings and claims learned out of order. Resolve or explicitly record gaps. |
 | 9 · Performance and reader validation | Measure and refine startup, memory, navigation, visual consistency and accessibility across the library. | Performance and spoiler regression report. A first-time reader completes matched orientation tasks on both builds at the same checkpoint. Record accuracy, time and unassisted return to overview. |
 
-Each row has a separate finish line and a working build. Performance measurement, source tracking and spoiler protection apply throughout. The sequence is approved. Goal 2 passed on 24 December 2026. [Goal 2B](GOAL-2B.md) is active in the project. The partial [Goal 3](#what-counts-as-coverage) geography review resumes next.
+Each row has a separate finish line and a working build. Performance measurement, source tracking and spoiler protection apply throughout. The sequence is approved. Goal 2 passed on 24 December 2026. [Goal 2B passed](docs/goal2b-verification.md) on the same day. [Goal 3](#what-counts-as-coverage) is active.
 
 ## Sequential execution and credit reserve
 
@@ -54,7 +54,7 @@ See [OpenAI's Business spend controls](https://help.openai.com/en/articles/20001
 ## What counts as coverage
 
 - The ten Malazan books have a first pass of 263 reading sections and ten starting positions. A checkpoint count does not establish complete story coverage.
-- The current generated index contains 402 entries without direct map targets across books. Count these by sheet, then reconcile aliases and repeated names. A directional arrow, a protected site or illegible lettering can legitimately remain unplaced.
+- The original index contained 402 entries without direct map targets across books. Count these by sheet, then reconcile aliases and repeated names. A directional arrow, a protected site or illegible lettering can legitimately remain unplaced.
 - Use the actual plates and scene text, the [Malazan Maps campaign sheet](https://www.malazanmaps.com/static/img/maps/genabackis-the-malazan-campaign.webp), [Darujhistan plan](https://www.malazanmaps.com/static/img/maps/darujhistan.webp), other published maps and source-linked research. Search engines and fan wikis provide leads. Record disagreements and precision. The local reading order determines release.
 - A visible name alone does not count as a rendered feature. Sample the terrain, follow rivers through crossings, compare adjacent places and inspect the running map. Keep permanent geography separate from changing political and narrative layers.
 
