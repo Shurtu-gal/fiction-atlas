@@ -2,6 +2,8 @@
 
 After the story pass and before performance and final artwork, make every supported region usable for orientation. Start with Seven Cities. Repeat the same test for every sheet, including Genabackis, the other Malazan continents, cities and local insets, and the other three series. Keep Stormlight unseen until the final transfer exercise. [Goal 3](docs/goal3-verification.md) is the first inventory. A registered name, a whole-region destination or a review of a few screenshots cannot establish that a map is complete.
 
+[The starting audit](series/malazan/research/plate-geometry-baseline.md) records all 20 opening checkpoints. Three plates have an initial direct comparison. Seven Cities has 31 settlement marks with no individual map target, the Karas detail has four such watercourses, and Western Lether has ten such coastal or water features. Run `node scripts/audit-plate-geometry.ts` against a fresh build and compare the results with this baseline. A zero in the flag column does not certify the terrain.
+
 ## First comparison · Seven Cities
 
 Use the reader's annotated comparison as a regression case. Match the geography of the first [Seven Cities sheet](https://www.malazanmaps.com/map/seven-cities-deadhouse-gates/) to the local printing, the Karas and Clatar detail sheets and the later printing. The edition controls the safe date. Keep the printed date distinct from when the reader learns about an event.
