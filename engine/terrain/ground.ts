@@ -143,14 +143,14 @@ export function bindGroundMaterial(
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGroundMask = terrainGround;');
     shader.fragmentShader = groundFragment + shader.fragmentShader
       .replace('#include <color_fragment>', groundColor + '\n#include <color_fragment>')
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor,rockRoughness,rockWeight);')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, rockRoughness, rockWeight * scanWeight);')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + groundNormal);
   };
 
   return {
     update(pixels, anisotropy, enabled) {
       if (disposed) return;
-      uniforms.groundPatternWeight.value = enabled ? THREE.MathUtils.smoothstep(pixels, 4.5, 13) : 0;
+      uniforms.groundPatternWeight.value = enabled ? THREE.MathUtils.smoothstep(pixels, 1.8, 10) : 0;
       if (!enabled || pixels < 5.5) {
         failures = 0;
         release();
