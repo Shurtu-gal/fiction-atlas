@@ -69,8 +69,8 @@ export const eastNames: readonly ChartName[] = [
     note: 'The shoreline water beside Coral, south of the Catlin estuary.' },
 ];
 
-// The Eryn is legible on the campaign plate. Its present coverage is at sheet scale.
-const uncuedCampaignNames = ['Morn','Meningalle Ocean','Eryn River'];
+// The departure arrows at the sheet edge do not fix a point on this plate.
+const uncuedCampaignNames = ['Morn','Meningalle Ocean','To Elingarth'];
 
 export const eastIndex: Record<string, string[]> = {
   '1.1': [...uncuedCampaignNames],

@@ -23,9 +23,10 @@ export function auditWater() {
   const counts = new Map<string, number>();
   for (const { id } of [...network.features, ...localWaterRegister]) counts.set(id, (counts.get(id) ?? 0) + 1);
   const duplicateOwners = [...counts].filter(([, count]) => count > 1).map(([id]) => id);
+  const dedicated = ['lake-azur','maiten-river','catlin-river','catlin-head','coral-bay'];
   const expectedChartCount = landforms.length + cuts.length + waterways.length + Object.keys(basinControls).length
-    + Object.keys(campaignChannels).length + 4 + additions.reduce((sum, path) => sum + traceWaterPath(path).length, 0);
-  const unassigned = legacyRiverIds.filter(id => !network.features.some(feature => feature.id === id)).map(String);
+    + Object.keys(campaignChannels).length + dedicated.length + additions.reduce((sum, path) => sum + traceWaterPath(path).length, 0);
+  const unassigned = [...legacyRiverIds, ...dedicated].filter(id => !network.features.some(feature => feature.id === id)).map(String);
   if (network.features.length !== expectedChartCount) unassigned.push('chart feature count');
 
   const labels = geography.filter(place => ['lake', 'channel', 'sea'].includes(place.kind))
@@ -35,6 +36,9 @@ export function auditWater() {
   const chartSamples = auditSurfaceSamples(network.shoreDistance, [
     ...labels, ...wetCampaign,
     ...[...network.junctions].map(([id, at]) => ({ id, at, wet: true })),
+    { id: 'Eryn enters Coral Bay', at:[738.6,249.95], wet:true },
+    { id: 'Coral promontory', at:[744,250], wet:false },
+    { id: 'Sekala west bank above the sea', at:[535.5,120], wet:false },
     { id: 'Pale dry control', at: worldAnchors.campaign.at, wet: false },
     { id: 'Quon Tali dry control', at: [514, 285], wet: false },
     { id: 'Daru lake approach dry control', at: [713.7, 233.3], wet: false },

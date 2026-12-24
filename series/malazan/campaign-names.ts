@@ -9,9 +9,11 @@ function river(key:keyof typeof campaignChannels, name:string, note:string): Cha
 
 // A ring marks the vicinity of the printed settlement. Avoid making a
 // schematic neighbourhood or claiming a city footprint from a single dot.
+const northWesternTowns = new Set(['Oraz','Bettrys','Greydog','Blued','Owndos','Prospect']);
 function town(name:string,x:number,z:number,note:string,aliases?:string[]): ChartName {
   const id='campaign-'+name.replace('’','').replaceAll(' ','-').toLowerCase();
-  return {id,name,kind:'town',sheets,path:[[x-2,z],[x,z],[x+2,z]],note,aliases};
+  const refs = northWesternTowns.has(name) ? [...sheets,'4.2'] : name === 'Tulip’s' ? ['1.1'] : sheets;
+  return {id,name,kind:'town',sheets:refs,path:[[x-2,z],[x,z],[x+2,z]],note,aliases};
 }
 
 export const campaignNames: readonly ChartName[] = [
@@ -29,8 +31,8 @@ export const campaignNames: readonly ChartName[] = [
     note:'The eastward arm of Genabackis, beyond Crest Bay and northwest of Fall Isle.'},
   {id:'lead-steppes',name:'Lead Steppes',kind:'plain',sheets,path:[[722.75,203],[728.2,204.7],[736.9,205.8]],
     note:'Open uplands below the southwestern shore of the Lead Sea, west of the Sephal Mountains.'},
-  {id:'the-twins',name:'The Twins',kind:'hill',sheets,path:[[678.2,261],[681.8,262.7],[685,261.5]],
-    note:'The paired heights on the coast west of Callows. Only the general area is marked.'},
+  {id:'the-twins',name:'The Twins',kind:'landmark',sheets,path:[[678.2,261],[681.8,262.7],[685,261.5]],
+    note:'A pair of coastal features west of Callows. Their precise form is unclear on the campaign maps.'},
   {id:'rhivi-trail',name:'Rhivi Trail',kind:'road',sheets,path:rhiviTrail,
     note:'The dotted track across the plain from Pale toward Patch. The route between the two settlements is approximate.'},
   river('gan','Gan','The northeastern river past Ganiss and Hoop, on the north side of the Free City Plain.'),
@@ -39,6 +41,7 @@ export const campaignNames: readonly ChartName[] = [
   river('toe','Toe','The watercourse north of Cruk and south of the Stannis Plain.'),
   river('letor','Letor','East of the Lead Sea, reaching the coast at Anklos.'),
   river('maurik','Maurik','From the lowlands south of the Vision Mountains past Setta toward Maurik on the eastern coast.'),
+  river('eryn','Eryn','The river west of the Maurik runs from the Vision Mountains toward Coral Bay. The estuary is approximate.'),
   river('stem','Stem','The channel north of Pilgrim Lake, running east to the coast below Coral.'),
   river('heath','Heath','The river extends south from Pilgrim Lake past Heath and west of the Palat Forest.'),
 

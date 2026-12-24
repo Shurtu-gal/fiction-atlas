@@ -223,7 +223,9 @@ export const waterways = [
   'M 443 404 Q 435 407 435 412 T 424 416',
   'M 761 352 Q 765 350 765 347 T 770 343',
   'M 755 383 Q 760 385 763 383 T 772 384',
-  'M 527 125 Q 532 121 533 119 T 536 116',
+  // The Sekala enters the Karas Sea from the south. The campaign
+  // coast is compressed here. Keep the entire reach on the landward rim.
+  'M 537.5 122.8 Q 537.4 121.3 536.4 120.4 Q 535.2 119.4 536 116.5',
   // Northwestern Genabackis. Keep the two eastern branches joined and
   // the channel under Malybridge separate all the way to the inner sea.
   'M 747.15 149.7 Q 748.1 153 746.8 157.2 T 741.6 164.45',

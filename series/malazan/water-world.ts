@@ -9,8 +9,8 @@ const permanent = { source: chartSource, precision: 'schematic', release: 'perma
 const campaign = { ...permanent, source: campaignSource };
 const riverIds = ['idryn-river', 'idryn-north-fork', 'lether-river', 'lether-north-watercourse',
   'lether-white-point-west', 'lether-white-point-east', 'seven-cities-west-river', 'fist-west-river',
-  'fist-south-river', 'lake-blessing-outlet', 'assail-south-river', 'karas-outlet', 'culvern-head',
-  'culvern-river', 'maly-river', 'lether-south-watercourse'] as const;
+  'fist-south-river', 'lake-blessing-outlet', 'assail-south-river', 'sekala-river', 'culvern-river',
+  'maly-river', 'fools-river', 'lether-south-watercourse'] as const;
 const cutIds = ['crest-bay', 'silver-lake', 'owndos-sea', 'malyn-sea', 'otataral-sea', 'clatar-sea',
   'karas-sea', 'kokakal-sea', 'white-point-inlet', 'ero-lake', 'lake-seti', 'walk-sea', 'fist-sea',
   'black-water-strait', 'sea-of-gold', 'lake-blessing', 'black-sea', 'ouster-sea', 'dracons-sea',
@@ -31,11 +31,19 @@ export const campaignLakeRings = Object.entries(basinControls).map(([id, control
 const regionalRivers = waterways.map((path, i): WaterFeature => {
   const [points] = traceWaterPath(path);
   const id = riverIds[i];
-  const connection = id === 'culvern-river' || id === 'culvern-head'
+  const connection = id === 'culvern-river' || id === 'maly-river'
     ? [{ id: 'culvern-fork', vertex: points.findIndex(([x, z]) => x === 741.6 && z === 164.45) }] : undefined;
   return { ...permanent, id, kind: 'river', importance: id === 'idryn-north-fork' || id === 'lether-south-watercourse'
     ? 'ordinary' : 'major', geometry: { type: 'line', points, width: .68 }, connections: connection };
 });
+
+// Share the channel used for the relief with the lettering. Anonymous
+// upstream stretches can be cropped by the caller at a named junction.
+export function channelGuide(id: typeof riverIds[number]) {
+  const course = regionalRivers.find(r => r.id === id)?.geometry;
+  if (!course || course.type !== 'line') throw Error('Missing river ' + id);
+  return course.points;
+}
 
 const lakes = [
   lake('lake-azur', lakeAzurRing, 'landmark', [701, 225]),
@@ -60,6 +68,17 @@ const campaignRivers: WaterFeature[] = [
   }),
 ];
 
+// Draw the westward recess under Coral. Follow the two campaign
+// sheets for the coastal opening, without importing the later city plan.
+const coralBay: WaterFeature = {
+  ...campaign, id:'coral-bay', kind:'inlet', importance:'major',
+  geometry:{type:'polygon',rings:[roundWaterRing([
+    [751.6,248.7],[748,249.55],[746,250.45],[743.8,250.8],[741.3,249.6],
+    [739,249.32],[736.5,249.9],[734.2,251.2],[731.9,252.7],[735,252.5],
+    [739.4,251.5],[741.5,251.6],[744.3,252.6],[749,253.25],[752,254.4],
+  ])]},
+};
+
 const oceanCuts = cuts.map((path, i): WaterFeature => {
   const id = cutIds[i];
   return { ...permanent, id, kind: closedBasins.has(id) ? 'lake' : 'inlet',
@@ -72,7 +91,7 @@ const islands = additions.flatMap((path, index) => traceWaterPath(path).map((rin
 })));
 
 export const legacyRiverIds = riverIds;
-export const chartInlandWater = [...lakes, ...oceanCuts, ...regionalRivers, ...campaignRivers, ...islands];
+export const chartInlandWater = [...lakes, coralBay, ...oceanCuts, ...regionalRivers, ...campaignRivers, ...islands];
 
 export function chartWater(random: () => number, noise: (x: number, z: number, seed: number) => number) {
   const coasts = landforms.map(({ coast }, i): WaterFeature => ({
