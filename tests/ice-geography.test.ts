@@ -127,3 +127,17 @@ test('the northern chart uses simple symbols until the open yard is described',(
   assert(!plan.paths.some(([k])=>k==='wall'));
   assert.doesNotMatch(JSON.stringify(chart),/unwalled yard/i);
 });
+
+test('the Frostfangs are charted on the first North sheet and again on the northern inset',()=>{
+  const p=chart.source.geography.find(s=>s.id==='frostfangs-range')!;
+  assert.match(p.source,/A Game of Thrones · The North/);
+  const [x,z]=p.at;
+  assert(x>212 && x<239 && z>62 && z<76);
+  const book=(id:string)=>(output.get('checkpoints/asoiaf/'+id+'/start.json') as
+    {reading:import('../engine/reading/reading.ts').Reading}).reading;
+  for(const [id,title] of [['a-game-of-thrones','The North'],['a-storm-of-swords','Beyond the Wall']]){
+    const plates=book(id).plates;
+    assert(plates.find(s=>s.title===title)?.places.includes(p.id));
+  }
+  assert(!book('a-game-of-thrones').plates.some(s=>s.places.includes('thenn')));
+});

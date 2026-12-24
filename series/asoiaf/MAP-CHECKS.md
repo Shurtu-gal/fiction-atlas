@@ -6,7 +6,7 @@
 
 The first North plate supplies the barrier and three tower symbols. The label for unmapped territory on the third volume’s `03-Mart_9780553897876_epub_004_r1.jpg` flags a survey edge. Removed the invented coastal stroke and shelf there. Kept known land and used a fading margin. The [Castle Black study](SITE-PLANS.md#castle-black-and-the-wall) corrects the later local form. The [comparison](../../docs/settlement-survey.md) covers return to the earlier symbol, the open yard and the continuation of the Wall past the tile. The earlier table records observations before these changes.
 
-Continue the southern overlap, islands, eastern evidence and change-of-control audit. The open-world setting currently permits neutral geography from other books. Searchable physical names and sheet availability are separate. The [earlier-name audit](NAME-EVIDENCE.md) found 20 earlier prose witnesses among 29 later-sheet names. Reconcile earlier map witnesses and test the remaining release decisions.
+Continue the southern overlap, islands, eastern evidence and change-of-control audit. The open-world setting currently permits neutral geography from other books. Searchable physical names and sheet availability are separate. The [earlier-name audit](NAME-EVIDENCE.md) identified the Frostfangs on the first North plate. Of the 28 remaining later-sheet names, 19 have earlier prose witnesses. Reconcile earlier map witnesses and test the remaining release decisions.
 
 ## Printed sheets
 
@@ -44,7 +44,7 @@ The [settlement register](FIRST-PASS.md) accounts for 45 city records. The group
 
 ### The North · north
 
-- [ ] **Places · region** · `haunted-forest`, `the-wall`, `the-gift`, `wolfswood`, `frozen-shore`, `barrowlands`, `the-neck`, `greywater-watch`, `cape-kraken`, `three-sisters`, `the-fingers`
+- [ ] **Places · region** · `frostfangs-range`, `haunted-forest`, `the-wall`, `the-gift`, `wolfswood`, `frozen-shore`, `barrowlands`, `the-neck`, `greywater-watch`, `cape-kraken`, `three-sisters`, `the-fingers`
 - [ ] **Places · sea** · `bay-of-seals`, `bay-of-ice`, `the-bite`
 - [ ] **Places · island** · `bear-island`, `skagos`
 - [ ] **Water · coast** · `northern-mainland`, `bear-island-shore`, `skagos-shore`, `skane-shore`, `skagos-rock-shore`, `sister-west-shore`, `sister-centre-shore`, `sister-east-shore`
@@ -69,7 +69,7 @@ The [settlement register](FIRST-PASS.md) accounts for 45 city records. The group
 
 ### Beyond the Wall · beyond
 
-- [ ] **Places · region** · `fist-of-the-first-men`, `hardhome`, `thenn`, `crasters-keep`, `frostfangs-range`
+- [ ] **Places · region** · `fist-of-the-first-men`, `hardhome`, `thenn`, `crasters-keep`
 - [ ] **Water · river** · `milkwater`
 - [ ] **Relief** · `frostfangs-high`
 - [ ] **Cover · tundra** · `always-winter`
