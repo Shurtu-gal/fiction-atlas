@@ -248,7 +248,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       mesh.setAttribute('position',p);
       mesh.setAttribute('normal',normals);
       bindPaperDetail(material,pigment);
-      withSeaContours(material,texture);
+      withSeaContours(material,texture,true);
     }
     const surface=new THREE.Mesh(mesh,material);
     surface.receiveShadow=true;
@@ -397,10 +397,10 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         shelf=shelfField(raster.data,mask.width,mask.height,2);
         shore=shorelineCoverage(raster.data,mask.width,mask.height);
       }
-      if(mountain) paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain},recipe.relief??(()=>0),cover);
+      const forest=mountain ? paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain},recipe.relief??(()=>0),cover,water.features.map(f=>f.geometry)) : undefined;
       if(strokes)strokePlate(ctx,strokes);
       const unknown=survey && paintSurveyMargin(ctx,survey);
-      if(shelf) registerShelf(canvas,shelf,shore,unknown);
+      if(shelf) registerShelf(canvas,shelf,shore,unknown,forest);
       const grid={columns:321,rows:193,heights:Array.from({length:321*193},(_,i)=>heightAt((i%321)*chartWidth/320,Math.floor(i/321)*chartDepth/192))};
       return {canvas,grid,water,cityCoast:()=>undefined,hillside:(left,top,step)=>(i,j)=>heightAt(left+i*step,top+j*step)};
     },

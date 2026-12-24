@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { chartGrain,cutBlock } from '../../assets/shaders/chart-grain.ts';
 import { seaContours } from '../../assets/shaders/sea-contours.ts';
 
 // Only the ocean and its inlets enter this mask. The sheet's lakes and
@@ -49,6 +50,7 @@ export function shelfField(mask:Uint8ClampedArray,w:number,h:number,ratio:number
 }
 
 const fields=new WeakMap<HTMLCanvasElement,Uint8Array>();
+const blocks=new WeakMap<THREE.Texture,THREE.DataTexture>();
 const leases=new WeakMap<THREE.Texture,THREE.DataTexture>();
 
 // A smoothed coverage field preserves the subpixel position of the inked
@@ -66,14 +68,15 @@ export function shorelineCoverage(mask:Uint8ClampedArray,width:number,height:num
   return result;
 }
 
-export function registerShelf(canvas:HTMLCanvasElement,field:Uint8Array,shore?:Uint8Array,unknown?:Uint8Array){
+export function registerShelf(canvas:HTMLCanvasElement,field:Uint8Array,shore?:Uint8Array,unknown?:Uint8Array,forest?:Uint8Array){
   if(!shore){fields.set(canvas,field);return;}
-  if(shore.length!==field.length || (unknown && unknown.length!==field.length))throw Error('Incompatible shelf channels');
-  const stride=unknown?4:2;
+  if((forest && forest.length!==field.length) || shore.length!==field.length || (unknown && unknown.length!==field.length))throw Error('Incompatible shelf channels');
+  const stride=unknown||forest?4:2;
   const channels=new Uint8Array(stride*field.length);
   for(let i=0;i<field.length;i++){
     channels[stride*i]=field[i];
     channels[stride*i+1]=shore[i];
+    if(forest) channels[stride*i+3]=forest[i];
     if(unknown) channels[stride*i+2]=unknown[i];
   }
   fields.set(canvas,channels);
@@ -81,7 +84,7 @@ export function registerShelf(canvas:HTMLCanvasElement,field:Uint8Array,shore?:U
 
 // The full sheet and nearby apron use one distance texture per world. An
 // evicted detail tile cannot dispose the sheet that the overview still uses.
-export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.Texture) {
+export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.Texture,local=false) {
   const image=chart.image as HTMLCanvasElement;
   const field=fields.get(image);
   if(!field)return material;
@@ -96,7 +99,18 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
     map.generateMipmaps=true;
     map.needsUpdate=true;
     leases.set(chart,map);
+    if(stride===4){
+      const block=new THREE.DataTexture(cutBlock(),512,512);
+      block.wrapS=block.wrapT=THREE.RepeatWrapping;
+      block.minFilter=THREE.LinearMipmapLinearFilter;
+      block.magFilter=THREE.LinearFilter;
+      block.generateMipmaps=true;
+      block.needsUpdate=true;
+      blocks.set(chart,block);
+    }
     const dispose=()=>{
+      blocks.get(chart)?.dispose();
+      blocks.delete(chart);
       map!.dispose();
       leases.delete(chart);
       chart.removeEventListener('dispose',dispose);
@@ -106,7 +120,7 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
   const compile=material.onBeforeCompile, key=material.customProgramCacheKey();
   const ratio={value:1};
   material.onBeforeRender=renderer=>{ratio.value=renderer.getPixelRatio();};
-  material.customProgramCacheKey=()=>key+'/shelf-'+stride;
+  material.customProgramCacheKey=()=>key+'/shelf-'+stride+'-'+local;
   material.onBeforeCompile=(shader,renderer)=>{
     compile.call(material,shader,renderer);
     shader.uniforms.coastField={value:map};
@@ -114,6 +128,13 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
     if(stride>1){
       shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',
         '#include <map_fragment>\n diffuseColor.rgb=refineShore(diffuseColor.rgb, vMapUv, map);');
+    }
+    const block=blocks.get(chart);
+    if(block){
+      shader.uniforms.blockPrint={value:block};
+      const weight=local?'detailBlend * paperCoverage':'0.';
+      shader.fragmentShader=chartGrain+shader.fragmentShader.replace('#include <color_fragment>',
+        'diffuseColor.rgb=inkWash(diffuseColor.rgb,vMapUv,'+weight+');\n#include <color_fragment>');
     }
     shader.fragmentShader=seaContours+shader.fragmentShader.replace('#include <color_fragment>',
       'diffuseColor.rgb = engraveCoast(diffuseColor.rgb, vMapUv);\n#include <color_fragment>');

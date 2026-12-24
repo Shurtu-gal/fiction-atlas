@@ -1,3 +1,4 @@
+import { waterSegmentDistanceSq, type WaterGeometry } from './water.ts';
 import type { CoverField } from './cover.ts';
 import * as THREE from 'three';
 import { chartDepth, chartWidth } from '../camera/frame.ts';
@@ -17,7 +18,30 @@ export function paperNoise(x:number,z:number) {
   return lerp(lerp(fleck(i,j),fleck(i+1,j),u),lerp(fleck(i,j+1),fleck(i+1,j+1),u),v)-.5;
 }
 
-export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:string; sea:string; mountain:string},relief:Elevation,cover?:CoverField) {
+// A tint at the banks gives small rivers a setting before the detailed bed
+// is visible. Take the strongest wash at a confluence, never stack strokes.
+export function valleyWash(lines:readonly WaterGeometry[],columns:number,rows:number){
+  const field=new Float32Array(columns*rows);
+  for(const g of lines){
+    if(g.type!=='line')continue;
+    const reach=4+Math.min(4,g.width*2.7);
+    for(let i=1;i<g.points.length;i++){
+      const a=g.points[i-1],b=g.points[i];
+      const right=Math.min(columns-1,Math.max(a[0],b[0])+reach);
+      const bottom=Math.min(rows-1,Math.max(a[1],b[1])+reach);
+      for(let z=Math.max(0,Math.ceil(Math.min(a[1],b[1])-reach));z<=bottom;z++){
+        for(let x=Math.max(0,Math.ceil(Math.min(a[0],b[0])-reach));x<=right;x++){
+          const k=x+z*columns;
+          const t=Math.sqrt(waterSegmentDistanceSq(x,z,a,b))/reach;
+          if(t<1)field[k]=Math.max(field[k],(1-t)*(1-t));
+        }
+      }
+    }
+  }
+  return field;
+}
+
+export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:string; sea:string; mountain:string},relief:Elevation,cover?:CoverField,water:readonly WaterGeometry[]=[]) {
   const step = 1, columns = chartWidth/step+1, rows = chartDepth/step+1;
   const elevations = new Float32Array(columns*rows);
   for (let j=0; j<rows; j++) for (let i=0; i<columns; i++) {
@@ -37,8 +61,10 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
   const contrastSq = contrast.reduce((sum,c)=>sum+c*c,0);
   const lit = new Float32Array(elevations.length), exposed = new Float32Array(elevations.length);
   const wash = new Float32Array(elevations.length);
+  const canopy=new Float32Array(wash.length);
+  const floodplain=valleyWash(water,columns,rows);
   const pigments=cover ? [0,1,2].map(()=>new Float32Array(wash.length)) : undefined;
-  const inks = {forest:[-95,-60,-39],desert:[47,1,-24],steppe:[10,-8,-21],tundra:[34,33,56],marsh:[-46,-24,-4]};
+  const inks = {forest:[-104,-69,-41],desert:[47,1,-24],steppe:[10,-8,-21],tundra:[34,33,56],marsh:[-46,-24,-4]};
   for (let j=0; j<rows; j++) for (let i=0; i<columns; i++) {
     const k = j*columns+i, x = i*step, z = j*step, h = elevations[k];
     const dx = (elevations[k+Number(i<columns-1)]-elevations[k-Number(i>0)])/(2*step);
@@ -50,18 +76,26 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
     if(cover && pigments){
       const {kind,weight}=cover(x+paperNoise(x*.055,z*.055)*15,z+paperNoise(x*.08,z*.08)*11);
       if(kind){
+        if(kind==='forest')canopy[k]=smoothstep(weight,.15,.77)*(1-.66*hill);
         const flecks=kind==='forest'?paperNoise(x*.24,z*.24)*.52:kind==='desert'?Math.sin(.89*z+.32*x+14*paperNoise(x*.037,z*.037))*.072:0;
         const blend=smoothstep(weight,.05,.95)*(1+flecks-.4*hill);
         for(let c=0;c<3;c++)pigments[c][k]=inks[kind][c]*blend;
       }
     }
+    // Break the broad hillside into small planes. The shadow on the
+    // lee face uses the same light direction as the surrounding wash.
+    if(hill>.03){
+      const lee=Math.max(0,elevations[Math.max(0,j-3)*columns+Math.max(0,i-4)]-h-1.6);
+      lit[k]-=Math.min(.55,lee*.22)*hill;
+    }
     const contour = (h+.1*paperNoise(x*.105,z*.105))/1.85;
     const stroke = 1-smoothstep(Math.abs(contour-Math.round(contour)),.008,.044+slope*.1);
-    wash[k] = paperNoise(x*.013,z*.013)*17 + paperNoise(x*.048,z*.048)*9
+    wash[k] = paperNoise(x*.013,z*.013)*26 + paperNoise(x*.048,z*.048)*16
       + paperNoise(x*.19,z*.19)*5 - 14*stroke*smoothstep(slope,.09,.4)*hill;
   }
 
   const { width, height } = ctx.canvas;
+  const forest=new Uint8Array(width*height);
   const picture = ctx.getImageData(0,0,width,height);
   const px = picture.data;
   for (let y=0; y<height; y++) {
@@ -73,17 +107,23 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       const p = 4*(y*width+x);
       const dry = contrastSq>0 ? clamp(((px[p]-sea[0])*contrast[0]+(px[p+1]-sea[1])*contrast[1]
         +(px[p+2]-sea[2])*contrast[2])/contrastSq,0,1) : 1;
+      forest[y*width+x]=Math.round(255*dry*at(canopy));
       const grain = (fleck(x,y)+fleck(x>>1,y>>1)*.55-.775)*5.4;
       const light = at(lit), stone = at(exposed), stain = at(wash);
-      const summit = smoothstep(at(elevations),5.4,13);
+      const summit = smoothstep(at(elevations),4.9,12);
+      const pasture=(1-stone)*(1.-Math.min(1,Math.abs(at(pigments?.[0]??canopy))*.018));
+      const bank=at(floodplain)*(1.-stone*.66);
       for (let c=0; c<3; c++) {
         const shadedStone = (rock[c]-land[c])*stone + light*(light>0 ? 68-c*4 : 47+c*4)+summit*(61+17*c);
-        const paper = (shadedStone+stain)*dry + stain*(1-dry)*.31;
+        const greens=c===0?-20:c===1?-6:-9;
+        const river=c===0?-58:c===1?-14:6;
+        const paper = (shadedStone+stain+pasture*greens+bank*river)*dry + stain*(1-dry)*.31;
         px[p+c] += paper + grain + (pigments ? dry*at(pigments[c]) : 0);
       }
     }
   }
   ctx.putImageData(picture,0,0);
+  return forest;
 }
 
 export function bindPaperDetail(material:THREE.MeshStandardMaterial,blend:{value:number}) {
