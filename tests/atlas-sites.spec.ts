@@ -111,9 +111,19 @@ const samples=[
   [1280,'inheritance','inheritance','chapter-3','Belatona'],
   [680,'asoiaf','a-dance-with-dragons','chapter-27','Volantis'],
   [1280,'middle-earth','two-towers','book-3-chapter-6','Edoras'],
+  [680,'asoiaf','a-game-of-thrones','chapter-71','Riverrun'],
+  [1280,'inheritance','eldest','chapter-20','Ceris'],
+  [1280,'middle-earth','return-of-the-king','book-5-chapter-9','Pelargir'],
+  [680,'asoiaf','a-game-of-thrones','chapter-19','Castle Black'],
+  [1280,'asoiaf','a-game-of-thrones','chapter-59','The Twins'],
+  [680,'middle-earth','return-of-the-king','book-6-chapter-9','Grey Havens'],
+  [1280,'inheritance','eragon','chapter-16','Therinsford'],
+  [1280,'asoiaf','a-game-of-thrones','chapter-34','The Eyrie'],
+  [680,'inheritance','eldest','chapter-25','Sílthrim'],
+  [1280,'middle-earth','return-of-the-king','book-5-chapter-1','Dol Amroth'],
 ] as const;
 
-test('the eleven approaches retain their silhouettes without scans or labels',async({page})=>{
+test('the approaches retain their silhouettes without scans or labels',async({page})=>{
   test.setTimeout(100_000);
   const scans:string[]=[];
   page.on('request',request=>{
@@ -121,6 +131,7 @@ test('the eleven approaches retain their silhouettes without scans or labels',as
   });
   await page.emulateMedia({reducedMotion:'reduce'});
   for(const [i,[width,id,book,step,name]] of samples.entries()){
+    if(process.env.ATLAS_NEW_SAMPLES && i<11)continue;
     await page.setViewportSize({width,height:850});
     await page.goto('/?world='+id);
     const search=page.locator('#search');
