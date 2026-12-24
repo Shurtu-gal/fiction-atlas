@@ -1,3 +1,4 @@
+import {plantFootprint} from './ground-cover.ts';
 import {boardwalks} from './boardwalk.ts';
 import * as THREE from 'three';
 import { buildLedge } from './ledge.ts';
@@ -6,6 +7,7 @@ import type { SitePlan } from '../series/site-plan.ts';
 import type { Point } from '../series/atlas-types.ts';
 import { signedDistance } from './geometry.ts';
 import { waterLineDistance } from './water.ts';
+import { appendRoads,finishRoads } from './road-surface.ts';
 
 type Sample=(x:number,z:number)=>number;
 type Design=SitePlan['pieces'][number];
@@ -67,7 +69,7 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
     parts.get(shape)!.push({matrix:pose.matrix.clone(),color:new THREE.Color(tint)});
   }
 
-  // Narrow roads, planted fields and streams follow the actual ground along
+  // Planted fields and streams follow the actual ground along
   // both edges, even on a hillside where a level ribbon would cut through it.
   const positions:number[]=[],dyes:number[]=[],indices:number[]=[];
   function strip(a:Point,b:Point,width:number,color:Dye,lift:number,offset=0){
@@ -160,6 +162,7 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
       return;
     }
     if(kind==='tree'||kind==='pine'){
+      plantFootprint(group,{x,z,w:h*.68,d:h*.57,yaw,shape:'tree'});
       if(!tone || kind==='pine'){
         trees.push({x,y:base,z,height:h,form:kind==='pine'?1:0,shade:random(),bearing:random()*tau});
       }else{
@@ -213,6 +216,7 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
     const stone=fixed ? tone??c.stone : shade(c.stone,.95+random()*.3);
     const roof=fixed ? c.roof : tone??shade(c.roof,.72+random()*.56);
     const shape=circular?'round':'block';
+    plantFootprint(group,{x,z,w:w*1.035,d:d*1.035,yaw,shape});
     part(shape,0,0,-plinth*.5,w*1.035,plinth+.14,d*1.035,shade(stone,.72));
     if(kind==='ruin'){
       for(let k=0;k<10;k++){
@@ -346,13 +350,14 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
 
   const decks=boardwalks(plan.paths,height);
   for(const run of plan.paths)for(let k=1;k<run[1].length;k++){
+    if(run[0]==='road')continue;
     const [kind,path,w,h,tone]=run;
     const a=path[k-1],b=path[k],dx=b[0]-a[0],dz=b[1]-a[1];
     const length=Math.hypot(dx,dz),yaw=-Math.atan2(dz,dx);
     const position=(t:number,side=0):Point=>[a[0]+dx*t-dz*side/length,a[1]+dz*t+dx*side/length];
-    if(kind==='road'||kind==='stream'||kind==='fall'||kind==='dyke'){
+    if(kind==='stream'||kind==='fall'||kind==='dyke'){
       const river=kind==='stream'||kind==='fall';
-      const pigment=tone??(river?'#8ac6cb':kind==='dyke'?'#655943':'#dfbf87');
+      const pigment=tone??(river?'#8ac6cb':'#655943');
       const seam=k*.0007;
       strip(a,b,w*1.08,shade(pigment,.65),.068+seam);
       strip(a,b,w*.89,pigment,.108+seam);
@@ -497,14 +502,20 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
       reserved.push([x,z,radius]);placed++;
     }
   }
+  const roadProfile=appendRoads(plan,height,positions,dyes,indices);
   if(positions.length){
     const ground=new THREE.BufferGeometry();
     ground.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
     ground.setAttribute('color',new THREE.Float32BufferAttribute(dyes,3));
     ground.setIndex(indices);
     ground.computeVertexNormals();
-    const strokes=new THREE.Mesh(ground,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,
-      polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,side:THREE.DoubleSide}));
+    const material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,
+      polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,side:THREE.DoubleSide});
+    if(roadProfile){
+      ground.setAttribute('roadProfile',new THREE.Float32BufferAttribute(roadProfile,3));
+      finishRoads(material);
+    }
+    const strokes=new THREE.Mesh(ground,material);
     strokes.name='Ground paths';
     strokes.receiveShadow=true;
     group.add(strokes);

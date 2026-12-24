@@ -1,3 +1,4 @@
+import {bindGroundCover,groundCover} from './ground-cover.ts';
 import { compileSurvey,type SurveyBounds } from './survey.ts';
 import { bindGroundMaterial, type GroundDetail } from './ground.ts';
 import { landscapeScreenScale } from './ground-view.ts';
@@ -308,6 +309,11 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     if((site || details.children[0]?.name==='Illustrated settlement') && details.children[0] instanceof THREE.Group){
       const model=details.children[0];
       undressed.set(patch,()=>dressInstances(model,redraw));
+      const coverInk=mountain && groundCover(model,mesh);
+      if(coverInk){
+        mesh.setAttribute('groundCover',coverInk);
+        bindGroundCover(material);
+      }
     }
     if(groundMask){
       // Use the height of this site. A fixed atlas-wide altitude can be
