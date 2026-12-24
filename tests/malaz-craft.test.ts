@@ -3,6 +3,7 @@ import test from 'node:test';
 import { Mesh, Raycaster, Vector3 } from 'three';
 import { architectureSurface as surface } from '../assets/architecture/micro-surfaces.ts';
 import { sheetWaterDistance } from '../engine/terrain/water-sheet.ts';
+import { spans, walks } from '../series/malazan/malaz-streets.ts';
 import { panels } from '../series/malazan/maps.ts';
 import { buildCityArt } from '../series/malazan/scene/city-art.ts';
 
@@ -15,6 +16,24 @@ function part(name: string) {
   assert.ok(mesh instanceof Mesh);
   return mesh;
 }
+
+test('Malaz bridge approaches reach both dry banks and the walks have continuous paving',()=>{
+  const surface=part('Lanes and courts');
+  for(const [x,start,end] of spans){
+    for(const z of [start-1.18,end+1.18]){
+      for(const dx of [-.7,0,.7]) assert.ok(coast(x+dx,z)>0);
+    }
+  }
+  for(const walk of walks)for(let i=1;i<walk.length;i++){
+    const [x,z]=walk[i-1],[u,v]=walk[i];
+    for(const t of [.12,.4,.7,.9]){
+      const a=x+(u-x)*t,b=z+(v-z)*t;
+      assert.ok(coast(a,b)>0);
+      const ray=new Raycaster(new Vector3(a,4,b),new Vector3(0,-1,0),0,4);
+      assert.ok(ray.intersectObject(surface,false).length,[a,b].join(','));
+    }
+  }
+});
 
 test('Malaz bridge decks cross both channels and leave openings between the piers', () => {
   const works = part('River crossings, central quays and southern wall');

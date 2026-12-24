@@ -1,3 +1,4 @@
+import { spans } from '../malaz-streets.ts';
 import type { SceneProfile } from '../../../engine/series/scene.ts';
 import { preparePlans } from './city-plans.ts';
 import { malazan } from '../series.ts';
@@ -38,8 +39,8 @@ export const profile: SceneProfile = {
     return (x,z)=>{
       if (panel.id==='darujhistan') return daruRoadHeight(height,x,z);
       if (panel.profile==='approach' && z>61.5 && z<74.2 && Math.abs(x-60)<1.6) return 3.42+(z-62)*.07;
-      if (panel.id==='malaz-city' && ((Math.abs(x-60)<.75 && z>50.7 && z<57.45)
-        || (Math.abs(x-75.9)<.75 && z>35.6 && z<42.65))) return Math.max(height(x,z),1.25);
+      if (panel.id==='malaz-city' && spans.some(([cx,start,end])=>Math.abs(x-cx)<.75 && z>=start && z<=end))
+        return Math.max(height(x,z),1.25);
       return height(x,z);
     };
   },

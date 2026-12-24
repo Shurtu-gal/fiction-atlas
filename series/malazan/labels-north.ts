@@ -1,5 +1,6 @@
 import type { ChartName } from '../../engine/reading/chart-names.ts';
 import { channelGuide } from './water-world.ts';
+import { northWalk, southWalk, rampartWay } from './malaz-streets.ts';
 import { hillSpines } from './hill-relief.ts';
 
 // Label baselines on the physical drawing. Regional fits and printed-only
@@ -17,12 +18,12 @@ export const northNames: readonly ChartName[] = [
   {id:'malaz-lesser-channel',name:'Malaz River (lesser channel)',kind:'river',city:'malaz-city',sheets:['6.3'],
     path:[[57,47.4],[63,46],[69,42.4],[75,39.4],[82,37.5],[87,37]],note:'Key 8 marks the northern branch of the river. Riverwalk (N) follows the cityward bank.'},
   {id:'malaz-north-walk',name:'Riverwalk (N)',kind:'road',city:'malaz-city',sheets:['6.3'],
-    path:[[61.5,49.4],[64.6,48.6],[70.6,44.7],[78.3,40.8],[82,40.3]],
+    path:northWalk,
     note:'Key 6 runs along the city side of the lesser channel, on its southern bank.'},
   {id:'malaz-south-walk',name:'Riverwalk (S)',kind:'road',city:'malaz-city',sheets:['6.3'],
-    path:[[60.8,58.5],[67.5,60.1],[74,60.2],[79,58.65]],note:'Key 7 lies above the inner streets south of the main channel.'},
+    path:southWalk,note:'Key 7 lies above the inner streets south of the main channel.'},
   {id:'malaz-rampart',name:'Rampart Way',kind:'road',city:'malaz-city',sheets:['6.3'],
-    path:[[79,33],[80,30.3],[78.6,28.8],[84.5,26.1],[85,23]],
+    path:rampartWay,
     note:'Key 9 marks the ascent to the northeastern promontory. The bends are schematic.'},
   {id:'malaz-ridge-wall',name:'Ridge Wall',kind:'landmark',city:'malaz-city',sheets:['6.3'],
     path:[[15,72.6],[28,73.2],[50,73.5],[70,72.5],[83.6,70.2]],note:'The southern wall runs along the foot of the ridge, south of the river.'},

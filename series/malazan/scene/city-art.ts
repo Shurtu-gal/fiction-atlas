@@ -5,6 +5,7 @@ import { signedDistance } from '../../../engine/terrain/geometry.ts';
 import { waterLineDistance } from '../../../engine/terrain/water.ts';
 import * as THREE from 'three';
 import type { Point, Terrain } from '../../../engine/series/atlas-types.ts';
+import { spans, walks } from '../malaz-streets.ts';
 import { citySites } from '../city-sites.ts';
 import { sitePlan } from '../../../engine/terrain/site-plan.ts';
 import { buildGateTown } from './gate-towns.ts';
@@ -247,6 +248,7 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
     // current volume has no street overlay. Otherwise houses fill the walk.
     if (id==='unta' && closePlan && probes.some(([x,z])=>
       x>=28 && x<101 && z>Math.min(65, 86-.43*x) - (x>89 ? .9*(x-89) : 0))) return false;
+    if (dense && closePlan && walks.some(path=>probes.some(p=>waterLineDistance(path,...p)<.81))) return false;
     if (dryLand.length && probes.some((point) => !dryLand.some((land) => inside(point, land.shape)))) return false;
     if (interior && footprint.some((point) => !inside(point, interior))) return false;
     if (exclusions.some((item) => (!authored || !hasIllustratedFootprint(id, item)) && overlaps(footprint, item.shape))) return false;
@@ -1274,9 +1276,8 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
         }
       }
     }
-    bridge(60, 50.75, 57.45);
-    bridge(75.9, 35.65, 42.6);
-    bridge(77.1, 50.3, 57.8);
+    for (const [x,start,end] of spans) bridge(x,start,end);
+    for (const walk of walks) groundedRoad(walk,1.33,.095,capstone,p=>ground(p)>0,[0,0]);
 
     const timber = new THREE.Color(0xa17b51);
     const piles = new THREE.Color(0x624e3e);
@@ -1327,7 +1328,7 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
     for(let i=0;i<17;i++) {
       const x=62+(i%6)*.88,z=49.5+Math.floor(i/6)*.8-.24*(i%6);
       const y=height(x,z);
-      if (y<=.055) continue;
+      if (y<=.055 || walks.some(path=>waterLineDistance(path,x,z)<.88)) continue;
       gardens.push({x,y,z,height:1.14+.45*(1+Math.cos(i)),shade:(i*.67)%1,bearing:i*2.37,form:i%4===0?1:0});
     }
     const ridge=[15,27,39,51,63,75,83].map(x=>[x,73.42-.00165*(x-41)**2] as Point);
