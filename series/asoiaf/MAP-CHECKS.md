@@ -6,7 +6,7 @@
 
 The first North plate supplies the barrier and three tower symbols. The label for unmapped territory on the third volume’s `03-Mart_9780553897876_epub_004_r1.jpg` flags a survey edge. Removed the invented coastal stroke and shelf there. Kept known land and used a fading margin. The [Castle Black study](SITE-PLANS.md#castle-black-and-the-wall) corrects the later local form. The [comparison](../../docs/settlement-survey.md) covers return to the earlier symbol, the open yard and the continuation of the Wall past the tile. The earlier table records observations before these changes.
 
-Continue the southern overlap, islands, eastern evidence and change-of-control audit. The open-world setting currently permits neutral geography from other books. Searchable physical names and sheet availability are separate. Reconcile eastern names against earlier prose and map witnesses before declaring their release checked.
+Continue the southern overlap, islands, eastern evidence and change-of-control audit. The open-world setting currently permits neutral geography from other books. Searchable physical names and sheet availability are separate. The [earlier-name audit](NAME-EVIDENCE.md) found 20 earlier prose witnesses among 29 later-sheet names. Reconcile earlier map witnesses and test the remaining release decisions.
 
 ## Printed sheets
 
