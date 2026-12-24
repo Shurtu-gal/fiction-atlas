@@ -12,6 +12,7 @@ import { maiten, fossLocal, tenderAxis } from '../daru-water.ts';
 import { buildDaru, daruRoadMargin, daruScale, daruVegetation, daruWharf, gadrobiRelief } from './daru-art.ts';
 import * as THREE from 'three';
 import type { MapPanel as Panel, Point, ReliefGrid, Terrain } from '../../../engine/series/atlas-types.ts';
+import { dressCity } from '../../../assets/architecture/city-surfaces.ts';
 import { buildCityArt, hasIllustratedFootprint } from './city-art.ts';
 import { apronWeight, sampleElevation } from '../../../engine/terrain/relief-grid.ts';
 import { blackdogBounds, blackdogCanopyAt, lakeOutline, woodlandBeltAt, woodlandStandAt } from './world-art.ts';
@@ -784,7 +785,7 @@ export function buildRegionalTerrain(
   const uv = geometry.getAttribute('uv');
   const detailedPositions = new Float32Array(position.count * 3);
   const pigments = new Float32Array(position.count * 4);
-  const masks = (panel.id === 'darujhistan' || port || panel.id==='capustan') ? new Float32Array(position.count * 4) : undefined;
+  const masks = (panel.geography?.kind === 'city' || panel.id === 'darujhistan' || port) ? new Float32Array(position.count * 4) : undefined;
   const color = new THREE.Color();
 
   for (let i = 0; i < position.count; i++) {
@@ -855,7 +856,7 @@ export function buildRegionalTerrain(
       const edge=THREE.MathUtils.smoothstep(edgeDistance(x,z),.6,9.8)*local;
       const loam=broadGround(x*.23,z*.23);
       const damp=1-THREE.MathUtils.smoothstep(y,.02,.68);
-      const dist=panel.id==='capustan'?Math.hypot((x-60)/22,(z-24)/17):Math.hypot((x-80)/50,(z-46)/31);
+      const dist=panel.id==='capustan'?Math.hypot((x-60)/22,(z-24)/17):port ? Math.hypot((x-80)/50,(z-46)/31) : Math.hypot((x-60)/39,(z-45)/25);
       const open=THREE.MathUtils.smoothstep(dist,.68,1.22);
       color.lerp(grassTint,edge*open*(.28+.36*loam)).lerp(pathTint,edge*(1-open)*.27);
       masks.set([edge,0,.78*(1-open)+open*loam*.53,damp],i*4);
@@ -905,7 +906,7 @@ export function buildRegionalTerrain(
   surface.receiveShadow = true;
   const details = buildStructures(panel, height, redraw);
   if (panel.geography?.kind === 'city' && !panel.relief?.details && panel.id !== 'darujhistan') {
-    details.add(buildCityArt(panel.id, height, panel.terrain,true));
+    details.add(dressCity(buildCityArt(panel.id, height, panel.terrain,true), redraw));
   }
   // The apron overlaps the chart by a narrow band. Its recessed rim prevents
   // a grazing-angle gap or coplanar fragments along the depth boundary.

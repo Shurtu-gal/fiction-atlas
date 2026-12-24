@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { Mesh, Raycaster, Vector3 } from 'three';
+import { architectureSurface as surface } from '../assets/architecture/micro-surfaces.ts';
+import { sheetWaterDistance } from '../engine/terrain/water-sheet.ts';
+import { panels } from '../series/malazan/maps.ts';
+import { buildCityArt } from '../series/malazan/scene/city-art.ts';
+
+const panel = panels.find(({ id }) => id === 'malaz-city')!;
+const coast = sheetWaterDistance(panel);
+const height = (x: number, z: number) => Math.min(z < 25 ? 2.1 : .42, coast(x, z) * .42);
+
+function part(name: string) {
+  const mesh = buildCityArt(panel.id, height, panel.terrain, true).getObjectByName(name);
+  assert.ok(mesh instanceof Mesh);
+  return mesh;
+}
+
+test('Malaz bridge decks cross both channels and leave openings between the piers', () => {
+  const works = part('River crossings, central quays and southern wall');
+  for (const [x, start, end] of [[60, 50.75, 57.45], [75.9, 35.65, 42.6], [77.1, 50.3, 57.8]]) {
+    const firstArch = start + (end - start) / 4;
+    const pier = (start + end) / 2;
+    const across = (z: number) => new Raycaster(new Vector3(x - 2, .31, z), new Vector3(1, 0, 0), .01, 4);
+    const down = new Raycaster(new Vector3(x, 3, firstArch), new Vector3(0, -1, 0), .01, 3);
+    assert.equal(across(firstArch).intersectObject(works, false).length, 0);
+    assert.ok(across(pier).intersectObject(works, false).length > 0);
+    assert.ok(down.intersectObject(works, false)[0].point.y > .9);
+  }
+});
+
+test('the eastern wharf gives its plank decks and bridge paving world-scale coordinates', () => {
+  const { geometry } = part('River crossings, central quays and southern wall');
+  const samples = geometry.getAttribute('architecture');
+  const positions = geometry.getAttribute('position');
+  const normals = geometry.getAttribute('normal');
+  assert.equal(samples.count, positions.count);
+  assert.ok(samples.array.every(Number.isFinite));
+  const finishOnDeck = new Set<number>();
+  const plankGrain: number[] = [];
+  const plankAcross: number[] = [];
+  for (let index = 0; index < samples.count; index++) {
+    if (normals.getY(index) < .9) continue;
+    const finish = samples.getZ(index);
+    finishOnDeck.add(finish);
+    if (finish === surface.timber && positions.getX(index) > 84 && Math.abs(positions.getZ(index) - 46.4) < 1) {
+      plankGrain.push(samples.getX(index));
+      plankAcross.push(samples.getY(index));
+    }
+  }
+  assert.ok(finishOnDeck.has(surface.paving));
+  assert.ok(plankGrain.length > 40);
+  assert.ok(Math.max(...plankGrain) - Math.min(...plankGrain) > 1);
+  assert.ok(Math.max(...plankAcross) - Math.min(...plankAcross) > .25);
+});
+
+test('the hold has a walk-through southern gate with masonry over its opening', () => {
+  const walls = part('Walls and rooflines');
+  const approach = new Vector3(1, 0, 7).normalize();
+  const trace = (y: number) => {
+    const origin = new Vector3(84.925, y, 24.725).addScaledVector(approach, 1);
+    return new Raycaster(origin, approach.clone().negate(), .01, 1.8).intersectObject(walls, false);
+  };
+  assert.equal(trace(2.7).length, 0);
+  const [arch] = trace(3.72);
+  assert.ok(arch?.face);
+  assert.equal(walls.geometry.getAttribute('architecture').getZ(arch.face.a), surface.masonry);
+});
