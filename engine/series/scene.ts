@@ -45,6 +45,8 @@ export interface SceneProfile {
   cityPlans?: ReadonlySet<string>;
   preparePlans?(panels: readonly MapPanel[], volume:string, checkpoint:string):readonly MapPanel[];
   framing: Readonly<Record<string,Framing>>;
+  // Chart units to include on first selection before showing local streets.
+  cityContext?: Point;
   cityFrame?(radius?:number): Framing;
   waterfront?: { city:string; anchor:Point; scale:number; hill:string; relief:Point };
   alternateLabels?: Readonly<Record<string,string>>;

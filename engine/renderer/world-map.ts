@@ -538,6 +538,8 @@ export class WorldMap {
     const kind = panel.geography?.kind;
     const distance = kind === 'continent' || kind === 'sea'
       ? distanceFor(275, 184, this.aspect())
+      : kind==='city' && this.profile.cityContext
+      ? distanceFor(...this.profile.cityContext,this.aspect())
       : Math.max((panel.anchor.radius ?? (panel.profile === 'city' ? 7 : 9)) * 5, this.detailDistance() * 1.2);
     this.flyTo({ ...this.pose, x, y: 0, z, distance }, fromInset ? 0 : 700);
   }
