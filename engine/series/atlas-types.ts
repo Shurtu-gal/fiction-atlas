@@ -143,7 +143,7 @@ export interface Snapshot {
 
 // Only features visible on the source sheet belong here. Narrative changes
 // and chapter-specific architecture live on a released Approach instead.
-export const settlementMarks=['town','castle','village','city','capital','site'] as const;
+export const settlementMarks=['town','castle','village','city','capital','site','tower'] as const;
 export type SettlementMark=typeof settlementMarks[number];
 
 export interface Geography {

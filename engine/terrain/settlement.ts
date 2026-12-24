@@ -81,7 +81,10 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
     lots.push({x,z,r});
     return true;
   };
-  if(fort){
+  if(mark==='tower'){
+    // The printed symbol warrants a landmark. Its defensive plan is unknown.
+    place('tower',local(0,0),6,6,9,degree,true);
+  }else if(fort){
     // Vary the enclosing curtain with the available dry footprint. The
     // approach crosses a real gap between two flanking towers.
     const steep=height(cx,cz)>21;

@@ -405,6 +405,7 @@ function updateCaption() {
     if(panel.geography?.mark && !panel.approach && !panel.town){
       const mark=panel.geography.mark;
       const key=mark==='site'?'The map locates the site. Its layout is unknown.':
+        mark==='tower'?'The tower marks the stronghold. Its layout is schematic.':
         mark==='castle'?'Illustrative castle layout.':mark==='village'?'Illustrative village layout.':
         mark==='town'?'Illustrative town layout.':'Illustrative city layout.';
       mapNote.textContent=panel.geography.note+' '+key;

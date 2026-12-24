@@ -83,18 +83,24 @@ test('unmapped northern polygon closures lose their shorelines without obscuring
 });
 
 test('the printed northern barrier is continuous through the three town approaches',async()=>{
-  const {rampart}=await import('../engine/terrain/plate-lines.ts');
+  const {nearbyRamparts,rampart}=await import('../engine/terrain/plate-lines.ts');
   const strokes=chart.strokes!;
   assert.equal(strokes.length,1);
   assert.match(strokes[0].source,/The North/);
   const water=compileWater(chart.water);
+  assert.equal(nearbyRamparts(strokes,[0,0],.1,120,90).length,0);
   for(const name of ['shadow-tower','castle-black','eastwatch-by-the-sea']){
     const p=chart.source.geography.find(p=>p.id===name)!;
     const scale=p.radius!*.027;
     const origin:[number,number]=[p.at[0]-60*scale,p.at[1]-45*scale];
-    const dry=(x:number,z:number)=>Math.min(x,z,120-x,90-z,
-      -water.shoreDistance(origin[0]+x*scale,origin[1]+z*scale)/scale);
-    const wall=rampart(strokes,origin,scale,dry,()=>2)!;
+    const dry=(x:number,z:number)=>-water.shoreDistance(origin[0]+x*scale,origin[1]+z*scale)/scale;
+    const spans=nearbyRamparts(strokes,origin,scale,120,90);
+    const wall=rampart(spans,origin,scale,dry,()=>2)!;
+    if(name==='castle-black'){
+      wall.geometry.computeBoundingBox();
+      const box=wall.geometry.boundingBox!;
+      assert(box.min.x<0 && box.max.x>120,'A terrain tile must not cut off the ends of the barrier');
+    }
     const v=wall.geometry.getAttribute('position');
     assert(v.count>40);
     for(let i=0;i<v.count;i++)assert(dry(v.getX(i),v.getZ(i))>=-.01,name);
@@ -102,4 +108,22 @@ test('the printed northern barrier is continuous through the three town approach
   const edited=structuredClone(review);
   edited.strokes![0].plate='north-2';
   assert.throws(()=>compileReview(edited),/opening plate/);
+});
+
+test('the northern chart uses simple symbols until the open yard is described',()=>{
+  const positions=['shadow-tower','castle-black','eastwatch-by-the-sea'];
+  for(const id of positions)assert.equal(chart.source.geography.find(p=>p.id===id)?.mark,'tower');
+  const step=(n:number)=>{
+    const file=output.get('checkpoints/asoiaf/a-game-of-thrones/chapter-'+n+'.json') as
+      {reading:import('../engine/reading/reading.ts').Reading};
+    return file.reading.approaches?.find(a=>a.place==='castle-black');
+  };
+  assert.equal(step(18),undefined);
+  const approach=step(19)!;
+  assert.match(approach.source,/¶ 70/);
+  const plan=approach.site!;
+  assert(plan.pieces.some(([k])=>k==='tower'));
+  assert(plan.pieces.some(([k])=>k==='keep'));
+  assert(!plan.paths.some(([k])=>k==='wall'));
+  assert.doesNotMatch(JSON.stringify(chart),/unwalled yard/i);
 });

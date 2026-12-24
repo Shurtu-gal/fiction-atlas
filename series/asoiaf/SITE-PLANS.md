@@ -47,3 +47,9 @@ With the local water and island polygons applied, the building centers and recta
 ## The Eyrie
 
 *Game*, Catelyn VI, chapter 34, `game-of-thrones-38.html`. The opening view over the Vale at ¶18–20 puts the falls on the west shoulder of the mountain, with the castle alongside. The arrival at ¶106–108 confirms the number, colour and proportions of its towers. The scene range groups the overlook, valley ride, ascent and arrival. [A Wiki of Ice and Fire](https://awoiaf.westeros.org/index.php/Eyrie) led back to the passage. Use the printed castle mark before the chapter. The seven towers, water and pale rock become visible together only at completion. Tower footprints, relative elevations, curtain and forested lower slope are schematic. Later interior features are excluded.
+
+## Castle Black and the Wall
+
+On the opening North sheet, the long barrier runs through the three stations between the western approach and the sea. The first close view uses one tower symbol for each stronghold. The symbol makes no claim about its defences. [A Wiki of Ice and Fire](https://awoiaf.westeros.org/index.php/Castle_Black) identified a problem with the generic enclosing wall. The local *Game*, Jon III, chapter 19, `game-of-thrones-23.html`, ¶70–73 supports an open group of stone towers and timber keeps below the ice. Scene 3 groups the exterior after the practice yard and the armory. The vantage point is a recollection, released when read. The layout, paths, proportions, heights and ice shading are illustrative. This evidence applies to Castle Black alone.
+
+Check the profile from the south. The ice should rise above the buildings and continue across both edges of the local mesh. At Eastwatch the eastern end must stop at the sea. A wall cut off at either side of the Castle Black terrain tile was visible in the first test. The mesh now uses adjacent chart heights outside the tile. The local [comparison](../../.review/towns.html) requires a spoiler acknowledgement.
