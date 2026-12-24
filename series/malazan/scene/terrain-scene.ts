@@ -16,6 +16,7 @@ import { dressCity } from '../../../assets/architecture/city-surfaces.ts';
 import { buildCityArt, hasIllustratedFootprint } from './city-art.ts';
 import { apronWeight, sampleElevation } from '../../../engine/terrain/relief-grid.ts';
 import { blackdogBounds, blackdogCanopyAt, lakeOutline, woodlandBeltAt, woodlandStandAt } from './world-art.ts';
+import { coralHeight } from './coral-art.ts';
 import { gateTownHeight } from './gate-towns.ts';
 import { portRise } from './seven-ports.ts';
 import { kharkanasHeight } from './kharkanas-art.ts';
@@ -591,7 +592,7 @@ export function buildOpenTerrain(x: number, z: number, grid: ReliefGrid, texture
 }
 
 function regionalBounds(panel: Panel, origin: Point, scale: number, step: number, lake?: readonly Point[]) {
-  const pad = (panel.id === 'genabaris' ? 68 : panel.schematicTown ? 59 : 26) * scale;
+  const pad = (panel.id === 'genabaris' ? 68 : panel.schematicTown || panel.id==='malaz-city' ? 59 : 26) * scale;
   // Keep the entire lake in one sheet even when looking uphill from the quay.
   const east = lake ? Math.max(...lake.map(([x]) => x)) + 3.8 : -Infinity;
   const west = lake ? Math.min(...lake.map(([x]) => x)) - pad : Infinity;
@@ -641,6 +642,11 @@ export function buildRegionalTerrain(
         const radius = Math.hypot((x - 67) / 106, (z - 45) / 89);
         const arc = Math.sin(.071 * x - .049 * z) * .046 + Math.cos(.14 * z + x * .035) * .027;
         return rim * (1 - THREE.MathUtils.smoothstep(radius + arc, .49, 1.19));
+      }
+      if(panel.id==='malaz-city' && x<11 && z>27 && z<66){
+        // Preserve the upstream river beyond the edge of the city plan.
+        const channel=1-THREE.MathUtils.smoothstep(Math.abs(z-45),6,17);
+        return rim*channel+rim*(1-channel)*(1-THREE.MathUtils.smoothstep(Math.hypot((x-60)/96,(z-45)/81),.61,1.08));
       }
       const radius = Math.hypot((x - 60) / 96, (z - 45) / 81);
       return rim * (1 - THREE.MathUtils.smoothstep(radius, .61, 1.08));
@@ -720,9 +726,9 @@ export function buildRegionalTerrain(
         return THREE.MathUtils.lerp(parent,rise+lift,local);
       }
       if(panel.id==='aren'||panel.id==='saltoan')return THREE.MathUtils.lerp(parent,gateTownHeight(panel.id,x,z,rise),local);
-      if(panel.id==='coral' && panel.plan?.edition==='later' && rise>0){
-        const ridge=Math.exp(-(((z-16+1.5*Math.sin(x*.27))/4)**2+((x-32)/22)**4));
-        return THREE.MathUtils.lerp(parent, rise+ridge*2.2*THREE.MathUtils.smoothstep(rise,0,.6),local);
+      if(panel.id==='coral'){
+        const later=panel.plan?.edition==='later';
+        return THREE.MathUtils.lerp(parent,coralHeight(x,z,rise,later),local);
       }
       return THREE.MathUtils.lerp(parent, rise, local);
     }
@@ -873,8 +879,14 @@ export function buildRegionalTerrain(
       const dist=panel.id==='capustan'?Math.hypot((x-60)/22,(z-24)/17):port ? Math.hypot((x-80)/50,(z-46)/31) : Math.hypot((x-60)/39,(z-45)/25);
       const open=THREE.MathUtils.smoothstep(dist,.68,1.22);
       color.lerp(grassTint,edge*open*(.28+.36*loam)).lerp(pathTint,edge*(1-open)*.27);
+      if(panel.id==='kharkanas'){
+        const pit=Math.hypot((x-105)/8.4,(z-47)/4.9);
+        const shelf=1-THREE.MathUtils.smoothstep(pit,.79,1.06);
+        color.lerp(rock,shelf*(.78+.14*Math.cos(pit*21)));
+        if(pit<.69)color.lerp(upland,.39);
+      }
       if(desertTown)color.lerp(sand,edge*(.54+loam*.32));
-      masks.set([edge,0,desertTown?.86:.78*(1-open)+open*loam*.53,damp],i*4);
+      masks.set([edge,0,desertTown ? .86 : .78*(1-open)+open*loam*.53,damp],i*4);
     }
     if (masks && lake && y > 0) {
       const region = Math.hypot((x-58)/91,(z-47)/54);

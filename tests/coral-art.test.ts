@@ -2,23 +2,24 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Group, Mesh } from 'three';
 import { architectureSurface as surface } from '../assets/architecture/micro-surfaces.ts';
-import { buildCoral } from '../series/malazan/scene/coral-art.ts';
+import { buildCoral, coralHeight } from '../series/malazan/scene/coral-art.ts';
 import { chartWater } from '../series/malazan/water-world.ts';
 import { worldWaterNoise } from '../series/malazan/water-world-controls.ts';
 
 let seed = 460917;
 const water = chartWater(() => ((seed = Math.imul(1664525,seed)+1013904223 | 0) >>> 0) / 4294967296, worldWaterNoise);
 // Match the vector coastline behind the local raster and its near-shore grade.
-function height(x: number, z: number) {
+function baseline(x: number, z: number) {
   const scale = .085;
   const d = -water.shoreDistance(744+(x-76)*scale,250+(z-53)*scale)/scale;
   return d < 0 ? Math.max(-2.8,d*.38) : Math.min(2.8,1.18*(1-Math.exp(-d/3.5))+d*.042);
 }
 
 function plan(later: boolean) {
+  const height = (x: number,z: number) => coralHeight(x,z,baseline(x,z),later);
   const houses: Parameters<Parameters<typeof buildCoral>[1]>[] = [];
   const group = buildCoral(height,(...house) => houses.push(house),later);
-  return { group, houses };
+  return { group, houses, height };
 }
 const early = plan(false);
 const late = plan(true);
@@ -32,15 +33,28 @@ function batch(city: Group, name: string) {
   return { position, normal, architecture };
 }
 
+test('the sheltered cut joins the bay and the earlier high court has a sea-facing cliff', () => {
+  assert.ok(baseline(61,50) > 0);
+  for (const { height } of [early,late]) {
+    for (let z=50; z<=63; z+=.25) assert.ok(height(61+.25*(z-50),z)<0);
+    assert.equal(height(80,65),baseline(80,65));
+    assert.equal(height(130,16),baseline(130,16));
+    assert.ok(height(53,49)>.24 && height(71,54)>.24);
+  }
+  assert.ok(early.height(89.5,50.6)-baseline(89.5,50.6)>4);
+  assert.ok(early.height(89.5,52.0)-early.height(89.5,56.8)>4);
+  assert.ok(early.height(89.5,50.6)>late.height(89.5,50.6)+1);
+});
+
 test('Coral keeps waterfront buildings and western woods in both plans and gates the eastern works', () => {
-  for (const { group,houses } of [early,late]) {
+  for (const { group,houses,height } of [early,late]) {
     assert.ok(group.getObjectByName('Western forest'));
-    assert.ok(houses.length > 70);
+    assert.ok(houses.length > 60);
     assert.ok(houses.every(([lot]) => height(lot.x,lot.z) > .24));
     const { position } = batch(group,'Harbour masonry');
     for (let i=0; i<position.count; i++) {
-      assert.ok(position.getX(i) >= 44 && position.getX(i) < 75);
-      assert.ok(position.getZ(i) > 46 && position.getZ(i) < 61);
+      assert.ok(position.getX(i) >= 44 && position.getX(i) < 76);
+      assert.ok(position.getZ(i) > 45 && position.getZ(i) < 61);
     }
   }
   assert.ok(early.group.getObjectByName('Northern curtain'));
@@ -60,20 +74,23 @@ test('the later east road passes between wall ends and continues along dry groun
   let departure = false, northEdge = false, southEdge = false;
   for (let i=0; i<road.count; i++) {
     const x = road.getX(i), z = road.getZ(i);
-    assert.ok(height(x,z) >= .129);
+    assert.ok(late.height(x,z) >= .129);
     departure ||= x > 124 && z > 39;
     northEdge ||= Math.abs(x-114)<.36 && z>39 && z<39.5;
     southEdge ||= Math.abs(x-114)<.36 && z>40.5 && z<41;
   }
   assert.ok(departure && northEdge && southEdge);
+  let coastReturn = false;
   for (let i=0; i<wall.count; i++) {
     const x = wall.getX(i), z = wall.getZ(i);
+    coastReturn ||= z > 49 && wall.getY(i)-late.height(x,z)>2;
     assert.ok(Math.abs(x-114)>1 || Math.abs(z-40)>.52);
   }
+  assert.ok(coastReturn);
 });
 
 test('the city supplies textured civic surfaces and timber decks above the bay', () => {
-  for (const group of [early.group,late.group]) {
+  for (const { group,height } of [early,late]) {
     const names = ['Coral lanes','Harbour masonry','Harbour timber'];
     const finishes = [[surface.paving],[surface.masonry,surface.paving],[surface.timber]];
     for (const [j,name] of names.entries()) {

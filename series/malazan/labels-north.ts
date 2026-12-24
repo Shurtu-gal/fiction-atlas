@@ -20,7 +20,7 @@ export const northNames: readonly ChartName[] = [
     path:[[61.5,49.4],[64.6,48.6],[70.6,44.7],[78.3,40.8],[82,40.3]],
     note:'Key 6 runs along the city side of the lesser channel, on its southern bank.'},
   {id:'malaz-south-walk',name:'Riverwalk (S)',kind:'road',city:'malaz-city',sheets:['6.3'],
-    path:[[60.8,56.6],[67.5,58],[74,58],[79,56.8]],note:'Key 7 lies above the inner streets south of the main channel.'},
+    path:[[60.8,58.5],[67.5,60.1],[74,60.2],[79,58.65]],note:'Key 7 lies above the inner streets south of the main channel.'},
   {id:'malaz-rampart',name:'Rampart Way',kind:'road',city:'malaz-city',sheets:['6.3'],
     path:[[79,33],[80,30.3],[78.6,28.8],[84.5,26.1],[85,23]],
     note:'Key 9 marks the ascent to the northeastern promontory. The bends are schematic.'},

@@ -54,6 +54,9 @@ test('the Eryn meets the western bay while Coral stays dry', () => {
 
 test('Malaz Riverwalk stays on dry ground below the lesser channel', () => {
   const surface = localWaterNetwork(localWaterRegister.filter(f=>f.frame==='malaz-city'));
+  assert.ok(surface.shoreDistance(-19,44)>0, 'the river continues west past the city');
+  const south = northNames.find(n=>n.id==='malaz-south-walk')!.path;
+  for (let i=0;i<=50;i++) assert.ok(surface.shoreDistance(...along(south,i/50))<0);
   const walk = northNames.find(n=>n.id==='malaz-north-walk')!.path;
   const channel = northNames.find(n=>n.id==='malaz-lesser-channel')!.path;
   for (let i=0;i<=50;i++) {

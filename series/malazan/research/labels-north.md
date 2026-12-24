@@ -69,5 +69,7 @@ See the shared 2.1 register above. This printing additionally points to Perish a
 
 ### 6.3 · Malaz City · `rmap11.jpg`
 
+The main river continues through the western edge of the printed plan. Its tapered continuation outside the city is illustrative. The local test follows both walks on dry ground and checks the lesser channel separately. No off-sheet source or direction of flow is inferred.
+
 - The plan shows Fist Road, farms and pastures, Mock’s Cliff, Mock’s Hold, Mock Barrow, Lightings, Old Upper Estates, Raven Hill Park, Mouse Town Park, Mouse Quarter, Ridge Wall, Ridge, Redcave River, Tiller, Autumn, Old Point Keep, Old Lookout Island, Worm Island, Mud Island, South Harbour and Malaz Bay. The western neighbourhood may read Urners or Turners. The inner harbour, shoals, reef and two broken lines in the southern lowland remain uncertain.
 - The numbered key reads 1 Deadhouse, 2 Hanged Man Inn, 3 Back Street, 4 Obo’s Tower, 5 Agayla’s Shop, 6 Riverwalk (N), 7 Riverwalk (S), 8 Malaz River (lesser channel), 9 Rampart Way. The date, named proprietors and plot landmarks are omitted from the reader index. The streets and parks are indexed to this specific city plan rather than projected onto the small island in the world view.
