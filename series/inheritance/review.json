@@ -5,57 +5,133 @@
   "space": "alagaesia",
   "era": "Undated",
   "calendar": "Unknown",
-  "palette": {
-    "land": "#a4ad81",
-    "sea": "#365967",
-    "mountain": "#797565",
-    "roof": "#674a36"
-  },
+  "palette": {"land": "#b7bc80", "sea": "#214d60", "mountain": "#a27c53", "roof": "#985436"},
   "plates": [
-    {"id": "west", "title": "Alagaësia", "file": "content/resources/image001_3_3.jpg"}
+    {"id": "west", "title": "Alagaësia · West", "file": "content/resources/image001_3_3.jpg"},
+    {"id": "east", "title": "Alagaësia · East", "file": "content/resources/image002_4_4.jpg"},
+    {"id": "print-3-west", "file": "001.jpg", "volume": "brisingr", "repeats": ["west"], "title": "Alagaësia · West"},
+    {"id": "print-3-east", "file": "002.jpg", "volume": "brisingr", "repeats": ["east"], "title": "Alagaësia · East"},
+    {"id": "print-4-both", "file": "images/00007.jpg", "volume": "inheritance", "repeats": ["west", "east"], "title": "Alagaësia"},
+    {"id": "print-4-west", "file": "images/00008.jpg", "volume": "inheritance", "repeats": ["west"], "title": "Alagaësia · West"},
+    {"id": "print-4-east", "file": "images/00009.jpg", "volume": "inheritance", "repeats": ["east"], "title": "Alagaësia · East"}
   ],
   "places": [
-    {"id": "the-spine", "name": "The Spine", "kind": "region", "at": [204, 299], "note": "Mountain range along the western coast.", "plate": "west", "approximate": true},
-    {"id": "hunting-glen", "name": "Hunting glen", "kind": "region", "at": [272, 100], "note": "A forest clearing in the Spine. Its position within the range is schematic.", "plate": "west", "approximate": true,
-      "learned": {"volume": "eragon", "section": "discovery", "paragraph": 16, "scene": 1}},
-    {"id": "anora-ravine", "name": "Anora ravine", "kind": "region", "at": [343, 76], "note": "The Anora runs below a steep ravine above the valley. The approach is schematic.", "plate": "west", "approximate": true,
-      "learned": {"volume": "eragon", "section": "palancar-valley", "paragraph": 12, "scene": 1}},
-    {"id": "igualda-falls", "name": "Igualda Falls", "kind": "region", "at": [390, 83], "note": "The falls mark the north end of Palancar Valley.", "plate": "west", "approximate": true,
-      "learned": {"volume": "eragon", "section": "palancar-valley", "paragraph": 20, "scene": 2}},
-    {"id": "carvahall", "name": "Carvahall", "kind": "city", "at": [414, 102], "note": "Village near the north end of Palancar Valley.", "plate": "west", "approximate": true},
-    {"id": "palancar-valley", "name": "Palancar Valley", "kind": "region", "at": [393, 179], "note": "A settled valley along the Anora River.", "plate": "west", "approximate": true,
-      "learned": {"volume": "eragon", "section": "palancar-valley", "paragraph": 20, "scene": 2}},
-    {"id": "garrows-farm", "name": "Garrow’s farm", "kind": "region", "at": [402, 136], "note": "A farmstead off the southbound road from Carvahall, with fields beside the Anora.", "plate": "west", "approximate": true,
-      "learned": {"volume": "eragon", "section": "palancar-valley", "paragraph": 144, "scene": 2}},
-    {"id": "therinsford", "name": "Therinsford", "kind": "city", "at": [357, 167], "note": "Village downriver from Carvahall.", "plate": "west", "approximate": true},
-    {"id": "utgard", "name": "Utgard", "kind": "region", "at": [448, 190], "note": "A mountain near the bend in the lower valley.", "plate": "west", "approximate": true},
-    {"id": "narda", "name": "Narda", "kind": "city", "at": [33, 276], "note": "Coastal settlement west of the Spine.", "plate": "west", "approximate": true},
-    {"id": "ceunon", "name": "Ceunon", "kind": "city", "at": [686, 38], "note": "Settlement northeast of Carvahall.", "plate": "west", "approximate": true},
-    {"id": "isenstar", "name": "Isenstar", "kind": "lake", "at": [762, 424], "note": "Lake southeast of Palancar Valley.", "plate": "west", "approximate": true}
+    {"id": "the-spine", "name": "The Spine", "kind": "region", "at": [190.35, 159.36], "note": "Mountain range along the western coast.", "plate": "west", "approximate": true},
+    {"id": "hunting-glen", "name": "Hunting glen", "kind": "region", "at": [211.37, 79.68], "note": "A forest clearing in the Spine. Its position within the range is schematic.", "plate": "west", "approximate": true, "learned": {"volume": "eragon", "section": "discovery", "paragraph": 16, "scene": 1}, "radius": 2.5},
+    {"id": "anora-ravine", "name": "Anora ravine", "kind": "region", "at": [230.81, 73.59], "note": "The Anora runs below a steep ravine above the valley. The approach is schematic.", "plate": "west", "approximate": true, "learned": {"volume": "eragon", "section": "palancar-valley", "paragraph": 12, "scene": 1}, "radius": 2.5},
+    {"id": "igualda-falls", "name": "Igualda Falls", "kind": "region", "at": [243.68, 75.37], "note": "The falls mark the north end of Palancar Valley.", "plate": "west", "approximate": true, "learned": {"volume": "eragon", "section": "palancar-valley", "paragraph": 20, "scene": 2}, "radius": 2.5},
+    {"id": "carvahall", "name": "Carvahall", "kind": "city", "at": [250.25, 80.19], "note": "Village near the north end of Palancar Valley.", "plate": "west", "approximate": true},
+    {"id": "palancar-valley", "name": "Palancar Valley", "kind": "region", "at": [244.5, 99.71], "note": "A settled valley along the Anora River.", "plate": "west", "approximate": true, "learned": {"volume": "eragon", "section": "palancar-valley", "paragraph": 20, "scene": 2}, "radius": 2.5},
+    {"id": "garrows-farm", "name": "Garrow’s farm", "kind": "region", "at": [246.96, 88.8], "note": "A farmstead off the southbound road from Carvahall, with fields beside the Anora.", "plate": "west", "approximate": true, "learned": {"volume": "eragon", "section": "palancar-valley", "paragraph": 144, "scene": 2}, "radius": 2.5},
+    {"id": "therinsford", "name": "Therinsford", "kind": "city", "at": [234.64, 96.66], "note": "Village downriver from Carvahall.", "plate": "west", "approximate": true},
+    {"id": "utgard", "name": "Utgard", "kind": "region", "at": [259.56, 102.49], "note": "A mountain near the bend in the lower valley.", "plate": "west", "approximate": true},
+    {"id": "narda", "name": "Narda", "kind": "city", "at": [145.93, 124.3], "note": "Coastal settlement west of the Spine.", "plate": "west", "approximate": true},
+    {"id": "ceunon", "name": "Ceunon", "kind": "city", "at": [323.34, 62.78], "note": "Settlement northeast of Carvahall.", "plate": "west", "approximate": true},
+    {"id": "isenstar", "name": "Isenstar", "kind": "lake", "at": [345.53, 161.82], "note": "Lake southeast of Palancar Valley.", "plate": "west", "approximate": true},
+    {"id": "vroengard", "name": "Vroengard", "kind": "island", "at": [57.37, 70.02], "plate": "west", "approximate": true, "note": "Off the northwest coast, across the sea from the northern Spine."},
+    {"id": "doru-araeba", "name": "Doru Araeba", "kind": "city", "at": [66.49, 51.91], "plate": "west", "approximate": true, "note": "A settlement on Vroengard. The printed symbol is inland."},
+    {"id": "sharktooth", "name": "Sharktooth", "kind": "island", "at": [117.34, 243.86], "plate": "west", "approximate": true, "note": "Small island west of Teirm."},
+    {"id": "beirland", "name": "Beirland", "kind": "island", "at": [103.0, 491.35], "plate": "west", "approximate": true, "note": "Largest of the islands west of Aroughs."},
+    {"id": "eoam", "name": "Eoam", "kind": "island", "at": [87.35, 497.38], "plate": "west", "approximate": true, "note": "Off the western end of Beirland."},
+    {"id": "nia", "name": "Nía", "kind": "island", "at": [131.68, 491.35], "plate": "west", "approximate": true, "note": "Small island east of Beirland."},
+    {"id": "lithgow", "name": "Lithgow", "kind": "city", "at": [374.19, 519.11], "plate": "west", "approximate": true, "note": "On the plain east of Surda, south of Petrovya."},
+    {"id": "parlim", "name": "Parlim", "kind": "island", "at": [121.25, 550.5], "plate": "west", "approximate": true, "note": "Small island southeast of Uden."},
+    {"id": "uden", "name": "Uden", "kind": "island", "at": [89.96, 533.6], "plate": "west", "approximate": true, "note": "Island between Illium and Parlim."},
+    {"id": "illium", "name": "Illium", "kind": "island", "at": [69.1, 529.98], "plate": "west", "approximate": true, "note": "Southwestern island west of Uden."},
+    {"id": "teirm", "name": "Teirm", "kind": "city", "at": [155.15, 220.93], "plate": "west", "approximate": true, "note": "West coast port just north of the Toark estuary."},
+    {"id": "kuasta", "name": "Kuasta", "kind": "city", "at": [144.72, 311.47], "plate": "west", "approximate": true, "note": "West of the Spine, at the inner end of the coastal bay."},
+    {"id": "yazuac", "name": "Yazuac", "kind": "city", "at": [252.93, 134.0], "plate": "west", "approximate": true, "note": "Along the upper Ninor, east of Utgard."},
+    {"id": "daret", "name": "Daret", "kind": "city", "at": [242.5, 155.73], "plate": "west", "approximate": true, "note": "On the western side of the Ninor bend."},
+    {"id": "flam", "name": "Fläm", "kind": "lake", "at": [213.82, 167.81], "plate": "west", "approximate": true, "note": "Small lake on the eastern flank of the Spine."},
+    {"id": "marna", "name": "Marna", "kind": "region", "at": [388.53, 177.46], "plate": "west", "approximate": true, "note": "Isolated height to the east of Isenstar.", "radius": 5},
+    {"id": "gil-ead", "name": "Gil’ead", "kind": "city", "at": [338.98, 185.92], "plate": "west", "approximate": true, "note": "At the southern end of Isenstar."},
+    {"id": "bullridge", "name": "Bullridge", "kind": "city", "at": [383.31, 246.28], "plate": "west", "approximate": true, "note": "On the east bank of the Ramr, near the fork."},
+    {"id": "uru-baen", "name": "Urû’baen", "kind": "city", "at": [340.29, 333.2], "plate": "west", "approximate": true, "note": "Inland east of Dras-Leona, south of the Ramr bends."},
+    {"id": "leona-lake", "name": "Leona Lake", "kind": "lake", "at": [211.21, 341.65], "plate": "west", "approximate": true, "note": "Long narrow basin east of the southern Spine."},
+    {"id": "dras-leona", "name": "Dras-Leona", "kind": "city", "at": [234.68, 342.86], "plate": "west", "approximate": true, "note": "On the eastern shore of Leona Lake, north of Helgrind."},
+    {"id": "helgrind", "name": "Helgrind", "kind": "region", "at": [246.41, 354.93], "plate": "west", "approximate": true, "note": "A steep isolated landmark southeast of Dras-Leona.", "radius": 4},
+    {"id": "belatona", "name": "Belatona", "kind": "city", "at": [213.82, 393.56], "plate": "west", "approximate": true, "note": "Near the southern outlet of Leona Lake."},
+    {"id": "feinster", "name": "Feinster", "kind": "city", "at": [192.96, 451.51], "plate": "west", "approximate": true, "note": "Southwestern port, at the bend in the coast."},
+    {"id": "melian", "name": "Melian", "kind": "city", "at": [268.58, 429.78], "plate": "west", "approximate": true, "note": "On the plain north of the Jiet."},
+    {"id": "furnost", "name": "Furnost", "kind": "city", "at": [361.15, 400.8], "plate": "west", "approximate": true, "note": "North shore of Tüdosten."},
+    {"id": "tudosten", "name": "Tüdosten", "kind": "lake", "at": [376.79, 443.06], "plate": "west", "approximate": true, "note": "Narrow lake above Petrovya."},
+    {"id": "petrovya", "name": "Petrovya", "kind": "city", "at": [402.87, 487.73], "plate": "west", "approximate": true, "note": "Southeast of the lower end of Tüdosten."},
+    {"id": "cithri", "name": "Cithrí", "kind": "city", "at": [303.78, 475.65], "plate": "west", "approximate": true, "note": "West of Tüdosten, north of the Surdan plain."},
+    {"id": "dauth", "name": "Dauth", "kind": "city", "at": [226.86, 508.25], "plate": "west", "approximate": true, "note": "In the west of Surda, inland from Aroughs."},
+    {"id": "aroughs", "name": "Aroughs", "kind": "city", "at": [186.44, 527.57], "plate": "west", "approximate": true, "note": "On the coast west of Dauth, south of Feinster."},
+    {"id": "aberon", "name": "Aberon", "kind": "city", "at": [391.13, 550.5], "plate": "west", "approximate": true, "note": "Inland, south of Lithgow."},
+    {"id": "reavstone", "name": "Reavstone", "kind": "city", "at": [353.32, 579.48], "plate": "west", "approximate": true, "note": "Coastal settlement southwest of Aberon."},
+    {"id": "surda", "name": "Surda", "kind": "region", "at": [322.03, 526.36], "plate": "west", "approximate": true, "note": "Southern lowlands between the coast and Tüdosten.", "radius": 33},
+    {"id": "du-weldenvarden", "name": "Du Weldenvarden", "kind": "region", "at": [667.54, 76.06], "plate": "east", "approximate": true, "note": "The broad belt of forest across the north.", "radius": 64},
+    {"id": "osilon", "name": "Osilon", "kind": "city", "at": [447.2, 67.61], "plate": "west", "approximate": true, "note": "West of Ellesméra in the northern forest."},
+    {"id": "ellesmera", "name": "Ellesméra", "kind": "city", "at": [619.3, 51.91], "plate": "east", "approximate": true, "note": "Within the northern forest, northwest of Kirtan."},
+    {"id": "kirtan", "name": "Kirtan", "kind": "city", "at": [641.46, 121.93], "plate": "east", "approximate": true, "note": "Near the southern edge of the forest."},
+    {"id": "niadindel", "name": "Nädindel", "kind": "city", "at": [791.4, 57.95], "plate": "east", "approximate": true, "note": "North of Sílthrim, west of Röna."},
+    {"id": "silthrim", "name": "Sílthrim", "kind": "city", "at": [827.9, 117.1], "plate": "east", "approximate": true, "note": "On the western shore of Ardwen."},
+    {"id": "ardwen", "name": "Ardwen", "kind": "lake", "at": [848.76, 113.48], "plate": "east", "approximate": true, "note": "Eastern lake with a winding connection to Eldor."},
+    {"id": "rona", "name": "Röna", "kind": "lake", "at": [887.87, 32.6], "plate": "east", "approximate": true, "note": "Northern lake above Ardwen."},
+    {"id": "eldor", "name": "Eldor", "kind": "lake", "at": [962.19, 213.68], "plate": "east", "approximate": true, "note": "Lake immediately east of Ceris."},
+    {"id": "ceris", "name": "Ceris", "kind": "city", "at": [932.2, 242.66], "plate": "east", "approximate": true, "note": "Settlement on the western approach to Eldor."},
+    {"id": "ilia-feon", "name": "Ília Fëon", "kind": "city", "at": [870.93, 253.52], "plate": "east", "approximate": true, "note": "In the southeastern lobe of Du Weldenvarden."},
+    {"id": "hadarac", "name": "Hadarac Desert", "kind": "region", "at": [621.9, 252.31], "plate": "east", "approximate": true, "note": "Between the northern forest and the Beor Mountains.", "radius": 69},
+    {"id": "hedarth", "name": "Hedarth", "kind": "city", "at": [956.98, 334.41], "plate": "east", "approximate": true, "note": "At the river bend east of the upper Az Ragni."},
+    {"id": "beor-mountains", "name": "Beor Mountains", "kind": "region", "at": [771.84, 536.02], "plate": "east", "approximate": true, "note": "High country across the south and southeast.", "radius": 66},
+    {"id": "orthiad", "name": "Orthíad", "kind": "city", "at": [542.37, 517.91], "plate": "east", "approximate": true, "note": "Among the western peaks, west of Dalgon."},
+    {"id": "buragh", "name": "Buragh", "kind": "city", "at": [710.56, 434.61], "plate": "east", "approximate": true, "note": "In the northern foothills of the Beor Mountains."},
+    {"id": "tarnag", "name": "Tarnag", "kind": "city", "at": [799.22, 466.0], "plate": "east", "approximate": true, "note": "In the mountains northwest of Farthen Dûr."},
+    {"id": "farthen-dur", "name": "Farthen Dûr", "kind": "region", "at": [883.96, 508.25], "plate": "east", "approximate": true, "note": "Among the high mountains at the head of the river valley.", "radius": 8},
+    {"id": "dalgon", "name": "Dalgon", "kind": "city", "at": [647.98, 568.61], "plate": "east", "approximate": true, "note": "South of the Beartooth River."},
+    {"id": "galfni", "name": "Galfni", "kind": "city", "at": [917.86, 562.58], "plate": "east", "approximate": true, "note": "In the southeastern Beor Mountains."},
+    {"id": "eldest-garrows-farm", "name": "Garrow’s farm", "kind": "region", "at": [246.96, 88.8], "note": "A farmstead off the southbound road from Carvahall, with fields beside the Anora.", "plate": "west", "approximate": true, "learned": {"volume": "eldest", "section": "chapter-4", "scene": 1, "paragraph": 12, "end": 20}, "radius": 2.5},
+    {"id": "belatona-varden-camp", "name": "Camp southwest of Belatona", "kind": "region", "at": [209.91, 397.18], "plate": "west", "approximate": true, "note": "Southwest of the city. The circle indicates an area outside the walls.", "radius": 3.5, "learned": {"volume": "inheritance", "section": "chapter-3", "scene": 1, "paragraph": 42, "end": 45}},
+    {"id": "woadark", "name": "Woadark Lake", "kind": "lake", "at": [204.69, 258.35], "plate": "west", "approximate": true, "note": "Small mountain lake along the Toark within the Spine."}
   ],
   "water": [
-    {
-      "id": "western-coast", "kind": "coast", "plate": "west",
-      "points": [[271,0],[252,19],[210,33],[219,48],[195,57],[186,81],[157,95],[119,110],[95,105],[62,124],[33,143],[19,167],[33,186],[14,210],[19,238],[5,262],[0,271],[0,376],[14,395],[14,433],[5,462],[19,495],[0,524],[0,600],[1000,600],[1000,0]]
-    },
-    {
-      "id": "anora-river", "kind": "river", "width": 2.5, "plate": "west",
-      "points": [[333,71],[343,76],[362,76],[376,81],[390,83],[405,93],[405,105],[390,119],[381,138],[367,152],[367,171],[390,190],[433,219],[476,238],[510,233],[533,219],[548,205],[562,186],[571,162],[586,133]]
-    },
-    {
-      "id": "isenstar-shore", "kind": "lake", "plate": "west",
-      "points": [[729,348],[748,352],[771,362],[805,357],[829,333],[857,333],[871,352],[900,338],[914,352],[905,376],[881,395],[881,424],[852,452],[829,471],[814,500],[790,510],[767,495],[748,500],[729,490],[700,490],[686,476],[667,481],[662,467],[681,443],[719,438],[724,419],[705,395],[710,367]]
-    }
+    {"id": "western-coast", "kind": "coast", "plate": "west", "points": [[368.97, 0.0], [362.45, 30.18], [353.32, 42.25], [332.46, 53.12], [320.73, 55.53], [312.91, 61.57], [302.48, 74.85], [295.96, 78.47], [294.65, 70.02], [309.0, 55.53], [328.55, 45.88], [299.87, 45.88], [276.4, 50.7], [267.28, 32.6], [282.92, 8.45], [277.71, 0.0], [267.28, 0.0], [208.6, 30.18], [192.96, 37.42], [212.52, 45.88], [196.87, 60.36], [173.4, 67.61], [162.97, 80.89], [147.33, 85.71], [140.81, 96.58], [146.02, 101.41], [138.2, 119.52], [143.42, 129.18], [135.59, 144.87], [136.9, 175.05], [144.72, 182.29], [149.93, 204.02], [142.11, 217.3], [130.38, 208.85], [138.2, 225.75], [147.33, 241.45], [138.2, 257.14], [162.97, 258.35], [176.01, 271.63], [169.49, 295.77], [149.93, 303.02], [143.42, 305.43], [136.9, 311.47], [129.07, 300.6], [122.56, 268.01], [109.52, 282.49], [108.21, 303.02], [93.87, 312.68], [88.66, 329.58], [93.87, 357.34], [113.43, 368.21], [116.04, 382.7], [129.07, 388.73], [140.81, 414.08], [144.72, 440.64], [152.54, 455.13], [160.37, 444.27], [181.23, 447.89], [196.87, 461.17], [189.05, 485.31], [179.92, 493.76], [168.19, 493.76], [162.97, 505.84], [176.01, 531.19], [196.87, 536.02], [209.91, 544.47], [220.34, 542.05], [211.21, 525.15], [209.91, 509.46], [213.82, 494.97], [217.73, 510.66], [232.07, 526.36], [233.38, 536.02], [263.36, 546.88], [285.53, 533.6], [302.48, 538.43], [323.34, 544.47], [337.68, 556.54], [348.11, 573.44], [342.89, 585.51], [362.45, 585.51], [378.1, 571.03], [400.26, 575.86], [423.73, 571.03], [449.8, 577.06], [461.54, 554.12], [483.7, 549.3], [491.53, 558.95], [496.74, 578.27], [528.03, 597.59], [539.77, 600.0], [1000.0, 600.0], [1000.0, 0.0]]},
+    {"id": "anora-river", "kind": "river", "width": 1.15, "plate": "west", "points": [[228.07, 72.33], [230.81, 73.59], [236.01, 73.59], [239.84, 74.86], [243.68, 75.37], [247.78, 77.9], [247.78, 80.95], [243.68, 84.49], [241.21, 89.31], [237.38, 92.86], [237.38, 97.68], [243.68, 102.49], [255.45, 109.85], [267.22, 114.66], [276.53, 113.4], [282.83, 109.85], [286.94, 106.3], [290.77, 101.48], [293.23, 95.4], [297.34, 88.04], [298.57, 80.89], [299.87, 74.85], [301.17, 73.64]], "label": "Anora River"},
+    {"id": "isenstar-shore", "kind": "lake", "plate": "west", "points": [[336.49, 142.55], [341.69, 143.57], [347.99, 146.1], [357.3, 144.83], [363.87, 138.75], [371.54, 138.75], [375.37, 143.57], [383.31, 140.02], [387.14, 143.57], [384.68, 149.65], [378.11, 154.47], [378.11, 161.82], [370.17, 168.92], [363.87, 173.73], [359.77, 181.09], [353.19, 183.62], [346.9, 179.82], [341.69, 181.09], [336.49, 178.55], [328.55, 178.55], [324.72, 175.0], [319.52, 176.27], [318.15, 172.72], [323.35, 166.64], [333.75, 165.37], [335.12, 160.55], [329.92, 154.47], [331.29, 147.37]]},
+    {"id": "vroengard-coast", "kind": "coast", "points": [[49.54, 16.9], [62.58, 24.14], [82.14, 30.18], [97.78, 41.05], [88.66, 49.5], [83.44, 65.19], [95.18, 78.47], [89.96, 89.34], [73.01, 74.85], [66.49, 60.36], [62.58, 82.09], [43.02, 106.24], [46.94, 82.09], [26.08, 86.92], [36.51, 68.81], [49.54, 57.95], [41.72, 50.7], [26.08, 61.57], [32.59, 42.25], [44.33, 38.63]], "plate": "west"},
+    {"id": "sharktooth-coast", "kind": "coast", "points": [[112.13, 230.58], [126.47, 246.28], [110.82, 251.11]], "plate": "west"},
+    {"id": "beirland-coast", "kind": "coast", "points": [[80.83, 474.45], [92.57, 473.24], [108.21, 481.69], [123.86, 484.1], [129.07, 503.42], [112.13, 499.8], [104.3, 514.29], [92.57, 513.08], [97.78, 497.38], [78.23, 484.1]], "plate": "west"},
+    {"id": "eoam-coast", "kind": "coast", "points": [[82.14, 496.18], [96.48, 487.73], [93.87, 502.21], [80.83, 508.25]], "plate": "west"},
+    {"id": "nia-coast", "kind": "coast", "points": [[127.77, 496.18], [134.29, 485.31], [136.9, 496.18]], "plate": "west"},
+    {"id": "illium-coast", "kind": "coast", "points": [[59.97, 538.43], [66.49, 520.32], [74.32, 509.46], [79.53, 528.77], [73.01, 534.81], [66.49, 549.3], [56.06, 550.5]], "plate": "west"},
+    {"id": "uden-coast", "kind": "coast", "points": [[83.44, 529.98], [95.18, 528.77], [99.09, 539.64], [87.35, 542.05]], "plate": "west"},
+    {"id": "parlim-coast", "kind": "coast", "points": [[108.21, 543.26], [123.86, 544.47], [130.38, 551.71], [121.25, 558.95], [105.61, 551.71]], "plate": "west"},
+    {"id": "leona-shore", "kind": "lake", "points": [[183.83, 359.76], [190.35, 329.58], [200.78, 311.47], [220.34, 300.6], [239.9, 287.32], [249.02, 294.57], [235.98, 309.05], [239.9, 325.96], [230.77, 330.78], [224.25, 342.86], [230.77, 346.48], [220.34, 362.17], [219.04, 385.11], [208.6, 387.53], [202.09, 375.45], [192.96, 365.79]], "plate": "west"},
+    {"id": "flam-shore", "kind": "lake", "points": [[204.69, 165.39], [211.21, 162.98], [221.64, 167.81], [216.43, 173.84], [204.69, 170.22]], "plate": "west"},
+    {"id": "tudosten-shore", "kind": "lake", "points": [[340.29, 406.84], [353.32, 403.22], [366.36, 411.67], [372.88, 408.05], [383.31, 418.91], [391.13, 432.19], [398.96, 456.34], [411.99, 479.28], [395.05, 480.48], [385.92, 485.31], [372.88, 466.0], [361.15, 438.23], [362.45, 426.16], [348.11, 416.5]], "plate": "west"},
+    {"id": "ardwen-shore", "kind": "lake", "points": [[833.12, 124.35], [838.33, 102.62], [850.07, 89.34], [864.41, 85.71], [872.23, 95.37], [863.1, 115.9], [860.5, 126.76], [842.24, 131.59]], "plate": "east"},
+    {"id": "rona-shore", "kind": "lake", "points": [[872.23, 43.46], [878.75, 26.56], [906.13, 18.11], [910.04, 27.77], [897.0, 41.05], [878.75, 49.5]], "plate": "east"},
+    {"id": "eldor-shore", "kind": "lake", "points": [[941.33, 231.79], [951.76, 208.85], [972.62, 189.54], [975.23, 170.22], [983.05, 177.46], [976.53, 219.72], [964.8, 229.38], [973.92, 234.21], [971.32, 248.69], [958.28, 251.11], [954.37, 237.83], [943.94, 243.86]], "plate": "east"},
+    {"id": "ninor-river", "kind": "river", "points": [[251.63, 134.0], [246.41, 141.25], [251.63, 149.7], [262.06, 143.66], [286.83, 144.87], [311.6, 148.49], [315.51, 158.15], [332.46, 166.6]], "plate": "west", "width": 1, "label": "Ninor River"},
+    {"id": "ramr-river", "kind": "river", "points": [[349.41, 176.26], [353.32, 197.99], [365.06, 210.06], [384.62, 213.68], [370.27, 229.38], [378.1, 242.66], [382.01, 254.73], [401.56, 269.22], [415.91, 282.49], [415.91, 305.43], [402.87, 309.05], [395.05, 298.19], [400.26, 280.08], [391.13, 271.63], [383.31, 290.95], [361.15, 317.51], [332.46, 318.71], [312.91, 344.06]], "plate": "west", "width": 1.4, "label": "Ramr River"},
+    {"id": "west-fork-river", "kind": "river", "points": [[332.46, 247.48], [348.11, 242.66], [366.36, 246.28], [378.1, 242.66]], "plate": "west", "width": 1},
+    {"id": "toark-river", "kind": "river", "points": [[130.38, 218.51], [153.85, 229.38], [159.06, 245.07], [178.62, 255.94], [204.69, 258.35], [213.82, 260.76], [228.16, 265.59], [242.5, 266.8]], "plate": "west", "width": 1, "label": "Toark River"},
+    {"id": "jiet-river", "kind": "river", "points": [[217.73, 381.49], [221.64, 395.98], [216.43, 406.84], [213.82, 420.12], [230.77, 440.64], [215.12, 459.96], [235.98, 469.62], [250.33, 474.45], [255.54, 467.2], [263.36, 469.62], [259.45, 479.28], [262.06, 486.52], [250.33, 484.1], [239.9, 484.1], [226.86, 493.76], [213.82, 497.38], [213.82, 504.63]], "plate": "west", "width": 1, "label": "Jiet River"},
+    {"id": "gaena-river", "kind": "river", "points": [[851.37, 119.52], [877.44, 131.59], [898.31, 132.8], [910.04, 141.25], [904.82, 159.36], [925.68, 160.56], [930.9, 149.7], [960.89, 156.94], [972.62, 179.88], [971.32, 194.37]], "plate": "east", "width": 1, "label": "Gaena River"},
+    {"id": "az-ragni-river", "kind": "river", "points": [[886.57, 504.63], [889.18, 475.65], [881.36, 446.68], [886.57, 428.57], [880.05, 409.26], [889.18, 388.73], [876.14, 370.62], [880.05, 359.76], [894.39, 358.55], [900.91, 347.69], [898.31, 328.37], [911.34, 333.2], [929.6, 339.24], [951.76, 340.44]], "plate": "east", "width": 1.4, "label": "Az Ragni River"},
+    {"id": "edda-river", "kind": "river", "points": [[953.06, 229.38], [937.42, 247.48], [946.54, 259.56], [963.49, 280.08], [940.03, 281.29], [924.38, 292.15], [920.47, 318.71], [936.11, 330.78], [951.76, 340.44], [966.1, 342.86], [980.44, 351.31], [1000.0, 352.52]], "plate": "east", "width": 1, "label": "Edda River"},
+    {"id": "beartooth-river", "kind": "river", "points": [[627.12, 504.63], [644.07, 502.21], [651.89, 511.87], [666.23, 509.46], [685.79, 516.7], [702.74, 515.49], [714.47, 521.53], [736.64, 519.11], [758.8, 510.66]], "plate": "east", "width": 1, "label": "Beartooth River"},
+    {"id": "woadark-shore", "kind": "lake", "points": [[196.87, 258.35], [204.69, 253.52], [213.82, 258.35], [209.91, 263.18], [200.78, 263.18]], "plate": "west"}
   ],
   "ridges": [
-    {
-      "id": "spine-crest", "width": 25, "height": 8, "plate": "west",
-      "points": [[452,0],[414,24],[376,43],[343,57],[300,71],[252,90],[238,119],[229,157],[210,181],[200,219],[186,252],[176,290],[181,333],[195,381],[205,438],[219,500],[238,552],[257,600]]
-    },
-    {
-      "id": "utgard-relief", "width": 21, "height": 5, "plate": "west",
-      "points": [[519,81],[490,100],[476,119],[457,138],[442,162],[448,190]]
-    }
+    {"id": "spine-crest", "width": 10.25, "height": 8, "plate": "west", "points": [[322.03, 0.0], [294.65, 31.39], [269.88, 48.29], [260.65, 54.33], [250.25, 60.41], [239.84, 65.23], [230.81, 68.78], [219.04, 72.33], [205.89, 77.14], [202.06, 84.49], [199.6, 94.13], [194.39, 100.21], [191.66, 109.85], [187.82, 118.21], [185.08, 127.85], [186.45, 138.75], [190.29, 150.92], [193.02, 165.37], [196.86, 181.09], [202.06, 194.27], [207.26, 206.44], [228.16, 229.38], [228.16, 252.31], [202.09, 264.39], [191.66, 296.98], [173.4, 327.16], [165.58, 356.14], [169.49, 404.43], [155.15, 438.23]]},
+    {"id": "utgard-relief", "width": 8.61, "height": 5, "plate": "west", "points": [[279.0, 74.86], [271.06, 79.68], [267.22, 84.49], [262.02, 89.31], [257.91, 95.4], [259.56, 102.49]]},
+    {"id": "southern-spine", "plate": "west", "height": 6, "width": 8, "points": [[117.34, 271.63], [126.47, 303.02], [149.93, 334.41], [161.67, 351.31]]},
+    {"id": "northern-rim", "plate": "west", "height": 6, "width": 10, "points": [[344.2, 118.31], [375.49, 86.92], [411.99, 97.79], [432.86, 77.26], [495.44, 89.34]]},
+    {"id": "helgrind", "plate": "west", "height": 7, "width": 4, "points": [[241.2, 353.72], [250.33, 358.55], [267.28, 369.42]]},
+    {"id": "southeast-rim", "plate": "west", "height": 6, "width": 6, "points": [[385.92, 406.84], [405.48, 426.16], [414.6, 455.13], [419.82, 470.82]]},
+    {"id": "beor-west", "plate": "east", "height": 10, "width": 15, "points": [[458.93, 522.74], [508.47, 492.56], [537.16, 462.37], [580.18, 433.4], [604.95, 463.58], [607.56, 493.76], [582.79, 511.87]]},
+    {"id": "beor-south", "plate": "east", "height": 11, "width": 18, "points": [[499.35, 564.99], [544.98, 544.47], [580.18, 539.64], [612.78, 520.32], [659.71, 544.47], [700.13, 560.16], [730.12, 567.4], [767.93, 558.95], [810.95, 532.39], [861.8, 546.88], [908.74, 528.77], [954.37, 503.42], [984.35, 511.87]]},
+    {"id": "beor-north", "plate": "east", "height": 11.5, "width": 17, "points": [[657.11, 428.57], [692.31, 414.08], [727.51, 430.99], [764.02, 411.67], [795.31, 424.95], [839.63, 405.63], [865.71, 429.78], [863.1, 470.82], [837.03, 499.8], [803.13, 516.7]]},
+    {"id": "beor-inner", "plate": "east", "height": 9, "width": 13, "points": [[697.52, 462.37], [736.64, 482.9], [762.71, 453.92], [780.96, 490.14], [804.43, 505.84]]},
+    {"id": "beor-east", "plate": "east", "height": 12, "width": 17, "points": [[913.95, 418.91], [933.51, 403.22], [960.89, 438.23], [975.23, 475.65], [941.33, 486.52], [911.34, 511.87]]},
+    {"id": "beor-far", "plate": "east", "height": 10, "width": 12, "points": [[894.39, 575.86], [925.68, 579.48], [960.89, 549.3], [992.18, 536.02]]},
+    {"id": "desert-hills", "plate": "east", "height": 4, "width": 6, "points": [[608.87, 261.97], [632.33, 278.87], [663.62, 295.77]]},
+    {"id": "farthen-shoulders", "plate": "east", "height": 10.5, "width": 8, "points": [[876.14, 482.9], [861.8, 492.56], [867.01, 507.04], [883.96, 514.29], [902.22, 501.01], [898.31, 482.9]]},
+    {"id": "north-spur", "plate": "west", "height": 6.8, "width": 9, "points": [[280.31, 6.04], [294.65, 14.49], [318.12, 22.94], [331.16, 15.69], [335.07, 3.62]]},
+    {"id": "western-flank", "plate": "west", "height": 6.4, "width": 10, "points": [[181.23, 97.79], [174.71, 135.21], [166.88, 173.84], [176.01, 204.02], [199.48, 237.83]]}
   ],
   "volumes": [
     {
@@ -63,54 +139,1665 @@
       "title": "Eragon",
       "epub": "Fiction/The Inheritance Cycle/01 - Eragon - Christopher Paolini.epub",
       "sections": [
-        {"id": "shade-of-fear", "name": "Prologue: Shade of Fear", "file": "content/Eragon_split_4.html"},
-        {"id": "discovery", "name": "Discovery", "file": "content/Eragon_split_5.html"},
-        {"id": "palancar-valley", "name": "Palancar Valley", "file": "content/Eragon_split_6.html"},
-        {"id": "dragon-tales", "name": "Dragon Tales", "file": "content/Eragon_split_7.html", "first": 5},
-        {"id": "fates-gift", "name": "Fate’s Gift", "file": "content/Eragon_split_7.html", "first": 234}
+        {
+          "id": "shade-of-fear",
+          "name": "Prologue: Shade of Fear",
+          "file": "content/Eragon_split_4.html"
+        },
+        {
+          "id": "discovery",
+          "name": "Discovery",
+          "file": "content/Eragon_split_5.html"
+        },
+        {
+          "id": "palancar-valley",
+          "name": "Palancar Valley",
+          "file": "content/Eragon_split_6.html"
+        },
+        {
+          "id": "dragon-tales",
+          "name": "Dragon Tales",
+          "file": "content/Eragon_split_7.html",
+          "first": 5
+        },
+        {
+          "id": "fates-gift",
+          "name": "Fate’s Gift",
+          "file": "content/Eragon_split_7.html",
+          "first": 234
+        },
+        {
+          "id": "chapter-5",
+          "name": "Chapter 5",
+          "file": "content/Eragon_split_8.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-6",
+          "name": "Chapter 6",
+          "file": "content/Eragon_split_9.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-7",
+          "name": "Chapter 7",
+          "file": "content/Eragon_split_10.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-8",
+          "name": "Chapter 8",
+          "file": "content/Eragon_split_11.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-9",
+          "name": "Chapter 9",
+          "file": "content/Eragon_split_12.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-10",
+          "name": "Chapter 10",
+          "file": "content/Eragon_split_14.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-11",
+          "name": "Chapter 11",
+          "file": "content/Eragon_split_15.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-12",
+          "name": "Chapter 12",
+          "file": "content/Eragon_split_16.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-13",
+          "name": "Chapter 13",
+          "file": "content/Eragon_split_17.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-14",
+          "name": "Chapter 14",
+          "file": "content/Eragon_split_17.html",
+          "first": 20
+        },
+        {
+          "id": "chapter-15",
+          "name": "Chapter 15",
+          "file": "content/Eragon_split_18.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-16",
+          "name": "Chapter 16",
+          "file": "content/Eragon_split_19.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-17",
+          "name": "Chapter 17",
+          "file": "content/Eragon_split_20.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-18",
+          "name": "Chapter 18",
+          "file": "content/Eragon_split_21.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-19",
+          "name": "Chapter 19",
+          "file": "content/Eragon_split_22.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-20",
+          "name": "Chapter 20",
+          "file": "content/Eragon_split_22.html",
+          "first": 146
+        },
+        {
+          "id": "chapter-21",
+          "name": "Chapter 21",
+          "file": "content/Eragon_split_23.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-22",
+          "name": "Chapter 22",
+          "file": "content/Eragon_split_23.html",
+          "first": 154
+        },
+        {
+          "id": "chapter-23",
+          "name": "Chapter 23",
+          "file": "content/Eragon_split_23.html",
+          "first": 292
+        },
+        {
+          "id": "chapter-24",
+          "name": "Chapter 24",
+          "file": "content/Eragon_split_24.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-25",
+          "name": "Chapter 25",
+          "file": "content/Eragon_split_25.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-26",
+          "name": "Chapter 26",
+          "file": "content/Eragon_split_25.html",
+          "first": 408
+        },
+        {
+          "id": "chapter-27",
+          "name": "Chapter 27",
+          "file": "content/Eragon_split_26.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-28",
+          "name": "Chapter 28",
+          "file": "content/Eragon_split_27.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-29",
+          "name": "Chapter 29",
+          "file": "content/Eragon_split_28.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-30",
+          "name": "Chapter 30",
+          "file": "content/Eragon_split_29.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-31",
+          "name": "Chapter 31",
+          "file": "content/Eragon_split_29.html",
+          "first": 96
+        },
+        {
+          "id": "chapter-32",
+          "name": "Chapter 32",
+          "file": "content/Eragon_split_29.html",
+          "first": 210
+        },
+        {
+          "id": "chapter-33",
+          "name": "Chapter 33",
+          "file": "content/Eragon_split_30.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-34",
+          "name": "Chapter 34",
+          "file": "content/Eragon_split_30.html",
+          "first": 102
+        },
+        {
+          "id": "chapter-35",
+          "name": "Chapter 35",
+          "file": "content/Eragon_split_30.html",
+          "first": 244
+        },
+        {
+          "id": "chapter-36",
+          "name": "Chapter 36",
+          "file": "content/Eragon_split_31.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-37",
+          "name": "Chapter 37",
+          "file": "content/Eragon_split_32.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-38",
+          "name": "Chapter 38",
+          "file": "content/Eragon_split_34.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-39",
+          "name": "Chapter 39",
+          "file": "content/Eragon_split_34.html",
+          "first": 130
+        },
+        {
+          "id": "chapter-40",
+          "name": "Chapter 40",
+          "file": "content/Eragon_split_34.html",
+          "first": 274
+        },
+        {
+          "id": "chapter-41",
+          "name": "Chapter 41",
+          "file": "content/Eragon_split_35.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-42",
+          "name": "Chapter 42",
+          "file": "content/Eragon_split_35.html",
+          "first": 170
+        },
+        {
+          "id": "chapter-43",
+          "name": "Chapter 43",
+          "file": "content/Eragon_split_36.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-44",
+          "name": "Chapter 44",
+          "file": "content/Eragon_split_37.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-45",
+          "name": "Chapter 45",
+          "file": "content/Eragon_split_38.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-46",
+          "name": "Chapter 46",
+          "file": "content/Eragon_split_39.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-47",
+          "name": "Chapter 47",
+          "file": "content/Eragon_split_40.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-48",
+          "name": "Chapter 48",
+          "file": "content/Eragon_split_40.html",
+          "first": 110
+        },
+        {
+          "id": "chapter-49",
+          "name": "Chapter 49",
+          "file": "content/Eragon_split_40.html",
+          "first": 382
+        },
+        {
+          "id": "chapter-50",
+          "name": "Chapter 50",
+          "file": "content/Eragon_split_41.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-51",
+          "name": "Chapter 51",
+          "file": "content/Eragon_split_41.html",
+          "first": 252
+        },
+        {
+          "id": "chapter-52",
+          "name": "Chapter 52",
+          "file": "content/Eragon_split_42.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-53",
+          "name": "Chapter 53",
+          "file": "content/Eragon_split_43.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-54",
+          "name": "Chapter 54",
+          "file": "content/Eragon_split_43.html",
+          "first": 222
+        },
+        {
+          "id": "chapter-55",
+          "name": "Chapter 55",
+          "file": "content/Eragon_split_43.html",
+          "first": 314
+        },
+        {
+          "id": "chapter-56",
+          "name": "Chapter 56",
+          "file": "content/Eragon_split_43.html",
+          "first": 552
+        },
+        {
+          "id": "chapter-57",
+          "name": "Chapter 57",
+          "file": "content/Eragon_split_43.html",
+          "first": 784
+        },
+        {
+          "id": "chapter-58",
+          "name": "Chapter 58",
+          "file": "content/Eragon_split_43.html",
+          "first": 970
+        },
+        {
+          "id": "chapter-59",
+          "name": "Chapter 59",
+          "file": "content/Eragon_split_44.html",
+          "first": 5
+        }
+      ]
+    },
+    {
+      "id": "eldest",
+      "title": "Eldest",
+      "epub": "Fiction/The Inheritance Cycle/02 - Eldest - Christopher Paolini.epub",
+      "sections": [
+        {
+          "id": "chapter-1",
+          "name": "Chapter 1",
+          "file": "content/Eldest_split_4.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-2",
+          "name": "Chapter 2",
+          "file": "content/Eldest_split_5.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-3",
+          "name": "Chapter 3",
+          "file": "content/Eldest_split_6.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-4",
+          "name": "Chapter 4",
+          "file": "content/Eldest_split_7.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-5",
+          "name": "Chapter 5",
+          "file": "content/Eldest_split_8.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-6",
+          "name": "Chapter 6",
+          "file": "content/Eldest_split_8.html",
+          "first": 341
+        },
+        {
+          "id": "chapter-7",
+          "name": "Chapter 7",
+          "file": "content/Eldest_split_9.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-8",
+          "name": "Chapter 8",
+          "file": "content/Eldest_split_10.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-9",
+          "name": "Chapter 9",
+          "file": "content/Eldest_split_12.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-10",
+          "name": "Chapter 10",
+          "file": "content/Eldest_split_12.html",
+          "first": 482
+        },
+        {
+          "id": "chapter-11",
+          "name": "Chapter 11",
+          "file": "content/Eldest_split_13.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-12",
+          "name": "Chapter 12",
+          "file": "content/Eldest_split_14.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-13",
+          "name": "Chapter 13",
+          "file": "content/Eldest_split_14.html",
+          "first": 242
+        },
+        {
+          "id": "chapter-14",
+          "name": "Chapter 14",
+          "file": "content/Eldest_split_15.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-15",
+          "name": "Chapter 15",
+          "file": "content/Eldest_split_16.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-16",
+          "name": "Chapter 16",
+          "file": "content/Eldest_split_17.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-17",
+          "name": "Chapter 17",
+          "file": "content/Eldest_split_19.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-18",
+          "name": "Chapter 18",
+          "file": "content/Eldest_split_20.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-19",
+          "name": "Chapter 19",
+          "file": "content/Eldest_split_21.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-20",
+          "name": "Chapter 20",
+          "file": "content/Eldest_split_22.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-21",
+          "name": "Chapter 21",
+          "file": "content/Eldest_split_25.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-22",
+          "name": "Chapter 22",
+          "file": "content/Eldest_split_26.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-23",
+          "name": "Chapter 23",
+          "file": "content/Eldest_split_26.html",
+          "first": 280
+        },
+        {
+          "id": "chapter-24",
+          "name": "Chapter 24",
+          "file": "content/Eldest_split_27.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-25",
+          "name": "Chapter 25",
+          "file": "content/Eldest_split_28.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-26",
+          "name": "Chapter 26",
+          "file": "content/Eldest_split_29.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-27",
+          "name": "Chapter 27",
+          "file": "content/Eldest_split_29.html",
+          "first": 178
+        },
+        {
+          "id": "chapter-28",
+          "name": "Chapter 28",
+          "file": "content/Eldest_split_30.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-29",
+          "name": "Chapter 29",
+          "file": "content/Eldest_split_31.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-30",
+          "name": "Chapter 30",
+          "file": "content/Eldest_split_32.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-31",
+          "name": "Chapter 31",
+          "file": "content/Eldest_split_33.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-32",
+          "name": "Chapter 32",
+          "file": "content/Eldest_split_33.html",
+          "first": 222
+        },
+        {
+          "id": "chapter-33",
+          "name": "Chapter 33",
+          "file": "content/Eldest_split_34.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-34",
+          "name": "Chapter 34",
+          "file": "content/Eldest_split_35.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-35",
+          "name": "Chapter 35",
+          "file": "content/Eldest_split_36.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-36",
+          "name": "Chapter 36",
+          "file": "content/Eldest_split_37.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-37",
+          "name": "Chapter 37",
+          "file": "content/Eldest_split_38.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-38",
+          "name": "Chapter 38",
+          "file": "content/Eldest_split_39.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-39",
+          "name": "Chapter 39",
+          "file": "content/Eldest_split_39.html",
+          "first": 158
+        },
+        {
+          "id": "chapter-40",
+          "name": "Chapter 40",
+          "file": "content/Eldest_split_40.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-41",
+          "name": "Chapter 41",
+          "file": "content/Eldest_split_41.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-42",
+          "name": "Chapter 42",
+          "file": "content/Eldest_split_42.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-43",
+          "name": "Chapter 43",
+          "file": "content/Eldest_split_43.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-44",
+          "name": "Chapter 44",
+          "file": "content/Eldest_split_44.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-45",
+          "name": "Chapter 45",
+          "file": "content/Eldest_split_45.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-46",
+          "name": "Chapter 46",
+          "file": "content/Eldest_split_46.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-47",
+          "name": "Chapter 47",
+          "file": "content/Eldest_split_47.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-48",
+          "name": "Chapter 48",
+          "file": "content/Eldest_split_48.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-49",
+          "name": "Chapter 49",
+          "file": "content/Eldest_split_49.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-50",
+          "name": "Chapter 50",
+          "file": "content/Eldest_split_50.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-51",
+          "name": "Chapter 51",
+          "file": "content/Eldest_split_51.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-52",
+          "name": "Chapter 52",
+          "file": "content/Eldest_split_52.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-53",
+          "name": "Chapter 53",
+          "file": "content/Eldest_split_53.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-54",
+          "name": "Chapter 54",
+          "file": "content/Eldest_split_54.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-55",
+          "name": "Chapter 55",
+          "file": "content/Eldest_split_54.html",
+          "first": 606
+        },
+        {
+          "id": "chapter-56",
+          "name": "Chapter 56",
+          "file": "content/Eldest_split_55.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-57",
+          "name": "Chapter 57",
+          "file": "content/Eldest_split_56.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-58",
+          "name": "Chapter 58",
+          "file": "content/Eldest_split_57.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-59",
+          "name": "Chapter 59",
+          "file": "content/Eldest_split_58.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-60",
+          "name": "Chapter 60",
+          "file": "content/Eldest_split_59.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-61",
+          "name": "Chapter 61",
+          "file": "content/Eldest_split_59.html",
+          "first": 186
+        },
+        {
+          "id": "chapter-62",
+          "name": "Chapter 62",
+          "file": "content/Eldest_split_60.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-63",
+          "name": "Chapter 63",
+          "file": "content/Eldest_split_61.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-64",
+          "name": "Chapter 64",
+          "file": "content/Eldest_split_62.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-65",
+          "name": "Chapter 65",
+          "file": "content/Eldest_split_63.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-66",
+          "name": "Chapter 66",
+          "file": "content/Eldest_split_63.html",
+          "first": 254
+        },
+        {
+          "id": "chapter-67",
+          "name": "Chapter 67",
+          "file": "content/Eldest_split_64.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-68",
+          "name": "Chapter 68",
+          "file": "content/Eldest_split_65.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-69",
+          "name": "Chapter 69",
+          "file": "content/Eldest_split_66.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-70",
+          "name": "Chapter 70",
+          "file": "content/Eldest_split_67.html",
+          "first": 5
+        },
+        {
+          "id": "chapter-71",
+          "name": "Chapter 71",
+          "file": "content/Eldest_split_68.html",
+          "first": 5
+        }
+      ]
+    },
+    {
+      "id": "brisingr",
+      "title": "Brisingr",
+      "epub": "Fiction/The Inheritance Cycle/03 - Brisingr - Christopher Paolini.epub",
+      "sections": [
+        {
+          "id": "recap",
+          "name": "Recap",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_004.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-1",
+          "name": "Chapter 1",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_005.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-2",
+          "name": "Chapter 2",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_006.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-3",
+          "name": "Chapter 3",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_007.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-4",
+          "name": "Chapter 4",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_008.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-5",
+          "name": "Chapter 5",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_009.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-6",
+          "name": "Chapter 6",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_010.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-7",
+          "name": "Chapter 7",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_011.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-8",
+          "name": "Chapter 8",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_012.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-9",
+          "name": "Chapter 9",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_013.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-10",
+          "name": "Chapter 10",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_014.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-11",
+          "name": "Chapter 11",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_015.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-12",
+          "name": "Chapter 12",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_016.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-13",
+          "name": "Chapter 13",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_017.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-14",
+          "name": "Chapter 14",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_018.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-15",
+          "name": "Chapter 15",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_019.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-16",
+          "name": "Chapter 16",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_020.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-17",
+          "name": "Chapter 17",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_021.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-18",
+          "name": "Chapter 18",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_022.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-19",
+          "name": "Chapter 19",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_023.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-20",
+          "name": "Chapter 20",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_024.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-21",
+          "name": "Chapter 21",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_025.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-22",
+          "name": "Chapter 22",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_026.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-23",
+          "name": "Chapter 23",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_027.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-24",
+          "name": "Chapter 24",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_028.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-25",
+          "name": "Chapter 25",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_029.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-26",
+          "name": "Chapter 26",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_030.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-27",
+          "name": "Chapter 27",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_031.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-28",
+          "name": "Chapter 28",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_032.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-29",
+          "name": "Chapter 29",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_033.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-30",
+          "name": "Chapter 30",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_034.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-31",
+          "name": "Chapter 31",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_035.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-32",
+          "name": "Chapter 32",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_036.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-33",
+          "name": "Chapter 33",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_037.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-34",
+          "name": "Chapter 34",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_038.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-35",
+          "name": "Chapter 35",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_039.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-36",
+          "name": "Chapter 36",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_040.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-37",
+          "name": "Chapter 37",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_041.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-38",
+          "name": "Chapter 38",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_042.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-39",
+          "name": "Chapter 39",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_043.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-40",
+          "name": "Chapter 40",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_044.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-41",
+          "name": "Chapter 41",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_045.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-42",
+          "name": "Chapter 42",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_046.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-43",
+          "name": "Chapter 43",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_047.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-44",
+          "name": "Chapter 44",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_048.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-45",
+          "name": "Chapter 45",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_049.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-46",
+          "name": "Chapter 46",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_050.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-47",
+          "name": "Chapter 47",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_051.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-48",
+          "name": "Chapter 48",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_052.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-49",
+          "name": "Chapter 49",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_053.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-50",
+          "name": "Chapter 50",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_054.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-51",
+          "name": "Chapter 51",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_055.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-52",
+          "name": "Chapter 52",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_056.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-53",
+          "name": "Chapter 53",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_057.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-54",
+          "name": "Chapter 54",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_058.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-55",
+          "name": "Chapter 55",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_059.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-56",
+          "name": "Chapter 56",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_060.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-57",
+          "name": "Chapter 57",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_061.htm",
+          "first": 2
+        },
+        {
+          "id": "chapter-58",
+          "name": "Chapter 58",
+          "file": "Christopher Paolini - [Inheritance 03] - Brisingr_split_062.htm",
+          "first": 2
+        }
+      ]
+    },
+    {
+      "id": "inheritance",
+      "title": "Inheritance",
+      "epub": "Fiction/The Inheritance Cycle/04 - Inheritance - Christopher Paolini.epub",
+      "sections": [
+        {
+          "id": "recap",
+          "name": "Recap",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_007.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-1",
+          "name": "Chapter 1",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_008.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-2",
+          "name": "Chapter 2",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_009.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-3",
+          "name": "Chapter 3",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_010.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-4",
+          "name": "Chapter 4",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_011.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-5",
+          "name": "Chapter 5",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_012.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-6",
+          "name": "Chapter 6",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_013.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-7",
+          "name": "Chapter 7",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_014.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-8",
+          "name": "Chapter 8",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_015.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-9",
+          "name": "Chapter 9",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_016.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-10",
+          "name": "Chapter 10",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_017.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-11",
+          "name": "Chapter 11",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_018.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-12",
+          "name": "Chapter 12",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_019.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-13",
+          "name": "Chapter 13",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_020.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-14",
+          "name": "Chapter 14",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_021.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-15",
+          "name": "Chapter 15",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_022.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-16",
+          "name": "Chapter 16",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_023.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-17",
+          "name": "Chapter 17",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_024.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-18",
+          "name": "Chapter 18",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_025.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-19",
+          "name": "Chapter 19",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_026.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-20",
+          "name": "Chapter 20",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_027.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-21",
+          "name": "Chapter 21",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_028.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-22",
+          "name": "Chapter 22",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_029.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-23",
+          "name": "Chapter 23",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_030.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-24",
+          "name": "Chapter 24",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_031.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-25",
+          "name": "Chapter 25",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_032.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-26",
+          "name": "Chapter 26",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_033.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-27",
+          "name": "Chapter 27",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_034.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-28",
+          "name": "Chapter 28",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_035.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-29",
+          "name": "Chapter 29",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_036.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-30",
+          "name": "Chapter 30",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_037.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-31",
+          "name": "Chapter 31",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_038.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-32",
+          "name": "Chapter 32",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_039.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-33",
+          "name": "Chapter 33",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_040.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-34",
+          "name": "Chapter 34",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_041.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-35",
+          "name": "Chapter 35",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_042.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-36",
+          "name": "Chapter 36",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_043.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-37",
+          "name": "Chapter 37",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_044.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-38",
+          "name": "Chapter 38",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_045.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-39",
+          "name": "Chapter 39",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_046.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-40",
+          "name": "Chapter 40",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_047.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-41",
+          "name": "Chapter 41",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_048.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-42",
+          "name": "Chapter 42",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_049.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-43",
+          "name": "Chapter 43",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_050.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-44",
+          "name": "Chapter 44",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_051.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-45",
+          "name": "Chapter 45",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_052.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-46",
+          "name": "Chapter 46",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_053.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-47",
+          "name": "Chapter 47",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_054.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-48",
+          "name": "Chapter 48",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_055.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-49",
+          "name": "Chapter 49",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_056.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-50",
+          "name": "Chapter 50",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_057.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-51",
+          "name": "Chapter 51",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_058.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-52",
+          "name": "Chapter 52",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_059.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-53",
+          "name": "Chapter 53",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_060.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-54",
+          "name": "Chapter 54",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_061.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-55",
+          "name": "Chapter 55",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_062.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-56",
+          "name": "Chapter 56",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_063.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-57",
+          "name": "Chapter 57",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_064.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-58",
+          "name": "Chapter 58",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_065.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-59",
+          "name": "Chapter 59",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_066.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-60",
+          "name": "Chapter 60",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_067.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-61",
+          "name": "Chapter 61",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_068.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-62",
+          "name": "Chapter 62",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_069.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-63",
+          "name": "Chapter 63",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_070.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-64",
+          "name": "Chapter 64",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_071.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-65",
+          "name": "Chapter 65",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_072.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-66",
+          "name": "Chapter 66",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_073.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-67",
+          "name": "Chapter 67",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_074.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-68",
+          "name": "Chapter 68",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_075.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-69",
+          "name": "Chapter 69",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_076.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-70",
+          "name": "Chapter 70",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_077.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-71",
+          "name": "Chapter 71",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_078.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-72",
+          "name": "Chapter 72",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_079.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-73",
+          "name": "Chapter 73",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_080.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-74",
+          "name": "Chapter 74",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_081.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-75",
+          "name": "Chapter 75",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_082.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-76",
+          "name": "Chapter 76",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_083.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-77",
+          "name": "Chapter 77",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_084.html",
+          "first": 1
+        },
+        {
+          "id": "chapter-78",
+          "name": "Chapter 78",
+          "file": "CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_085.html",
+          "first": 1
+        }
       ]
     }
   ],
   "events": [
-    {
-      "id": "hunting-in-the-spine", "kind": "character", "name": "Eragon tracks a doe", "volume": "eragon", "section": "discovery", "scene": 1, "paragraph": 12, "end": 16,
-      "text": "Eragon follows a limping doe deep into the Spine to find meat for his family.",
-      "time": "Third night of the hunt", "certainty": "stated", "at": "the-spine"
-    },
-    {
-      "id": "blue-stone-in-the-glen", "kind": "place", "name": "A stone in the scorched glen", "volume": "eragon", "section": "discovery", "scene": 1, "paragraph": 24, "end": 26,
-      "text": "After a blast scatters the deer, Eragon finds a polished blue stone amid the scorched grass.",
-      "time": "That night", "certainty": "stated", "at": "hunting-glen"
-    },
-    {
-      "id": "trail-to-the-anora", "kind": "route", "name": "From the glen to the Anora ravine", "volume": "eragon", "section": "palancar-valley", "scene": 1, "paragraph": 6, "end": 14,
-      "text": "Eragon leaves the glen on a rough game trail and camps above the Anora River that evening.",
-      "time": "The day after the discovery", "certainty": "approximate", "stops": ["hunting-glen", "anora-ravine"]
-    },
-    {
-      "id": "descent-to-carvahall", "kind": "route", "name": "Past Igualda Falls to Carvahall", "volume": "eragon", "section": "palancar-valley", "scene": 2, "paragraph": 18, "end": 24,
-      "text": "After another day and a half of travel, Eragon reaches a lookout beside the falls and descends to Carvahall by dusk.",
-      "time": "From shortly after noon to dusk", "certainty": "approximate", "stops": ["anora-ravine", "igualda-falls", "carvahall"]
-    },
-    {
-      "id": "valley-from-the-falls", "kind": "place", "name": "The valley from above", "volume": "eragon", "section": "palancar-valley", "scene": 2, "paragraph": 20,
-      "text": "From the falls, Eragon looks over the valley and sees the Anora winding past fields toward its southern end.",
-      "time": "Shortly after noon", "certainty": "stated", "at": "palancar-valley", "mention": true
-    },
-    {
-      "id": "home-from-carvahall", "kind": "route", "name": "From Carvahall to the farm", "volume": "eragon", "section": "palancar-valley", "scene": 2, "paragraph": 134, "end": 146,
-      "text": "Eragon leaves the village with the meat and turns from the southbound road onto the footpath up to his family’s farm.",
-      "time": "That evening", "certainty": "approximate", "stops": ["carvahall", "garrows-farm"]
-    },
-    {
-      "id": "merlock-examines-the-stone", "kind": "character", "name": "Merlock examines the stone", "volume": "eragon", "section": "dragon-tales", "scene": 2, "paragraph": 84, "end": 88,
-      "text": "Merlock says the stone is hollow and shows Eragon and Garrow how it rings when struck.",
-      "time": "During the traders’ visit", "certainty": "reported", "at": "carvahall"
-    },
-    {
-      "id": "dragon-at-the-farm", "kind": "character", "name": "A dragon hatches", "volume": "eragon", "section": "fates-gift", "scene": 2, "paragraph": 256,
-      "text": "A dragon breaks out of the blue shell in Eragon’s room at the farm.",
-      "time": "Later that night", "certainty": "stated", "at": "garrows-farm"
-    }
+    {"id": "hunting-in-the-spine", "kind": "character", "name": "Eragon tracks a doe", "volume": "eragon", "section": "discovery", "scene": 1, "paragraph": 12, "end": 16, "text": "Eragon follows a limping doe deep into the Spine to find meat for his family.", "time": "Third night of the hunt", "certainty": "stated", "at": "the-spine"},
+    {"id": "blue-stone-in-the-glen", "kind": "place", "name": "A stone in the scorched glen", "volume": "eragon", "section": "discovery", "scene": 1, "paragraph": 24, "end": 26, "text": "After a blast scatters the deer, Eragon finds a polished blue stone amid the scorched grass.", "time": "That night", "certainty": "stated", "at": "hunting-glen"},
+    {"id": "trail-to-the-anora", "kind": "route", "name": "From the glen to the Anora ravine", "volume": "eragon", "section": "palancar-valley", "scene": 1, "paragraph": 6, "end": 14, "text": "Eragon leaves the glen on a rough game trail and camps above the Anora River that evening.", "time": "The day after the discovery", "certainty": "approximate", "stops": ["hunting-glen", "anora-ravine"]},
+    {"id": "descent-to-carvahall", "kind": "route", "name": "Past Igualda Falls to Carvahall", "volume": "eragon", "section": "palancar-valley", "scene": 2, "paragraph": 18, "end": 24, "text": "After another day and a half of travel, Eragon reaches a lookout beside the falls and descends to Carvahall by dusk.", "time": "From shortly after noon to dusk", "certainty": "approximate", "stops": ["anora-ravine", "igualda-falls", "carvahall"]},
+    {"id": "valley-from-the-falls", "kind": "place", "name": "The valley from above", "volume": "eragon", "section": "palancar-valley", "scene": 2, "paragraph": 20, "text": "From the falls, Eragon looks over the valley and sees the Anora winding past fields toward its southern end.", "time": "Shortly after noon", "certainty": "stated", "at": "palancar-valley", "mention": true},
+    {"id": "home-from-carvahall", "kind": "route", "name": "From Carvahall to the farm", "volume": "eragon", "section": "palancar-valley", "scene": 2, "paragraph": 134, "end": 146, "text": "Eragon leaves the village with the meat and turns from the southbound road onto the footpath up to his family’s farm.", "time": "That evening", "certainty": "approximate", "stops": ["carvahall", "garrows-farm"]},
+    {"id": "merlock-examines-the-stone", "kind": "character", "name": "Merlock examines the stone", "volume": "eragon", "section": "dragon-tales", "scene": 2, "paragraph": 84, "end": 88, "text": "Merlock says the stone is hollow and shows Eragon and Garrow how it rings when struck.", "time": "During the traders’ visit", "certainty": "reported", "at": "carvahall"},
+    {"id": "dragon-at-the-farm", "kind": "character", "name": "A dragon hatches", "volume": "eragon", "section": "fates-gift", "scene": 2, "paragraph": 256, "text": "A dragon breaks out of the blue shell in Eragon’s room at the farm.", "time": "Later that night", "certainty": "stated", "at": "garrows-farm"},
+    {"id": "eldest-farthen-dur-battlefield", "kind": "character", "name": "Eragon and Saphira in Farthen Dûr", "volume": "eldest", "section": "chapter-1", "scene": 1, "paragraph": 12, "end": 16, "text": "Eragon and Saphira cross the battlefield in the hollow mountain of Farthen Dûr while people recover the dead.", "time": "Three days after the battle", "certainty": "stated", "at": "farthen-dur"},
+    {"id": "eldest-tronjheim-west-gate", "kind": "character", "name": "Eragon and Saphira at Tronjheim’s west gate", "volume": "eldest", "section": "chapter-1", "scene": 1, "paragraph": 40, "end": 52, "text": "Eragon and Saphira round Tronjheim to join Orik, Arya, and the others waiting by the lantern-lit west gate.", "time": "At night, three days after the battle", "certainty": "stated", "at": "farthen-dur"},
+    {"id": "eldest-roran-farm-visit", "kind": "character", "name": "Roran returns to the farm", "volume": "eldest", "section": "chapter-4", "scene": 1, "paragraph": 12, "end": 20, "text": "Roran climbs the hill to see the remains of his childhood home for the first time since the salvage party left.", "time": "Afternoon, nearly five months after the salvage party", "certainty": "stated", "at": "eldest-garrows-farm"},
+    {"id": "eldest-roran-walk-to-carvahall", "kind": "route", "name": "From the farm north to Carvahall", "volume": "eldest", "section": "chapter-4", "scene": 1, "paragraph": 28, "end": 72, "text": "Roran returns to the road and walks north through Palancar Valley to Carvahall, where Igualda Falls is visible behind the village at sunset.", "time": "That afternoon into evening", "certainty": "approximate", "stops": ["eldest-garrows-farm", "carvahall"]},
+    {"id": "brisingr-helgrind-lookout", "kind": "place", "name": "Helgrind from a sandy rise", "volume": "brisingr", "section": "chapter-1", "scene": 1, "paragraph": 4, "end": 6, "text": "Eragon watches the dark tower of rock from a low, sandy hill where Roran lies beside him.", "time": "At sunset", "certainty": "stated", "at": "helgrind", "mention": true},
+    {"id": "brisingr-leona-lake-sunset", "kind": "place", "name": "Leona Lake at sunset", "volume": "brisingr", "section": "chapter-1", "scene": 1, "paragraph": 5, "text": "The evening sun lights the surface of Leona Lake far to the west of the lookout.", "time": "That evening", "certainty": "stated", "at": "leona-lake", "mention": true},
+    {"id": "brisingr-procession-leaves-helgrind", "kind": "place", "name": "The procession leaves Helgrind", "volume": "brisingr", "section": "chapter-1", "scene": 1, "paragraph": 32, "end": 34, "text": "After the ceremony, the procession leaves Helgrind for Dras-Leona and passes out of sight behind a hill.", "time": "After the evening ceremony", "certainty": "stated", "at": "helgrind", "mention": true},
+    {"id": "inheritance-varden-belatona-breach", "kind": "army", "name": "The Varden at Belatona’s castle breach", "volume": "inheritance", "section": "chapter-1", "scene": 1, "paragraph": 4, "end": 6, "text": "Varden warriors climb the rubble at Belatona’s castle breach as Eragon leaps toward the soldiers in the courtyard.", "time": "Several hours into the battle for Belatona", "certainty": "stated", "at": "belatona"},
+    {"id": "inheritance-belatona-from-keep", "kind": "place", "name": "Belatona from the western tower", "volume": "inheritance", "section": "chapter-3", "scene": 1, "paragraph": 35, "end": 43, "text": "From the keep’s western tower, Eragon and Arya see Belatona stretching west and south, with stone buildings near the castle and timber-and-plaster buildings farther out.", "time": "Later in the battle for Belatona", "certainty": "stated", "at": "belatona"},
+    {"id": "inheritance-varden-camp-beyond-belatona", "kind": "army", "name": "The Varden camp southwest of Belatona", "volume": "inheritance", "section": "chapter-3", "scene": 1, "paragraph": 42, "end": 44, "text": "From the tower, Eragon sees the Varden camp about a mile beyond the city to the southwest, with wounded people lying around the crowded healers’ tents.", "time": "The same look from the tower", "certainty": "stated", "at": "belatona-varden-camp"},
+    {"id": "inheritance-leona-lake-from-belatona", "kind": "place", "name": "Leona Lake beyond Belatona’s docks", "volume": "inheritance", "section": "chapter-3", "scene": 1, "paragraph": 42, "end": 45, "text": "From the castle tower, Leona Lake lies north beyond Belatona’s docks and warehouses.", "time": "The same look from the tower", "certainty": "stated", "at": "leona-lake", "mention": true}
+  ],
+  "cover": [
+    {"id": "forest-north", "kind": "forest", "plate": "east", "points": [[361.15, 106.24], [379.4, 61.57], [378.1, 0.0], [1000.0, 0.0], [1000.0, 88.13], [945.24, 77.26], [928.29, 105.03], [966.1, 136.42], [975.23, 164.19], [941.33, 191.95], [925.68, 214.89], [934.81, 252.31], [912.65, 270.42], [846.15, 281.29], [810.95, 253.52], [859.19, 219.72], [889.18, 210.06], [852.67, 183.5], [825.29, 181.09], [807.04, 154.53], [752.28, 137.63], [709.26, 153.32], [650.59, 132.8], [625.81, 138.83], [582.79, 118.31], [537.16, 115.9], [494.13, 126.76], [434.16, 132.8], [367.67, 138.83]]},
+    {"id": "hadarac", "kind": "desert", "plate": "east", "points": [[488.92, 158.15], [577.57, 146.08], [666.23, 170.22], [722.29, 197.99], [823.99, 224.55], [822.69, 271.63], [885.27, 292.15], [843.55, 371.83], [760.1, 381.49], [675.36, 392.35], [607.56, 415.29], [556.71, 395.98], [482.4, 387.53], [426.34, 330.78], [443.29, 266.8]]},
+    {"id": "surdan-steppe", "kind": "steppe", "plate": "west", "points": [[264.67, 484.1], [331.16, 457.55], [391.13, 499.8], [498.04, 552.92], [444.59, 577.06], [309.0, 556.54], [222.95, 520.32]]}
   ]
 }
