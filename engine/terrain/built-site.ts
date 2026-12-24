@@ -233,6 +233,10 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
       if(kind==='fall'){
         // Let a drop terminate at the local stream, including the landing spray.
         const drop=Math.max(h,height(...a)-height(...b));
+        if(h>1){
+          const [x,z]=position(.78);
+          add('crown',x,Math.max(0,height(...b))+drop*.23,z,w*1.12,drop*1.49,w*1.67,c.stone,yaw);
+        }
         for(let j=0;j<8;j++){
           const [x,z]=position(.94+(random()-.5)*.12,w*(j/8-.43));
           const foot=Math.max(.05,height(x,z));

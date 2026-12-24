@@ -67,3 +67,18 @@ test('narrow brooks stay inked until both banks are resolved by the local grid',
   assert.equal(profile.channelCoverage([60,45],new Vector4(0,0,120,90),1,.135),1);
   assert.equal(profile.channelCoverage([3,2],new Vector4(0,0,6,4.5),1,.135),0);
 });
+
+test('a local river widens from the chart stroke and leaves dry islands intact',async()=>{
+  const {siteChannels}=await import('../engine/terrain/site-relief.ts');
+  const network=compileWater([{
+    id:'headwater',kind:'river',source:'Fixture',release:'permanent',importance:'major',precision:'schematic',
+    geometry:{type:'line',points:[[5,10],[25,10]],width:1.2},
+  }]);
+  const trace=siteChannels(network,[6,6],.1,(x,z)=>x===10?1:Math.abs(z-40)-6,120,90);
+  assert.equal(trace(0,40),1);
+  assert.equal(trace(0,42),0);
+  assert.equal(trace(10,40),0);
+  assert.equal(trace(16,44),1);
+  assert.equal(trace(30,40),0);
+  for(let i=0;i<=23;i++)if(i!==10)assert(trace(i,40)+apronWeight(i,40,120,90)>.93);
+});

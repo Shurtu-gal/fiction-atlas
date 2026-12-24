@@ -69,3 +69,27 @@ export function siteRelief(site:SitePlan,chartBank:Sample,base:number,sea:string
   }
   return {bank,level,ink};
 }
+
+// A chart river may still run above the local water plane at the sheet edge.
+// Continue its centreline on that slope and widen it into the modelled bed.
+// Work from the compiled channels so this cannot invent a new connection.
+export function siteChannels(water:import('./water.ts').WaterNetwork,origin:readonly number[],scale:number,
+    bank:Sample,width:number,depth:number){
+  const channels=water.features.flatMap(({geometry:g,bounds:b,distance})=>{
+    if(g.type!=='line' || b.right+g.width<origin[0] || b.left-g.width>origin[0]+width*scale ||
+        b.bottom+g.width<origin[1] || b.top-g.width>origin[1]+depth*scale)return [];
+    return [{distance,radius:g.width/(2*scale)}];
+  });
+  return (x:number,z:number)=>{
+    const edge=Math.min(x,width-x,z,depth-z);
+    if(!channels.length || edge>23)return 0;
+    const grow=smoothstep(edge,0,18);
+    let ink=0;
+    for(const {radius,distance} of channels){
+      const fromCenter=radius-distance(origin[0]+x*scale,origin[1]+z*scale)/scale;
+      const breadth=THREE.MathUtils.lerp(Math.min(.32,radius),radius,grow);
+      ink=Math.max(ink,1-smoothstep(fromCenter,breadth-.28,breadth+.28));
+    }
+    return ink>0 && bank(x,z)<0 ? ink*(1-smoothstep(edge,18,23)):0;
+  };
+}

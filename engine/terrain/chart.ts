@@ -15,7 +15,7 @@ import { chartWidth,chartDepth,frameFor } from '../camera/frame.ts';
 import { compileWater,type WaterFeature } from './water.ts';
 import { sheetWaterDistance } from './water-sheet.ts';
 import { apronWeight,sampleElevation } from './relief-grid.ts';
-import { siteRelief } from './site-relief.ts';
+import { siteChannels,siteRelief } from './site-relief.ts';
 import { dressInstances } from '../../assets/architecture/instance-surfaces.ts';
 import { buildSite } from './built-site.ts';
 import { buildPrintedTown } from './printed-town.ts';
@@ -105,6 +105,8 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       sampleElevation(grid,(origin[0]+x*scale)/chartWidth,(origin[1]+z*scale)/chartDepth)/scale;
     const relief=site && siteRelief(site,(x,z)=>
       -water.shoreDistance(origin[0]+x*scale,origin[1]+z*scale)/scale,siteLevel,recipe.sea);
+    const channels=relief && siteChannels(water,origin,scale,relief.bank,w,d);
+    const pen=new THREE.Color('#29697c');
     const height=(x:number,z:number)=>{
       if(relief)return THREE.MathUtils.lerp(chartHeight(x,z),relief.level(x,z),apronWeight(x,z,w,d));
       const east=origin[0]+x*scale, south=origin[1]+z*scale;
@@ -179,7 +181,14 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
           .lerp(new THREE.Color('#d8ba88'),1-THREE.MathUtils.smoothstep(shore,0,1.5)).multiplyScalar(1+grain);
         ink.toArray(attributes,i*4);
       }
-      if(relief)relief.ink(x,z,target.getY(i)).toArray(attributes,i*4);
+      if(relief && channels){
+        const strength=channels(x,z);
+        const pigment=relief.ink(x,z,target.getY(i));
+        if(strength>0){
+          pigment.clone().lerp(pen,strength).toArray(attributes,i*4);
+          attributes[i*4+3]=Math.max(attributes[i*4+3],strength);
+        }else pigment.toArray(attributes,i*4);
+      }
       if(groundMask){
         const weight=attributes[i*4+3];
         const wooded=form==='wood'||form==='glade'||form==='loft';
