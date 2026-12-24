@@ -36,4 +36,22 @@ Release the ring and tower with the condition already visible on arrival at III.
 
 Use six nested rises above the lowest enclosure, with a sharply projecting rock spine and the tower above the pale upper masonry. Gaps in the paving mark the tunnel crossings. The final east approach rises into the Citadel. The Anduin's near bank enters the sheet at the east edge near z35 and moves to x114 at mid-sheet and x86 at the south edge, at .135 chart units per local unit. Keep the Pelennor and its sampled wall segments on dry ground. The northeastern causeway road heads toward the Osgiliath anchor at approximately `[134,24]`, beyond the sheet. The terrace heights and widths, abbreviated road grades, gate details, buildings, farm plots and the visible alignment of the Rammas Echor are illustrative. Nasmith's White City study provides a lead for the view across the open fields, and Howe's city study for the height of the skyline. [Ted Nasmith’s *In Haste to the White City*](https://www.tednasmith.com/tolkien/in-haste-to-the-white-city/) · [John Howe’s *Minas Tirith*](https://www.john-howe.com/portfolio/gallery/details.php?image_id=408)
 
-The linked artwork provides composition leads. No artwork or publisher text is part of the recipes. The distances above come from the compiled chart and its water sampler. The [browser comparison](../../docs/settlement-comparison.md) records the framing and shoreline checks. Roof tints and housing between walls are illustrative.
+## Dol Amroth
+
+*Return* V.1, `OEBPS/ReturnoftheKin_chap-1.html`, scene 3 ¶28, places Prince Imrahil in his castle by the sea in Belfalas. It is a description of the fief during the ride to Minas Tirith. The southwest plate (`Art_P538.jpg`) provides the coastal setting. Tolkien Gateway identifies a stronghold on a headland and draws additional information about the port and its tower from other writings. [Tolkien Gateway on Dol Amroth](https://tolkiengateway.net/wiki/Dol_Amroth)
+
+After V.1, show a compact castle silhouette on a rise above the southwest shore. The coastline comes from the regional water sampler. At .135 chart units per local unit it passes near `[15,56]`, southwest of the castle. The rise, outlying groves and compound of turrets around the keep are illustrative. The chapter gives no harbor layout or approach road.
+
+## Pelargir
+
+*Return* V.9, `OEBPS/ReturnoftheKin_chap-9.html`, scene 3 ¶29 and ¶42–46, places Pelargir on the Anduin and describes a broad river, ships at the havens and vessels anchored offshore. The chapter recounts the capture after the fact. Appendix B dates the capture to 13 March, T.A. 3019. The local Gondor plate (`Art_Pxiv.jpg`) shows the Sirith entering the Anduin at Pelargir. [Tolkien Gateway on Pelargir](https://tolkiengateway.net/wiki/Pelargir) · [Tolkien Gateway on the Sirith](https://tolkiengateway.net/wiki/Sirith)
+
+After V.9, show a low wharf with illustrated port buildings beside the confluence. The regional chart supplies the Anduin. The local Sirith approaches from the north and overlaps the sampled Anduin near `[56,69]` at .135 chart units per local unit. The Sirith's detailed bend and width, the landing and the building footprints are illustrative. The geometry depicts the river port without scene dressing from the fleet account.
+
+## Mithlond
+
+*Return* VI.9, `OEBPS/ReturnoftheKin_chap-19.html`, scene 12 ¶97–99, describes a descent from the Tower Hills to gates and a quay in the long firth of Lune. The ship sails down the firth in ¶103. Appendix B dates the arrival and departure to 29 September, T.A. 3021. The northwest plate (`Art_P536.jpg`) shows the Gulf of Lune and the river above it. Tolkien Gateway locates the Havens on both sides at the head of the gulf, drawing on Tolkien’s unfinished index. [Tolkien Gateway on the Grey Havens](https://tolkiengateway.net/wiki/Grey_Havens) · [Tolkien Gateway on the chapter](https://tolkiengateway.net/wiki/The_Grey_Havens_%28chapter%29)
+
+After VI.9, use a short descent to a paired entry and a single quay on the travelers’ side of the firth. The local water widens the chart's Lhûn into the inlet and meets existing chart water at the west edge near z77, at .135 chart units per local unit. The gate piers, flanking buildings, wooded slopes, landing dimensions, local shore and path are illustrative. The other shore supplies the firth’s setting. The record depicts the approach without the departure scene.
+
+The linked artwork provides composition leads. No artwork or publisher text is part of the recipes. The distances above come from the compiled chart and its water sampler. The [browser comparison](../../docs/settlement-comparison.md) records the earlier framing and shoreline checks. Roof tints and housing between walls are illustrative.

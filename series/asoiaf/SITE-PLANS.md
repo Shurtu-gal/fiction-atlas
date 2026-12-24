@@ -2,13 +2,23 @@
 
 **Internal review. Contains site details from books 1–5.** [Site recipes](review.json) · [First-pass brief](FIRST-PASS.md) · [Map checklist](MAP-CHECKS.md)
 
-The four studies use the illustrated approach layer. The numbered EPUBs determine the reading checkpoints. Paragraph numbers count the HTML paragraph elements in each file, beginning at one. The external references cross-check architecture and geography. The local drawings use illustrative footprints, widths, heights, orientations and quantities wherever the sources describe relationships without dimensions. None of the recipes depicts an occupation, military condition or change in control.
+The studies use the illustrated approach layer. The numbered EPUBs determine the reading checkpoints. Paragraph numbers count the HTML paragraph elements in each file, beginning at one. The external references cross-check architecture and geography. The local drawings use illustrative footprints, widths, heights, orientations and quantities wherever the sources describe relationships without dimensions. None of the recipes depicts an occupation, military condition or change in control.
 
 ## Winterfell
 
 Book 1’s *The North* places Winterfell on the north–south road between the Wolfswood and the White Knife. *Catelyn I* (`game-of-thrones-06.html`, ¶1 and ¶5–11) establishes the enclosed grove, dark pool and heart tree. *Bran II* (`game-of-thrones-12.html`, ¶9–16) adds the broken tower, walls, inner yards, uneven ground and elevated connection. Reveal the inner study at `a-game-of-thrones/chapter-8`. The first roadside settlement and inn appear separately at `a-game-of-thrones/chapter-24`, *Bran IV*, `game-of-thrones-28.html`, ¶74. No outside settlement buildings or farm plots appear at the earlier release. [Winterfell and its courts](https://awoiaf.westeros.org/index.php/Winterfell) · [The godswood](https://awoiaf.westeros.org/index.php/Winterfell_godswood)
 
 The nested gray curtains make the compound read from a distance. A pair of gate towers opens toward a small roadside cluster, following the view chosen for Ted Nasmith’s gatehouse and winter village study. A predominantly green interior, iron-red heart tree and dark pool interrupt the stone silhouette. The covered gallery connects the bell tower to the rookery at different storeys (*Bran II*, ¶16). Its compass direction is illustrative. The White Knife remains a regional reference outside the local study. [Ted Nasmith’s Winterfell illustration](https://www.tednasmith.com/george-r-r-martin/winterfell/) · [Great Keep background](https://awoiaf.westeros.org/index.php/Great_Keep_%28Winterfell%29)
+
+## The Twins
+
+Book 1’s *The North* marks both banks of the Green Fork. *Catelyn IX* (`game-of-thrones-63.html`, ¶43–45 and ¶48) gives the crossing its matching squat castles, moats, inner keeps, one broad gray stone arch and the central Water Tower. Reveal the illustrated approach at `a-game-of-thrones/chapter-59`. The towers, gate approaches and moat traces use the same arrangement on each bank. The road continues through the Water Tower. The recipe uses the chart’s northwest-to-southeast Green Fork, broadening the reach near the bridge and tapering it back into the chart. [The Twins](https://awoiaf.westeros.org/index.php/Twins) · [Green Fork](https://awoiaf.westeros.org/index.php/Green_Fork)
+
+## Riverrun
+
+Book 1’s *The South* identifies the Tumblestone upstream of Riverrun and shows the upper Red Fork approaching separately from the south. The Red Fork stroke resumes under the castle label. The regional drawing follows that upstream course, retaining its confluence and downstream stations, and places the approximate castle marker on dry ground inside the wedge. [Red Fork](https://awoiaf.westeros.org/index.php/Red_Fork) · [Tumblestone](https://awoiaf.westeros.org/index.php/Tumblestone)
+
+*Tyrion IX* (`game-of-thrones-73.html`, ¶9) gives the triangular fortifications at the junction and the landward ditch that the sluices can fill. Reveal that outline at `a-game-of-thrones/chapter-69`, with the ditch dry. *Catelyn XI* (`game-of-thrones-75.html`, ¶1–6, ¶12 and ¶18) adds the sandstone walls, Wheel Tower, arched Water Gate, water stair, lower bailey and east-facing three-sided keep. Reveal the more detailed approach at `a-game-of-thrones/chapter-71`. In that view the Wheel Tower stands upstream of the gate along a short inlet from the Tumblestone. The Red Fork continues along the opposite side and takes both flows downstream. [Riverrun](https://awoiaf.westeros.org/index.php/River_Run)
 
 ## Pyke
 

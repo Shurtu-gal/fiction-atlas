@@ -1,4 +1,4 @@
-# Carvahall, Teirm, Belatona, Tarnag and Urû’baen approaches
+# Alagaësia settlement approaches
 
 [Goal 5](../../GOAL-5.md) · [Settlement review](FIRST-PASS.md) · [EPUB editions and plate register](SOURCES.md) · [Approach records](review.json)
 
@@ -36,10 +36,24 @@ The chart pin at `[799.22, 466]` is west of the traced Az Ragni. Compiled chart 
 
 The chart pin at `[340.29, 333.2]` sits south of the Ramr. The compiled Ramr bank is about 14.9 chart units from the center, with dry ground across the entire tile. The foreground road descends from an illustrative southwestern ridge to an illustrative gate in the city wall. The shelf is backed by the northeast spur, with open space beneath its front and the citadel inside that shadow. The dimensions, ring wall trace, streets, shelf profile and placement of individual buildings are illustrative. The two low remnants represent the narrator’s tentative observation.
 
+## Ceris
+
+*Eldest*, “Ceris” (`eldest` / `chapter-20` / scene 1), `content/Eldest_split_22.html`, ¶28, 44–52 and 76–80. Release at chapter completion. A narrow trail follows the Edda where it approaches the forest fringe. The party stops in a meadow between the river and trees, then enters the canopy to reach three small huts around a large oak. The roofed platform in its branches overlooks both the river and the forest. [SuperSummary’s “Ceris” recap](https://www.supersummary.com/eldest-christopher-paolini/chapters-11-23-summary/#:~:text=Chapter%2020%20Summary)
+
+The approach opens a strip of meadow on the river side of the woods. A narrow spur leads into the trees to the three huts and the oak. The chart pin projects to `[42, 45]` on the approach sheet and the existing Edda trace runs east of the oak. The two local openings, path alignment, hut roofs and platform construction are illustrative. [Paolini’s printable Alagaësia map](https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf)
+
+## Sílthrim
+
+*Eldest*, “The Dagshelgr Invocation” (`eldest` / `chapter-25` / scene 1), `content/Eldest_split_28.html`, ¶104, 168–184, 192–196 and 302–314. Release at chapter completion. Arya places Sílthrim on Ardwen’s west shore. From the water at dusk Eragon sees silver-white points at many heights in the trees about a mile ahead. The party stops outside the city and two escorts go in for horses the next morning. [SuperSummary’s “The Dagshelgr Invocation” recap](https://www.supersummary.com/eldest-christopher-paolini/chapters-24-36-summary/#:~:text=Chapter%2025%20Summary)
+
+The chart pin projects to `[38, 45]` on the approach sheet with the existing Ardwen shore to the east. The canopy and raised points depict the distant sighting. Point counts, crown heights and their spacing are illustrative. The scene has no surveyed city interior. [Paolini’s printable Alagaësia map](https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf)
+
 ## Secondary leads
 
 The [Teirm discussion](https://www.reddit.com/r/Eragon/comments/h8ztv6) points to conflicting artist impressions of the port. The town keeps the book’s flat, stepped roofline. The [Carvahall](https://inheritance.fandom.com/wiki/Carvahall), [Teirm](https://inheritance.fandom.com/wiki/Teirm) and [Belatona](https://inheritance.fandom.com/wiki/Belatona) Fandom pages were inaccessible through web search. No release or coordinates depend on those pages.
 
+Web access to the Fandom entries for Ceris and Sílthrim was blocked by the site’s crawling rules. The published map corroborates both settlement markers, and the chapter recaps corroborate the travel sequence. The owned EPUB supplies the outpost and distant lights. [Ceris on Inheritance Wiki](https://inheritance.fandom.com/wiki/Ceris) · [Sílthrim on Inheritance Wiki](https://inheritance.fandom.com/wiki/S%C3%ADlthrim)
+
 ## Placement checks
 
-The 120 × 90 approach sheets use the city pin at `[60, 45]` and the chart scale of `0.16` chart units per local unit. North is at the top. Chart shore distances use the compiled water geometry transformed through the same edition frame as the renderer. Check the falls against the Anora bend, Teirm’s waterfront connection at the southwest edge and Belatona’s docks against the lake pocket. At Tarnag, check the dry shore end and wet tip of the pier, the stepped ascent through the gates and the lake reading from the approach. At Urû’baen, check shelf clearance over the citadel, contact with the northeast shoulder, the wall above the lip and the green tower arc against the lower roofs. Check chapter-complete and rewound views at the same zoom so that the custom relief and structures follow the same release as the approach note.
+The 120 × 90 approach sheets use the city pin at `[60, 45]` by default and the chart scale of `0.16` chart units per local unit. North is at the top. Chart shore distances use the compiled water geometry transformed through the same edition frame as the renderer. Check the falls against the Anora bend, Teirm’s waterfront connection at the southwest edge and Belatona’s docks against the lake pocket. At Tarnag, check the dry shore end and wet tip of the pier, the stepped ascent through the gates and the lake reading from the approach. At Urû’baen, check shelf clearance over the citadel, contact with the northeast shoulder, the wall above the lip and the green tower arc against the lower roofs. At Ceris, check the three huts, the visible platform and the meadow between the Edda and the tree line. At Sílthrim, check the points against the canopy heights west of Ardwen. Check chapter-complete and rewound views at the same zoom so that the custom relief and structures follow the same release as the approach note.

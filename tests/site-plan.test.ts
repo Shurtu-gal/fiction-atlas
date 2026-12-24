@@ -155,3 +155,41 @@ test('terraces accumulate on land and a projecting shelf has a separate occupied
   assert(profile.level(47,45)>profile.level(82,45)+18);
   assert(flooded.level(47,45)<0);
 });
+
+test('a watch tree, its buildings and the later sight of distant lights remain distinct',()=>{
+  const plans=load('inheritance').approaches!;
+  const watch=plans.find(a=>a.place==='ceris')!.site!;
+  const glimpse=plans.find(a=>a.place==='silthrim')!.site!;
+  assert.equal(watch.pieces.filter(([kind])=>kind==='house').length,3);
+  assert.equal(watch.pieces.filter(([kind])=>kind==='watch-oak').length,1);
+  assert(glimpse.pieces.every(([kind])=>['tree','pine','glimmer'].includes(kind)));
+  const view=buildSite(glimpse,()=>8,()=>2);
+  const lights=view.getObjectByName('light');
+  assert(lights instanceof THREE.InstancedMesh && lights.material instanceof THREE.MeshBasicMaterial);
+  assert(!lights.castShadow);
+  const elevations=new Set<number>();
+  for(let i=0;i<lights.count;i++)elevations.add(lights.instanceMatrix.array[i*16+13]);
+  assert(elevations.size>3);
+});
+
+test('the single arch leaves a navigable channel and the road passes through the water tower',()=>{
+  const site=load('asoiaf').approaches!.find(a=>a.place==='the-twins')!.site!;
+  const path=site.paths.find(([kind])=>kind==='tower-bridge')!;
+  assert(path);
+  const arch:SitePlan={colors:site.colors,pieces:[],paths:[['tower-bridge',[[40,45],[80,45]],4,5]]};
+  const scene=buildSite(arch,()=>1,()=>1);
+  assert(!scene.getObjectByName('round'),'no piers below the bridge');
+  const blocks=scene.getObjectByName('block');
+  assert(blocks instanceof THREE.InstancedMesh);
+  scene.updateMatrixWorld();
+  const ray=new THREE.Raycaster();
+  const hits=(p:THREE.Vector3,v:THREE.Vector3,range:number)=>{
+    ray.set(p,v);
+    ray.far=range;
+    return ray.intersectObject(blocks,false).length;
+  };
+  assert.equal(hits(new THREE.Vector3(60,2,35),new THREE.Vector3(0,0,1),20),0);
+  assert.equal(hits(new THREE.Vector3(52,7.3,45),new THREE.Vector3(1,0,0),16),0);
+  assert(hits(new THREE.Vector3(60,7.3,45),new THREE.Vector3(0,1,0),7)>0);
+  assert(!validSitePlan({...arch,paths:[['arch',[[0,0],[10,10],[20,20]],3,4]]}));
+});
