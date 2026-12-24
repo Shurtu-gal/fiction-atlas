@@ -119,12 +119,15 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   return {
     id:pack.id,bounds:pack.bounds,assets:pack.requires,sheetSize:[w,d],framing:recipe.framing??{},
     principal:new Set(recipe.highlights),worldMaterial,
-    channelCoverage([x,z],cut,blend){
+    channelCoverage([x,z],cut,blend,width=Infinity){
       if(x<=cut.x || x>=cut.z || z<=cut.y || z>=cut.w) return 1;
       const coverage=apronWeight(x-cut.x,z-cut.y,cut.z-cut.x,cut.w-cut.y)*blend;
       // The bed's shader also feathers its coverage. Keep the chart stroke
       // solid until the regional water underneath is substantially opaque.
-      return 1-THREE.MathUtils.smoothstep(coverage,.72,.94);
+      // A creek narrower than one grid cell can miss every bed vertex.
+      // Keep its drawn centreline until the patch resolves both banks.
+      const cells=width/((cut.z-cut.x)/180);
+      return 1-THREE.MathUtils.smoothstep(coverage,.72,.94)*THREE.MathUtils.smoothstep(cells,1.5,3);
     },
     createWorldArt(adaptive=true){
       const canvas=document.createElement('canvas');

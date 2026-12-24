@@ -259,8 +259,8 @@ export class WaterInk {
         const width = local.width * bankScale;
         const style = chooseWaterStyle({ ...local, width, kind: 'channel', importance: 'major' }, channel.styles[i - 1]);
         channel.styles[i - 1] = style;
-        const startCoverage = this.channelCoverage(a, cut, blend);
-        const endCoverage = this.channelCoverage(b, cut, blend);
+        const startCoverage = this.channelCoverage(a, cut, blend, channel.width);
+        const endCoverage = this.channelCoverage(b, cut, blend, channel.width);
         if (startCoverage <= 0 && endCoverage <= 0) continue;
         if (style.bankWeight > 0) bankCount = writeReach(this.banks, bankCount, style.bankWeight);
         if (style.bankWeight < 1) strokeCount = writeReach(this.strokes, strokeCount, 1 - style.bankWeight);
