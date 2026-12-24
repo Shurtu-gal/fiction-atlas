@@ -1,0 +1,130 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import type {Review} from '../importer/model.ts';
+import {compileReview} from '../importer/compile.ts';
+import {read} from '../importer/files.ts';
+import {clearPlaces,type Reading} from '../engine/reading/reading.ts';
+import {validSitePlan,type SitePlan} from '../engine/series/site-plan.ts';
+import {validApproach} from '../engine/series/approach.ts';
+import {buildSite} from '../engine/terrain/built-site.ts';
+import {siteRelief} from '../engine/terrain/site-relief.ts';
+
+const worlds=['inheritance','middle-earth','asoiaf'];
+const load=(id:string)=>read<Review>('series/'+id+'/review.json');
+
+test('an approach requires a passage and bounded, valid local geometry',()=>{
+  const site=load('inheritance').approaches!.find(a=>a.site)!.site!;
+  const view={place:'test',form:'site',source:'opening',note:'local',site} as const;
+  assert(!validApproach(view));
+  assert(!validApproach({...view,form:'wood'}));
+  assert(validApproach({...view,volume:'one',section:'one'}));
+  for(const patch of [{colors:{}},{paths:[null]},{pieces:null},{groups:[['pine',[[0,0],[3,1],[1,2]],100000,2]]},
+    {water:[[[1,1],[1,2],[NaN,4]]]},{islands:[[[[0,0],[3,1],[1,2]]]]},
+    {paths:[['bridge',[[1,2],[1,2]],1,1]]},{pieces:[['tower',121,25,5,5,8]]},
+    {pieces:[['inn',5,5,-3,3,8]]},{pieces:[['inn',5,5,3,3,8,0,'junk']]}]){
+    assert.equal(validSitePlan({...site,...patch} as SitePlan),false);
+  }
+});
+
+test('site discoveries, condition changes and edition citations follow all 696 snapshots',()=>{
+  let steps=0,total=0;
+  for(const id of worlds){
+    const review=load(id);
+    const sites=review.approaches!.filter(a=>a.site);
+    total+=sites.length;
+    const files=compileReview(review);
+    const physical=JSON.stringify(files.get('worlds/'+id+'.json'));
+    assert.doesNotMatch(physical,/"site":|"pieces":|"approaches":/);
+    const known=new Map<string,typeof sites[number]>();
+    for(const b of review.volumes)for(const section of ['start',...b.sections.map(s=>s.id)]){
+      const step=b.id+'/'+section;
+      for(const a of sites)if('volume' in a && a.volume===b.id && a.section===section)known.set(a.place,a);
+      const {reading}=files.get('checkpoints/'+id+'/'+step+'.json') as {reading:Reading};
+      const active=reading.approaches?.filter(a=>a.site)??[];
+      assert.equal(active.length,known.size,step);
+      for(const view of active){
+        const source=known.get(view.place)!;
+        assert(source && 'volume' in source,step);
+        assert.equal(view.volume,source.volume);
+        assert.equal(view.section,source.section);
+        assert.equal(view.note,source.note);
+        assert.deepEqual(view.site,source.site);
+        assert.match(view.source,/Scene \d+ · ¶ \d+/);
+        assert(clearPlaces(reading).has(view.place),step);
+      }
+      steps++;
+    }
+  }
+  assert.equal(steps,696);
+  assert(total>=13);
+});
+
+test('authored islets interrupt a channel without filling the passage between them',()=>{
+  const site=load('asoiaf').approaches!.find(a=>a.place==='braavos')!.site!;
+  const terrain=siteRelief(site,()=>2,2,'#254c52');
+  const [,x,z,width]=site.pieces.find(([k])=>k==='statue')!;
+  for(const side of [-1,1])assert(terrain.level(x+side*width*.36,z)>5);
+  assert(terrain.level(x,z)<0);
+  assert(terrain.bank(x,z)<0);
+});
+
+test('the same thirteen sheets generate stable, finite silhouettes within the draw budget',()=>{
+  for(const id of worlds)for(const a of load(id).approaches??[]){
+    if(!a.site)continue;
+    const site=a.site;
+    const terrain=siteRelief(site,()=>12,3,'#356468');
+    const inspect=()=>{
+      const scene=buildSite(site,terrain.bank,terrain.level);
+      assert(scene.children.length<=9);
+      let parts=0;
+      const meshes:THREE.Mesh[]=[];
+      scene.traverse(item=>{if(item instanceof THREE.Mesh)meshes.push(item)});
+      assert(meshes.length<=16);
+      const result=meshes.map(item=>{
+        const mesh=item.geometry;
+        mesh.computeBoundingSphere();
+        assert(mesh.boundingSphere && Number.isFinite(mesh.boundingSphere.radius));
+        if(!(item instanceof THREE.InstancedMesh))return item.name;
+        assert(item.instanceMatrix.array.every(Number.isFinite));
+        assert(item.instanceColor?.array.every(Number.isFinite));
+        parts+=item.count;
+        return [item.name,item.count,item.boundingSphere!.radius];
+      });
+      assert(parts>10 && parts<10000,[id,a.place,parts].join('/'));
+      return result;
+    };
+    assert.deepEqual(inspect(),inspect(),a.place);
+  }
+});
+
+test('the roadside settlement waits for its own passage while the castle is already visible',()=>{
+  const data=compileReview(load('asoiaf'));
+  const view=(n:number)=>{
+    const row=data.get('checkpoints/asoiaf/a-game-of-thrones/chapter-'+n+'.json') as {reading:Reading};
+    return row.reading.approaches?.find(a=>a.place==='winterfell')?.site;
+  };
+  assert.equal(view(7),undefined);
+  for(const n of [8,23,24]){
+    const sheet=view(n)!;
+    assert(sheet.paths.some(([kind])=>kind==='gallery'));
+    assert.equal(sheet.pieces.some(([kind])=>kind==='inn'),n>=24);
+    assert.equal(sheet.groups?.some(([kind])=>kind==='house'),n>=24);
+  }
+});
+
+test('the valley, its buildings and a later volume’s changed terrain use the arrival evidence',()=>{
+  const data=compileReview(load('middle-earth'));
+  const before=data.get('checkpoints/middle-earth/fellowship/book-1-chapter-12.json') as {reading:Reading};
+  const after=data.get('checkpoints/middle-earth/fellowship/book-2-chapter-1.json') as {reading:Reading};
+  for(const snap of [before,after]){
+    const valley=snap.reading.approaches!.find(a=>a.place==='rivendell')!.site!;
+    assert.equal(valley.pieces.some(([kind])=>kind==='hall'),snap===after);
+    assert.equal(valley.paths.some(([kind])=>kind==='fall'),snap===after);
+  }
+  const arrival=data.get('checkpoints/middle-earth/two-towers/book-3-chapter-8.json') as {reading:Reading};
+  const ring=arrival.reading.approaches!.find(a=>a.place==='isengard')!;
+  assert(ring.site!.water?.length);
+  assert(ring.site!.pieces.some(([kind])=>kind==='ruin'));
+  assert.match(ring.source,/Scene 10 · ¶ 113–117/);
+});
