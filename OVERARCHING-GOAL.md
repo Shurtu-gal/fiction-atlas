@@ -14,6 +14,14 @@ Make the entire atlas useful beside the book. A reader should be able to follow 
 
 **Push the artwork as far as the evidence and measured budget allow now.** Improve continuous relief, canopy, banks, water, ground, architecture and light across entire regions. Tackle weak areas first. Apply reusable improvements everywhere they fit, then use licensed materials, selective shaders and original Blender geometry where matched captures still show a gap. A small town can warrant as much attention as a capital. Let known terrain and roads orient illustrative streets and gardens. Identify illustrative details on the card, keep them out of story routes and search, and give a published plan precedence at its safe checkpoint. Goal 9B checks consistency and performance across every map and finishes remaining refinements.
 
+## Realms and geography through time
+
+Keep three choices independent on one canvas. **Finished chapter** limits what the reader can know. **Realm** chooses which landscape to explore. **History** chooses when to view it. Show these controls only when a safe alternative exists. Neither exploring a realm nor looking back in time advances progress.
+
+- Give a [separate realm](docs/map-spaces.md) its own terrain, camera, scale, discoveries and calendar. Enter through a known crossing or search, then return to the same view. Align only verified overlap. Keep an unlocated map useful as a labelled local view. Never imply a global position or travel distance across unrelated maps.
+- Make [geographic changes](docs/reading-and-time.md) visible in the landscape. Switch coastlines, riverbeds, forest cover, settlements, roads, bridges and route access together where the sources establish a change. Keep physical changes separate from names, political control and later surveys. Show dated comparisons only where the sources support them.
+- During Goals 5–7 record map relationships and eras for every region. Prove a separate space and a physical change in the shared engine before scaling up. Use test geography if the books do not establish the relationship. In [Goal 8](GOAL-8.md) deliver reader controls and cross-realm journeys. In 8B review relationships and change boundaries across all worlds. Goals 9 and 9B verify speed, appearance and spoiler safety during transitions. Reserve Stormlight for the last test.
+
 ## Current work
 
 1. Start with the [settlement survey and per-series findings](docs/settlement-survey.md). Keep the [first comparison](docs/first-pass-comparison.md) and [additional site studies](docs/settlement-comparison.md) as earlier baselines.

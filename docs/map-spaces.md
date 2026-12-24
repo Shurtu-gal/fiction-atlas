@@ -16,6 +16,14 @@ The series owns the reader’s progress. Each geographical drawing has an indepe
 
 Use one canvas and the existing search and overview controls. Show the sheet title and source era. When there is a local plan without an anchor, search can open it after its safe checkpoint. Always keep the previous overview framing. A world with an unmapped neighbour gets no invented arrow. A journey through several spaces consists of separate local legs and, only when supported, a labelled transition. A claimed passage and a witnessed crossing have different certainty.
 
+## Proposed navigation and data
+
+Keep the current map title as the entry to a compact list of known maps. Offer **Enter** at a supported crossing and **Back to previous view** inside a linked space. Preserve position, zoom, tilt, rotation, selection and time on return if still safe. A map with no known crossing can open from search without implying that the reader travelled there. If a realm is only mentioned, show the account as text until there is enough evidence to draw it.
+
+The current shared importer has one space, era and calendar per review. Keep that as the default for existing packs. Add a registry of maps with independent bounds, terrain, cameras, cloud masks and source references. Store optional links with endpoints, confidence, first safe chapter, valid era and any proven area of overlap. Keep state and assets keyed by series, map, era and safe snapshot. Permit an anchored overlay only within its verified footprint. Outside it, open the other map in its own frame.
+
+Treat a tunnel or passage between spaces as a link with local legs. Allow uncertainty at either end. A shared place name, an older date or two similar silhouettes cannot establish the link. A different age of the same land belongs in History when the correspondence is known. When registration fails, keep the earlier sheet independent and explain why.
+
 ## Import and validation
 
 1. Namespace each drawing by series and map ID, and each depiction by era. Store the source and first safe checkpoint for each proposed link. Keep the time depicted separate from reader release.

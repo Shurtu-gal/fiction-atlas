@@ -12,6 +12,14 @@ The [Roshar interactive atlas](https://roshar.17thshard.com/#/en-US) provides us
 - In a comparison show only what changed at the same framing. For an early and a late city drawing, distinguish a better survey from a change in the city. A missing building on the earlier drawing does not establish a construction date. The default comparison is a manual step. Automatic playback always stops at the last safe event.
 - Moving through history never saves new reading progress. Lowering reading progress discards the historical selection, stops transitions and removes later facts from every surface, including the time range itself. No future silhouettes, empty future slots, total counts, keyboard stops, requests or titles.
 
+## Terrain and historical comparison
+
+Give each feature a stable identity, space, version, source, confidence, first safe checkpoint and period of validity. Filter by reader knowledge before resolving the selected period. Apply the change to the relevant terrain, water masks, vegetation, buildings, paths, crossing access, labels and search together. A newly surveyed bend is a correction or new detail unless a source establishes a river change. Ownership and renaming do not move the banks.
+
+For an established large change, offer a regional era stop. For a local change, show History on the place card. Use the same camera to compare compatible views. Where two coastlines cannot be aligned, use the nearest supported shared landmark or show separately framed historical maps. Never fill an unknown intervening period with invented terrain. Flag uncertain dates, disputed reports and unsupported relationships.
+
+Example using invented geography. In Chapter 4 a bridge is open. In Chapter 9 the reader learns that it closed earlier. Before that reveal the reader sees only the open crossing. Afterwards, the latest known view shows the closure and the earlier stop shows the open crossing. Keep earlier witnessed journeys true to their date. If Chapter 10 describes the bridge long before the closure, add that historical evidence without reopening it. Rewinding to Chapter 4 removes all signs of the closure, even during a pending load.
+
 ## Data and delivery
 
 In Goal 4 the importer keeps the evidence pointer, reading release, in-world interval or partial order, calendar, map space, source era and confidence as separate fields. If the calendar is unknown, retain the source wording. A scene sequence is not a date. A later flashback can add an earlier stop without moving the current pin. Conflicting reports must remain distinguishable.
