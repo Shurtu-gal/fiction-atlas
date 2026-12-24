@@ -2,7 +2,7 @@ import type { Point } from './atlas-types.ts';
 
 // Structural forms belong to the shared renderer. A world chooses when and
 // where the reader can see each form in the current checkpoint.
-export const forms = ['wood','glade','loft','meadow','hill-village'] as const;
+export const forms = ['wood','glade','loft','meadow','hill-village','citadel','terraces'] as const;
 export type SiteForm = typeof forms[number];
 
 export interface Approach {

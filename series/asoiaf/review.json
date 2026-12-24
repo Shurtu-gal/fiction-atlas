@@ -23,6 +23,10 @@
     {"id": "free", "title": "The Free Cities", "file": "images/000004.jpg", "volume": "a-dance-with-dragons", "bounds": [320.366, 191.741, 611.055, 447.253], "also": ["tarth", "the-fingers", "shipbreaker-bay", "narrow-sea", "sunspear"]},
     {"id": "valyria-5", "title": "Valyria", "file": "images/000005.jpg", "volume": "a-dance-with-dragons", "bounds": [536.817, 388.945, 795.991, 600], "repeats": ["valyria"]}
   ],
+  "approaches": [
+    {"place": "meereen", "form": "citadel", "fit": 0.79, "focus": [66, 42], "volume": "a-storm-of-swords", "section": "chapter-57", "scene": 1, "paragraph": 3, "end": 50, "note": "The north wall faces the river and the west wall faces the bay. A tall pyramid rises above the brick walls. Streets and building positions are illustrative."},
+    {"place": "meereen", "form": "terraces", "fit": 0.79, "focus": [66, 42], "volume": "a-dance-with-dragons", "section": "chapter-2", "scene": 1, "paragraph": 40, "end": 43, "note": "The pyramid steps back above planted terraces. The river runs along the north wall and the bay lies to the west. Individual buildings and tier counts are illustrative."}
+  ],
   "places": [
     {"id": "haunted-forest", "name": "The Haunted Forest", "kind": "region", "at": [267.77, 65.478], "note": "The wooded country beyond the Wall. The point represents the region.", "plate": "north", "approximate": true},
     {"id": "the-wall", "name": "The Wall", "kind": "region", "at": [269.945, 81.13], "note": "An east–west barrier across the northern edge of the Gift. The point represents a stretch of the Wall.", "plate": "north", "approximate": true},
@@ -114,7 +118,7 @@
     {"id": "valyria-region", "name": "Valyria", "kind": "region", "at": [601.415, 511.385], "note": "Fragmented peninsula and islands on the Valyria plate.", "plate": "valyria", "approximate": true, "radius": 9},
     {"id": "mantarys", "name": "Mantarys", "kind": "city", "at": [626.471, 425.185], "note": "North of the broken peninsula.", "plate": "valyria", "approximate": true, "radius": 4},
     {"id": "tolos", "name": "Tolos", "kind": "city", "at": [659.357, 436.057], "note": "On the western shore of the bay.", "plate": "valyria", "approximate": true, "radius": 4},
-    {"id": "meereen", "name": "Meereen", "kind": "city", "at": [757.232, 407.583], "note": "At the northern head of the bay.", "plate": "valyria", "approximate": true, "radius": 4},
+    {"id": "meereen", "name": "Meereen", "kind": "city", "at": [757.232, 412.0], "note": "At the northern head of the bay.", "plate": "valyria", "approximate": true, "radius": 4},
     {"id": "yunkai", "name": "Yunkai", "kind": "city", "at": [746.662, 421.561], "note": "Between the northern and southern ports.", "plate": "valyria", "approximate": true, "radius": 4},
     {"id": "astapor", "name": "Astapor", "kind": "city", "at": [731.393, 455.731], "note": "Southern shore beside the river mouth.", "plate": "valyria", "approximate": true, "radius": 4},
     {"id": "slavers-bay", "name": "Slaver’s Bay", "kind": "sea", "at": [705.945, 434.763], "note": "The enclosed waters between Tolos and the eastern ports.", "plate": "valyria", "approximate": true, "radius": 9},

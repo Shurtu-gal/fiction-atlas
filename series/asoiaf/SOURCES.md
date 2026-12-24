@@ -55,3 +55,7 @@ The shoreline is a smoothed trace. A short section where the linework meets near
 ## Eastern chart limits
 
 See the [comparison of the eastern frames](EASTERN-EDGE.md). The [cartographer's broader map](https://www.fantasticmaps.com/2013/03/official-world-map-of-a-song-of-ice-and-fire/) gives context for what lies beyond these sheets. The local books define the limits in this edition. The pale diagonal engraving at the edge indicates missing survey coverage and remains independent of the optional cloud layer. The first map's eastern limit extends across the northern sea. Inland ground beyond the right frame and beyond the northern frame of the southern inset fades to that margin. No new place names are supplied by the later external map.
+
+## River mouth
+
+The [Meereen review](MEEREEN-CHECK.md) reconciles the two banks with the published plates and the local text. The regional symbol remains approximate. The buildings use a continuous dry footprint south of the river. The river-facing north wall, bay-facing west wall and skyline each come from the chapter identified in the review. No fan image or book plate ships in the atlas.

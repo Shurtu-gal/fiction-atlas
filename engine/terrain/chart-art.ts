@@ -141,7 +141,14 @@ export function buildSettlement(id:string,center:Point,roofColor:string,dry:Elev
     center[1]-east*Math.sin(yaw)+south*Math.cos(yaw),
   ];
   const occupied: {at:Point; radius:number}[] = [];
-  const clear = ([x,z]:Point,radius:number,parent?:Point) => dry(x,z)>radius+.23 && height(x,z)>.05
+  // A shore marker can be on a bank, so start the test a short way
+  // toward the lot. Never imply a second town across a water channel.
+  const connected=(x:number,z:number)=>{
+    const dx=x-center[0],dz=z-center[1],steps=Math.ceil(Math.hypot(dx,dz)/.85);
+    for(let i=2;i<steps;i++)if(dry(center[0]+dx*i/steps,center[1]+dz*i/steps)<0)return false;
+    return true;
+  };
+  const clear = ([x,z]:Point,radius:number,parent?:Point) => dry(x,z)>radius+.23 && height(x,z)>.05 && connected(x,z)
     && occupied.every(({at:[a,b],radius:r})=>(a===parent?.[0] && b===parent?.[1]) || Math.hypot(x-a,z-b)>radius+r);
   const houses:House[] = [];
   // Offset the farmyards around two bends and leave a green at the fork.
@@ -211,7 +218,7 @@ export function buildSettlement(id:string,center:Point,roofColor:string,dry:Elev
       const t=start+i, at=point(t), next=point(t+.1);
       const run=Math.hypot(next[0]-at[0],next[1]-at[1]);
       const span=width*(.87+paperNoise(at[0]*.25,at[1]*.25)*.26);
-      return {dry:dry(...at)>span+.55 && height(...at)>.05, points:shoulders.map((offset):Point=>[
+      return {dry:dry(...at)>span+.55 && height(...at)>.05 && connected(...at), points:shoulders.map((offset):Point=>[
         at[0]-(next[1]-at[1])*offset*span/run,at[1]+(next[0]-at[0])*offset*span/run,
       ])};
     });

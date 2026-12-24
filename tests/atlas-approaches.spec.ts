@@ -153,3 +153,39 @@ for(const width of [1280,680])test('standing roads share the release of their sh
   await expect(roads).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+for(const width of [1280,680])test('riverbank buildings follow their source across volumes · '+width,async({page})=>{
+  test.setTimeout(60000);
+  const errors:string[]=[];
+  collectErrors(page,errors);
+  await page.setViewportSize({width,height:850});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/?world=asoiaf');
+  const book=page.locator('#volume'),picker=page.locator('#checkpoint'),search=page.locator('#search'),map=page.locator('#map');
+  await expect(search).toBeEnabled();
+  for(const [volume,section,form] of [
+    ['a-storm-of-swords','chapter-56',''],
+    ['a-storm-of-swords','chapter-57','citadel'],
+    ['a-dance-with-dragons','start','citadel'],
+    ['a-dance-with-dragons','chapter-2','terraces'],
+    ['a-storm-of-swords','chapter-56',''],
+  ]){
+    if(await book.inputValue()!==volume)await book.selectOption(volume);
+    await expect(search).toBeEnabled();
+    if(await picker.inputValue()!==section)await picker.selectOption(section);
+    await expect(search).toBeEnabled();
+    await open(page,'Meereen');
+    if(section==='chapter-57')await capture(page,'port-region');
+    await open(page,'Meereen');
+    await expect(map).toHaveAttribute('data-view','terrain');
+    if(form){
+      await expect(map).toHaveAttribute('data-approach',form);
+      await expect(page.locator('#reading-note')).toContainText(form==='citadel'?'A Storm of Swords':'A Dance with Dragons');
+    }else{
+      await expect(map).not.toHaveAttribute('data-approach');
+      await expect(page.locator('#map-note')).not.toContainText(/pyramid|terraces|wall/i);
+    }
+    await capture(page,'port-'+(form||'early'));
+  }
+  expect(errors).toEqual([]);
+});

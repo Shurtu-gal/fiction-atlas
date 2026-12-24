@@ -28,3 +28,9 @@ The build checked all five editions. Focused tests cover all wall controls, gate
 ## Eastern limits · reopened review
 
 Inspected the first and fifth volume views at 1280 and 680 by 850 under `.review/survey2/` and compared with the earlier views in `.review/goal7/views/`. Both five-volume browser runs passed. The artificial polygon closure at x = 1000 now lies beyond the visible shelf, relief and land fill. The camera uses the surveyed width at overview. The four [survey tests](../tests/survey.test.ts) check the two crops, all printed anchors, six named land and water controls and two unsurveyed controls. The [source review](../series/asoiaf/EASTERN-EDGE.md) lists the remaining southern crop and registration questions. The Meereen regional image still shows a blocky coast at the channel and lacks the city's characteristic form. This remains open.
+
+## A port between river and bay
+
+The [riverbank review](../series/asoiaf/MEEREEN-CHECK.md) corrected the town anchor from the far side of the channel to the south. The procedural approach has separate releases for the first city description and the later stepped ensemble. All 349 reading positions were checked for this progression. Actual model footprints, streets, garden instances, domes and ramparts were tested against the registered coast and river. The default village lot generator now checks for water between a lot and its center.
+
+Viewed both widths in `.review/terraces2/`. A visible straight southern lip prompted a grading correction, checked in `.review/portgrade/` at 680. The broad approach still shows magnified shoreline pixels outside the local water. The port and streets represent relationships, with no survey of individual buildings.

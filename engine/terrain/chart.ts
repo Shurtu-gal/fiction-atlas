@@ -3,6 +3,7 @@ import { bindGroundMaterial, type GroundDetail } from './ground.ts';
 import { landscapeScreenScale } from './ground-view.ts';
 import { temperateGroundScans } from '../../assets/materials/nature/surfaces.ts';
 import { buildHillVillage, hillVillageRise } from './hill-village.ts';
+import { buildTerracedPort } from './terraced-port.ts';
 import { buildOuterCanopy } from './outer-canopy.ts';
 import { buildWoodlandSite } from './woodland-site.ts';
 import { buildChartWoods } from './chart-woods.ts';
@@ -92,6 +93,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     const siteLevel=town ? heightAt(origin[0]+center[0]*scale,origin[1]+center[1]*scale)/scale : 0;
     const form=panel?.approach?.form;
     const printed=panel?.town;
+    const port=form==='citadel'||form==='terraces';
     const tidal=printed?.waterReturn && [...printed.shore,...printed.waterReturn];
     const summits=printed?.sites.filter(s=>s.kind!=='gate');
     const chartHeight=(x:number,z:number)=>
@@ -102,6 +104,14 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       const edge=Math.min(x,w-x,z,d-z);
       let local=bank ? THREE.MathUtils.lerp(parent,Math.max(-1.5,Math.min(1,bank(x,z)*.45)),
         THREE.MathUtils.smoothstep(edge,0,12)) : parent;
+      if(port){
+        const coast=-water.shoreDistance(east,south)/scale;
+        const rise=THREE.MathUtils.smoothstep(coast,0,8);
+        const level=THREE.MathUtils.clamp(.32*coast,-1.8,.72)+rise*(
+          Math.max(.2,siteLevel-.85)+
+          .1*paperNoise(x*.22,z*.22)+.14*paperNoise(x*.09,z*.09)+.54*Math.exp(-((x-72)**2+(z-50)**2)/220));
+        return THREE.MathUtils.lerp(chartHeight(x,z),level,apronWeight(x,z,w,d));
+      }
       if(printed){
         // The broad chart bank is drawn for reading at a distance. Rebuild
         // the finer inlet and hill slopes together. Ease back to the chart
@@ -143,6 +153,16 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       target.setY(i,height(x,z));
       attributes[i*4+3]=printed ? THREE.MathUtils.smoothstep(Math.min(x,w-x,z,d-z),0,11)
         : mountain ? apronWeight(x,z,w,d) : 1;
+      if(port){
+        const bank=-water.shoreDistance(origin[0]+x*scale,origin[1]+z*scale)/scale;
+        // Shore sand belongs on land only. Leave the chart sea intact
+        // under the lip where the modeled water fades back to paper.
+        const sand=new THREE.Color('#c99d70').lerp(new THREE.Color('#eecb8f'),1-THREE.MathUtils.smoothstep(bank,.2,3));
+        const warmer=THREE.MathUtils.smoothstep(bank,0,1.2)*
+          (1-THREE.MathUtils.smoothstep(Math.hypot((x-69)/51,(z-52)/32),.66,1.25));
+        const tint=new THREE.Color(bank<0?recipe.sea:recipe.land);
+        tint.lerp(sand,warmer*.86).multiplyScalar(1+.16*paperNoise(x*.11,z*.11)).toArray(attributes,i*4);
+      }
       if(printed) {
         const shore=tidal ? -signedDistance(tidal,x,z) : height(x,z);
         const inside=THREE.MathUtils.smoothstep(signedDistance(printed.wall,x,z),-2.3,2.1);
@@ -156,7 +176,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         const wooded=form==='wood'||form==='glade'||form==='loft';
         const inside=printed ? THREE.MathUtils.smoothstep(signedDistance(printed.wall,x,z),-1,1) : 0;
         groundMask[i*4]=weight*(1-.8*inside);
-        groundMask[i*4+2]=wooded ? .73 : printed ? .48 : .08;
+        groundMask[i*4+2]=wooded ? .73 : port ? .91 : printed ? .48 : .08;
         groundMask[i*4+3]=1-THREE.MathUtils.smoothstep(target.getY(i),0,.7);
       }
       if(mountain) uv.setXY(i,(origin[0]+x*scale)/chartWidth,1-(origin[1]+z*scale)/chartDepth);
@@ -206,6 +226,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     };
     if(printed && recipe.roof)details.add(buildPrintedTown(printed,recipe.roof,height));
     else if(landmark)details.add(landmark);
+    else if(port)details.add(buildTerracedPort(center,dry,height,form));
     else if(form==='wood'||form==='glade'||form==='loft'){
       details.add(buildWoodlandSite(center,dry,height,form));
       if(cover){
