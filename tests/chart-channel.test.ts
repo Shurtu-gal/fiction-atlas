@@ -150,3 +150,32 @@ test('inked water fades into relief without drawing a shoreline across the chann
   for(const mesh of [water,lake]){mesh.material.dispose();mesh.geometry.dispose()}
   base.dispose();
 });
+
+test('a tilted brook samples the bank between coarse controls and disappears into a filled lake',()=>{
+  const network=compileWater([
+    {id:'stream',kind:'river',source:'Fixture',release:'permanent',importance:'major',precision:'schematic',
+      geometry:{type:'line',width:.25,points:[[0,0],[1.8,0]]}},
+    {id:'pool',kind:'lake',source:'Fixture',release:'permanent',importance:'major',precision:'schematic',
+      geometry:{type:'polygon',rings:[[[1,-1],[3,-1],[3,1],[1,1]]]}}
+  ]);
+  const ink=new WaterInk(network,()=>0,()=>1);
+  const camera=new OrthographicCamera(-3,3,2,-2,1,100);
+  camera.position.set(0,20,0);
+  camera.up.set(0,0,-1);
+  camera.lookAt(0,0,0);
+  camera.updateMatrixWorld();
+  const cut=new Vector4(-1,-1,2,1);
+  const slope=(x:number)=>.38*Math.sin(x*Math.PI/.9)**2;
+  ink.update(camera,900,600,cut,1,1,true,slope);
+  const river=ink.object.children.find(o=>o instanceof LineSegments2 && !o.material.worldUnits);
+  const lake=ink.object.children.find(o=>!(o instanceof LineSegments2));
+  assert.ok(river instanceof LineSegments2 && lake && river.renderOrder<lake.renderOrder);
+  const starts=river.geometry.getAttribute('instanceStart'),ends=river.geometry.getAttribute('instanceEnd');
+  for(let i=0;i<river.geometry.instanceCount;i++){
+    const x=(starts.getX(i)+ends.getX(i))*.5;
+    assert.ok((starts.getY(i)+ends.getY(i))*.5>slope(x),'no reach disappears beneath a crest');
+    if(i)assert.equal(starts.getY(i),ends.getY(i-1));
+  }
+  ink.update(camera,900,600,cut,0);
+  assert.equal(river.geometry.instanceCount,2,'overview uses the original compact course');
+});

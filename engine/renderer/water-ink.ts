@@ -22,6 +22,9 @@ type Channel = {
 
 const waterColor = 0x24556a;
 const depthOffset = .06;
+// Only the on-screen reaches crossing the paper-to-relief join need extra
+// positions. This fixed reserve keeps allocation independent of zoom.
+const nearSamples = 2048;
 
 function sampleCourse(points: readonly WaterPoint[]) {
   const course = [points[0]];
@@ -183,8 +186,11 @@ export class WaterInk {
         this.object.add(mesh, symbol);
       }
     }
-    this.strokes = lineBatch(segments, 0x286075, 1.45, false, Boolean(channelCoverage));
+    this.strokes = lineBatch(segments+(this.projectedInk ? nearSamples : 0), 0x286075, 1.45, false, Boolean(channelCoverage));
     this.banks = lineBatch(this.projectedInk?0:segments, waterColor, 1, true, Boolean(channelCoverage));
+    // A line drawn to a control point just inside a lake disappears into
+    // the filled basin. The terrain still hides strokes behind a ridge.
+    if(this.projectedInk)this.strokes.mesh.renderOrder=-1;
     this.object.add(this.strokes.mesh, this.banks.mesh);
   }
 
@@ -274,6 +280,8 @@ export class WaterInk {
     this.banks.material.resolution.set(width, height);
     const bankScale = .49 + .51*THREE.MathUtils.smoothstep(blend,0,.55);
     let strokeCount = 0, bankCount = 0;
+    let remaining = this.projectedInk && regionalHeight && blend>.5 ? nearSamples : 0;
+    const coverage = (p:WaterPoint,w:number)=>this.channelCoverage(p,cut,blend,w,localBank);
     for (const channel of this.channels) {
       const sample = measureWater(channel.points, project, viewport);
       if (!sample.visible || !sample.visibleLength) continue;
@@ -290,25 +298,41 @@ export class WaterInk {
         const style = this.projectedInk ? undefined : chooseWaterStyle({ ...local, width, kind: 'channel', importance: 'major' }, channel.styles[i - 1]);
         channel.styles[i - 1] = style;
         const bankWeight = style?.bankWeight ?? 0;
-        const startCoverage = this.channelCoverage(a, cut, blend, channel.width,localBank);
-        const endCoverage = this.channelCoverage(b, cut, blend, channel.width,localBank);
-        if (startCoverage <= 0 && endCoverage <= 0) continue;
-        const startHeight = channelHeight(a, channel.heights[i - 1]);
-        const endHeight = channelHeight(b, channel.heights[i]);
-        if (bankWeight > 0) bankCount = writeReach(this.banks, bankCount, bankWeight);
-        if (bankWeight < 1) strokeCount = writeReach(this.strokes, strokeCount, 1 - bankWeight);
+        // On a tilted sheet a long chord can pass below a shoulder even
+        // when both endpoints sit above the river. Follow the surface at
+        // screen resolution and feather the line into the modelled bed.
+        let start=a;
+        let startCoverage=coverage(a,channel.width);
+        const endCoverage=coverage(b,channel.width);
+        if(startCoverage<=0 && endCoverage<=0)continue;
+        const extras=Math.min(remaining,15,Math.floor(local.visibleLength/4));
+        remaining-=extras;
+        let startHeight=channelHeight(start,channel.heights[i-1]);
+        for(let k=1;k<=extras+1;k++){
+          const t=k/(extras+1);
+          const end:WaterPoint=k>extras?b:[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+          const alpha=k>extras?endCoverage:coverage(end,channel.width);
+          const y=channelHeight(end,k>extras?channel.heights[i]:this.height(...end));
+          if(startCoverage>0 || alpha>0){
+            if(bankWeight>0)writeReach(this.banks,bankCount++,bankWeight,end,y,alpha);
+            if(bankWeight<1)writeReach(this.strokes,strokeCount++,1-bankWeight,end,y,alpha);
+          }
+          start=end;
+          startCoverage=alpha;
+          startHeight=y;
+        }
 
-        function writeReach(batch: ReturnType<typeof lineBatch>, index: number, opacity: number) {
-          const positions = batch.buffer.array;
-          const at = index * 6;
-          positions[at] = a[0];
-          positions[at + 1] = startHeight;
-          positions[at + 2] = a[1];
-          positions[at + 3] = b[0];
-          positions[at + 4] = endHeight;
-          positions[at + 5] = b[1];
-          batch.parameters.setXYZ(index, startCoverage * opacity, endCoverage * opacity, channel.width * bankScale);
-          return index + 1;
+        function writeReach(batch:ReturnType<typeof lineBatch>,index:number,opacity:number,
+            end:WaterPoint,y:number,alpha:number){
+          const positions=batch.buffer.array;
+          const at=index*6;
+          positions[at]=start[0];
+          positions[at+1]=startHeight;
+          positions[at+2]=start[1];
+          positions[at+3]=end[0];
+          positions[at+4]=y;
+          positions[at+5]=end[1];
+          batch.parameters.setXYZ(index,startCoverage*opacity,alpha*opacity,channel.width*bankScale);
         }
       }
     }
