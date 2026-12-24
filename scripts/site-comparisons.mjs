@@ -2,23 +2,32 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
-const folder=resolve('.review/site-pairs');
+const survey=process.argv.includes('--towns');
+const folder=resolve(survey?'.review':'.review/site-pairs');
+const prefix=survey?'towns-':'';
+const suffix=survey?'':"'-'+get('scale').value+";
 const series={inheritance:'Inheritance','middle-earth':'Middle-earth',asoiaf:'A Song of Ice and Fire'};
 const rows=[];
 let matched=0;
 for(const [id,world] of Object.entries(series)){
   const review=JSON.parse(await readFile('series/'+id+'/review.json','utf8'));
   const latest=new Map(review.approaches.filter(a=>a.site).map(a=>[a.place,a]));
+  if(survey){
+    latest.clear();
+    const volume=review.volumes.at(-1);
+    for(const p of [...review.places.filter(p=>p.kind==='city'),{id:'world'}])
+      latest.set(p.id,{volume:volume.id,section:volume.sections.at(-1).id});
+  }
   for(const [place,a] of latest){
-    const name=review.places.find(p=>p.id===place).name;
+    const name=place==='world'?'Overview':review.places.find(p=>p.id===place).name;
     const book=review.volumes.find(b=>b.id===a.volume);
     const chapter=book.sections.find(s=>s.id===a.section).name;
     if(!/^[a-z0-9-]+$/.test(place))throw Error('Unexpected filename');
     const row={world,place,id,name,release:book.title+' · '+chapter};
-    for(const scale of ['overview','region','approach'])for(const width of [1280,680]){
-      const relative=id+'/'+width+'-'+place+'-'+scale+'.png';
+    for(const scale of survey?['town']:['overview','region','approach'])for(const width of [1280,680]){
+      const relative=id+'/'+width+'-'+place+(survey?'':'-'+scale)+'.png';
       const [previous,current]=await Promise.all(['before','after'].map(async dir=>{
-        const bytes=await readFile(resolve(folder,dir,relative));
+        const bytes=await readFile(resolve(folder,prefix+dir,relative));
         if(bytes.toString('ascii',1,4)!=='PNG'||bytes.readUInt32BE(16)!==width||bytes.readUInt32BE(20)!==850)
           throw Error('Wrong image dimensions for '+relative);
         return bytes;
@@ -30,7 +39,7 @@ for(const [id,world] of Object.entries(series)){
   }
 }
 const data=JSON.stringify(rows).replaceAll('<','\\u003c');
-await writeFile(resolve(folder,'index.html'),`<!doctype html>
+await writeFile(resolve(folder,survey?'towns.html':'index.html'),`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiction Atlas · Map studies</title>
 <style>
@@ -48,7 +57,7 @@ dialog::backdrop{background:#07191eef}#content[hidden]{display:none}
 <form method="dialog"><button value="ready">View comparisons</button></form></dialog>
 <main hidden id="content"><small>Fiction Atlas · ${matched} matched views</small><h1 id="name"></h1>
 <form><select aria-label="Place" id="place"></select>
-<select id="scale" aria-label="Map distance"><option value="approach">Approach</option><option value="region">Region</option><option value="overview">Overview</option></select>
+<select ${survey?'hidden':''} id="scale" aria-label="Map distance"><option value="approach">Approach</option><option value="region">Region</option><option value="overview">Overview</option></select>
 <select id="width" aria-label="Window width"><option value="1280">Desktop</option><option value="680">Split window</option></select>
 <button id="next" type="button">Next place →</button></form><p id="book"></p>
 <section><figure><figcaption>Before · Saved atlas</figcaption><a target="_blank" rel="noopener"><img alt="Previous map"></a></figure>
@@ -60,7 +69,7 @@ function show(){
   get('name').textContent=row.name;
   get('book').textContent=row.release+' · Open either image at its original size.';
   document.querySelectorAll('img').forEach((img,i)=>{
-    const path=(i?'after':'before')+'/'+row.id+'/'+get('width').value+'-'+row.place+'-'+get('scale').value+'.png';
+    const path='${prefix}'+(i?'after':'before')+'/'+row.id+'/'+get('width').value+'-'+row.place+${suffix}'.png';
     img.src=img.parentElement.href=path;
   });
 }

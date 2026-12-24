@@ -58,3 +58,57 @@ for(const id of ['inheritance','middle-earth','asoiaf'])for(const width of [1280
     expect(errors).toEqual([]);
   });
 }
+
+test('private town comparison and contact sheets',async({page})=>{
+  test.skip(process.env.ATLAS_TOWN_REVIEW!=='1','Needs paired local captures');
+  test.setTimeout(105_000);
+  const {pathToFileURL}=await import('node:url');
+  const entry=pathToFileURL(resolve('.review/towns.html')).href;
+  await page.goto(entry);
+  await expect(page.locator('main')).toBeHidden();
+  await expect(page.locator('img[src]')).toHaveCount(0);
+  await page.getByText('View comparisons').click();
+  await expect(page.locator('main')).toBeVisible();
+  const total=await page.locator('#place option').count();
+  expect(total).toBeGreaterThanOrEqual(97);
+  for(const width of [1280,680]){
+    await page.selectOption('#width',String(width));
+    for(const i of [0,38,total-1]){
+      await page.selectOption('#place',{index:i});
+      const widths=await page.locator('img').evaluateAll(images=>Promise.all(images.map(async el=>{
+        const img=el as HTMLImageElement;
+        await img.decode();
+        return img.naturalWidth;
+      })));
+      expect(widths).toEqual([width,width]);
+    }
+  }
+  for(const id of ['inheritance','middle-earth','asoiaf']){
+    const {places}=read<Review>('series/'+id+'/review.json');
+    for(const width of [1280,680]){
+      const size=width===1280?204:145;
+      const cols=width===1280?5:7;
+      await page.setViewportSize({width:cols*size,height:150});
+      for(const version of ['before','after']){
+        const towns=places.filter(p=>p.kind==='city').map(p=>({
+          src:'towns-'+version+'/'+id+'/'+width+'-'+p.id+'.png',name:p.name,
+        }));
+        await page.evaluate(async({towns,cols})=>{
+          document.body.style.cssText='display:grid;grid-template-columns:repeat('+cols+',1fr);margin:0;padding:0';
+          document.body.replaceChildren();
+          await Promise.all(towns.map(async({src,name})=>{
+            const cell=document.createElement('section');
+            cell.style.cssText='display:block;text-align:center;font:12px/18px system-ui';
+            const img=new Image();
+            img.style.cssText='display:block;width:100%;height:auto;margin:0;max-height:none';
+            img.src=src;
+            cell.append(img,name);
+            document.body.append(cell);
+            await img.decode();
+          }));
+        },{towns,cols});
+        await page.screenshot({path:'.review/towns-'+version+'/'+id+'-'+width+'.png',fullPage:true});
+      }
+    }
+  }
+});
