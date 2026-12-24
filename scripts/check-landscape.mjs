@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { geography } from '../malazan/geography.ts';
+import { geography } from '../series/malazan/geography.ts';
 
 const [folder = '.review/landscape', ...names] = process.argv.slice(2);
 const out = resolve(folder);

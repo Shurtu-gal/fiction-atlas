@@ -11,4 +11,4 @@ __pycache__/
 .env*
 *.epub
 *.pdf
-malazan/research/*.html
+series/malazan/research/*.html

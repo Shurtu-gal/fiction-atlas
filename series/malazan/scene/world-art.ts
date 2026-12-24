@@ -1,0 +1,552 @@
+import { registerShelf, shelfField } from '../../../engine/terrain/coastal-ink.ts';
+export { lakeOutline } from './lake-azur.ts';
+import { hillSpines } from '../hill-relief.ts';
+import { chartWater, legacyRiverIds } from '../water-world.ts';
+import { landforms, worldWaterNoise as noise } from '../water-world-controls.ts';
+
+type ArtPoint = readonly [x: number, y: number];
+
+const width = 1000;
+const height = 600;
+
+function randomizer(seed: number) {
+  return () => {
+    seed = Math.imul(1664525, seed) + 1013904223 | 0;
+    return (seed >>> 0) / 4294967296;
+  };
+}
+
+function chartPaths(water: ReturnType<typeof chartWater>) {
+  return water.features.map(feature => {
+    const path = new Path2D();
+    const geometry = feature.geometry;
+    const rings = geometry.type === 'line' ? [geometry.points] : geometry.rings;
+    for (const ring of rings) {
+      path.moveTo(...ring[0]);
+      for (let i = 1; i < ring.length; i++) path.lineTo(...ring[i]);
+      if (geometry.type === 'polygon') path.closePath();
+    }
+    return { feature, path };
+  });
+}
+
+function drawRivers(context: CanvasRenderingContext2D, paths: ReturnType<typeof chartPaths>, minimumWidth = 0) {
+  context.save();
+  context.lineCap = context.lineJoin = 'round';
+  context.strokeStyle = '#254f62';
+  for (const { feature, path } of paths) {
+    if (feature.geometry.type !== 'line') continue;
+    context.lineWidth = Math.max(minimumWidth, feature.geometry.width);
+    context.stroke(path);
+  }
+  context.restore();
+}
+
+const icePalette = [[138, 179, 192], [214, 230, 231], [255, 255, 251]];
+const columns = 321;
+const rows = 193;
+export const atlasWidth = width;
+export const atlasDepth = height;
+
+function smooth(a: number, b: number, value: number) {
+  const t = Math.min(1, Math.max(0, (value - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+}
+
+
+// Shared by the colour on the chart and by the raised canopy. Boundaries
+// are illustrative within the broad forest belts on the printed plates.
+export function canopyAt(x: number, z: number) {
+  let radius = 2;
+  if (x > 443 && x < 480 && z > 351 && z < 426) {
+    radius = Math.hypot((x - 463 - (z - 388) * .11) / 18, (z - 390) / 36);
+  } else if (x > 462 && x < 514 && z > 118 && z < 144) {
+    radius = Math.hypot((x - 490) / 22, (z - 132 - (x - 490) * .24) / 5.9);
+  } else if (x > 391 && x < 449 && z > 113 && z < 142) {
+    radius = Math.hypot((x - 420) / 24, (z - 129 + (x - 420) * .22) / 7);
+  } else if (x > 680 && x < 719 && z > 176 && z < 202) {
+    radius = Math.hypot((x - 701) / 15, (z - 186 + (x - 701) * .19) / 6.3);
+    radius = Math.min(radius, Math.hypot((x-707)/3.8,(z-178.6)/2.1));
+  } else if (x>666 && x<695 && z>=202 && z<218) {
+    // The narrow Moranth belt runs up the western shore of Greenwater.
+    const moranth=Math.hypot((x-678.4-(z-208)*.56)/5.1,(z-208)/4.8);
+    const cloud=Math.hypot((x-683.5)/7.4,(z-212.8+(x-683.5)*.13)/2.85);
+    radius=Math.min(moranth,cloud);
+  } else if (x>736 && x<755 && z>261 && z<270) {
+    radius=Math.hypot((x-744)/6.55,(z-265.7+(x-744)*.15)/2.45);
+  } else if (x>500 && x<545 && z>252 && z<270) {
+    radius = Math.hypot((x-522)/16,(z-261+(x-522)*.18)/3.5);
+  } else if (x>484 && x<522 && z>288 && z<306) {
+    radius = Math.hypot((x-502)/15,(z-297+(x-502)*.1)/4.3);
+  }
+  if (radius > 1.22) return 0;
+  const boundary = radius + (noise(x * .29,z * .4,88) - .5) * .47;
+  return (1 - smooth(.64,1.07,boundary)) * (.58 + noise(x * 1.25, z * 1.14, 29) * .39);
+}
+
+function drawMask(context: CanvasRenderingContext2D, paths: ReturnType<typeof chartPaths>, drawLakes = true) {
+  let landId = 0;
+  for (const { feature, path } of paths) {
+    if (feature.kind !== 'coast') continue;
+    context.fillStyle = 'rgb(' + (++landId) + ',255,255)';
+    context.fill(path);
+  }
+  context.globalCompositeOperation = 'destination-out';
+  for (const { feature, path } of paths) {
+    if (feature.kind === 'inlet' || (drawLakes && feature.kind === 'lake')) context.fill(path, 'evenodd');
+  }
+  context.globalCompositeOperation = 'source-over';
+  for (const { feature, path } of paths) {
+    if (feature.kind !== 'island') continue;
+    const source = Number(feature.id.split('-')[2]);
+    context.fillStyle = source <= 5 ? 'rgb(2,255,255)' : 'rgb(1,255,255)';
+    context.fill(path);
+  }
+}
+
+function sampleMask(pixels: Uint8ClampedArray, maskWidth: number, maskHeight: number) {
+  const land = new Uint8Array(columns * rows);
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < columns; column++) {
+      const x = Math.round(column * (maskWidth - 1) / (columns - 1));
+      const z = Math.round(row * (maskHeight - 1) / (rows - 1));
+      const index = (z * maskWidth + x) * 4;
+      if (pixels[index + 3] < 128) continue;
+      // A partially covered pixel has premultiplied channels. An eight-bit
+      // round trip can give the identity (and ridges) of the next island.
+      let full = index;
+      if (pixels[index + 3] < 255) {
+        for (const offset of [-4, 4, -4 * maskWidth, 4 * maskWidth]) {
+          if (pixels[index + offset + 3] === 255) { full = index + offset; break; }
+        }
+      }
+      land[row * columns + column] = Math.max(1, Math.min(landforms.length, pixels[full]));
+    }
+  }
+  return land;
+}
+
+function coastalDistances(land: Uint8Array, columns = 321, rows = 193) {
+  const distance = Float32Array.from(land, (island) => island ? 10000 : 0);
+  // Two raster passes keep the inland rise soft while the shoreline stays sharp.
+  for (const reverse of [false, true]) {
+    const step = reverse ? -1 : 1;
+    for (let z = reverse ? rows - 1 : 0; reverse ? z >= 0 : z < rows; z += step) {
+      for (let x = reverse ? columns - 1 : 0; reverse ? x >= 0 : x < columns; x += step) {
+        const i = z * columns + x;
+        const side = x - step;
+        const prior = z - step;
+        if (side >= 0 && side < columns) distance[i] = Math.min(distance[i], distance[z * columns + side] + 1);
+        if (prior >= 0 && prior < rows) {
+          distance[i] = Math.min(distance[i], distance[prior * columns + x] + 1);
+          for (const neighbor of [x - 1, x + 1]) {
+            if (neighbor >= 0 && neighbor < columns) distance[i] = Math.min(distance[i], distance[prior * columns + neighbor] + Math.SQRT2);
+          }
+        }
+      }
+    }
+  }
+  return distance;
+}
+
+function ridgeSignal(x: number, z: number, ranges: readonly (readonly ArtPoint[])[], breadth = 10) {
+  let result = 0;
+  for (const spine of ranges) {
+    for (let i = 1; i < spine.length; i++) {
+      const [ax, az] = spine[i - 1];
+      const [bx, bz] = spine[i];
+      const dx = bx - ax;
+      const dz = bz - az;
+      const t = Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+      const offset = Math.hypot(x - ax - t * dx, z - az - t * dz);
+      result = Math.max(result, Math.exp(-((offset / breadth) ** 1.42)));
+    }
+  }
+  return result;
+}
+
+function worldHeights(land: Uint8Array) {
+  const shore = coastalDistances(land);
+  return Array.from(land, (island, i) => {
+    if (!island) return -0.32;
+    const x = (i % columns) * 3.125;
+    const z = Math.floor(i / columns) * 3.125;
+    const low = noise(x / 40, z / 34, 7);
+    const fault = 1 - Math.abs(noise(x / 15 + low, z / 12, 19) * 2 - 1);
+    const crags = noise(x / 5.5, z / 6.5, 31);
+    const inland = smooth(0, 8, shore[i]);
+    const chain = ridgeSignal(x, z, landforms[island - 1].ranges ?? []);
+    let landHeight = .67 + low * 2.85 + 3 * fault * fault * low + .76 * crags + chain * (5.8 + 4.8 * fault);
+    // Keep open plains and valley floors between the registered highlands.
+    const area = (cx:number,cz:number,w:number,d:number) =>
+      1 - smooth(.35,1,Math.hypot((x-cx)/w,(z-cz)/d));
+    const floor = Math.max(area(701,198,11,10),area(190,375,19,16),
+      area(546,248,14,9),area(319,380,11,7),area(508,104,12,8));
+    landHeight *= 1 - floor * .73;
+    landHeight += area(715,232,9,6) * (1.1+1.5*crags);
+    return 0.28 + inland * landHeight;
+  });
+}
+
+// Keep the mesh economical. Carve fine branching facets into the painted
+// relief on a finer grid, weighted by the broad ridge beneath each texel.
+function paintedRelief(elevations: readonly number[]) {
+  const shade = document.createElement('canvas');
+  const resolution = 2;
+  shade.width = width * resolution;
+  shade.height = height * resolution;
+  const pencil = shade.getContext('2d')!;
+  const image = pencil.createImageData(shade.width, shade.height);
+  const peaks = new Float32Array(shade.width * shade.height);
+  // Small hill groups straddle only one or two world grid cells. Draw their
+  // spurs on the denser field shared by the relief painting and the close mesh.
+  for (const path of Object.values(hillSpines)) {
+    const xs = path.map(p=>p[0]), zs = path.map(p=>p[1]);
+    const line = [path];
+    const east = Math.ceil((Math.max(...xs)+5)*resolution);
+    const south = Math.ceil((Math.max(...zs)+5)*resolution);
+    for (let j=Math.floor((Math.min(...zs)-5)*resolution); j<=south; j++) {
+      for (let i=Math.floor((Math.min(...xs)-5)*resolution); i<=east; i++) {
+        const x=i/resolution, z=j/resolution;
+        const ribs = 1 - Math.abs(2*noise(x*.64,z*.58,331)-1);
+        const signal = ridgeSignal(x,z + (ribs-.5)*.45,line,1.22);
+        const index = j*shade.width+i;
+        peaks[index] = Math.max(peaks[index],signal*(1.55+1.35*ribs));
+      }
+    }
+  }
+  const palettes = {
+    cold: [[80, 132, 120], [149, 167, 154], [232, 243, 239]],
+    temperate: [[97, 151, 119], [177, 166, 116], [253, 239, 213]],
+    warm: [[148, 153, 99], [195, 149, 91], [247, 224, 180]],
+  };
+  const spacing = (columns - 1) / shade.width;
+  for (let z = 0; z < shade.height; z++) {
+    const row = Math.floor(z * spacing);
+    const fz = z * spacing - row;
+    for (let x = 0; x < shade.width; x++) {
+      const col = Math.floor(x * spacing);
+      const fx = x * spacing - col;
+      const cell = row * columns + col;
+      const north = elevations[cell] * (1 - fx) + elevations[cell + 1] * fx;
+      const south = elevations[cell + columns] * (1 - fx) + elevations[cell + columns + 1] * fx;
+      let coarse = north * (1 - fz) + south * fz;
+      // Stonewielder’s Fist plate shows the basin ringed by mountains,
+      // with a break for the channel to the west. Keep Thol on low ground.
+      if (x > 1197 && x < 1257 && z > 652 && z < 712) {
+        const a = (x / resolution - 613.25) / 8.6;
+        const b = (z / resolution - 341.4) / 7.45;
+        const rim = Math.abs(Math.hypot(a,b) - 1 + .046 * Math.sin(a * 8));
+        const opening = a < -.3 ? smooth(.14,.52,Math.abs(b)) : 1;
+        const bank = smooth(.07,.41,coarse);
+        coarse += 4.5 * (1 - smooth(.04,.4,rim)) * opening * bank * (b < 0 ? 1 : .74);
+      }
+      const pixel = z * shade.width + x;
+      coarse += peaks[pixel] * smooth(.1,.85,coarse);
+      if (coarse <= 1) {
+        peaks[pixel] = coarse;
+        continue;
+      }
+      const warp = noise(x / 14, z / 14, 39) * 2.2;
+      const flank = 1 - Math.abs(2 * noise((.8*x + .6*z) / 11 + warp * .38, (.8*z - .6*x) / 8, 111) - 1);
+      const ribs = 1 - Math.abs(2 * noise((.6*x - .8*z) / 5.4, (.6*z + .8*x) / 4.5 + warp * .5, 109) - 1);
+      peaks[pixel] = coarse + smooth(.9, 7, coarse) * (2.4 * flank * flank + .88 * ribs - .97);
+    }
+  }
+  for (let z = 0; z < shade.height; z++) {
+    for (let x = 0; x < shade.width; x++) {
+      const i = z * shade.width + x;
+      const e = peaks[i];
+      const dx = x && x < shade.width - 1 ? peaks[i + 1] - peaks[i - 1] : 0;
+      const dz = z && z < shade.height - 1 ? peaks[i + shade.width] - peaks[i - shade.width] : 0;
+      const sun = (.58 * dx + .47 * dz + .69) / Math.sqrt(dx * dx + dz * dz + 1);
+      const light = .5 + sun * .79;
+      const wx = x / resolution, wz = z / resolution;
+      // Palette transitions lie entirely in the ocean. Sampling coarse
+      // island ids at an indented shore would leave coloured squares.
+      const north = wx < 610 && wz < 249 && (wx < 460 || wz < 184);
+      const jacuruku = wx > 404 && wx < 479 && wz >= 350 && wz < 432;
+      const cool = (wx > 722 && wz > 285 && wz < 480) || (wx > 815 && wz < 192);
+      const palette = wz > 500 || (wx > 815 && wz > 475) ? icePalette : north || jacuruku
+        ? palettes.warm : cool ? palettes.cold : palettes.temperate;
+      const forest = canopyAt(wx, wz);
+      const brush = noise(wx*.52,wz*.54,71)*.46+noise(wx*.147,wz*.17,49)*.54;
+      const low = smooth(.65, 5.7, e+(brush-.48)*2.65);
+      const high = smooth(5.7, 10.5, e);
+      for (let channel = 0; channel < 3; channel++) {
+        const middle = palette[0][channel] * (1 - low) + palette[1][channel] * low;
+        const paint = middle * (1 - high) + palette[2][channel] * high;
+        const sky = (channel === 2 ? 42 : channel === 1 ? 17 : 0) * Math.max(0, 1 - light);
+        const leaves = channel === 0 ? 46 : channel === 1 ? 102 : 72;
+        image.data[4 * i + channel] = (paint + (leaves - paint) * forest) * light + sky + (brush-.5)*20;
+      }
+      image.data[4 * i + 3] = 255;
+    }
+  }
+  pencil.putImageData(image, 0, 0);
+  return { shade, peaks };
+}
+
+function drawContours(context: CanvasRenderingContext2D, heights: readonly number[]) {
+  const spacing = 3.125;
+  for (const level of [2.3, 4.1, 5.9, 7.7, 9.5]) {
+    context.strokeStyle = level > 7 ? 'rgba(64,57,39,.38)' : 'rgba(57,62,39,.27)';
+    context.lineWidth = level > 7 ? .35 : .28;
+    context.beginPath();
+    for (let z = 0; z < rows - 1; z++) {
+      for (let x = 0; x < columns - 1; x++) {
+        const start = z * columns + x;
+        const values = [heights[start], heights[start + 1], heights[start + 1 + columns], heights[start + columns]];
+        if (values.every((value) => value < level) || values.every((value) => value >= level)) continue;
+        const corners = [[x, z], [x + 1, z], [x + 1, z + 1], [x, z + 1]];
+        const crossings = [];
+        for (let edge = 0; edge < 4; edge++) {
+          const next = (edge + 1) % 4;
+          if ((values[edge] >= level) === (values[next] >= level)) continue;
+          const t = (level - values[edge]) / (values[next] - values[edge]);
+          crossings.push([
+            spacing * (corners[edge][0] + t * (corners[next][0] - corners[edge][0])),
+            spacing * (corners[edge][1] + t * (corners[next][1] - corners[edge][1])),
+          ]);
+        }
+        for (let i = 0; i + 1 < crossings.length; i += 2) {
+          context.moveTo(crossings[i][0], crossings[i][1]);
+          context.lineTo(crossings[i + 1][0], crossings[i + 1][1]);
+        }
+      }
+    }
+    context.stroke();
+  }
+}
+
+// Shade the first few chart units of the same shelf used by the GPU.
+function engraveShelf(chart: ImageData, field:Uint8Array) {
+  const {data} = chart;
+  for(let i=0;i<field.length;i++) {
+    if (!field[i] || field[i]>107) continue;
+    const d=field[i]*12/255;
+    const edge = 1 - smooth(.18, .65, d);
+    const shelf = 1 - smooth(.65, 5, d);
+    const k = i * 4;
+    data[k] = (data[k] + shelf * 9) * (1 - .35 * edge);
+    data[k+1] = (data[k+1] + shelf * 18) * (1 - .35 * edge);
+    data[k+2] = (data[k+2] + shelf * 15) * (1 - .29 * edge);
+  }
+}
+
+// Short downhill hachures in the steeper shadows, cut from the very same
+// high-resolution field that supplies the near mesh. No independent peak list.
+function engraveSlopes(ctx:CanvasRenderingContext2D, peaks:Float32Array) {
+  const random=randomizer(1952), stride=width*2;
+  ctx.save();
+  ctx.lineCap='round';
+  for(const lit of [false,true]) {
+    ctx.beginPath();
+    for(let i=0;i<155000;i++) {
+      const x=2+random()*(width-4),z=2+random()*(height-4);
+      const k=Math.floor(z*2)*stride+Math.floor(x*2);
+      const e=peaks[k];
+      if(e<1.45) continue;
+      const dx=peaks[k+1]-peaks[k-1], dz=peaks[k+stride]-peaks[k-stride];
+      const slope=Math.hypot(dx,dz);
+      if(slope<.24||lit!==(dx+dz>0)) continue;
+      const run=(.25+random()*.94)*Math.min(1,1.35/slope);
+      ctx.moveTo(x,z);
+      ctx.quadraticCurveTo(x-dx*run*.5+dz*.07,z-dz*run*.5-dx*.07,x-dx*run,z-dz*run);
+    }
+    ctx.strokeStyle=lit?'rgba(255,242,187,.55)':'rgba(48,38,24,.46)';
+    ctx.lineWidth=lit?.23:.3;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function frame(context: CanvasRenderingContext2D) {
+  context.strokeStyle = 'rgba(212, 191, 145, 0.38)';
+  context.lineWidth = 0.65;
+  context.strokeRect(12, 12, width - 24, height - 24);
+  context.strokeRect(17, 17, width - 34, height - 34);
+  context.lineWidth = .48;
+  for (let x = 20; x < width - 18; x += 5) {
+    const tick = x % 50 === 0 ? 5 : x % 10 === 0 ? 3.1 : 1.5;
+    context.beginPath();
+    context.moveTo(x, 12); context.lineTo(x, 12 + tick);
+    context.moveTo(x, height - 12); context.lineTo(x, height - 12 - tick);
+    context.stroke();
+  }
+
+  context.save();
+  context.translate(907, 431);
+  for (let i = 0; i < 96; i++) {
+    context.rotate(Math.PI / 48);
+    context.beginPath();
+    context.moveTo(0, -32);
+    context.lineTo(0, i % 6 ? -30 : -26);
+    context.stroke();
+  }
+  for (const radius of [23, 28, 32]) {
+    context.beginPath();
+    context.arc(0, 0, radius, 0, Math.PI * 2);
+    context.stroke();
+  }
+  for (let rotation = 0; rotation < 8; rotation++) {
+    const long = rotation % 2 === 0;
+    const radius = long ? 28 : 15;
+    context.beginPath();
+    context.moveTo(0, -radius);
+    context.lineTo(5, 0);
+    context.lineTo(0, 4);
+    context.closePath();
+    context.fillStyle = long ? 'rgba(215, 191, 145, 0.64)' : 'rgba(152, 171, 157, 0.31)';
+    context.fill();
+    context.beginPath();
+    context.moveTo(0, -radius);
+    context.lineTo(-5, 0);
+    context.lineTo(0, 4);
+    context.closePath();
+    context.fillStyle = 'rgba(10, 27, 34, 0.6)';
+    context.fill();
+    context.stroke();
+    context.rotate(Math.PI / 4);
+  }
+  context.fillStyle = 'rgba(224, 202, 156, 0.86)';
+  context.font = '10px Georgia, serif';
+  context.textAlign = 'center';
+  context.fillText('N', 0, -39);
+  context.restore();
+}
+
+export function createWorldArt(adaptiveWater = true) {
+  const canvas = document.createElement('canvas');
+  const ratio = 3.4;
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  const context = canvas.getContext('2d')!;
+  context.scale(ratio, ratio);
+  const random = randomizer(460917);
+  const water = chartWater(random, noise);
+  const paths = chartPaths(water);
+
+  const mask = document.createElement('canvas');
+  mask.width = canvas.width;
+  mask.height = canvas.height;
+  const maskContext = mask.getContext('2d', { willReadFrequently: true })!;
+  maskContext.scale(ratio, ratio);
+  drawMask(maskContext, paths);
+  const land = sampleMask(maskContext.getImageData(0, 0, mask.width, mask.height).data, mask.width, mask.height);
+  const heights = worldHeights(land);
+  if (adaptiveWater) {
+    // Keep the physical height grid wet. The chart pigment under a tiny
+    // lake needs to read as land when the adaptive layer hides the fill.
+    maskContext.clearRect(0, 0, width, height);
+    drawMask(maskContext, paths, false);
+  }
+  const maskPixels = maskContext.getImageData(0, 0, mask.width, mask.height).data;
+
+  const ocean = context.createRadialGradient(450, 260, 95, 475, 305, 630);
+  ocean.addColorStop(0, '#245675');
+  ocean.addColorStop(.60, '#123551');
+  ocean.addColorStop(1, '#081e32');
+  context.fillStyle = ocean;
+  context.fillRect(0, 0, width, height);
+  context.lineJoin = 'round';
+
+  const landPaint = document.createElement('canvas');
+  landPaint.width = canvas.width;
+  landPaint.height = canvas.height;
+  const landContext = landPaint.getContext('2d')!;
+  landContext.scale(ratio, ratio);
+  const { shade, peaks } = paintedRelief(heights);
+  landContext.drawImage(shade, 0, 0, width, height);
+  drawContours(landContext, heights);
+  engraveSlopes(landContext, peaks);
+  landContext.globalCompositeOperation = 'destination-in';
+  landContext.drawImage(mask, 0, 0, width, height);
+  // Paint from the final silhouette, so no line bridges the mouth of a bay.
+  context.drawImage(landPaint, 0, 0, width, height);
+  if (!adaptiveWater) drawRivers(context, paths);
+  frame(context);
+
+  const texture = context.getImageData(0, 0, canvas.width, canvas.height);
+  const shelf=shelfField(maskPixels,canvas.width,canvas.height,ratio);
+  registerShelf(canvas,shelf);
+  engraveShelf(texture,shelf);
+  for (let offset = 0; offset < texture.data.length; offset += 4) {
+    const grain = (random() - 0.5) * 15;
+    texture.data[offset] += grain;
+    texture.data[offset + 1] += grain;
+    texture.data[offset + 2] += grain;
+  }
+  context.putImageData(texture, 0, 0);
+  // The illustration keeps its high-relief shading while the distant mesh stays
+  // shallow enough to frame ground-level routes as the camera pitches.
+  // Re-sample the original vector ink in site coordinates. Reading the coarse
+  // world triangles here would turn a curved bay into two straight edges.
+  function cityCoast(origin: ArtPoint, scale: number) {
+    const size = 560;
+    const raster = document.createElement('canvas');
+    raster.width = raster.height = size;
+    const ink = raster.getContext('2d')!;
+    ink.setTransform(2 / scale, 0, 0, 2 / scale, 160 - 2 * origin[0] / scale, 190 - 2 * origin[1] / scale);
+    drawMask(ink, paths);
+    ink.globalCompositeOperation = 'destination-out';
+    drawRivers(ink, paths);
+    const bitmap = ink.getImageData(0, 0, size, size).data;
+    const dry = new Uint8Array(size * size);
+    for (let i = 0; i < dry.length; i++) dry[i] = Number(bitmap[4 * i + 3] >= 128);
+    const inland = coastalDistances(dry, size, size);
+    const offshore = coastalDistances(dry.map(value => 1 - value), size, size);
+    return { columns: size, rows: size, heights: Array.from(inland, (d, i) => (d - offshore[i]) * .5) };
+  }
+  // Compatibility samples for the existing shoreline verification.
+  const channels = legacyRiverIds.map(id => {
+    const course = water.features.find(feature => feature.id === id)?.geometry;
+    if (course?.type !== 'line') return [];
+    const [first, ...rest] = course.points;
+    return [{ x: first[0], y: first[1] }, ...rest.flatMap(([x, z], i) => {
+      const [a, b] = course.points[i];
+      const count = Math.max(1, Math.ceil(Math.hypot(x - a, z - b) * 2));
+      return Array.from({ length: count }, (_, n) => ({ x: a + (x - a) * (n + 1) / count, y: b + (z - b) * (n + 1) / count }));
+    })];
+  });
+  // Reproduce the same inked ridge crests in three dimensions. Rasterise the
+  // vector shore on the finer lattice, including channels narrower than one
+  // overview triangle. This applies across the chart, even between named sites.
+  function hillside(left: number, top: number, step: number, count: number) {
+    const tile = document.createElement('canvas');
+    tile.width = tile.height = count;
+    const ctx = tile.getContext('2d', { willReadFrequently: true })!;
+    ctx.setTransform(1 / step, 0, 0, 1 / step, .5 - left / step, .5 - top / step);
+    drawMask(ctx, paths);
+    ctx.globalCompositeOperation = 'destination-out';
+    // Retain two wet samples across a channel even at an oblique crossing.
+    drawRivers(ctx, paths, step * 2.65);
+    const rgba = ctx.getImageData(0, 0, count, count).data;
+    const dry = new Uint8Array(count * count);
+    for (let i = 0; i < dry.length; i++) dry[i] = Number(rgba[i * 4 + 3] >= 128);
+    const onshore = coastalDistances(dry, count, count);
+    const offshore = coastalDistances(dry.map(value => 1 - value), count, count);
+    // Subpixel coverage retains a sloping bank instead of a staircase.
+    const bank = new Float32Array(dry.length);
+    for (let n = 0; n < dry.length; n++) bank[n] = onshore[n] - offshore[n] - 2 * dry[n] + .5 + rgba[n*4+3]/255;
+    return (i: number, j: number) => {
+      const at = j * count + i;
+      const smoothBank = i && j && i < count - 1 && j < count - 1
+        ? .5 * bank[at] + .125 * (bank[at-1] + bank[at+1] + bank[at-count] + bank[at+count]) : bank[at];
+      const distance = smoothBank * step;
+      if (distance <= 0) return -Math.min(2.9, -distance * (.35 + .53 * smooth(0,2,-distance)));
+      const x = left + i * step, z = top + j * step;
+      const px = Math.min(shade.width - 2, Math.max(0, 2 * x));
+      const pz = Math.min(shade.height - 2, Math.max(0, 2 * z));
+      const a = Math.floor(pz) * shade.width + Math.floor(px);
+      const fx = px % 1, fz = pz % 1;
+      const ridge = (peaks[a] * (1 - fx) + peaks[a + 1] * fx) * (1 - fz)
+        + (peaks[a + shade.width] * (1 - fx) + peaks[a + shade.width + 1] * fx) * fz;
+      const fluting = 1 - Math.abs(2 * noise(x * .78, z * .86, 144) - 1);
+      const etched = .16 + Math.max(0, ridge) * .55 + (fluting - .5) * (.12 + .46 * smooth(2,8,ridge));
+      const rise = .25 * distance;
+      return rise + (Math.max(.16, etched) - rise) * smooth(.35, 2.2 + etched * .95, distance);
+    };
+  }
+  return { canvas, water, channels, cityCoast, hillside, grid: { columns, rows, heights: heights.map((height) => height > 0 ? height * .50 : height) } };
+}

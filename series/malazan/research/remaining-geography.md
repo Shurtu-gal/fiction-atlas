@@ -1,0 +1,27 @@
+# Additional physical geography in the ten novels
+
+Reviewed 17 December 2026 against the [local omnibus](</Users/aspadhy/Books/Fiction/Malazan Book of the Fallen/The Complete Malazan Book of the Fallen - Steven Erikson.epub>), the [opening map index](book-plates.md), the [public gazetteer](../geography.ts) and the [world drawing](../../../src/world-art.ts). File names below are relative to the omnibus’s `OPS/` directory. This assessment covers the ten *Malazan Book of the Fallen* novels only.
+
+**Raraku was the largest gap and has been added during this review.** The Seven Cities sheets in *Deadhouse Gates* (`rmap2.jpg`) and *The Bonehunters* (`rmap10.jpg`) place the region northeast of Mersin, southwest of Ehrlitan and west of Karashimesh. The broad label [508,104] also provides a destination for the third opening map in *House of Chains* (`14.jpg`). That local plan gives no surveyed world point for the oasis. Use the area alone. The [mention review](mentions.md) found a clear geographic use in nine volumes.
+
+## Nine additions from the regional maps
+
+All nine features below are now on the map. The Trate marker moved slightly to [100.4,325.9] to sit on the bank of the small stream at the inlet. The coordinates below record the original estimates before fitting them to the relief.
+
+Coordinates are approximate label centres in the 1,000 × 600 illustration. The first number increases east and the second south. I checked the suggestions against the land outlines, existing water cuts and local controls. The plates establish the relative positions. No single projection fits all of them. Only the two settlements below merit city markers.
+
+| Priority | Feature and suggested position | Strongest printed evidence | What a reader should see |
+| ---: | --- | --- | --- |
+| 1 | **Rhivi Plain** [701,198] | *Gardens of the Moon* `f0011-01.gif` and *Memories of Ice* `map1.jpg` | Broad open ground north of Pale. Keep the central label west of the river, east of the Moranth heights and below the forest belt. The existing relief and river provide the frame. |
+| 2 | **Blackdog Forest** [702,186] | The same two Genabackis sheets | The woodland lies south of Mott, east of Nathilog and north of the open plain. The existing canopy is already centred near [701,186]. A searchable forest label would identify what readers see. Keep Mott Wood separate. |
+| 3 | **Gadrobi Hills** [715,232] | The same two sheets, cross-checked against the [Lake Azur registration](../registration/controls.json) in the stand-alone first volume | Low hills east of Darujhistan, along the southeastern lake edge and west of Saltoan. Keep the label on dry land and use a low rise. The city’s Gadrobi District is a separate feature. |
+| 4 | **Bluerose**, settlement [152,352] | *Reaper’s Gale* `rmap7.jpg` and *Dust of Dreams* `f0012-1.gif`, the latter rotated clockwise | The settlement mark stands on the western bank of the Bluerose Sea, facing the island, south of Jasp and across the inlet from Drene. Fit the town to the mainland bank. Distinguish the town from the water and wider region in search and in later mention reviews. |
+| 5 | **Trate**, settlement [100,325] | *Midnight Tides* `rmap6.jpg`. The stand-alone spread `OEBPS/Images/Midnight_Tides_02.jpg` and `_03.jpg` shows the same inlet. | Trate lies northeast of Dresh, east of Fent Reach and just inland from Trate Inlet. Its stream faces west toward the bight near [97,327]. The [enlarged spread](labels-west.md) distinguishes this stream from the Katter. The watercourse farther south at Dresh is separate. |
+| 6 | **Wickan Plains** [546,248] | *The Bonehunters* `rmap9.jpg` | Open northeastern Quon Tali, north of Unta and northwest of Gris. Keep the plains on the east side of the northern inlet and above the tributary belt. The regional label needs no fixed border. |
+| 7 | **Awl’dan** [190,375] | *Reaper’s Gale* `rmap7.jpg` and *Dust of Dreams* `f0012-1.gif` | Wide inland country southeast of Drene and east of the mountain belt around the Bluerose Sea. Place the label on the open side of the ridge, leaving space for the river crossing the plain. Its precise eastern extent remains uncertain. |
+| 8 | **Estobanse** [319,380] | *The Crippled God* `map.gif` | An inland valley west of Trelat and northwest of Kolanse City. The printed mountain belts frame the valley to the north and south. A broad regional label and lower central relief would orient the reader away from the coast. Avoid drawing a political boundary. |
+| 9 | **Kokakal Sea** [450,92] | *Deadhouse Gates* `rmap2.jpg` and *The Bonehunters* `rmap10.jpg` | A north-facing inlet above Yath Alban, west of Y’Ghatan. The current shore has only a shallow indentation. If deepening it, keep an opening to the northern ocean and a continuous western shore at the Olyphara foothills. |
+
+## Scope of the remaining work
+
+The first three additions would make the already drawn terrain around Pale and Lake Azur easier to read. Lether’s two towns need different treatment. Bluerose can use the existing bank, while Trate needs its river and inlet. The late eastern sheet gives a strong local arrangement near Kolanse but points off the page toward the Glass Desert. That arrow alone cannot support a precise desert boundary or a city location. The printed maps also include numerous local streets, small villages and unnamed marks. Coverage of all twenty sheets does not establish that every feature has been drawn.

@@ -1,19 +1,22 @@
+import { capustanNames } from '../series/malazan/capustan-plan.ts';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { library } from '../malazan/library.ts';
-import { platesByBook } from '../malazan/plate-index.ts';
-import { sceneSettings } from '../malazan/scene-settings.ts';
-import { cityNames, cityIndex } from '../malazan/labels-city.ts';
-import { letherasNames } from '../malazan/labels-letheras.ts';
-import { eastNames, eastIndex } from '../malazan/labels-east.ts';
-import { northNames, northIndex } from '../malazan/labels-north.ts';
-import { westNames, westIndex } from '../malazan/labels-west.ts';
-import { geography } from '../malazan/geography.ts';
+import { library } from '../series/malazan/library.ts';
+import { platesByBook } from '../series/malazan/plate-index.ts';
+import { sceneSettings } from '../series/malazan/scene-settings.ts';
+import { cityNames, cityIndex } from '../series/malazan/labels-city.ts';
+import { letherasNames } from '../series/malazan/labels-letheras.ts';
+import { eastNames, eastIndex } from '../series/malazan/labels-east.ts';
+import { northNames, northIndex } from '../series/malazan/labels-north.ts';
+import { westNames, westIndex } from '../series/malazan/labels-west.ts';
+import { geography } from '../series/malazan/geography.ts';
 import { chartKey } from '../src/chart-names.ts';
-import { checkpointsFor, fileFor, isReading, makeReading, type Mention } from '../src/reading.ts';
-import { book } from '../malazan/book.ts';
-import { data } from '../malazan/facts.ts';
-import { compileStory, type StoryRows } from '../malazan/compile-story.ts';
-import { physicalSheets, storyLayers } from '../malazan/physical-sheets.ts';
+import { checkpointsFor, clearPlaces, fileFor, isReading, makeReading, type Mention } from '../src/reading.ts';
+import { composeMap } from '../src/geographic-atlas.ts';
+import { discoveryAreas, mergeDiscovery, type DiscoveryArea } from '../src/map-discovery.ts';
+import { book } from '../series/malazan/book.ts';
+import { data } from '../series/malazan/facts.ts';
+import { compileStory, type StoryRows } from '../series/malazan/compile-story.ts';
+import { physicalSheets, storyLayers } from '../series/malazan/physical-sheets.ts';
 import { buildSnapshot } from '../src/snapshots.ts';
 import { isSnapshot } from '../src/checkpoint.ts';
 import { isReliefGrid, isTerrainMesh } from '../src/relief-grid.ts';
@@ -37,7 +40,7 @@ for (const item of [...data.facts, ...data.panels, ...terrainClaims, ...sightlin
 }
 
 const publicRoot = new URL('../public/', import.meta.url);
-const allNames = [...cityNames,...letherasNames,...eastNames,...northNames,...westNames].map(f =>
+const allNames = [...cityNames,...capustanNames,...letherasNames,...eastNames,...northNames,...westNames].map(f =>
   f.id === 'maiten-river' && !f.city ? {...f,id:'maiten-watershed'} : f);
 const transcribed = { ...cityIndex,...eastIndex,...northIndex,...westIndex };
 const plateAliases: Record<string,string> = { 'Meningalle Ocean': 'seekers-deep', 'Cawn Sea': 'bay-of-nap' };
@@ -50,10 +53,11 @@ for (const f of allNames) {
   used.add(f.id);
 }
 const byBook: Record<string, Mention[]> = JSON.parse(await readFile(
-  new URL('../malazan/research/mentions.json', import.meta.url), 'utf8'));
+  new URL('../series/malazan/research/mentions.json', import.meta.url), 'utf8'));
 await writeFile(new URL('../public/landscapes.json', import.meta.url), JSON.stringify(physicalSheets(data)));
+let priorDiscovery: DiscoveryArea[] = [];
 for (const [index, volume] of library.entries()) {
-  const storyPath = '../malazan/story/'+String(index+1).padStart(2,'0')+'.json';
+  const storyPath = '../series/malazan/story/'+String(index+1).padStart(2,'0')+'.json';
   const storyRows: StoryRows = JSON.parse(await readFile(new URL(storyPath,import.meta.url),'utf8'));
   const story = compileStory(volume,storyRows,index === 0 ? data : undefined);
   const scenes = [...sceneSettings[volume.id] ?? [],...story.scenes];
@@ -83,15 +87,18 @@ for (const [index, volume] of library.entries()) {
     throw new Error('Check edition index for ' + volume.id);
   }
   await mkdir(new URL('.', new URL(fileFor(volume,'start'),publicRoot)), { recursive: true });
-  await Promise.all(checkpointsFor(volume).map(async ({ id }) => {
-    const reading = makeReading(volume, id, platesByBook[index], records, scenes);
+  const positions = checkpointsFor(volume);
+  const discoveries = await Promise.all(positions.map(async ({ id }) => {
+    const reading = makeReading(volume, id, platesByBook[index], records, scenes, priorDiscovery);
     reading.coverage = story.coverage;
     reading.names = names;
     reading.index = printed;
     const layer = storyLayers(buildSnapshot(story.data,id));
-    if(!isSnapshot(layer,id,checkpointsFor(volume),volume.id)) throw new Error('Unreadable story for '+volume.id+'/'+id);
+    if(!isSnapshot(layer,id,positions,volume.id)) throw new Error('Unreadable story for '+volume.id+'/'+id);
     if (!isReading(reading, volume, id, layer.panels)) throw new Error('Invalid reading data for ' + volume.id + '/' + id);
     if (!reading.scenes.every(scene => layer.panels.some(p => p.id === scene.place))) throw new Error('Scene has no matching map');
     await writeFile(new URL(fileFor(volume, id), publicRoot), JSON.stringify({ ...layer, checkpoint: id, reading }));
+    if (id === volume.sections.at(-1)?.id) return discoveryAreas(composeMap(geography, {}, layer).panels, clearPlaces(reading),reading.names);
   }));
+  priorDiscovery = mergeDiscovery([...priorDiscovery,...(discoveries.at(-1) ?? [])]);
 }

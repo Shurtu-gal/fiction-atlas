@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "shared:material/limestone",
+      "source": "https://polyhaven.com/a/medieval_blocks_02",
+      "author": "Rob Tuytel",
+      "licence": "CC0-1.0",
+      "widthMeters": 1.5,
+      "repeatDrawingUnits": 2.2,
+      "tier": "close",
+      "processing": "Unmodified 1K JPEG",
+      "files": [
+        {
+          "path": "assets/materials/medieval_blocks_02_diff.jpg",
+          "sha256": "91bc9f13dba69588efeaed86bd4490c4aae5d3381351a934e4d3fc5222c01a6c",
+          "space": "sRGB"
+        },
+        {
+          "path": "assets/materials/medieval_blocks_02_nor_gl.jpg",
+          "sha256": "aa5793843285dccc2494ef61a0f76003aa57096366307647659d0db9236bed7f",
+          "space": "linear"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/clay-tile",
+      "source": "https://polyhaven.com/a/clay_roof_tiles_02",
+      "author": "Amal Kumar",
+      "licence": "CC0-1.0",
+      "widthMeters": 2.5,
+      "repeatDrawingUnits": 1.35,
+      "tier": "close",
+      "processing": "Unmodified 1K JPEG",
+      "files": [
+        {
+          "path": "assets/materials/clay_roof_tiles_02_diff.jpg",
+          "sha256": "227a062b38b170e02c27eaa513dae45dc8bc893a62cbd8d0c08e2c32b381fc25",
+          "space": "sRGB"
+        },
+        {
+          "path": "assets/materials/clay_roof_tiles_02_nor_gl.jpg",
+          "sha256": "1548d3ebce335a4590d9e421556c4189a7b63852c793a568c71b9e533f8b62d5",
+          "space": "linear"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/cobbles",
+      "source": "https://polyhaven.com/a/cobblestone_color",
+      "author": "Rob Tuytel",
+      "licence": "CC0-1.0",
+      "widthMeters": 2.4,
+      "repeatDrawingUnits": 2.6,
+      "tier": "close",
+      "processing": "Unmodified 1K JPEG",
+      "files": [
+        {
+          "path": "assets/materials/cobblestone_color_diff.jpg",
+          "sha256": "bcd48286399ad7f5f5690a5b42147e564bc438ba9dd368e4df4999a727914a2a",
+          "space": "sRGB"
+        },
+        {
+          "path": "assets/materials/cobblestone_color_nor_gl.jpg",
+          "sha256": "77f2e4e16726c29a48d855f717c9cd49c3f987d7c0f91114408d30e593bb3a45",
+          "space": "linear"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/grass-rock",
+      "source": "https://polyhaven.com/a/aerial_grass_rock",
+      "author": "Rob Tuytel",
+      "licence": "CC0-1.0",
+      "widthMeters": 15,
+      "repeatDrawingUnits": null,
+      "tier": "close",
+      "processing": "512 px JPEG from 1K source, see materials/nature/credits.md",
+      "files": [
+        {
+          "path": "assets/materials/nature/aerial_grass_rock_diff.jpg",
+          "sha256": "abc44ebd8148740fe3d08aca58caf411596fb804c77fcda93cdd5bea103c332c",
+          "space": "sRGB"
+        },
+        {
+          "path": "assets/materials/nature/aerial_grass_rock_nor_gl.jpg",
+          "sha256": "882e65d8c7d07be7c35d4dad5149c73890b9fb32d238f79e9f7af3ccdc631e16",
+          "space": "linear"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/forest-soil",
+      "source": "https://polyhaven.com/a/forest_ground_04",
+      "author": "Rob Tuytel and Rico Cilliers",
+      "licence": "CC0-1.0",
+      "widthMeters": 3.2,
+      "repeatDrawingUnits": null,
+      "tier": "close",
+      "processing": "512 px JPEG from 1K source, see materials/nature/credits.md",
+      "files": [
+        {
+          "path": "assets/materials/nature/forest_ground_04_diff.jpg",
+          "sha256": "9b62311a09fbea743d67e47b6f15db311f99a74d991b1c47768b82447c8041ca",
+          "space": "sRGB"
+        },
+        {
+          "path": "assets/materials/nature/forest_ground_04_nor_gl.jpg",
+          "sha256": "ea0da209ba2d52b9dcc5ab072e3ba6fce10863a8b0ee54c4d8ccb01b968913c8",
+          "space": "linear"
+        }
+      ]
+    },
+    {
+      "id": "shared:architecture/stone-arch",
+      "source": "assets/architecture/stone-arch.ts",
+      "author": "Fiction Atlas",
+      "licence": "project-original",
+      "dependencies": [
+        "shared:material/limestone"
+      ],
+      "tier": "close"
+    },
+    {
+      "id": "shared:shader/water",
+      "source": "assets/shaders/water-surface.ts",
+      "author": "Fiction Atlas",
+      "licence": "project-original",
+      "dependencies": [],
+      "tier": "region"
+    },
+    {
+      "id": "shared:vegetation/temperate",
+      "source": "assets/vegetation/forms.ts",
+      "author": "Fiction Atlas",
+      "licence": "project-original",
+      "dependencies": [],
+      "tier": "close"
+    },
+    {
+      "id": "shared:shader/terrain",
+      "source": "assets/shaders/ground.ts",
+      "author": "Fiction Atlas",
+      "licence": "project-original",
+      "dependencies": [
+        "shared:material/grass-rock",
+        "shared:material/forest-soil"
+      ],
+      "tier": "close"
+    }
+  ]
+}

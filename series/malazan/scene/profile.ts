@@ -1,0 +1,35 @@
+import type { SceneProfile } from '../../../engine/series/scene.ts';
+import { malazan } from '../series.ts';
+import { createWorldArt } from './world-art.ts';
+import { daruScale, daruWharf, gadrobiRelief, daruRoadHeight } from './daru-art.ts';
+import { updateLandscapeDetail, worldMaterial, buildOpenTerrain, buildRegionalTerrain, populateLandscape,
+  sceneWidth, sceneDepth } from './terrain-scene.ts';
+
+export const profile: SceneProfile = {
+  id:malazan.id, bounds:malazan.bounds, assets:malazan.requires, sheetSize:[sceneWidth,sceneDepth],
+  principal:new Set(['malaz-city','itko-kan','unta','darujhistan','genabaris','pale','letheras','aren',
+    'capustan','kolanse-city','ehrlitan','yghatan']),
+  waterfront:{city:'darujhistan',anchor:daruWharf,scale:daruScale,hill:'gadrobi-hills',relief:gadrobiRelief},
+  alternateLabels:{'owndos-sea':'lake-blued'},
+  framing:{
+    'lake-azur':{region:[44,29]}, 'gadrobi-hills':{region:46},
+    'malaz-city':{streets:true,anchor:[28,45],scale:.079},
+    'itko-kan':{pin:true,reach:8},
+    pale:{focus:[83,41],anchor:[95,38],fit:.76,scale:.108},
+    capustan:{streets:true,scale:.098,focus:[60,24],fit:.62,pointFit:.47},
+    letheras:{streets:true,fit:.97,pointFit:.64},
+    darujhistan:{streets:true,scale:daruScale,anchor:daruWharf,localBounds:[20,16,115,74],
+      crossings:{'two-ox-gate':[25.5,48],'maiten-bridge':[22.7,45.7]}},
+  },
+  updateDetail:updateLandscapeDetail, createWorldArt, worldMaterial, buildOpenTerrain, buildRegionalTerrain, populateLandscape,
+  routeHeight(panel,height) {
+    return (x,z)=>{
+      if (panel.id==='darujhistan') return daruRoadHeight(height,x,z);
+      if (panel.profile==='approach' && z>61.5 && z<74.2 && Math.abs(x-60)<1.6) return 3.42+(z-62)*.07;
+      if (panel.id==='malaz-city' && ((Math.abs(x-60)<.75 && z>50.7 && z<57.45)
+        || (Math.abs(x-75.9)<.75 && z>35.6 && z<42.65))) return Math.max(height(x,z),1.25);
+      return height(x,z);
+    };
+  },
+  markerHeight:(panel,at,height)=>panel.id==='malaz-city' && at[0]===60 && at[1]===54.1 ? ()=>1.18 : height,
+};

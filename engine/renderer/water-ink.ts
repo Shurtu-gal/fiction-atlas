@@ -1,0 +1,259 @@
+import * as THREE from 'three';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { waterInkFragment, waterInkVertex, waterSymbolFragment, waterSymbolVertex } from '../../assets/shaders/water-ink.ts';
+import { chooseWaterStyle, measureWater, simplifyWaterLine, type WaterStyle } from '../terrain/water-detail.ts';
+import { waterSegmentDistanceSq, type WaterNetwork, type WaterPoint } from '../terrain/water.ts';
+
+type Feature = WaterNetwork['features'][number];
+type GroundHeight = (x: number, z: number) => number;
+type Basin = {
+  feature: Feature; ring: readonly WaterPoint[]; mesh: THREE.Mesh; symbol: THREE.Points;
+  style?: WaterStyle;
+  levels: { kept: readonly number[]; geometry: THREE.BufferGeometry }[];
+};
+type Channel = {
+  feature: Feature; points: WaterPoint[]; width: number; heights: number[];
+  styles: (WaterStyle | undefined)[]; style?: WaterStyle;
+};
+
+const waterColor = 0x246078;
+const depthOffset = .06;
+
+function sampleCourse(points: readonly WaterPoint[]) {
+  const course = [points[0]];
+  for (let i = 1; i < points.length; i++) {
+    const [x, z] = points[i - 1], [ex, ez] = points[i];
+    const steps = Math.max(1, Math.ceil(Math.hypot(ex - x, ez - z) / .95));
+    for (let n = 1; n <= steps; n++) course.push([THREE.MathUtils.lerp(x, ex, n / steps), THREE.MathUtils.lerp(z, ez, n / steps)]);
+  }
+  return course;
+}
+
+function fillGeometry(rings: readonly (readonly WaterPoint[])[], height: GroundHeight) {
+  const [edge, ...holes] = rings.map(ring => ring.map(([x,z]) => new THREE.Vector2(x,z)));
+  const triangles = THREE.ShapeUtils.triangulateShape(edge, holes);
+  const vertices = [edge, ...holes].flat();
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices.flatMap(({ x, y }) => [x, height(x, y), y]), 3));
+  geometry.setIndex(triangles.flat());
+  return geometry;
+}
+
+function lineBatch(size: number, color: number, linewidth: number, worldUnits: boolean) {
+  const capacity = Math.max(1, size);
+  const geometry = new LineSegmentsGeometry().setPositions(new Float32Array(capacity * 6));
+  const buffer = (geometry.getAttribute('instanceStart') as THREE.InterleavedBufferAttribute).data;
+  buffer.setUsage(THREE.DynamicDrawUsage);
+  const parameters = new THREE.InstancedBufferAttribute(new Float32Array(capacity * 3), 3);
+  parameters.setUsage(THREE.DynamicDrawUsage);
+  geometry.setAttribute('waterParameters', parameters);
+  const material = new LineMaterial({ color, linewidth, worldUnits, transparent: true, depthWrite: false, alphaToCoverage: true });
+  const useChannelWidth = (shader: string) => worldUnits
+    ? shader.replace('uniform float linewidth;', '').replace(/\blinewidth\b/g, 'vWaterWidth') : shader;
+  material.vertexShader = 'attribute vec3 waterParameters; varying float vWaterWeight; varying float vWaterWidth;\n'
+    + useChannelWidth(material.vertexShader).replace('void main() {', `
+      void main() {
+        vWaterWeight = position.y < .5 ? waterParameters.x : waterParameters.y;
+        vWaterWidth = waterParameters.z;
+      `);
+  material.fragmentShader = 'varying float vWaterWeight; varying float vWaterWidth;\n'
+    + useChannelWidth(material.fragmentShader).replace('gl_FragColor = vec4( diffuseColor.rgb, alpha );',
+      'gl_FragColor = vec4( diffuseColor.rgb, alpha * vWaterWeight );');
+  const mesh = new LineSegments2(geometry, material);
+  mesh.frustumCulled = false;
+  mesh.renderOrder = 2;
+  return { mesh, buffer, geometry, material, parameters };
+}
+
+// Fade only once the close bed is established. Leave an overlap along
+// the rectangular seam, where the terrain patch feathers into the chart.
+function chartCoverage([x, z]: WaterPoint, cut: THREE.Vector4, blend: number) {
+  const edge = Math.min(x - cut.x, cut.z - x, z - cut.y, cut.w - z);
+  return 1 - THREE.MathUtils.smoothstep(blend, .55, 1) * THREE.MathUtils.smoothstep(edge, 0, 2.4);
+}
+
+export class WaterInk {
+  readonly object = new THREE.Group();
+  private basins: Basin[] = [];
+  private channels: Channel[] = [];
+  private readonly strokes: ReturnType<typeof lineBatch>;
+  private readonly banks: ReturnType<typeof lineBatch>;
+  private readonly inkMaterial: THREE.ShaderMaterial;
+  private readonly symbolMaterial: THREE.ShaderMaterial;
+  private readonly cut = { value: new THREE.Vector4() };
+  private readonly blend = { value: 0 };
+  private readonly density = { value: 1 };
+  private readonly vector = new THREE.Vector3();
+  private readonly groundHeight: GroundHeight;
+
+  visibleMode(id: string) {
+    const basin = this.basins.find(item => item.feature.id === id);
+    if (basin) return basin.mesh.visible ? 'fill' : basin.symbol.visible ? 'symbol' : basin.style?.mode;
+    return this.channels.find(channel => channel.feature.id === id)?.style?.mode;
+  }
+
+  constructor(network: WaterNetwork, groundHeight: GroundHeight) {
+    this.groundHeight = groundHeight;
+    const uniforms = { waterCut: this.cut, reliefBlend: this.blend, waterColour: { value: new THREE.Color(waterColor) } };
+    this.inkMaterial = new THREE.ShaderMaterial({ uniforms, vertexShader: waterInkVertex, fragmentShader: waterInkFragment,
+      side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 });
+    this.symbolMaterial = new THREE.ShaderMaterial({ uniforms: { ...uniforms, waterPixelRatio: this.density },
+      vertexShader: waterSymbolVertex, fragmentShader: waterSymbolFragment, transparent: true, depthWrite: false });
+    let segments = 0;
+    const endpoints = network.features.flatMap(({ geometry }) => geometry.type === 'line'
+      ? [geometry.points[0], geometry.points[geometry.points.length - 1]] : []);
+    for (const feature of network.features) {
+      const { geometry } = feature;
+      if (geometry.type === 'line') {
+        const points = sampleCourse(geometry.points);
+        this.channels.push({ feature, points, width: geometry.width,
+          heights: points.map(([x, z]) => this.height(x, z)), styles: [] });
+        segments += points.length - 1;
+      } else if (feature.kind === 'lake') {
+        const [ring, ...holes] = geometry.rings;
+        const full = ring.map((_, i) => i);
+        // Protect mouths and island holes in all tiers. The split at the
+        // opposite shore makes the simplifier preserve the closed contour.
+        const fixed = [Math.floor(ring.length / 2)];
+        for (const [x, z] of endpoints) {
+          let nearest = .75 ** 2, index = -1;
+          for (const [i, [east, south]] of ring.entries()) {
+            const distance = (east - x) ** 2 + (south - z) ** 2;
+            if (distance < nearest) { nearest = distance; index = i; }
+          }
+          if (index >= 0) fixed.push(index);
+        }
+        const lod = [.32, .12, 0].map(error => error ? simplifyWaterLine(ring, fixed, error) : full);
+        const levels = lod.filter((kept, i) => kept.length >= 3 && (i === lod.length - 1 || kept.length !== lod[i + 1].length))
+          .map(kept => ({ kept, geometry: fillGeometry([kept.map(index => ring[index]), ...holes], (x, z) => this.height(x, z)) }));
+        const mesh = new THREE.Mesh(levels[levels.length - 1].geometry, this.inkMaterial);
+        const [x, z] = feature.anchor ?? [(feature.bounds.left + feature.bounds.right) / 2, (feature.bounds.top + feature.bounds.bottom) / 2];
+        const symbol = new THREE.Points(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, this.height(x, z), z)]),
+          this.symbolMaterial);
+        mesh.renderOrder = symbol.renderOrder = 2;
+        mesh.visible = symbol.visible = false;
+        this.basins.push({ feature, ring, mesh, symbol, levels });
+        this.object.add(mesh, symbol);
+      }
+    }
+    this.strokes = lineBatch(segments, waterColor, 1.3, false);
+    this.banks = lineBatch(segments, waterColor, 1, true);
+    this.object.add(this.strokes.mesh, this.banks.mesh);
+  }
+
+  // The active geometry is released by the scene traversal. Alternate
+  // levels are owned only here and may have GPU buffers from earlier views.
+  dispose() {
+    for (const { mesh, levels } of this.basins) {
+      for (const level of levels) if (level.geometry !== mesh.geometry) level.geometry.dispose();
+    }
+  }
+
+  private height(x: number, z: number) {
+    return this.groundHeight(x, z) + depthOffset;
+  }
+
+  private selectOutline(basin: Basin, projected: (WaterPoint | undefined)[]) {
+    for (const { kept, geometry } of basin.levels) {
+      let within = true;
+      for (let j = 1; j < kept.length && within; j++) {
+        const first = kept[j - 1], last = kept[j];
+        const a = projected[first], b = projected[last];
+        for (let i = first + 1; i < last; i++) {
+          const point = projected[i];
+          if (!a || !b || !point || waterSegmentDistanceSq(point[0], point[1], a, b) > .75 ** 2) {
+            within = false;
+            break;
+          }
+        }
+      }
+      if (within) {
+        basin.mesh.geometry = geometry;
+        return;
+      }
+    }
+  }
+
+  update(camera: THREE.Camera, width: number, height: number, cut: THREE.Vector4, blend: number, pixelRatio = 1) {
+    this.cut.value.copy(cut);
+    this.blend.value = blend;
+    this.density.value = pixelRatio;
+    const viewport = { width, height };
+    let nearClipped = false;
+    const project = ([x, z]: WaterPoint): WaterPoint | undefined => {
+      const p = this.vector.set(x, this.height(x, z), z).applyMatrix4(camera.matrixWorldInverse);
+      const behindCamera = p.z >= 0;
+      p.applyMatrix4(camera.projectionMatrix);
+      if (behindCamera || p.z < -1) {
+        nearClipped = true;
+        return undefined;
+      }
+      return p.z > 1 ? undefined : [(p.x + 1) * width / 2, (1 - p.y) * height / 2];
+    };
+
+    for (const basin of this.basins) {
+      nearClipped = false;
+      const projected: (WaterPoint | undefined)[] = [];
+      const sample = measureWater(basin.ring, point => {
+        const position = project(point);
+        projected.push(position);
+        return position;
+      }, viewport, { closed: true });
+      if (sample.visible && sample.projectedArea) {
+        basin.style = chooseWaterStyle({ ...sample, kind: 'basin', importance: basin.feature.importance }, basin.style);
+      }
+      const useFullOutline = nearClipped && projected.some(Boolean);
+      basin.mesh.visible = useFullOutline || (sample.visible && basin.style?.mode === 'fill');
+      basin.symbol.visible = sample.visible && !useFullOutline && basin.style?.mode === 'symbol';
+      if (useFullOutline) basin.mesh.geometry = basin.levels[basin.levels.length - 1].geometry;
+      else if (basin.mesh.visible) this.selectOutline(basin, projected);
+    }
+
+    this.strokes.material.resolution.set(width, height);
+    this.banks.material.resolution.set(width, height);
+    let strokeCount = 0, bankCount = 0;
+    for (const channel of this.channels) {
+      const sample = measureWater(channel.points, project, viewport);
+      if (!sample.visible || !sample.visibleLength) continue;
+      const attached = Boolean(channel.feature.connections?.length);
+      channel.style = chooseWaterStyle({ ...sample, kind: 'channel', importance: channel.feature.importance, attached }, channel.style);
+      if (channel.style.mode === 'hidden') continue;
+      for (let i = 1; i < channel.points.length; i++) {
+        const a = channel.points[i - 1], b = channel.points[i];
+        const local = measureWater([a, b], project, viewport, { channelWidth: channel.width });
+        if (!local.visibleLength) continue;
+        const style = chooseWaterStyle({ ...local, kind: 'channel', importance: 'major' }, channel.styles[i - 1]);
+        channel.styles[i - 1] = style;
+        const startCoverage = chartCoverage(a, cut, blend);
+        const endCoverage = chartCoverage(b, cut, blend);
+        if (startCoverage <= 0 && endCoverage <= 0) continue;
+        if (style.bankWeight > 0) bankCount = writeReach(this.banks, bankCount, style.bankWeight);
+        if (style.bankWeight < 1) strokeCount = writeReach(this.strokes, strokeCount, 1 - style.bankWeight);
+
+        function writeReach(batch: ReturnType<typeof lineBatch>, index: number, opacity: number) {
+          const positions = batch.buffer.array;
+          const at = index * 6;
+          positions[at] = a[0];
+          positions[at + 1] = channel.heights[i - 1];
+          positions[at + 2] = a[1];
+          positions[at + 3] = b[0];
+          positions[at + 4] = channel.heights[i];
+          positions[at + 5] = b[1];
+          batch.parameters.setXYZ(index, startCoverage * opacity, endCoverage * opacity, channel.width);
+          return index + 1;
+        }
+      }
+    }
+
+    this.strokes.geometry.instanceCount = strokeCount;
+    this.strokes.mesh.visible = strokeCount > 0;
+    this.strokes.buffer.needsUpdate = strokeCount > 0;
+    this.strokes.parameters.needsUpdate = strokeCount > 0;
+    this.banks.geometry.instanceCount = bankCount;
+    this.banks.mesh.visible = bankCount > 0;
+    this.banks.buffer.needsUpdate = bankCount > 0;
+    this.banks.parameters.needsUpdate = bankCount > 0;
+  }
+}

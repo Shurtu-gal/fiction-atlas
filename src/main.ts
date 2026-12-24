@@ -1,13 +1,14 @@
 import './styles.css';
-import { book } from '../malazan/book.ts';
-import { library } from '../malazan/library.ts';
+import type { SeriesPack } from '../engine/series/pack.ts';
+import type { SceneProfile } from '../engine/series/scene.ts';
+import { mountAtlas } from '../engine/renderer/atlas.ts';
+import { activeSeries } from './series-registry.ts';
+import { profile as activeScene } from '../series/malazan/scene/profile.ts';
+import { storageKeys } from '../engine/reading/progress.ts';
 import { nameKind, type MapName, type PrintedName } from './chart-names.ts';
-import { checkpointsFor, clearPlaces, fileFor, isReading, type Reading } from './reading.ts';
-import type { AtlasEntry, MapPanel as Panel, MapSnapshot as Snapshot, PhysicalSheet } from './atlas-types.ts';
-import { geography } from '../malazan/geography.ts';
-import { composeMap } from './geographic-atlas.ts';
-import { isSnapshot } from './checkpoint.ts';
-import { WorldMap } from './world-map.ts';
+import { checkpointsFor, type Reading } from '../engine/reading/reading.ts';
+import type { CloudDiscovery } from './map-discovery.ts';
+import type { AtlasEntry, MapPanel as Panel, MapSnapshot as Snapshot } from './atlas-types.ts';
 import { storyCoverage } from './coverage.ts';
 import { fieldNotes, type ChapterNotes } from './field-notes.ts';
 
@@ -24,6 +25,14 @@ function node<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, 
   return result;
 }
 
+const template=element('atlas').cloneNode(true) as HTMLElement;
+let release:(()=>void)|undefined;
+
+export function openSeries(pack: SeriesPack, profile: SceneProfile) {
+  release?.();
+  const library=pack.volumes;
+  element('title').textContent=pack.title;
+  element('series').textContent=pack.subtitle ?? 'Fiction Atlas';
 const shell = element('atlas');
 const viewport = element('map');
 const picker = element<HTMLSelectElement>('checkpoint');
@@ -44,43 +53,55 @@ const mapView = element('map-view');
 const mapTitle = element('map-title');
 const mapNote = element('map-note');
 const kindLabels = { place: 'Place', character: 'Character', army: 'Army', route: 'Route' };
-const prefix = 'fiction-atlas:' + book.id + ':';
+const keyFor = storageKeys(pack);
 function read(key: string) {
-  try { return localStorage.getItem(prefix + key); } catch { return null; }
+  try { return localStorage.getItem(keyFor(key)); } catch { return null; }
 }
 function save(key: string, value: string) {
-  try { localStorage.setItem(prefix + key, value); } catch { /* Private, temporary session. */ }
+  try { localStorage.setItem(keyFor(key), value); } catch { /* Private, temporary session. */ }
 }
 let volume = library[0];
 let positions = checkpointsFor(volume);
 let reading: Reading | undefined;
 let charted = new Set<string>();
 let cloudy = read('clouds') === 'on';
-const progressKey = () => volume === library[0] ? 'checkpoint' : 'checkpoint:' + volume.id;
+let cloudDiscovery: CloudDiscovery | undefined;
+const progressKey = () => pack.progressKey(volume.id);
 
 let checkpointId = '';
 let snapshot: Snapshot | undefined;
-let pending: AbortController | undefined;
-let permanent: Promise<Record<string, PhysicalSheet>> | undefined;
-
-function loadLandscape() {
-  permanent ??= fetch(import.meta.env.BASE_URL + 'landscapes.json').then(async (response) => {
-    if (!response.ok) throw new Error('Map unavailable');
-    return await response.json() as Record<string, PhysicalSheet>;
-  }).catch((error) => { permanent = undefined; throw error; });
-  return permanent;
-}
-
-const atlas = new WorldMap(viewport, element('labels'), showDetails, showName,showSiteGroup);
+const mounted=mountAtlas(viewport,pack,profile,{
+  entry:showDetails, name:showName, group:showSiteGroup, clouds:()=>cloudy,
+  ready(data, state, discovery) {
+    reading=data;
+    snapshot=state;
+    cloudDiscovery=discovery;
+    charted=new Set(discovery.charted);
+    scope=storyCoverage(volume,checkpointId,reading.coverage);
+    coverage.textContent=scope.label;
+    coverage.disabled=false;
+    clouds.disabled=!atlas.available;
+    search.disabled=false;
+    updateCaption();
+  },
+  failed(){
+    snapshot=undefined;
+    reading=undefined;
+    cloudDiscovery=undefined;
+    loadError.hidden=false;
+    updateCaption();
+  },
+});
+const atlas=mounted.map;
 
 for (const [index, entry] of library.entries()) volumePicker.add(new Option((index + 1) + ' · ' + entry.title, entry.id));
 function selectVolume(id: string | null) {
   volume = library.find(v => v.id === id) ?? library[0];
   positions = checkpointsFor(volume);
   volumePicker.value = volume.id;
-  document.title = volume.title + ' · Malazan Atlas';
+  document.title = volume.title + ' · '+pack.title+' Atlas';
   save('volume', volume.id);
-  picker.replaceChildren(...positions.map(c => new Option(c.before, c.id)));
+  picker.replaceChildren(...positions.map(c => new Option(c.completed, c.id)));
   const last = read(progressKey());
   void selectCheckpoint(positions.find(c => c.id === last)?.id ?? 'start', true);
 }
@@ -90,7 +111,7 @@ clouds.addEventListener('click', () => {
   cloudy = !cloudy;
   save('clouds', cloudy ? 'on' : 'off');
   clouds.setAttribute('aria-pressed', String(cloudy));
-  atlas.setClouds(cloudy ? charted : undefined);
+  atlas.setClouds(cloudy ? cloudDiscovery : undefined);
   updateCaption();
 });
 
@@ -133,7 +154,8 @@ element('lookup').addEventListener('focusout', (event) => {
 viewport.addEventListener('pointerdown', (event) => {
   if (!(event.target as HTMLElement).closest('button')) hideIndex();
 });
-new MutationObserver(updateCaption).observe(viewport, { attributes: true, attributeFilter: ['data-view', 'data-panel', 'data-feature','data-journey','data-stop','data-street','data-isolated'] });
+const observer=new MutationObserver(updateCaption);
+observer.observe(viewport, { attributes: true, attributeFilter: ['data-view', 'data-panel', 'data-feature','data-journey','data-stop','data-street','data-isolated','data-sightline-active'] });
 
 function currentPanel() {
   return snapshot?.panels.find((panel) => panel.id === viewport.dataset.panel);
@@ -265,14 +287,14 @@ function updateCaption() {
   if (street && panel) {
     mapView.textContent='City route';
     mapTitle.textContent=panel.name;
-    mapNote.textContent='Dotted line · Approximate course through an illustrative city plan.';
+    mapNote.textContent='Dashed line · Approximate course through an illustrative city plan.';
   } else if (journey && journey.route?.regional) {
     const trace=journey.route.regional;
     const stop=trace.stops[Number(viewport.dataset.stop)];
     detail.querySelectorAll('.route-stop').forEach((s,i)=>s.setAttribute('aria-pressed',String(i===Number(viewport.dataset.stop))));
     mapView.textContent=stop ? 'Regional route · '+(Number(viewport.dataset.stop)+1)+' of '+trace.stops.length : 'Regional route';
     mapTitle.textContent=stop ? stop.name : journey.name;
-    mapNote.textContent='Dotted line · Approximate course';
+    mapNote.textContent='Dashed line · Approximate course';
   } else if (feature) {
     mapView.textContent = nameKind[feature.kind];
     mapTitle.textContent = feature.name;
@@ -286,7 +308,7 @@ function updateCaption() {
   } else if (!panel || view === 'world') {
     mapView.textContent = volume.title;
     mapTitle.textContent = 'World overview';
-    mapNote.textContent = !reading ? '' : cloudy ? 'Opening maps and confirmed scenes are clear. Zoom through clouds to explore.'
+    mapNote.textContent = !reading ? '' : cloudy ? 'Clouds lift over opening maps and confirmed scenes. Zoom in to explore farther.'
       : 'Select a place or zoom into the landscape.';
     if (reading) {
       readingNote.textContent = scope?.warning || (cloudy ? '' : 'Gold rings mark the book’s geography. Red marks show story locations.');
@@ -320,7 +342,7 @@ function updateCaption() {
       mapNote.textContent='World position unresolved · Schematic relief · '+r.section+', scene '+r.scene+', ¶'+r.paragraph;
       if (panel.id==='oasis-basin') readingNote.textContent='Opening map 3 · Local features only · Edges are approximate';
     }
-    if (view === 'terrain' && panel.sightline) {
+    if (view === 'terrain' && panel.sightline && viewport.dataset.sightlineActive === panel.id) {
       const { from, to, source } = panel.sightline;
       const label = (at: readonly number[]) => snapshot?.entries.find(entry => entry.kind === 'place'
         && entry.plot?.panel === panel.id && entry.plot.at.every((v,i) => v === at[i]))?.name;
@@ -344,15 +366,13 @@ function mentionAt(place: string) {
 
 async function selectCheckpoint(id: string, retry = false) {
   if (!positions.some((checkpoint) => checkpoint.id === id) || (checkpointId === id && !retry)) return;
-  pending?.abort();
-  const request = new AbortController();
-  pending = request;
   checkpointId = id;
   picker.value = id;
   save(progressKey(), id);
 
   snapshot = undefined;
   reading = undefined;
+  cloudDiscovery = undefined;
   refreshNotes();
   scope = undefined;
   coverage.disabled = true;
@@ -368,40 +388,9 @@ async function selectCheckpoint(id: string, retry = false) {
   search.placeholder = 'Find a place, character, or army';
   searchStatus.hidden = true;
   loadError.hidden = true;
-  atlas.setSnapshot(undefined);
+  const loading=mounted.load(volume.id,id);
   updateCaption();
-
-  try {
-    const url = import.meta.env.BASE_URL + fileFor(volume, id);
-    const [response, sheets] = await Promise.all([
-      fetch(url, { signal: request.signal, cache: 'no-store' }), loadLandscape(),
-    ]);
-    if (!response.ok) throw new Error('Checkpoint request failed');
-    const loaded: unknown = await response.json();
-    if (pending !== request) return;
-    if (!isSnapshot(loaded, id, positions, volume.id) || !('reading' in loaded)
-      || !isReading(loaded.reading, volume, id, loaded.panels)
-      || !loaded.reading.scenes.every(s => loaded.panels.some(p => p.id === s.place))) throw new Error('Checkpoint data failed validation');
-    reading = loaded.reading;
-    scope = storyCoverage(volume,id,reading.coverage);
-    coverage.textContent = scope.label;
-    coverage.disabled = false;
-    snapshot = composeMap(geography, sheets, loaded);
-    snapshot.names = reading.names;
-    charted = clearPlaces(reading);
-    for (const area of snapshot.panels) area.charted = charted.has(area.id);
-    atlas.setSnapshot(snapshot, cloudy ? charted : undefined);
-    clouds.disabled = !atlas.available;
-    search.disabled = false;
-    updateCaption();
-  } catch {
-    if (pending !== request) return;
-    snapshot = undefined;
-    reading = undefined;
-    atlas.setSnapshot(undefined);
-    loadError.hidden = false;
-    updateCaption();
-  }
+  await loading;
 }
 
 function searchable(value: string) {
@@ -475,7 +464,7 @@ function drawIndex(current: Snapshot) {
   });
   const areaLabels = new Set(current.names?.map(f=>f.id));
   const areas = current.panels.filter((panel) => !areaLabels.has(panel.id) && searchable(panel.name).includes(query));
-  const names = (current.names ?? []).filter(f => searchable([f.name,nameKind[f.kind],f.region].join(' ')).includes(query));
+  const names = (current.names ?? []).filter(f => searchable([f.name,...(f.aliases ?? []),nameKind[f.kind],f.region].join(' ')).includes(query));
   const print = reading?.index.filter(f => searchable(f.name).includes(query)) ?? [];
   const total = entries.length + areas.length + names.length + print.length;
   const score = (entry: AtlasEntry) => {
@@ -695,7 +684,7 @@ function showDetails(entry: AtlasEntry) {
         + ' · scene ' + reference.source.scene + ' · ¶ ' + reference.source.paragraph
         + (reference.source.end ? '–'+reference.source.end : '')
         + (reference.source.volume ? ' · Omnibus' : '')
-        + ' · ' + positions.find((checkpoint) => checkpoint.id === reference.after)?.before),
+        + ' · Read through ' + positions.find((checkpoint) => checkpoint.id === reference.after)?.completed),
     );
     if (reference.when && reference.when !== entry.lastSeen?.when) card.append(node('p', 'citation', reference.when));
     if(reference.sighting==='earlier' && reference.area && !previousAreas.has(reference.area)) {
@@ -719,4 +708,12 @@ detail.addEventListener('keydown', (event) => {
   }
 });
 
+release=()=>{
+  observer.disconnect();
+  mounted.dispose();
+  shell.replaceWith(template.cloneNode(true));
+};
 selectVolume(read('volume'));
+}
+
+openSeries(activeSeries,activeScene);

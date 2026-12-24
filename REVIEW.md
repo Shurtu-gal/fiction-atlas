@@ -57,6 +57,6 @@ The checkpoint checks cover the ordinary reading experience. Anyone who opens th
 2. Begin source review at the precise passage listed for each book in [Where to resume](COVERAGE.md#where-to-resume). Prioritize Volumes 9 and 10 for unplaced settings. For each, check whether the passage supports a city, a wider region, a local inset or only a description. Keep uncertain places unresolved.
 3. For candidate journeys, check the course and endpoints against the prose and sheet together. Add only supported portions. Recheck the checkpoint before and after every new route, alias or terrain change. Continue a separate pass over affiliations, changes of command and political control.
 
-The private review queue in `malazan/research/series-story.md` identifies five specific examples in Volumes 8–10 where a scene includes observers, travellers or groups at different positions. It contains spoilers. The public coverage report gives passage numbers without revealing events.
+The private review queue in `series/malazan/research/series-story.md` identifies five specific examples in Volumes 8–10 where a scene includes observers, travellers or groups at different positions. It contains spoilers. The public coverage report gives passage numbers without revealing events.
 
 For a fresh verification run, see [the project instructions](README.md#verify-it). The test and research files can disclose later material. The private audit records include the production manifest and the original source checksums.

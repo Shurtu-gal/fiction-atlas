@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
-import { geography } from '../malazan/geography.ts';
+import { geography } from '../series/malazan/geography.ts';
 
 const destination = resolve(process.argv[2] ?? '.review/cities');
 await mkdir(destination, { recursive: true });

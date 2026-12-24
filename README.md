@@ -1,12 +1,12 @@
 # Fiction Atlas
 
-[Complete atlas goal](GOAL.md) · [Open the local atlas](http://127.0.0.1:4173/)
+[All goals](ROADMAP.md) · [Shared engine](docs/shared-engine.md) · [Goal 1 and verification](GOAL-1.md) · [Earlier brief](GOAL.md) · [Open the local atlas](http://127.0.0.1:4173/)
 
-A local atlas for the ten *Malazan Book of the Fallen* novels. Each volume has its own bookmark, opening maps and index of places named so far. Choose the section you are about to start. The ten books have 273 reading positions in this edition. Selecting one book leaves the others untouched.
+A local atlas for the ten *Malazan Book of the Fallen* novels. Each volume has its own bookmark, opening maps and index of places named so far. Set **Completed through** to the last section you finished. Choose **Not started** before the prologue. Chapter 14 includes the end of Chapter 14. The ten books have 273 reading positions in this edition. Selecting one book leaves the others untouched.
 
 **Story coverage** extends across all ten novels. Open the count above the book picker to see reviewed, partial and pending sections. The [coverage report](COVERAGE.md) counts confirmed sightings, reported movements, plotted courses and unplaced settings by book. The [review notes](REVIEW.md) explain the checks and their limits.
 
-**Explore** ordinary geography and cities from the beginning. With **Clouds** on, the selected book’s opening maps and confirmed scenes determine which areas are clear. Search and zoom through cloud without advancing your bookmark. Buildings, distances and streets beyond the printed plans are illustrative.
+**Explore** ordinary geography and cities from the beginning. With **Clouds** on, opening maps and confirmed scenes reveal geography. Earlier books count as finished. Mentioned regions can have names above cloud without revealing their interiors. Unexplored areas can stay clouded even after the last epilogue. Search and zoom through cloud without advancing your bookmark. Buildings, distances and streets beyond the printed plans are illustrative.
 
 Search for **High Gallows Hill**, **Maiten River** or **Grinning Face Range** to try the lettering. You can also select a name directly on the map. Rivers use blue italics, hills use cream italics and ranges follow ridges in spaced capitals. A card identifies the printed sheet when it belongs to the selected volume. Names without a reliable position lead to a sheet reference. When two places share a name, the selected book’s reference comes first.
 
@@ -22,6 +22,8 @@ npm run dev
 ```
 
 Open [the local atlas](http://127.0.0.1:4173/). Tap search with the field empty to browse this volume’s opening maps, place mentions and available story cards. Select a place on the world map and tap it again to descend. Drag or use the arrow keys to pan. Use the wheel, pinch, or **+** and **−** to zoom, and use **Overview** to return to your earlier framing. Saved positions and the cloud preference stay in this browser.
+
+Right-drag or Shift-drag to rotate and tilt. **Shift + arrow keys** works from the keyboard. Use **N** or the compass for north, **T** for automatic tilt and **Home** for the saved overview. Open **?** for the controls. From Chapter 5 of *Gardens of the Moon*, **View sightline** at city level turns from the waterfront toward the hill. An ordinary descent keeps the current bearing.
 
 Use the chapter button in the lower left to browse its scenes. In a location, the button lists who was last seen there. A **+** beside a marker opens all records for the same spot. **View earlier area** on a source card takes you back to that sighting without moving the latest one.
 
@@ -42,4 +44,4 @@ npm run test:e2e
 
 To use an installed Chrome browser, run `FICTION_ATLAS_BROWSER_CHANNEL=chrome npm run test:e2e`.
 
-[Source notes](malazan/SOURCES.md) describe the edition and verification. The [art direction](malazan/art-direction.md) covers the visual references, QGIS project and Blender models. [Review captures](.review/README.md) show the overview and both featured locations at desktop and split-window sizes.
+[Source notes](series/malazan/SOURCES.md) describe the edition and verification. The [art direction](series/malazan/art-direction.md) covers the visual references, QGIS project and Blender models. [Review captures](.review/README.md) show the overview and both featured locations at desktop and split-window sizes.

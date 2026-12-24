@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { library } from '../malazan/library.ts';
-import { geography } from '../malazan/geography.ts';
+import { library } from '../series/malazan/library.ts';
+import { geography } from '../series/malazan/geography.ts';
 import type { Snapshot } from '../src/atlas-types.ts';
 import { storyCoverage } from '../src/coverage.ts';
 import { fileFor, type Reading } from '../src/reading.ts';

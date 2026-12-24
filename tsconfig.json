@@ -12,5 +12,5 @@
     "noEmit": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["src", "malazan", "scripts", "tests", "playwright.config.ts"]
+  "include": ["src", "engine", "series", "importer", "assets", "scripts", "tests", "playwright.config.ts"]
 }

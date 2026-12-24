@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { relative, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
-import { library } from '../malazan/library.ts';
+import { library } from '../series/malazan/library.ts';
 import { checkpointsFor, fileFor } from '../src/reading.ts';
 
 const root=new URL('../',import.meta.url);
@@ -17,14 +17,48 @@ let reviewed=0,mentions=0,reports=0,passageCount=0,confirmed=0;
 let subjects=0,affiliations=0,movements=0;
 let timelines=0,disclosureDifferences=0;
 const offsets=new Map();
-const expectedFiles=new Set(['index.html','landscapes.json']);
+const expectedFiles=new Set(['index.html','landscapes.json','atlas.svg']);
+assert.equal(hash(get('dist/atlas.svg')),hash(get('public/atlas.svg')));
 const terrain=get('dist/landscapes.json').toString();
 const folder=fileURLToPath(new URL('dist/',root));
 const files=readdirSync(folder,{recursive:true,withFileTypes:true})
   .filter(item=>item.isFile()).map(item=>relative(folder,join(item.parentPath,item.name))).sort();
 for(const file of files) if(/^assets\/index-[\w-]+\.(css|js)$/.test(file)) expectedFiles.add(file);
+// Keep the source register offline. Only the ten explicitly approved maps
+// may pass into production, each with its exact reviewed content digest.
+const catalog=JSON.parse(get('assets/catalog.json'));
+assert.equal(catalog.version,1);
+const keys=new Set(catalog.assets.map(entry=>entry.id));
+assert.equal(keys.size,catalog.assets.length);
+const channels=new Set();
+for(const entry of catalog.assets) {
+  assert.ok(entry.author && entry.id.startsWith('shared:'));
+  for(const dependency of entry.dependencies??[]) assert.ok(keys.has(dependency),'Unavailable dependency '+dependency);
+  if(!entry.files) {
+    assert.equal(entry.licence,'project-original');
+    assert.match(entry.source,/^assets\/(architecture|vegetation|shaders)\/[a-z-]+\.ts$/);
+    assert.ok(get(entry.source).length);
+    continue;
+  }
+  assert.equal(entry.licence,'CC0-1.0');
+  assert.equal(entry.files.length,2);
+  assert.ok(entry.widthMeters>0 && entry.source.startsWith('https://polyhaven.com/a/'));
+  for(const file of entry.files) {
+    assert.match(file.path,/^assets\/materials\/(nature\/)?(medieval_blocks_02|clay_roof_tiles_02|cobblestone_color|aerial_grass_rock|forest_ground_04)_(diff|nor_gl)\.jpg$/);
+    assert.equal(file.space,file.path.endsWith('_diff.jpg')?'sRGB':'linear');
+    const name=file.path.split('/').at(-1).slice(0,-4);
+    assert.ok(!channels.has(name));
+    channels.add(name);
+    const assets=files.filter(path=>path.startsWith('assets/'+name+'-') && path.endsWith('.jpg'));
+    assert.equal(assets.length,1,'missing or duplicated scan '+name);
+    assert.equal(hash(get(file.path)),file.sha256);
+    assert.equal(hash(get('dist/'+assets[0])),file.sha256);
+    expectedFiles.add(assets[0]);
+  }
+}
+assert.equal(channels.size,10);
 for(const [n,volume] of library.entries()){
-  const raw=JSON.parse(get('malazan/story/'+String(n+1).padStart(2,'0')+'.json'));
+  const raw=JSON.parse(get('series/malazan/story/'+String(n+1).padStart(2,'0')+'.json'));
   const eligible=new Set();
   const events=new Map();
   const eventKey=(chapter,scene,p,end,text)=>JSON.stringify([chapter,scene,p,end ?? p,text]);

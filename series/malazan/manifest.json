@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1, "id": "malazan", "title": "Malazan", "subtitle": "Book of the Fallen",
+  "bounds": [0, 0, 1000, 600], "landscapeUrl": "landscapes.json",
+  "legacy": { "volume": "gardens-of-the-moon", "unscopedSourcesThrough": "chapter-5" },
+  "styleProfile": "copper-and-stone", "assetCatalogVersion": 1,
+  "requires": ["shared:material/limestone", "shared:material/clay-tile", "shared:material/cobbles", "shared:architecture/stone-arch", "shared:shader/water"]
+}
