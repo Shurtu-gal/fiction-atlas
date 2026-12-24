@@ -23,6 +23,7 @@ function compactLabelBox(x:number,y:number,c:number,s:number,half:number,bend:nu
 export class MapLettering {
   private root = svg('svg');
   private lines: Line[] = [];
+  private roads:{feature:MapName; edge:SVGPathElement; core:SVGPathElement}[]=[];
   private select: (label:MapName) => void;
 
   constructor(select: (label:MapName) => void) {
@@ -34,6 +35,21 @@ export class MapLettering {
   reset(container:HTMLElement, names:readonly MapName[], story?:ReadonlySet<string>) {
     this.root.replaceChildren();
     this.lines = [];
+    this.roads=[];
+    // A standing road is a solid stroke. Its text may move for legibility
+    // while the original line and its junctions stay in map coordinates.
+    for(const feature of names)if(feature.roadRank){
+      const edge=svg('path'),core=svg('path');
+      edge.style.stroke='#563b28';
+      core.style.stroke=feature.roadRank==='trunk'?'#ffdda2':'#ecd19c';
+      core.dataset.standingRoad=feature.id;
+      for(const path of [edge,core]){
+        path.style.strokeLinejoin=path.style.strokeLinecap='round';
+        path.style.pointerEvents='none';
+      }
+      this.roads.push({feature,edge,core});
+    }
+    this.root.append(...this.roads.map(r=>r.edge),...this.roads.map(r=>r.core));
     container.prepend(this.root);
     for (const [i,feature] of names.entries()) {
       const group = svg('g'), guide = svg('path'), caption = svg('text'), text = svg('textPath');
@@ -70,6 +86,28 @@ export class MapLettering {
 
   draw(width:number,height:number, zoom:number, city:string|undefined, charted:((p:Point)=>boolean)|undefined,
     selected:string, project:Projection, occupied:Box[]) {
+    for(const {feature,edge,core} of this.roads){
+      const chosen=feature.id===selected;
+      const rank=feature.roadRank==='trunk' ? 1 : feature.roadRank==='road' ? .78 : .56;
+      let path='',span=0,previous:Point|undefined;
+      if(!city && (zoom>2 || chosen))for(const p of feature.path){
+        const q=charted && !charted(p)?undefined:project(p,false);
+        if(q){
+          if(previous)span+=distance(previous,q);
+          path+=(previous?'L':'M')+q[0].toFixed(2)+' '+q[1].toFixed(2);
+        }
+        previous=q;
+      }
+      const alpha=chosen?1:Math.min(1,Math.max(0,(span*rank-28)/55));
+      const weight=rank*Math.min(3.25,1+zoom*.028)+(chosen ? .75 : 0);
+      for(const stroke of [edge,core]){
+        stroke.style.display=alpha && span?'':'none';
+        if(!alpha || !span)continue;
+        stroke.setAttribute('d',path);
+        stroke.style.opacity=String(alpha*(stroke===edge ? .72 : .95));
+        stroke.style.strokeWidth=String(weight+(stroke===edge?1.32:0));
+      }
+    }
     // At city scale a river can span several districts. Give the districts
     // first choice of label position and shift the river along its course.
     const priority:Partial<Record<MapName['kind'],number>>={

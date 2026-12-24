@@ -4,6 +4,7 @@ export interface ChartName {
   id: string;
   name: string;
   aliases?: readonly string[];
+  roadRank?: 'lane'|'trunk'|'road';
   kind: 'range'|'river'|'canal'|'wood'|'plain'|'water'|'island'|'hill'|'district'|'road'|'landmark'|'town';
   path: readonly Point[];
   sheets: readonly string[];

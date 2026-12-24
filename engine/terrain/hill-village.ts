@@ -5,8 +5,15 @@ import { paperNoise } from './chart-art.ts';
 
 type Sample = (x: number, z: number) => number;
 type Position = readonly [number, number, number];
-type StoneOrTimber = 'blocks' | 'discs' | 'rings' | 'stones' | 'foliage' | 'pots';
+type StoneOrTimber = 'blocks' | 'discs' | 'rings' | 'stones' | 'foliage' | 'pots' | 'bridge';
 type Piece = { at: Position; size: Position; color: THREE.Color; yaw: number; roll: number };
+
+export interface HillVillageRoads {
+  /** South junction, midstream crossing, north landing approach, then any northward lane points. */
+  bridge: readonly Point[];
+  /** The through road on the south bank, in the same panel coordinates. */
+  southRoad?: readonly Point[];
+}
 
 const { lerp, smoothstep } = THREE.MathUtils;
 const moss = new THREE.Color('#668044');
@@ -84,7 +91,7 @@ class PaintedSurface {
   }
 }
 
-export function buildHillVillage(center: Point, dry: Sample, height: Sample): THREE.Group {
+export function buildHillVillage(center: Point, dry: Sample, height: Sample, roads?: HillVillageRoads): THREE.Group {
   const village = new THREE.Group();
   village.name = 'Hill village';
   const [cx, cz] = center;
@@ -96,7 +103,7 @@ export function buildHillVillage(center: Point, dry: Sample, height: Sample): TH
   const paths = new PaintedSurface(true);
   const banks = new PaintedSurface();
   const fronts = new PaintedSurface();
-  const pieces: Record<StoneOrTimber, Piece[]> = { blocks: [], discs: [], rings: [], stones: [], foliage: [], pots: [] };
+  const pieces: Record<StoneOrTimber, Piece[]> = { blocks: [], discs: [], rings: [], stones: [], foliage: [], pots: [], bridge: [] };
   const place = (kind: StoneOrTimber, pos: Position, size: Position, color: THREE.Color, yaw = 0, roll = 0) =>
     pieces[kind].push({ at: pos, size, color, yaw, roll });
 
@@ -168,8 +175,97 @@ export function buildHillVillage(center: Point, dry: Sample, height: Sample): TH
   }
   track([[-53, 12], [-37, 9], [-25, 5], [-14, 4], [0, 3], [13, 7], [28, 9], [46, 16]], 1.87, .107);
   track([[-22, 5], [-24, 0], [-22, -5], [-17, -9], [-13, -12], [-8, -15]], 1.22, .118);
-  track([[-4, 4], [2, 7], [10, 9], [15, 13], [17, 19]], .59, .118);
   track([[12, 7], [19, 5], [26, 1], [29, -5], [33, -12]], .84, .118);
+
+  const relative = ([x, z]: Point): Point => [x - cx, z - cz];
+  function buildBridge(points: readonly Point[]) {
+    if (points.length < 3) return false;
+    const [south, crossing, north, ...ascent] = points;
+    if (wellDrained(crossing, -.02)) return false;
+    const width = 2.22;
+    const bankRun = (approach: Point) => {
+      const length = Math.hypot(approach[0] - crossing[0], approach[1] - crossing[1]);
+      return { length, dx: (approach[0] - crossing[0]) / length, dz: (approach[1] - crossing[1]) / length };
+    };
+    const southRun = bankRun(south), northRun = bankRun(north);
+    const landing = ({ dx, dz, length }: ReturnType<typeof bankRun>) => {
+      for (let i = .55; i <= length + .01; i += .18) {
+        const x = crossing[0] + dx * i, z = crossing[1] + dz * i;
+        if ([-.96, 0, .96].every(edge => wellDrained([x + dz * edge, z - dx * edge], .59))) return i;
+      }
+      return 0;
+    };
+    const southLength = landing(southRun), northLength = landing(northRun);
+    if (!southLength || !northLength) return false;
+    const acrossX = (southRun.dz - northRun.dz) * .5;
+    const acrossZ = (northRun.dx - southRun.dx) * .5;
+    const deckAt = (station: number, side = 0): Point => {
+      const { dx, dz } = station < 0 ? southRun : northRun;
+      return [crossing[0] + dx * Math.abs(station) + acrossX * side,
+        crossing[1] + dz * Math.abs(station) + acrossZ * side];
+    };
+    const total = southLength + northLength;
+    const southEnd = deckAt(-southLength), northEnd = deckAt(northLength);
+    const southY = landY(southEnd), northY = landY(northEnd);
+    const deckY = (station: number) => {
+      const t = (station + southLength) / total;
+      return lerp(southY, northY, t) + .18 + Math.sin(Math.PI * t) * .52;
+    };
+    const planks = Math.ceil(total / .38), interval = total / planks;
+    const weathered = new THREE.Color('#a38056');
+    const handrail = new THREE.Color('#765439');
+    const iron = new THREE.Color('#554c3e');
+    const timber = (station: number, side: number, rise: number, length: number, tall: number, span: number, color: THREE.Color) => {
+      const [x, z] = deckAt(station, side);
+      const yaw = Math.atan2(-acrossZ, acrossX);
+      place('bridge', [x, deckY(station) + rise, z], [span, tall, length], color, yaw);
+    };
+    for (let i = 0; i < planks; i++) {
+      const station = -southLength + (i + .5) * interval;
+      const tone = sample(i + 2210, 0);
+      timber(station, 0, -.07, interval - .022, .19, width + .14 * tone, weathered.clone().multiplyScalar(.75 + .42 * tone));
+      for (const side of [-1, 1]) timber(station, side * .84, .038, .054, .025, .06, iron);
+    }
+    function beam(from: number, to: number, side: number, lift: number, thick: number, color: THREE.Color) {
+      const [ax, az] = deckAt(from, side), [bx, bz] = deckAt(to, side);
+      const ay = deckY(from), by = deckY(to);
+      const dx = bx - ax, dz = bz - az, dy = by - ay;
+      place('bridge', [(ax + bx) * .5, (ay + by) * .5 + lift, (az + bz) * .5],
+        [Math.hypot(dx, dz, dy) + .13, thick, thick], color,
+        Math.atan2(-dz, dx), Math.atan2(dy, Math.hypot(dx, dz)));
+    }
+    const bays = Math.ceil(total / 1.55);
+    for (const side of [-1, 1]) {
+      const offset = side * .96;
+      for (let i = 0; i <= bays; i++) {
+        const station = -southLength + .13 + (total - .26) * i / bays;
+        const next = station + (total - .26) / bays;
+        timber(station, offset, .29, .21, 1.16, .22, oak);
+        timber(station, offset, .88, .25, .10, .26, weathered);
+        if (i < bays) {
+          beam(station, next, offset, .71, .13, handrail);
+          beam(station, next, offset * .9, -.19, .29, oak);
+        }
+      }
+      for (const station of [-southLength + .22, northLength - .22]) {
+        const [x, z] = deckAt(station, offset * .84);
+        const base = height(x, z) - .18;
+        const support = Math.max(.35, deckY(station) - base);
+        place('bridge', [x, base + support * .5, z], [.35, support, .42], oak);
+      }
+    }
+    track([relative(south), relative(southEnd)], 1.07, .121, false);
+    const localAscent = [northEnd, north, ...ascent].map(relative);
+    const last = localAscent[localAscent.length - 1];
+    if (!ascent.length) localAscent.push([-3, 13], [-5, 8], [-8, 4]);
+    else if (last[1] > 6) localAscent.push([-6, 4.1]);
+    track(localAscent, 1.07, .121, false);
+    return true;
+  }
+  if (!roads || !buildBridge(roads.bridge)) track([[-4, 4], [2, 7], [10, 9], [15, 13], [17, 19]], .59, .118);
+  if (roads?.southRoad && roads.southRoad.length > 1) {
+    track(roads.southRoad.map(relative), 1.23, .111, false);
+  }
 
   for (const [i, house] of row.entries()) {
     const { x, z, yaw, size, door, sash, chimney } = house;
@@ -479,6 +575,7 @@ export function buildHillVillage(center: Point, dry: Sample, height: Sample): TH
     ['stones', 'Threshold stones', () => new THREE.DodecahedronGeometry(1)],
     ['foliage', 'Hedges and window boxes', () => new THREE.IcosahedronGeometry(1, 1)],
     ['pots', 'Terracotta pots', () => new THREE.CylinderGeometry(1, .69, 1, 12)],
+    ['bridge', 'Timber footbridge', () => new THREE.BoxGeometry()],
   ];
   for (const [key, name, geometry] of shapes) {
     const batch = pieces[key];

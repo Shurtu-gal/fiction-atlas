@@ -111,3 +111,45 @@ for(const width of [1280,680])for(const {series,book,place,cases} of settings){
     expect(files.filter(path=>!path.startsWith('/checkpoints/'+series+'/'))).toEqual([]);
   });
 }
+
+for(const width of [1280,680])test('standing roads share the release of their sheet and vanish mid-descent · '+width,async({page})=>{
+  const errors:string[]=[];
+  collectErrors(page,errors);
+  await page.setViewportSize({width,height:850});
+  await page.goto('/?world=middle-earth');
+  const picker=page.locator('#checkpoint'), search=page.locator('#search'), roads=page.locator('[data-standing-road]');
+  const map=page.locator('#map'),list=page.locator('#entries');
+  await expect(search).toBeEnabled();
+  await expect(roads).toHaveCount(0);
+  await search.fill('Bywater Road');
+  await expect(list).not.toContainText('Bywater Road');
+  await picker.selectOption('prologue');
+  await expect(roads).toHaveCount(6);
+  await open(page,'Great East Road');
+  await expect(page.locator('#details')).toContainText('A Part of the Shire');
+  await expect(page.locator('[data-standing-road="great-east-road-shire"]')).toBeVisible();
+  await page.waitForTimeout(850);
+  await capture(page,'east-road');
+  await picker.selectOption('chapter-1');
+  await expect(search).toBeEnabled();
+  await open(page,'Hobbiton');
+  await open(page,'Hobbiton');
+  await expect(map).toHaveAttribute('data-approach','hill-village');
+  let release!:()=>void;
+  const hold=new Promise<void>(r=>release=r);
+  await page.route('**/fellowship/start.json',async route=>{await hold;await route.continue()});
+  await picker.selectOption('start');
+  try{
+    await expect(search).toBeDisabled();
+    await expect(map).not.toHaveAttribute('data-approach');
+    await expect(roads).toHaveCount(0);
+    await expect(page.locator('#details')).toBeHidden();
+  }finally{release()}
+  await expect(search).toBeEnabled();
+  await search.fill('Bywater Road');
+  await expect(list).not.toContainText('Bywater Road');
+  await page.waitForTimeout(950);
+  await expect(map).not.toHaveAttribute('data-approach');
+  await expect(roads).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

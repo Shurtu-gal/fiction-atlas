@@ -169,6 +169,7 @@ export interface MapPanel extends PhysicalSheet {
   hasStory?: boolean;
   charted?: boolean;
   schematicTown?: boolean;
+  junction?: {bridge:readonly Point[];southRoad:readonly Point[]};
   approach?: import('./approach.ts').Approach;
   town?: import('../terrain/printed-town.ts').PrintedTown;
   plan?: { note: string; source: string; edition?: string };

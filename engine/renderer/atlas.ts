@@ -73,7 +73,10 @@ export function mountAtlas(root:HTMLElement, pack:SeriesPack, scene:SceneProfile
           const approaches=new Map(reading.approaches.map(a=>[a.place,a]));
           snapshot.panels=snapshot.panels.map(panel=>{
             const approach=approaches.get(panel.id);
-            return approach ? {...panel,approach,plan:{note:approach.note,source:approach.source}} : panel;
+            if(!approach)return panel;
+            const road=(id:string)=>reading.names.find(n=>n.id===id && n.roadRank)!.path;
+            const junction=approach.crossing && {bridge:road(approach.crossing.bridge),southRoad:road(approach.crossing.southRoad)};
+            return {...panel,approach,junction,plan:{note:approach.note,source:approach.source}};
           });
         }
         if(reading.towns) snapshot.panels=snapshot.panels.map(panel=>{

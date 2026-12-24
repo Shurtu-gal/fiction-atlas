@@ -47,3 +47,22 @@ test('an unrelated source, premature structure, bad framing or ambiguous release
   data.approaches!.push(data.approaches![0]);
   assert.throws(()=>compileReview(data),/Conflicting approaches/);
 });
+
+test('the Shire map joins a real crossing to two banks and keeps it separate from travel',()=>{
+  const review=load('middle-earth');
+  const files=compileReview(review);
+  const frame=(key:string)=>(files.get('checkpoints/middle-earth/'+key+'.json') as {reading:Reading}).reading;
+  assert.equal(frame('fellowship/start').names.filter(n=>n.roadRank).length,0);
+  const roads=frame('fellowship/prologue').names.filter(n=>n.roadRank);
+  assert.equal(roads.length,6);
+  assert.deepEqual(frame('two-towers/start').names.filter(n=>n.roadRank).map(n=>n.id),roads.map(n=>n.id));
+  const stream=review.water.find(w=>w.id==='the-water')!.points;
+  const lane=roads.find(n=>n.id==='hobbiton-hill-lane')!.path;
+  assert.ok(stream.some(p=>p[0]===lane[1][0] && p[1]===lane[1][1]));
+  assert.ok(lane[0][1]>lane[1][1] && lane[1][1]>lane[2][1]);
+  const bridge=roads.find(n=>n.id==='great-east-road-shire')!.path.find(([x])=>x===271.587)!;
+  assert.ok(stream.at(-1)![1]<bridge[1]);
+  const laneRecord=review.roads!.find(n=>n.id==='hobbiton-hill-lane')!;
+  laneRecord.points[0]=[230,134];
+  assert.throws(()=>compileReview(review),/Invalid reading/);
+});

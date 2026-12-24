@@ -91,10 +91,17 @@ export function validateReading(pack: SeriesPack, value: unknown, volume: AtlasB
     || !Array.isArray(r.names) || !r.names.every((label:MapName) => label && typeof label.id === 'string'
       && typeof label.name === 'string' && label.kind in nameKind && typeof label.note === 'string'
       && (label.aliases === undefined || (Array.isArray(label.aliases) && label.aliases.every(a=>typeof a==='string')))
+      && (label.roadRank===undefined || (label.kind==='road' && !label.city && ['lane','road','trunk'].includes(label.roadRank)))
       && (label.region === undefined || typeof label.region === 'string')
       && Array.isArray(label.maps) && label.maps.every(hasMap) && (!label.city || places.has(label.city))
       && Array.isArray(label.path) && label.path.length >= 2 && label.path.every(p => Array.isArray(p)
         && p.length === 2 && p.every(Number.isFinite)))) return false;
+  for(const a of r.approaches??[])if(a.crossing){
+    const {bridge,southRoad}=a.crossing;
+    const joint=r.names.find(n=>n.id===bridge && n.roadRank)?.path;
+    const bank=r.names.find(n=>n.id===southRoad && n.roadRank)?.path;
+    if(!joint || joint.length<3 || !bank?.some(([x,z])=>x===joint[0][0] && z===joint[0][1]))return false;
+  }
   const guides = new Set(r.names.filter(n=>!n.city).map(n=>n.id));
   for(const p of panels) if((p.anchor || p.terrain.length) && p.source.volume===volume.id && visible.has(p.after)) guides.add(p.id);
   const located = (m: Mention) => m && (places.has(m.place) || guides.has(m.place)) && visible.has(m.section)

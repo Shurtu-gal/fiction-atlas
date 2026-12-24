@@ -36,7 +36,10 @@ export function compileReview(review:Review) {
     assert.ok(title,'Unregistered source plate · '+id);
     return title;
   }
-  for (const line of [...review.water,...review.ridges]){
+  const roads=review.roads??[];
+  unique([...review.water,...roads],'physical line');
+  for (const road of roads)assert.ok(road.name.trim() && road.note.trim() && ['trunk','road','lane'].includes(road.rank),'Missing road context');
+  for (const line of [...review.water,...review.ridges,...roads]){
     attribution(line.plate);
     assert.ok(line.points.length>=2,'Missing path · '+line.id);
     line.points.forEach(checkPoint);
@@ -149,10 +152,10 @@ export function compileReview(review:Review) {
   // The neutral ground and each later architectural disclosure can come
   // from different volumes. Sort by reading order, never by file order.
   const approaches=(review.approaches??[]).map(a=>{
-    const {place,form,note,anchor,fit,focus}=a;
+    const {place,form,note,anchor,fit,focus,crossing}=a;
     assert.ok(pack.geography.some(p=>p.id===place),'Unknown approach · '+place);
     const base={place,form,note,...(anchor!==undefined?{anchor}:{}),
-      ...(fit!==undefined?{fit}:{}),...(focus!==undefined?{focus}:{})};
+      ...(fit!==undefined?{fit}:{}),...(focus!==undefined?{focus}:{}),...(crossing?{crossing}:{})};
     if('plate' in a) {
       assert.ok(!('volume' in a) && !('section' in a),'Conflicting approach sources · '+place);
       assert.ok(mapped.get(place)?.plate===a.plate,'Unrelated terrain plate · '+place);
@@ -251,6 +254,13 @@ export function compileReview(review:Review) {
       }
       const revealed=viewpoints.filter(([section])=>safe.has(section));
       if(revealed.length)reading.viewpoints=Object.fromEntries(revealed);
+      for(const road of roads){
+        const maps=available.flatMap(({source:p},i)=>p.id===road.plate || p.repeats?.includes(road.plate)?[i+1]:[]);
+        const owner=review.plates.find(p=>p.id===road.plate)?.volume??review.volumes[0].id;
+        if(!maps.length && !review.volumes.slice(0,index).some(v=>v.id===owner))continue;
+        reading.names.push({id:road.id,name:road.name,kind:'road',roadRank:road.rank,maps,path:road.points,
+          note:road.note+' · '+attribution(road.plate)});
+      }
       for(const line of review.water)if(line.label){
         assert.ok((line.kind==='river'||line.kind==='canal') && line.label.trim(),'Invalid water label');
         const maps=available.flatMap(({source:p},i)=>p.id===line.plate || p.repeats?.includes(line.plate) || p.waters?.includes(line.id)?[i+1]:[]);

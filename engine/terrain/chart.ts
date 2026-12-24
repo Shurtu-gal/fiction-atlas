@@ -3,6 +3,7 @@ import { bindGroundMaterial, type GroundDetail } from './ground.ts';
 import { landscapeScreenScale } from './ground-view.ts';
 import { temperateGroundScans } from '../../assets/materials/nature/surfaces.ts';
 import { buildHillVillage, hillVillageRise } from './hill-village.ts';
+import { buildOuterCanopy } from './outer-canopy.ts';
 import { buildWoodlandSite } from './woodland-site.ts';
 import { buildChartWoods } from './chart-woods.ts';
 import { compileCover, type LandCover } from './cover.ts';
@@ -205,8 +206,23 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     };
     if(printed && recipe.roof)details.add(buildPrintedTown(printed,recipe.roof,height));
     else if(landmark)details.add(landmark);
-    else if(form==='wood' || form==='glade' || form==='loft')details.add(buildWoodlandSite(center,dry,height,form));
-    else if(form==='hill-village')details.add(buildHillVillage(center,dry,height));
+    else if(form==='wood'||form==='glade'||form==='loft'){
+      details.add(buildWoodlandSite(center,dry,height,form));
+      if(cover){
+        const clearance=(x:number,z:number)=>{
+          const east=origin[0]+x*scale,south=origin[1]+z*scale;
+          return Math.min(east,chartWidth-east,south,chartDepth-south,-water.shoreDistance(east,south))/scale;
+        };
+        details.add(buildOuterCanopy(cover,origin,scale,
+          (x,z)=>x<0||x>w||z<0||z>d?chartHeight(x,z):height(x,z),clearance));
+      }
+    }else if(form==='hill-village'){
+      const local=([x,z]:Point):Point=>[(x-origin[0])/scale,(z-origin[1])/scale];
+      const roads=panel?.junction;
+      details.add(buildHillVillage(center,dry,height,roads && {
+        bridge:roads.bridge.map(local),southRoad:roads.southRoad.map(local),
+      }));
+    }
     else if(form==='meadow'){ /* Site on the early chart, before the inhabited bank is described. */ }
     else if(panel && recipe.roof && town) {
       details.add(buildSettlement(panel.id,center,recipe.roof,dry,height));

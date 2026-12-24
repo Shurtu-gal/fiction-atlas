@@ -1328,7 +1328,7 @@ export class WorldMap {
       label.stem.style.width = length + 'px';
       label.stem.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
     }
-    const city = this.mode==='region' && !nearby && this.pose.distance>this.detailDistance()*1.55 ? undefined : localCity ?? (this.activePanel && !this.openCenter && this.mode === 'terrain' ? this.activePanel.id : undefined);
+    const city = this.mode==='region' && (this.activePanel?.junction || (!nearby && this.pose.distance>this.detailDistance()*1.55)) ? undefined : localCity ?? (this.activePanel && !this.openCenter && this.mode === 'terrain' ? this.activePanel.id : undefined);
     // Reserve the selected lane for the route. A district or road caption
     // crossing the line can look like a missing section of the journey.
     if (street || this.crossingSelected()) {
@@ -1350,7 +1350,7 @@ export class WorldMap {
       this.clouds.strength.value > .34 ? point => insideDiscovery(point,this.cloudAreas) : undefined,
       this.named, ([x,z],local) => {
         const y = local ? (this.height?.(x,z) ?? 0) * this.sceneScale
-          : this.openCenter ? this.height?.(x,z) ?? 0 : this.worldHeight(x,z);
+          : this.surfaceHeight(x,z,this.pose.distance);
         projected.set(local ? this.origin[0]+x*this.sceneScale : x, Math.max(0,y)+.08,
           local ? this.origin[1]+z*this.sceneScale : z).project(this.camera);
         if (!Number.isFinite(projected.x+projected.y) || Math.abs(projected.z)>1) return;

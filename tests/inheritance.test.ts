@@ -79,3 +79,15 @@ test('the western river mouths meet the coast and the two eastern courses join b
   const [x,z]=at('hedarth');
   assert.ok(Math.hypot(x-end[0],z-end[1])<9);
 });
+
+test('northern woodland retains the open notch, separate stands and southern groves',()=>{
+  const cover=compileCover(chart.cover!);
+  for(const [x,z] of [[936,101],[965,115],[451,161],[270,445],[194,503]]) {
+    const patch=cover(x,z);
+    assert.equal(patch.kind,'forest');
+    assert.ok(patch.weight>.52);
+  }
+  assert.notEqual(cover(951,88).kind,'forest');
+  for(const id of ['osilon','ilia-feon'])assert.equal(cover(...at(id)).kind,'forest');
+  for(const id of ['ceunon','hedarth'])assert.notEqual(cover(...at(id)).kind,'forest');
+});

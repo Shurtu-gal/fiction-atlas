@@ -94,3 +94,32 @@ test('rebuilds preserve layout, color and elevation above sampled land', () => {
     }
   }
 });
+
+test('the timber deck spans the registered crossing and meets dry paths on both banks', () => {
+  const bridge: Point[] = [[58.15, 71.13], [57.63, 67.61], [57.46, 63.05], [61.9, 58.07], [55.91, 50.46]];
+  const southRoad: Point[] = [[40.82, 74.31], bridge[0], [68.28, 70.84], [88.15, 77.19]];
+  const dry = (x: number, z: number) => Math.abs(z - 67.61 + (x - 57.63) * .071) - 1.32;
+  const riverbank = (x: number, z: number) => Math.min(.95, dry(x, z) * .48);
+  const village = buildHillVillage(center, dry, riverbank, { bridge, southRoad });
+  const footbridge = meshAt(village, 'Timber footbridge');
+  assert.ok(footbridge instanceof THREE.InstancedMesh);
+  const matrix = new THREE.Matrix4();
+  const planks: THREE.Vector3[] = [];
+  for (let i = 0; i < footbridge.count; i++) {
+    footbridge.getMatrixAt(i, matrix);
+    if (new THREE.Vector3().setFromMatrixColumn(matrix, 0).length() > 2) {
+      planks.push(new THREE.Vector3().setFromMatrixPosition(matrix));
+    }
+  }
+  assert.ok(planks.length > 7 && planks.length < 20);
+  const middle = planks.find(p => Math.hypot(p.x - bridge[1][0], p.z - bridge[1][1]) < .26);
+  assert.ok(middle && middle.y > .46 && dry(middle.x, middle.z) < 0);
+  const lane = meshAt(village, 'Rising lanes').geometry.getAttribute('position');
+  for (const end of [planks[0], planks[planks.length - 1]]) {
+    assert.ok(dry(end.x, end.z) > .36);
+    assert.ok(Array.from({length: lane.count}, (_, i) => i).some(i =>
+      Math.hypot(lane.getX(i) - end.x, lane.getZ(i) - end.z) < .36
+      && Math.abs(lane.getY(i) - end.y) < .23));
+  }
+  assert.ok(!buildHillVillage(center, clear, ground, { bridge, southRoad }).getObjectByName('Timber footbridge'));
+});
