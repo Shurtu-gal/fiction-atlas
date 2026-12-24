@@ -1,0 +1,20 @@
+# Ice and Fire · partial evidence at the pause
+
+[Goal 7](../GOAL-7.md) · [Settlement review](../series/asoiaf/FIRST-PASS.md) · [Sheet checks](../series/asoiaf/MAP-CHECKS.md) · [Sources](../series/asoiaf/SOURCES.md)
+
+**Open.** The saved five-volume build established a technical baseline at `35f7007`. Viewpoint labels and reported control have separate checks in `6cfc1a6` and `ad3e1ac`. The five books have 344 narrative sections, including 337 viewpoint chapters, five prologues and two epilogues. Including five starts gives 349 reading positions. The initial review data has 98 place records and 18 selected observations. Those observations do not establish complete scene coverage.
+
+## Evidence already recorded
+
+Read the logs in the private working folder `.review/goal7/`. Keep local book images and notes outside the published build.
+
+| Evidence | What was checked | Limit |
+| --- | --- | --- |
+| `first.log` | 177 checks passed | Predates the new city plan |
+| `views.log` and `views/` | Four browser checks at 1,280 and 680 pixels, including opening and first-atlas paths | Existing cities still share the illustrative layout in these images |
+| `rewind.log` | A delayed request test rewound control and viewpoint together | Does not cover the new plan |
+| `capital.md`, `capital.json`, `town.log` | Measured controls and 182 passing checks in the later working copy | No fresh browser comparison of that plan has been established |
+
+## Resume from this point
+
+Preserve the in-progress town renderer, data and test changes. Recheck working-tree differences before editing. Verify plan orientation, bank, gates, access roads, joins and earlier-book fallback at both widths. Repeat with a held request and mid-descent rewind. Keep these changes separate from the documentation commits. Return results to the joint [first-pass review](../FIRST-PASS.md) alongside the other two worlds before expanding the city. Verify the other regions independently. Leave this goal open until each check has evidence.

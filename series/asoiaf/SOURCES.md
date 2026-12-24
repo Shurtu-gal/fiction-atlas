@@ -1,4 +1,24 @@
-# A Song of Ice and Fire opening sources
+# A Song of Ice and Fire sources
+
+[Goal 7](../../GOAL-7.md) · [Settlement evidence](FIRST-PASS.md) · [Map checklist](MAP-CHECKS.md) · [Reviewed data](review.json)
+
+## Five-volume map register
+
+**Internal research.** The following references are one-based spine positions in the numbered local editions. The private `.review/goal7/` folder contains the inspection notes in `plates.md`, `order.md`, `events.md` and `capital.md`. The original opening crop below describes the earlier importer trial.
+
+| Edition | Map pages | Role in the larger atlas |
+| --- | --- | --- |
+| A Game of Thrones | 5–6, `game-of-thrones-02.html` and `-03.html` | The North and The South, including the earlier opening crop |
+| A Clash of Kings | 5–7, `clash-of-kings-02.html` through `-04.html` | Same two images and a city plan. Keep the plan separately gated |
+| A Storm of Swords | 7, `OEBPS/Text/Mart_9780553897876_epub_fm2_r1.htm` | In document order, The North, The South, Beyond the Wall and Valyria |
+| A Feast for Crows | 5–7, `feast-for-crows-02.html` through `-04.html` | Same first two images as volume 1, then the Iron Islands detail |
+| A Dance with Dragons | 4–5, `text/part4.xhtml` and `text/part5.xhtml` | Free Cities and a differently framed Valyria sheet |
+
+Fourteen occurrences represent ten distinct image files by content. The two compressed Westeros images in volume 3 need their own alignment check. Compare the two Valyria charts before transferring detail. A shared shape does not make a later name safe at an earlier checkpoint.
+
+The King’s Landing plate is 557 × 824. In original image coordinates with the origin at top left, north points roughly 30° left of vertical. Use the compass, shore and independently recognizable features to test rotation. The measured circuit and road lines are schematic. Keep defensive changes separate from the printed geography.
+
+## Opening trial
 
 ## Local primary source
 
