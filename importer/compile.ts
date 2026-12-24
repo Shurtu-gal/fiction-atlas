@@ -147,6 +147,12 @@ export function compileReview(review:Review) {
     });
     const steps=checkpointsFor(book);
     const candidates=review.events.filter(e=>e.volume===book.id);
+    const viewpoints=book.sections.flatMap(({id,name,viewpoint})=>{
+      if(viewpoint===undefined)return [];
+      assert.ok(typeof viewpoint==='string' && viewpoint.trim() &&
+        book.sections.filter(s=>s.name===name).length===1,'Invalid viewpoint · '+id);
+      return [[id,viewpoint] as const];
+    });
     for(const [n,{id}] of steps.entries()){
       const safe=new Set(steps.slice(1,n+1).map(s=>s.id));
       // Keep neutral geography available. A reader sees a sheet and discovers
@@ -174,6 +180,8 @@ export function compileReview(review:Review) {
       const prior=index===0?[]:review.plates.filter(p=>review.volumes.slice(0,index).some(b=>b.id===(p.volume??review.volumes[0].id)))
         .flatMap(p=>review.places.filter(s=>!s.learned && s.plate===p.id).map(s=>[s.at[0],s.at[1],s.radius??10] as const));
       const reading=makeReading(book,id,plates,mentions,visits,prior);
+      const revealed=viewpoints.filter(([section])=>safe.has(section));
+      if(revealed.length)reading.viewpoints=Object.fromEntries(revealed);
       for(const line of review.water)if(line.label){
         assert.ok((line.kind==='river'||line.kind==='canal') && line.label.trim(),'Invalid water label');
         const maps=available.flatMap(({source:p},i)=>p.id===line.plate || p.repeats?.includes(line.plate) || p.waters?.includes(line.id)?[i+1]:[]);

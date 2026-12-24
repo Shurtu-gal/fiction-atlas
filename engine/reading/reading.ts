@@ -14,6 +14,7 @@ export interface Reading {
   scenes: SceneSetting[];
   priorDiscovery: readonly DiscoveryArea[];
   coverage: Coverage;
+  viewpoints?: Readonly<Record<string, string>>;
   names: MapName[];
   index: PrintedName[];
 }
@@ -49,6 +50,9 @@ export function validateReading(pack: SeriesPack, value: unknown, volume: AtlasB
   if (!Array.isArray(r.priorDiscovery) || !r.priorDiscovery.every(isDiscoveryArea)
     || (volume.id === pack.volumes[0].id && r.priorDiscovery.length > 0)) return false;
   const visible = finished(volume, id);
+  if (r.viewpoints !== undefined && (!r.viewpoints || typeof r.viewpoints !== 'object' || Array.isArray(r.viewpoints)
+    || Object.entries(r.viewpoints).some(([section, label]) => !visible.has(section)
+      || typeof label !== 'string' || !label.trim()))) return false;
   if (!r.coverage || !Array.isArray(r.coverage.reviewed) || !Array.isArray(r.coverage.partial)) return false;
   const sections = [...r.coverage.reviewed,...r.coverage.partial];
   if (sections.length !== new Set(sections).size || sections.some(s => !volume.sections.some(c => c.id === s))) return false;

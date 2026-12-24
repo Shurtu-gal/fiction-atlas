@@ -86,6 +86,7 @@ for(const [n,volume] of library.entries()){
     const data=JSON.parse(bytes);
     assert.equal(data.checkpoint,step.id);
     assert.equal(data.reading.volume,volume.id);
+    assert.equal(data.reading.viewpoints,undefined,path);
     if(step.id==='start') assert.equal(data.entries.length,0);
     if(data.reading.coverage.reviewed.includes(step.id)) reviewed++;
     for(const note of [...data.reading.scenes,...data.reading.mentions]) assert.ok(eligible.has(note.section),path);
@@ -200,6 +201,9 @@ for (const {id} of JSON.parse(get('series/library.json'))) {
   const world='worlds/'+id+'.json', land='landscapes/'+id+'.json';
   const chart=JSON.parse(get('dist/'+world));
   assert.equal(chart.source.id,id);
+  assert.deepEqual(chart.source.volumes,data.volumes.map(({id,title,sections})=>({
+    id,title,sections:sections.map(({id,name})=>({id,name})),
+  })));
   assert.deepEqual(chart.source.geography.map(p=>p.id),data.places.filter(p=>!p.learned).map(p=>p.id));
   assert.ok(!JSON.stringify(chart).match(/\.epub|\.xhtml|\.html|"events":/));
   assert.deepEqual(JSON.parse(get('dist/'+land)),{});
@@ -214,6 +218,9 @@ for (const {id} of JSON.parse(get('series/library.json'))) {
       const frame=JSON.parse(get('dist/'+path));
       assert.equal(frame.reading.volume,book.id);
       assert.equal(frame.checkpoint,step.id);
+      const viewpoints=book.sections.flatMap(({id,viewpoint})=>
+        finished.has(id) && viewpoint!==undefined ? [[id,viewpoint]] : []);
+      assert.deepEqual(frame.reading.viewpoints,viewpoints.length ? Object.fromEntries(viewpoints) : undefined,path);
       const released=data.events.filter(e=>e.volume===book.id && finished.has(e.after??e.section));
       assert.deepEqual(frame.entries.map(e=>e.id),released.map(e=>e.id));
       for(const p of data.places.filter(p=>p.learned)){

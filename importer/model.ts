@@ -6,7 +6,7 @@ import type { WaterFeature } from '../engine/terrain/water.ts';
 type Id = string;
 export interface Volume extends AtlasBook {
   epub:string;
-  sections:{id:Id;name:string;file:string;first?:number}[];
+  sections:{id:Id;name:string;file:string;first?:number;viewpoint?:string}[];
 }
 
 export interface Observation {

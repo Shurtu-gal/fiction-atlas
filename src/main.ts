@@ -7,7 +7,7 @@ import { storageKeys } from '../engine/reading/progress.ts';
 import { nameKind, type MapName, type PrintedName } from './chart-names.ts';
 import { checkpointsFor, type Reading } from '../engine/reading/reading.ts';
 import type { CloudDiscovery } from './map-discovery.ts';
-import type { AtlasEntry, MapPanel as Panel, MapSnapshot as Snapshot } from './atlas-types.ts';
+import type { AtlasEntry, MapPanel as Panel, MapSnapshot as Snapshot, SourceRef } from './atlas-types.ts';
 import { storyCoverage } from './coverage.ts';
 import { fieldNotes, type ChapterNotes } from './field-notes.ts';
 
@@ -71,10 +71,35 @@ const progressKey = () => pack.progressKey(volume.id);
 
 let checkpointId = '';
 let snapshot: Snapshot | undefined;
+
+function chapterLabel(id: string, title: string) {
+  const labels = reading?.viewpoints;
+  return labels && Object.hasOwn(labels, id) ? title + ' · ' + labels[id] : title;
+}
+
+function checkpointLabel(id: string) {
+  const position = positions.find(p => p.id === id);
+  return position && chapterLabel(id, position.completed);
+}
+
+function sourceLabel(source: SourceRef) {
+  const section = reading?.viewpoints && source.volume === volume.id
+    ? volume.sections.find(s => s.name === source.section) : undefined;
+  return section ? chapterLabel(section.id, source.section) : source.section;
+}
+
+function updateChapterLabels() {
+  for (const [index, option] of Array.from(picker.options).entries()) {
+    const position = positions[index];
+    if (position) option.text = chapterLabel(position.id, position.completed);
+  }
+}
+
 const mounted=mountAtlas(viewport,pack,profile,{
   entry:showDetails, name:showName, group:showSiteGroup, clouds:()=>cloudy,
   ready(data, state, discovery) {
     reading=data;
+    updateChapterLabels();
     snapshot=state;
     cloudDiscovery=discovery;
     charted=new Set(discovery.charted);
@@ -88,6 +113,7 @@ const mounted=mountAtlas(viewport,pack,profile,{
   failed(){
     snapshot=undefined;
     reading=undefined;
+    updateChapterLabels();
     cloudDiscovery=undefined;
     loadError.hidden=false;
     updateCaption();
@@ -206,7 +232,7 @@ function refreshNotes(area?:string) {
   }
   if (key===noteKey) return;
   noteKey=key;
-  const title=area ? snapshot.panels.find(p=>p.id===area)?.name : positions.find(p=>p.id===checkpointId)?.completed;
+  const title=area ? snapshot.panels.find(p=>p.id===area)?.name : checkpointLabel(checkpointId);
   notes=fieldNotes(snapshot.entries,checkpointId,title ?? '',area);
   const n=notes.people.length, total=notes.scenes.size;
   if(n) notes.people.sort((a,b)=>positions.findIndex(p=>p.id===b.references[0].after)-
@@ -229,7 +255,7 @@ function showSiteGroup(entries:AtlasEntry[],title:string,scroll=0) {
       const button=node('button','local-sighting',entry.name);
       button.type='button';
       if (entry.lastSeen) button.append(node('span','',sightingStatus(entry)));
-      button.append(node('small','',source.section+' · Scene '+source.scene));
+      button.append(node('small','',sourceLabel(source)+' · Scene '+source.scene));
       button.addEventListener('click',()=>{
         if(snapshot!==at) return;
         const y=detail.scrollTop;
@@ -270,7 +296,7 @@ function showNotes(bookmark:ChapterNotes, scroll=0) {
   for(const entry of bookmark.people) {
     const row=visit(entry,'local-sighting');
     const ref=entry.references[0];
-    row.append(node('span','',sightingStatus(entry)),node('small','',ref.source.section+' · Scene '+ref.source.scene));
+    row.append(node('span','',sightingStatus(entry)),node('small','',sourceLabel(ref.source)+' · Scene '+ref.source.scene));
     detail.append(row);
   }
   for(const [scene,stops] of bookmark.scenes) {
@@ -376,11 +402,11 @@ function updateCaption() {
     if (panel.anchor && ['headland','avenue','approach'].includes(panel.profile ?? '')) mapNote.textContent=panel.anchor.evidence;
     if (panel.anchor && panel.relief?.source?.volume && view==='terrain') {
       const r=panel.relief.source;
-      readingNote.textContent='Terrain · '+r.section+', scene '+r.scene+', ¶'+r.paragraph+(r.end?'–'+r.end:'');
+      readingNote.textContent='Terrain · '+sourceLabel(r)+', scene '+r.scene+', ¶'+r.paragraph+(r.end?'–'+r.end:'');
     }
     if (!panel.anchor && panel.relief && panel.relief.source?.volume) {
       const r=panel.relief.source;
-      mapNote.textContent='World position unresolved · Schematic relief · '+r.section+', scene '+r.scene+', ¶'+r.paragraph;
+      mapNote.textContent='World position unresolved · Schematic relief · '+sourceLabel(r)+', scene '+r.scene+', ¶'+r.paragraph;
       if (panel.id==='oasis-basin') readingNote.textContent='Opening map 3 · Local features only · Edges are approximate';
     }
     if (view === 'terrain' && panel.sightline && viewport.dataset.sightlineActive === panel.id) {
@@ -390,7 +416,7 @@ function updateCaption() {
       const low = label(from), high = label(to);
       if (low && high) {
         mapNote.textContent = 'Looking uphill from ' + low + ' toward ' + high + ' · Illustrative city layout';
-        readingNote.textContent = source.section + ' · Scene ' + source.scene + ' · ¶ ' + source.paragraph
+        readingNote.textContent = sourceLabel(source) + ' · Scene ' + source.scene + ' · ¶ ' + source.paragraph
           + (scope?.warning ? ' · '+scope.warning : '');
       }
     }
@@ -401,7 +427,7 @@ function updateCaption() {
 function mentionAt(place: string) {
   const mention = reading?.mentions.find(m => m.place === place);
   if (!mention) return;
-  const name = volume.sections.find(c => c.id === mention.section)?.name;
+  const name = checkpointLabel(mention.section);
   return 'Mentioned in ' + name + (pack.legacy ? ' · Omnibus ¶ ' : ' · ¶ ') + mention.paragraph;
 }
 
@@ -413,6 +439,7 @@ async function selectCheckpoint(id: string, retry = false) {
 
   snapshot = undefined;
   reading = undefined;
+  updateChapterLabels();
   cloudDiscovery = undefined;
   refreshNotes();
   scope = undefined;
@@ -487,7 +514,7 @@ function drawnCourse(entry:AtlasEntry) {
 function routeDescription(entry:AtlasEntry) {
   const ref=entry.references.find(r=>r.certainty==='approximate') ?? entry.references[0];
   const status=drawnCourse(entry) ? 'On map' : entry.route?.certainty==='reported' ? 'Report only' : 'Text only';
-  return status+' · '+ref.source.section+' · scene '+ref.source.scene;
+  return status+' · '+sourceLabel(ref.source)+' · scene '+ref.source.scene;
 }
 function drawIndex(current: Snapshot) {
   const query = searchable(search.value.trim()).replace(/^r (.+)$/, '$1 river');
@@ -526,7 +553,7 @@ function drawIndex(current: Snapshot) {
   searchStatus.textContent = scope?.warning ? 'No matches. '+scope.warning : 'No matches at this checkpoint.';
   if (!query) {
     const heading = (text: string) => list.append(node('li', 'entry-group', text));
-    const now = positions.find(p=>p.id===checkpointId)?.completed;
+    const now = checkpointLabel(checkpointId);
     const routes=entries.filter(drawnCourse);
     if (routes.length) {
       addSearchRow('Mapped routes',routes.length+(routes.length===1?' course':' courses')+' available here','route',()=>{
@@ -762,12 +789,12 @@ function showDetails(entry: AtlasEntry) {
     }
     card.append(
       node('p', 'reference-text', reference.text),
-      node('p', 'citation', volume.title + ' · ' + reference.source.section
+      node('p', 'citation', volume.title + ' · ' + sourceLabel(reference.source)
         + (reference.source.table ? ' · '+reference.source.table+' after ¶ '+reference.source.paragraph
           : ' · scene ' + reference.source.scene + ' · ¶ ' + reference.source.paragraph
             + (reference.source.end ? '–'+reference.source.end : ''))
         + (reference.source.volume && pack.legacy ? ' · Omnibus' : '')
-        + ' · Read through ' + positions.find((checkpoint) => checkpoint.id === reference.after)?.completed),
+        + ' · Read through ' + checkpointLabel(reference.after)),
     );
     if(reference.storyTime && !reference.when)card.append(node('p','citation',reference.storyTime));
     if (reference.when && reference.when !== entry.lastSeen?.when) card.append(node('p', 'citation', reference.when));
