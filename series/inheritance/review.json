@@ -1774,6 +1774,11 @@
       ]
     }
   ],
+  "approaches": [
+    {"place": "ellesmera", "form": "wood", "plate": "east", "note": "Within Du Weldenvarden. The star on the eastern panel locates the city inside the forest."},
+    {"place": "ellesmera", "form": "glade", "fit": 0.415, "focus": [60, 41], "volume": "eldest", "section": "chapter-26", "scene": 1, "paragraph": 64, "end": 84, "note": "A flower glade among the pines. Look for the dwelling formed from one trunk and the higher rooms held between three trees. Illustrative placement."},
+    {"place": "ellesmera", "form": "loft", "fit": 0.49, "focus": [54, 40], "volume": "eldest", "section": "chapter-27", "scene": 1, "paragraph": 558, "end": 586, "note": "A stair curls up the tree to the eyrie. Its position beside the earlier glade is illustrative. The city extends west and north beyond this view."}
+  ],
   "events": [
     {"id": "hunting-in-the-spine", "kind": "character", "name": "Eragon tracks a doe", "volume": "eragon", "section": "discovery", "scene": 1, "paragraph": 12, "end": 16, "text": "Eragon follows a limping doe deep into the Spine to find meat for his family.", "time": "Third night of the hunt", "certainty": "stated", "at": "the-spine"},
     {"id": "blue-stone-in-the-glen", "kind": "place", "name": "A stone in the scorched glen", "volume": "eragon", "section": "discovery", "scene": 1, "paragraph": 24, "end": 26, "text": "After a blast scatters the deer, Eragon finds a polished blue stone amid the scorched grass.", "time": "That night", "certainty": "stated", "at": "hunting-glen"},

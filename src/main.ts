@@ -384,7 +384,7 @@ function updateCaption() {
   } else {
     mapView.textContent = view === 'region' ? 'Regional view' : view === 'inset' ? 'Local inset' : 'Terrain view';
     mapTitle.textContent = panel.name;
-    mapNote.textContent = panel.schematicTown ? (panel.geography?.note ?? '') + ' Illustrative city layout.'
+    mapNote.textContent = panel.approach ? panel.geography?.note ?? panel.name : panel.schematicTown ? (panel.geography?.note ?? '') + ' Illustrative city layout.'
       : !panel.terrain.length ? panel.geography?.note ?? panel.anchor?.evidence ?? 'Regional map · schematic scale' : panel.anchor?.certainty === 'approximate'
       ? 'Approximate world position · schematic relief'
       : panel.anchor ? 'Schematic relief' : 'World position unresolved · schematic relief';

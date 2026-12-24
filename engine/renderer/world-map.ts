@@ -547,10 +547,11 @@ export class WorldMap {
     const outOfInset = Boolean(panel.anchor) && this.mode === 'inset';
     this.enterTerrain(panel);
     const frame = this.profile.framing[panel.id];
-    let distance = this.fitScene() * ((point ? frame?.pointFit : frame?.fit) ??
+    const approachFit=panel.approach && (panel.approach.fit ?? .54);
+    let distance = this.fitScene() * ((point ? frame?.pointFit : approachFit ?? frame?.fit) ??
       (panel.town ? .60 : panel.profile==='headland' ? (point ? .65 : .78) : panel.profile==='avenue' ? .89 : panel.schematicTown ? .84 : 1));
     const sceneScale = this.sceneScale;
-    let local: Point = point ?? frame?.focus ?? [this.sceneWidth/2,this.sceneDepth/2];
+    let local: Point = point ?? panel.approach?.focus ?? frame?.focus ?? [this.sceneWidth/2,this.sceneDepth/2];
     if(course?.length && this.streetPlan(panel)) {
       const xs=course.map(p=>p[0]),zs=course.map(p=>p[1]);
       const west=Math.min(...xs),east=Math.max(...xs),north=Math.min(...zs),south=Math.max(...zs);
@@ -652,7 +653,7 @@ export class WorldMap {
     if (!hasTerrain(panel)) return;
     const center = panel.anchor?.at ?? insetCenter;
     const framing = this.profile.framing[panel.id];
-    const localAnchor = panel.town?.anchor ?? framing?.anchor ?? (panel.profile === 'coast' ? [81,45] : [this.sceneWidth/2, this.sceneDepth/2]);
+    const localAnchor = panel.approach?.anchor ?? panel.town?.anchor ?? framing?.anchor ?? (panel.profile === 'coast' ? [81,45] : [this.sceneWidth/2, this.sceneDepth/2]);
     const sceneScale = framing?.scale ?? (panel.profile==='headland' || panel.profile==='avenue' ? .065 :
       panel.profile==='approach' ? .085 : panel.schematicTown ? .125 : panel.profile==='coast' ? .44 :
       panel.geography?.kind==='city' ? .22 : landscapeScale);
@@ -683,6 +684,7 @@ export class WorldMap {
     if (panel.relief) this.viewport.dataset.relief = 'authored';
     if (panel.sightline) this.viewport.dataset.sightline = panel.id;
     if (panel.schematicTown) this.viewport.dataset.town = panel.id;
+    if (panel.approach) this.viewport.dataset.approach = panel.approach.form;
     if (panel.geography?.kind === 'city' || panel.plan) {
       let vertices = 0;
       surface.details.traverse((mesh) => {
@@ -801,6 +803,7 @@ export class WorldMap {
     delete this.viewport.dataset.relief;
     delete this.viewport.dataset.sightline;
     delete this.viewport.dataset.town;
+    delete this.viewport.dataset.approach;
     delete this.viewport.dataset.cityVertices;
     delete this.viewport.dataset.lakeDetail;
     for (const landmark of this.landmarks) {

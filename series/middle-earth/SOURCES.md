@@ -99,3 +99,9 @@ The event file uses the current volume and section IDs. The section names below 
 The prose establishes passage order and relative times. The exact synchronisation for the two *Two Towers* routes comes from Appendix B, The Tale of Years, in `OEBPS/ReturnoftheKin_appe-2.html`. The 3019 March table follows p 14 and precedes p 15 in the importer’s paragraph count. The dates appear in numbered HTML table rows instead of paragraphs. March 1 starts Frodo’s entry to the marshes, March 2 puts him at their far end, March 4 puts him at the slag mounds and starts Théoden’s ride, and March 5 puts the two parties at the Morannon’s approaches and Isengard respectively. March 9 gives Gandalf’s arrival at Minas Tirith.
 
 The intervals are inclusive day indices for this comparison window, with March 1 of Third Age 3019 assigned index 1. The tracks therefore overlap on indices 4 and 5 even though the Isengard account is encountered earlier in the reading order. The Anórien route retains the chapter’s relative timing because Appendix B records the start and end of the longer ride but does not date the Anórien segment specifically.
+
+## Hill approach · internal source review
+
+The Shire detail places the Hill north of the Water and Bywater downstream. The Prologue, ¶20–23, supplies general dwelling context. *The Fellowship of the Ring*, book I, chapter 1, scene 6, ¶43–45, establishes the field below the front door. Use this later checkpoint for the composition, with the Hill high in the view and the field descending toward the stream. The count and spacing of doors, paths, trees and garden walls are illustrative.
+
+[Tolkien Gateway's account of the Hill](https://tolkiengateway.net/wiki/Hobbiton_Hill) corroborates the northward slope and the relationship of the houses to the hillside. Cross-check against [the village entry](https://tolkiengateway.net/wiki/Hobbiton). The local text and map determine the release and position.

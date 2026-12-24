@@ -1,5 +1,9 @@
 import {expect,test,type Page} from '@playwright/test';
 
+function collectErrors(page:Page,errors:string[]){
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error' && /WebGL|THREE|shader/i.test(m.text()))errors.push(m.text())});
+}
 async function open(page:Page, name:string){
   await page.locator('#search').fill(name);
   await page.locator('#entries').getByText(name,{exact:true}).first().click();
@@ -13,7 +17,7 @@ for(const width of [1280,680]){
   test('a printed city replaces the regional fallback only after the correct map · '+width,async({page})=>{
     test.setTimeout(48000);
     const errors:string[]=[];
-    page.on('pageerror',e=>errors.push(e.message));
+    collectErrors(page,errors);
     await page.setViewportSize({width,height:850});
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.goto('/?world=asoiaf');
@@ -60,5 +64,50 @@ for(const width of [1280,680]){
     await expect(list).not.toContainText('Dragonpit');
     await expect(plans).toBeHidden();
     expect(errors).toEqual([]);
+  });
+}
+
+const settings=[
+  {series:'inheritance',book:'eldest',place:'Ellesméra',
+    cases:[['chapter-25','wood'],['chapter-26','glade'],['chapter-27','loft'],['chapter-26','glade'],['chapter-25','wood']]},
+  {series:'middle-earth',book:'fellowship',place:'Hobbiton',
+    cases:[['prologue','meadow'],['chapter-1','hill-village'],['prologue','meadow']]},
+];
+for(const width of [1280,680])for(const {series,book,place,cases} of settings){
+  test('a local approach follows reading progress · '+place+' · '+width,async({page})=>{
+    test.setTimeout(60000);
+    await page.setViewportSize({width,height:850});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    const errors:string[]=[],files:string[]=[],scans=new Set<string>();
+    collectErrors(page,errors);
+    page.on('request',r=>{if(r.url().includes('/checkpoints/'))files.push(new URL(r.url()).pathname)});
+    page.on('response',r=>{if(r.ok() && /aerial_grass_rock|forest_ground_04/.test(r.url()))scans.add(r.url())});
+    await page.goto('/?world='+series);
+    const map=page.locator('#map'),picker=page.locator('#checkpoint'),search=page.locator('#search');
+    await expect(search).toBeEnabled();
+    if(await page.locator('#volume').inputValue()!==book)await page.locator('#volume').selectOption(book);
+    await expect(search).toBeEnabled();
+    for(const [i,[chapter,form]] of cases.entries()){
+      await picker.selectOption(chapter);
+      await expect(search).toBeEnabled();
+      await expect(map).not.toHaveAttribute('data-approach');
+      if(i===0)expect(scans.size).toBe(0);
+      if(i===1)await capture(page,series+'-world');
+      await open(page,place);
+      await expect(map).toHaveAttribute('data-view','region');
+      if(i===1)await capture(page,series+'-region');
+      await open(page,place);
+      await expect(map).toHaveAttribute('data-view','terrain');
+      await expect(map).toHaveAttribute('data-approach',form);
+      if(form==='loft'||form==='glade'||form==='hill-village')await expect(page.locator('#reading-note')).toContainText('¶');
+      if(form!=='loft')await expect(page.locator('#map-note')).not.toContainText('eyrie');
+      if(i===1)await expect.poll(()=>scans.size).toBe(4);
+      await capture(page,series+'-'+i+'-'+form);
+    }
+    await page.locator('#overview').click();
+    await expect(map).toHaveAttribute('data-view','world');
+    await expect(picker).toHaveValue(cases.at(-1)![0]);
+    expect(errors).toEqual([]);
+    expect(files.filter(path=>!path.startsWith('/checkpoints/'+series+'/'))).toEqual([]);
   });
 }

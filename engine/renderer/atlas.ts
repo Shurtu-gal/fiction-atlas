@@ -69,6 +69,13 @@ export function mountAtlas(root:HTMLElement, pack:SeriesPack, scene:SceneProfile
         const reading=loaded.reading;
         const snapshot=composeMap(geography,land,loaded);
         if (scene.preparePlans) snapshot.panels=scene.preparePlans(snapshot.panels,volumeId,id);
+        if(reading.approaches) {
+          const approaches=new Map(reading.approaches.map(a=>[a.place,a]));
+          snapshot.panels=snapshot.panels.map(panel=>{
+            const approach=approaches.get(panel.id);
+            return approach ? {...panel,approach,plan:{note:approach.note,source:approach.source}} : panel;
+          });
+        }
         if(reading.towns) snapshot.panels=snapshot.panels.map(panel=>{
           const sheet=reading.towns!.find(t=>t.city===panel.id);
           return sheet ? {...panel,town:sheet.plan,plan:{source:sheet.source,

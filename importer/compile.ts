@@ -1,3 +1,4 @@
+import type { Approach } from '../engine/series/approach.ts';
 import assert from 'node:assert/strict';
 import { defineSeries } from '../engine/series/pack.ts';
 import { compileWater } from '../engine/terrain/water.ts';
@@ -136,6 +137,29 @@ export function compileReview(review:Review) {
       'Comparison needs a reciprocal route dated in the same table · '+event.id);
     chronologyOrigins.set(event.id,origin);
   }
+  // The neutral ground and each later architectural disclosure can come
+  // from different volumes. Sort by reading order, never by file order.
+  const approaches=(review.approaches??[]).map(a=>{
+    const {place,form,note,anchor,fit,focus}=a;
+    assert.ok(pack.geography.some(p=>p.id===place),'Unknown approach · '+place);
+    const base={place,form,note,...(anchor!==undefined?{anchor}:{}),
+      ...(fit!==undefined?{fit}:{}),...(focus!==undefined?{focus}:{})};
+    if('plate' in a) {
+      assert.ok(!('volume' in a) && !('section' in a),'Conflicting approach sources · '+place);
+      assert.ok(mapped.get(place)?.plate===a.plate,'Unrelated terrain plate · '+place);
+      return {order:-1,chapter:-1,view:{...base,source:attribution(a.plate)}};
+    }
+    const order=review.volumes.findIndex(b=>b.id===a.volume);
+    const book=review.volumes[order];
+    const chapter=book?.sections.findIndex(s=>s.id===a.section)??-1;
+    assert.ok(chapter>=0 && Number.isSafeInteger(a.scene) && a.scene>0
+      && Number.isSafeInteger(a.paragraph) && a.paragraph>0,'Missing approach passage · '+place);
+    const source=book.title+' · '+book.sections[chapter].name+' · Scene '+a.scene+
+      ' · ¶ '+a.paragraph+(a.end?'–'+a.end:'');
+    return {order,chapter,view:{...base,source,volume:a.volume,section:a.section}};
+  }).sort((a,b)=>a.order-b.order || a.chapter-b.chapter);
+  assert.equal(new Set(approaches.map(a=>[a.order,a.chapter,a.view.place].join('/'))).size,
+    approaches.length,'Conflicting approaches at one checkpoint');
   const output=new Map<string,unknown>();
   output.set('worlds/'+review.id+'.json',chart);
   output.set(pack.landscapeUrl,{});
@@ -189,6 +213,12 @@ export function compileReview(review:Review) {
       const prior=index===0?[]:review.plates.filter(p=>review.volumes.slice(0,index).some(b=>b.id===(p.volume??review.volumes[0].id)))
         .flatMap(p=>review.places.filter(s=>!s.learned && s.plate===p.id).map(s=>[s.at[0],s.at[1],s.radius??10] as const));
       const reading=makeReading(book,id,plates,mentions,visits,prior);
+      const known=new Map<string,Approach>();
+      for(const a of approaches){
+        if(a.order>index || (a.order===index && a.chapter>=n))break;
+        known.set(a.view.place,a.view);
+      }
+      if(known.size)reading.approaches=[...known.values()];
       for(const town of review.towns??[]){
         const plate=review.plates.find(p=>p.id===town.plate);
         const city=pack.geography.find(p=>p.id===town.city);

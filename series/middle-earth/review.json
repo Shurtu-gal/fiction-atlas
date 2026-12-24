@@ -528,6 +528,10 @@
       ]
     }
   ],
+  "approaches": [
+    {"place": "hobbiton", "form": "meadow", "anchor": [60, 69], "plate": "shire", "note": "The Hill rises north of the Water. Bywater is downstream to the east."},
+    {"place": "hobbiton", "form": "hill-village", "anchor": [60, 69], "volume": "fellowship", "section": "chapter-1", "scene": 6, "paragraph": 43, "end": 45, "note": "The open field lies below the Hill, south of the front door at Bag End. The shape of the lane and the surrounding homes is illustrative."}
+  ],
   "events": [
     {"id": "party-field", "kind": "place", "name": "The birthday field", "volume": "fellowship", "section": "chapter-1", "scene": 6, "paragraph": 43, "end": 47, "text": "Bilbo welcomes the party guests to the pavilion field south of his front door at Bag End.", "time": "22 September 1401 S.R.", "certainty": "stated", "at": "the-hill"},
     {"id": "gandalf-returns", "kind": "character", "name": "Gandalf returns to Bag End", "volume": "fellowship", "section": "chapter-2", "scene": 5, "paragraph": 35, "end": 39, "text": "Gandalf arrives at Frodo’s study window at twilight, and the two talk into the night.", "time": "Early April 1418 S.R.", "certainty": "stated", "at": "the-hill"},

@@ -1,3 +1,4 @@
+import { validApproach, type Approach } from '../series/approach.ts';
 import type { AtlasBook, BookPlate } from '../series/manifest.ts';
 import type { SeriesPack } from '../series/pack.ts';
 import { nameKind, type MapName, type PrintedName } from './chart-names.ts';
@@ -14,6 +15,7 @@ export interface Reading {
   scenes: SceneSetting[];
   priorDiscovery: readonly DiscoveryArea[];
   coverage: Coverage;
+  approaches?: Approach[];
   towns?: {city:string;volume:string;source:string;map?:number;plan:import('../terrain/printed-town.ts').PrintedTown}[];
   viewpoints?: Readonly<Record<string, string>>;
   names: MapName[];
@@ -58,6 +60,16 @@ export function validateReading(pack: SeriesPack, value: unknown, volume: AtlasB
   const sections = [...r.coverage.reviewed,...r.coverage.partial];
   if (sections.length !== new Set(sections).size || sections.some(s => !volume.sections.some(c => c.id === s))) return false;
   const hasMap = (n: number) => Number.isInteger(n) && n >= 1 && n <= r.plates!.length;
+  if(r.approaches!==undefined){
+    if(pack.legacy || !Array.isArray(r.approaches) ||
+      new Set(r.approaches.map(a=>a?.place)).size!==r.approaches.length)return false;
+    const earlier=pack.volumes.slice(0,pack.volumes.findIndex(b=>b.id===volume.id));
+    for(const a of r.approaches) {
+      if(!validApproach(a) || !places.has(a.place))return false;
+      if(a.volume!==undefined && !(a.volume===volume.id ? visible.has(a.section!)
+        : earlier.some(b=>b.id===a.volume && b.sections.some(s=>s.id===a.section))))return false;
+    }
+  }
   if(r.towns!==undefined){
     if(pack.legacy || !Array.isArray(r.towns) || new Set(r.towns.map(t=>t?.city)).size!==r.towns.length)return false;
     const local=(p:unknown)=>Array.isArray(p) && p.length===2 && p.every(Number.isFinite)

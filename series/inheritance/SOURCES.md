@@ -76,3 +76,9 @@ The volume list uses the four numbered library EPUBs in edition order. The compa
 - **Inheritance.** The rendered contents and NCX agree on all targets. The separately headed recap at `CR!HAK46H0K7N50DDRJ0JJN771NYTWR_split_007.html`, paragraph 1, precedes the 78 chapters.
 
 The four editions have no separately labeled epilogue. The existing final chapters carry each narrative through its ending. Chapter and recap records omit title pages, maps, glossaries, publishing notices, and other nonnarrative material.
+
+## Forest approach · internal source review
+
+- The opening east panel places the city inside the forest. Only woodland and the map name belong to this initial view. A printed symbol indicates a vicinity, so retain the area marker.
+- *Eldest*, chapter 26, The Pinewood City, scene 1, ¶64–84 in the local spine. Release the glade, flowers, dwelling shaped from a trunk, the galleries between trees and the leafy bower. Chapter 27, Queen Islanzadí, scene 1, ¶558–586, supports a separate high lodging with stairs. Paths and relative building positions within the view are illustrative.
+- [The author's site](https://www.paolini.net/2015/07/30/encyclopedia-alagaesia-ellesmera/) corroborates living structures hidden in the forest. Use the reader's supplied illustration for contrast and silhouette only. The [fan wiki](https://inheritance.fandom.com/wiki/Ellesm%C3%A9ra) failed to load during this check. No geometry was inferred from it. Keep the great tree and its clearing separate pending their own evidence and first release.

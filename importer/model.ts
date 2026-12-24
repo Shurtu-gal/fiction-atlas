@@ -48,6 +48,8 @@ export interface Review {
   calendar:string;
   palette:{land:string;sea:string;mountain:string;roof:string};
   plates:{id:Id;title:string;file:string;volume?:Id;repeats?:Id[];also?:Id[];waters?:Id[];reference?:boolean;after?:Id;bounds?:[number,number,number,number]}[];
+  approaches?:(Pick<import('../engine/series/approach.ts').Approach,'place'|'form'|'note'|'anchor'|'focus'|'fit'> &
+    ({plate:Id} | Pick<Observation,'volume'|'section'|'scene'|'paragraph'|'file'|'end'>))[];
   towns?:{city:Id;plate:Id;plan:import('../engine/terrain/printed-town.ts').PrintedTown}[];
   places:(Omit<Geography,'source'> & {plate:Id;learned?:Pick<Observation,'volume'|'section'|'scene'|'paragraph'|'file'|'end'>})[];
   water:{id:Id;kind:'lake'|'coast'|'river'|'canal';points:Point[];plate:Id;width?:number;label?:string}[];

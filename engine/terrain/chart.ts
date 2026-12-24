@@ -1,3 +1,8 @@
+import { bindGroundMaterial, type GroundDetail } from './ground.ts';
+import { landscapeScreenScale } from './ground-view.ts';
+import { temperateGroundScans } from '../../assets/materials/nature/surfaces.ts';
+import { buildHillVillage, hillVillageRise } from './hill-village.ts';
+import { buildWoodlandSite } from './woodland-site.ts';
 import { buildChartWoods } from './chart-woods.ts';
 import { compileCover, type LandCover } from './cover.ts';
 import { registerShelf,shelfField,withSeaContours } from './coastal-ink.ts';
@@ -50,6 +55,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const cover=recipe.cover?.length?compileCover(recipe.cover.map(area=>({...area,points:area.points.map(toChart)}))):undefined;
   const [w,d]=[120,90];
   const mountain=recipe.mountain;
+  const groundLayers=new WeakMap<RegionalTerrain,{ground:GroundDetail; bounds:THREE.Box3}>();
   const heightAt=(x:number,z:number)=>{
     const dry=-water.shoreDistance(x,z);
     return dry<0 ? Math.max(-1.5,.35*dry) : Math.min(1,dry*.24)+(recipe.relief?.(x,z)??0)*THREE.MathUtils.smoothstep(dry,0,9);
@@ -69,14 +75,17 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     return fields;
   }
   function build(panel:MapPanel|undefined,origin:Point,scale:number,grid:ReliefGrid,texture:THREE.Texture,redraw?:()=>void):RegionalTerrain {
-    const mesh=new THREE.PlaneGeometry(w,d,180,135).rotateX(-Math.PI/2).translate(w/2,0,d/2);
+    const close=Boolean(panel?.approach || panel?.town);
+    const mesh=new THREE.PlaneGeometry(w,d,close?288:180,close?216:135).rotateX(-Math.PI/2).translate(w/2,0,d/2);
     const p=mesh.getAttribute('position'), target=p.clone();
     const attributes=new Float32Array(p.count*4), uv=mesh.getAttribute('uv');
+    const groundMask=mountain && panel ? new Float32Array(p.count*4) : undefined;
     const bank=panel?.terrain.some(shape=>shape.tone==='river'||shape.tone==='water') && sheetWaterDistance(panel);
     const town=panel && recipe.roof && !recipe.builders?.[panel.id] &&
       (panel.profile==='city' || panel.geography?.kind==='city' || panel.schematicTown);
     const center=panel && recipe.framing?.[panel.id]?.anchor || (panel?.profile==='coast' ? [81,45] : [w/2,d/2]) as Point;
     const siteLevel=town ? heightAt(origin[0]+center[0]*scale,origin[1]+center[1]*scale)/scale : 0;
+    const form=panel?.approach?.form;
     const printed=panel?.town;
     const tidal=printed?.waterReturn && [...printed.shore,...printed.waterReturn];
     const summits=printed?.sites.filter(s=>s.kind!=='gate');
@@ -115,6 +124,10 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
           const grade=(1-THREE.MathUtils.smoothstep(radius,.52,1.12))*THREE.MathUtils.smoothstep(local,.5,3);
           local=THREE.MathUtils.lerp(local,siteLevel,grade*.84);
         }
+        if(form==='hill-village'||form==='meadow') {
+          const bankDistance=-water.shoreDistance(east,south)/scale;
+          local+=hillVillageRise(x-center[0],z-center[1])*THREE.MathUtils.smoothstep(bankDistance,0,7);
+        }
         return THREE.MathUtils.lerp(chartHeight(x,z),local,apronWeight(x,z,w,d));
       }
       return local;
@@ -132,6 +145,14 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         const ink=new THREE.Color('#979157').lerp(new THREE.Color('#b89970'),inside)
           .lerp(new THREE.Color('#d8ba88'),1-THREE.MathUtils.smoothstep(shore,0,1.5)).multiplyScalar(1+grain);
         ink.toArray(attributes,i*4);
+      }
+      if(groundMask){
+        const weight=attributes[i*4+3];
+        const wooded=form==='wood'||form==='glade'||form==='loft';
+        const inside=printed ? THREE.MathUtils.smoothstep(signedDistance(printed.wall,x,z),-1,1) : 0;
+        groundMask[i*4]=weight*(1-.8*inside);
+        groundMask[i*4+2]=wooded ? .73 : printed ? .48 : .08;
+        groundMask[i*4+3]=1-THREE.MathUtils.smoothstep(target.getY(i),0,.7);
       }
       if(mountain) uv.setXY(i,(origin[0]+x*scale)/chartWidth,1-(origin[1]+z*scale)/chartDepth);
     }
@@ -160,6 +181,10 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         coarse.lerp(detailed,attributes[4*i+3]).normalize();
         detailNormals.setXYZ(i,coarse.x,coarse.y,coarse.z);
       }
+      if(groundMask){
+        for(let i=0;i<p.count;i++)groundMask[i*4+1]=THREE.MathUtils.smoothstep(1-detailNormals.getY(i),.065,.45);
+        mesh.setAttribute('terrainGround',new THREE.BufferAttribute(groundMask,4));
+      }
       mesh.morphAttributes.normal=[detailNormals];
       mesh.setAttribute('position',p);
       mesh.setAttribute('normal',normals);
@@ -176,6 +201,9 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     };
     if(printed && recipe.roof)details.add(buildPrintedTown(printed,recipe.roof,height));
     else if(landmark)details.add(landmark);
+    else if(form==='wood' || form==='glade' || form==='loft')details.add(buildWoodlandSite(center,dry,height,form));
+    else if(form==='hill-village')details.add(buildHillVillage(center,dry,height));
+    else if(form==='meadow'){ /* Site on the early chart, before the inhabited bank is described. */ }
     else if(panel && recipe.roof && town) {
       details.add(buildSettlement(panel.id,center,recipe.roof,dry,height));
     }else if(cover && (!panel || panel.anchor || panel.geography)){
@@ -183,11 +211,27 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       if(woods.children.length)details.add(woods);
     }
     const cut=new THREE.Vector4(...origin,origin[0]+w*scale,origin[1]+d*scale);
-    return {surface,water:drawWater(mesh,pigment,false),details,cut,pigment,height};
+    const patch={surface,water:drawWater(mesh,pigment,false),details,cut,pigment,height};
+    if(groundMask){
+      // Use the height of this site. A fixed atlas-wide altitude can be
+      // above the eye during a descent and turn off the ground scans.
+      const level=height(center[0],center[1])*scale;
+      const bounds=new THREE.Box3(new THREE.Vector3(cut.x,level-1,cut.y),new THREE.Vector3(cut.z,level+1,cut.w));
+      const ground=bindGroundMaterial(material,temperateGroundScans,
+        new THREE.Vector2(chartWidth,chartDepth),redraw,undefined,scale);
+      groundLayers.set(patch,{ground,bounds});
+    }
+    return patch;
   }
   return {
     id:pack.id,bounds:pack.bounds,assets:pack.requires,sheetSize:[w,d],framing:recipe.framing??{},
     principal:new Set(recipe.highlights),worldMaterial,
+    updateDetail(patch,camera,cssHeight,filter,enabled){
+      const entry=groundLayers.get(patch);
+      if(!entry)return;
+      const pixels=landscapeScreenScale(camera,entry.bounds,cssHeight);
+      entry.ground.update(pixels*patch.pigment.value,filter,enabled);
+    },
     channelCoverage([x,z],cut,blend,width=Infinity,localBank=false){
       if(x<=cut.x || x>=cut.z || z<=cut.y || z>=cut.w) return 1;
       if(localBank){

@@ -13,3 +13,9 @@ The first visual check exposed a width jump along the Brandywine and a square pa
 The first pass leaves minor roads, smaller settlements, more detailed city layouts and independent checks of every sheet to the later review. The widths of distant rivers are exaggerated for legibility. The large client bundle warning is still open.
 
 The handoff release in `.review/goal6/verified-build/` has manifest digest `54c812dc5f808deaf9f4bc7960225f0947afd9b82a9ddda9d462517609d500a9`. The edition, production release, exact Malazan comparison and 176 unit checks passed. All 16 targeted production browser cases passed on the river update. The six Middle-earth cases passed again on the final hillside build, including the sheet and chronology rewind tests. Compare the 1280 and 680 pixel captures under `.review/goal6/blended-views/`.
+
+## Reopened review · first matched descent
+
+The Hobbiton approach now uses the Water and an unoccupied slope before the first chapter. The later view adds turf homes, lanes, garden walls and the field below the Hill. The first capture exposed a clipped grass edge near the Water. The wash now ends above the river.
+
+Checked both widths (1280 and 680 by 850) with `tests/atlas-approaches.spec.ts` against the production preview. Inspected the world, region and close views in `.review/joint3/`. The checks include both directions of the release, removal of the prior detail, the correct series requests, four ground scans and browser rendering errors. `tests/approach-releases.test.ts` checks both series across all 347 reading positions, including carry-forward. The local bend and lane heights are illustrative. Smaller roads and the regional approach remain open. This is one site in the wider [first-pass review](../FIRST-PASS.md).

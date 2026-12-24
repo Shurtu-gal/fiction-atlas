@@ -22,7 +22,7 @@ export function verifyEdition(review:Review, volumeIndex:number, book:Inventory)
   for(const plate of review.plates.filter(p=>(p.volume??review.volumes[0].id)===volume.id)) {
     assert.ok(book.images.includes(plate.file),'Missing plate · '+plate.file);
   }
-  const sources=[...review.events,...review.places.flatMap(p=>p.learned?[{...p.learned,id:p.id}]:[])];
+  const sources=[...review.events,...(review.approaches??[]).flatMap(a=>'volume' in a?[{...a,id:a.place}]:[]),...review.places.flatMap(p=>p.learned?[{...p.learned,id:p.id}]:[])];
   for(const event of sources.filter(e=>e.volume===volume.id)){
     const i=volume.sections.findIndex(s=>s.id===event.section);
     assert.ok(i>=0,'Unknown source section · '+event.id);

@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { Box3, Group, InstancedMesh, Matrix4, Mesh, Vector3 } from 'three';
+import type { Point } from '../engine/series/atlas-types.ts';
+import { buildWoodlandSite } from '../engine/terrain/woodland-site.ts';
+
+const center: Point = [60,45];
+const height = (x: number, z: number) => 3+.034*x-.019*z;
+const everywhere = () => Infinity;
+
+function trees(woodland: Group) {
+  const crowns = woodland.getObjectByName('Pine crowns');
+  assert.ok(crowns instanceof Group);
+  const matrix = new Matrix4(), position = new Vector3();
+  return crowns.children.flatMap(batch => {
+    assert.ok(batch instanceof InstancedMesh);
+    return Array.from({length:batch.count}, (_,i) => {
+      batch.getMatrixAt(i,matrix);
+      position.setFromMatrixPosition(matrix);
+      return { x:position.x, y:position.y, z:position.z, transform:matrix.toArray() };
+    });
+  });
+}
+
+test('the approach opens in stages while preserving the surrounding stands', () => {
+  const wood = buildWoodlandSite(center,everywhere,height,'wood');
+  const glade = buildWoodlandSite(center,everywhere,height,'glade');
+  const loft = buildWoodlandSite(center,everywhere,height,'loft');
+  const inner = ({x,z}: {x:number;z:number}) => Math.hypot(x-center[0],z-center[1]) < 8;
+
+  const unrevealed = trees(wood), revealed = trees(glade);
+  assert.ok(unrevealed.some(inner));
+  assert.ok(!revealed.some(inner));
+  assert.ok(revealed.length > 350 && unrevealed.length > revealed.length);
+  const reused = new Map(unrevealed.map(tree => [tree.x+','+tree.z,tree.transform]));
+  for (const tree of revealed) assert.deepEqual(tree.transform,reused.get(tree.x+','+tree.z));
+  const loftTrees = trees(loft);
+  const gladeTrees = new Map(revealed.map(tree => [tree.x+','+tree.z,tree.transform]));
+  for (const tree of loftTrees) {
+    assert.deepEqual(tree.transform,gladeTrees.get(tree.x+','+tree.z));
+    gladeTrees.delete(tree.x+','+tree.z);
+  }
+  for (const key of gladeTrees.keys()) {
+    const [x,z] = key.split(',').map(Number);
+    assert.ok(Math.abs(x-center[0]+21.5) < 4.6 && z > center[1]-8.5 && z < center[1]+10);
+  }
+
+  assert.equal(wood.getObjectByName('Flower glade and grown dwellings'),undefined);
+  assert.equal(wood.getObjectByName('Crown lodging'),undefined);
+  assert.equal(glade.getObjectByName('Crown lodging'),undefined);
+  const buildings = glade.getObjectByName('Grown dwellings and woven bower');
+  const eyrie = loft.getObjectByName('Crown lodging');
+  assert.ok(buildings instanceof Mesh && eyrie instanceof Group);
+  const grounds = new Box3().setFromObject(buildings), rooms = new Box3().setFromObject(eyrie);
+  assert.ok(grounds.max.x-grounds.min.x > 19 && grounds.max.y-grounds.min.y > 8);
+  assert.ok(rooms.max.x < grounds.min.x && rooms.max.y > grounds.max.y+2);
+});
+
+test('dry woodland is rooted in relief and its floor shading is draped over the land', () => {
+  const shoreline = (x: number,z: number) => x - .15*z - 39;
+  const site = buildWoodlandSite(center,shoreline,height,'loft');
+  const canopy = trees(site);
+  assert.ok(canopy.length > 200 && canopy.length < 350);
+  for (const tree of canopy) {
+    assert.ok(shoreline(tree.x,tree.z) > 0);
+    assert.ok(Math.abs(tree.y-height(tree.x,tree.z)) < .0001);
+  }
+  assert.equal(site.getObjectByName('Crown lodging'),undefined);
+  const floor = site.getObjectByName('Forest floor and paths');
+  assert.ok(floor instanceof Mesh);
+  const vertices = floor.geometry.getAttribute('position');
+  assert.ok(vertices.count > 100);
+  for (let i = 0; i < vertices.count; i++) {
+    const x = vertices.getX(i), z = vertices.getZ(i), y = vertices.getY(i);
+    assert.ok(x > 0 && x < 120 && z > 0 && z < 90 && shoreline(x,z) > 0);
+    assert.ok(y > height(x,z) && y < height(x,z)+.16);
+  }
+});
+
+test('the full woodland uses a bounded number of batched meshes and triangles', () => {
+  const site = buildWoodlandSite(center,everywhere,height,'loft');
+  let meshes = 0, triangles = 0;
+  site.traverse(node => {
+    if (!(node instanceof Mesh)) return;
+    meshes++;
+    const { geometry } = node;
+    const count = node instanceof InstancedMesh ? node.count : 1;
+    triangles += count*(geometry.index?.count ?? geometry.getAttribute('position').count)/3;
+    const normals = geometry.getAttribute('normal');
+    if (normals) assert.ok(normals.array.every(Number.isFinite));
+  });
+  assert.ok(meshes <= 12);
+  assert.ok(triangles < 150_000, `${triangles} triangles`);
+});
