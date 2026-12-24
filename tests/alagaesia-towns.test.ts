@@ -72,3 +72,21 @@ test('the overview uses a sparse set of permanent anchors across both panels', (
   }
   assert.ok(chart.source.geography.some(place => place.id === 'sharktooth' && !anchors.has(place.id)));
 });
+
+import {boardwalks} from '../engine/terrain/boardwalk.ts';
+test('the piled beach walk clears uphill ground and shares both landings with its piers',()=>{
+  const arrival=approachAt('eldest/chapter-44','narda');
+  assert.ok(arrival?.site);
+  const terrain=terrainFor({...arrival,site:arrival.site});
+  const levels=boardwalks(arrival.site.paths,terrain.level);
+  assert.equal(levels.size,4);
+  assert.equal(new Set(levels.values()).size,1);
+  for(const [[,[[x,z],[u,v]],width],top] of levels){
+    const length=Math.hypot(u-x,v-z);
+    for(let j=0;j<=70;j++)for(const s of [-.47,0,.47]){
+      const a=x+(u-x)*j/70-s*width*(v-z)/length;
+      const b=z+(v-z)*j/70+s*width*(u-x)/length;
+      assert(top>terrain.level(a,b));
+    }
+  }
+});

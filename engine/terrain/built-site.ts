@@ -1,3 +1,4 @@
+import {boardwalks} from './boardwalk.ts';
 import * as THREE from 'three';
 import { buildLedge } from './ledge.ts';
 import { buildVegetation,type PlantInstance } from '../renderer/vegetation.ts';
@@ -343,7 +344,9 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
     }
   }
 
-  for(const [kind,path,w,h,tone] of plan.paths)for(let k=1;k<path.length;k++){
+  const decks=boardwalks(plan.paths,height);
+  for(const run of plan.paths)for(let k=1;k<run[1].length;k++){
+    const [kind,path,w,h,tone]=run;
     const a=path[k-1],b=path[k],dx=b[0]-a[0],dz=b[1]-a[1];
     const length=Math.hypot(dx,dz),yaw=-Math.atan2(dz,dx);
     const position=(t:number,side=0):Point=>[a[0]+dx*t-dz*side/length,a[1]+dz*t+dx*side/length];
@@ -398,7 +401,7 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
     const start=Math.max(.1,height(...a)),end=kind==='pier'?start:Math.max(.1,height(...b));
     const n=arch?Math.max(24,Math.ceil(length/.85)):Math.ceil(length/(kind==='steps'||kind==='palisade'?.56:kind==='hedge'?1.02:1.45));
     const advance=length/n;
-    const deck=(t:number)=>lerp(start,end,t)+.12+Math.sin(t*Math.PI)*
+    const deck=(t:number)=>decks.get(run) ?? lerp(start,end,t)+.12+Math.sin(t*Math.PI)*
       (kind==='rope'?-Math.min(.6,length*.05):arch?h:kind==='bridge'?h*.36:0);
     if(kind==='tower-bridge'){
       const stone=tone??c.stone;
@@ -432,13 +435,23 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
         const tilt=Math.atan2(r-l,advance),size=Math.hypot(r-l,advance)+.045;
         const stone=arch||kind==='bridge',ink=tone??(stone?c.stone:c.wood);
         const thick=arch?.84+Math.pow(Math.abs(t*2-1),4)*h*.61:stone?.58:kind==='pier'?.28:.14;
-        add('block',x,y-thick*.5,z,size,thick,w,ink,yaw,tilt);
+        if(kind==='pier'){
+          const boards=Math.ceil(advance/.55);
+          for(let j=0;j<boards;j++){
+            const [u,v]=position((i+(j+.5)/boards)/n);
+            add('joinery',u,y-thick*.5,v,advance/boards+.004,thick,w,shade(ink,.87+.1*((i+2*j)%3)),yaw);
+          }
+          for(const side of [-1,1]){
+            const [u,v]=position(t,w*.36*side);
+            add('joinery',u,y-thick-.096,v,size,.23,.21,shade(ink,.57),yaw);
+          }
+        }else add('block',x,y-thick*.5,z,size,thick,w,ink,yaw,tilt);
         for(const sign of [-1,1]){
           const [u,v]=position(t,sign*w*.45);
           if(kind!=='pier')add('block',u,y+.46,v,size,stone?.37:.094,stone?.23:.1,ink,yaw,tilt);
           if(!arch && (i%3===0 || i===n-1)){
-            const depth=kind==='rope'?.09:Math.max(.2,y+.25);
-            add('round',u,y+(.68-depth)/2,v,stone?.36:.17,depth+.68,stone?.36:.17,ink);
+            const depth=kind==='rope'?.09:Math.max(.2,y+.25-(kind==='pier'?Math.min(y-.25,height(u,v)):0));
+            add('round',u,y+(.68-depth)/2,v,stone?.36:kind==='pier'?.31:.17,depth+.68,stone?.36:kind==='pier'?.31:.17,ink);
           }
         }
         if(stone && !arch && length>12 && i%4===2)add('round',x,(y-.55)/2,z,1.15,y+.55,w*.96,ink,yaw);
