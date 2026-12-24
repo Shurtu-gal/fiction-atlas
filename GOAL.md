@@ -2,7 +2,7 @@
 
 [Overarching goal](OVERARCHING-GOAL.md) · [Roadmap and credit limits](ROADMAP.md) · [What a first atlas must show](FIRST-PASS.md) · [Original Malazan brief](GOAL-ORIGINAL.md)
 
-**Next work on resume** — revisit Goals 5, 6 and 7 together. The original two geographic trials remain useful evidence. The visual and source reviews for all three worlds are open. Keep the unfinished town plan and its tests intact. No additional credit allocation was made.
+**In progress** — Goals 5, 6 and 7 share a [first comparison](docs/first-pass-comparison.md). Four approaches now have matched captures, and the revised source registers track the next corrections. All three reviews remain open under the original credit allocation.
 
 | Goal | Current scope | Evidence or next review |
 | --- | --- | --- |

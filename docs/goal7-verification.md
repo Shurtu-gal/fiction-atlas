@@ -1,4 +1,4 @@
-# Ice and Fire · partial evidence at the pause
+# Ice and Fire · partial verification
 
 [Goal 7](../GOAL-7.md) · [Settlement review](../series/asoiaf/FIRST-PASS.md) · [Sheet checks](../series/asoiaf/MAP-CHECKS.md) · [Sources](../series/asoiaf/SOURCES.md)
 
@@ -15,9 +15,7 @@ Read the logs in the private working folder `.review/goal7/`. Keep local book im
 | `rewind.log` | A delayed request test rewound control and viewpoint together | Does not cover the new plan |
 | `capital.md`, `capital.json`, `town.log` | Measured controls and 182 passing checks in the later working copy | No fresh browser comparison of that plan has been established |
 
-## Resume from this point
-
-Preserve the in-progress town renderer, data and test changes. Recheck working-tree differences before editing. Verify plan orientation, bank, gates, access roads, joins and earlier-book fallback at both widths. Repeat with a held request and mid-descent rewind. Keep these changes separate from the documentation commits. Return results to the joint [first-pass review](../FIRST-PASS.md) alongside the other two worlds before expanding the city. Verify the other regions independently. Leave this goal open until each check has evidence.
+The following results supersede the initial pause for the sites they cover. Other regional comparisons remain open.
 
 ## First joint batch · city plan
 

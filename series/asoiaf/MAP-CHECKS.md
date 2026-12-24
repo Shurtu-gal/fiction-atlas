@@ -4,6 +4,8 @@
 
 This is a snapshot of the current records, including repeated locations. A box stays open until someone compares the actual sheet to the rendering and records the result. Add omissions found on the original map, including unlabeled geography. A place ID alone cannot show what is missing.
 
+[The eastern survey limit](EASTERN-EDGE.md) and [the corrected river bank](MEEREEN-CHECK.md) have received a first comparison. The wider coastal alignment and the connections at the town gates remain open.
+
 ## Printed sheets
 
 Counts use the primary plate field on places, water, ridges and ground cover. Zero means the records point elsewhere. Reprints, finer insets and separately stored town plans still need comparison. Find the file and edition by plate ID in the reviewed records. Record the checkpoint, independent control, missing features and evidence beside each row when checked.

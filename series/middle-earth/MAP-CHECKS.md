@@ -10,7 +10,7 @@ Counts use the primary plate field on places, water, ridges and ground cover. Ze
 
 | Book | Plate ID | Sheet | Places / water / ridges / cover | Check to close | Status |
 | --- | --- | --- | --- | --- | --- |
-| fellowship | `shire` | A Part of the Shire | 11 / 4 / 2 / 0 | Trace the Water, Bywater Pool, road and Ferry separately. Tie to the larger river without claiming survey precision. | Open |
+| fellowship | `shire` | A Part of the Shire | 11 / 5 / 2 / 0 | Trace the Water, Bywater Pool, road and Ferry separately. Tie to the larger river without claiming survey precision. | Open |
 | fellowship | `west` | The West of Middle-earth | 4 / 2 / 2 / 0 | Compare the western coast and mountain chains with the assembled quadrants. Distinguish chart cuts from coast. | Open |
 | fellowship | `northwest` | Eriador and the north | 22 / 6 / 5 / 5 | Follow the East Road, Bree, Last Bridge, Ford and hidden valley. Check the Gulf of Lune and southern seam. | Open |
 | fellowship | `northeast` | Rhovanion and Rhûn | 10 / 4 / 3 / 1 | Check the lake towns, forest margins, high passes and the Anduin through the Undeeps. | Open |
@@ -32,14 +32,15 @@ The opening contour sheet in *Return* and the repeated end maps have different r
 
 ## Features to inspect on the atlas
 
-The [settlement register](FIRST-PASS.md) accounts for 12 city records. The groups below cover the remaining 70 place records and all 48 terrain records. Each item uses its original ID within its layer. Split a group if some items pass and others need work. For a failed item record its ID, evidence, checkpoint, required change and retest. Reconcile new and retired IDs every time the review data changes.
+The [settlement register](FIRST-PASS.md) accounts for 12 city records. The groups below cover the remaining 70 place records and 49 terrain records and six standing roads. Each item uses its original ID within its layer. Split a group if some items pass and others need work. For a failed item record its ID, evidence, checkpoint, required change and retest. Reconcile new and retired IDs every time the review data changes.
 
 ### A Part of the Shire · shire
 
 - [ ] **Places · region** · `the-hill`, `green-hill-country`, `woody-end`, `the-marish`, `bucklebury-ferry`, `buckland`
 - [ ] **Places · lake** · `bywater-pool`
-- [ ] **Water · river** · `the-water`, `stock-brook`, `brandywine`
+- [ ] **Water · river** · `the-water`, `stock-brook`, `brandywine`, `bywater-pool-north-feeder`
 - [ ] **Water · lake** · `bywater-pool-water`
+- [ ] **Roads** · `great-east-road-shire`, `bywater-road`, `hobbiton-hill-lane`, `stock-road-east`, `shire-causeway`, `budgeford-lane` · [Shire and crossings](SHIRE-CHECK.md)
 - [ ] **Relief** · `green-hills`, `woody-end-hills`
 
 ### The West of Middle-earth · west

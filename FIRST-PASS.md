@@ -8,11 +8,11 @@ A reader should be able to recognize the place by its setting, tell where the ap
 
 | Series | Volumes | Sheet occurrences | City records | Other place records | Water / ridges / cover | Evidence and review queue |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| [Inheritance](GOAL-5.md) | 4 | 7 | 37 | 32 | 27 / 16 / 3 | [Settlements](series/inheritance/FIRST-PASS.md) · [Each sheet](series/inheritance/MAP-CHECKS.md) |
-| [Middle-earth](GOAL-6.md) | 3 | 17 | 12 | 70 | 20 / 17 / 11 | [Settlements](series/middle-earth/FIRST-PASS.md) · [Each sheet](series/middle-earth/MAP-CHECKS.md) |
+| [Inheritance](GOAL-5.md) | 4 | 7 | 37 | 32 | 27 / 16 / 10 | [Settlements](series/inheritance/FIRST-PASS.md) · [Each sheet](series/inheritance/MAP-CHECKS.md) |
+| [Middle-earth](GOAL-6.md) | 3 | 17 | 12 | 70 | 21 / 17 / 11 | [Settlements](series/middle-earth/FIRST-PASS.md) · [Each sheet](series/middle-earth/MAP-CHECKS.md) |
 | [Ice and Fire](GOAL-7.md) | 5 | 14 | 45 | 53 | 61 / 15 / 12 | [Settlements](series/asoiaf/FIRST-PASS.md) · [Each sheet](series/asoiaf/MAP-CHECKS.md) |
 
-These counts describe the working review data. They include repeated plates, alternate releases and castles classified as cities. They exclude the unverified separate town plan. The **94 city records are a floor**. Inspect other classifications for settlements, crossings, gates, ruins and landmarks. Begin with the printed sheets to find omissions that a database comparison cannot catch.
+These counts describe the working review data. They include repeated plates, alternate releases and castles classified as cities. They exclude the separate town plan and six standing roads. [The first matched comparison](docs/first-pass-comparison.md) records four approaches, the review with labels hidden and the remaining problems. The **94 city records are a floor**. Inspect other classifications for settlements, crossings, gates, ruins and landmarks. Begin with the printed sheets to find omissions that a database comparison cannot catch.
 
 ## Work across all three before polishing one
 
@@ -29,7 +29,7 @@ An evidence limit needs a source and a visible treatment at the supported precis
 
 ## Share the tools and preserve each world's character
 
-The common chart currently chooses between settlement and woodland detail in [chart.ts](engine/terrain/chart.ts). Compose terrain, canopy and structures together. Clear only supported roads and footprints. A woodland town should retain its forest, a gate should interrupt its wall and a bridge should join two usable banks.
+The [common chart](engine/terrain/chart.ts) can combine a settlement with its woodland, a river crossing or a printed plan. Keep extending these shared tools. Clear only supported roads and footprints. A woodland town should retain its forest, a gate should interrupt its wall and a bridge should join two usable banks.
 
 | Distance | Shared engine and assets | Series decisions |
 | --- | --- | --- |
