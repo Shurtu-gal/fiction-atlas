@@ -2,15 +2,23 @@
 
 **Internal working file. Contains later geography.** [Goal 6](../../GOAL-6.md) · [Settlement designs and evidence](FIRST-PASS.md) · [Source decisions](SOURCES.md) · [Reviewed records](review.json)
 
+## Shire and Eriador road joins
+
+The Shire plate and *Fellowship* I.4–5 establish the west landing approach at Bucklebury Ferry. Ferry Lane now joins the Causeway south of the Stock-brook. The Causeway continues down the west bank past the turn. The chapter I.5 journey begins at the same landing and crosses the channel once. The Brandywine Bridge marker now sits on the road crossing.
+
+The northwest plate shows the East–West Road passing Bree and south of Weathertop before crossing the Hoarwell and Bruinen. The atlas joins it to the Shire line and places Last Bridge on the Hoarwell centreline. *Fellowship* I.9 ¶8–11 puts the Greenway junction outside the west dike. The northwest plate traces the old road from Fornost through this junction to Tharbad. *Fellowship* I.12 ¶22–26, 134 and 159–174 confirms which rivers the bridge and ford cross. The atlas uses Bruinen for the upper course from Rivendell to its meeting with the Hoarwell, and Greyflood downstream.
+
+The northwest and northeast plates both show the High Pass and Old Ford. The road uses a common join at the pass, with the eastward segment reaching across the Anduin at the mapped ford. The traces use the existing panel registrations and river widths. They establish the order and connections. The road through the pass, the local east-bank exit at the Old Ford and the approach to Rivendell beyond the ford remain approximate. The [source log](SOURCES.md#standing-roads-in-the-shire-and-eriador) and [road checks](../../tests/shire-roads.test.ts) record the inputs and checkpoint behaviour. Wider and narrow captures of this batch are pending.
+
 ## Follow-up at de49175
 
 The earlier comparison below prompted three changes on the rotated Fellowship sheets `Art_P538.jpg` and `Art_P539.jpg`. Tolfalas now has its own shore in the Bay of Belfalas. The mouths of the Anduin spread into the bay northeast of the island. Two branches divide around the dry centre of Cair Andros. These traces describe topology. The printed lines do not support exact widths, shoal positions or a count of every tributary. [Tolfalas at Tolkien Gateway](https://tolkiengateway.net/wiki/Tolfalas) supplied a secondary check. The cards use the local edition.
 
-The opening checkpoint at 1280 and 680 now has [regional captures](../../docs/settlement-survey.md) of each correction. Check the ferry, other tributaries and the eastward route over the mountains next. Remaining findings below refer to the earlier captures.
+The opening checkpoint at 1280 and 680 now has [regional captures](../../docs/settlement-survey.md) of each correction. The road follow-up above covers the ferry approach and the eastward route over the mountains. Other tributaries and the revised visual views are still open. Findings below refer to the earlier captures.
 
 ### Bucklebury crossing
 
-*Fellowship* I.5, `OEBPS/Fellowshipofth_chap-5.html` ¶4–5 and ¶9–10, establishes the lane and gangway, the boat crossing and arrival on the Buckland side. The Prologue plate `Art_P024.jpg` locates the crossing downstream of the bridge and southeast of Stock. A [regression test](../../tests/middle-earth-chronology.test.ts) samples the compiled journey against the Brandywine. The western point is just on land, the path intersects a single channel, and the eastern point is on the Buckland bank. The journey first appears at the end of I.5. The two endpoints are approximate. This verifies the crossing and its release. The short approach lane and the shapes of the landings still need a visual pass.
+*Fellowship* I.5, `OEBPS/Fellowshipofth_chap-5.html` ¶4–5 and ¶9–10, establishes the lane and gangway, the boat crossing and arrival on the Buckland side. The Prologue plate `Art_P024.jpg` locates the crossing downstream of the bridge and southeast of Stock. A [regression test](../../tests/middle-earth-chronology.test.ts) samples the compiled journey against the Brandywine. The western point is just on land, the path intersects a single channel, and the eastern point is on the Buckland bank. The journey first appears at the end of I.5. The two endpoints are approximate. This verifies the crossing and its release. The road follow-up adds the short approach lane. The shapes of the landings still need a visual pass.
 
 ## Scope and method
 
@@ -46,14 +54,14 @@ Fellowship's Shire plate is at Prologue ¶55. Fellowship and Two Towers place th
 
 ## Capture evidence and follow-up
 
-- **Shire.** The older [desktop](../../.review/regional2/1280-middle-earth-region.png) and [narrow](../../.review/regional2/680-middle-earth-region.png) regional captures show the lane, pool and trunk relationship. The [road close-up](../../.review/regional2/1280-east-road.png) extends the check to the bridge and the Old Forest. The [Shire notes](SHIRE-CHECK.md) record the separate ferry lane and the uncertainty of its junction. Keep its two banks and approach open for a later close view.
-- **Eriador and Rohan.** The [Rivendell](../../.review/site-pairs/after/middle-earth/1280-rivendell-region.png), [Edoras](../../.review/site-pairs/after/middle-earth/1280-edoras-region.png) and [Isengard](../../.review/site-pairs/after/middle-earth/1280-isengard-region.png) captures show local positions. The [Two Towers reading capture](../../.review/goal6/checked/1280-two-towers-reading.png) shows Helm's Deep → Fords of Isen → Isengard. It supports the order and the crossing. The settlement structures and full regional road courses have separate evidence. Retest a standing East Road corridor across the northwest/northeast seam if traced.
+- **Shire.** The older [desktop](../../.review/regional2/1280-middle-earth-region.png) and [narrow](../../.review/regional2/680-middle-earth-region.png) regional captures show the lane, pool and trunk relationship. The [road close-up](../../.review/regional2/1280-east-road.png) extends the check to the bridge and the Old Forest. The [Shire notes](SHIRE-CHECK.md) record the separate ferry lane and the approximate junction. Keep its two banks and approach open for a later close view.
+- **Eriador and Rohan.** The [Rivendell](../../.review/site-pairs/after/middle-earth/1280-rivendell-region.png), [Edoras](../../.review/site-pairs/after/middle-earth/1280-edoras-region.png) and [Isengard](../../.review/site-pairs/after/middle-earth/1280-isengard-region.png) captures show local positions. The [Two Towers reading capture](../../.review/goal6/checked/1280-two-towers-reading.png) shows Helm's Deep → Fords of Isen → Isengard. It supports the order and the crossing. The settlement structures and full regional road courses have separate evidence. Recheck the new east road and high pass join across the northwest and northeast seam.
 - **Gondor.** The [opening place capture](../../.review/goal6/checked/1280-return-of-the-king-place.png), [reading route](../../.review/goal6/checked/1280-return-of-the-king-reading.png) and [later city region](../../.review/site-pairs/after/middle-earth/1280-minas-tirith-region.png) show broad bank and ridge placement. The route and wall model establish the broad approach at their illustrated scale. Keep Cair Andros's location and compare a visible split around the island if added. Separate Tolfalas from the mainland and test the delta fan against both numbered details and the Return contour sheet. Check both overview widths and a lower-river regional view. The Anduin trace in the audited render ends at roughly [521, 507] in the 1000 × 600 chart, close to the printed island position inferred from detail 4, which explains why the lower line needs a shoreline and channel check together.
 - **Story checkpoints.** The available [Fellowship](../../.review/goal6/checked/1280-fellowship-overview.png), [Two Towers](../../.review/goal6/checked/1280-two-towers-overview.png) and [Return](../../.review/goal6/checked/1280-return-of-the-king-overview.png) starting views show the open physical map. The Return route capture is at Book V, Chapter 1. The [Appendix B source notes](../../.review/goal6/events.md) and [comparison records](../../.review/goal6/comparison.json) keep Théoden's and Frodo's parallel readings distinct. The preexisting captures examined here leave the synchronized route display and Appendix B release unverified.
 
 ## Feature register
 
-The [settlement register](FIRST-PASS.md) accounts for 12 city records. The groups below cover the remaining 71 place records, 53 terrain records and six standing roads. The sheet audit above checks selected relationships. A box here remains open until its whole group has been compared at the needed model scale. Split a group if some items pass and others need work. For a failed item record its ID, evidence, checkpoint, required change and retest. Reconcile new and retired IDs when the review data changes.
+The [settlement register](FIRST-PASS.md) accounts for 12 city records. The groups below cover the remaining 71 place records, 54 terrain records and ten standing roads. The sheet audit above checks selected relationships. A box here remains open until its whole group has been compared at the needed model scale. Split a group if some items pass and others need work. For a failed item record its ID, evidence, checkpoint, required change and retest. Reconcile new and retired IDs when the review data changes.
 
 ### A Part of the Shire · shire
 
@@ -61,7 +69,7 @@ The [settlement register](FIRST-PASS.md) accounts for 12 city records. The group
 - [ ] **Places · lake** · `bywater-pool`
 - [ ] **Water · river** · `the-water`, `stock-brook`, `brandywine`, `bywater-pool-north-feeder`
 - [ ] **Water · lake** · `bywater-pool-water`
-- [ ] **Roads** · `great-east-road-shire`, `bywater-road`, `hobbiton-hill-lane`, `stock-road-east`, `shire-causeway`, `budgeford-lane` · [Shire and crossings](SHIRE-CHECK.md)
+- [ ] **Roads** · `great-east-road-shire`, `bywater-road`, `hobbiton-hill-lane`, `stock-road-east`, `shire-causeway`, `budgeford-lane`, `ferry-lane` · [Shire and crossings](SHIRE-CHECK.md)
 - [ ] **Relief** · `green-hills`, `woody-end-hills`
 
 ### The West of Middle-earth · west
@@ -77,7 +85,8 @@ The [settlement register](FIRST-PASS.md) accounts for 12 city records. The group
 - [ ] **Places · lake** · `evendim`
 - [ ] **Places · sea** · `gulf-of-lune`
 - [ ] **Water · lake** · `evendim-lake`
-- [ ] **Water · river** · `lhun`, `greyflood`, `hoarwell`, `glanduin`, `gladden`
+- [ ] **Water · river** · `lhun`, `bruinen`, `greyflood`, `hoarwell`, `glanduin`, `gladden`
+- [ ] **Roads** · `great-east-road-eriador`, `greenway`
 - [ ] **Relief** · `ered-luin`, `south-luin`, `hills-of-evendim`, `downs`, `weather`
 - [ ] **Cover · forest** · `lindon-west`, `old-wood`, `wood-end`, `golden-wood`
 - [ ] **Cover · tundra** · `forodwaith`
@@ -88,6 +97,7 @@ The [settlement register](FIRST-PASS.md) accounts for 12 city records. The group
 - [ ] **Places · lake** · `long-lake`, `sea-of-rhun`
 - [ ] **Water · lake** · `rhun-basin`, `long-lake-water`
 - [ ] **Water · river** · `running`, `carnen`
+- [ ] **Roads** · `high-pass-road`
 - [ ] **Relief** · `grey`, `iron`, `erebor`
 - [ ] **Cover · forest** · `mirkwood-cover`
 

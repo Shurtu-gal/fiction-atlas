@@ -54,8 +54,11 @@ test('the Shire map joins a real crossing to two banks and keeps it separate fro
   const frame=(key:string)=>(files.get('checkpoints/middle-earth/'+key+'.json') as {reading:Reading}).reading;
   assert.equal(frame('fellowship/start').names.filter(n=>n.roadRank).length,0);
   const roads=frame('fellowship/prologue').names.filter(n=>n.roadRank);
-  assert.equal(roads.length,6);
-  assert.deepEqual(frame('two-towers/start').names.filter(n=>n.roadRank).map(n=>n.id),roads.map(n=>n.id));
+  assert.deepEqual(roads.map(n=>n.id),[
+    'great-east-road-shire','bywater-road','hobbiton-hill-lane','stock-road-east','shire-causeway','budgeford-lane','ferry-lane',
+  ]);
+  const inherited=new Set(frame('two-towers/start').names.filter(n=>n.roadRank).map(n=>n.id));
+  assert.ok(roads.every(n=>inherited.has(n.id)));
   const stream=review.water.find(w=>w.id==='the-water')!.points;
   const lane=roads.find(n=>n.id==='hobbiton-hill-lane')!.path;
   assert.ok(stream.some(p=>p[0]===lane[1][0] && p[1]===lane[1][1]));
