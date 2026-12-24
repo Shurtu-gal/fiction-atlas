@@ -1,5 +1,6 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
-const base='.review/goal2/';
+const art=process.argv.includes('--art');
+const base=art?'.review/goal2b/':'.review/goal2/';
 const load=dir=>JSON.parse(readFileSync(base+dir+'/metrics.json','utf8'));
 const before=load('before'),after=load('final');
 const pairs=['desktop','split'].map(name=>{
@@ -40,12 +41,14 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text
 aside{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 video{width:100%;max-height:70vh;display:block}a{color:#e5be77}
 </style>
-<small>Fiction Atlas / Malazan / Goal 2</small><h1>A closer look at the map</h1>
-<p>Gardens of the Moon · Chapter 5 completed. Move the divider to compare the same camera position in both builds.</p>
+<small>Fiction Atlas / Malazan / Goal 2${art?'B':''}</small><h1>A closer look at the map</h1>
+<p>Gardens of the Moon · Chapter 5 completed.${art?' Capustan uses the opening map of Memories of Ice.':''} Move the divider to compare the same camera position in both builds.</p>
 <nav><label>Scene<select id="pose">
 <option value="maiten-crossing">Maiten River bridge</option><option value="maiten-oblique">Oblique crossing</option>
 <option value="maiten-off-centre">Off-centre selection</option><option value="darujhistan">Darujhistan</option>
 <option value="lake-azur">Lake Azur</option><option value="greenwater-woodland">Greenwater Lake</option>
+${art?`<option value="genabaris-coast">Genabaris coastline</option><option value="genabaris-harbour">Genabaris harbour</option>
+<option value="capustan-gate">Capustan · south gate</option><option value="capustan-centre">Capustan · central square</option>`:''}
 <option value="greenwater-reversal">Zoom reversal</option><option value="world">Overview</option><option value="world-return">Return</option>
 </select></label>
 <label>Window<select id="size"><option value="desktop">1440 × 900</option><option value="split">680 × 870</option></select></label>
