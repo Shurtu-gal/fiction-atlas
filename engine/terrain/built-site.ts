@@ -26,6 +26,7 @@ const shapes={
   peak:()=>new THREE.ConeGeometry(.5,1,10),gable,
   crown:()=>new THREE.IcosahedronGeometry(.53,0),
 
+  light:()=>new THREE.SphereGeometry(.5,8,6),
   dome:()=>new THREE.SphereGeometry(.5,14,8),
 };
 type Shape=keyof typeof shapes;
@@ -92,6 +93,52 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
           structure(['tree',...point(u,v),2.1,2.1,2.8+random()*.8]);
         }
       }
+      return;
+    }
+    if(kind==='glimmer'){
+      part('light',0,0,h,w,(w+d)*.5,d,tone??'#effaff');
+      return;
+    }
+    if(kind==='watch-oak'){
+      const deck=h*.56,walk=w*.46,reach=d*.35;
+      part('round',0,0,.31*h,w*.145,h*.66,d*.145,c.wood);
+      // Fork outward into a wide, irregular canopy. Keep the viewing
+      // aperture clear on the riverward side of the tree.
+      for(let i=0;i<9;i++){
+        const a=(i+1)*tau/10,run=.29*Math.min(w,d);
+        const climb=h*(.23+.11*random());
+        const dx=Math.sin(a),dz=Math.cos(a);
+        const rise=h*.41+climb;
+        part('round',dx*run*.5,dz*run*.5,h*.41+climb*.5,w*.05,
+          Math.hypot(run,climb),d*.05,c.wood,a-Math.PI/2,-Math.atan2(run,climb));
+        // Smaller clusters break the canopy into sunlit tips and shaded
+        // undersides without adding extra draw calls.
+        if(dz<.55)part('crown',dx*w*.29,dz*d*.29,rise,w*.37,h*.28,d*.37,
+          shade(tone??c.green,.59+random()*.41),a);
+        const spread=dz>.52?.12:.29;
+        for(let leaf=0;leaf<11;leaf++){
+          const twig=a+leaf*2.39996;
+          const r=.16*Math.sqrt(leaf/11);
+          const u=w*(dx*spread+r*Math.sin(twig));
+          const v=d*(dz*spread+r*Math.cos(twig)-.065);
+          const y=h*(.91-r*.7+random()*.065);
+          const size=.136+random()*.112;
+          part('crown',u,v,y,w*size,h*size,d*size,shade(tone??c.green,.74+random()*.96),twig);
+        }
+      }
+      const forward=d*.34;
+      box(0,forward*.67,deck,walk,.45,reach+forward*.67,c.wood);
+      for(const sign of [-1,1]){
+        part('block',sign*walk*.21,forward*.46,deck-h*.11,forward*1.27,.51,.48,c.wood,
+          -Math.PI*.5,.48);
+      }
+      for(const sign of [-1,1]){
+        for(const face of [-1,1])box(sign*walk*.45,forward+face*reach*.44,deck+h*.08,
+          .31,h*.16,.31,c.wood);
+        box(0,forward+sign*reach*.44,deck+.9,walk,.19,.19,c.wood);
+        box(sign*walk*.45,forward,deck+.9,.19,.19,reach,c.wood);
+      }
+      part('gable',0,forward,deck+h*.19,walk*1.18,h*.105,reach*1.2,c.roof);
       return;
     }
     if(kind==='tree'||kind==='pine'){
@@ -266,29 +313,55 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
       }
       continue;
     }
-    const span=kind==='bridge'||kind==='pier'||kind==='rope';
+    const arch=kind==='tower-bridge'||kind==='arch';
+    const span=arch||kind==='bridge'||kind==='pier'||kind==='rope';
     const start=Math.max(.1,height(...a)),end=kind==='pier'?start:Math.max(.1,height(...b));
-    const n=Math.ceil(length/(kind==='steps'||kind==='palisade'?.56:kind==='hedge'?1.02:1.45));
+    const n=arch?Math.max(24,Math.ceil(length/.85)):Math.ceil(length/(kind==='steps'||kind==='palisade'?.56:kind==='hedge'?1.02:1.45));
     const advance=length/n;
     const deck=(t:number)=>lerp(start,end,t)+.12+Math.sin(t*Math.PI)*
-      (kind==='rope'?-Math.min(.6,length*.05):kind==='bridge'?h*.36:0);
+      (kind==='rope'?-Math.min(.6,length*.05):arch?h:kind==='bridge'?h*.36:0);
+    if(kind==='tower-bridge'){
+      const stone=tone??c.stone;
+      const mid=deck(.5),tower=w*1.54;
+      // Two shoulders frame an open passage in the direction of travel.
+      // The arch springs from the banks, with no supports in the channel.
+      const block=(along:number,side:number,up:number,sx:number,sy:number,sz:number,tint:Dye)=>{
+        const [x,z]=position(.5+along/length,side);
+        add('block',x,mid+up,z,sx,sy,sz,tint,yaw);
+      };
+      for(const sign of [-1,1]){
+        block(0,sign*.48*w,.33*w,tower,.94*w,.46*w,stone);
+        block(0,sign*.65*w,.27*w,tower*1.08,.83*w,.23*w,shade(stone,.81));
+        for(const u of [-.46,0,.46]){
+          block(sign*tower*.503,u*tower,w*1.35,.11,w*.32,.28,shadow);
+          block(u*tower,sign*tower*.503,w*1.35,.28,w*.32,.11,shadow);
+        }
+        for(let j=0;j<5;j++){
+          const u=(j-2)*tower*.23;
+          block(sign*tower*.47,u,w*2,.19*tower,.31*w,.13*tower,stone);
+          block(u,sign*tower*.47,w*2,.13*tower,.31*w,.19*tower,stone);
+        }
+      }
+      block(0,0,w*1.28,tower,1.04*w,tower,stone);
+      block(0,0,w*1.8,tower*1.1,w*.17,tower*1.1,shade(stone,1.09));
+    }
     for(let i=0;i<n;i++){
       const t=(i+.5)/n,[x,z]=position(t),level=height(x,z);
       if(span){
         const l=deck(i/n),r=deck((i+1)/n),y=(l+r)*.5;
         const tilt=Math.atan2(r-l,advance),size=Math.hypot(r-l,advance)+.045;
-        const stone=kind==='bridge',ink=tone??(stone?c.stone:c.wood);
-        const thick=stone?.58:kind==='pier'?.28:.14;
+        const stone=arch||kind==='bridge',ink=tone??(stone?c.stone:c.wood);
+        const thick=arch?.84+Math.pow(Math.abs(t*2-1),4)*h*.61:stone?.58:kind==='pier'?.28:.14;
         add('block',x,y-thick*.5,z,size,thick,w,ink,yaw,tilt);
         for(const sign of [-1,1]){
           const [u,v]=position(t,sign*w*.45);
           if(kind!=='pier')add('block',u,y+.46,v,size,stone?.37:.094,stone?.23:.1,ink,yaw,tilt);
-          if(i%3===0 || i===n-1){
+          if(!arch && (i%3===0 || i===n-1)){
             const depth=kind==='rope'?.09:Math.max(.2,y+.25);
             add('round',u,y+(.68-depth)/2,v,stone?.36:.17,depth+.68,stone?.36:.17,ink);
           }
         }
-        if(stone && length>12 && i%4===2)add('round',x,(y-.55)/2,z,1.15,y+.55,w*.96,ink,yaw);
+        if(stone && !arch && length>12 && i%4===2)add('round',x,(y-.55)/2,z,1.15,y+.55,w*.96,ink,yaw);
       }else if(kind==='steps'){
         add('block',x,level-.11,z,advance+.12,.46,w,tone??c.stone,yaw);
       }else if(kind==='hedge'){
@@ -344,13 +417,15 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
     group.add(strokes);
   }
   for(const [key,items] of parts){
-    const mesh=new THREE.InstancedMesh(shapes[key](),new THREE.MeshStandardMaterial({roughness:.89}),items.length);
+    const surface=key==='light'?new THREE.MeshBasicMaterial({toneMapped:false}):
+      new THREE.MeshStandardMaterial({roughness:.89});
+    const mesh=new THREE.InstancedMesh(shapes[key](),surface,items.length);
     mesh.name=key;
     for(const [index,item] of items.entries()){
       mesh.setMatrixAt(index,item.matrix);
       mesh.setColorAt(index,item.color);
     }
-    mesh.castShadow=mesh.receiveShadow=true;
+    mesh.castShadow=mesh.receiveShadow=key!=='light';
     mesh.computeBoundingSphere();
     group.add(mesh);
   }
