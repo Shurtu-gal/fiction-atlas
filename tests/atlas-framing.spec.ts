@@ -32,3 +32,60 @@ for(const width of [1280,680])test('search shows the surrounding country before 
     await expect.poll(distance).toBeCloseTo(overview,2);
   }
 });
+
+for(const width of [1280,680])test('the live camera travels through all three scales and back · '+width,async({page})=>{
+  test.setTimeout(65_000);
+  await page.setViewportSize({width,height:850});
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  for(const [world,place,id,section] of [
+    ['inheritance','Carvahall','carvahall','palancar-valley'],
+    ['middle-earth','Rivendell','rivendell','book-2-chapter-1'],
+    ['asoiaf','The Eyrie','the-eyrie','chapter-34'],
+  ]){
+    await page.goto('/?world='+world);
+    const map=page.locator('#map'),search=page.locator('#search');
+    await expect(search).toBeEnabled();
+    await page.locator('#checkpoint').selectOption(section);
+    await expect(search).toBeEnabled();
+    await expect(map).toHaveAttribute('data-view','world');
+    const initial=Number(await map.getAttribute('data-distance'));
+    // Observe actual frames from the viewport, including the first frame
+    // after the click. Reduced motion is covered by the adjacent test.
+    const flight=async(returning:boolean)=>{
+      const target=returning?page.locator('#overview'):page.locator('#entries').getByText(place,{exact:true}).first();
+      if(!returning)await search.fill(place);
+      await expect(target).toBeVisible();
+      const before=Number(await map.getAttribute('data-distance'));
+      await target.click();
+      const frames=await map.evaluate(async element=>{
+        const start=performance.now();
+        const samples:{d:number;angle:number;bearing:number;panel?:string}[]=[];
+        while(performance.now()-start<1100){
+          await new Promise(requestAnimationFrame);
+          const {distance,pitch,yaw,panel}=(element as HTMLElement).dataset;
+          samples.push({d:Number(distance),angle:Number(pitch),bearing:Number(yaw),panel});
+        }
+        return samples;
+      });
+      expect(new Set(frames.map(f=>f.d)).size,world).toBeGreaterThan(2);
+      let previous=before;
+      for(const frame of frames){
+        expect(returning?frame.d>=previous:frame.d<=previous,world+' distance').toBeTruthy();
+        expect(Math.abs(frame.bearing),world).toBeLessThan(.1);
+        if(!returning)expect(frame.panel,world).toBe(id);
+        previous=frame.d;
+      }
+      return frames.at(-1)!;
+    };
+    const district=await flight(false);
+    await expect(map).toHaveAttribute('data-view','region');
+    const street=await flight(false);
+    await expect(map).toHaveAttribute('data-view','terrain');
+    expect(street.angle,world).toBeGreaterThan(district.angle);
+    expect(street.d).toBeLessThan(district.d);
+    const back=await flight(true);
+    await expect(map).toHaveAttribute('data-view','world');
+    expect(back.d,world).toBeCloseTo(initial,2);
+    expect(back.angle,world).toBeCloseTo(0,1);
+  }
+});
