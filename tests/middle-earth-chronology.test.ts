@@ -62,6 +62,7 @@ test('the Shire streams join the registered Brandywine and regional mouths reach
   const receiving:Record<string,string>={
     'the-water':'brandywine','stock-brook':'brandywine',hoarwell:'greyflood',glanduin:'greyflood',
     running:'rhun-basin',carnen:'running',gladden:'anduin',entwash:'anduin',
+    'ethir-north':'westlands','ethir-south':'westlands','anduin-east-branch':'anduin',
     brandywine:'westlands',lhun:'westlands',greyflood:'westlands',anduin:'westlands',isen:'westlands',harnen:'westlands',
   };
   for(const [id,host] of Object.entries(receiving)){
@@ -69,5 +70,23 @@ test('the Shire streams join the registered Brandywine and regional mouths reach
     assert.equal(path.type,'line');
     const overlap=features.find(w=>w.id===host)!.distance(...path.points.at(-1)!) * (host==='westlands'?-1:1);
     assert.ok(overlap>=0 && overlap < (host==='westlands'?2.5:4),id+' → '+host+' · '+overlap);
+  }
+});
+
+test('the head of the delta, the island beyond it and Cair Andros stay distinct',()=>{
+  const review:Review=JSON.parse(readFileSync('series/middle-earth/review.json','utf8'));
+  const chart=compileReview(review).get('worlds/middle-earth.json') as ChartData;
+  const water=compileWater(chart.water);
+  const position=(id:string)=>chart.source.geography.find(p=>p.id===id)!.at;
+  const coast=water.features.find(f=>f.id==='westlands')!;
+  assert(coast.distance(...position('tolfalas'))<-6);
+  assert(water.shoreDistance(...position('tolfalas'))<0);
+  assert(water.shoreDistance(...position('anduin-mouth'))>0);
+  assert(water.shoreDistance(...position('cair-andros'))<0);
+  const trunk=water.features.find(f=>f.id==='anduin')!;
+  for(const id of ['ethir-north','ethir-south','anduin-east-branch']){
+    const g=water.features.find(f=>f.id===id)!.geometry;
+    assert(g.type==='line');
+    assert(trunk.distance(...g.points[0])>0,id);
   }
 });

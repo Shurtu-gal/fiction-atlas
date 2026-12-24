@@ -77,7 +77,13 @@ test('the western river mouths meet the coast and the two eastern courses join b
   const end=mouth('az-ragni-river',-1);
   assert.ok(network.features.find(f=>f.id==='edda-river')!.distance(...end)>0);
   const [x,z]=at('hedarth');
-  assert.ok(Math.hypot(x-end[0],z-end[1])<9);
+  // At the town the two strokes are distinct. They meet to the east.
+  assert.ok(end[0]>x && Math.hypot(x-end[0],z-end[1])<19);
+  assert.ok(network.shoreDistance(x,z)<-2);
+  assert.ok(network.features.find(f=>f.id==='beartooth-pool')!.distance(...mouth('beartooth-river',0))>0);
+  assert.ok(network.features.find(f=>f.id==='beirland-coast')!.distance(...at('eoam'))>0);
+  assert.equal(chart.source.geography.find(p=>p.id==='eoam')!.mark,'site');
+  assert(!network.features.some(f=>f.id==='eoam-coast'));
 });
 
 test('northern woodland retains the open notch, separate stands and southern groves',()=>{
