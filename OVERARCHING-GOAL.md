@@ -14,6 +14,10 @@ Make the entire atlas useful beside the book. A reader should be able to follow 
 
 **Push the artwork as far as the evidence and measured budget allow now.** Improve continuous relief, canopy, banks, water, ground, architecture and light across entire regions. Tackle weak areas first. Apply reusable improvements everywhere they fit, then use licensed materials, selective shaders and original Blender geometry where matched captures still show a gap. A small town can warrant as much attention as a capital. Let known terrain and roads orient illustrative streets and gardens. Identify illustrative details on the card, keep them out of story routes and search, and give a published plan precedence at its safe checkpoint. Goal 9B checks consistency and performance across every map and finishes remaining refinements.
 
+**Choose the best free textures and models across all worlds.** This is a private, noncommercial project. Consider CC0, CC BY, CC BY-SA and CC BY-NC equally on visual quality, suitability and performance. Verify the exact terms for each asset, including use in the repository and browser build. Record creator, source, license and version, modifications and redistribution conditions. Provide required credits and license links, respect share-alike terms for adaptations and flag noncommercial assets for review before any change of use.
+
+**No paid assets.** Do not buy, subscribe to, download or integrate paid assets. If an exceptional candidate comes up, add only its link, creator, price, intended use and advantage over the best free alternative to a private shortlist for morning review. Continue with free assets.
+
 ## Realms and geography through time
 
 Keep three choices independent on one canvas. **Finished chapter** limits what the reader can know. **Realm** chooses which landscape to explore. **History** chooses when to view it. Show these controls only when a safe alternative exists. Neither exploring a realm nor looking back in time advances progress.
