@@ -12,9 +12,13 @@ Make all four novels readable as one Alagaësia. A reader should be able to foll
 
 The saved *Eragon* overview has a recognizable coast and a clear interior desert. Compared with the supplied color map, the forest reads as a soft strip, valleys between the Beors lose contrast and identical dots flatten the settlement hierarchy. The small southwestern islands compete with the interface. Use the [author’s chart](https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf) and the local panels for positions. Check the full footprint of the northern woods, especially the eastern arc, gaps and isolated stands. Give the western coastal range and the much higher mountain system in the southeast different ridge profiles. Preserve the open desert between them. Verify lakes, island order, tributaries and river mouths through the panel join.
 
-## Build the first read of each place
+## Quality across the whole map
 
-| Descent | What must be recognizable before advanced artwork |
+Apply the [review criteria and related sources](FIRST-PASS.md#related-works-and-visual-references) to every valley, hamlet, forest, coast, mountain settlement, island and route between them. Check *Murtagh*, *The Fork, the Witch, and the Worm*, Paolini’s sketches and alternate maps, plus artists’ interpretations. Compare the woodland and river networks across editions. Verify names, story details and release dates against the reading edition. Record every gap, correction and retest by region. Use regionally appropriate illustrative layouts for known settlements without plans.
+
+Give every place a readable approach, grounded forms and convincing materials now. Prioritise weak areas and improvements that carry across the region. Use the following examples to catch regressions. They cannot stand in for the rest of the map.
+
+| Descent | What readers should recognise throughout the descent |
 | --- | --- |
 | Carvahall | The confined valley, falls, road, fields and low village form. Keep the separate farm at the precision of the account. |
 | Teirm | Estuary and walled port with a rising roofline. Distinguish smaller fishing ports along the same coast. |
@@ -33,4 +37,4 @@ The [user’s Fandom link](https://inheritance.fandom.com/wiki/Ellesm%C3%A9ra?fi
 
 ## Finish
 
-Apply [all shared checks](FIRST-PASS.md) to the four books and 273 reading positions. Include a separate forward and rewind comparison for each forest reveal. Compare a woodland town to its surrounding forest at the same scale. Require distinct approaches for the valley, coast, lake, terraces and plain as well. Keep full streets, bark detail and custom lighting for [9B](GOAL-9B.md).
+Apply [all shared checks](FIRST-PASS.md) to the four books and 273 reading positions. Include a separate forward and rewind comparison for each forest reveal. Compare a woodland town to its surrounding forest at the same scale. Require distinct approaches for the valley, coast, lake, terraces and plain as well. Use [9B](GOAL-9B.md) to revisit the whole map for remaining detail and performance issues.

@@ -12,9 +12,13 @@ Make the three volumes legible by their roads, crossings, changing countryside a
 
 The saved overview establishes the long ranges, but the reader cannot follow the standing roads. Saved village and capital approaches share generic houses. Inspect the Shire detail, three sets of West maps and four quadrants, and the larger contour sheet against their individual release points. Check the road east through the settlements and crossings, the lake towns, forest edges, passes, Gap, wetlands, Anduin branches and mouths. Draw supported stretches of standing roads separately from dotted story travel. Indicate where the source ends.
 
-## Build the first read of each place
+## Quality across the whole map
 
-| Descent | What must be recognizable before advanced artwork |
+Apply the [review criteria and related sources](FIRST-PASS.md#related-works-and-visual-references) to every settlement, lane, crossing, forest margin, pass, refuge and coastline. Check *The Hobbit*, *The Silmarillion*, *Unfinished Tales*, the Great Tales, Fonstad’s atlas, illustrations and adaptations. Record the age and version of each comparison. Keep earlier geography in its own time and space. Verify names, story details and release dates against the reading edition. Record every gap, correction and retest by region. Use regionally appropriate illustrative layouts for known settlements without plans.
+
+Give every place a readable approach, grounded forms and convincing materials now. Prioritise weak areas and improvements that carry across the region. Use the following examples to catch regressions. They cannot stand in for the rest of the map.
+
+| Descent | What readers should recognise throughout the descent |
 | --- | --- |
 | Hobbiton | Low banks, inhabited hillside, the Water, village lane and the pool toward Bywater. |
 | Bree | Road junction beside the hill, curved defense, two gate approaches and a road-facing inn after the description. |
@@ -31,4 +35,4 @@ Use the [general map reference](https://tolkiengateway.net/wiki/General_Map_of_M
 
 ## Finish
 
-Apply [all shared checks](FIRST-PASS.md) across 17 plate occurrences and 74 reading positions. Test overlapping river and road joins, then the inset camera and return. Repeat the two parallel journeys with story time separated from reading order. Rewind a changed place to its earlier state. Check the unaltered site, the revealed version and the historical comparison separately. Leave masonry, fine gardens and weathering for [9B](GOAL-9B.md).
+Apply [all shared checks](FIRST-PASS.md) across 17 plate occurrences and 74 reading positions. Test overlapping river and road joins, then the inset camera and return. Repeat the two parallel journeys with story time separated from reading order. Rewind a changed place to its earlier state. Check the unaltered site, the revealed version and the historical comparison separately. Use [9B](GOAL-9B.md) to revisit the whole map for remaining detail and performance issues.

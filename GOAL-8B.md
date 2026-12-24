@@ -6,6 +6,10 @@ After the story pass and before performance and final artwork, make every suppor
 
 [The starting audit](series/malazan/research/plate-geometry-baseline.md) records all 20 opening checkpoints. Three plates have an initial direct comparison. Seven Cities has 31 settlement marks with no individual map target, the Karas detail has four such watercourses, and Western Lether has ten such coastal or water features. Run `node scripts/audit-plate-geometry.ts` against a fresh build and compare the results with this baseline. A zero in the flag column does not certify the terrain.
 
+## Check related works across the map
+
+Repeat the [related works review](FIRST-PASS.md#related-works-and-visual-references) in every region, including remote stretches of coast and places that have no bespoke city plan. In Malazan compare relevant Esslemont works, the Kharkanas books and their maps with the main series. Keep uncertain realms separate. Track how an adaptation differs from the local edition and check whether a proposed correction would reveal a later name or changed terrain. Compare all safely supported places to the [same visual standard](OVERARCHING-GOAL.md#the-standard-applies-to-every-place).
+
 ## First comparison · Seven Cities
 
 Use the reader's annotated comparison as a regression case. Match the geography of the first [Seven Cities sheet](https://www.malazanmaps.com/map/seven-cities-deadhouse-gates/) to the local printing, the Karas and Clatar detail sheets and the later printing. The edition controls the safe date. Keep the printed date distinct from when the reader learns about an event.

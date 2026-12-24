@@ -12,9 +12,13 @@ Make both shores of the Narrow Sea usable across all five numbered novels. The r
 
 The saved overview draws a long, straight edge across the eastern landmass. Check that outline against the limits of the Free Cities and Valyria sheets. Use an open, fading survey edge wherever the coast is unknown. Verify the North and South join across the Neck, roads and river forks, the Wall approaches, island channels, the two eastern sheets and southern fragments. Check early eastern labels individually. Keep ordinary physical terrain available while withholding later discoveries, names, plans and political conditions until supported.
 
-## Build the first read of each place
+## Quality across the whole map
 
-| Descent | What must be recognizable before advanced artwork |
+Apply the [review criteria and related sources](FIRST-PASS.md#related-works-and-visual-references) to every mapped region of Westeros and Essos, including small seats, ports, hinterlands, crossings, archipelagos and survey edges. Check *Fire & Blood*, *The Tales of Dunk & Egg*, *The World of Ice & Fire*, *The Lands of Ice and Fire*, adaptations and fan reconstructions. Distinguish enduring terrain from historical structures, political changes and artistic invention. Verify names, story details and release dates against the reading edition. Record every gap, correction and retest by region. Use regionally appropriate illustrative layouts for known settlements without plans.
+
+Give every place a readable approach, grounded forms and convincing materials now. Prioritise weak areas and improvements that carry across the region. Use the following examples to catch regressions. They cannot stand in for the rest of the map.
+
+| Descent | What readers should recognise throughout the descent |
 | --- | --- |
 | Winterfell | Uneven enclosed courts and a wooded interior within the correct road, forest and river setting. |
 | King’s Landing | Correctly oriented river mouth, hills, walls, roads and gates drawn from the inset, with a simpler earlier view. |
@@ -31,4 +35,4 @@ Compare the local plates with the [cartographer’s account](https://www.fantast
 
 ## Finish
 
-Apply [all shared checks](FIRST-PASS.md) to 14 map occurrences and 349 reading positions. Inspect the city plan at both widths before granting credit for it. Confirm the viewpoint heading, later name, military control and changed structure disappear independently when rewinding. Include a held request and a cross-book rewind. Keep detailed facades, crowds and rich material work for [9B](GOAL-9B.md).
+Apply [all shared checks](FIRST-PASS.md) to 14 map occurrences and 349 reading positions. Inspect the city plan at both widths before granting credit for it. Confirm the viewpoint heading, later name, military control and changed structure disappear independently when rewinding. Include a held request and a cross-book rewind. Use [9B](GOAL-9B.md) to revisit the whole map for remaining detail and performance issues.

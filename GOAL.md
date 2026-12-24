@@ -2,7 +2,7 @@
 
 [Overarching goal](OVERARCHING-GOAL.md) · [Roadmap and credit limits](ROADMAP.md) · [What a first atlas must show](FIRST-PASS.md) · [Original Malazan brief](GOAL-ORIGINAL.md)
 
-**In progress** — Goals 5, 6 and 7 share a [first comparison](docs/first-pass-comparison.md). The [second comparison](docs/settlement-comparison.md) adds fourteen places. All eighteen focal places have an illustrated approach at a supported checkpoint. The [latest survey](docs/settlement-survey.md) covers 95 settlement records and 38 map appearances. It includes ten further site studies and a separate verdict for each world. All three reviews remain open under the original credit allocation.
+**In progress** — Goals 5, 6 and 7 share a [first comparison](docs/first-pass-comparison.md). The [second comparison](docs/settlement-comparison.md) adds fourteen places. All eighteen focal places have an illustrated approach at a supported checkpoint. The [latest survey](docs/settlement-survey.md) covers 95 settlement records and 38 map appearances. It includes ten further site studies and a separate verdict for each world. All three reviews remain open. Apply the [quality standard for every place](OVERARCHING-GOAL.md#the-standard-applies-to-every-place), check [related works and visual references](FIRST-PASS.md#related-works-and-visual-references) and follow the [budget and reserve](ROADMAP.md#sequential-execution-and-credit-reserve).
 
 | Goal | Current scope | Evidence or next review |
 | --- | --- | --- |

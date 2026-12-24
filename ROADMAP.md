@@ -2,7 +2,7 @@
 
 [All goal files](GOAL.md) · [First-pass review](FIRST-PASS.md) · [Goal 2 evidence](docs/goal2-verification.md) · [Goal 2B evidence](docs/goal2b-verification.md) · [Overarching goal](OVERARCHING-GOAL.md) · [Earlier roadmap](ROADMAP-ORIGINAL.md) · [Malazan baseline](GOAL-1.md)
 
-Build one reader and renderer that can open a folder for any series. The [target layout and example style recipe](GOAL-2.md#how-a-series-uses-the-engine-and-library) explain how the worlds reuse the same assets. Keep Malazan usable throughout. Move the artwork and engine work forward together. Run the expensive story review after each world has a usable map.
+Build one reader and renderer that can open a folder for any series. The [target layout and example style recipe](GOAL-2.md#how-a-series-uses-the-engine-and-library) explain how the worlds reuse the same assets. Keep Malazan usable throughout. Move the artwork and engine work forward together. Apply the [quality standard for every place](OVERARCHING-GOAL.md#the-standard-applies-to-every-place) to all four worlds, including companion and derivative research. Run the expensive story review after each world has a usable map.
 
 | Goal | Outcome | Evidence needed to finish |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Build one reader and renderer that can open a folder for any series. The [target
 
 The [engine](docs/goal2-verification.md), [art foundations](docs/goal2b-verification.md), [initial Malazan inventory](docs/goal3-verification.md) and [import trials](docs/goal4-verification.md) established the earlier baselines. [Inheritance](docs/goal5-verification.md) and [Middle-earth](docs/goal6-verification.md) passed the earlier technical checks. **Goals 5 and 6 are reopened. Goal 7 is unfinished.** The [partial handoff](docs/goal7-verification.md) records the previous build. The [latest settlement survey](docs/settlement-survey.md) covers all 95 settlement records and all 38 sheet appearances. The three verdicts list the remaining checks.
 
-Treat 5–7 as one coordinated phase with three separate decisions. Apply the [new acceptance criteria](FIRST-PASS.md) to all three. Review the series in parallel and integrate small changes in turn. Use the [first matched comparison](docs/first-pass-comparison.md) and [fourteen further approaches](docs/settlement-comparison.md) to guide the checks of smaller settlements and regional connections. Compare each atlas to its original sheets before relying on counts. Continue across all regions, including modest towns and landmarks outside the city category. Finish in goal order. A single polished example cannot close a series. Do not begin Goal 8 until all three have passed.
+Treat 5–7 as one coordinated phase with three separate decisions. Apply the [new acceptance criteria](FIRST-PASS.md) to all three. Review the series in parallel and integrate small changes in turn. Use the [first matched comparison](docs/first-pass-comparison.md) and [fourteen further approaches](docs/settlement-comparison.md) to guide the checks of smaller settlements and regional connections. Compare each atlas to its original sheets before relying on counts. Continue across all regions, including modest towns and landmarks outside the city category. Finish in goal order. Check every mapped place against the same standard, including features absent from the starting inventory. Use region and feature records to direct artwork toward the weakest remaining areas. The original examples are regression tests. Do not begin Goal 8 until all three have passed.
 
 ## Sequential execution and credit reserve
 
@@ -35,7 +35,25 @@ The approved sequence covers 2, 2B, 3, 4, the coordinated 5–7 reviews, 8, 8B, 
 
 **Hard reserve.** Protect the greater of 3,000 credits and 10% of the full individual allowance, rounded up. Keep the starting allowance as the reference throughout the run. The available status check reads the member's remaining allowance across work. It does not expose an enforceable per-project credit cap. A token budget cannot guarantee a credit reserve. A check between batches cannot prevent an in-flight charge. If an absolute guarantee is required, begin unattended execution only once an enforceable limit protecting that reserve has been confirmed. Never change workspace billing controls automatically.
 
-**Monitored execution approved.** Use the following planning envelopes. These are maximum proposed allocations for decisions between batches, not price estimates or a guarantee of completion. The updated stop threshold is 4,000 remaining, or earlier to stay under the original 9,000 total. Leave headroom for outstanding work and measurement lag. The planned pool is the smaller of 9,000 credits and the current remaining allowance less the reserve and buffer, with a minimum of zero. Recalculate before launch. Do not spend anticipated resets or assume the full allowance belongs to this project.
+### Revised plan for the remaining work
+
+The reader offered **7,000 credits** and asked to protect the later stages. The proposed interpretation is a ceiling across the remaining sequence, starting at the offer. It replaces the remaining part of the old allowance only on approval. Keep the existing limits until then. Never add the two budgets. Include the agreed transfer of up to 500 unused credits from Goals 2–4 in the ceiling. Do not assume savings twice.
+
+| Stage | Maximum credits within 7,000 | What remains protected |
+| --- | ---: | --- |
+| 5–7 together | 3,100 | All regions, source comparisons, materials, models, verification and handoff |
+| 8 | 1,450 | Story, sightings, armies, routes and history |
+| 8B | 900 | Full independent geographic comparison |
+| 9 | 650 | Performance, accessibility and the reader study |
+| 9B | 900 | Final artwork, performance review and the last Stormlight trial |
+
+**The live limit takes precedence.** Before any batch, use the smaller of the remaining approved project allowance and the live balance above the greater of the 4,000 stop and the protected reserve. Subtract all unspent protected later allocations and headroom for work in flight, review and handoff. If nothing remains, save the outstanding checks and stop. Count observed decreases conservatively, including planning and other activity. Document the original and revised readings privately. Never assume a reset, refund or increase is available to spend.
+
+Share the usable 5–7 pool across all three worlds. Start with 30% each for Inheritance and Middle-earth and 40% for Ice and Fire as planning estimates, including common tools. Direct subsequent work by measured gaps, preserve verification for every series and make no transfer from the protected 3,900. At each handoff record how much work is still open.
+
+### Original allocation for reconciliation
+
+The original 9,000 included all earlier work. Retain this table for reconciliation. Until acceptance of the revised ceiling, keep the 9,000 cumulative limit and the same live stop. Reassign at most 500 of confirmed earlier savings within that total.
 
 | Goal | Planning envelope in credits | First evidence to collect |
 | --- | ---: | --- |
@@ -52,7 +70,7 @@ The approved sequence covers 2, 2B, 3, 4, the coordinated 5–7 reviews, 8, 8B, 
 | 9B · Final art, performance and transfer | 900 | Compare all map types and test Stormlight last |
 | **Total** | **9,000** | **Review estimates against measured use after every goal** |
 
-The reopened reviews draw from the original 5, 6 and 7 envelopes, including earlier work. Review costs by series before each shared batch. Preserve verification time for each. The 900 for 8B comes from the existing envelopes for Goals 2 (100), 2B (150), 3 (300) and 4 (350). These allocations include work already performed. The earlier 900 moved to 9B stays in place. Pauses, resumes and account resets never replenish the 9,000 total.
+The original 900 for 8B came from Goals 2 (100), 2B (150), 3 (300) and 4 (350). The 900 in 9B stays protected. Neither amount is available for a second transfer. Pauses, resumes and account resets never replenish a project allowance.
 
 ### Handoff between goals
 
