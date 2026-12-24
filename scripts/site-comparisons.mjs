@@ -2,9 +2,11 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
-const survey=process.argv.includes('--towns');
+const joint=process.argv.includes('--joint');
+const survey=joint || process.argv.includes('--towns');
+const editions=joint?['joint-original','joint-fitted']:['before','after'];
 const folder=resolve(survey?'.review':'.review/site-pairs');
-const prefix=survey?'towns-':'';
+const prefix=survey && !joint?'towns-':'';
 const suffix=survey?'':"'-'+get('scale').value+";
 const series={inheritance:'Inheritance','middle-earth':'Middle-earth',asoiaf:'A Song of Ice and Fire'};
 const rows=[];
@@ -26,7 +28,7 @@ for(const [id,world] of Object.entries(series)){
     const row={world,place,id,name,release:book.title+' · '+chapter};
     for(const scale of survey?['town']:['overview','region','approach'])for(const width of [1280,680]){
       const relative=id+'/'+width+'-'+place+(survey?'':'-'+scale)+'.png';
-      const [previous,current]=await Promise.all(['before','after'].map(async dir=>{
+      const [previous,current]=await Promise.all(editions.map(async dir=>{
         const bytes=await readFile(resolve(folder,prefix+dir,relative));
         if(bytes.toString('ascii',1,4)!=='PNG'||bytes.readUInt32BE(16)!==width||bytes.readUInt32BE(20)!==850)
           throw Error('Wrong image dimensions for '+relative);
@@ -39,7 +41,7 @@ for(const [id,world] of Object.entries(series)){
   }
 }
 const data=JSON.stringify(rows).replaceAll('<','\\u003c');
-await writeFile(resolve(folder,survey?'towns.html':'index.html'),`<!doctype html>
+await writeFile(resolve(folder,joint?'joint.html':survey?'towns.html':'index.html'),`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiction Atlas · Map studies</title>
 <style>
@@ -69,7 +71,7 @@ function show(){
   get('name').textContent=row.name;
   get('book').textContent=row.release+' · Open either image at its original size.';
   document.querySelectorAll('img').forEach((img,i)=>{
-    const path='${prefix}'+(i?'after':'before')+'/'+row.id+'/'+get('width').value+'-'+row.place+${suffix}'.png';
+    const path='${prefix}'+(i?'${editions[1]}':'${editions[0]}')+'/'+row.id+'/'+get('width').value+'-'+row.place+${suffix}'.png';
     img.src=img.parentElement.href=path;
   });
 }

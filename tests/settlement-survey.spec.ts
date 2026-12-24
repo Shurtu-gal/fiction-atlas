@@ -46,7 +46,7 @@ for(const id of ['inheritance','middle-earth','asoiaf'])for(const width of [1280
         };
         await open();
         await expect(map).toHaveAttribute('data-view','region');
-        if(filters)await capture(place.id+'-region');
+        if(filters || process.env.ATLAS_REGIONS==='1')await capture(place.id+'-region');
         await open();
         await expect(map).toHaveAttribute('data-view','terrain');
         await expect(map).toHaveAttribute('data-panel',place.id);
@@ -63,7 +63,8 @@ test('private town comparison and contact sheets',async({page})=>{
   test.skip(process.env.ATLAS_TOWN_REVIEW!=='1','Needs paired local captures');
   test.setTimeout(105_000);
   const {pathToFileURL}=await import('node:url');
-  const entry=pathToFileURL(resolve('.review/towns.html')).href;
+  const joint=process.env.ATLAS_REGIONS==='1';
+  const entry=pathToFileURL(resolve(joint?'.review/joint.html':'.review/towns.html')).href;
   await page.goto(entry);
   await expect(page.locator('main')).toBeHidden();
   await expect(page.locator('img[src]')).toHaveCount(0);
@@ -89,9 +90,11 @@ test('private town comparison and contact sheets',async({page})=>{
       const size=width===1280?204:145;
       const cols=width===1280?5:7;
       await page.setViewportSize({width:cols*size,height:150});
-      for(const version of ['before','after']){
+      for(const version of joint?['joint-original','joint-fitted','region']:['towns-before','towns-after']){
+        const area=version==='region';
+        const source=area?'joint-fitted':version;
         const towns=places.filter(p=>p.kind==='city').map(p=>({
-          src:'towns-'+version+'/'+id+'/'+width+'-'+p.id+'.png',name:p.name,
+          src:source+'/'+id+'/'+width+'-'+p.id+(area?'-region':'')+'.png',name:p.name,
         }));
         await page.evaluate(async({towns,cols})=>{
           document.body.style.cssText='display:grid;grid-template-columns:repeat('+cols+',1fr);margin:0;padding:0';
@@ -107,7 +110,7 @@ test('private town comparison and contact sheets',async({page})=>{
             await img.decode();
           }));
         },{towns,cols});
-        await page.screenshot({path:'.review/towns-'+version+'/'+id+'-'+width+'.png',fullPage:true});
+        await page.screenshot({path:'.review/'+source+'/'+id+'-'+width+(area?'-regions':'')+'.png',fullPage:true});
       }
     }
   }
