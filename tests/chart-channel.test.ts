@@ -87,3 +87,18 @@ test('a local river widens from the chart stroke and leaves dry islands intact',
   assert.equal(trace(30,40),0);
   for(let i=0;i<=23;i++)if(i!==10)assert(trace(i,40)+apronWeight(i,40,120,90)>.93);
 });
+
+test('inked water fades into relief without drawing a shoreline across the channel',async()=>{
+  const {drawWater}=await import('../engine/renderer/water-surface.ts');
+  const {PlaneGeometry,BufferAttribute}=await import('three');
+  const base=new PlaneGeometry(1,1);
+  base.morphAttributes.position=[base.getAttribute('position').clone()];
+  base.setAttribute('terrainPigment',new BufferAttribute(new Float32Array(16).fill(1),4));
+  const water=drawWater(base,{value:1},false,new Float32Array([0,.25,.5,1]));
+  const bed=water.geometry.getAttribute('bed');
+  assert.deepEqual([0,1,2,3].map(i=>bed.getW(i)),[1,.75,.5,0]);
+  const lake=drawWater(base,{value:1},true);
+  assert.equal(lake.geometry.getAttribute('bed').itemSize,3);
+  for(const mesh of [water,lake]){mesh.material.dispose();mesh.geometry.dispose()}
+  base.dispose();
+});

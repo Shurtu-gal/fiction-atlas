@@ -1,5 +1,6 @@
 export const waterSurfaceVertex = `
-  attribute vec3 bed;
+  attribute vec4 bed;
+  varying float bank;
   uniform float detailBlend;
   varying vec2 sheetPoint;
   varying float waterDepth;
@@ -7,12 +8,14 @@ export const waterSurfaceVertex = `
   void main() {
     waterDepth = -mix(bed.x, bed.y, detailBlend);
     coverage = bed.z * detailBlend;
+    bank = bed.w;
     sheetPoint = position.xz;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `;
 
 export const waterSurfaceFragment = `
+  varying float bank;
   uniform vec2 waveScale;
   uniform float waterPixelRatio;
   varying vec2 sheetPoint;
@@ -66,11 +69,15 @@ export const waterSurfaceFragment = `
     float shorePx=waterDepth/max(.0001,cssEdge);
     float tide=(1.-smoothstep(1.3,2.7,shorePx))*smoothstep(.15,1.1,shorePx);
     float rim=(1.-smoothstep(.16,.45,footprint))*tide;
+    // A join to a printed river is open water. A band of white foam
+    // crossing the current reads as a dam at the relief boundary.
+    rim*=bank;
     if(rim>.001) {
       float lace=waterWash(sheetPoint*vec2(2.75,3.8));
       water=mix(water,vec3(.62,.79,.69),rim*(.12+.42*lace));
     }
     float opacity = smoothstep(.04, .94, coverage) * smoothstep(0., .9 * edge, waterDepth);
+    opacity *= mix(smoothstep(0.,.96,waterDepth),1.,bank);
     gl_FragColor = vec4(water, opacity);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

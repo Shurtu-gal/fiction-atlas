@@ -280,7 +280,10 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
       if(river)strip(a,b,w*.22,shade(pigment,1.32),.119);
       if(kind==='fall'){
         // Let a drop terminate at the local stream, including the landing spray.
-        const drop=Math.max(h,height(...a)-height(...b));
+        // A fall drawn down a slope already follows that slope. Only a
+        // specified free drop needs a vertical curtain at the end.
+        if(h===0 && k<path.length-1)continue;
+        const drop=h===0 ? .12 : Math.max(h,height(...a)-height(...b));
         if(h>1){
           const [x,z]=position(.57);
           add('crown',x,Math.max(0,height(...b))+drop*.23,z,w*1.12,drop*1.49,w*1.67,c.stone,yaw);

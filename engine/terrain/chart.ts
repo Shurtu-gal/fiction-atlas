@@ -115,7 +115,8 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     const relief=site && siteRelief(site,(x,z)=>
       -water.shoreDistance(origin[0]+x*scale,origin[1]+z*scale)/scale,siteLevel,recipe.sea);
     const channels=relief && siteChannels(water,origin,scale,relief.bank,w,d);
-    const pen=new THREE.Color('#29697c');
+    const channelInk=channels && new Float32Array(p.count);
+    const pen=new THREE.Color('#316f8c');
     const height=(x:number,z:number)=>{
       if(relief)return THREE.MathUtils.lerp(chartHeight(x,z),relief.level(x,z),apronWeight(x,z,w,d));
       const east=origin[0]+x*scale, south=origin[1]+z*scale;
@@ -194,6 +195,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         const strength=channels(x,z);
         const pigment=relief.ink(x,z,target.getY(i));
         if(strength>0){
+          channelInk![i]=strength;
           pigment.clone().lerp(pen,strength).toArray(attributes,i*4);
           attributes[i*4+3]=Math.max(attributes[i*4+3],strength);
         }else pigment.toArray(attributes,i*4);
@@ -296,7 +298,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       if(wall)details.add(wall);
     }
     const cut=new THREE.Vector4(...origin,origin[0]+w*scale,origin[1]+d*scale);
-    const patch={surface,water:drawWater(mesh,pigment,false),details,cut,pigment,height};
+    const patch={surface,water:drawWater(mesh,pigment,false,channelInk || undefined),details,cut,pigment,height};
     if((site || details.children[0]?.name==='Illustrated settlement') && details.children[0] instanceof THREE.Group){
       const model=details.children[0];
       undressed.set(patch,()=>dressInstances(model,redraw));

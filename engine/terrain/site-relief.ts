@@ -86,7 +86,9 @@ export function siteChannels(water:import('./water.ts').WaterNetwork,origin:read
   return (x:number,z:number)=>{
     const edge=Math.min(x,width-x,z,depth-z);
     if(!channels.length || edge>23)return 0;
-    const grow=smoothstep(edge,0,18);
+    // Increase gradually from the narrow chart line. A squared ramp
+    // leaves a pinched neck just before the wide local bank.
+    const grow=1-(1-Math.min(edge/20,1))**1.35;
     let ink=0;
     for(const {radius,distance} of channels){
       const fromCenter=radius-distance(origin[0]+x*scale,origin[1]+z*scale)/scale;
