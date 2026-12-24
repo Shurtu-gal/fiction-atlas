@@ -1,7 +1,7 @@
 import type { Approach } from '../engine/series/approach.ts';
 import assert from 'node:assert/strict';
 import { defineSeries } from '../engine/series/pack.ts';
-import { compileSurvey,type SurveyBounds } from '../engine/terrain/survey.ts';
+import { compileSurvey,northernMargin,type SurveyBounds } from '../engine/terrain/survey.ts';
 import { compileWater } from '../engine/terrain/water.ts';
 import { checkpointsFor, makeReading, validateReading } from '../engine/reading/reading.ts';
 import { validateSnapshot } from '../engine/reading/checkpoint.ts';
@@ -64,7 +64,23 @@ export function compileReview(review:Review) {
     return [x,extendNorth?0:z,e,s];
   });
   if(survey)compileSurvey(survey);
+  const edge=review.northernEdge;
+  if(edge){
+    attribution(edge.plate);
+    edge.points.forEach(checkPoint);
+    northernMargin(edge);
+  }
+  const strokes=review.strokes?.map(({kind,plate,points})=>{
+    const sheet=review.plates.find(p=>p.id===plate);
+    assert.ok(sheet && !sheet.after && (!sheet.volume || sheet.volume===review.volumes[0].id),
+      'Permanent ink requires an opening plate');
+    assert.ok(['boundary','rampart'].includes(kind) && points.length>=2 && points.length<=160,'Invalid plate line');
+    points.forEach(checkPoint);
+    return {kind,points,source:attribution(plate)};
+  });
   const chart:ChartData={
+    ...(edge?{northernEdge:{points:edge.points,fade:edge.fade}}:{}),
+    ...(strokes?{strokes}:{}),
     ...(survey?{survey}:{}),
     ...(review.overview?{overview:review.overview}:{}),
     ...(review.cover?{cover:review.cover.map(({kind,points})=>({kind,points}))}:{}),

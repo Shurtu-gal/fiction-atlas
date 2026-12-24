@@ -70,3 +70,36 @@ test('printed quays and landmarks stay dry while the bay and river meet outside 
   for(const [x,z] of [[43,82],[68,80],[83,70],[92,48],[93,24]])assert.ok(signedDistance(water,x,z)>0);
   for(const [x,z] of plan.wall)assert.ok(signedDistance(water,x,z)<0,'submerged wall at '+x+','+z);
 });
+
+test('unmapped northern polygon closures lose their shorelines without obscuring known landmarks',async()=>{
+  const {northernMargin}=await import('../engine/terrain/survey.ts');
+  const mask=northernMargin(chart.northernEdge!);
+  for(const [x,z] of [[141.62,.161],[216.875,.161],[234.275,6.181],[256.025,19.726],[274.73,20.93],[291.695,14.007],[310.835,6.181],[327.365,4.977]])
+    assert(mask(x,z)>.98,x+' '+z);
+  for(const p of chart.source.geography)assert.equal(mask(...p.at),0,p.name);
+  assert.equal(mask(149,54),0);
+  assert.equal(mask(303,52),0);
+  assert.throws(()=>northernMargin({points:[[3,4],[2,5]],fade:2}),/Invalid/);
+});
+
+test('the printed northern barrier is continuous through the three town approaches',async()=>{
+  const {rampart}=await import('../engine/terrain/plate-lines.ts');
+  const strokes=chart.strokes!;
+  assert.equal(strokes.length,1);
+  assert.match(strokes[0].source,/The North/);
+  const water=compileWater(chart.water);
+  for(const name of ['shadow-tower','castle-black','eastwatch-by-the-sea']){
+    const p=chart.source.geography.find(p=>p.id===name)!;
+    const scale=p.radius!*.027;
+    const origin:[number,number]=[p.at[0]-60*scale,p.at[1]-45*scale];
+    const dry=(x:number,z:number)=>Math.min(x,z,120-x,90-z,
+      -water.shoreDistance(origin[0]+x*scale,origin[1]+z*scale)/scale);
+    const wall=rampart(strokes,origin,scale,dry,()=>2)!;
+    const v=wall.geometry.getAttribute('position');
+    assert(v.count>40);
+    for(let i=0;i<v.count;i++)assert(dry(v.getX(i),v.getZ(i))>=-.01,name);
+  }
+  const edited=structuredClone(review);
+  edited.strokes![0].plate='north-2';
+  assert.throws(()=>compileReview(edited),/opening plate/);
+});

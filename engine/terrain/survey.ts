@@ -31,3 +31,23 @@ export function compileSurvey(bounds: readonly SurveyBounds[]): (x: number, z: n
     return unknown;
   };
 }
+
+// A truncated landmass may meet a survey edge at a different latitude on
+// each side. The enclosing polygon is needed for tessellation only.
+export interface SurveyEdge {
+  points:readonly (readonly [number,number])[];
+  fade:number;
+}
+export function northernMargin(edge:SurveyEdge){
+  const {points,fade}=edge;
+  if(!Number.isFinite(fade)||fade<=0||points.length<2||
+     points.some(([x,y],i)=>!Number.isFinite(x+y)||i>0&&x<=points[i-1][0]))
+    throw Error('Invalid northern survey margin');
+  return (x:number,z:number)=>{
+    if(x<points[0][0] || x>points.at(-1)![0])return 0;
+    let i=1;
+    while(i<points.length-1 && points[i][0]<x)i++;
+    const [a,y]=points[i-1],[b,h]=points[i];
+    return smoothFade((y+(h-y)*(x-a)/(b-a)-z)/fade);
+  };
+}

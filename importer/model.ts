@@ -43,6 +43,8 @@ export interface Review {
   title:string;
   label?:string;
   overview?:Id[];
+  northernEdge?:import('../engine/terrain/survey.ts').SurveyEdge & {plate:Id};
+  strokes?:{plate:Id;kind:'boundary'|'rampart';points:Point[]}[];
   easternSurvey?:{plate:Id; extendNorth?:boolean}[];
   space:Id;
   era:string;
@@ -63,6 +65,8 @@ export interface Review {
 
 export interface ChartData {
   source:SeriesSource;
+  northernEdge?:import('../engine/terrain/survey.ts').SurveyEdge;
+  strokes?:import('../engine/terrain/plate-lines.ts').PlateLine[];
   survey?:import('../engine/terrain/survey.ts').SurveyBounds[];
   overview?:Id[];
   palette:Review['palette'];

@@ -5,6 +5,8 @@
   "space": "known-world",
   "era": "The five numbered novels",
   "calendar": "Local narrative intervals",
+  "northernEdge": {"plate": "beyond", "points": [[92,0],[138,18],[221,20],[245,31],[260,36],[281,37],[317,21],[329,19],[359,0]], "fade": 13},
+  "strokes": [{"plate": "north", "kind": "rampart", "points": [[250.1,82.2],[254.8,79.7],[266,79.9],[279,80.2],[290,80.1],[293.4,80.3]]}],
   "easternSurvey": [{"plate": "free", "extendNorth": true}, {"plate": "valyria-5"}],
   "palette": {"land": "#a6ab80", "sea": "#203f61", "mountain": "#727e83", "roof": "#663e33"},
   "plates": [

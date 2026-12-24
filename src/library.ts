@@ -62,7 +62,7 @@ async function switchTo(id:string,launch:Launch){
       const pack=defineSeries(chart.source);
       const palette=chart.palette;
       const recipe={
-        ...palette,water:chart.water,cover:chart.cover,survey:chart.survey,
+        ...palette,water:chart.water,cover:chart.cover,survey:chart.survey,strokes:chart.strokes,northernEdge:chart.northernEdge,
         highlights:chart.overview??pack.geography.map(p=>p.id),
         framing:Object.fromEntries(pack.geography.filter(p=>p.kind==='city').map(p=>
           [p.id,{fit:.7,streets:true,scale:Math.min(.16,(p.radius??10)*.027)}])),

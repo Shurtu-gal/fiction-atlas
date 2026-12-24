@@ -9,6 +9,8 @@ import { buildWoodlandSite } from './woodland-site.ts';
 import { buildChartWoods } from './chart-woods.ts';
 import { compileCover, type LandCover } from './cover.ts';
 import { registerShelf,shelfField,shorelineCoverage,withSeaContours } from './coastal-ink.ts';
+import { strokePlate,rampart,type PlateLine } from './plate-lines.ts';
+import { northernMargin,type SurveyEdge } from './survey.ts';
 import { buildSettlement } from './settlement.ts';
 import { bindPaperDetail,paintChartPaper,paintSurveyMargin,paperNoise } from './chart-art.ts';
 import * as THREE from 'three';
@@ -34,6 +36,8 @@ export interface ChartRecipe {
   water: readonly WaterFeature[];
   cover?: readonly LandCover[];
   survey?: readonly SurveyBounds[];
+  strokes?: PlateLine[];
+  northernEdge?: SurveyEdge;
   land: string;
   sea: string;
   mountain?: string;
@@ -63,7 +67,10 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const cover=recipe.cover?.length?compileCover(recipe.cover.map(area=>({...area,points:area.points.map(toChart)}))):undefined;
   const [w,d]=[120,90];
   const mountain=recipe.mountain;
-  const survey=recipe.survey && compileSurvey(recipe.survey);
+  const east=recipe.survey && compileSurvey(recipe.survey);
+  const north=recipe.northernEdge && northernMargin(recipe.northernEdge);
+  const survey=north ? (x:number,z:number)=>Math.max(north(x,z),east?.(x,z)??0) : east;
+  const strokes=recipe.strokes?.map(line=>({...line,points:line.points.map(toChart)}));
   const undressed=new WeakMap<RegionalTerrain,()=>void>();
   const groundLayers=new WeakMap<RegionalTerrain,{ground:GroundDetail; bounds:THREE.Box3}>();
   const heightAt=(x:number,z:number)=>{
@@ -280,6 +287,10 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       const woods=buildChartWoods(origin,scale,cover,height,dry);
       if(woods.children.length)details.add(woods);
     }
+    if(strokes && !site && !printed){
+      const wall=rampart(strokes,origin,scale,dry,height);
+      if(wall)details.add(wall);
+    }
     const cut=new THREE.Vector4(...origin,origin[0]+w*scale,origin[1]+d*scale);
     const patch={surface,water:drawWater(mesh,pigment,false),details,cut,pigment,height};
     if((site || details.children[0]?.name==='Illustrated settlement') && details.children[0] instanceof THREE.Group){
@@ -378,6 +389,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         shore=shorelineCoverage(raster.data,mask.width,mask.height);
       }
       if(mountain) paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain},recipe.relief??(()=>0),cover);
+      if(strokes)strokePlate(ctx,strokes);
       const unknown=survey && paintSurveyMargin(ctx,survey);
       if(shelf) registerShelf(canvas,shelf,shore,unknown);
       const grid={columns:321,rows:193,heights:Array.from({length:321*193},(_,i)=>heightAt((i%321)*chartWidth/320,Math.floor(i/321)*chartDepth/192))};
