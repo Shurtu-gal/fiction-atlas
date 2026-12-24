@@ -60,6 +60,11 @@ test('the imported chart passes the seam opacity to both ends of each river reac
     }
   }
   assert.ok(translucent > 0, 'the reach opacity interpolates at the sheet boundary');
+  assert.equal(bank.material.depthTest,false);
+  ink.update(camera,600,450,cut,1,1,true);
+  assert.equal(bank.material.depthTest,true,'a foreground shelf can hide distant chart ink');
+  ink.update(camera,600,450,cut,0);
+  assert.equal(bank.material.depthTest,false,'returning to the chart restores the full course');
 });
 
 test('narrow brooks stay inked until both banks are resolved by the local grid',()=>{

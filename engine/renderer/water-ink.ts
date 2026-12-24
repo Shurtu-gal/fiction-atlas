@@ -221,8 +221,9 @@ export class WaterInk {
     // paint over a tower, even when its whole shore lies behind the tower.
     const occluded=localBank && blend>.92;
     this.inkMaterial.depthTest=this.symbolMaterial.depthTest=occluded;
-    // Keep distant hairlines continuous over the coarse triangle mesh.
-    // The local sheet takes over their depth and taper on its own surface.
+    // The local surface now carries the taper. A distant channel must not
+    // draw across a nearer rampart or rock shelf when the view is pitched.
+    this.strokes.material.depthTest=this.banks.material.depthTest=occluded;
     this.cut.value.copy(cut);
     this.blend.value = blend;
     this.density.value = pixelRatio;
