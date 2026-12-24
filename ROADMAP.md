@@ -90,4 +90,17 @@ See [OpenAI's Business spend controls](https://help.openai.com/en/articles/20001
 
 ## Working method
 
-Use deterministic scripts for inventories, checkpoint comparisons, topology and bulk checks. Use small, focused assignments for bounded source checks and isolated edits. Start with a capable low or medium effort model, such as GPT-6.2 Sol when available. Increase effort only after a reproducible failure or a documented ambiguity. No Ultra subagents. The main session owns the design, integrated map, spoiler decisions and final visual review. Keep image generation out of routine verification. Use selected browser captures and share only the evidence needed to make a decision.
+Use deterministic scripts for inventories, checkpoint comparisons, topology and bulk checks. Keep image generation out of routine verification. Use selected browser captures and share only the evidence needed to make a decision.
+
+## Choosing subagent models
+
+Choose the model for the work. Start difficult or high-risk tasks with a stronger reviewer when a weak first attempt would waste time or miss an error. Use scripts for counts and repeatable checks.
+
+- **GPT-6 Luna at low effort** for organising references, matching filenames and flagging missing records.
+- **GPT-6.2 Sol at medium effort** for routine implementation, source checks, focused fixes and tests.
+- **GPT-6.1 Terra at medium effort** for comparing map plates and browser views, including shoreline joins and label collisions.
+- **GPT-6.3 Astra at high effort** for conflicting maps, uncertain realm relationships, complex terrain or rendering defects and spoiler boundaries. Use extra high effort for a difficult unresolved case when justified.
+
+If evidence conflicts, a test still fails or the result falls short visually, give the stronger reviewer the exact issue, evidence and failed attempt. Recheck the result independently. Return routine work to the lighter model. Keep Ultra off for subagents. The main reviewer makes final source, visual and integration decisions.
+
+Check credits before delegating or upgrading. Keep the assignment small and preserve the existing limits, later allocations and verification time. If a named model is unavailable, choose a suitable available alternative within those limits.
