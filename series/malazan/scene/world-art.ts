@@ -86,6 +86,20 @@ export function canopyAt(x: number, z: number) {
   } else if (x>484 && x<522 && z>288 && z<306) {
     radius = Math.hypot((x-502)/15,(z-297+(x-502)*.1)/4.3);
   }
+  // Smaller forest belts from the northern plates. Keep candidate
+  // windows outside the fade so the canopy never stops at a rectangle.
+  if (z>135 && z<181 && x>670 && x<728) {
+    if (z<148) radius=Math.min(radius,Math.hypot((x-684.3)/7.1,(z-141.5-(x-684)*.12)/2.8));
+    if (z>170) {
+      const reach=Math.hypot((x-699.5)/2.45,(z-177.1-(x-699)*.15)/1.22);
+      const greydog=Math.hypot((x-722.4)/2.9,(z-174.05+(x-722)*.10)/1.52);
+      radius=Math.min(radius,reach,greydog);
+    }
+  } else if (z>122 && z<136 && x>541 && x<557) {
+    radius=Math.min(radius,Math.hypot((x-548.8)/5.05,(z-128.8-(x-549)*.38)/2.25));
+  } else if (z>151 && z<158 && x>466 && x<476) {
+    radius=Math.min(radius,Math.hypot((x-471.8)/2.75,(z-154.85+(x-472)*.23)/1.29));
+  }
   if (radius > 1.22) return 0;
   const boundary = radius + (noise(x * .29,z * .4,88) - .5) * .47;
   return (1 - smooth(.64,1.07,boundary)) * (.58 + noise(x * 1.25, z * 1.14, 29) * .39);

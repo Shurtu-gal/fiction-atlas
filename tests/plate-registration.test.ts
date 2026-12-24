@@ -1,5 +1,6 @@
 import { strict as assert } from 'node:assert';
 import test from 'node:test';
+import { canopyAt } from '../series/malazan/scene/world-art.ts';
 import { chartWater } from '../series/malazan/water-world.ts';
 import { worldWaterNoise } from '../series/malazan/water-world-controls.ts';
 import { campaignNames } from '../series/malazan/campaign-names.ts';
@@ -21,6 +22,7 @@ test('all regional guides centre on their stated surface', () => {
   for (const name of [...eastNames, ...northNames, ...westNames]) {
     if (name.city) continue;
     const point = along(name.path,.5);
+    if (name.kind==='wood') assert.ok(canopyAt(...point)>.15, name.id+' lacks woodland');
     assert.equal(water.shoreDistance(...point)>0, ['river','water','canal'].includes(name.kind), name.id);
   }
 });
