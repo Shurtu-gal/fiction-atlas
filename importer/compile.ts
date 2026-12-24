@@ -1,6 +1,7 @@
 import type { Approach } from '../engine/series/approach.ts';
 import assert from 'node:assert/strict';
 import { defineSeries } from '../engine/series/pack.ts';
+import { compileSurvey,type SurveyBounds } from '../engine/terrain/survey.ts';
 import { compileWater } from '../engine/terrain/water.ts';
 import { checkpointsFor, makeReading, validateReading } from '../engine/reading/reading.ts';
 import { validateSnapshot } from '../engine/reading/checkpoint.ts';
@@ -53,7 +54,15 @@ export function compileReview(review:Review) {
     const physical=new Set(review.places.filter(p=>!p.learned).map(p=>p.id));
     assert.ok(review.overview.every(id=>physical.has(id)),'Unreleased overview location');
   }
+  const survey=review.easternSurvey?.map(({plate,extendNorth}):SurveyBounds=>{
+    const bounds=review.plates.find(p=>p.id===plate)?.bounds;
+    assert.ok(bounds,'Unregistered survey limit · '+plate);
+    const [x,z,e,s]=bounds;
+    return [x,extendNorth?0:z,e,s];
+  });
+  if(survey)compileSurvey(survey);
   const chart:ChartData={
+    ...(survey?{survey}:{}),
     ...(review.overview?{overview:review.overview}:{}),
     ...(review.cover?{cover:review.cover.map(({kind,points})=>({kind,points}))}:{}),
     source:{

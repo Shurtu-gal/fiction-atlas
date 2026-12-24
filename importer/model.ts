@@ -43,6 +43,7 @@ export interface Review {
   title:string;
   label?:string;
   overview?:Id[];
+  easternSurvey?:{plate:Id; extendNorth?:boolean}[];
   space:Id;
   era:string;
   calendar:string;
@@ -61,6 +62,7 @@ export interface Review {
 
 export interface ChartData {
   source:SeriesSource;
+  survey?:import('../engine/terrain/survey.ts').SurveyBounds[];
   overview?:Id[];
   palette:Review['palette'];
   water:WaterFeature[];

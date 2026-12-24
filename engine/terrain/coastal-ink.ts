@@ -51,8 +51,15 @@ export function shelfField(mask:Uint8ClampedArray,w:number,h:number,ratio:number
 const fields=new WeakMap<HTMLCanvasElement,Uint8Array>();
 const leases=new WeakMap<THREE.Texture,THREE.DataTexture>();
 
-export function registerShelf(canvas:HTMLCanvasElement,field:Uint8Array){
-  fields.set(canvas,field);
+export function registerShelf(canvas:HTMLCanvasElement,field:Uint8Array,unknown?:Uint8Array){
+  if(!unknown){fields.set(canvas,field);return;}
+  if(unknown.length!==field.length)throw Error('Incompatible survey mask');
+  const channels=new Uint8Array(2*field.length);
+  for(let i=0;i<field.length;i++){
+    channels[2*i]=field[i];
+    channels[2*i+1]=unknown[i];
+  }
+  fields.set(canvas,channels);
 }
 
 // The full sheet and nearby apron use one distance texture per world. An
@@ -63,7 +70,8 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
   if(!field)return material;
   let map=leases.get(chart);
   if(!map){
-    map=new THREE.DataTexture(field,image.width,image.height,THREE.RedFormat);
+    const surveyed=field.length===image.width*image.height*2;
+    map=new THREE.DataTexture(field,image.width,image.height,surveyed?THREE.RGFormat:THREE.RedFormat);
     map.flipY=true;
     map.minFilter=THREE.LinearMipmapLinearFilter;
     map.magFilter=THREE.LinearFilter;

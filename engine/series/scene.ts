@@ -37,6 +37,8 @@ export interface Framing {
 export interface SceneProfile {
   id: string;
   bounds: readonly number[];
+  // A partial chart can retain space for panning beyond its last sheet.
+  overviewWidth?: number;
   sheetSize: Point;
   assets: readonly string[];
   principal: ReadonlySet<string>;

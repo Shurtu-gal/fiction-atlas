@@ -1,3 +1,4 @@
+import { compileSurvey,type SurveyBounds } from './survey.ts';
 import { bindGroundMaterial, type GroundDetail } from './ground.ts';
 import { landscapeScreenScale } from './ground-view.ts';
 import { temperateGroundScans } from '../../assets/materials/nature/surfaces.ts';
@@ -6,7 +7,7 @@ import { buildWoodlandSite } from './woodland-site.ts';
 import { buildChartWoods } from './chart-woods.ts';
 import { compileCover, type LandCover } from './cover.ts';
 import { registerShelf,shelfField,withSeaContours } from './coastal-ink.ts';
-import { bindPaperDetail,buildSettlement,paintChartPaper,paperNoise } from './chart-art.ts';
+import { bindPaperDetail,buildSettlement,paintChartPaper,paintSurveyMargin,paperNoise } from './chart-art.ts';
 import * as THREE from 'three';
 import { chartWidth,chartDepth,frameFor } from '../camera/frame.ts';
 import { compileWater,type WaterFeature } from './water.ts';
@@ -26,6 +27,7 @@ export interface ChartRecipe {
   // are drawing units, independent of distortion in a source plate.
   water: readonly WaterFeature[];
   cover?: readonly LandCover[];
+  survey?: readonly SurveyBounds[];
   land: string;
   sea: string;
   mountain?: string;
@@ -55,10 +57,12 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const cover=recipe.cover?.length?compileCover(recipe.cover.map(area=>({...area,points:area.points.map(toChart)}))):undefined;
   const [w,d]=[120,90];
   const mountain=recipe.mountain;
+  const survey=recipe.survey && compileSurvey(recipe.survey);
   const groundLayers=new WeakMap<RegionalTerrain,{ground:GroundDetail; bounds:THREE.Box3}>();
   const heightAt=(x:number,z:number)=>{
     const dry=-water.shoreDistance(x,z);
-    return dry<0 ? Math.max(-1.5,.35*dry) : Math.min(1,dry*.24)+(recipe.relief?.(x,z)??0)*THREE.MathUtils.smoothstep(dry,0,9);
+    const raw=dry<0 ? Math.max(-1.5,.35*dry) : Math.min(1,dry*.24)+(recipe.relief?.(x,z)??0)*THREE.MathUtils.smoothstep(dry,0,9);
+    return survey ? THREE.MathUtils.lerp(raw,.18,THREE.MathUtils.smoothstep(survey(x,z),0,.48)) : raw;
   };
   const gradients=new WeakMap<ReliefGrid,ReliefGrid[]>();
   function surfaceNormals(grid:ReliefGrid){
@@ -224,6 +228,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     return patch;
   }
   return {
+    overviewWidth:recipe.survey && Math.min(chartWidth,Math.max(...recipe.survey.map(b=>b[2]))+40),
     id:pack.id,bounds:pack.bounds,assets:pack.requires,sheetSize:[w,d],framing:recipe.framing??{},
     principal:new Set(recipe.highlights),worldMaterial,
     updateDetail(patch,camera,cssHeight,filter,enabled){
@@ -277,6 +282,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         }
         ctx.fill('evenodd');
       }
+      let shelf:Uint8Array|undefined;
       if(coasts.length){
         const mask=document.createElement('canvas');
         mask.width=canvas.width; mask.height=canvas.height;
@@ -294,9 +300,11 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
           ink.fill('evenodd');
         }
         const raster=ink.getImageData(0,0,mask.width,mask.height);
-        registerShelf(canvas,shelfField(raster.data,mask.width,mask.height,2));
+        shelf=shelfField(raster.data,mask.width,mask.height,2);
       }
       if(mountain) paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain},recipe.relief??(()=>0),cover);
+      const unknown=survey && paintSurveyMargin(ctx,survey);
+      if(shelf) registerShelf(canvas,shelf,unknown);
       const grid={columns:321,rows:193,heights:Array.from({length:321*193},(_,i)=>heightAt((i%321)*chartWidth/320,Math.floor(i/321)*chartDepth/192))};
       return {canvas,grid,water,cityCoast:()=>undefined,hillside:(left,top,step)=>(i,j)=>heightAt(left+i*step,top+j*step)};
     },

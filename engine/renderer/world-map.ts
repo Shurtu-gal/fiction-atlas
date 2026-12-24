@@ -232,7 +232,7 @@ export class WorldMap {
       this.viewport.style.backgroundRepeat = 'no-repeat';
     }
     const observer = new ResizeObserver(() => {
-      const centered = this.pose.x === worldWidth / 2 && this.pose.z === worldDepth / 2;
+      const centered = this.pose.x === (this.profile.overviewWidth ?? worldWidth) / 2 && this.pose.z === worldDepth / 2;
       if (this.mode === 'world' && !this.flight && (!this.hasSize ||
         (centered && !this.returnPose && this.pose.yaw === 0 && this.pose.pitch === undefined))) this.pose = this.fitWorld();
       this.queue();
@@ -489,9 +489,10 @@ export class WorldMap {
   }
 
   private fitWorld(): Pose {
+    const width=this.profile.overviewWidth ?? worldWidth;
     return {
-      x: worldWidth / 2, y: 0, z: worldDepth / 2,
-      distance: distanceFor(worldWidth * 1.03, worldDepth * 1.05, this.aspect()),
+      x: width / 2, y: 0, z: worldDepth / 2,
+      distance: distanceFor(width * 1.03, worldDepth * 1.05, this.aspect()),
       yaw: 0,
     };
   }

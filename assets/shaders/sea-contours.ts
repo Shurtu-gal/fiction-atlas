@@ -5,7 +5,10 @@ export const seaContours = /* glsl */`
     return 1.-smoothstep(px*.13,px*.98,abs(d-r));
   }
   vec3 engraveCoast(vec3 pigment, vec2 uv) {
-    float d=texture2D(coastField,uv).r*12.;
+    // A single-channel shelf has green zero. The second channel in
+    // cropped charts attenuates the ink before a physical survey ends.
+    vec2 shelf=texture2D(coastField,uv).rg;
+    float d=shelf.r*12.;
     vec2 derivative=vec2(dFdx(d),dFdy(d));
     float css=max(.018, length(derivative)*coastPixelRatio);
     float scale=length(fwidth(uv*vec2(1000.,600.)))*coastPixelRatio;
@@ -24,6 +27,6 @@ export const seaContours = /* glsl */`
     float ink=coastStroke(d,2.45,css)*(.46+.27*wide+.18*space)
       +coastStroke(d,5.14,css)*wide*.58
       +coastStroke(d,8.15,css)*wide*wide*.27;
-    return mix(pigment,vec3(.37,.69,.68),ink*visible*.42);
+    return mix(pigment,vec3(.37,.69,.68),ink*visible*.42*(1.-smoothstep(.01,.39,shelf.g)));
   }
 `;
