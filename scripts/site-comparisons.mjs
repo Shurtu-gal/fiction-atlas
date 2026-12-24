@@ -2,9 +2,10 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
-const joint=process.argv.includes('--joint');
+const final=process.argv.includes('--final');
+const joint=final || process.argv.includes('--joint');
 const survey=joint || process.argv.includes('--towns');
-const editions=joint?['joint-original','joint-fitted']:['before','after'];
+const editions=joint?['joint-original',final?'joint-final':'joint-fitted']:['before','after'];
 const folder=resolve(survey?'.review':'.review/site-pairs');
 const prefix=survey && !joint?'towns-':'';
 const suffix=survey?'':"'-'+get('scale').value+";
@@ -35,13 +36,17 @@ for(const [id,world] of Object.entries(series)){
         return bytes;
       }));
       if(scale==='approach' && previous.equals(current))throw Error('Unchanged descent '+relative);
+      if(final && place!=='world'){
+        const region=await readFile(resolve(folder,editions[1],relative.replace('.png','-region.png')));
+        if(region.readUInt32BE(16)!==width || region.readUInt32BE(20)!==850)throw Error('Wrong region dimensions for '+relative);
+      }
       matched++;
     }
     rows.push(row);
   }
 }
 const data=JSON.stringify(rows).replaceAll('<','\\u003c');
-await writeFile(resolve(folder,joint?'joint.html':survey?'towns.html':'index.html'),`<!doctype html>
+await writeFile(resolve(folder,final?'latest.html':joint?'joint.html':survey?'towns.html':'index.html'),`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiction Atlas · Map studies</title>
 <style>
@@ -61,7 +66,8 @@ dialog::backdrop{background:#07191eef}#content[hidden]{display:none}
 <form><select aria-label="Place" id="place"></select>
 <select ${survey?'hidden':''} id="scale" aria-label="Map distance"><option value="approach">Approach</option><option value="region">Region</option><option value="overview">Overview</option></select>
 <select id="width" aria-label="Window width"><option value="1280">Desktop</option><option value="680">Split window</option></select>
-<button id="next" type="button">Next place →</button></form><p id="book"></p>
+<button id="next" type="button">Next place →</button>
+${final?'<a style="color:#e6c287" id="context" target="_blank" rel="noopener">Surrounding region ↗</a>':''}</form><p id="book"></p>
 <section><figure><figcaption>Before · Saved atlas</figcaption><a target="_blank" rel="noopener"><img alt="Previous map"></a></figure>
 <figure><figcaption>After · Current atlas</figcaption><a target="_blank" rel="noopener"><img alt="Updated map"></a></figure></section></main>
 <script>
@@ -70,6 +76,10 @@ function show(){
   const row=rows[get('place').selectedIndex];
   get('name').textContent=row.name;
   get('book').textContent=row.release+' · Open either image at its original size.';
+  if(get('context')){
+    get('context').hidden=row.place==='world';
+    get('context').href='joint-final/'+row.id+'/'+get('width').value+'-'+row.place+'-region.png';
+  }
   document.querySelectorAll('img').forEach((img,i)=>{
     const path='${prefix}'+(i?'${editions[1]}':'${editions[0]}')+'/'+row.id+'/'+get('width').value+'-'+row.place+${suffix}'.png';
     img.src=img.parentElement.href=path;

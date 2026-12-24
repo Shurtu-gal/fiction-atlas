@@ -63,8 +63,10 @@ test('private town comparison and contact sheets',async({page})=>{
   test.skip(process.env.ATLAS_TOWN_REVIEW!=='1','Needs paired local captures');
   test.setTimeout(105_000);
   const {pathToFileURL}=await import('node:url');
-  const joint=process.env.ATLAS_REGIONS==='1';
-  const entry=pathToFileURL(resolve(joint?'.review/joint.html':'.review/towns.html')).href;
+  const final=process.env.ATLAS_FINAL==='1';
+  const latest=final?'joint-final':'joint-fitted';
+  const joint=final || process.env.ATLAS_REGIONS==='1';
+  const entry=pathToFileURL(resolve(final?'.review/latest.html':joint?'.review/joint.html':'.review/towns.html')).href;
   await page.goto(entry);
   await expect(page.locator('main')).toBeHidden();
   await expect(page.locator('img[src]')).toHaveCount(0);
@@ -82,6 +84,11 @@ test('private town comparison and contact sheets',async({page})=>{
         return img.naturalWidth;
       })));
       expect(widths).toEqual([width,width]);
+      if(final){
+        const link=page.locator('#context');
+        if(i===0)await expect(link).toHaveAttribute('href',new RegExp('/'+width+'-.*-region.png$'));
+        else await expect(link).toBeHidden();
+      }
     }
   }
   for(const id of ['inheritance','middle-earth','asoiaf']){
@@ -90,9 +97,9 @@ test('private town comparison and contact sheets',async({page})=>{
       const size=width===1280?204:145;
       const cols=width===1280?5:7;
       await page.setViewportSize({width:cols*size,height:150});
-      for(const version of joint?['joint-original','joint-fitted','region']:['towns-before','towns-after']){
+      for(const version of joint?['joint-original',latest,'region']:['towns-before','towns-after']){
         const area=version==='region';
-        const source=area?'joint-fitted':version;
+        const source=area?latest:version;
         const towns=places.filter(p=>p.kind==='city').map(p=>({
           src:source+'/'+id+'/'+width+'-'+p.id+(area?'-region':'')+'.png',name:p.name,
         }));
