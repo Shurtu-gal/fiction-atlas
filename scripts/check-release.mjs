@@ -204,7 +204,13 @@ for (const {id} of JSON.parse(get('series/library.json'))) {
   assert.deepEqual(chart.source.volumes,data.volumes.map(({id,title,sections})=>({
     id,title,sections:sections.map(({id,name})=>({id,name})),
   })));
-  assert.deepEqual(chart.source.geography.map(p=>p.id),data.places.filter(p=>!p.learned).map(p=>p.id));
+  // Derive expected releases from the edition independently of the compiler.
+  const plateFor=p=>data.plates.find(sheet=>sheet.id===p.plate);
+  const deferred=data.gatePlatePlaces ? data.places.filter(p=>!p.learned && (plateFor(p).after ||
+    (plateFor(p).volume??data.volumes[0].id)!==data.volumes[0].id)) : [];
+  const permanent=data.places.filter(p=>!p.learned && !deferred.includes(p));
+  assert.deepEqual(chart.source.geography.map(p=>p.id),permanent.map(p=>p.id));
+  assert.ok((chart.overview??[]).every(id=>permanent.some(p=>p.id===id)));
   assert.ok(!JSON.stringify(chart).match(/\.epub|\.xhtml|\.html|"events":/));
   assert.deepEqual(JSON.parse(get('dist/'+land)),{});
   expectedFiles.add(world);
@@ -218,6 +224,19 @@ for (const {id} of JSON.parse(get('series/library.json'))) {
       const frame=JSON.parse(get('dist/'+path));
       assert.equal(frame.reading.volume,book.id);
       assert.equal(frame.checkpoint,step.id);
+      const previous=new Set(data.volumes.slice(0,data.volumes.indexOf(book)).map(v=>v.id));
+      const allowed=(ref,section)=>ref && (previous.has(ref.volume) ||
+        ((ref.volume??data.volumes[0].id)===book.id && (!section||finished.has(section))));
+      const pins=deferred.filter(p=>allowed(plateFor(p),plateFor(p).after)||allowed(p.located,p.located?.section));
+      const mentions=deferred.filter(p=>!pins.includes(p) && allowed(p.mentioned,p.mentioned?.section));
+      assert.deepEqual((frame.reading.locations??[]).map(p=>p.id),pins.map(p=>p.id),path);
+      assert.deepEqual(frame.reading.heard??[],mentions.map(p=>({name:p.name,...p.mentioned})),path);
+      for(const p of frame.reading.locations??[]){
+        const original=pins.find(g=>g.id===p.id);
+        assert.deepEqual(p.at,original.at,path);
+        assert.equal(p.name,original.name,path);
+        if(!allowed(plateFor(original),plateFor(original).after))assert.ok(p.witnessed && p.source.includes('Scene '),path);
+      }
       const viewpoints=book.sections.flatMap(({id,viewpoint})=>
         finished.has(id) && viewpoint!==undefined ? [[id,viewpoint]] : []);
       assert.deepEqual(frame.reading.viewpoints,viewpoints.length ? Object.fromEntries(viewpoints) : undefined,path);
