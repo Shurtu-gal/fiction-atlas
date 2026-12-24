@@ -43,7 +43,7 @@ const publicRoot = new URL('../public/', import.meta.url);
 const allNames = [...cityNames,...capustanNames,...letherasNames,...eastNames,...northNames,...westNames].map(f =>
   f.id === 'maiten-river' && !f.city ? {...f,id:'maiten-watershed'} : f);
 const transcribed = { ...cityIndex,...eastIndex,...northIndex,...westIndex };
-const plateAliases: Record<string,string> = { 'Meningalle Ocean': 'seekers-deep', 'Cawn Sea': 'bay-of-nap' };
+const plateAliases: Record<string,string> = { 'Meningalle Ocean': 'seekers-deep', 'Cawn Sea': 'bay-of-nap', 'Estobanse Province': 'estobanse' };
 const used = new Set(geography.map(p=>p.id));
 for (const f of allNames) {
   if (used.has(f.id) || !f.sheets.length || f.sheets.some(ref => {
