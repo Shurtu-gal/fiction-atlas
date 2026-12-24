@@ -124,7 +124,10 @@ for(const width of [1280,680])test('standing roads share the release of their sh
   await search.fill('Bywater Road');
   await expect(list).not.toContainText('Bywater Road');
   await picker.selectOption('prologue');
-  await expect(roads).toHaveCount(6);
+  await expect(roads).toHaveCount(7);
+  expect(await roads.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-standing-road')).sort())).toEqual([
+    'budgeford-lane','bywater-road','ferry-lane','great-east-road-shire','hobbiton-hill-lane','shire-causeway','stock-road-east'
+  ]);
   await open(page,'Great East Road');
   await expect(page.locator('#details')).toContainText('A Part of the Shire');
   await expect(page.locator('[data-standing-road="great-east-road-shire"]')).toBeVisible();
