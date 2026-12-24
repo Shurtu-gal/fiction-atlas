@@ -1,5 +1,7 @@
 # Goal 7 · A Song of Ice and Fire
 
+Require a [web and artwork review](FIRST-PASS.md#research-before-modelling-important-places) for every important place before modelling or signing it off. Verify the result against the book and the visual references.
+
 **Open.** [Goal index](GOAL.md) · [Partial evidence](docs/goal7-verification.md) · [First-pass standard](FIRST-PASS.md)
 
 Make both shores of the Narrow Sea usable across all five numbered novels. The reader should be able to distinguish a castle, a port, a pass and a river crossing from their setting, and understand which part of the land the available maps actually cover.

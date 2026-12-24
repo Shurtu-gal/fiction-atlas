@@ -1,5 +1,7 @@
 # Goal 9B · Final artwork and performance review
 
+Require a [web and artwork review](FIRST-PASS.md#research-before-modelling-important-places) for every important place before modelling or signing it off. Verify the result against the book and the visual references.
+
 Recheck [every place](OVERARCHING-GOAL.md#the-standard-applies-to-every-place), including places that already received detailed artwork in Goals 5–7. Start from the [approved silhouettes and terrain relationships](FIRST-PASS.md) for each world. Compare identical views with materials on and off. Preserve the forms and chapter gates while adding individual structures, detailed vegetation, materials and light. Check each series against its own reference studies and performance baseline.
 
 Make every built atlas readable and convincing through the full descent, from a moving overview to the closest supported view. Use the measurements from Goal 9 and the city and terrain captures from [Goal 2B](docs/goal2b-verification.md) as baselines. Passing the earlier material checks established that surfaces could be shared. The user's later assessment leaves visual quality open.

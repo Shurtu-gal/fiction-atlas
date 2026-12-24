@@ -1,5 +1,7 @@
 # Goal 6 · The Lord of the Rings
 
+Require a [web and artwork review](FIRST-PASS.md#research-before-modelling-important-places) for every important place before modelling or signing it off. Verify the result against the book and the visual references.
+
 **Reopened for geography and visual identity.** [Goal index](GOAL.md) · [Technical baseline](docs/goal6-verification.md) · [First-pass standard](FIRST-PASS.md)
 
 Make the three volumes legible by their roads, crossings, changing countryside and settlements. A reader should be able to see why the route follows a valley, where a road meets water, and how an approach changes from the Shire to the mountains and Gondor.

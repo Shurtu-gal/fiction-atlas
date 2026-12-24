@@ -40,6 +40,12 @@ For every area, seek additional evidence beyond the current scene and record wha
 
 An author’s other work may corroborate a relationship. It does not establish that the reader knows it. Save the source, edition, map or scene, time period, confidence, applicable reading checkpoint and the reason for adopting or withholding the feature. Keep related works as research references unless separately included in the reading sequence. Adaptations and fan work inform visual choices. Verify any factual claim with the relevant book or plate. Keep source images and full texts out of the release. Use original models and materials with documented reuse rights.
 
+## Research before modelling important places
+
+For every important place, research the web and inspect artwork before modelling it. Include major settings, route decisions, distinctive terrain and landmarks that readers use to orient themselves. Seek a primary text or map, a specialist source and two independent visual interpretations where available. Search artists’ portfolios, illustrated editions, Fandom, Reddit and adaptations. Record the creator, link, actual view studied, differences and design decisions for scale, approach, skyline, materials and lighting. Compare the running map with those references at both widths. Mark missing or inaccessible references honestly. Let the book resolve conflicts and create original art.
+
+For each site link a short reference sheet to its feature record. Include a view of the surroundings and a closer view where possible. Explain one design choice each source supports, what remains illustrative and which details must wait for a later chapter. Check the shape first with labels hidden, then check the finished artwork in motion. A list of links alone cannot pass this review.
+
 ## Share the tools and preserve each world's character
 
 The [common chart](engine/terrain/chart.ts) can combine a settlement with its woodland, a river crossing or a printed plan. Keep extending these shared tools. Clear only supported roads and footprints. A woodland town should retain its forest, a gate should interrupt its wall and a bridge should join two usable banks.

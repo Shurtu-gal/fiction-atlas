@@ -1,5 +1,7 @@
 # Goal 5 · Inheritance Cycle
 
+Require a [web and artwork review](FIRST-PASS.md#research-before-modelling-important-places) for every important place before modelling or signing it off. Verify the result against the book and the visual references.
+
 **Reopened for geography and visual identity.** [Goal index](GOAL.md) · [Technical baseline](docs/goal5-verification.md) · [First-pass standard](FIRST-PASS.md)
 
 Make all four novels readable as one Alagaësia. A reader should be able to follow the valley to the coast, distinguish the lake cities and understand why the wooded north and southeastern mountains call for different kinds of settlement.
