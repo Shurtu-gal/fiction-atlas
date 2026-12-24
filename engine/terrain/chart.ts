@@ -317,6 +317,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   return {
     overviewWidth:recipe.survey && Math.min(chartWidth,Math.max(...recipe.survey.map(b=>b[2]))+40),
     id:pack.id,bounds:pack.bounds,assets:pack.requires,sheetSize:[w,d],framing:recipe.framing??{},
+    cityFrame:(radius=10)=>({fit:.7,streets:true,scale:Math.min(.16,radius*.027)}),
     principal:new Set(recipe.highlights),worldMaterial,
     updateDetail(patch,camera,cssHeight,filter,enabled){
       if(enabled && cssHeight && patch.pigment.value>.98 && undressed.has(patch)){

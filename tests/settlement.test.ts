@@ -15,7 +15,7 @@ for(const id of ['inheritance','middle-earth','asoiaf']){
   const water=compileWater(chart.water);
   const cover=compileCover(chart.cover??[]);
   const relief=chartRelief(chart.ridges);
-  const cities=chart.source.geography.filter(p=>p.kind==='city');
+  const cities=data.places.filter(p=>p.kind==='city' && !p.learned);
   test(id+' · all '+cities.length+' printed settlements respect their banks and symbols',()=>{
     for(const place of cities){
       const {at:[x,z],mark,id:name}=place;

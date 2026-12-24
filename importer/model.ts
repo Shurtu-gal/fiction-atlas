@@ -38,7 +38,10 @@ export interface Observation {
   control?:{holder:string;order:number};
 }
 
+export type Passage = Pick<Observation,'volume'|'section'|'scene'|'paragraph'|'file'|'end'>;
+
 export interface Review {
+  gatePlatePlaces?:boolean;
   id:Id;
   title:string;
   label?:string;
@@ -54,7 +57,7 @@ export interface Review {
   approaches?:(Pick<import('../engine/series/approach.ts').Approach,'place'|'form'|'note'|'anchor'|'focus'|'fit'|'crossing'|'site'> &
     ({plate:Id} | (Pick<Observation,'volume'|'section'|'scene'|'paragraph'|'file'|'end'> & {lastScene?:number})))[];
   towns?:{city:Id;plate:Id;plan:import('../engine/terrain/printed-town.ts').PrintedTown}[];
-  places:(Omit<Geography,'source'> & {plate:Id;learned?:Pick<Observation,'volume'|'section'|'scene'|'paragraph'|'file'|'end'>})[];
+  places:(Omit<Geography,'source'> & {plate:Id;learned?:Passage;mentioned?:Passage;located?:Passage})[];
   roads?:{id:Id;name:string;plate:Id;points:Point[];rank:'lane'|'trunk'|'road';note:string}[];
   water:{id:Id;kind:'lake'|'coast'|'river'|'canal';points:Point[];plate:Id;width?:number;label?:string}[];
   cover?:(LandCover & {id:Id;plate:Id})[];

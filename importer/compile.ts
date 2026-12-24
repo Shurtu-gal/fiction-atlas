@@ -1,3 +1,4 @@
+import { splitLocations } from './location-releases.ts';
 import type { Approach } from '../engine/series/approach.ts';
 import assert from 'node:assert/strict';
 import { defineSeries } from '../engine/series/pack.ts';
@@ -191,6 +192,10 @@ export function compileReview(review:Review) {
   }).sort((a,b)=>a.order-b.order || a.chapter-b.chapter);
   assert.equal(new Set(approaches.map(a=>[a.order,a.chapter,a.view.place].join('/'))).size,
     approaches.length,'Conflicting approaches at one checkpoint');
+  const releases=splitLocations(review,pack.geography);
+  chart.source={...chart.source,geography:releases.permanent};
+  if(chart.overview)chart.overview=chart.overview.filter(releases.visible);
+  const publicPack=defineSeries(chart.source);
   const output=new Map<string,unknown>();
   output.set('worlds/'+review.id+'.json',chart);
   output.set(pack.landscapeUrl,{});
@@ -244,10 +249,12 @@ export function compileReview(review:Review) {
       const prior=index===0?[]:review.plates.filter(p=>review.volumes.slice(0,index).some(b=>b.id===(p.volume??review.volumes[0].id)))
         .flatMap(p=>review.places.filter(s=>!s.learned && s.plate===p.id).map(s=>[s.at[0],s.at[1],s.radius??10] as const));
       const reading=makeReading(book,id,plates,mentions,visits,prior);
+      releases.add(reading,index,n);
       const known=new Map<string,Approach>();
       for(const a of approaches){
         if(a.order>index || (a.order===index && a.chapter>=n))break;
-        known.set(a.view.place,a.view);
+        if(releases.visible(a.view.place) || reading.locations?.some(p=>p.id===a.view.place))
+          known.set(a.view.place,a.view);
       }
       if(known.size)reading.approaches=[...known.values()];
       for(const town of review.towns??[]){
@@ -291,7 +298,7 @@ export function compileReview(review:Review) {
       reading.coverage.partial=[...new Set(visible.map(e=>e.section))];
       const data={checkpoint:id,entries:records.map(r=>r.entry),panels:[...panels.values()],reading};
       assert.ok(validateSnapshot(undefined,data,id,steps,book.id),'Invalid story · '+id);
-      assert.ok(validateReading(pack,reading,book,id,data.panels),'Invalid reading · '+id);
+      assert.ok(validateReading(publicPack,reading,book,id,data.panels),'Invalid reading · '+id);
       output.set(pack.checkpointUrl(book.id,id),data);
     }
   }

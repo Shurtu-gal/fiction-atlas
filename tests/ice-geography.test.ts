@@ -24,7 +24,7 @@ test('the five volumes preserve the trial IDs and withhold later control and cha
 
 test('all named settlements are on land and all 22 channel tips meet their receiving waters',()=>{
   const network=compileWater(chart.water);
-  for(const place of chart.source.geography){
+  for(const place of review.places){
     const distance=network.shoreDistance(...place.at);
     if(['city','island'].includes(place.kind))assert.ok(distance<0,place.name);
     if(['lake','sea'].includes(place.kind))assert.ok(distance>0,place.name);
@@ -76,7 +76,7 @@ test('unmapped northern polygon closures lose their shorelines without obscuring
   const mask=northernMargin(chart.northernEdge!);
   for(const [x,z] of [[141.62,.161],[216.875,.161],[234.275,6.181],[256.025,19.726],[274.73,20.93],[291.695,14.007],[310.835,6.181],[327.365,4.977]])
     assert(mask(x,z)>.98,x+' '+z);
-  for(const p of chart.source.geography)assert.equal(mask(...p.at),0,p.name);
+  for(const p of review.places)assert.equal(mask(...p.at),0,p.name);
   assert.equal(mask(149,54),0);
   assert.equal(mask(303,52),0);
   assert.throws(()=>northernMargin({points:[[3,4],[2,5]],fade:2}),/Invalid/);

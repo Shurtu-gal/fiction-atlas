@@ -156,6 +156,7 @@ export interface Geography {
   approximate: boolean;
   radius?: number;
   mark?: SettlementMark;
+  prominent?: boolean;
 }
 
 // Story records always retain chapter citations. A physical sheet has a map

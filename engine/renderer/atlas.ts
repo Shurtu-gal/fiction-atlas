@@ -67,7 +67,10 @@ export function mountAtlas(root:HTMLElement, pack:SeriesPack, scene:SceneProfile
           || !('reading' in loaded) || !validateReading(pack,loaded.reading,volume,id,loaded.panels)
           || !loaded.reading.scenes.every(s=>loaded.panels.some(p=>p.id===s.place))) throw new Error('Invalid snapshot');
         const reading=loaded.reading;
-        const snapshot=composeMap(geography,land,loaded);
+        // The base pack stays immutable. Pins and their visibility travel only
+        // with this checkpoint and disappear with it on a rewind or load failure.
+        const released=reading.locations?.map(p=>({...p,at:frame.toChart(p.at)}))??[];
+        const snapshot=composeMap([...geography,...released],land,loaded);
         if (scene.preparePlans) snapshot.panels=scene.preparePlans(snapshot.panels,volumeId,id);
         if(reading.approaches) {
           const approaches=new Map(reading.approaches.map(a=>[a.place,a]));

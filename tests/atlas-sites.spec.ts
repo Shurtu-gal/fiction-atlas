@@ -77,8 +77,13 @@ for (const series of ['inheritance', 'middle-earth', 'asoiaf']) {
           await expect(map).not.toHaveAttribute('data-approach');
           if(place==='braavos'){
             await expect(map).toHaveAttribute('data-clouds','on');
-            await expect(page.locator('[data-map-panel="braavos"]')).not.toHaveClass(/charted/);
+            await expect(page.locator('[data-map-panel="braavos"]')).toHaveCount(0);
             await page.locator('#clouds').click();
+            await openSite(page,location.name);
+            await expect(page.locator('.detail-heading')).toContainText('Mentioned');
+            await expect(map).toHaveAttribute('data-view','world');
+            await page.getByRole('button',{name:'Close source card'}).click();
+            return;
           }
           await openSite(page, location.name);
           await openSite(page, location.name);

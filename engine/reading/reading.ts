@@ -1,3 +1,4 @@
+import { settlementMarks, type Geography } from '../series/atlas-types.ts';
 import { validApproach, type Approach } from '../series/approach.ts';
 import type { AtlasBook, BookPlate } from '../series/manifest.ts';
 import type { SeriesPack } from '../series/pack.ts';
@@ -7,7 +8,10 @@ import { isDiscoveryArea, type DiscoveryArea } from './map-discovery.ts';
 export interface Mention { place: string; section: string; paragraph: number }
 export interface SceneSetting extends Mention { scene: number }
 export interface Coverage { reviewed: string[]; partial: string[] }
+interface Release { volume:string; section:string }
 export interface Reading {
+  locations?: (Geography & Release & { witnessed?:true })[];
+  heard?: (Release & { name:string; scene:number; paragraph:number; end?:number })[];
   volume: string;
   checkpoint: string;
   plates: readonly BookPlate[];
@@ -42,6 +46,7 @@ export function makeReading(volume: AtlasBook, id: string, plates: readonly Book
 export function clearPlaces(reading: Reading) {
   // Neither a name in the index nor the existence of a story card is a visit.
   return new Set([...reading.plates.flatMap(p => p.places), ...reading.scenes.map(s => s.place),
+    ...(reading.locations??[]).filter(l=>l.witnessed).map(l=>l.id),
     // A surveyed approach has its own on-site passage, sometimes earlier
     // than the first printed city plate. Reveal only this visited place.
     ...(reading.approaches??[]).filter(a=>a.form==='site' && a.section).map(a=>a.place)]);
@@ -56,6 +61,33 @@ export function validateReading(pack: SeriesPack, value: unknown, volume: AtlasB
   if (!Array.isArray(r.priorDiscovery) || !r.priorDiscovery.every(isDiscoveryArea)
     || (volume.id === pack.volumes[0].id && r.priorDiscovery.length > 0)) return false;
   const visible = finished(volume, id);
+  // Never merge a later map or a name-only account into an earlier snapshot.
+  const safe = (ref:Release) => {
+    const book=pack.volumes.find(b=>b.id===ref?.volume);
+    return !!book && (ref.section==='start' || book.sections.some(s=>s.id===ref.section))
+      && (book.id===volume.id ? ref.section==='start'||visible.has(ref.section)
+        : pack.volumes.indexOf(book)<pack.volumes.findIndex(v=>v.id===volume.id));
+  };
+  if(r.locations!==undefined) {
+    if(pack.legacy || !Array.isArray(r.locations))return false;
+    const [x,y,e,s]=pack.bounds;
+    for(const p of r.locations) {
+      if(!safe(p) || (p.witnessed!==undefined && (p.witnessed!==true || p.section==='start')) || typeof p.id!=='string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.id) || places.has(p.id)
+        || ![p.name,p.source,p.note].every(t=>typeof t==='string' && t.trim())
+        || !['city','continent','region','island','lake','sea','channel'].includes(p.kind)
+        || typeof p.approximate!=='boolean' || (p.prominent!==undefined && typeof p.prominent!=='boolean')
+        || !Array.isArray(p.at) || p.at.length!==2 || !p.at.every(Number.isFinite)
+        || p.at[0]<x || p.at[0]>e || p.at[1]<y || p.at[1]>s
+        || (p.mark!==undefined && (p.kind!=='city'||!settlementMarks.includes(p.mark)))
+        || (p.radius!==undefined && (!Number.isFinite(p.radius)||p.radius<=0)))return false;
+      places.add(p.id);
+    }
+  }
+  if(r.heard!==undefined && (pack.legacy || !Array.isArray(r.heard) || !r.heard.every(h=>safe(h)
+    && h.section!=='start' && typeof h.name==='string' && h.name.trim()
+    && Number.isSafeInteger(h.scene) && h.scene>0 && Number.isSafeInteger(h.paragraph) && h.paragraph>0
+    && (h.end===undefined || Number.isSafeInteger(h.end) && h.end>=h.paragraph)
+    && Object.keys(h).every(k=>['volume','section','name','scene','paragraph','end'].includes(k)))))return false;
   if (r.viewpoints !== undefined && (!r.viewpoints || typeof r.viewpoints !== 'object' || Array.isArray(r.viewpoints)
     || Object.entries(r.viewpoints).some(([section, label]) => !visible.has(section)
       || typeof label !== 'string' || !label.trim()))) return false;

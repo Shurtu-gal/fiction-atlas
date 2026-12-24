@@ -142,7 +142,11 @@ export class WorldMap {
   private readonly observers: ResizeObserver[] = [];
   private get sceneWidth(){return this.profile.sheetSize[0];}
   private get sceneDepth(){return this.profile.sheetSize[1];}
-  private streetPlan(panel?:Panel){return !!panel && !!this.profile.framing[panel.id]?.streets;}
+  private panelFrame(panel:Panel){
+    return this.profile.framing[panel.id] ?? (panel.geography?.kind==='city'
+      ? this.profile.cityFrame?.(panel.geography.radius) : undefined);
+  }
+  private streetPlan(panel?:Panel){return !!panel && !!this.panelFrame(panel)?.streets;}
   private readonly light = new THREE.DirectionalLight(0xffeed1, 2.65);
   private readonly renderer: THREE.WebGLRenderer | undefined;
   private readonly motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -517,7 +521,7 @@ export class WorldMap {
     if (!panel.anchor) return;
     this.rememberWorld();
     const fromInset = this.mode === 'inset';
-    const region = this.profile.framing[panel.id]?.region;
+    const region = this.panelFrame(panel)?.region;
     if (region) {
       const [x,z] = panel.anchor.at;
       this.exploreGround(x,z,panel);
@@ -547,7 +551,7 @@ export class WorldMap {
     const intoInset = !panel.anchor && this.mode !== 'inset';
     const outOfInset = Boolean(panel.anchor) && this.mode === 'inset';
     this.enterTerrain(panel);
-    const frame = this.profile.framing[panel.id];
+    const frame = this.panelFrame(panel);
     const approachFit=panel.approach && (panel.approach.fit ?? .54);
     let distance = this.fitScene() * ((point ? frame?.pointFit : approachFit ?? frame?.fit) ??
       (panel.town ? .60 : panel.profile==='headland' ? (point ? .65 : .78) : panel.profile==='avenue' ? .89 : panel.schematicTown ? .84 : 1));
@@ -689,7 +693,7 @@ export class WorldMap {
     this.height = undefined;
     if (!hasTerrain(panel)) return;
     const center = panel.anchor?.at ?? insetCenter;
-    const framing = this.profile.framing[panel.id];
+    const framing = this.panelFrame(panel);
     const localAnchor = panel.approach?.anchor ?? panel.town?.anchor ?? framing?.anchor ?? (panel.profile === 'coast' ? [81,45] : [this.sceneWidth/2, this.sceneDepth/2]);
     const sceneScale = framing?.scale ?? (panel.approach?.site ? .16 : panel.profile==='headland' || panel.profile==='avenue' ? .065 :
       panel.profile==='approach' ? .085 : panel.schematicTown ? .125 : panel.profile==='coast' ? .44 :
@@ -897,7 +901,7 @@ export class WorldMap {
     if(panel.geography?.mark)button.dataset.mark=panel.geography.mark;
     if (panel.hasStory) button.classList.add('active-story');
     if (panel.charted) button.classList.add('charted');
-    if (this.profile.principal.has(panel.id)) button.classList.add('principal');
+    if ((panel.geography?.prominent || this.profile.principal.has(panel.id))) button.classList.add('principal');
     button.dataset.mapPanel = panel.id;
     button.setAttribute('aria-label', 'Explore ' + panel.name);
     const dot = document.createElement('span');
@@ -911,7 +915,7 @@ export class WorldMap {
     this.labels.append(button);
     const kind = panel.geography?.kind;
     const chartedCity = panel.charted && kind === 'city';
-    const principal = this.profile.principal.has(panel.id);
+    const principal = (panel.geography?.prominent || this.profile.principal.has(panel.id));
     const priority = panel.hasStory ? 7 : chartedCity && principal ? 6.5 : kind === 'continent' ? 6
       : chartedCity ? 5.5 : principal ? 5 : kind === 'sea' ? 4 : kind === 'city' ? 3 : 2;
     const stem = document.createElement('span');
@@ -1282,7 +1286,7 @@ export class WorldMap {
       const kind = label.sheet?.geography?.kind;
       const active = label.anchor && label.panel === this.activePanel?.id;
       const broad = kind === 'continent' || kind === 'sea';
-      const detailed = label.sheet?.hasStory || this.profile.principal.has(label.panel ?? '');
+      const detailed = label.sheet?.hasStory || label.sheet?.geography?.prominent || this.profile.principal.has(label.panel ?? '');
       const underCloud = Boolean(this.clouds.strength.value > .34 && this.clearPlaces && !this.clearPlaces.has(label.panel ?? ''));
       const broadInFog = kind === 'continent' || kind === 'region' && this.mentioned?.has(label.panel ?? '');
       // The city is deliberately enlarged on its local plate. Regional
@@ -1544,7 +1548,7 @@ export class WorldMap {
           && groundBefore.z >= this.origin[1] && groundBefore.z <= this.origin[1] + this.sceneDepth * this.sceneScale;
         const nearby = this.snapshot.panels.filter((panel) => {
           if (!hasTerrain(panel)) return false;
-          const frame=this.profile.framing[panel.id];
+          const frame=this.panelFrame(panel);
           if (panel.anchor && frame?.localBounds && frame.scale && frame.anchor) {
             const [l,t,r,b]=frame.localBounds;
             const x=(groundBefore.x-panel.anchor.at[0])/frame.scale+frame.anchor[0];

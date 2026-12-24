@@ -2,9 +2,9 @@
 
 **Internal evidence through volume five.** [Sheet comparisons](MAP-CHECKS.md) · [Primary register](review.json) · [Search tool](../../importer/plate-mentions.py)
 
-Of 98 place records, 28 now cite a plate first printed after book one. I checked their names in the earlier narrative sections of the five numbered local editions. Nineteen have a matching passage before their first registered plate. The remaining nine need a separate check of earlier labels, alternative spellings, inflections, prose descriptions and references outside the chapter files.
+Of 98 place records, 28 cite a plate first printed after book one. The five numbered local editions supply 19 earlier name references for those places and two earlier geographic settings. The release distinguishes the printable name and a searchable text mention from a geographic anchor. Neutral terrain can remain visible at the opening. A mention supplies a locatable source reference while the map marker and jump target await placement. The first registered plate releases the anchor at its volume’s opening except for the two settings below. Coordinates remain schematic.
 
-The current open-world setting makes these physical names searchable ahead of the corresponding book maps. A label available under that setting does not establish discovery, an exact location in the text, a visit or a chapter-safe local plan. Treat this release audit as open. Before tightening a label, check the original North and South plates for earlier marks and keep a name-only mention separate from the first supported position. Check search, cloud discovery, map labels, source cards and transitions before, at and after release. Carry evidence from previous volumes.
+The 14 registered map occurrences match the ten private images by content. This batch uses the existing North and South transcriptions, including the earlier Frostfangs correction. An independent inventory of every label on those images remains open. The independent Valyria registration and browser checks of map labels, search, jump targets, cloud discovery and source cards at both widths also remain open.
 
 ## Earlier plate confirmed
 
@@ -17,7 +17,7 @@ The book number follows local library order. Paragraphs count HTML paragraph ele
 | Names | Volume, chapter, file, paragraph | What this occurrence supports |
 | --- | --- | --- |
 | Valyria | 1 · 2 · 06 · ¶17 | Origin of an object. |
-| Pentos | 1 · 3 · 07 · ¶4 | Scene setting. |
+| Pentos | 1 · 3 · 07 · ¶4 | Scene setting. The same chapter supports an approximate placement. |
 | Braavos | 1 · 3 · 07 · ¶16 | Recalled former residence. |
 | Myr, Tyrosh, Qohor, Volantis, Lys | 1 · 3 · 07 · ¶17 | Recollected travel order without a measured course. |
 | The Summer Sea | 1 · 6 · 10 · ¶87 | A coastal association. |
@@ -30,11 +30,20 @@ The book number follows local library order. Paragraphs count HTML paragraph ele
 | Stepstones | 3 · 19 · 19 · ¶84 | A report. |
 | The Shivering Sea | 3 · 54 · 54 · ¶136 | Recounted sailing past Skagos. |
 
+## Earlier geographic settings
+
+| Place | Volume, chapter, file, paragraph | Geographic support |
+| --- | --- | --- |
+| Pentos | 1 · 3, Daenerys I · `game-of-thrones-07.html` · ¶10–15 | The scene situates Pentos on a bay and places the Free Cities on the eastern side of the Narrow Sea. Release the schematic city anchor when the chapter is complete. |
+| Braavos | 4 · 6, Arya I · `feast-for-crows-11.html` · ¶21–46 | The sailing approach identifies the entrance, harbor and surrounding island setting. Release the schematic anchor at this scene’s checkpoint. The chapter also supports the separately cited approach model. The printed Free Cities sheet arrives in volume 5. |
+
 ## No earlier literal match
 
-- **Beyond the Wall, volume 3** includes Hardhome and Thenn. Check especially whether an earlier term refers to a person or a valley.
+- **Beyond the Wall, volume 3** includes Hardhome and Thenn. The wider local scan included Hard Home, hard-home, Thenns and Thennish. A term for a people would need evidence tying it to the valley before using the geographic record.
 - **Valyria, volume 3** includes Mantarys, Tolos, Gulf of Grief, Naath and Sothoryos.
 - **The Free Cities, volume 5** includes Andalos and the Flatlands.
+
+The wider scan included spine members outside the registered narrative sections, plus spelling variants for Mantarys, Tolos, Sothoryos and the Flatlands and demonyms for Naath. No match in an earlier volume changed these nine release decisions. A separate geography check could assess unnamed prose descriptions, particularly the seas and succession of ports. The Rhoyne is named in volume 1, chapter 7 (`game-of-thrones-11.html` ¶29). Its current atlas entry is a drawn river course, so the name and traced course remain at the Free Cities chart. This batch adds no prose-only river records.
 
 ## Reproduction
 

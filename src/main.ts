@@ -550,7 +550,8 @@ function drawIndex(current: Snapshot) {
   const areas = current.panels.filter((panel) => !areaLabels.has(panel.id) && searchable(panel.name).includes(query));
   const names = (current.names ?? []).filter(f => searchable([f.name,...(f.aliases ?? []),nameKind[f.kind],f.region].join(' ')).includes(query));
   const print = reading?.index.filter(f => searchable(f.name).includes(query)) ?? [];
-  const total = entries.length + areas.length + names.length + print.length;
+  const heard=reading?.heard?.filter(h=>searchable(h.name).includes(query))??[];
+  const total = entries.length + areas.length + names.length + print.length + heard.length;
   const score = (entry: AtlasEntry) => {
     const name = searchable(entry.name);
     if (query && (name === query || entry.aliases.some(a=>searchable(a)===query))) return 3;
@@ -622,6 +623,17 @@ function drawIndex(current: Snapshot) {
       if (namedArea) atlas.focusPanel(namedArea.id);
       else atlas.focusEntry(entry);
       showDetails(entry);
+    });
+  }
+  if (!query && heard.length) list.append(node('li','entry-group','Mentioned without a mapped position'));
+  for (const h of heard) {
+    const book=pack.volumes.find(v=>v.id===h.volume)!;
+    const section=book.sections.find(s=>s.id===h.section)!;
+    addSearchRow(h.name,'Mentioned · Location unresolved','place',()=>{
+      if(!reading?.heard?.includes(h))return;
+      openCard('Mentioned',h.name);
+      detail.append(node('p','reference-text','The name is known. Its position is still uncertain at this reading point.'),
+        node('p','citation',book.title+' · '+section.name+' · Scene '+h.scene+' · ¶ '+h.paragraph+(h.end?'–'+h.end:'')));
     });
   }
   const exact = print.filter(f=>searchable(f.name)===query);
