@@ -61,6 +61,15 @@ export const waterSurfaceFragment = `
       water *= 1.0 + ((swell - .5) * .32 + (ripple - .5) * .17) * fine;
       water += vec3(.052,.097,.086) * smoothstep(.72,.96,ripple) * fine;
     }
+    // A broken pale stroke follows the actual waterline. Use the bed
+    // gradient to keep this close-up foam narrow as the camera turns.
+    float shorePx=waterDepth/max(.0001,cssEdge);
+    float tide=(1.-smoothstep(1.3,2.7,shorePx))*smoothstep(.15,1.1,shorePx);
+    float rim=(1.-smoothstep(.16,.45,footprint))*tide;
+    if(rim>.001) {
+      float lace=waterWash(sheetPoint*vec2(2.75,3.8));
+      water=mix(water,vec3(.62,.79,.69),rim*(.12+.42*lace));
+    }
     float opacity = smoothstep(.04, .94, coverage) * smoothstep(0., .9 * edge, waterDepth);
     gl_FragColor = vec4(water, opacity);
     #include <tonemapping_fragment>

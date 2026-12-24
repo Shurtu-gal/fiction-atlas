@@ -1,3 +1,4 @@
+import { buildVegetation,type PlantInstance } from '../../../engine/renderer/vegetation.ts';
 import { architectureSurface as surface, shadeArchitecture } from '../../../assets/architecture/micro-surfaces.ts';
 import * as planOfCapustan from '../capustan-plan.ts';
 import { signedDistance } from '../../../engine/terrain/geometry.ts';
@@ -770,7 +771,7 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
 
     // Small clusters break up the outer edge of the illustrative street grid.
     // These carry no destination, route or narrative label.
-    const planting: Batch = { vertices: [], colors: [] };
+    const planting: PlantInstance[] = [];
     const green = randomFor('harbour-gardens');
     for (const [cx,cz,size] of [[59,14,9],[80,17,7],[96,14,13],[118,32,9],[121,55,14],
       [107,76,15],[80,78,7],[56,82,5],[39,88,8],[131,88,19],[132,11,17]]) {
@@ -778,21 +779,16 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
         const x = cx + (green()-.5)*size*1.8, z = cz + (green()-.5)*size;
         const root = height(x,z);
         if (root < .22 || (x < 114 && z > 20 && z < 73) || (x < 76 && z > 67 && z < 78)) continue;
-        const r = .48 + green()*.59, tall = r * (2.18 + green() * 1.05);
-        const tint = new THREE.Color(green() < .34 ? 0x77924e : 0x3f7456).multiplyScalar(.77 + green()*.52);
-        const ring = Array.from({length:6}, (_,i):Vertex => {
-          const a = Math.PI * i/3;
-          return [x+Math.cos(a)*r,root+tall*(.19+green()*.07),z+Math.sin(a)*r];
-        });
-        const top:Vertex = [x+.14,root+tall,z+.07];
-        for (let i=0;i<6;i++) {
-          const next = ring[(i+1)%6];
-          face(planting, tint, ring[i], top, next);
-          face(planting, tint, next, [x,root-.15,z], ring[i]);
-        }
+        const h=1.65+green()*2.25;
+        if(Math.min(height(x-.39*h,z),height(x+.39*h,z),height(x,z+.39*h),height(x,z-.39*h))<.10) continue;
+        planting.push({x,y:root,z,height:h,bearing:green()*Math.PI*2,
+          form:root<.58 ? 2 : green()<.23 ? 1:0,shade:green()});
       }
     }
-    group.add(mesh(planting, 'Harbour gardens', true));
+    const grove=buildVegetation(planting,[],height);
+    grove.object.name='Harbour gardens';
+    grove.update(16,0);
+    group.add(grove.object);
   }
 
   function capustan() {
@@ -907,14 +903,16 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
       }
     }
     const green=planOfCapustan.projectCapustan([203,156]);
+    const trees:PlantInstance[]=[];
     for(let i=0;i<12;i++){
       const at=linear(green,ring(green,2.21,12)[i],.37+.6*random());
       if(!dry(at))continue;
-      const y=ground(at);
-      levelStone(ring(at,.085,5),y-.08,y+.55,shadow);
-      const base=ring(at,.39,7),tip=vertex(at,y+1.1+random()*.6);
-      base.forEach((a,j)=>face(buildings,leaves,vertex(a,y+.45),tip,vertex(base[(j+1)%7],y+.45)));
+      trees.push({x:at[0],z:at[1],y:ground(at),height:1.22+random()*.81,shade:random(),form:i%4===0?1:0,bearing:i*2.41});
     }
+    const garden=buildVegetation(trees,[],height,closePlan);
+    garden.object.name='The Green';
+    garden.update(closePlan?12:4,0);
+    group.add(garden.object);
     const randomLot=randomFor('capustan lots');
     for(let row=0;row<18;row++)for(let col=0;col<23;col++) {
       const x=41+col*1.8+(randomLot()-.5)*.27;

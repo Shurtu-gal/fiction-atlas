@@ -415,14 +415,14 @@ export function populateLandscape(terrain: RegionalTerrain, places: readonly Pan
   const excludes = (x:number,z:number,r:number) =>
     !eligible(x,z) || trailMargin(x,z)<r || dry(x,z,r)<.12 || height(x,z)>4.9;
   const bounds = { left:cut.x+20, top:cut.y+20, right:cut.z-20, bottom:cut.w-20 };
-  const trees = scatterVegetation(bounds,4919,{
+  const peripheralTrees = scatterVegetation(bounds,4919,{
     spacing:.47,
     density:(x,z)=>canopyAt(x,z)*.93,
     elevation:height, excludes,
     height:(_x,_z,roll)=>.42+roll*.50,
     form:(x,z,roll)=>height(x,z)<.31 ? 2 : roll<.55 ? 1 : 0,
   });
-  const regional = trees.filter(({x,z})=>!inGreenwater(x,z));
+  const regional = peripheralTrees.filter(({x,z})=>!inGreenwater(x,z));
   if (regional.length) {
     const forest = buildVegetation(regional,[],height,false).object;
     forest.name = 'Illustrative woodland';
@@ -432,6 +432,18 @@ export function populateLandscape(terrain: RegionalTerrain, places: readonly Pan
   const detail = landscapeDetails.get(terrain);
   if (!detail) return;
   detail.ground = bindGroundMaterial(terrain.surface.material,temperateGroundScans,chartSize,context?.redraw);
+  // Fixed cells stay in place as the terrain window moves. Smaller patches
+  // under the big crowns break the even spacing on the lakeside slopes.
+  const woodland = scatterVegetation({
+    left:Math.max(greenwater.left,bounds.left),top:Math.max(greenwater.top,bounds.top),
+    right:Math.min(greenwater.right,bounds.right),bottom:Math.min(greenwater.bottom,bounds.bottom),
+  },4919,{
+    spacing:.315,
+    density:(x,z)=>Math.min(.98,canopyAt(x,z)*(.97+.34*broadGround(x,z))),
+    elevation:height,excludes,
+    height:(x,z,roll)=>.49+.51*roll+.15*broadGround(x,z),
+    form:(x,z,roll)=>height(x,z)<.42 ? 2 : roll<.16+.41*broadGround(x,z) ? 1:0,
+  });
   const meadow = scatterVegetation({
     left:Math.max(greenwater.left,cut.x+4), top:Math.max(greenwater.top,cut.y+4),
     right:Math.min(greenwater.right,cut.z-4), bottom:Math.min(greenwater.bottom,cut.w-4),
@@ -446,7 +458,7 @@ export function populateLandscape(terrain: RegionalTerrain, places: readonly Pan
     height:(_x,_z,roll)=>.11+roll*.20,
     form:()=>0,
   });
-  const garden = buildVegetation(trees.filter(({x,z})=>inGreenwater(x,z)),meadow,height);
+  const garden = buildVegetation(woodland,meadow,height);
   garden.object.name = 'Illustrative woodland';
   detail.garden = garden;
   details.add(garden.object);
@@ -739,7 +751,7 @@ export function buildRegionalTerrain(
   const uv = geometry.getAttribute('uv');
   const detailedPositions = new Float32Array(position.count * 3);
   const pigments = new Float32Array(position.count * 4);
-  const masks = panel.id === 'darujhistan' ? new Float32Array(position.count * 4) : undefined;
+  const masks = (panel.id === 'darujhistan' || port || panel.id==='capustan') ? new Float32Array(position.count * 4) : undefined;
   const color = new THREE.Color();
 
   for (let i = 0; i < position.count; i++) {
@@ -806,7 +818,16 @@ export function buildRegionalTerrain(
       ink = Math.max(ink,THREE.MathUtils.smoothstep(crest,0,1.4));
       color.lerp(ground,.73).lerp(rock,THREE.MathUtils.smoothstep(crest,.37,5.4)*.8);
     }
-    if (masks && y > 0) {
+    if (masks && !lake && y>0){
+      const edge=THREE.MathUtils.smoothstep(edgeDistance(x,z),.6,9.8)*local;
+      const loam=broadGround(x*.23,z*.23);
+      const damp=1-THREE.MathUtils.smoothstep(y,.02,.68);
+      const dist=panel.id==='capustan'?Math.hypot((x-60)/22,(z-24)/17):Math.hypot((x-80)/50,(z-46)/31);
+      const open=THREE.MathUtils.smoothstep(dist,.68,1.22);
+      color.lerp(grassTint,edge*open*(.28+.36*loam)).lerp(pathTint,edge*(1-open)*.27);
+      masks.set([edge,0,.78*(1-open)+open*loam*.53,damp],i*4);
+    }
+    if (masks && lake && y > 0) {
       const region = Math.hypot((x-58)/91,(z-47)/54);
       const coverage = (1-THREE.MathUtils.smoothstep(region,.8,1.16))
         * THREE.MathUtils.smoothstep(edgeDistance(x,z),2,13);

@@ -496,7 +496,11 @@ export function createWorldArt(adaptiveWater = true) {
     for (let i = 0; i < dry.length; i++) dry[i] = Number(bitmap[4 * i + 3] >= 128);
     const inland = coastalDistances(dry, size, size);
     const offshore = coastalDistances(dry.map(value => 1 - value), size, size);
-    return { columns: size, rows: size, heights: Array.from(inland, (d, i) => (d - offshore[i]) * .5) };
+    // Keep subpixel bank coverage. Binary cells leave saw teeth at oblique angles.
+    const heights=Array.from(inland,(d,i)=>(d-offshore[i]-2*dry[i]+.5+bitmap[i*4+3]/255)*.5);
+    const bank=heights.map((h,i)=>Math.abs(h)>1.6 || i<=size || i>=heights.length-size || i%size<1 || i%size===size-1 ? h :
+      (h*4+heights[i-1]+heights[i+1]+heights[i-size]+heights[i+size])/8);
+    return {columns:size,rows:size,heights:bank};
   }
   // Compatibility samples for the existing shoreline verification.
   const channels = legacyRiverIds.map(id => {

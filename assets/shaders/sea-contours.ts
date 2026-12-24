@@ -13,10 +13,10 @@ export const seaContours = /* glsl */`
     // reveal progressively closer waves, then yield to the actual water.
     float detail=smoothstep(.046,.19,scale)*(1.-smoothstep(2.1,5.,scale));
     float wide=1.-smoothstep(1.05,2.65,scale);
-    float visible=smoothstep(.12,.52,pigment.b-pigment.r+.20)*detail;
+    float visible=smoothstep(.035,.185,pigment.b-pigment.r+.062)*detail;
     float ink=coastStroke(d,2.25,css)*(.60+.30*wide)
       +coastStroke(d,4.61,css)*wide*.58
       +coastStroke(d,7.35,css)*wide*.33;
-    return mix(pigment,vec3(.37,.69,.68),ink*visible*.31);
+    return mix(pigment,vec3(.37,.69,.68),ink*visible*.42);
   }
 `;
