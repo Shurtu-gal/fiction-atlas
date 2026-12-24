@@ -1,6 +1,7 @@
 import { registerShelf, shelfField } from '../../../engine/terrain/coastal-ink.ts';
 export { lakeOutline } from './lake-azur.ts';
 import { hillSpines } from '../hill-relief.ts';
+import { campaignNames } from '../campaign-names.ts';
 import { chartWater, legacyRiverIds } from '../water-world.ts';
 import { landforms, worldWaterNoise as noise } from '../water-world-controls.ts';
 
@@ -54,9 +55,39 @@ function smooth(a: number, b: number, value: number) {
 }
 
 
+export const blackdogBounds = { left: 683, top: 179, right: 720, bottom: 195.5 };
+const blackdogTowns = campaignNames.filter(name => name.kind === 'town')
+  .map(name => name.path[1])
+  .filter(([x,z]) => x > blackdogBounds.left-2 && x < blackdogBounds.right+2
+    && z > blackdogBounds.top-2 && z < blackdogBounds.bottom+2);
+
+export function woodlandStandAt(x: number, z: number) {
+  return .72 * noise(x*.68, z*.82, 217) + .28 * noise(x*1.44, z*1.65, 119);
+}
+
+// The named belt is continuous, with wooded spurs on the flanks and openings
+// within the main stand. The same density drives the paint and tree scatter.
+export function blackdogCanopyAt(x: number, z: number) {
+  const { left, top, right, bottom } = blackdogBounds;
+  if (x <= left || x >= right || z <= top || z >= bottom) return 0;
+  const core = Math.hypot((x-701)/14.1, (z-186+(x-701)*.14)/5.2);
+  const west = Math.hypot((x-692.1)/5.5, (z-188.5-(x-692.1)*.19)/2.9);
+  const east = Math.hypot((x-711.5)/5.1, (z-184.8+(x-711.5)*.27)/3.35);
+  const north = Math.hypot((x-703.1)/4.5, (z-183-(x-703.1)*.14)/3.25);
+  const radius = Math.min(core,west,east,north) + (noise(x*.42,z*.56,83)-.5)*.46;
+  if (radius >= 1.1) return 0;
+  const clearing = Math.min(Math.hypot((x-694.2)/1.39,(z-187.2)/.83),
+    Math.hypot((x-701.8)/1.53,(z-185.35)/.85), Math.hypot((x-710)/1.28,(z-185.6)/.95));
+  const town = Math.min(...blackdogTowns.map(([a,b]) => Math.hypot(x-a,z-b)));
+  const glade = smooth(.25,1.35,clearing + (noise(x*1.07,z*1.12,18)-.5)*.42);
+  const margin = Math.min(x-left,z-top,right-x,bottom-z);
+  return (1-smooth(.60,1.1,radius)) * smooth(0,.98,margin) * smooth(.85,2.3,town)
+    * (.10+.90*glade) * (.69+.30*woodlandStandAt(x,z));
+}
+
 // Shared by the colour on the chart and by the raised canopy. Boundaries
 // are illustrative within the broad forest belts on the printed plates.
-export function canopyAt(x: number, z: number) {
+export function woodlandBeltAt(x: number, z: number) {
   let radius = 2;
   if (x > 443 && x < 480 && z > 351 && z < 426) {
     radius = Math.hypot((x - 463 - (z - 388) * .11) / 18, (z - 390) / 36);
@@ -64,9 +95,6 @@ export function canopyAt(x: number, z: number) {
     radius = Math.hypot((x - 490) / 22, (z - 132 - (x - 490) * .24) / 5.9);
   } else if (x > 391 && x < 449 && z > 113 && z < 142) {
     radius = Math.hypot((x - 420) / 24, (z - 129 + (x - 420) * .22) / 7);
-  } else if (x > 680 && x < 719 && z > 176 && z < 202) {
-    radius = Math.hypot((x - 701) / 15, (z - 186 + (x - 701) * .19) / 6.3);
-    radius = Math.min(radius, Math.hypot((x-707)/3.8,(z-178.6)/2.1));
   } else if (x>666 && x<695 && z>=202 && z<218) {
     // The narrow Moranth belt runs up the western shore of Greenwater.
     const moranth=Math.hypot((x-678.4-(z-208)*.56)/5.1,(z-208)/4.8);
@@ -88,12 +116,13 @@ export function canopyAt(x: number, z: number) {
   }
   // Smaller forest belts from the northern plates. Keep candidate
   // windows outside the fade so the canopy never stops at a rectangle.
-  if (z>135 && z<181 && x>670 && x<728) {
+  if (z>135 && z<182 && x>670 && x<728) {
     if (z<148) radius=Math.min(radius,Math.hypot((x-684.3)/7.1,(z-141.5-(x-684)*.12)/2.8));
     if (z>170) {
       const reach=Math.hypot((x-699.5)/2.45,(z-177.1-(x-699)*.15)/1.22);
       const greydog=Math.hypot((x-722.4)/2.9,(z-174.05+(x-722)*.10)/1.52);
-      radius=Math.min(radius,reach,greydog);
+      const mott=Math.hypot((x-707)/3.8,(z-178.6)/2.1);
+      radius=Math.min(radius,reach,greydog,mott);
     }
   } else if (z>122 && z<136 && x>541 && x<557) {
     radius=Math.min(radius,Math.hypot((x-548.8)/5.05,(z-128.8-(x-549)*.38)/2.25));
@@ -103,6 +132,10 @@ export function canopyAt(x: number, z: number) {
   if (radius > 1.22) return 0;
   const boundary = radius + (noise(x * .29,z * .4,88) - .5) * .47;
   return (1 - smooth(.64,1.07,boundary)) * (.58 + noise(x * 1.25, z * 1.14, 29) * .39);
+}
+
+export function canopyAt(x: number, z: number) {
+  return Math.max(woodlandBeltAt(x,z), blackdogCanopyAt(x,z));
 }
 
 function drawMask(context: CanvasRenderingContext2D, paths: ReturnType<typeof chartPaths>, drawLakes = true) {
@@ -290,7 +323,9 @@ function paintedRelief(elevations: readonly number[]) {
       const cool = (wx > 722 && wz > 285 && wz < 480) || (wx > 815 && wz < 192);
       const palette = wz > 500 || (wx > 815 && wz > 475) ? icePalette : north || jacuruku
         ? palettes.warm : cool ? palettes.cold : palettes.temperate;
-      const forest = canopyAt(wx, wz);
+      const blackdog = blackdogCanopyAt(wx,wz);
+      const forest = Math.max(woodlandBeltAt(wx,wz),blackdog);
+      const stand = forest > 0 ? woodlandStandAt(wx,wz) : 0;
       const brush = noise(wx*.52,wz*.54,71)*.46+noise(wx*.147,wz*.17,49)*.54;
       const low = smooth(.65, 5.7, e+(brush-.48)*2.65);
       const high = smooth(5.7, 10.5, e);
@@ -298,7 +333,9 @@ function paintedRelief(elevations: readonly number[]) {
         const middle = palette[0][channel] * (1 - low) + palette[1][channel] * low;
         const paint = middle * (1 - high) + palette[2][channel] * high;
         const sky = (channel === 2 ? 42 : channel === 1 ? 17 : 0) * Math.max(0, 1 - light);
-        const leaves = channel === 0 ? 46 : channel === 1 ? 102 : 72;
+        const leaves = blackdog > 0
+          ? (channel === 0 ? 59+25*stand : channel === 1 ? 106+29*stand : 66+17*stand)
+          : (channel === 0 ? 46+14*stand : channel === 1 ? 96+25*stand : 64+16*stand);
         image.data[4 * i + channel] = (paint + (leaves - paint) * forest) * light + sky + (brush-.5)*20;
       }
       image.data[4 * i + 3] = 255;

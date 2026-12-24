@@ -106,6 +106,7 @@ export function bindGroundMaterial(
     rockPacked: {value:null} as TextureUniform,
     rockReady: {value:0},
     groundUnitScale:{value:unitScale},
+    groundPatternWeight: { value: 0 },
     groundScanWeight: { value: 0 },
     groundChartSize: { value: chartSize },
   };
@@ -149,6 +150,7 @@ export function bindGroundMaterial(
   return {
     update(pixels, anisotropy, enabled) {
       if (disposed) return;
+      uniforms.groundPatternWeight.value = enabled ? THREE.MathUtils.smoothstep(pixels, 4.5, 13) : 0;
       if (!enabled || pixels < 5.5) {
         failures = 0;
         release();

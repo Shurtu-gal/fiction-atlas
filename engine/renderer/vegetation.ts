@@ -143,6 +143,7 @@ function broadleaf(mesh: PlantGeometry, form: BroadleafForm, detailed: boolean) 
   const [radius, fork, tip, leanX, leanZ] = form.trunk;
   if (detailed) bark(mesh, [[0, -.10, 0], [-leanX * .28, fork * .61, 0],
     [leanX * .30, fork, leanZ * .30], [leanX, tip, leanZ]], radius, 6, grain, form.seed);
+  else bark(mesh, [[0, -.085, 0], [leanX*.43, .76, leanZ*.43]], radius, 3, grain, form.seed);
   const sides = detailed ? 7 : 5;
 
   for (const [i, [x, y, z, width, depth, thickness, bearing]] of form.crown.entries()) {
@@ -193,6 +194,7 @@ function conifer(mesh: PlantGeometry, form: ConiferForm, detailed: boolean) {
   const [radius, fork, tip, leanX, leanZ] = form.trunk;
   const stem = (y: number): Vec => [leanX * y ** 2, y, leanZ * y ** 2];
   if (detailed) bark(mesh, [stem(-.085), stem(fork), stem(.66), stem(tip)], radius, 5, grain, form.seed);
+  else bark(mesh, [stem(-.085), stem(.57)], radius, 3, grain, form.seed);
   for (const [tier, [y, width, rise, bearing]] of form.tiers.entries()) {
     const seed = form.seed + tier * 13;
     const count = detailed ? (tier < 3 ? 5 : 4) : 4;

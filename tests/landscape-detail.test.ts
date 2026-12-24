@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { Box3, MeshStandardMaterial, PerspectiveCamera, Texture, Vector2, Vector3 } from 'three';
+import { Box3, MeshStandardMaterial, PerspectiveCamera, ShaderLib, Texture, UniformsUtils,
+  Vector2, Vector3, type WebGLProgramParametersWithUniforms, type WebGLRenderer } from 'three';
 import { bindGroundMaterial, createGroundTextureCache, pathMargins } from '../engine/terrain/ground.ts';
 import { landscapeScreenScale } from '../engine/terrain/ground-view.ts';
 import { buildVegetation, scatterVegetation } from '../engine/renderer/vegetation.ts';
@@ -10,6 +11,26 @@ const scans = {
   earth:{color:'earth-color.jpg',normal:'earth-normal.jpg'},
 };
 const box = { left:0, top:0, right:8, bottom:8 };
+
+test('painted ground fades in before the fine scans and follows detail visibility', () => {
+  const material = new MeshStandardMaterial();
+  const ground = bindGroundMaterial(material, scans, new Vector2(100, 60), undefined, () => {
+    assert.fail('regional view must not load scans');
+  });
+  const shader = {
+    ...ShaderLib.standard,
+    uniforms: UniformsUtils.clone(ShaderLib.standard.uniforms),
+  } as WebGLProgramParametersWithUniforms;
+  material.onBeforeCompile(shader, {} as WebGLRenderer);
+  ground.update(0, 2, true);
+  assert.equal(shader.uniforms.groundPatternWeight.value, 0);
+  ground.update(7, 2, true);
+  assert.ok(shader.uniforms.groundPatternWeight.value > 0 && shader.uniforms.groundPatternWeight.value < 1);
+  assert.equal(shader.uniforms.groundScanWeight.value, 0);
+  ground.update(20, 2, false);
+  assert.equal(shader.uniforms.groundPatternWeight.value, 0);
+  material.dispose();
+});
 
 test('fine scans stay deferred, share across simultaneous patches and release with the last owner', async () => {
   const requests: string[] = [], disposed: string[] = [];

@@ -14,13 +14,13 @@ import * as THREE from 'three';
 import type { MapPanel as Panel, Point, ReliefGrid, Terrain } from '../../../engine/series/atlas-types.ts';
 import { buildCityArt, hasIllustratedFootprint } from './city-art.ts';
 import { apronWeight, sampleElevation } from '../../../engine/terrain/relief-grid.ts';
-import { canopyAt, lakeOutline } from './world-art.ts';
+import { blackdogBounds, blackdogCanopyAt, lakeOutline, woodlandBeltAt, woodlandStandAt } from './world-art.ts';
 import { wardHeight } from '../letheras-plan.ts';
 import { bindGroundMaterial, pathMargins } from '../../../engine/terrain/ground.ts';
 import type { GroundDetail } from '../../../engine/terrain/ground.ts';
 import { landscapeScreenScale } from '../../../engine/terrain/ground-view.ts';
 import { buildVegetation, scatterVegetation } from '../../../engine/renderer/vegetation.ts';
-import type { VegetationDetail } from '../../../engine/renderer/vegetation.ts';
+import type { GroundMask, VegetationDetail } from '../../../engine/renderer/vegetation.ts';
 import { temperateGroundScans } from '../../../assets/materials/nature/surfaces.ts';
 
 export const sceneWidth = 120;
@@ -40,6 +40,7 @@ const pathTint = new THREE.Color(0xbda279);
 const wetBank = new THREE.Color(0x6f693e);
 const upland = new THREE.Color(0x9d9275);
 const woodlandFloor = new THREE.Color(0x455d38);
+const mossyForestFloor = new THREE.Color(0x597c48);
 const grassTint = new THREE.Color(0x849453);
 const greenwater = {left:670,top:196,right:699,bottom:224};
 const greenwaterShore = campaignLakes.find(({id})=>id==='greenwater')?.distance ?? (()=>-Infinity);
@@ -332,6 +333,47 @@ type LakeContext = {
   redraw?: () => void;
 };
 
+function overlap(a: Bounds, b: Bounds) {
+  return { left:Math.max(a.left,b.left),top:Math.max(a.top,b.top),
+    right:Math.min(a.right,b.right),bottom:Math.min(a.bottom,b.bottom) };
+}
+
+function woodlandCrowns(
+  bounds: Bounds, elevation: GroundMask['elevation'], excludes: GroundMask['excludes'],
+  cover: GroundMask['density'], spacing: number, size: number,
+) {
+  return scatterVegetation(bounds,4919,{
+    spacing, elevation, excludes,
+    density(x,z) {
+      const woodland = cover(x,z);
+      return woodland > 0 ? Math.min(.98,woodland*(.92+.46*woodlandStandAt(x,z))) : 0;
+    },
+    height(x,z,roll) {
+      const stand = woodlandStandAt(x,z);
+      const edge = THREE.MathUtils.smoothstep(cover(x,z),.06,.74);
+      return size*(.48+.39*stand+.56*roll)*(.67+.36*edge);
+    },
+    form(x,z,roll) {
+      return elevation(x,z)<.42 ? 2 : roll<.11+.64*woodlandStandAt(x,z)**2 ? 1 : roll>.85 ? 2 : 0;
+    },
+  });
+}
+
+export function blackdogTrees(bounds: Bounds, elevation: GroundMask['elevation'], excludes: GroundMask['excludes']) {
+  const area = overlap(bounds,blackdogBounds);
+  const crowns = woodlandCrowns(area,elevation,excludes,blackdogCanopyAt,.285,1.19);
+  const understory = scatterVegetation(area,6127,{
+    spacing:.425, elevation, excludes,
+    density(x,z) {
+      const woodland = blackdogCanopyAt(x,z);
+      return woodland > 0 ? woodland*(.75-.36*woodlandStandAt(x,z)) : 0;
+    },
+    height:(_x,_z,roll)=>.33+.27*roll,
+    form:(_x,_z,roll)=>roll>.62 ? 2 : 0,
+  });
+  return [...crowns,...understory];
+}
+
 // Use the same registered sheet on a free approach as on a city selection.
 // The moving tile and the sheet share grid lines, so remove complete parent
 // cells from both meshes. Drawing a second surface would leave dry islands.
@@ -411,20 +453,15 @@ export function populateLandscape(terrain: RegionalTerrain, places: readonly Pan
     Math.min(height(x,z),height(x-r,z),height(x+r,z),height(x,z-r),height(x,z+r));
   const inGreenwater = (x:number,z:number) => x >= greenwater.left && x < greenwater.right
     && z >= greenwater.top && z < greenwater.bottom;
-  const eligible = (x:number,z:number) => !centers.some(([a,b]) => Math.hypot(x-a,z-b)<3.3);
-  const excludes = (x:number,z:number,r:number) =>
-    !eligible(x,z) || trailMargin(x,z)<r || dry(x,z,r)<.12 || height(x,z)>4.9;
+  const unsuitable = (x:number,z:number,r:number) =>
+    centers.some(([a,b]) => Math.hypot(x-a,z-b)<3.3+r) || trailMargin(x,z)<r || dry(x,z,r)<.12;
+  const excludes = (x:number,z:number,r:number) => unsuitable(x,z,r) || height(x,z)>4.9;
   const bounds = { left:cut.x+20, top:cut.y+20, right:cut.z-20, bottom:cut.w-20 };
-  const peripheralTrees = scatterVegetation(bounds,4919,{
-    spacing:.47,
-    density:(x,z)=>canopyAt(x,z)*.93,
-    elevation:height, excludes,
-    height:(_x,_z,roll)=>.42+roll*.50,
-    form:(x,z,roll)=>height(x,z)<.31 ? 2 : roll<.55 ? 1 : 0,
-  });
-  const regional = peripheralTrees.filter(({x,z})=>!inGreenwater(x,z));
-  if (regional.length) {
-    const forest = buildVegetation(regional,[],height,false).object;
+  const regional = woodlandCrowns(bounds,height,excludes,(x,z)=>inGreenwater(x,z) ? 0 : woodlandBeltAt(x,z),.39,1.02);
+  const blackdog = blackdogTrees(bounds,height,(x,z,r)=>unsuitable(x,z,r) || height(x,z)>6.6);
+  for (const trees of [regional,blackdog]) {
+    if (!trees.length) continue;
+    const forest = buildVegetation(trees,[],height,false).object;
     forest.name = 'Illustrative woodland';
     details.add(forest);
   }
@@ -434,16 +471,7 @@ export function populateLandscape(terrain: RegionalTerrain, places: readonly Pan
   detail.ground = bindGroundMaterial(terrain.surface.material,temperateGroundScans,chartSize,context?.redraw);
   // Fixed cells stay in place as the terrain window moves. Smaller patches
   // under the big crowns break the even spacing on the lakeside slopes.
-  const woodland = scatterVegetation({
-    left:Math.max(greenwater.left,bounds.left),top:Math.max(greenwater.top,bounds.top),
-    right:Math.min(greenwater.right,bounds.right),bottom:Math.min(greenwater.bottom,bounds.bottom),
-  },4919,{
-    spacing:.315,
-    density:(x,z)=>Math.min(.98,canopyAt(x,z)*(.97+.34*broadGround(x,z))),
-    elevation:height,excludes,
-    height:(x,z,roll)=>.49+.51*roll+.15*broadGround(x,z),
-    form:(x,z,roll)=>height(x,z)<.42 ? 2 : roll<.16+.41*broadGround(x,z) ? 1:0,
-  });
+  const woodland = woodlandCrowns(overlap(greenwater,bounds),height,excludes,woodlandBeltAt,.31,1.13);
   const meadow = scatterVegetation({
     left:Math.max(greenwater.left,cut.x+4), top:Math.max(greenwater.top,cut.y+4),
     right:Math.min(greenwater.right,cut.z-4), bottom:Math.min(greenwater.bottom,cut.w-4),
@@ -452,7 +480,8 @@ export function populateLandscape(terrain: RegionalTerrain, places: readonly Pan
     density(x,z) {
       const nearShore = greenwaterShore(x,z);
       const shoreCover = nearShore < 0 && nearShore > -2.3 ? .24 : 0;
-      return (shoreCover + .5*broadGround(x,z))*(1-canopyAt(x,z)*.71);
+      const canopy = woodlandBeltAt(x,z);
+      return (shoreCover + .5*broadGround(x,z))*(1-canopy*.71) + .25*canopy;
     },
     elevation:height, excludes,
     height:(_x,_z,roll)=>.11+roll*.20,
@@ -505,13 +534,17 @@ export function buildOpenTerrain(x: number, z: number, grid: ReliefGrid, texture
         const bank = -greenwaterShore(east,south);
         const damp = (1-THREE.MathUtils.smoothstep(bank,.07,1.08))
           * (1-THREE.MathUtils.smoothstep(y,.22,.73));
-        const woodland = canopyAt(east,south);
+        const woodland = woodlandBeltAt(east,south);
         const soil = THREE.MathUtils.smoothstep(broadGround(east,south),.30,.74);
         color.lerp(grassTint,coverage*(.19+.34*soil))
           .lerp(woodlandFloor,coverage*woodland*.65)
           .lerp(sand,coverage*damp*.28);
         masks.set([coverage,0,soil*.52+woodland*.32,damp],n*4);
       }
+    }
+    if (y > .12) {
+      const forest = blackdogCanopyAt(east,south);
+      if (forest > 0) color.lerp(mossyForestFloor,forest*(.32+.38*woodlandStandAt(east,south)));
     }
     pigments[4*n] = color.r;
     pigments[4*n+1] = color.g;
