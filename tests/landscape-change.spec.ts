@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { library } from '../malazan/library.ts';
+import { library } from '../series/malazan/library.ts';
 import { fileFor } from '../src/reading.ts';
 
 test('the last volume restores earlier terrain, labels and cards across consecutive changes',async({page})=>{

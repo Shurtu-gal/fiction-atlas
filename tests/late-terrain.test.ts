@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { library } from '../malazan/library.ts';
-import { compileStory } from '../malazan/compile-story.ts';
+import { library } from '../series/malazan/library.ts';
+import { compileStory } from '../series/malazan/compile-story.ts';
 import { buildSnapshot } from '../src/snapshots.ts';
 import { composeMap } from '../src/geographic-atlas.ts';
-import { geography } from '../malazan/geography.ts';
+import { geography } from '../series/malazan/geography.ts';
 import { isReliefGrid, isTerrainMesh, sampleElevation } from '../src/relief-grid.ts';
 
 const first={s:4,p:195,end:207,at:'great-spire',site:'The seaward stair',

@@ -14,7 +14,7 @@ async function cursorOnPin(page: Page, id: string) {
 
 async function quietAtlas(page: Page) {
   await page.goto('/');
-  await expect(page.getByRole('combobox', { name: 'Reading checkpoint' })).toHaveValue('start');
+  await expect(page.getByRole('combobox', { name:'Completed through' })).toHaveValue('start');
   await expect(pin(page, 'malaz-city')).toBeVisible();
 }
 

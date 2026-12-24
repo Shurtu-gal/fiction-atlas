@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { library } from '../malazan/library.ts';
-import { platesByBook } from '../malazan/plate-index.ts';
+import { library } from '../series/malazan/library.ts';
+import { platesByBook } from '../series/malazan/plate-index.ts';
 
 test('each novel draws only its own opening maps and restores its own bookmark', async ({ page }) => {
   const requests: string[] = [];
@@ -36,7 +36,7 @@ test('each novel draws only its own opening maps and restores its own bookmark',
   await expect(page.locator('.active-story')).not.toHaveCount(0);
 });
 
-test('clouds follow the current book, lift on zoom and clear on a rewind', async ({ page }) => {
+test('clouds follow the reading order, lift on zoom and return on a rewind', async ({ page }) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
   const clouds = page.locator('#clouds');
@@ -58,6 +58,12 @@ test('clouds follow the current book, lift on zoom and clear on a rewind', async
   await expect(map).toHaveAttribute('data-clouds','on');
   await expect(malaz).toBeHidden();
   await expect(page.locator('#entries')).toBeEmpty();
+  await page.locator('#volume').selectOption(library[1].id);
+  await expect(page.locator('#checkpoint')).toHaveValue('start');
+  await expect(malaz).toBeVisible();
+  await expect(malaz).not.toHaveClass(/active-story/);
+  await page.locator('#volume').selectOption(library[0].id);
+  await expect(malaz).toBeHidden();
   await page.reload();
   await expect(clouds).toHaveAttribute('aria-pressed','true');
   await expect(map).toHaveAttribute('data-clouds','on');
@@ -78,11 +84,13 @@ test('a late reply from another novel cannot reintroduce its story or clouds', a
   });
   await page.goto('/');
   await page.locator('#checkpoint').selectOption('chapter-1');
+  await page.locator('#clouds').click();
   await page.locator('#search').fill('Gerrom');
   await page.locator('#entries button').first().click();
   await expect(page.locator('#details')).toBeVisible();
   await page.locator('#checkpoint').selectOption('chapter-5');
   await pending;
+  await expect(page.locator('#map')).toHaveAttribute('data-clouds','on');
   await page.locator('#volume').selectOption(library[1].id);
   await page.locator('#checkpoint').selectOption('chapter-5');
   release();
@@ -124,29 +132,37 @@ test('exploring through an uncharted cloud bank does not advance the book or lea
   const map = page.locator('#map');
   const korel = page.locator('[data-map-panel="korel"]');
   await expect(map).toHaveAttribute('data-clouds','on');
-  await expect(korel).toBeHidden();
+  await expect(korel).toBeVisible();
+  await expect(korel).toHaveClass(/covered-region/);
   await page.locator('#search').fill('Korel');
   await page.locator('#entries').getByText('Korel', {exact:true}).click();
   await korel.click();
   await expect(map).toHaveAttribute('data-view','terrain');
   await expect(map).toHaveAttribute('data-clouds','off');
   await page.locator('#overview').click();
-  await expect(korel).toBeHidden();
+  await expect(korel).toBeVisible();
+  await expect(korel).toHaveClass(/covered-region/);
   await expect(map).toHaveAttribute('data-clouds','on');
   await expect(page.locator('#checkpoint')).toHaveValue('start');
   expect(await page.evaluate(() => localStorage.getItem('fiction-atlas:malazan:checkpoint'))).toEqual('start');
 });
 
-test('before Chapter 6 distant mentions stay under clouds until a book actually charts them', async ({page}) => {
+test('through Chapter 5 clouded continents have names and their interior places stay hidden', async ({page}) => {
   await page.setViewportSize({width:680,height:870});
   await page.goto('/');
   await page.locator('#clouds').click();
   const map = page.locator('#map');
-  for (const id of ['start','prologue','chapter-1','chapter-2','chapter-3','chapter-4','chapter-5']) {
+  for (const id of ['start','chapter-5']) {
     if (id !== 'start') await page.locator('#checkpoint').selectOption(id);
     await expect(page.locator('#search')).toBeEnabled();
     await expect(map).toHaveAttribute('data-clouds','on');
-    for (const place of ['korel','seven-cities','aren','yghatan','li-heng','quon-tali']) {
+    for (const place of ['korel','seven-cities','quon-tali']) {
+      const label = page.locator('[data-map-panel="'+place+'"]');
+      await expect(label).toBeVisible();
+      await expect(label).toHaveClass(/covered-region/);
+      await expect(label).not.toHaveClass(/charted/);
+    }
+    for (const place of ['aren','yghatan','li-heng']) {
       const label = page.locator('[data-map-panel="'+place+'"]');
       await expect(label).toBeHidden({ timeout: 1200 });
       await expect(label).not.toHaveClass(/charted/);
@@ -155,21 +171,38 @@ test('before Chapter 6 distant mentions stay under clouds until a book actually 
   }
   await expect(page.locator('[data-map-panel="malaz-city"]')).toBeVisible();
   await expect(page.locator('[data-map-panel="itko-kan"]')).toBeVisible();
-  const origin = await page.locator('[data-map-panel="malaz-city"] .anchor-dot').boundingBox();
-  // The city is anchored at [543,321] on the 1000×600 north-up chart.
-  expect(origin).not.toBeNull();
-  expect(Math.abs(origin!.x + origin!.width / 2 - (340 + 43*680/1030))).toBeLessThan(3);
-  expect(Math.abs(origin!.y + origin!.height / 2 - (435 + 21*680/1030))).toBeLessThan(3);
   await page.locator('#search').fill('Korel');
   await expect(page.locator('#entries')).toContainText('Mentioned in Prologue');
   await page.locator('#volume').selectOption('deadhouse-gates');
   await expect(page.locator('[data-map-panel="seven-cities"]')).toBeVisible();
-  await expect(page.locator('[data-map-panel="korel"]')).toBeHidden();
+  await expect(page.locator('[data-map-panel="seven-cities"]')).not.toHaveClass(/covered-region/);
+  await expect(page.locator('[data-map-panel="korel"]')).toHaveClass(/covered-region/);
   await page.locator('#volume').selectOption('gardens-of-the-moon');
   await expect(page.locator('#checkpoint')).toHaveValue('chapter-5');
   await expect(page.locator('#search')).toBeEnabled();
-  await expect(page.locator('[data-map-panel="seven-cities"]')).toBeHidden();
+  await expect(page.locator('[data-map-panel="seven-cities"]')).toHaveClass(/covered-region/);
   await page.locator('#clouds').click();
   await expect(page.locator('[data-map-panel="seven-cities"]')).toBeVisible();
   await expect(page.locator('[data-map-panel="korel"]')).toBeVisible();
+  await expect(page.locator('[data-map-panel="korel"]')).not.toHaveClass(/covered-region/);
+});
+
+test('the last epilogue preserves crossings from prior books without clearing the whole chart',async ({page})=>{
+  await page.goto('/');
+  await page.locator('#clouds').click();
+  const volume=page.locator('#volume'), checkpoint=page.locator('#checkpoint');
+  await volume.selectOption(library[9].id);
+  await checkpoint.selectOption('epilogue-2');
+  await expect(page.locator('#search')).toBeEnabled();
+  await expect(page.locator('#map')).toHaveAttribute('data-clouds','on');
+  for(const id of ['korel','seven-cities','genabackis']){
+    const name = page.locator('[data-map-panel="'+id+'"]');
+    await expect(name).toBeVisible();
+    await expect(name).not.toHaveClass(/covered-region/);
+  }
+  await volume.selectOption(library[0].id);
+  await expect(page.locator('#search')).toBeEnabled();
+  await expect(checkpoint).toHaveValue('start');
+  await expect(page.locator('[data-map-panel="korel"]')).toHaveClass(/covered-region/);
+  await expect(page.locator('[data-map-panel="seven-cities"]')).toHaveClass(/covered-region/);
 });

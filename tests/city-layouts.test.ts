@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { Mesh } from 'three';
-import { citySites } from '../malazan/city-sites.ts';
-import { geography } from '../malazan/geography.ts';
+import { citySites } from '../series/malazan/city-sites.ts';
+import { geography } from '../series/malazan/geography.ts';
 import { buildCityArt } from '../src/city-art.ts';
 import { sitePlan } from '../src/site-plan.ts';
 

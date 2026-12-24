@@ -1,13 +1,44 @@
+import { discoveryAreas, insideDiscovery } from '../src/map-discovery.ts';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { library } from '../malazan/library.ts';
-import { platesByBook } from '../malazan/plate-index.ts';
-import { sceneSettings } from '../malazan/scene-settings.ts';
+import { library } from '../series/malazan/library.ts';
+import { platesByBook } from '../series/malazan/plate-index.ts';
+import { sceneSettings } from '../series/malazan/scene-settings.ts';
+import { geography } from '../series/malazan/geography.ts';
 import { along } from '../src/chart-names.ts';
-import type { StoryRows } from '../malazan/compile-story.ts';
+import type { StoryRows } from '../series/malazan/compile-story.ts';
 import { isSnapshot } from '../src/checkpoint.ts';
 import { checkpointsFor, clearPlaces, fileFor, isReading, type Mention, type Reading } from '../src/reading.ts';
+
+test('a later book inherits mapped areas without importing earlier stories or revealing distant mentions', () => {
+  const read = (index: number, section: string) => JSON.parse(readFileSync('public/' + fileFor(library[index],section),'utf8'));
+  const first = read(0,'chapter-5').reading as Reading;
+  const second = read(1,'start');
+  const opening = read(0,'start').reading as Reading;
+  assert.deepEqual(first.priorDiscovery, []);
+  assert.deepEqual(opening.priorDiscovery, []);
+  assert.ok(clearPlaces(first).has('malaz-city'));
+  assert.ok(!clearPlaces(opening).has('malaz-city'));
+  assert.ok(!clearPlaces(first).has('korel') && !clearPlaces(first).has('seven-cities'));
+  assert.deepEqual([second.panels,second.entries,second.reading.scenes,second.reading.mentions],[[],[],[],[]]);
+
+  const hasPriorArea = (id:string) => {
+    const [x,z] = geography.find(p => p.id === id)!.at;
+    return (second.reading as Reading).priorDiscovery.some(([u,v]) => u === x && v === z);
+  };
+  const printed = opening.names.find(n => n.id === 'toblai-tundra')!;
+  const printedAt = along(printed.path,.5);
+  assert.ok(insideDiscovery(printedAt,discoveryAreas([],new Set(),opening.names)));
+  assert.ok(insideDiscovery(printedAt,second.reading.priorDiscovery));
+  assert.equal(discoveryAreas([],new Set(),opening.names.filter(n=>n.city)).length,0);
+  assert.ok(hasPriorArea('genabackis'), 'earlier opening maps');
+  assert.ok(hasPriorArea('malaz-city'), 'earlier confirmed scenes');
+  assert.ok(!hasPriorArea('korel'), 'mentions alone');
+  assert.ok(!hasPriorArea('seven-cities'), 'own opening maps belong to the selected book');
+  assert.deepEqual(read(1,'chapter-1').reading.priorDiscovery, second.reading.priorDiscovery);
+  assert.ok(!isReading({...second.reading,priorDiscovery:[[1,2,3,'hidden-story']]},library[1],'start'));
+});
 
 test('the duplicated western sheets show coast, corridor and inland territories as approximate regions',()=>{
   for(const i of [6,8]) {
@@ -24,11 +55,11 @@ test('the duplicated western sheets show coast, corridor and inland territories 
 });
 
 test('each exported chapter contains exactly its printed maps, released mentions and verified scene settings', () => {
-  const byBook: Record<string, Mention[]> = JSON.parse(readFileSync('malazan/research/mentions.json','utf8'));
+  const byBook: Record<string, Mention[]> = JSON.parse(readFileSync('series/malazan/research/mentions.json','utf8'));
   let seen = 0;
   for (const [index, volume] of library.entries()) {
     const completed = new Set<string>();
-    const rows:StoryRows = JSON.parse(readFileSync('malazan/story/'+String(index+1).padStart(2,'0')+'.json','utf8'));
+    const rows:StoryRows = JSON.parse(readFileSync('series/malazan/story/'+String(index+1).padStart(2,'0')+'.json','utf8'));
     const positions = checkpointsFor(volume);
     for (const { id } of positions) {
       const raw = JSON.parse(readFileSync('public/' + fileFor(volume,id),'utf8'));

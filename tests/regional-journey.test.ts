@@ -2,8 +2,11 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { fileFor } from '../src/reading.ts';
-import { library } from '../malazan/library.ts';
+import { library } from '../series/malazan/library.ts';
 import type {Snapshot} from '../src/atlas-types.ts';
+import { daruEastWall, daruScale, daruWharf } from '../src/daru-art.ts';
+import { cityNames } from '../series/malazan/labels-city.ts';
+import { geography } from '../series/malazan/geography.ts';
 import { lakeOutline } from '../src/world-art.ts';
 
 const at=(n:number,id:string):Snapshot=>JSON.parse(readFileSync('public/'+fileFor(library[n-1],id),'utf8'));
@@ -33,6 +36,12 @@ test('land and lake journeys follow the printed basin without disclosing a desti
   const via=at(1,'chapter-7').entries.find(e=>e.name===land)!.route!;
   assert.ok(via.regional && via.certainty==='approximate');
   assert.ok(via.regional.stops.length===4);
+  const [x,z]=geography.find(g=>g.id==='darujhistan')!.at;
+  const [u,v]=cityNames.find(n=>n.id==='jatems-worry-road')!.path.at(-1)!;
+  const [a,b]=via.regional.path.at(-1)!;
+  assert.ok(a>x+(daruEastWall-daruWharf[0])*daruScale,'the route stops outside the eastern wall');
+  assert.ok(Math.hypot(a-x-(u-daruWharf[0])*daruScale,b-z-(v-daruWharf[1])*daruScale)<.02,
+    'the endpoint coincides with the mapped approach');
   const boat=at(1,'epilogue').entries.find(e=>e.name==='Along Lake Azur toward Dhavran')!.route!;
   assert.ok(boat.regional && boat.regional.stops.at(-1)!.name.startsWith('Toward'));
   for(const route of [boat.regional,via.regional]) {

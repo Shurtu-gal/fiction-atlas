@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { geography } from '../malazan/geography.ts';
+import { geography } from '../series/malazan/geography.ts';
 
 test('the public chart represents the northern and southern plate relationships before any story', () => {
   const places = new Map(geography.map(place => [place.id, place]));

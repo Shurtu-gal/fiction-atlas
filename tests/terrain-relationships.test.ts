@@ -1,7 +1,8 @@
+import { daruScale } from '../src/daru-art.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Raycaster, Texture, Vector3 } from 'three';
-import { data } from '../malazan/facts.ts';
+import { data } from '../series/malazan/facts.ts';
 import type { Panel, Point } from '../src/atlas-types.ts';
 import { buildSnapshot } from '../src/snapshots.ts';
 import { buildRegionalTerrain, sceneDepth, sceneWidth } from '../src/terrain-scene.ts';
@@ -90,7 +91,7 @@ test('Chapter 5 reveals a rising wharf-to-hill sightline while the earlier city 
   assert.ok(wharf?.radius && wharf.radius > 0, 'The exact wharf position is unresolved');
   assert.deepEqual(from, wharf.at);
   assert.deepEqual(to, city.entries.find((entry) => entry.id === 'majesty-hill')?.plot?.at);
-  const elevation = sampleLocalMesh(panel, .235);
+  const elevation = sampleLocalMesh(panel, daruScale);
   const halfway: Point = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
   const shore = elevation(from);
   const tiers = elevation(halfway);

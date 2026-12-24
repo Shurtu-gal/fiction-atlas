@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { library } from '../malazan/library.ts';
+import { library } from '../series/malazan/library.ts';
 import { checkpointsFor, fileFor } from '../src/reading.ts';
 import type { Reading } from '../src/reading.ts';
 import type { Snapshot } from '../src/atlas-types.ts';

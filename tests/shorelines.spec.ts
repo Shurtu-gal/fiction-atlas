@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { geography } from '../malazan/geography.ts';
-import { hillSpines } from '../malazan/hill-relief.ts';
-import { regionalJourney } from '../malazan/journeys.ts';
+import { geography } from '../series/malazan/geography.ts';
+import { hillSpines } from '../series/malazan/hill-relief.ts';
+import { regionalJourney } from '../series/malazan/journeys.ts';
 
 test('the passage between the Malyn ports stays afloat at landscape scale',async({page})=>{
   await page.goto('/');
@@ -87,4 +87,41 @@ test('the river past Li Heng has a wet channel at the spacing used for the open 
     return samples.filter(({x,y}:{x:number;y:number})=>height(Math.round((x-left)/step),Math.round((y-top)/step)) >= 0).length;
   });
   expect(dry).toBe(0);
+});
+
+test('campaign towns stand on land and named waters stay connected at both terrain resolutions',async({page})=>{
+  await page.goto('/');
+  const results=await page.evaluate(async()=>{
+    const artPath='/src/world-art.ts', labels='/series/malazan/campaign-names.ts', waters='/series/malazan/genabackis-water.ts';
+    const art=(await import(artPath)).createWorldArt();
+    const {campaignNames}=await import(labels);
+    const {campaignChannels,rhiviTrail}=await import(waters);
+    const errors:string[]=[];
+    for(const step of [.1,1000/(art.grid.columns-1)/8]){
+      const x0=662.5,z0=112.5;
+      const elevation=art.hillside(x0,z0,step,Math.ceil(170/step)+1);
+      const bed=(x:number,z:number)=>elevation(Math.round((x-x0)/step),Math.round((z-z0)/step));
+      for(const place of campaignNames){
+        if(!['town','water'].includes(place.kind)) continue;
+        const [x,z]=place.path[1];
+        if((bed(x,z)>0)!==(place.kind==='town')) errors.push(place.name+' '+step+' '+bed(x,z).toFixed(2));
+      }
+      for (const [id,path] of Object.entries({...campaignChannels,road:rhiviTrail}) as [string,number[][]][]) {
+        for(let i=1;i<path.length;i++) {
+          const [x,z]=path[i-1], [a,b]=path[i];
+          for(let j=0;j<=12;j++) {
+            if((bed(x+(a-x)*j/12,z+(b-z)*j/12)>0)!==(id==='road')) {
+              errors.push(id+' near '+x+','+z);
+              break;
+            }
+          }
+        }
+      }
+      for(const [x,z] of [[738,187.5],[745.9,184.6],[733,195.6],[728.1,260.7]]) {
+        if(bed(x,z)<=0) errors.push('lost dry bank at '+x+','+z);
+      }
+    }
+    return errors;
+  });
+  expect(results).toEqual([]);
 });

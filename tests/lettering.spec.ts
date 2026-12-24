@@ -42,15 +42,15 @@ for (const width of [1440,680]) test('terrain names follow the map at '+width+'p
 test('a printed name with no ground position stays on its own sheet', async ({page}) => {
   await page.goto('/');
   const search = page.locator('#search');
-  await search.fill('Greenwater Lake');
-  await page.locator('#entries').getByText('Greenwater Lake',{exact:true}).click();
+  await search.fill('Morn');
+  await page.locator('#entries').getByText('Morn',{exact:true}).click();
   await expect(page.locator('#details')).toContainText('position on the 3D map is unresolved');
   await expect(page.locator('#details')).toContainText('Gardens of the Moon · Opening map 1');
   await expect(page.locator('#map')).toHaveAttribute('data-view','world');
-  await expect(page.locator('#map')).not.toContainText('Greenwater Lake');
+  await expect(page.locator('#map')).not.toContainText('Morn');
   await page.locator('#volume').selectOption('deadhouse-gates');
-  await search.fill('Greenwater Lake');
-  await expect(page.locator('#entries')).not.toContainText('Greenwater Lake');
+  await search.fill('Morn');
+  await expect(page.locator('#entries')).not.toContainText('Morn');
   await expect(page.locator('#details')).toBeEmpty();
 });
 
@@ -75,4 +75,24 @@ test('homonyms open the selected book’s reference first and aliases use its pl
   await page.locator('#entries').getByText('Cawn Sea',{exact:true}).click();
   await expect(page.locator('#map')).toHaveAttribute('data-panel','bay-of-nap');
   await expect(page.locator('#details')).toContainText('Nap Sea');
+});
+
+for (const width of [1250,680]) test('campaign basins, towns and an overland track navigate to real terrain at '+width+'px',async({page})=>{
+  await page.setViewportSize({width,height:850});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  const search=page.locator('#search');
+  for(const name of ['Lead Sea','Lead','Greenwater Lake','Pilgrim Lake','Lake Blued','Rhivi Trail']) {
+    await search.fill(name);
+    await page.locator('#entries').getByText(name,{exact:true}).first().click();
+    await expect(page.locator('#map')).toHaveAttribute('data-view','terrain');
+    await expect(page.locator('.atlas-type .chosen textPath')).toBeVisible();
+    await expect(page.locator('.atlas-type .chosen textPath')).toHaveText(name);
+    await expect(page.locator('#details')).toContainText('Gardens of the Moon · Opening map 1');
+    if(name==='Lead') await expect(page.locator('.atlas-type .chosen circle')).toBeVisible();
+    if(name==='Lake Blued') await expect(page.locator('[data-geographic="lake"]').filter({hasText:'Owndos Sea'})).not.toBeVisible();
+  }
+  await page.locator('#volume').selectOption('deadhouse-gates');
+  await expect(page.locator('#details')).toBeEmpty();
+  await expect(page.locator('.atlas-type .chosen')).toHaveCount(0);
 });

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { library } from '../malazan/library.ts';
+import { library } from '../series/malazan/library.ts';
 
 test('read the last section by scene, follow a person, return, and remove the whole trail on rewind', async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});

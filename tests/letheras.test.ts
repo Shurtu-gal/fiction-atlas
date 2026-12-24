@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Mesh } from 'three';
 import { buildCityArt } from '../src/city-art.ts';
-import { corridors, lake, local, wardHeight } from '../malazan/letheras-plan.ts';
-import { letherasNames } from '../malazan/labels-letheras.ts';
+import { corridors, lake, local, wardHeight } from '../series/malazan/letheras-plan.ts';
+import { letherasNames } from '../series/malazan/labels-letheras.ts';
 
 const mainRiver = (x: number) => 60.48 - .154 * x + .56 * Math.cos(x * .085);
 const height = (x: number, z: number) => {

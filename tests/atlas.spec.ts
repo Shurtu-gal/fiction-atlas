@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
 const map = (page: Page) => page.locator('#map');
-const picker = (page: Page) => page.getByRole('combobox', { name: 'Reading checkpoint' });
+const picker = (page: Page) => page.locator('#checkpoint');
 const overview = (page: Page) => page.getByRole('button', { name: 'Return to overview' });
 
 async function find(page: Page, name: string) {
@@ -21,6 +21,8 @@ test('starts on the illustrated world and loads only the selected checkpoint', a
   await expect(picker(page).locator('option')).toHaveCount(27);
   await expect(page.locator('#volume option')).toHaveCount(10);
   await expect(picker(page)).toHaveValue('start');
+  await expect(picker(page).locator('option:checked')).toHaveText('Not started');
+  await expect(picker(page).locator('option[value="chapter-14"]')).toHaveText('Chapter 14');
   await expect(map(page).locator('[data-map-panel="seven-cities"]')).toBeVisible();
   expect(await map(page).locator('[data-geographic="city"]').count()).toBeGreaterThanOrEqual(55);
   for (const id of ['lake-fort','lorest','falair','karakarang','gedry','drene']) {
@@ -102,11 +104,16 @@ test('keeps the city open while the story sightline and its landmarks remain cha
   await expect(map(page).locator('[data-map-marker="majesty-hill"]')).toHaveCount(0);
   await expect(map(page)).toHaveAttribute('data-relief', 'authored');
   await expect(map(page)).not.toHaveAttribute('data-sightline');
+  await expect(page.locator('#sightline')).toBeHidden();
   await picker(page).selectOption('chapter-5');
   await find(page, 'Majesty Hill');
   await expect(map(page)).toHaveAttribute('data-view', 'terrain');
   await expect(map(page)).toHaveAttribute('data-relief', 'authored');
   await expect(map(page)).toHaveAttribute('data-sightline', 'darujhistan');
+  await expect(map(page)).not.toHaveAttribute('data-sightline-active');
+  await expect(page.locator('#map-note')).not.toContainText('Looking uphill');
+  await page.locator('#sightline').click();
+  await expect(map(page)).toHaveAttribute('data-sightline-active', 'darujhistan');
   await expect(page.locator('#map-note')).toContainText('Looking uphill from Darujhistan wharf toward Majesty Hill');
   await expect(page.locator('#reading-note')).toContainText('Chapter 5 · Scene 2 · ¶ 41');
   await expect(map(page).locator('[data-map-marker="majesty-hill"]')).toBeVisible();

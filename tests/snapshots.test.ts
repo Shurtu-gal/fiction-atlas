@@ -81,7 +81,7 @@ test('a later name cannot appear in a report before it is learned', () => {
 });
 
 test('reject references that predate their source or treat a report as a confirmed sighting', () => {
-  const positions = [{ id:'start',completed:'Nothing yet' },{ id:'prologue',completed:'Prologue' },{ id:'chapter-1',completed:'Chapter 1' }];
+  const positions = [{ id:'start',completed:'Not started' },{ id:'prologue',completed:'Prologue' },{ id:'chapter-1',completed:'Chapter 1' }];
   const raw = buildSnapshot(data,'chapter-1');
   const report = raw.entries.find(e => e.id === 'traveller')!.references.find(r => r.certainty === 'reported')!;
   assert.ok(isSnapshot(raw,'chapter-1',positions));

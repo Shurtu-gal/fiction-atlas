@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import type {Snapshot} from '../src/atlas-types.ts';
 import { isSnapshot } from '../src/checkpoint.ts';
 import { checkpointsFor, fileFor } from '../src/reading.ts';
-import { library } from '../malazan/library.ts';
+import { library } from '../series/malazan/library.ts';
 
 const book=library[0], steps=checkpointsFor(book);
 function read(id:string):Snapshot {

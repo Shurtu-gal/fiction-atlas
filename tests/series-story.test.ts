@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { library } from '../malazan/library.ts';
-import { compileStory, type StoryRows } from '../malazan/compile-story.ts';
+import { library } from '../series/malazan/library.ts';
+import { compileStory, type StoryRows } from '../series/malazan/compile-story.ts';
 import { buildSnapshot } from '../src/snapshots.ts';
 import { checkpointsFor } from '../src/reading.ts';
 import { isSnapshot } from '../src/checkpoint.ts';

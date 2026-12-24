@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Mesh } from 'three';
-import { data } from '../malazan/facts.ts';
-import { physicalSheets, storyLayers } from '../malazan/physical-sheets.ts';
+import { data } from '../series/malazan/facts.ts';
+import { physicalSheets, storyLayers } from '../series/malazan/physical-sheets.ts';
 import type { Geography, MapSnapshot, Point } from '../src/atlas-types.ts';
 import { buildCityArt } from '../src/city-art.ts';
 import { composeMap } from '../src/geographic-atlas.ts';
@@ -40,7 +40,9 @@ test('the initial geography includes city fabric and no scene records', () => {
     assert.equal(city.sightline, undefined);
     assert.ok(city.terrain.some(({ tone }) => tone === 'building'), id + ' has buildings before the Prologue');
   }
-  assert.ok(panel(start, 'darujhistan').relief?.details?.length);
+  const cityRelief=panel(start,'darujhistan').relief;
+  assert.ok(cityRelief?.field.heights.length);
+  assert.equal(cityRelief.details,undefined,'do not download the retired city blocks');
 });
 
 test('neutral sheets and their geometry carry no story fields', () => {

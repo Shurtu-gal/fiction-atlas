@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Mesh, Raycaster, Vector3 } from 'three';
-import { data } from '../malazan/facts.ts';
-import { physicalSheets } from '../malazan/physical-sheets.ts';
+import { data } from '../series/malazan/facts.ts';
+import { physicalSheets } from '../series/malazan/physical-sheets.ts';
 import type { Point } from '../src/atlas-types.ts';
 import { buildCityArt } from '../src/city-art.ts';
 import { buildSnapshot } from '../src/snapshots.ts';

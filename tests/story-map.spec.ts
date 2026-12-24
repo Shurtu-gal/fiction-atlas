@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { library } from '../malazan/library.ts';
+import { library } from '../series/malazan/library.ts';
 import { fileFor } from '../src/reading.ts';
 
 async function visit(page:Page,name:string) {
