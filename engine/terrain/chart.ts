@@ -146,7 +146,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         const roughness=paperNoise(east*1.3,south*1.3)*.55+paperNoise(east*3.2,south*3.2)*.16;
         local+=roughness*THREE.MathUtils.smoothstep(local,.08,1.8);
         // Soften the occupied hillside. Leave the bed and outer edge intact.
-        if(town && siteLevel>.5 && local>.5){
+        if(town && panel?.geography?.mark!=='site' && siteLevel>.5 && local>.5){
           const radius=Math.hypot((x-center[0])/49,(z-center[1])/34);
           const grade=(1-THREE.MathUtils.smoothstep(radius,.52,1.12))*THREE.MathUtils.smoothstep(local,.5,3);
           local=THREE.MathUtils.lerp(local,siteLevel,grade*.84);

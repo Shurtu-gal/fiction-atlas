@@ -402,6 +402,13 @@ function updateCaption() {
       mapNote.textContent = panel.id === 'genabaris' ? 'West coast of Genabackis · Illustrative harbour and streets'
         : (panel.geography.note + ' Illustrative city layout.');
     }
+    if(panel.geography?.mark && !panel.approach && !panel.town){
+      const mark=panel.geography.mark;
+      const key=mark==='site'?'The map locates the site. Its layout is unknown.':
+        mark==='castle'?'Illustrative castle layout.':mark==='village'?'Illustrative village layout.':
+        mark==='town'?'Illustrative town layout.':'Illustrative city layout.';
+      mapNote.textContent=panel.geography.note+' '+key;
+    }
     if (panel.plan && (view==='terrain' || view==='inset')) {
       mapNote.textContent=panel.plan.note;
       readingNote.textContent=panel.plan.source;

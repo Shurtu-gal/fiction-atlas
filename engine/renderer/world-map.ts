@@ -1016,8 +1016,28 @@ export class WorldMap {
     const scale = Math.max(this.sceneScale / landscapeScale, this.fitScene() / 94);
     const detail = this.detailDistance();
     const site=this.activePanel?.approach?.site;
-    const cap=site ? (site.shelves?.length ? .87 : .66) : 1.02;
+    // In a small settlement the edge of the next ridge can be much
+    // closer than the default camera setback. Check the whole foreground,
+    // including its flanks, before choosing the automatic pitch.
+    const marked=this.activePanel?.geography?.mark;
+    const sketch=marked && !this.activePanel?.approach && !this.activePanel?.town;
+    const cap=site ? (site.shelves?.length ? .87 : .66) : sketch ? this.townPitch(pose) : 1.02;
     return Math.min(cap,pitchFor(pose.distance / scale)) * (1 - THREE.MathUtils.smoothstep(pose.distance, detail * .84, detail));
+  }
+
+  private townPitch(pose:Pose){
+    const dx=Math.sin(pose.yaw), dz=Math.cos(pose.yaw);
+    const distance=pose.distance;
+    let grade=0;
+    for(const t of [.22,.32,.43,.56,.7,.84]){
+      const run=distance*t;
+      for(const cross of [-.2,0,.2]){
+        const side=distance*(1-t)*cross;
+        const x=pose.x+dx*run+dz*side, z=pose.z+dz*run-dx*side;
+        grade=Math.max(grade,(this.surfaceHeight(x,z,distance)-pose.y)/run);
+      }
+    }
+    return THREE.MathUtils.clamp(Math.atan2(1,grade+.48),.39,.88);
   }
 
   private applyCamera(pose: Pose, pitch = this.pitch(pose)) {

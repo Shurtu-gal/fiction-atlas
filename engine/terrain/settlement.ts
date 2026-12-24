@@ -84,8 +84,14 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
   if(fort){
     // Vary the enclosing curtain with the available dry footprint. The
     // approach crosses a real gap between two flanking towers.
-    const half=8.8+roll()*3.2;
-    const court=[[-2.4,-8],[-half,-7],[-half-1,4],[-half*.43,10],[half*.87,8],[half,-5],[2.4,-8]];
+    const steep=height(cx,cz)>21;
+    const half=(steep?7.2:coast?11.8:13.2)+roll()*2.3;
+    const deep=(wood?10:coast?8:12)+roll()*2.1;
+    const court=steep
+      ? [[-2.4,-7],[-half,-5],[-half+1,6],[-1,deep],[half,5],[half-1,-4],[2.4,-7]]
+      : coast
+      ? [[-2.4,-8],[-half,-6],[-half+1,4],[-half*.37,deep],[half*.78,deep-2],[half,-5],[2.4,-8]]
+      : [[-2.4,-9],[-half,-9],[-half,4],[2-half,deep],[half-2,deep],[half,-9],[2.4,-9]];
     const walls:Point[]=[];
     for(let j=0;j<court.length;j++){
       const [u,v]=court[j];
@@ -96,11 +102,27 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
         for(let k=1;k<n;k++)walls.push(local(sx+(u-sx)*k/n,sz+(v-sz)*k/n));
       }
       walls.push(p);
-      if(j===1||j===3||j===4||j===5)place('tower',p,4,4,7+roll()*4,degree,true);
+      if(j===0||j===6)place('tower',p,2.6,2.6,5.3,degree,true);
+      else if(j!==2 && (!steep || j!==4))place('tower',p,4,4,(steep?7:5)+roll()*4,degree,true);
     }
     lane(walls,1.05,'wall');
-    place('keep',local(0,2.6),9,6,9+roll()*4,degree,true);
-    lane(Array.from({length:34},(_,i)=>local(Math.max(i-12,0)*.26,-2-i)),2.2);
+    const seat=steep?0:coast?-3:3;
+    const keepHeight=steep?13:wood?7.2:9;
+    const keepWidth=steep?6:coast?8:10;
+    if(!place('keep',local(seat,2.6),keepWidth,6,keepHeight+roll()*3,degree,true))
+      place('keep',local(0,2.6),7,5.5,keepHeight,degree,true);
+    if(!steep){
+      const wing=coast?6:-7;
+      place('hall',local(wing,.3),7,4.5,5.7,degree+90,true);
+    }
+    lane(Array.from({length:38},(_,i)=>local(Math.max(i-12,0)*.39,-1-i)),1.9);
+    if(!steep && !wet){
+      for(const sign of [-1,1])for(let i=0;i<5;i++){
+        const u=sign*(half+5+roll()*3);
+        const v=i*6-12+roll()*2;
+        if(roll()>(wood?.6:.3))place('house',local(u,v),4,3.3,3.6+roll(),degree+sign*82);
+      }
+    }
   }else if(mark!=='site'){
     // A shoreline frontage follows the local bank tangent. On open land,
     // vary the arc and spacing, with a second street in denser centres.
@@ -111,7 +133,33 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
     lane(road(0),urban?3.2:2);
     if(urban)lane(road(14),2.4);
     const cross=(roll()-.5)*15;
-    if(!small)lane(Array.from({length:42},(_,i)=>local(cross+i*.1,arc(cross)+i-17)),1.95);
+    if(!small){
+      const spur=roll()>.5?1:-1;
+      const sideStreet=Array.from({length:43},(_,i)=>{
+        const v=i-13;
+        return local(cross+spur*(.28*v+.004*v*v),arc(cross)+v);
+      });
+      lane(sideStreet,urban?2.25:1.55);
+      if(!coast && !urban && roll()>.45){
+        // Place offset rows along a spur. Reserve the primary road first.
+        for(const i of [25,33,40])for(const sign of [-1,1]){
+          const v=i-13;
+          place('house',local(cross+spur*(.28*v+.004*v*v)+sign*5.9,arc(cross)+v),
+            4.2,3.8,4+roll(),degree+sign*79);
+        }
+      }
+    }
+    if(urban){
+      // A larger street frontage and one open apron set the scale of
+      // a city. These are graphic conventions, never named civic buildings.
+      const side=cross<0?1:-1;
+      const u=side*14;
+      place('hall',local(u,arc(u)+7),10.2,5.3,8.3,degree+Math.atan(arc(u+.5)-arc(u-.5))*180/Math.PI+180);
+      if(mark==='capital'){
+        const out=side*-18;
+        place('hall',local(out,arc(out)+20),8.6,5,7,degree+173);
+      }
+    }
     const rows=urban?[6.6,-5.4,20.4,-12.8]:small?[-7,7]:[6,-6,14];
     for(const row of rows){
       const spacing=small?10:urban?5.7:7.8;
@@ -131,10 +179,12 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
   // Some printed anchors have no evidence of a surface settlement. Keep
   // those as natural sites. Never place a hypothetical village on a ruin.
   if(mark==='site' && !wood){
-    for(let i=0;i<18;i++){
-      const u=(roll()-.5)*42;
-      place('rock',local(u,Math.sin(.15*u+phase)*7+roll()*7),4+roll()*6,3+roll()*4,
-        1.4+roll()*4,roll()*180);
+    const rocky=height(cx,cz)>11;
+    if(rocky)for(let i=-4;i<5;i++){
+      const u=i*5.8,v=Math.sin(.15*u+phase)*7+roll()*3;
+      const h=(1-Math.abs(i)*.12)*(8+roll()*9);
+      place('rock',local(u,v),11,8+roll()*8,h,degree+roll()*28,true);
+      place('rock',local(u-1,v+5),7,6,h*.61,degree+roll()*17,true);
     }
   }
   const groves=wood?29:wet?12:exposed?4:9;
