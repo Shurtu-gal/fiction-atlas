@@ -2,6 +2,10 @@
 
 **Internal working file. Contains later geography.** [Goal 7](../../GOAL-7.md) · [Settlement designs and evidence](FIRST-PASS.md) · [Source decisions](SOURCES.md) · [Reviewed records](review.json)
 
+## Regional roads
+
+The [road review](SOURCES.md#regional-roads) records the first two plates' joined Kingsroad, the separate land approaches to the Blackwater ferry and the additional routes on the South, Valyria and Free Cities plates. The North/South road seam uses a local fit. The independent coastline and island registration below remains open.
+
 ## Follow-up at bb7014a
 
 The first North plate supplies the barrier and three tower symbols. The label for unmapped territory on the third volume’s `03-Mart_9780553897876_epub_004_r1.jpg` flags a survey edge. Removed the invented coastal stroke and shelf there. Kept known land and used a fading margin. The [Castle Black study](SITE-PLANS.md#castle-black-and-the-wall) corrects the later local form. The [comparison](../../docs/settlement-survey.md) covers return to the earlier symbol, the open yard and the continuation of the Wall past the tile. The earlier table records observations before these changes.
