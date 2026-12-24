@@ -50,7 +50,7 @@ export interface Review {
   palette:{land:string;sea:string;mountain:string;roof:string};
   plates:{id:Id;title:string;file:string;volume?:Id;repeats?:Id[];also?:Id[];waters?:Id[];reference?:boolean;after?:Id;bounds?:[number,number,number,number]}[];
   approaches?:(Pick<import('../engine/series/approach.ts').Approach,'place'|'form'|'note'|'anchor'|'focus'|'fit'|'crossing'|'site'> &
-    ({plate:Id} | Pick<Observation,'volume'|'section'|'scene'|'paragraph'|'file'|'end'>))[];
+    ({plate:Id} | (Pick<Observation,'volume'|'section'|'scene'|'paragraph'|'file'|'end'> & {lastScene?:number})))[];
   towns?:{city:Id;plate:Id;plan:import('../engine/terrain/printed-town.ts').PrintedTown}[];
   places:(Omit<Geography,'source'> & {plate:Id;learned?:Pick<Observation,'volume'|'section'|'scene'|'paragraph'|'file'|'end'>})[];
   roads?:{id:Id;name:string;plate:Id;points:Point[];rank:'lane'|'trunk'|'road';note:string}[];

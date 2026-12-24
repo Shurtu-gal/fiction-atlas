@@ -39,7 +39,8 @@ for (const series of ['inheritance', 'middle-earth', 'asoiaf']) {
         const book = review.volumes.find(entry => entry.id === approach.volume);
         const sectionIndex = book?.sections.findIndex(entry => entry.id === section) ?? -1;
         if (!location || !book || sectionIndex < 0) throw new Error(`Unknown site or release for ${place} · ${section}`);
-        const source = `${book.title} · ${book.sections[sectionIndex].name} · Scene ${approach.scene} · ¶ ${approach.paragraph}`;
+        const scenes=approach.lastScene?'Scenes '+approach.scene+'–'+approach.lastScene:'Scene '+approach.scene;
+        const source = `${book.title} · ${book.sections[sectionIndex].name} · ${scenes} · ¶ ${approach.paragraph}`;
 
         await test.step(`${location.name} · ${book.id} · ${section}`, async () => {
           if (await volume.inputValue() !== book.id) await volume.selectOption(book.id);

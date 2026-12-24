@@ -166,7 +166,10 @@ export function compileReview(review:Review) {
     const chapter=book?.sections.findIndex(s=>s.id===a.section)??-1;
     assert.ok(chapter>=0 && Number.isSafeInteger(a.scene) && a.scene>0
       && Number.isSafeInteger(a.paragraph) && a.paragraph>0,'Missing approach passage · '+place);
-    const source=book.title+' · '+book.sections[chapter].name+' · Scene '+a.scene+
+    if(a.lastScene!==undefined)assert.ok(Number.isSafeInteger(a.lastScene) && a.lastScene>a.scene &&
+      a.end && a.end>a.paragraph,'Invalid scene range · '+place);
+    const scenes=a.lastScene?'Scenes '+a.scene+'–'+a.lastScene:'Scene '+a.scene;
+    const source=book.title+' · '+book.sections[chapter].name+' · '+scenes+
       ' · ¶ '+a.paragraph+(a.end?'–'+a.end:'');
     return {order,chapter,view:{...base,source,volume:a.volume,section:a.section}};
   }).sort((a,b)=>a.order-b.order || a.chapter-b.chapter);
