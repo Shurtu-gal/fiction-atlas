@@ -1,4 +1,4 @@
-import type { Geography } from './atlas-types.ts';
+import { settlementMarks,type Geography } from './atlas-types.ts';
 
 export interface AtlasBook {
   id: string;
@@ -51,6 +51,8 @@ export function validateManifest(data: SeriesSource, assets: ReadonlySet<string>
   if (data.legacy && !data.volumes.find(v=>v.id===data.legacy?.volume)?.sections
     .some(s=>s.id===data.legacy?.unscopedSourcesThrough)) throw new Error('Invalid compatibility settings');
   for (const place of data.geography) {
+    if (place.mark!==undefined && (place.kind!=='city'||!settlementMarks.includes(place.mark)))
+      throw new Error('Invalid settlement mark '+place.id);
     if (!place.source.trim() || !place.name.trim() || !place.at.every(Number.isFinite) ||
         place.at[0]<x || place.at[0]>e || place.at[1]<y || place.at[1]>s) throw new Error('Invalid place '+place.id);
   }

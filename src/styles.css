@@ -324,6 +324,13 @@ h1 {
 .map-anchor:not(.focused).charted:not(.active-story) .anchor-dot {
   background: #fff1aa; box-shadow: 0 0 0 1.4px #efc36a, 0 0 0 2.4px #423425ad, 0 1px 6px #0e263b;
 }
+.map-anchor[data-mark="castle"] .anchor-dot { border-radius: 1px; transform: rotate(45deg); }
+.map-anchor[data-mark="city"]:not(.focused):not(.dot-only) .anchor-dot { width: 8px; height: 8px; }
+.map-anchor[data-mark="capital"]:not(.focused) .anchor-dot {
+  width: 13px; height: 13px; border: 0; border-radius: 0; box-shadow: none;
+  clip-path: polygon(50% 0,63% 33%,100% 36%,71% 59%,81% 100%,50% 77%,19% 100%,29% 59%,0 36%,37% 33%);
+}
+.map-anchor[data-mark="capital"]:not(.focused) { filter: drop-shadow(0 1px 1px #1f1e12); }
 .map-anchor:not(.focused):is([data-geographic="continent"], [data-geographic="sea"], [data-geographic="island"], [data-geographic="lake"], [data-geographic="channel"]) .anchor-dot {
   display: none;
 }

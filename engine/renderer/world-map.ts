@@ -894,6 +894,7 @@ export class WorldMap {
     button.type = 'button';
     button.className = 'map-anchor' + (anchor.certainty === 'approximate' ? ' approximate' : '');
     button.dataset.geographic = panel.geography?.kind ?? 'city';
+    if(panel.geography?.mark)button.dataset.mark=panel.geography.mark;
     if (panel.hasStory) button.classList.add('active-story');
     if (panel.charted) button.classList.add('charted');
     if (this.profile.principal.has(panel.id)) button.classList.add('principal');

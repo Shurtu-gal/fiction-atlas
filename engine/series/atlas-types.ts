@@ -141,6 +141,11 @@ export interface Snapshot {
   entries: AtlasEntry[];
 }
 
+// Only features visible on the source sheet belong here. Narrative changes
+// and chapter-specific architecture live on a released Approach instead.
+export const settlementMarks=['town','castle','village','city','capital','site'] as const;
+export type SettlementMark=typeof settlementMarks[number];
+
 export interface Geography {
   id: string;
   name: string;
@@ -150,6 +155,7 @@ export interface Geography {
   source: string;
   approximate: boolean;
   radius?: number;
+  mark?: SettlementMark;
 }
 
 // Story records always retain chapter citations. A physical sheet has a map

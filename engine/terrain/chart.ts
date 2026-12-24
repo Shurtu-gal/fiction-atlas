@@ -9,7 +9,8 @@ import { buildWoodlandSite } from './woodland-site.ts';
 import { buildChartWoods } from './chart-woods.ts';
 import { compileCover, type LandCover } from './cover.ts';
 import { registerShelf,shelfField,shorelineCoverage,withSeaContours } from './coastal-ink.ts';
-import { bindPaperDetail,buildSettlement,paintChartPaper,paintSurveyMargin,paperNoise } from './chart-art.ts';
+import { buildSettlement } from './settlement.ts';
+import { bindPaperDetail,paintChartPaper,paintSurveyMargin,paperNoise } from './chart-art.ts';
 import * as THREE from 'three';
 import { chartWidth,chartDepth,frameFor } from '../camera/frame.ts';
 import { compileWater,type WaterFeature } from './water.ts';
@@ -85,7 +86,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     return fields;
   }
   function build(panel:MapPanel|undefined,origin:Point,scale:number,grid:ReliefGrid,texture:THREE.Texture,redraw?:()=>void):RegionalTerrain {
-    const close=Boolean(panel?.approach || panel?.town);
+    const close=Boolean(panel?.approach || panel?.town || panel?.geography?.kind==='city');
     const mesh=new THREE.PlaneGeometry(w,d,close?288:180,close?216:135).rotateX(-Math.PI/2).translate(w/2,0,d/2);
     const p=mesh.getAttribute('position'), target=p.clone();
     const attributes=new Float32Array(p.count*4), uv=mesh.getAttribute('uv');
@@ -95,6 +96,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     const town=panel && recipe.roof && !recipe.builders?.[panel.id] &&
       (panel.profile==='city' || panel.geography?.kind==='city' || panel.schematicTown);
     const center=panel && recipe.framing?.[panel.id]?.anchor || (panel?.profile==='coast' ? [81,45] : [w/2,d/2]) as Point;
+    const setting=town && cover?.(origin[0]+center[0]*scale,origin[1]+center[1]*scale);
     const siteLevel=town || site ? heightAt(origin[0]+center[0]*scale,origin[1]+center[1]*scale)/scale : 0;
     const form=panel?.approach?.form;
     const printed=panel?.town;
@@ -242,13 +244,16 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       const chartDry=Math.min(east,chartWidth-east,south,chartDepth-south,-water.shoreDistance(east,south))/scale;
       return Math.min(chartDry,x,w-x,z,d-z,bank ? bank(x,z) : Infinity);
     };
+    const sampledHeight=()=>{
+      const samples={columns:mesh.parameters.widthSegments+1,rows:mesh.parameters.heightSegments+1,heights:Array.from({length:p.count},(_,i)=>target.getY(i))};
+      return (x:number,z:number)=>sampleElevation(samples,x/w,z/d);
+    };
     if(printed && recipe.roof)details.add(buildPrintedTown(printed,recipe.roof,height));
     else if(landmark)details.add(landmark);
     else if(site && relief){
       // Sample the same triangle heights the GPU sees. Thin raised paths can
       // otherwise sink behind an interpolated shoulder on a steep slope.
-      const samples={columns:mesh.parameters.widthSegments+1,rows:mesh.parameters.heightSegments+1,heights:Array.from({length:p.count},(_,i)=>target.getY(i))};
-      details.add(buildSite(site,relief.bank,(x,z)=>sampleElevation(samples,x/w,z/d)));
+      details.add(buildSite(site,relief.bank,sampledHeight()));
     }
     else if(port)details.add(buildTerracedPort(center,dry,height,form));
     else if(form==='wood'||form==='glade'||form==='loft'){
@@ -270,14 +275,14 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     }
     else if(form==='meadow'){ /* Site on the early chart, before the inhabited bank is described. */ }
     else if(panel && recipe.roof && town) {
-      details.add(buildSettlement(panel.id,center,recipe.roof,dry,height));
+      details.add(buildSettlement(panel.id,center,recipe.roof,dry,sampledHeight(),panel.geography?.mark,setting||undefined));
     }else if(cover && (!panel || panel.anchor || panel.geography)){
       const woods=buildChartWoods(origin,scale,cover,height,dry);
       if(woods.children.length)details.add(woods);
     }
     const cut=new THREE.Vector4(...origin,origin[0]+w*scale,origin[1]+d*scale);
     const patch={surface,water:drawWater(mesh,pigment,false),details,cut,pigment,height};
-    if(site && details.children[0] instanceof THREE.Group){
+    if((site || details.children[0]?.name==='Illustrated settlement') && details.children[0] instanceof THREE.Group){
       const model=details.children[0];
       undressed.set(patch,()=>dressInstances(model,redraw));
     }

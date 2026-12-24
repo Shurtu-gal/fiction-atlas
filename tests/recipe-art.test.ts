@@ -39,16 +39,14 @@ test('roof pigment enables deterministic dry-land city batches only',()=>{
   assert.ok(boxes.length>=12);
   assert.deepEqual(boxes,settlementTransforms(build(town)));
   assert.ok(boxes.every(box=>box.min.x>60), 'every transformed build lies east of the shore');
-  const ground=patch.details.getObjectByName('Tracks and ground cover');
+  const ground=patch.details.getObjectByName('Ground paths');
   assert.ok(ground instanceof THREE.Mesh);
   const positions=ground.geometry.getAttribute('position');
   assert.ok(positions.count>100, 'the coastal patch includes the track and planted ground');
   for(let i=0;i<positions.count;i++) assert.ok(positions.getX(i)>60, 'ground paint stays east of the shore');
-  let planted=0;
-  patch.details.traverse(obj=>{
-    if(obj instanceof THREE.InstancedMesh && obj.geometry instanceof THREE.IcosahedronGeometry) planted+=obj.count;
-  });
-  assert.ok(planted>0, 'the village includes planted tree groups');
+  const trees=patch.details.getObjectByName('Rooted trees');
+  assert.ok(trees && trees.children.some(obj=>obj instanceof THREE.InstancedMesh && obj.count>0),
+    'the village includes planted tree groups');
   assert.equal(settlementTransforms(build({...town,schematicTown:false})).length,0);
   const plain=chartScene(estuary,{...recipe,mountain:undefined,roof:undefined});
   const plainTown=plain.buildRegionalTerrain(town,[440,255],1,grid,texture,false);
