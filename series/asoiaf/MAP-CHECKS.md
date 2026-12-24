@@ -2,6 +2,12 @@
 
 **Internal working file. Contains later geography.** [Goal 7](../../GOAL-7.md) · [Settlement designs and evidence](FIRST-PASS.md) · [Source decisions](SOURCES.md) · [Reviewed records](review.json)
 
+## Follow-up at bb7014a
+
+The first North plate supplies the barrier and three tower symbols. The label for unmapped territory on the third volume’s `03-Mart_9780553897876_epub_004_r1.jpg` flags a survey edge. Removed the invented coastal stroke and shelf there. Kept known land and used a fading margin. The [Castle Black study](SITE-PLANS.md#castle-black-and-the-wall) corrects the later local form. The [comparison](../../docs/settlement-survey.md) covers return to the earlier symbol, the open yard and the continuation of the Wall past the tile. The earlier table records observations before these changes.
+
+Continue the southern overlap, islands, eastern evidence and change-of-control audit. The open-world setting currently permits neutral geography from other books. Searchable physical names and sheet availability are separate. Reconcile eastern names against earlier prose and map witnesses before declaring their release checked.
+
 ## Printed sheets
 
 I compared the ten distinct local map images for the fourteen opening occurrences with the saved 1280 px and 680 px `towns-after/asoiaf/*-world.png` captures. I used the 1280 px settlement contact sheet and individual close-ups for local checks, `jointfinal` opening overviews for books 1, 3, 4 and 5, `goal7/city4` and `jointfinal` for the capital, and `sites-final` for Pyke. The private [plate register](../../.review/goal7/plates.md) identifies editions, spine entries and source pixels. This is a visual audit of those captures. It gives no live access or complete terrain verification. The world captures are at book 5 Epilogue and show the assembled atlas. A print at an earlier opening maps its own geography and does not date events or establish when another print's detail becomes available.

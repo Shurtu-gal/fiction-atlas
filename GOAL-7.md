@@ -6,7 +6,7 @@ Make both shores of the Narrow Sea usable across all five numbered novels. The r
 
 **Internal design notes below include later geography.** [Settlement review and passages](series/asoiaf/FIRST-PASS.md) · [Map checklist](series/asoiaf/MAP-CHECKS.md) · [Local sources](series/asoiaf/SOURCES.md)
 
-[New site studies](series/asoiaf/SITE-PLANS.md) · [Second browser comparison](docs/settlement-comparison.md)
+[New site studies](series/asoiaf/SITE-PLANS.md) · [Second browser comparison](docs/settlement-comparison.md) · [Latest survey, evidence and open checks](docs/settlement-survey.md)
 
 ## Compare the sheets to the atlas
 

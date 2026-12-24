@@ -4,8 +4,8 @@ Build a private, source-backed reading atlas in `/Users/aspadhy/personal/fiction
 
 ## Current work
 
-1. Read the [first comparison](docs/first-pass-comparison.md) and the [additional site studies](docs/settlement-comparison.md) for the completed work and the limits of the evidence.
-2. Keep [Inheritance](GOAL-5.md), [Middle-earth](GOAL-6.md) and [Ice and Fire](GOAL-7.md) open together. All eighteen focal settings have a first illustrated approach. Continue across the remaining settlement and regional records. Review each series in parallel and integrate in small, verified changes.
+1. Start with the [settlement survey and per-series findings](docs/settlement-survey.md). Keep the [first comparison](docs/first-pass-comparison.md) and [additional site studies](docs/settlement-comparison.md) as earlier baselines.
+2. Keep [Inheritance](GOAL-5.md), [Middle-earth](GOAL-6.md) and [Ice and Fire](GOAL-7.md) open together. All 95 settlement records have been viewed at two widths. The 28 individually studied settings include all eighteen focal approaches. Check unresolved local forms, regional connections, non-city sites and the release of labels and details. Review each series in parallel and integrate in small, verified changes.
 3. Check every printed sheet against the atlas. Use local editions, author maps and passages to support each geographic relationship, first safe checkpoint and certainty. Consult wikis and artist studies as leads. Make supported settings recognizable now with inexpensive terrain, silhouettes and landmarks. Confirm these at overview, region and approach at both reading widths. Record a separate source and visual verdict for each series. All three must pass before Goal 8.
 4. Continue to [story and history](GOAL-8.md), [full geography beginning with Seven Cities](GOAL-8B.md), [performance and reader validation](GOAL-9.md) and [artwork across all worlds](GOAL-9B.md). Reserve Stormlight for the last import and realm exercise. Respect [independent spaces](docs/map-spaces.md) and [story time versus reading progress](docs/reading-and-time.md).
 

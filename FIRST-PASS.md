@@ -1,6 +1,6 @@
 # What a first atlas must show
 
-[Goal index](GOAL.md) · [Roadmap](ROADMAP.md) · [Fourteen additional approaches](docs/settlement-comparison.md) · [Source and time rules](docs/reading-and-time.md)
+[Latest settlement survey](docs/settlement-survey.md) · [Goal index](GOAL.md) · [Roadmap](ROADMAP.md) · [Fourteen additional approaches](docs/settlement-comparison.md) · [Source and time rules](docs/reading-and-time.md)
 
 A reader should be able to recognize the place by its setting, tell where the approach goes and understand what is still uncertain. Passing an import test establishes a technical baseline. Goals 5, 6 and 7 each require a separate visual and source review before Goal 8.
 
@@ -8,11 +8,11 @@ A reader should be able to recognize the place by its setting, tell where the ap
 
 | Series | Volumes | Sheet occurrences | City records | Other place records | Water / ridges / cover | Evidence and review queue |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| [Inheritance](GOAL-5.md) | 4 | 7 | 37 | 32 | 27 / 16 / 10 | [Settlements](series/inheritance/FIRST-PASS.md) · [Each sheet](series/inheritance/MAP-CHECKS.md) |
-| [Middle-earth](GOAL-6.md) | 3 | 17 | 12 | 70 | 21 / 17 / 11 | [Settlements](series/middle-earth/FIRST-PASS.md) · [Each sheet](series/middle-earth/MAP-CHECKS.md) |
+| [Inheritance](GOAL-5.md) | 4 | 7 | 38 | 31 | 27 / 16 / 10 | [Settlements](series/inheritance/FIRST-PASS.md) · [Each sheet](series/inheritance/MAP-CHECKS.md) |
+| [Middle-earth](GOAL-6.md) | 3 | 17 | 12 | 71 | 25 / 17 / 11 | [Settlements](series/middle-earth/FIRST-PASS.md) · [Each sheet](series/middle-earth/MAP-CHECKS.md) |
 | [Ice and Fire](GOAL-7.md) | 5 | 14 | 45 | 53 | 61 / 15 / 12 | [Settlements](series/asoiaf/FIRST-PASS.md) · [Each sheet](series/asoiaf/MAP-CHECKS.md) |
 
-These counts describe the working review data. They include repeated plates, alternate releases and castles classified as cities. They exclude the separate town plan and six standing roads. [The first matched comparison](docs/first-pass-comparison.md) records four approaches, the review with labels hidden and the remaining problems. The **94 city records are a floor**. Inspect other classifications for settlements, crossings, gates, ruins and landmarks. Begin with the printed sheets to find omissions that a database comparison cannot catch.
+These counts describe the working review data. They include repeated plates, alternate releases and castles classified as cities. They exclude the separate town plan and six standing roads. [The first matched comparison](docs/first-pass-comparison.md) records four approaches, the review with labels hidden and the remaining problems. The **95 settlement records are a floor**. The Eoam mark remains uncertain. Inspect other classifications for settlements, crossings, gates, ruins and landmarks. Begin with the printed sheets to find omissions that a database comparison cannot catch.
 
 ## Work across all three before polishing one
 

@@ -2,6 +2,12 @@
 
 **Internal working file. Contains later geography.** [Goal 6](../../GOAL-6.md) · [Settlement designs and evidence](FIRST-PASS.md) · [Source decisions](SOURCES.md) · [Reviewed records](review.json)
 
+## Follow-up at de49175
+
+The earlier comparison below prompted three changes on the rotated Fellowship sheets `Art_P538.jpg` and `Art_P539.jpg`. Tolfalas now has its own shore in the Bay of Belfalas. The mouths of the Anduin spread into the bay northeast of the island. Two branches divide around the dry centre of Cair Andros. These traces describe topology. The printed lines do not support exact widths, shoal positions or a count of every tributary. [Tolfalas at Tolkien Gateway](https://tolkiengateway.net/wiki/Tolfalas) supplied a secondary check. The cards use the local edition.
+
+The opening checkpoint at 1280 and 680 now has [regional captures](../../docs/settlement-survey.md) of each correction. Check the ferry, other tributaries and the eastward route over the mountains next. Remaining findings below refer to the earlier captures.
+
 ## Scope and method
 
 Visually compared 17 local EPUB map occurrences, representing seven distinct sheets. I turned the Shire plate and the three sets of general sheets clockwise. The Return opening contour sheet was already north-up. I compared the five general-map families side by side in Fellowship, Two Towers and Return order. Borders and scan resolution vary. Matching linework, symbols and labels establish the reprints. [Edition, assets and exact spine locations](../../.review/goal6/plates.md)
@@ -20,8 +26,8 @@ Fellowship's Shire plate is at Prologue ¶55. Fellowship and Two Towers place th
 | Fellowship | `west` · `Art_P535.jpg` | 4 / 2 / 2 / 0 | **Broad fit, coast simplified.** Both widths show the Gulf of Lune cutting into the western coastal relief and show the White Mountains cutting east toward the lower Anduin. The printed quadrant rules cross terrain. The atlas joins the terrain through them. | Himling is a separate offshore island on the northwest coast in the overview and detail 1. It has no separate coast in the overview renders or water records. |
 | Fellowship | `northwest` · `Art_P536.jpg` | 22 / 6 / 5 / 5 | **Broad fit, route continuity open.** The Gulf of Lune, Evendim, the Shire and Bree lie in order from the coast toward Rivendell. The Rivendell close view supports the western mountain approach. The Shire trunk road has a deliberate end at its source detail. | The plate extends the road through Last Bridge, the Bruinen approach, High Pass and Old Ford. The rendered captures and standing-road records leave that connected corridor open. Detail 2 repeats the final two crossings. |
 | Fellowship | `northeast` · `Art_P537.jpg` | 10 / 4 / 3 / 1 | **Drainage and relief fit at overview scale.** Long Lake is south of Erebor. Redwater from the Iron Hills joins the Running River before the latter reaches Rhûn. The contours of the source lake become a simplified outline in the atlas. | The Old Forest Road crosses the entire printed forest from the Old Ford. Neither overview can show that connection, and there is no standing trace. |
-| Fellowship | `southwest` · `Art_P538.jpg` | 12 / 1 / 0 / 2 | **Gap and main river fit, coastal topology open.** The route capture approaches the Isen from the foothills, crosses at the Fords and turns north toward Isengard. Andrast and Belfalas are recognizable in overview. | Tolfalas is a detached island outside the delta in details 3 and 4. The island and separate river mouths are absent in the world captures. |
-| Fellowship | `southeast` · `Art_P539.jpg` | 23 / 3 / 5 / 3 | **Major barriers fit, tributaries open.** Rauros comes before the Anduin's swing through Anórien. Mordor's northern, western and southern rim encloses the Núrnen basin. The Return reading capture supports the broad Rauros–Anduin–upland order. | The separately drawn Poros joins the lower Anduin upstream of Ethir Anduin. Its crossing to the east is shared with the Return contour map. The atlas lacks that river and crossing. |
+| Fellowship | `southwest` · `Art_P538.jpg` | 13 / 2 / 0 / 2 | **Gap and main river fit, coastal topology open.** The route capture approaches the Isen from the foothills, crosses at the Fords and turns north toward Isengard. Andrast and Belfalas are recognizable in overview. | Tolfalas is a detached island outside the delta in details 3 and 4. The island and separate river mouths are absent in the world captures. |
+| Fellowship | `southeast` · `Art_P539.jpg` | 23 / 6 / 5 / 3 | **Major barriers fit, tributaries open.** Rauros comes before the Anduin's swing through Anórien. Mordor's northern, western and southern rim encloses the Núrnen basin. The Return reading capture supports the broad Rauros–Anduin–upland order. | The separately drawn Poros joins the lower Anduin upstream of Ethir Anduin. Its crossing to the east is shared with the Return contour map. The atlas lacks that river and crossing. |
 | Two Towers | `west-2` · `Art_p453.jpg` | 0 / 0 / 0 / 0 | **Reprint verified.** Same intersecting panel rules, title, compass and scale. Its world view shows the same coarse alignment. | The open-water contours bend around the western bays before reaching the margin. Atlas coast bands are a simplified treatment, with no bathymetric interpretation. |
 | Two Towers | `northwest-2` · `Art_p454.jpg` | 0 / 0 / 0 / 0 | **Reprint verified.** Same Gulf of Lune, Old Forest and East-West Road with the High Pass at the east overlap. | The Eryn Vorn wood lies on the west-facing peninsula next to the Baranduin estuary, repeated on detail 3. The coastal bend is recognizable. Its distinct coastal wood is absent from the cover records. |
 | Two Towers | `northeast-2` · `Art_p455.jpg` | 0 / 0 / 0 / 0 | **Reprint verified.** The repeated Anduin bends bracket the Wold and Brown Lands, with a continuous trunk on the captured terrain. | Withered Heath lies between the two printed arms at the Grey Mountains' east end. The atlas has a single schematic `grey` ridge, leaving the intervening terrain unverified. |
@@ -43,7 +49,7 @@ Fellowship's Shire plate is at Prologue ¶55. Fellowship and Two Towers place th
 
 ## Feature register
 
-The [settlement register](FIRST-PASS.md) accounts for 12 city records. The groups below cover the remaining 70 place records, 49 terrain records and six standing roads. The sheet audit above checks selected relationships. A box here remains open until its whole group has been compared at the needed model scale. Split a group if some items pass and others need work. For a failed item record its ID, evidence, checkpoint, required change and retest. Reconcile new and retired IDs when the review data changes.
+The [settlement register](FIRST-PASS.md) accounts for 12 city records. The groups below cover the remaining 71 place records, 53 terrain records and six standing roads. The sheet audit above checks selected relationships. A box here remains open until its whole group has been compared at the needed model scale. Split a group if some items pass and others need work. For a failed item record its ID, evidence, checkpoint, required change and retest. Reconcile new and retired IDs when the review data changes.
 
 ### A Part of the Shire · shire
 
@@ -83,6 +89,8 @@ The [settlement register](FIRST-PASS.md) accounts for 12 city records. The group
 
 ### Rohan and the western coast · southwest
 
+- [x] **Coastal island and shore** · `tolfalas`, `tolfalas-coast`
+
 - [ ] **Places · region** · `fangorn`, `rohan`, `isengard`, `fords-of-isen`, `helms-deep`, `white-mountains`, `dunland`, `anfalas`, `belfalas`
 - [ ] **Places · channel** · `anduin-mouth`
 - [ ] **Water · river** · `isen`
@@ -95,7 +103,7 @@ The [settlement register](FIRST-PASS.md) accounts for 12 city records. The group
 - [ ] **Places · lake** · `nurnen`
 - [ ] **Story locations** · `morannon-approach`, `approach-appendix`
 - [ ] **Water · lake** · `nurnen-basin`
-- [ ] **Water · river** · `entwash`, `harnen`
+- [ ] **Water · river** · `entwash`, `harnen`, `anduin-east-branch`, `ethir-north`, `ethir-south`
 - [ ] **Relief** · `emyn`, `ephel`, `lithui`, `ash-spur`, `orodruin-cone`
 - [ ] **Cover · marsh** · `dead-marsh`, `nindalf`
 - [ ] **Cover · steppe** · `gorgoroth`

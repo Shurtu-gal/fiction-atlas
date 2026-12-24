@@ -2,7 +2,7 @@
 
 [Goal 5](../../GOAL-5.md) · [Map checklist](MAP-CHECKS.md) · [Shared review criteria](../../FIRST-PASS.md)
 
-**Internal brief. Spoilers through *Inheritance*.** See the [implemented approaches and passage notes](SITE-PLANS.md) and [visual review](../../docs/settlement-comparison.md). The wider geographic checks remain open. The [settlement inventory](review.json) contains 37 city records. The [source register](SOURCES.md) identifies the four owned EPUBs and their plates. References use the local spine file's split number and one-based HTML paragraph index, including empty paragraphs. Chapter-level release means completion of the cited chapter.
+**Internal brief. Spoilers through *Inheritance*.** See the [implemented approaches and passage notes](SITE-PLANS.md) and [visual review](../../docs/settlement-comparison.md). The wider geographic checks remain open. The [settlement inventory](review.json) contains 38 settlement records, including one uncertain symbol. The [source register](SOURCES.md) identifies the four owned EPUBs and their plates. References use the local spine file's split number and one-based HTML paragraph index, including empty paragraphs. Chapter-level release means completion of the cited chapter.
 
 ## Three viewing distances
 
@@ -26,6 +26,7 @@ Every city ID in the review appears once. The plate anchors the place names. Eac
 
 | Coverage | Settlement IDs | First-pass treatment and evidence |
 | --- | --- | --- |
+| Uncertain settlement | `eoam` | The west plate puts a dot on Beirland. Show a broad search target on the same landmass. Its layout remains unknown. |
 | Woodland capital | `ellesmera` | Canopy, glade and grown structures in the sequence above. Give the Menoa clearing and the eyrie independent reveals. |
 | Valley village | `carvahall` | Low brown roof cluster below Igualda Falls, with field patches, mixed thatch and shingles and broad porches after the opening descent. Keep the farm separate down the road. *Eragon*, “Palancar Valley,” split 6 ¶18–24, 134–146. |
 | Fortified sea port | `teirm` | Coast and estuary at regional scale. At approach use a white wall, southern gate and slate-roof heights rising toward the citadel. Fog belongs to the narrated approach. *Eragon*, “A Taste of Teirm,” split 24 ¶6–10, 42–58. |
@@ -41,6 +42,6 @@ Every city ID in the review appears once. The plate anchors the place names. Eac
 
 ## Regional gaps and open checks
 
-- **Plate details.** Recheck Eoam’s type and its relation to Beirland. The review calls it an island. The western detail places its label beside Beirland, and *Eragon* split 27 ¶110 names five southwestern islands and mentions a small town on the largest. Audit small northern shore fragments, detached eastern forest stands, the basin at Tarnag and the pond at the head of the printed Beartooth reach. Leave unlabeled features unnamed. Register the dotted Surda boundary as plate-era geography before using it for book-specific overlays. *Inheritance*, western and eastern Map detail files 00008 and 00009.
+- **Plate details.** The separate Eoam shoreline was removed after inspecting the dot on the west sheet. The western detail places its label beside Beirland, and *Eragon* split 27 ¶110 names five southwestern islands and mentions a small town on the largest. Audit small northern shore fragments, detached eastern forest stands, the basin at Tarnag and the pond at the head of the printed Beartooth reach. Leave unlabeled features unnamed. Register the dotted Surda boundary as plate-era geography before using it for book-specific overlays. *Inheritance*, western and eastern Map detail files 00008 and 00009.
 - **Nested and unplaced sites.** Tronjheim lies inside the hollow of Farthen Dûr. Its conical city and western gate are local reveals, supported by *Eldest*, “A Twin Disaster,” split 4 ¶12–24, 40–52. Keep the Helgrind lookout and flight origin relative to the peak, and the *Eragon* prologue attack unplaced. Treat Menoa’s clearing, the Riders’ lodging, Tialdarí Hall and the city-edge cliff as separate scene-relative locations. On Vroengard, distinguish the rock, nearby ruins and underground vault in reading order. Private opening observations (`.review/goal5/observations.md`) · [Source register](SOURCES.md)
 - **Ongoing visual checks.** Prioritize basic canopy, relief and shoreline corrections. Give Ellesméra, Carvahall, Teirm, Tarnag, Belatona and Urû’baen distinct silhouettes with modest geometry and restrained color. Defer detailed streets, surfaces, secondary vegetation, animated effects and lighting. At desktop and narrow reading widths, compare overview, regional and approach views with labels hidden and restored. Check shoreline and approach continuity, then compare before reveal, after reveal and rewind. Include the valley village, sea port, lakeside city and mountain settlement alongside Ellesméra’s arrival, eyrie and later clearing.

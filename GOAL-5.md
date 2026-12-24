@@ -6,7 +6,7 @@ Make all four novels readable as one Alagaësia. A reader should be able to foll
 
 **Internal design notes below include later geography.** [Settlement review and passages](series/inheritance/FIRST-PASS.md) · [Map checklist](series/inheritance/MAP-CHECKS.md) · [Local sources](series/inheritance/SOURCES.md)
 
-[New site studies](series/inheritance/SITE-PLANS.md) · [Second browser comparison](docs/settlement-comparison.md)
+[New site studies](series/inheritance/SITE-PLANS.md) · [Second browser comparison](docs/settlement-comparison.md) · [Latest survey, evidence and open checks](docs/settlement-survey.md)
 
 ## Compare the illustrated map to the atlas
 
@@ -23,7 +23,7 @@ The saved *Eragon* overview has a recognizable coast and a clear interior desert
 | Belatona | Lake-facing docks and the keep above a graded town. Contrast the neighboring low, dense city and the isolated summit. |
 | Urû’baen | The plain, enclosing wall and stone shelf when the approach is known. Gate names and later changes separately. |
 
-Check every other entry in the 37-settlement register, including minor coastal, forest, valley and mountain destinations. Preserve the seven usable map occurrences and the empty-map exception in *Eldest*. Recheck Eoam’s type before choosing its symbol. A named pin and generic houses alone leave this goal open.
+Check every other entry in the 38-settlement register, including minor coastal, forest, valley and mountain destinations. Preserve the seven usable map occurrences and the empty-map exception in *Eldest*. Recheck Eoam’s type before choosing its symbol. A named pin and generic houses alone leave this goal open.
 
 ## Visual references and limits
 

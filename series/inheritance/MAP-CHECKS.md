@@ -4,14 +4,20 @@
 
 This is a snapshot of the current records, including repeated locations. A feature box stays open until its placement and rendering pass comparison at the applicable scales. The sheet audit below records the evidence and what still needs a retest.
 
+## Follow-up at de49175
+
+Read the observations below as the initial comparison. The current register reflects the corrections. The west panel of the first book and `04-00008.jpg` corroborate the land connection at Eoam. Removed the second shoreline and used an uncertain symbol at [93.6, 494.8]. The east panel and `04-00009.jpg` put the Edda above Hedarth and Az Ragni below. Their shared junction is now east of the town. Restored the small pool along the Beartooth. The dashed national boundary follows the opening plate around Surda. Its styling separates it from a journey. These are approximate traces.
+
+The [paired survey](../../docs/settlement-survey.md) adds the first checkpoint at both widths for Eoam, Hedarth and Surda. Continue checking the small lake mouths, offshore fragments and forest pockets flagged below. The new symbol changes the count of towns by one.
+
 ## Printed sheets
 
-Counts use the primary plate field on places, water, ridges and ground cover. Zero means the records point elsewhere. I opened all seven cached EPUB maps and compared them with the saved [1280 overview](../../.review/towns-after/inheritance/1280-world.png), [680 overview](../../.review/towns-after/inheritance/680-world.png) and [37-settlement contact sheet](../../.review/towns-after/inheritance-1280.png). The [private plate inventory](../../.review/goal5/plates.md) identifies the EPUB members. The reprints corroborate the same geography. Only the *Inheritance* overview makes the panel join visible on a single sheet.
+Counts use the primary plate field on places, water, ridges and ground cover. Zero means the records point elsewhere. I opened all seven cached EPUB maps and compared them with the saved [1280 overview](../../.review/towns-after/inheritance/1280-world.png), [680 overview](../../.review/towns-after/inheritance/680-world.png) and [settlement contact sheet](../../.review/towns-after/inheritance-1280.png). The [private plate inventory](../../.review/goal5/plates.md) identifies the EPUB members. The reprints corroborate the same geography. Only the *Inheritance* overview makes the panel join visible on a single sheet.
 
 | Book | Plate ID | Sheet | Places / water / ridges / cover | Comparison and feature held out of the fit | Disposition |
 | --- | --- | --- | --- | --- | --- |
-| Eragon | `west` | Alagaësia · West | 50 / 20 / 8 / 4 | The coast runs west of the Spine and the Anora bends between Carvahall and Therinsford. Held out the southern tip of Leona Lake. The overview and Belatona descent both keep the outlet adjacent to the city. | Broad arrangement passes. Revisit Eoam, Surda and the north-coast skerries. |
-| Eragon | `east` | Alagaësia · East | 19 / 7 / 8 / 6 | Forest runs across the join and surrounds Ardwen and the Gaena. Held out the Sílthrim shore contact from the seam check. The marker and descent both put the site west of the water, with trees inland. | Broad arrangement passes. The Hedarth channels and Beartooth headwater require changes. Farthen Dûr’s enclosure remains open. |
+| Eragon | `west` | Alagaësia · West | 50 / 19 / 8 / 4 | The coast runs west of the Spine and the Anora bends between Carvahall and Therinsford. Held out the southern tip of Leona Lake. The overview and Belatona descent both keep the outlet adjacent to the city. | Broad arrangement passes. Revisit Eoam, Surda and the north-coast skerries. |
+| Eragon | `east` | Alagaësia · East | 19 / 8 / 8 / 6 | Forest runs across the join and surrounds Ardwen and the Gaena. Held out the Sílthrim shore contact from the seam check. The marker and descent both put the site west of the water, with trees inland. | Broad arrangement passes. The Hedarth channels and Beartooth headwater require changes. Farthen Dûr’s enclosure remains open. |
 | Brisingr | `print-3-west` | Alagaësia · West | 0 / 0 / 0 / 0 | The reprint agrees with the opening panel at the Teirm bay and the Toark crossing Woadark. Held out detached Sharktooth, which stays west and slightly south of Teirm. The clearer sheet also preserves the island group west of Aroughs. | Reprint agrees. The Eoam and Surda gaps recur. |
 | Brisingr | `print-3-east` | Alagaësia · East | 0 / 0 / 0 / 0 | The eastern forest lobes, Ardwen–Gaena–Eldor connection and Beor uplands repeat. Held out the interior clearing west of Ardwen. It reads on the reprint, while the atlas shows continuous canopy there. | Reprint agrees. Keep the clearing and river topology open. |
 | Inheritance | `print-4-both` | Alagaësia | 0 / 0 / 0 / 0 | The vertical split near mid-width crosses continuous forest in the north and the western Beor slopes in the south. The atlas retains both continuities. Held out the north tip of Eldor and the western end of the Beor band. Both land in the expected part of the joined frame at overview scale. | Seam passes at overview scale. Local shapes and the printed border remain open. |
@@ -31,15 +37,15 @@ The opening pair uses a `767 × 497` joined frame with `x = 384` at the east-pan
 
 ## Features to inspect on the atlas
 
-The [settlement register](FIRST-PASS.md) accounts for 37 city records. The groups below cover the remaining 32 place records and all 53 terrain records. Each item uses its original ID within its layer. Split a group if some items pass and others need work. For a failed item record its ID, evidence, checkpoint, required change and retest. Reconcile new and retired IDs every time the review data changes.
+The [settlement register](FIRST-PASS.md) accounts for 38 city records. The groups below cover the remaining 31 place records and all 53 terrain records. Each item uses its original ID within its layer. Split a group if some items pass and others need work. For a failed item record its ID, evidence, checkpoint, required change and retest. Reconcile new and retired IDs every time the review data changes.
 
 ### Alagaësia · West · west
 
 - [ ] **Places · region** · `the-spine`, `utgard`, `marna`, `helgrind`, `surda`
 - [ ] **Story locations** · `hunting-glen`, `anora-ravine`, `igualda-falls`, `palancar-valley`, `garrows-farm`, `eldest-garrows-farm`, `belatona-varden-camp`
 - [ ] **Places · lake** · `isenstar`, `flam`, `leona-lake`, `tudosten`, `woadark`
-- [ ] **Places · island** · `vroengard`, `sharktooth`, `beirland`, `eoam`, `nia`, `parlim`, `uden`, `illium`
-- [ ] **Water · coast** · `western-coast`, `vroengard-coast`, `sharktooth-coast`, `beirland-coast`, `eoam-coast`, `nia-coast`, `illium-coast`, `uden-coast`, `parlim-coast`
+- [ ] **Places · island** · `vroengard`, `sharktooth`, `beirland`, `nia`, `parlim`, `uden`, `illium`
+- [ ] **Water · coast** · `western-coast`, `vroengard-coast`, `sharktooth-coast`, `beirland-coast`, `nia-coast`, `illium-coast`, `uden-coast`, `parlim-coast`
 - [ ] **Water · river** · `anora-river`, `ninor-river`, `ramr-river`, `west-fork-river`, `toark-river`, `jiet-river`
 - [ ] **Water · lake** · `isenstar-shore`, `leona-shore`, `flam-shore`, `tudosten-shore`, `woadark-shore`
 - [ ] **Relief** · `spine-crest`, `utgard-relief`, `southern-spine`, `northern-rim`, `helgrind`, `southeast-rim`, `north-spur`, `western-flank`
@@ -50,7 +56,7 @@ The [settlement register](FIRST-PASS.md) accounts for 37 city records. The group
 
 - [ ] **Places · region** · `du-weldenvarden`, `hadarac`, `beor-mountains`, `farthen-dur`
 - [ ] **Places · lake** · `ardwen`, `rona`, `eldor`
-- [ ] **Water · lake** · `ardwen-shore`, `rona-shore`, `eldor-shore`
+- [ ] **Water · lake** · `ardwen-shore`, `rona-shore`, `eldor-shore`, `beartooth-pool`
 - [ ] **Water · river** · `gaena-river`, `az-ragni-river`, `edda-river`, `beartooth-river`
 - [ ] **Relief** · `beor-west`, `beor-south`, `beor-north`, `beor-inner`, `beor-east`, `beor-far`, `desert-hills`, `farthen-shoulders`
 - [ ] **Cover · forest** · `forest-north`, `forest-south-of-ardwen-large`, `forest-south-of-ardwen-small`, `forest-northeast-pocket-west`, `forest-northeast-pocket-east` · [forest controls](FOREST-CHECK.md)
