@@ -16,7 +16,7 @@ The opening *Eragon* plates and the higher-resolution *Brisingr* reprints agree 
 
 At Ceris the large roof in the prior approach read as a fourth hut. The higher roofed platform and a clearer approach from the river side make the watch oak’s trunk visible alongside the three separate huts. The approach follows the same chapter gate. Check the new framing with labels on and off at both widths. [Ceris’s passage and approach](SITE-PLANS.md#ceris)
 
-The northern shoreline fragments require better separation from the printed lettering and adjacent coastline before tracing. The small marks east of Tüdosten are still ambiguous between trees and relief. Keep Tarnag’s prose-based local basin while the regional tributary and Farthen Dûr rim undergo a separate registration pass.
+Three detached northern skerries and two stands east of Tüdosten now follow the opening plate and its reprints. The crowded northern headland and Tarnag’s partly obscured regional channel remain open. [Regional network and map controls](NETWORK-CHECK.md)
 
 ## Printed sheets
 

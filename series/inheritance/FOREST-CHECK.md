@@ -4,11 +4,11 @@ The saved [world view](../../.review/joint2/1280-inheritance-world.png) gets the
 
 ## Registered cover
 
-The [review data](review.json) now includes the revised northern forest and seven detached stands. Hold two patches east of Tüdosten for the later review of overlapping relief and tree symbols.
+The [review data](review.json) includes the revised northern forest and nine detached stands. A [later plate comparison](NETWORK-CHECK.md#opening-map-corrections) confirms the two wooded patches east of Tüdosten.
 
 - **West of Osilon.** Follow the arch around Ceunon and extend the wooded tongue west across the lower northern-rim foothills, then back east immediately north of Isenstar. Ceunon and Isenstar remain outside the forest polygon. Osilon remains within the main stand.
 - **Kirtan to the Gaena.** Keep the forest joined across the panel seam, make the southerly bite and return around Kirtan more legible, and include two separate copses south of the Ardwen–Gaena edge. Preserve the large open pocket northeast of Ardwen and add the two small printed tree clusters inside it. Ília Fëon remains in the main southern lobe. Ceris is on the wooded edge at the Eldor outlet and Hedarth remains outside.
-- **Other prints of trees.** Add the single stand northeast of Marna, the stand immediately south of Melian and the stand immediately north of Aroughs, west of Dauth. The marks east of Tüdosten suggest a mixture of wooded slopes and bare relief. The prose establishes woodland in the Spine around the hunting glen, but the western plate depicts mountain silhouettes without a defensible continuous forest boundary along the range. Keep that treatment local.
+- **Other prints of trees.** Add the single stand northeast of Marna, the stand immediately south of Melian and the stand immediately north of Aroughs, west of Dauth. The two stands east of Tüdosten follow the printed tree symbols over the existing ridge. The prose establishes woodland around the hunting glen. The western plate provides mountain silhouettes there, so the woodland treatment remains local.
 
 The eastern opening plate and the *Brisingr* reprint show a short row of wooded peaks west of Kirtan and an isolated peak west of Nädindel. The review gives the first a low, short ridge and keeps the second separate around `[757, 35]`. Their heights are illustrative. The same sheets corroborate the clearing centered near `[755, 98]` from the *Inheritance* detail. Its widest pale footprint spans about 35 chart units. The internal ring keeps the surrounding canopy connected and leaves small ambiguous ink marks within the pale area unmapped.
 
