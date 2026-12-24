@@ -717,7 +717,9 @@ export class WorldMap {
     this.light.target.position.set(center[0], 1, center[1]);
     this.light.target.updateMatrixWorld();
     const coast = panel.schematicTown || panel.profile==='headland' ? this.cityCoast(this.origin, sceneScale) : undefined;
-    const roads = this.snapshot?.names?.filter(f=>f.city === panel.id && f.kind === 'road').map(f=>f.path);
+    // Only the selected snapshot may supply approaches to a town.
+    const roads = this.snapshot?.names?.filter(f=>this.profile.cityFrame
+      ? Boolean(f.roadRank) : f.city === panel.id && f.kind === 'road').map(f=>f.path);
     const surface = this.profile.buildRegionalTerrain(panel, this.origin, sceneScale, this.atlasGrid, this.worldTexture, inset, coast, roads,
       () => this.queue());
     this.regional = surface;

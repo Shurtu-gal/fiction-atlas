@@ -92,7 +92,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     gradients.set(grid,fields);
     return fields;
   }
-  function build(panel:MapPanel|undefined,origin:Point,scale:number,grid:ReliefGrid,texture:THREE.Texture,redraw?:()=>void):RegionalTerrain {
+  function build(panel:MapPanel|undefined,origin:Point,scale:number,grid:ReliefGrid,texture:THREE.Texture,redraw?:()=>void,roads?:readonly (readonly Point[])[]):RegionalTerrain {
     const close=Boolean(panel?.approach || panel?.town || panel?.geography?.kind==='city');
     const mesh=new THREE.PlaneGeometry(w,d,close?288:180,close?216:135).rotateX(-Math.PI/2).translate(w/2,0,d/2);
     const p=mesh.getAttribute('position'), target=p.clone();
@@ -284,7 +284,8 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     }
     else if(form==='meadow'){ /* Site on the early chart, before the inhabited bank is described. */ }
     else if(panel && recipe.roof && town) {
-      details.add(buildSettlement(panel.id,center,recipe.roof,dry,sampledHeight(),panel.geography?.mark,setting||undefined));
+      const streets=roads?.map(path=>path.map(([x,z]):Point=>[(x-origin[0])/scale,(z-origin[1])/scale]));
+      details.add(buildSettlement(panel.id,center,recipe.roof,dry,sampledHeight(),panel.geography?.mark,setting||undefined,streets));
     }else if(cover && (!panel || panel.anchor || panel.geography)){
       const woods=buildChartWoods(origin,scale,cover,height,dry);
       if(woods.children.length)details.add(woods);
@@ -403,7 +404,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       const grid={columns:321,rows:193,heights:Array.from({length:321*193},(_,i)=>heightAt((i%321)*chartWidth/320,Math.floor(i/321)*chartDepth/192))};
       return {canvas,grid,water,cityCoast:()=>undefined,hillside:(left,top,step)=>(i,j)=>heightAt(left+i*step,top+j*step)};
     },
-    buildRegionalTerrain:(panel,origin,scale,grid,texture,_inset,_coast,_roads,redraw)=>build(panel,origin,scale,grid,texture,redraw),
+    buildRegionalTerrain:(panel,origin,scale,grid,texture,_inset,_coast,roads,redraw)=>build(panel,origin,scale,grid,texture,redraw,roads),
     buildOpenTerrain:(x,z,grid,texture)=>build(undefined,[x-w/2,z-d/2],1,grid,texture),
     populateLandscape(terrain,_places,{grid}){
       const {x:left,y:top,z:right,w:bottom}=terrain.cut;

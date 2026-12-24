@@ -3,16 +3,17 @@ import type { Elevation } from '../series/scene.ts';
 import type { SitePlan } from '../series/site-plan.ts';
 import type { CoverField } from './cover.ts';
 import { buildSite } from './built-site.ts';
+import { streetTraces } from './frontage.ts';
 import { waterLineDistance } from './water.ts';
 
 type Setting=ReturnType<CoverField>;
 type Piece=SitePlan['pieces'][number][0];
 const tau=Math.PI*2;
 
-// The printed symbol and physical terrain are the entire input. No lookup by
+// Use only the printed mark, terrain and released approaches. No lookup by
 // story, book or city name. A revealed plan takes precedence over this sketch.
 export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevation,height:Elevation,
-    mark:SettlementMark='town',cover?:Setting){
+    mark:SettlementMark='town',cover?:Setting,roads:readonly (readonly Point[])[]=[]){
   let seed=17;
   for(const char of id)seed=Math.imul(seed,31)+char.charCodeAt(0)|0;
   const roll=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
@@ -41,7 +42,17 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
     }
     if(score>best){best=score;angle=a}
   }
-  if(!coast)angle=bearing;
+  if(!coast){
+    // Favour a level frontage along a hillside. On a level plain the
+    // bearing is still deterministic, without forcing a common grid.
+    let cost=Infinity;
+    for(let j=0;j<24;j++){
+      const a=bearing+Math.PI*j/24,dx=Math.sin(a),dz=-Math.cos(a);
+      let grade=0;
+      for(const r of [-21,-10,10,21])grade+=Math.abs(height(cx+dx*r,cz+dz*r)-height(cx,cz));
+      if(grade<cost){cost=grade;angle=a}
+    }
+  }
   const nx=Math.cos(angle),nz=Math.sin(angle);
   const off=Math.max(0,(fort?15:10)-dry(cx,cz));
   const phase=roll()*tau;
@@ -81,6 +92,11 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
     lots.push({x,z,r});
     return true;
   };
+  // Keep every published bend and junction. End each stroke at the bank
+  // unless a crossing has its own, separately supported local plan.
+  const frontage=mark!=='site' && mark!=='tower' && !fort;
+  if(frontage)for(const road of streetTraces(roads))lane(road,urban?2.55:1.85);
+  const streets=plan.paths.filter(([,line])=>waterLineDistance(line,cx,cz)<17 && line.length>=6);
   if(mark==='tower'){
     // The printed symbol warrants a landmark. Its defensive plan is unknown.
     place('tower',local(0,0),6,6,9,degree,true);
@@ -124,6 +140,30 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
         const u=sign*(half+5+roll()*3);
         const v=i*6-12+roll()*2;
         if(roll()>(wood?.6:.3))place('house',local(u,v),4,3.3,3.6+roll(),degree+sign*82);
+      }
+    }
+  }else if(streets.length){
+    // Face doors towards a smoothed tangent. A second road through the
+    // same crossing already reserves its width before any lots are laid.
+    for(const [,line] of streets){
+      for(const side of [-1,1]){
+        const spacing=urban?6.1:small?8.8:7.4;
+        for(let i=2+Math.floor(roll()*4);i<line.length-1;i+=Math.ceil(spacing+roll()*1.5)){
+          const [x,z]=line[i];
+          if(Math.hypot(x-cx,z-cz)>(urban?41:small?29:34))continue;
+          const a=line[Math.max(0,i-3)],b=line[Math.min(i+3,line.length-1)];
+          const t=Math.atan2(b[1]-a[1],b[0]-a[0]),dx=-Math.sin(t),dz=Math.cos(t);
+          const offset=(small?5.1:5.6)+roll()*1.8;
+          const pt:Point=[x+side*offset*dx,z+side*offset*dz];
+          const turn=t*180/Math.PI+(side===1?180:0);
+          const hall=Math.hypot(x-cx,z-cz)<12 && roll()<.36;
+          const w=hall?6.1:3.6+roll()*1.15,d=3.3+roll()*.8;
+          const h=hall?5.7:3.4+roll()*(urban?3.4:1.4);
+          if(!place(hall?'hall':urban&&roll()<.5?'rowhouse':'house',pt,w,d,h,turn))continue;
+          const door=offset-d*.5;
+          lane([[x+side*dx*.85,z+side*dz*.85],[x+side*dx*door,z+side*dz*door]],.64);
+          if(urban)place('house',[x+side*dx*(offset+8),z+side*dz*(offset+8)],w*.85,d,h*.84,turn+roll()*9);
+        }
       }
     }
   }else if(mark!=='site'){
@@ -188,6 +228,25 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
       const h=(1-Math.abs(i)*.12)*(8+roll()*9);
       place('rock',local(u,v),11,8+roll()*8,h,degree+roll()*28,true);
       place('rock',local(u-1,v+5),7,6,h*.61,degree+roll()*17,true);
+    }
+  }
+  // Anonymous productive plots are illustrative. Keep the broad footprint
+  // off walls, paths, steep banks, open water, woodland and arid ground.
+  if(frontage && !wet && !wood && !exposed && cover?.kind!=='tundra'){
+    let count=0;
+    const limit=urban?3:small?7:6;
+    for(let j=0;j<54 && count<limit;j++){
+      const u=(roll()-.5)*76,v=(j%2?1:-1)*(12+roll()*19);
+      const [x,z]=local(u,v);
+      const w=6+roll()*6,d=5+roll()*4,r=Math.hypot(w,d)*.56;
+      const levels=[height(x+r,z),height(x-r,z),height(x,z+r),height(x,z-r)];
+      if(Math.max(...levels)-Math.min(...levels)>1.7)continue;
+      const orchard=count%4===0;
+      if(!place(orchard?'orchard':'field',[x,z],w,d,1,degree))continue;
+      plan.pieces.at(-1)![7]=orchard?'#788446':['#ab9c4e','#b8a656','#869347'][count%3];
+      const verge=[local(u-w*.49,v-d*.5),local(u-w*.49,v+d*.5),local(u+w*.49,v+d*.5)];
+      plan.paths.push(['hedge',verge,.53,.76,'#596a30']);
+      count++;
     }
   }
   const groves=wood?29:wet?12:exposed?4:9;
