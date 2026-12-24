@@ -1,5 +1,7 @@
 # Middle-earth · first geographic atlas
 
+**Historical baseline.** [Goal 6](../GOAL-6.md) is reopened for the [expanded visual and source review](../FIRST-PASS.md). The results below describe the earlier build.
+
 [Source register and registration](../series/middle-earth/SOURCES.md) · [Reviewed data](../series/middle-earth/review.json) · [Local atlas](http://127.0.0.1:4173/?world=middle-earth)
 
 The three local volumes have 74 positions including their starts. Their 17 printed map occurrences cover a Shire detail, the West at two scales in each volume and one local Gondor sheet. The atlas connects 80 neutral places, two releases of one inferred scene vicinity, 20 water shapes, 17 ridge controls and 11 ground-cover areas. The 12 settlement sites use illustrative architecture. The source review found no separate realm sheet in these editions.

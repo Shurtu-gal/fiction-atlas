@@ -1,5 +1,7 @@
 # Goal 8B · Geographic completeness across every atlas
 
+Carry the [first-pass findings](FIRST-PASS.md) forward by feature and sheet. Compare against the source afresh to find missing marks and misclassified features. Keep the earlier evidence for comparison. The three new atlases need their defining geography and recognizable places before Goal 8.
+
 After the story pass and before performance and final artwork, make every supported region usable for orientation. Start with Seven Cities. Repeat the same test for every sheet, including Genabackis, the other Malazan continents, cities and local insets, and the other three series. Keep Stormlight unseen until the final transfer exercise. [Goal 3](docs/goal3-verification.md) is the first inventory. A registered name, a whole-region destination or a review of a few screenshots cannot establish that a map is complete.
 
 [The starting audit](series/malazan/research/plate-geometry-baseline.md) records all 20 opening checkpoints. Three plates have an initial direct comparison. Seven Cities has 31 settlement marks with no individual map target, the Karas detail has four such watercourses, and Western Lether has ten such coastal or water features. Run `node scripts/audit-plate-geometry.ts` against a fresh build and compare the results with this baseline. A zero in the flag column does not certify the terrain.

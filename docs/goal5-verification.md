@@ -1,5 +1,7 @@
 # Inheritance Cycle · first geographic atlas
 
+**Historical baseline.** [Goal 5](../GOAL-5.md) is reopened for the [expanded visual and source review](../FIRST-PASS.md). The results below describe the earlier build.
+
 [Source register](../series/inheritance/SOURCES.md) · [Reviewed data](../series/inheritance/review.json) · [Local atlas](http://127.0.0.1:4173/?world=inheritance)
 
 The four numbered editions give 267 narrative sections, two separate recaps and four starts. The importer verifies each source member and paragraph boundary. A reading position does not imply full story coverage. There are 62 physical places, seven chapter-specific records including a repeat farm location, 27 water shapes, 16 ridge controls, three ground-cover areas and 19 selected observations. The 37 settlement locations have illustrative layouts. No independent street plan was found.
