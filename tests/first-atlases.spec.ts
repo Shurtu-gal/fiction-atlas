@@ -4,6 +4,13 @@ import type {Review} from '../importer/model.ts';
 
 type Check = [volume:string,place:string,section:string,event:string];
 const samples:Record<string,Check[]>={
+  asoiaf:[
+    ['a-game-of-thrones','Winterfell','prologue','Ranging beyond the Wall'],
+    ['a-clash-of-kings','King’s Landing','chapter-4','Stark administration at Winterfell'],
+    ['a-storm-of-swords','Dragonstone','prologue','Castle Black to the Fist'],
+    ['a-feast-for-crows','Pyke','chapter-15','Eastwatch into the Bay'],
+    ['a-dance-with-dragons','Meereen','chapter-3','Jon looks across Castle Black'],
+  ],
   'middle-earth':[
     ['fellowship','Hobbiton','chapter-3','From Hobbiton into the Green Hills'],
     ['two-towers','Isengard','book-3-chapter-8','Théoden’s ride'],
