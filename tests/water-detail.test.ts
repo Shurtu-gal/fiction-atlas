@@ -133,6 +133,38 @@ test('a lake intersecting the near clipping plane draws a full outline on first 
   assert.equal(fill.geometry.getAttribute('position').count, 4);
 });
 
+test('imported basin ink underlays the close water and respects intervening terrain in both town modes', async () => {
+  const { Mesh, OrthographicCamera, ShaderMaterial, Vector4 } = await import('three');
+  const { WaterInk } = await import('../engine/renderer/water-ink.ts');
+  const { compileWater } = await import('../engine/terrain/water.ts');
+  const network = compileWater([{
+    id: 'lake', kind: 'lake', importance: 'landmark', source: 'fixture', release: 'permanent', precision: 'registered',
+    geometry: { type: 'polygon', rings: [[[-8, -8], [8, -8], [8, 8], [-8, 8]]] },
+  }]);
+  const camera = new OrthographicCamera(-15, 15, 15, -15, 1, 100);
+  camera.position.set(0, 20, 0);
+  camera.up.set(0, 0, -1);
+  camera.lookAt(0, 0, 0);
+  camera.updateMatrixWorld();
+  const cut = new Vector4(-5, -5, 5, 5);
+  const ink = new WaterInk(network, () => .2, () => 1);
+  const fill = ink.object.children.find(item => item instanceof Mesh);
+  assert.ok(fill instanceof Mesh && fill.material instanceof ShaderMaterial);
+  assert.equal(fill.material.defines.BASIN_UNDERLAY, '');
+  assert.match(fill.material.fragmentShader, /#ifdef BASIN_UNDERLAY\s+float alpha = 1\.0;/);
+  assert.ok(fill.renderOrder < 1, 'the regional water surface draws over the fill');
+  assert.equal(fill.material.depthWrite, false);
+  for (const localBank of [false, true]) {
+    ink.update(camera, 300, 300, cut, 1, 1, localBank, () => 0);
+    assert.ok(fill.visible);
+    assert.equal(fill.material.depthTest, true, 'roofs and raised ground can hide the fill');
+    assert.equal(fill.material.uniforms.basinSurfaceBlend.value, 1);
+  }
+  ink.update(camera, 300, 300, cut, 0);
+  assert.equal(fill.material.depthTest, false);
+  assert.equal(fill.material.uniforms.basinSurfaceBlend.value, 0);
+});
+
 test('water teardown releases cached outlines that the scene no longer owns', async () => {
   const { Mesh, OrthographicCamera, Vector4 } = await import('three');
   const { WaterInk } = await import('../engine/renderer/water-ink.ts');

@@ -104,6 +104,7 @@ export class WaterInk {
   private readonly symbolMaterial: THREE.ShaderMaterial;
   private readonly cut = { value: new THREE.Vector4() };
   private readonly blend = { value: 0 };
+  private readonly basinSurfaceBlend = { value: 0 };
   private readonly density = { value: 1 };
   private readonly vector = new THREE.Vector3();
   private readonly groundHeight: GroundHeight;
@@ -126,7 +127,9 @@ export class WaterInk {
     this.depths.minFilter = this.depths.magFilter = THREE.LinearFilter;
     this.depths.needsUpdate = true;
     const uniforms = { lakeField: { value:this.depths }, waterPixelRatio:this.density, waterCut: this.cut, reliefBlend: this.blend, waterColour: { value: new THREE.Color(waterColor) } };
-    this.inkMaterial = new THREE.ShaderMaterial({ uniforms, vertexShader: waterInkVertex, fragmentShader: waterInkFragment,
+    this.inkMaterial = new THREE.ShaderMaterial({ uniforms: { ...uniforms, basinSurfaceBlend: this.basinSurfaceBlend },
+      vertexShader: waterInkVertex, fragmentShader: waterInkFragment,
+      defines: this.projectedInk ? { BASIN_UNDERLAY: '' } : {},
       side: THREE.DoubleSide, transparent: true, depthWrite: false, depthTest:false, forceSinglePass:true });
     this.symbolMaterial = new THREE.ShaderMaterial({ uniforms: { ...uniforms, waterPixelRatio: this.density },
       vertexShader: waterSymbolVertex, fragmentShader: waterSymbolFragment, transparent: true, depthTest:false, depthWrite: false });
@@ -171,7 +174,10 @@ export class WaterInk {
         const [x, z] = feature.anchor ?? [(feature.bounds.left + feature.bounds.right) / 2, (feature.bounds.top + feature.bounds.bottom) / 2];
         const symbol = new THREE.Points(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, this.height(x, z), z)]),
           this.symbolMaterial);
-        mesh.renderOrder = symbol.renderOrder = 2;
+        // Imported terrain draws the bed above an uninterrupted lake fill.
+        // A pair of fading layers would expose the green ground between them.
+        mesh.renderOrder = this.projectedInk ? 0 : 2;
+        symbol.renderOrder = 2;
         mesh.visible = symbol.visible = false;
         this.basins.push({ feature, ring, mesh, symbol, levels });
         this.object.add(mesh, symbol);
@@ -221,18 +227,21 @@ export class WaterInk {
     // On a tilted local shore, a chart-wide translucent lake can otherwise
     // paint over a tower, even when its whole shore lies behind the tower.
     const occluded=localBank && blend>.92;
-    this.inkMaterial.depthTest=this.symbolMaterial.depthTest=occluded;
+    const closeRegional=Boolean(regionalHeight) && blend>.92;
+    this.inkMaterial.depthTest=occluded || closeRegional;
+    this.symbolMaterial.depthTest=occluded;
     // Once the regional surface is up, a distant channel can pass behind
     // either an authored rampart or an ordinary settlement's rooftops.
-    const channelOccluded=occluded || Boolean(regionalHeight) && blend>.92;
+    const channelOccluded=occluded || closeRegional;
     this.strokes.material.depthTest=this.banks.material.depthTest=channelOccluded;
     this.cut.value.copy(cut);
     this.blend.value = blend;
+    this.basinSurfaceBlend.value = this.projectedInk ? THREE.MathUtils.smoothstep(blend,.55,.92) : 0;
     this.density.value = pixelRatio;
     const viewport = { width, height };
     let nearClipped = false;
-    const project = ([x, z]: WaterPoint): WaterPoint | undefined => {
-      const p = this.vector.set(x, this.height(x, z), z).applyMatrix4(camera.matrixWorldInverse);
+    const projectAtHeight = ([x, z]: WaterPoint, elevation: number): WaterPoint | undefined => {
+      const p = this.vector.set(x, elevation, z).applyMatrix4(camera.matrixWorldInverse);
       const behindCamera = p.z >= 0;
       p.applyMatrix4(camera.projectionMatrix);
       if (behindCamera || p.z < -1) {
@@ -241,12 +250,13 @@ export class WaterInk {
       }
       return p.z > 1 ? undefined : [(p.x + 1) * width / 2, (1 - p.y) * height / 2];
     };
+    const project = (point: WaterPoint) => projectAtHeight(point, this.height(...point));
 
     for (const basin of this.basins) {
       nearClipped = false;
       const projected: (WaterPoint | undefined)[] = [];
       const sample = measureWater(basin.ring, point => {
-        const position = project(point);
+        const position = projectAtHeight(point, this.height(...point) * (1 - this.basinSurfaceBlend.value));
         projected.push(position);
         return position;
       }, viewport, { closed: true });

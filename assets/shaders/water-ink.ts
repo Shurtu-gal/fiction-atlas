@@ -11,10 +11,13 @@ export const waterInkVertex = `
   attribute vec3 lakeUV;
   varying vec3 lakeSample;
   varying vec2 chartPoint;
+  uniform float basinSurfaceBlend;
   void main() {
     chartPoint = position.xz;
     lakeSample = lakeUV;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vec3 waterPoint = position;
+    waterPoint.y = mix(position.y, 0.0, basinSurfaceBlend);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(waterPoint, 1.0);
   }
 `;
 
@@ -28,8 +31,12 @@ export const waterInkFragment = cutTest + `
     return 1. - smoothstep(.12*px, .98*px, abs(d-target));
   }
   void main() {
+    #ifdef BASIN_UNDERLAY
+    float alpha = 1.0;
+    #else
     float alpha = coverage(chartPoint);
     if (alpha <= .001) discard;
+    #endif
     float d = (texture2D(lakeField,lakeSample.xy).r*255.-16.)/470.;
     float pixel = max(.0005,waterPixelRatio*length(vec2(length(dFdx(chartPoint)),length(dFdy(chartPoint))))*.7071/lakeSample.z);
     float span = 1./pixel;
