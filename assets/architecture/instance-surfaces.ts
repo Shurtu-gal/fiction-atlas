@@ -1,20 +1,31 @@
 import * as THREE from 'three';
-import {facadeMaterial,opaqueShadow} from './facades.ts';
+import {facadeMaterial,opaqueShadow,type Surface} from './facades.ts';
 import {surfaceRepeat} from '../../engine/materials/catalog.ts';
+
+const finishes=new Map<string,[Surface,string]>([
+  ['gable',['Tile','shared:material/clay-tile']],
+  ['block',['Limestone','shared:material/limestone']],
+  ['round',['Limestone','shared:material/limestone']],
+  ['plaster',['Plaster','shared:material/plaster']],
+  ['joinery',['Carpentry','shared:material/timber']],
+]);
 
 // Batch by silhouette. Reconstruct the face dimensions from each instance
 // so the same stone course fits a round tower and a short section of wall.
 export function dressInstances(object:THREE.Group,redraw?:()=>void){
   for(const mesh of object.children){
-    if(mesh instanceof THREE.Group && mesh.name==='Chapter approach')dressInstances(mesh,redraw);
+    if(mesh instanceof THREE.Group && (mesh.name==='Chapter approach'||mesh.name==='Dwelling finishes')){
+      dressInstances(mesh,redraw);
+    }
     if(!(mesh instanceof THREE.InstancedMesh))continue;
+    const finish=finishes.get(mesh.name);
+    if(!finish)continue;
+    const [surface,id]=finish;
     const roof=mesh.name==='gable';
-    if(!roof && mesh.name!=='block' && mesh.name!=='round')continue;
-    const id=roof?'shared:material/clay-tile':'shared:material/limestone';
-    const material=facadeMaterial(roof?'Tile':'Limestone',redraw,{surfaceId:id});
-    material.vertexColors=false;
+    const material=facadeMaterial(surface,redraw,{surfaceId:id});
+    material.vertexColors=roof;
     const prepare=material.onBeforeCompile;
-    material.customProgramCacheKey=()=>roof?'instanced-roofs-v1':'instanced-masonry-v1';
+    material.customProgramCacheKey=()=>'instanced-'+id;
     material.onBeforeCompile=(shader,renderer)=>{
       prepare.call(material,shader,renderer);
       shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>',`
@@ -30,6 +41,12 @@ export function dressInstances(object:THREE.Group,redraw?:()=>void){
         #endif
         #ifdef USE_NORMALMAP
           vNormalMapUv=faceUV;
+        #endif
+        #ifdef USE_ROUGHNESSMAP
+          vRoughnessMapUv=faceUV;
+        #endif
+        #ifdef USE_AOMAP
+          vAoMapUv=faceUV;
         #endif
       `);
     };

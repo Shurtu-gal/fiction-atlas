@@ -15,8 +15,24 @@ const {lerp}=THREE.MathUtils;
 
 function gable(){
   const face=new THREE.Shape();
-  face.moveTo(-.5,-.5);face.lineTo(.5,-.5);face.lineTo(0,.5);face.closePath();
-  return new THREE.ExtrudeGeometry(face,{depth:1,bevelEnabled:false}).center().rotateY(Math.PI/2);
+  face.moveTo(-.5,-.5);face.lineTo(0,.5);face.lineTo(.5,-.5);
+  face.lineTo(.435,-.5);face.lineTo(0,.37);face.lineTo(-.435,-.5);face.closePath();
+  const geometry=new THREE.ExtrudeGeometry(face,{depth:1,bevelEnabled:false}).translate(0,0,-.5).rotateY(Math.PI/2);
+  const normals=geometry.getAttribute('normal');
+  const colors=new Float32Array(normals.count*3);
+  for(let i=0;i<normals.count;i++){
+    const tint=normals.getY(i)>.2?1:Math.abs(normals.getX(i))>.9?.66:.52;
+    colors.fill(tint,i*3,i*3+3);
+  }
+  geometry.setAttribute('color',new THREE.BufferAttribute(colors,3));
+  return geometry;
+}
+
+function plaster(){
+  const face=new THREE.Shape();
+  face.moveTo(-.5,-.5);face.lineTo(.5,-.5);face.lineTo(.5,.5);
+  face.lineTo(0,.91);face.lineTo(-.5,.5);face.closePath();
+  return new THREE.ExtrudeGeometry(face,{depth:1,bevelEnabled:false}).translate(0,0,-.5).rotateY(Math.PI/2);
 }
 
 // Keep roofs, timber, stone and foliage in a handful of shared draw calls.
@@ -25,6 +41,7 @@ const shapes={
   block:()=>new THREE.BoxGeometry(),round:()=>new THREE.CylinderGeometry(.5,.5,1,12),
   peak:()=>new THREE.ConeGeometry(.5,1,10),gable,
   crown:()=>new THREE.IcosahedronGeometry(.53,0),
+  plaster,joinery:()=>new THREE.BoxGeometry(),
 
   light:()=>new THREE.SphereGeometry(.5,8,6),
   dome:()=>new THREE.SphereGeometry(.5,14,8),
@@ -203,11 +220,86 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
       }
       return;
     }
+    if(!fixed){
+      const pitched=kind!=='rowhouse';
+      const publicRoom=kind==='hall'||kind==='inn';
+      const eaves=h*(pitched?.684:.92),side=w*.473,front=d*.445;
+      const beam=Math.min(.14+h*.012,w*.056,d*.071);
+      const timber=shade(c.wood,.92),lintel=shade(c.wood,1.42);
+      const wall=new THREE.Color(stone).lerp(new THREE.Color(c.light),pitched?.32:.16);
+      const join=(u:number,v:number,y:number,sx:number,sy:number,sz:number,ink:Dye=timber,spin=0)=>
+        part('joinery',u,v,y,sx,sy,sz,ink,spin);
+
+      part(pitched?'plaster':'block',0,0,eaves*.5,2*side,eaves,2*front,wall);
+      const footing=Math.min(.78,h*.17);
+      box(0,0,footing*.23,2*side+beam,footing,2*front+beam,shade(stone,.76));
+      box(0,0,footing*.74,2*side+beam*.58,beam*.66,2*front+beam*.58,shade(stone,.94));
+      join(0,0,eaves-beam*.54,2*side+beam,beam,2*front+beam);
+      for(const s of [-1,1])for(const t of [-1,1]){
+        join(s*side,t*front,(eaves+footing)*.5,beam,eaves-footing,beam);
+      }
+
+      const doorH=Math.min(eaves*.72,2.4),doorW=Math.min(w*(publicRoom?.29:.25),1.75);
+      join(0,front+beam*.15,doorH*.48,doorW+beam,doorH+beam,beam,lintel);
+      join(0,front+beam*.54,doorH*.48,doorW,doorH,beam,shade(c.wood,.41));
+      box(0,front+.019*d,.04*h,doorW+1.2*beam,Math.min(.16,h*.14),.098*d,shade(stone,.89));
+
+      const window=(u:number,v:number,y:number,width:number,tall:number,spin=0)=>{
+        join(u,v,y,width+beam*.74,tall+beam*.83,beam,lintel,spin);
+        join(u+Math.sin(spin)*beam*.37,v+Math.cos(spin)*beam*.37,y,
+          width,tall,beam,shadow,spin);
+      };
+      const width=Math.min(w*.182,.94),tall=Math.min(eaves*.25,.92);
+      const low=Math.min(eaves*.685,Math.max(footing+tall*.85,1.56));
+      const stories=Math.min(3,Math.max(1,Math.floor(eaves/2.35)));
+      for(let floor=0;floor<stories;floor++){
+        const y=lerp(low,eaves-tall*.82,floor/Math.max(1,stories-1));
+        for(const s of [-1,1]){
+          for(const u of publicRoom?[-.34,-.17,.17,.34]:[-.283,.283]){
+            window(u*w,s*(front+beam*.13),y,width,tall,s===1?0:Math.PI);
+          }
+          for(const v of publicRoom?[-.223,.223]:[0]){
+            window(s*(side+beam*.13),v*d,y,Math.min(d*.235,width),tall,s*Math.PI*.5);
+          }
+        }
+      }
+
+      if(pitched){
+        const rise=h*.38;
+        part('gable',0,0,h-rise*.5,w*1.13,rise,d*1.08,roof);
+        join(0,0,h,w*1.13,Math.min(.145,h*.045),Math.min(.22,d*.12),shade(roof,1.29));
+        for(const s of [-1,1]){
+          // The kingpost and tie beam read across the end even in roof shadow.
+          join(s*side,0,eaves+h*.09,beam,h*.19,beam);
+          window(s*(side+beam*.12),-.19*d,eaves+h*.052,
+            Math.min(.52,d*.11),h*.091,s*Math.PI*.5);
+        }
+        const porchEdge=d*(publicRoom?.68:.573),reach=porchEdge-front;
+        const porchW=Math.max(doorW+2.4*beam,w*(publicRoom?.43:.38));
+        const canopy=doorH+beam,run=reach*.9,climb=reach*.46;
+        part('joinery',0,front+.43*reach,canopy+climb*.5,Math.hypot(run,climb),
+          beam,porchW,roof,Math.PI*.5,Math.atan2(climb,run));
+        for(const s of [-1,1]){
+          join(s*porchW*.39,front+reach*.72,canopy*.48,beam,canopy*.96,beam);
+        }
+        const chimneyX=w*(Math.cos(x+z*.6)>0?.27:-.27);
+        const chimneyW=Math.min(.59,w*.14),chimneyD=Math.min(.53,d*.17);
+        box(chimneyX,-d*.21,h*.865,chimneyW,h*.31,chimneyD,shade(stone,.78));
+        box(chimneyX,-d*.21,h*1.018,chimneyW*1.2,Math.min(.16,h*.08),chimneyD*1.2,stone);
+      }else{
+        box(0,0,eaves+beam*.57,2*side,eaves*.024,2*front,shade(roof,.74));
+        for(const s of [-1,1]){
+          join(0,s*front,eaves+beam,2*side,beam,beam);
+          join(s*side,0,eaves+beam,beam,beam,2*front);
+        }
+      }
+      return;
+    }
     const cap=kind==='dome'?.59:kind==='tower'?.86:kind==='spire'?.73:
-      kind==='keep'?.93:kind==='rowhouse'?.92:kind==='inn'?.73:.65;
+      kind==='keep'?.93:.65;
     const eaves=h*cap;
     part(shape,0,0,eaves/2,w,eaves,d,stone);
-    part(shape,0,0,eaves-.09,w*1.055,.21,d*1.055,fixed?shade(stone,1.17):c.wood);
+    part(shape,0,0,eaves-.09,w*1.055,.21,d*1.055,shade(stone,1.17));
     const door=Math.min(eaves*.83,2.4);
     box(0,d*.5,.5*door,Math.min(w*.23,1.24),door,.13,shadow);
     if(circular){
@@ -230,31 +322,16 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
       }
       return;
     }
-    if(kind==='keep'||kind==='rowhouse'){
-      const battlement=kind==='keep';
-      const top=battlement?stone:c.wood;
-      box(0,0,eaves,w,.13,d,shade(battlement?stone:roof,.74));
-      for(const s of [-1,1]){
-        box(0,s*d*.47,eaves+.2,w,.17,.14,top);
-        box(s*w*.47,0,eaves+.2,.14,.17,d,top);
-        const n=Math.min(14,Math.ceil(w/1.5));
-        for(let i=0;i<=n;i++){
-          const u=i/n-.5;
-          box(w*u*.94,s*d*.47,eaves+.2,battlement?.7:.11,battlement?.68:.45,battlement?.46:.11,top);
-          box(s*w*.47,d*u*.94,eaves+.2,battlement?.46:.11,battlement?.68:.45,battlement?.7:.11,top);
-        }
+    box(0,0,eaves,w,.13,d,shade(stone,.74));
+    for(const s of [-1,1]){
+      box(0,s*d*.47,eaves+.2,w,.17,.14,stone);
+      box(s*w*.47,0,eaves+.2,.14,.17,d,stone);
+      const n=Math.min(14,Math.ceil(w/1.5));
+      for(let i=0;i<=n;i++){
+        const u=i/n-.5;
+        box(w*u*.94,s*d*.47,eaves+.2,.7,.68,.46,stone);
+        box(s*w*.47,d*u*.94,eaves+.2,.46,.68,.7,stone);
       }
-    }else{
-      part('gable',0,0,(eaves+h)/2,w*1.13,h-eaves,d*1.15,roof);
-      box(0,0,h,w*1.14,.14,.2,shade(roof,1.32));
-      if(kind==='hall'||kind==='inn'){
-        for(const s of [-1,1]){
-          for(const u of [-.45,-.28,.28,.45])box(u*w,s*d*.5,eaves*.5,.23,eaves,.24,c.wood);
-          box(0,s*d*.505,eaves*.62,w,.14,.16,c.wood);
-        }
-        part('gable',0,d*.45,eaves*.81,d*.62,h*.26,w*.32,roof,Math.PI/2);
-        for(const s of [-1,1])box(s*.131*w,d*.7,eaves*.36,.27,eaves*.72,.27,c.wood);
-      }else box(w*.28,-d*.24,h*.8,.39,h*.45,.48,c.stone);
     }
     const bays=Math.min(8,Math.max(2,Math.floor(w/1.8)));
     for(const s of [-1,1])for(let f=0;f<Math.max(1,Math.floor(eaves/2.3));f++){
@@ -419,9 +496,11 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
     strokes.receiveShadow=true;
     group.add(strokes);
   }
+  const finishes=new THREE.Group();
+  finishes.name='Dwelling finishes';
   for(const [key,items] of parts){
     const surface=key==='light'?new THREE.MeshBasicMaterial({toneMapped:false}):
-      new THREE.MeshStandardMaterial({roughness:.89});
+      new THREE.MeshStandardMaterial({roughness:.89,vertexColors:key==='gable'});
     const mesh=new THREE.InstancedMesh(shapes[key](),surface,items.length);
     mesh.name=key;
     for(const [index,item] of items.entries()){
@@ -430,8 +509,9 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
     }
     mesh.castShadow=mesh.receiveShadow=key!=='light';
     mesh.computeBoundingSphere();
-    group.add(mesh);
+    (key==='plaster'||key==='joinery'?finishes:group).add(mesh);
   }
+  if(finishes.children.length)group.add(finishes);
   for(const [polygon,bottom,thickness,deck] of plan.shelves??[]){
     group.add(buildLedge(polygon,bottom,thickness,c.stone));
     if(deck)group.add(buildSite({pieces:deck.pieces,paths:deck.paths,colors:c},()=>1,()=>bottom+thickness));
