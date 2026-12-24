@@ -34,6 +34,8 @@ type Label = {
   priority: number;
   stem?: HTMLElement;
   dot?: HTMLElement;
+  pin?: boolean;
+  secondary?: boolean;
   sheet?: Panel;
 };
 
@@ -898,6 +900,13 @@ export class WorldMap {
     const anchor = panel.anchor;
     if (!anchor) return;
     const [x, z] = anchor.at;
+    const kind = panel.geography?.kind;
+    const principal = panel.geography?.prominent || this.profile.principal.has(panel.id);
+    const principalCity = kind === 'city' && principal && (panel.charted || panel.geography?.mark);
+    // Uncharted story locations are useful at regional scale, but do not
+    // carry the same overview weight as a city or a printed place.
+    const secondary = panel.hasStory && !panel.geography && !panel.charted && !principal;
+    const pin = kind === 'city' || secondary || !!this.profile.framing[panel.id]?.pin;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'map-anchor' + (anchor.certainty === 'approximate' ? ' approximate' : '');
@@ -905,7 +914,7 @@ export class WorldMap {
     if(panel.geography?.mark)button.dataset.mark=panel.geography.mark;
     if (panel.hasStory) button.classList.add('active-story');
     if (panel.charted) button.classList.add('charted');
-    if ((panel.geography?.prominent || this.profile.principal.has(panel.id))) button.classList.add('principal');
+    if (principal) button.classList.add('principal');
     button.dataset.mapPanel = panel.id;
     button.setAttribute('aria-label', 'Explore ' + panel.name);
     const dot = document.createElement('span');
@@ -917,10 +926,8 @@ export class WorldMap {
     button.append(dot, caption);
     button.addEventListener('click', () => this.focusPanel(panel.id));
     this.labels.append(button);
-    const kind = panel.geography?.kind;
     const chartedCity = panel.charted && kind === 'city';
-    const principal = (panel.geography?.prominent || this.profile.principal.has(panel.id));
-    const priority = panel.hasStory ? 7 : chartedCity && principal ? 6.5 : kind === 'continent' ? 6
+    const priority = secondary ? 3 : panel.hasStory ? 7 : principalCity ? 6.5 : kind === 'continent' ? 6
       : chartedCity ? 5.5 : principal ? 5 : kind === 'sea' ? 4 : kind === 'city' ? 3 : 2;
     const stem = document.createElement('span');
     stem.className = 'map-label-stem geographic-stem';
@@ -928,7 +935,7 @@ export class WorldMap {
     stem.hidden = true;
     this.labels.prepend(stem);
     this.anchors.push({ element: button, point: new THREE.Vector3(x, this.worldHeight(x, z) + .18, z),
-      ids: [], panel: panel.id, anchor: true, priority, sheet: panel, stem, dot });
+      ids: [], panel: panel.id, anchor: true, priority, sheet: panel, stem, dot, pin, secondary });
     if (anchor.certainty === 'approximate' && anchor.radius) {
       const material = new THREE.MeshBasicMaterial({
         color: 0xe7b87a, transparent: true, opacity: .42, depthWrite: false, depthTest: false, side: THREE.DoubleSide,
@@ -1312,8 +1319,12 @@ export class WorldMap {
       if (!show) continue;
       if (label.anchor) {
         label.element.classList.toggle('covered-region', underCloud && Boolean(broadInFog));
-        const dotOnly = !active && !broad && !label.sheet?.hasStory && !(detailed && label.sheet?.charted) && (kind === 'city' || detailed)
-          && zoom < (detailed ? (width < 860 ? 1.4 : .8) : 2.25);
+        // A marked principal city keeps its caption when the current book's
+        // printed plates cover another part of the world.
+        const showPrincipal = detailed && (label.sheet?.charted || (kind === 'city' && label.sheet?.geography?.mark));
+        const dotOnly = !active && !broad && (label.secondary ? zoom < 1.55
+          : !label.sheet?.hasStory && !showPrincipal && (kind === 'city' || detailed)
+            && zoom < (detailed ? (width < 860 ? 1.4 : .8) : 2.25));
         label.element.classList.toggle('dot-only', dotOnly);
         label.element.classList.toggle('focused', active);
       }
@@ -1354,9 +1365,9 @@ export class WorldMap {
         label.element.hidden = true;
         continue;
       }
-      const pin = label.anchor && !active && (kind === 'city' || !!this.profile.framing[label.panel ?? '']?.pin);
+      const pin = !active && !!label.pin;
       visible.push({ label, x, y, active, broad, pin });
-      if (pin && detailed && !label.element.classList.contains('dot-only')) {
+      if (pin && detailed && !label.secondary && !label.element.classList.contains('dot-only')) {
         pins.set(label, { left: x - 6, top: y - 6, right: x + 6, bottom: y + 6 });
       }
     }
@@ -1439,7 +1450,7 @@ export class WorldMap {
   ) {
     const gap = label.element.classList.contains('quiet-stop') ? 5 : label.element.dataset.waypoint!==undefined ? 7 : label.ids.includes('crest-walk') ? 54 : label.element.classList.contains('route-label') ? 35 : 15;
     const preferredTop = label.anchor ? y - itemHeight / 2 : y - itemHeight - gap;
-    const pin = label.sheet?.geography?.kind === 'city' || !!this.profile.framing[label.sheet?.id ?? '']?.pin;
+    const pin = label.pin;
     const preferredLeft = label.anchor && pin && itemWidth > 24 ? x - 8 : x - itemWidth / 2;
     if (label.anchor && pin) {
       label.element.classList.remove('pin-right');
