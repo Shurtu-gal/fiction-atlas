@@ -104,3 +104,13 @@ test('every checkpoint uses the correct road release and available map reference
     }
   }
 });
+
+test('three separate unnamed lakes west of the road match the North sheet',()=>{
+  for(const [id,x,y] of [['rills-north',149,412],['barrowlands-lake',181,417],['rills-south',134,477]] as const){
+    const feature=channel(id);
+    assert.ok(feature.distance(119+.435*x,43.806+.301*y)>0);
+    assert.equal(crossings(road('kingsroad-north'),id),0);
+    assert.ok(!chart.source.geography.some(p=>p.id===id));
+  }
+  assert.ok(water.shoreDistance(119+.435*162,43.806+.301*418)<0);
+});

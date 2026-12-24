@@ -15,7 +15,9 @@ export function fairWater(points:Point[],closed:boolean):Point[]{
     const next=i+2<n || closed ? points[(i+2)%n]:b;
     const length=span(a,b);
     if(!length)continue;
-    const segments=Math.min(9,Math.ceil(length/2.5));
+    // Small islands and inlets are also viewed at street scale. Preserve
+    // their tangent between closely spaced stations at maximum zoom.
+    const segments=Math.min(9,Math.max(closed ? 4 : 1,Math.ceil(length/2.5)));
     const s=.86*length/(length+span(a,prev)),e=.86*length/(length+span(b,next));
     for(let k=1;k<segments;k++){
       const t=k/segments,u=1-t;

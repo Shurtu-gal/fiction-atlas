@@ -59,7 +59,7 @@ The revised bay follows the opening South print using the standing transform `x 
 
 ## Features to inspect on the atlas
 
-The [settlement register](FIRST-PASS.md) accounts for 45 city records. The groups below cover the remaining 53 place records and all 88 terrain records. Each item uses its original ID within its layer. Split a group if some items pass and others need work. For a failed item record its ID, evidence, checkpoint, required change and retest. Reconcile new and retired IDs every time the review data changes.
+The [settlement register](FIRST-PASS.md) accounts for 45 city records. The groups below cover the remaining 54 place records and all 91 terrain records. Each item uses its original ID within its layer. Split a group if some items pass and others need work. For a failed item record its ID, evidence, checkpoint, required change and retest. Reconcile new and retired IDs every time the review data changes.
 
 ### The North · north
 
@@ -67,7 +67,7 @@ The [settlement register](FIRST-PASS.md) accounts for 45 city records. The group
 - [ ] **Places · sea** · `bay-of-seals`, `bay-of-ice`, `the-bite`
 - [ ] **Places · island** · `bear-island`, `skagos`
 - [ ] **Water · coast** · `northern-mainland`, `bear-island-shore`, `skagos-shore`, `skane-shore`, `skagos-rock-shore`, `sister-west-shore`, `sister-centre-shore`, `sister-east-shore`
-- [ ] **Water · lake** · `inland-lake`
+- [ ] **Water · lake** · `inland-lake`, `rills-north`, `barrowlands-lake`, `rills-south`
 - [ ] **Water · river** · `white-knife`, `last-river`, `kings-river`, `the-green-fork`
 - [ ] **Relief** · `frostfangs`, `western-uplands`, `wolfswood-uplands`, `lake-east-uplands`, `north-hills`
 - [ ] **Cover · forest** · `haunted`, `wolfswood-cover`, `last-hearth-woods`
@@ -77,6 +77,7 @@ The [settlement register](FIRST-PASS.md) accounts for 45 city records. The group
 
 - [ ] **Places · region** · `iron-islands`, `bloody-gate`, `the-vale`, `ruby-ford`, `the-reach`, `kingswood`, `dorne`, `red-mountains-label`
 - [ ] **Places · island** · `pyke`, `fair-isle`, `dragonstone`, `driftmark`, `arbor`, `tarth`, `orkmont`, `harlaw`, `great-wyk`
+- [ ] **Places · island** · `isle-of-faces`
 - [ ] **Places · lake** · `gods-eye`
 - [ ] **Places · sea** · `blackwater-bay`, `narrow-sea`, `shipbreaker-bay`, `sea-of-dorne`
 - [ ] **Water · coast** · `pebble-shore`, `fair-shore`, `pyke-shore`, `harlaw-shore`, `orkmont-shore`, `great-wyk-shore`, `old-wyk-shore`, `dragonstone-shore`, `driftmark-shore`, `tarth-shore`, `arbor-shore`, `ester-shore`, `shield-shore`, `estermont-shore`
@@ -117,3 +118,7 @@ The [settlement register](FIRST-PASS.md) accounts for 45 city records. The group
 ### Update to the South sheet findings, 25 December
 
 The original single-ring observation above describes the earlier build. James Sinclair’s *The South*, book 1 opening plate 00002.jpg, places the Isle of Faces inside Gods Eye near pixel (307, 306) on the 557 × 824 sheet. The independent smaller book 3 rendering agrees on the separation. The print establishes a name and position at the first opening, without any story or settlement claim. I traced the outer bays and an approximate dry ring, kept the outlet in the southern end and placed the lake anchor in open water below the island. The importer checks the inner shore for intersections. The geography tests sample dry ground, a full circuit of water and the outlet. The associated road and river findings above still need their own checks.
+
+### North, road and water, 25 December
+
+James Sinclair’s *The North* in volumes 1 and 3 shows a pair of separate lakes near Torrhen’s Square and a third to the southwest. Traced the larger first sheet near (149,412), (181,417) and (134,477), with x = 119 + .435 × pixel x and z = 43.806 + .301 × pixel y. No island, lake name, settlement or passage is inferred from these outlines. The internal IDs describe the frame. Kept the Kingsroad northwest of the slender lake northeast of Winterfell. The earlier smoothed trace clipped its upper shore. The smaller third-volume sheet confirms the offset. Use the sampled crossing test to catch future drift.
