@@ -23,7 +23,9 @@ export function chooseWaterStyle(sample: ProjectedWater, previous?: WaterStyle):
       const threshold = previous?.mode === 'fill' ? 3.8 : 4;
       return style(diameter >= threshold ? 'fill' : 'symbol');
     }
-    return style(diameter > (previous?.mode === 'fill' ? 4 : 6) ? 'fill' : 'hidden');
+    // Small basins compete with town dots below a readable footprint.
+    // Landmark lakes keep their symbol at every scale.
+    return style(diameter > (previous?.mode === 'fill' ? 9 : 12) ? 'fill' : 'hidden');
   }
   if (sample.importance === 'ordinary') {
     const threshold = previous && previous.mode !== 'hidden' ? 18 : 24;

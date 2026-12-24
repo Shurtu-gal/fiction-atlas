@@ -4,6 +4,7 @@ import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { waterInkFragment, waterInkVertex, waterSymbolFragment, waterSymbolVertex } from '../../assets/shaders/water-ink.ts';
 import { chooseWaterStyle, measureWater, simplifyWaterLine, type WaterStyle } from '../terrain/water-detail.ts';
+import { basinField } from '../terrain/basin-field.ts';
 import { waterSegmentDistanceSq, type WaterNetwork, type WaterPoint } from '../terrain/water.ts';
 
 type Feature = WaterNetwork['features'][number];
@@ -18,7 +19,7 @@ type Channel = {
   styles: (WaterStyle | undefined)[]; style?: WaterStyle;
 };
 
-const waterColor = 0x246078;
+const waterColor = 0x24556a;
 const depthOffset = .06;
 
 function sampleCourse(points: readonly WaterPoint[]) {
@@ -49,7 +50,9 @@ function lineBatch(size: number, color: number, linewidth: number, worldUnits: b
   const parameters = new THREE.InstancedBufferAttribute(new Float32Array(capacity * 3), 3);
   parameters.setUsage(THREE.DynamicDrawUsage);
   geometry.setAttribute('waterParameters', parameters);
-  const material = new LineMaterial({ color, linewidth, worldUnits, transparent: true, depthWrite: false, alphaToCoverage: true });
+  const material = new LineMaterial({ color, linewidth, worldUnits, transparent: true, depthWrite: false, depthTest: false, alphaToCoverage: true });
+  // Chart ink is a continuous overlay. The sampled relief may rise above a
+  // chord between samples. The cut mask hands off to the depth-tested bed.
   const useChannelWidth = (shader: string) => worldUnits
     ? shader.replace('uniform float linewidth;', '').replace(/\blinewidth\b/g, 'vWaterWidth') : shader;
   material.vertexShader = 'attribute vec3 waterParameters; varying float vWaterWeight; varying float vWaterWidth;\n'
@@ -80,6 +83,7 @@ export class WaterInk {
   private channels: Channel[] = [];
   private readonly strokes: ReturnType<typeof lineBatch>;
   private readonly banks: ReturnType<typeof lineBatch>;
+  private readonly depths: THREE.DataTexture;
   private readonly inkMaterial: THREE.ShaderMaterial;
   private readonly symbolMaterial: THREE.ShaderMaterial;
   private readonly cut = { value: new THREE.Vector4() };
@@ -96,11 +100,15 @@ export class WaterInk {
 
   constructor(network: WaterNetwork, groundHeight: GroundHeight) {
     this.groundHeight = groundHeight;
-    const uniforms = { waterCut: this.cut, reliefBlend: this.blend, waterColour: { value: new THREE.Color(waterColor) } };
+    const field = basinField(network.features);
+    this.depths = new THREE.DataTexture(field.data,field.width,field.height,THREE.RedFormat);
+    this.depths.minFilter = this.depths.magFilter = THREE.LinearFilter;
+    this.depths.needsUpdate = true;
+    const uniforms = { lakeField: { value:this.depths }, waterPixelRatio:this.density, waterCut: this.cut, reliefBlend: this.blend, waterColour: { value: new THREE.Color(waterColor) } };
     this.inkMaterial = new THREE.ShaderMaterial({ uniforms, vertexShader: waterInkVertex, fragmentShader: waterInkFragment,
-      side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 });
+      side: THREE.DoubleSide, transparent: true, depthWrite: false, depthTest:false, forceSinglePass:true });
     this.symbolMaterial = new THREE.ShaderMaterial({ uniforms: { ...uniforms, waterPixelRatio: this.density },
-      vertexShader: waterSymbolVertex, fragmentShader: waterSymbolFragment, transparent: true, depthWrite: false });
+      vertexShader: waterSymbolVertex, fragmentShader: waterSymbolFragment, transparent: true, depthTest:false, depthWrite: false });
     let segments = 0;
     const endpoints = network.features.flatMap(({ geometry }) => geometry.type === 'line'
       ? [geometry.points[0], geometry.points[geometry.points.length - 1]] : []);
@@ -128,6 +136,16 @@ export class WaterInk {
         const lod = [.32, .12, 0].map(error => error ? simplifyWaterLine(ring, fixed, error) : full);
         const levels = lod.filter((kept, i) => kept.length >= 3 && (i === lod.length - 1 || kept.length !== lod[i + 1].length))
           .map(kept => ({ kept, geometry: fillGeometry([kept.map(index => ring[index]), ...holes], (x, z) => this.height(x, z)) }));
+        const tile = field.tiles.get(feature.id)!;
+        for (const level of levels) {
+          const positions = level.geometry.getAttribute('position');
+          const uv = new THREE.BufferAttribute(new Float32Array(positions.count*3),3);
+          for (let i=0;i<positions.count;i++) {
+            uv.setXYZ(i, tile.u+(positions.getX(i)-feature.bounds.left)*tile.du,
+              tile.v+(positions.getZ(i)-feature.bounds.top)*tile.dv, tile.span);
+          }
+          level.geometry.setAttribute('lakeUV',uv);
+        }
         const mesh = new THREE.Mesh(levels[levels.length - 1].geometry, this.inkMaterial);
         const [x, z] = feature.anchor ?? [(feature.bounds.left + feature.bounds.right) / 2, (feature.bounds.top + feature.bounds.bottom) / 2];
         const symbol = new THREE.Points(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, this.height(x, z), z)]),
@@ -138,7 +156,7 @@ export class WaterInk {
         this.object.add(mesh, symbol);
       }
     }
-    this.strokes = lineBatch(segments, waterColor, 1.3, false);
+    this.strokes = lineBatch(segments, 0x286075, 1.45, false);
     this.banks = lineBatch(segments, waterColor, 1, true);
     this.object.add(this.strokes.mesh, this.banks.mesh);
   }
@@ -146,6 +164,7 @@ export class WaterInk {
   // The active geometry is released by the scene traversal. Alternate
   // levels are owned only here and may have GPU buffers from earlier views.
   dispose() {
+    this.depths.dispose();
     for (const { mesh, levels } of this.basins) {
       for (const level of levels) if (level.geometry !== mesh.geometry) level.geometry.dispose();
     }
@@ -213,6 +232,7 @@ export class WaterInk {
 
     this.strokes.material.resolution.set(width, height);
     this.banks.material.resolution.set(width, height);
+    const bankScale = .49 + .51*THREE.MathUtils.smoothstep(blend,0,.55);
     let strokeCount = 0, bankCount = 0;
     for (const channel of this.channels) {
       const sample = measureWater(channel.points, project, viewport);
@@ -224,7 +244,10 @@ export class WaterInk {
         const a = channel.points[i - 1], b = channel.points[i];
         const local = measureWater([a, b], project, viewport, { channelWidth: channel.width });
         if (!local.visibleLength) continue;
-        const style = chooseWaterStyle({ ...local, kind: 'channel', importance: 'major' }, channel.styles[i - 1]);
+        // At regional scale keep one narrow pen instead of a thick flat
+        // ribbon. Let the actual banks take over at the relief handoff.
+        const width = local.width * bankScale;
+        const style = chooseWaterStyle({ ...local, width, kind: 'channel', importance: 'major' }, channel.styles[i - 1]);
         channel.styles[i - 1] = style;
         const startCoverage = chartCoverage(a, cut, blend);
         const endCoverage = chartCoverage(b, cut, blend);
@@ -241,7 +264,7 @@ export class WaterInk {
           positions[at + 3] = b[0];
           positions[at + 4] = channel.heights[i];
           positions[at + 5] = b[1];
-          batch.parameters.setXYZ(index, startCoverage * opacity, endCoverage * opacity, channel.width);
+          batch.parameters.setXYZ(index, startCoverage * opacity, endCoverage * opacity, channel.width * bankScale);
           return index + 1;
         }
       }

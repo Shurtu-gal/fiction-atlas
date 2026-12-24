@@ -16,10 +16,11 @@ test('water styling follows apparent CSS dimensions with stable entry and exit',
   assert.equal(chooseWaterStyle({ ...basin, importance: 'ordinary' }).mode, 'hidden');
   const ordinary = (diameter: number) => ({ ...basin, importance: 'ordinary' as const,
     projectedArea: Math.PI * (diameter / 2) ** 2 });
-  const filled = chooseWaterStyle(ordinary(7));
+  assert.equal(chooseWaterStyle(ordinary(8)).mode,'hidden');
+  const filled = chooseWaterStyle(ordinary(13));
   assert.equal(filled.mode, 'fill');
-  assert.equal(chooseWaterStyle(ordinary(5), filled).mode, 'fill');
-  assert.equal(chooseWaterStyle(ordinary(3), filled).mode, 'hidden');
+  assert.equal(chooseWaterStyle(ordinary(10), filled).mode, 'fill');
+  assert.equal(chooseWaterStyle(ordinary(9), filled).mode, 'hidden');
   assert.equal(chooseWaterStyle({ ...river, importance: 'ordinary', attached: false }).mode, 'hidden');
   const tributary = { ...river, importance: 'ordinary', attached: true } as const;
   assert.equal(chooseWaterStyle({ ...tributary, visibleLength: 23 }).mode, 'hidden');
@@ -68,7 +69,7 @@ test('the chart renderer gives the same CSS water styles at both pixel densities
     assert.equal(renderer.visibleMode('landmark'), 'symbol');
     assert.equal(renderer.visibleMode('pond'), 'hidden');
   }
-  camera.zoom = 4;
+  camera.zoom = 7;
   camera.updateProjectionMatrix();
   renderer.update(camera, 100, 100, new Vector4(), 0, 1);
   assert.equal(renderer.visibleMode('landmark'), 'fill');
