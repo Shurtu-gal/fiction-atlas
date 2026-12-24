@@ -7,6 +7,7 @@ import { chartWidth,chartDepth,frameFor } from '../camera/frame.ts';
 import { compileWater,type WaterFeature } from './water.ts';
 import { sheetWaterDistance } from './water-sheet.ts';
 import { apronWeight,sampleElevation } from './relief-grid.ts';
+import { worldGeometry } from './geometry.ts';
 import { drawWater } from '../renderer/water-surface.ts';
 import type { MapPanel, Point, ReliefGrid } from '../series/atlas-types.ts';
 import type { SceneProfile, RegionalTerrain } from '../series/scene.ts';
@@ -52,11 +53,29 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     const dry=-water.shoreDistance(x,z);
     return dry<0 ? Math.max(-1.5,.35*dry) : Math.min(1,dry*.24)+(recipe.relief?.(x,z)??0)*THREE.MathUtils.smoothstep(dry,0,9);
   };
+  const gradients=new WeakMap<ReliefGrid,ReliefGrid[]>();
+  function surfaceNormals(grid:ReliefGrid){
+    const cached=gradients.get(grid);
+    if(cached)return cached;
+    const surface=worldGeometry(grid);
+    const normal=surface.getAttribute('normal');
+    const fields=[0,1,2].map(component=>({
+      columns:grid.columns,rows:grid.rows,
+      heights:grid.heights.map((_,i)=>normal.getComponent(i,component))
+    }));
+    surface.dispose();
+    gradients.set(grid,fields);
+    return fields;
+  }
   function build(panel:MapPanel|undefined,origin:Point,scale:number,grid:ReliefGrid,texture:THREE.Texture,redraw?:()=>void):RegionalTerrain {
     const mesh=new THREE.PlaneGeometry(w,d,180,135).rotateX(-Math.PI/2).translate(w/2,0,d/2);
     const p=mesh.getAttribute('position'), target=p.clone();
     const attributes=new Float32Array(p.count*4), uv=mesh.getAttribute('uv');
     const bank=panel?.terrain.some(shape=>shape.tone==='river'||shape.tone==='water') && sheetWaterDistance(panel);
+    const town=panel && recipe.roof && !recipe.builders?.[panel.id] &&
+      (panel.profile==='city' || panel.geography?.kind==='city' || panel.schematicTown);
+    const center=panel && recipe.framing?.[panel.id]?.anchor || (panel?.profile==='coast' ? [81,45] : [w/2,d/2]) as Point;
+    const siteLevel=town ? heightAt(origin[0]+center[0]*scale,origin[1]+center[1]*scale)/scale : 0;
     const chartHeight=(x:number,z:number)=>
       sampleElevation(grid,(origin[0]+x*scale)/chartWidth,(origin[1]+z*scale)/chartDepth)/scale;
     const height=(x:number,z:number)=>{
@@ -68,6 +87,12 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       if(mountain) {
         const roughness=paperNoise(east*1.3,south*1.3)*.55+paperNoise(east*3.2,south*3.2)*.16;
         local+=roughness*THREE.MathUtils.smoothstep(local,.08,1.8);
+        // Soften the occupied hillside. Leave the bed and outer edge intact.
+        if(town && siteLevel>.5 && local>.5){
+          const radius=Math.hypot((x-center[0])/49,(z-center[1])/34);
+          const grade=(1-THREE.MathUtils.smoothstep(radius,.52,1.12))*THREE.MathUtils.smoothstep(local,.5,3);
+          local=THREE.MathUtils.lerp(local,siteLevel,grade*.84);
+        }
         return THREE.MathUtils.lerp(chartHeight(x,z),local,apronWeight(x,z,w,d));
       }
       return local;
@@ -91,7 +116,20 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       const normals=mesh.getAttribute('normal').clone();
       mesh.setAttribute('position',target);
       mesh.computeVertexNormals();
-      mesh.morphAttributes.normal=[mesh.getAttribute('normal')];
+      // Match the parent triangles' interpolated lighting along all four
+      // edges. Recomputing normals on the small triangles exposes the cut.
+      const [nx,ny,nz]=surfaceNormals(grid);
+      const detailNormals=mesh.getAttribute('normal');
+      const coarse=new THREE.Vector3(), detailed=new THREE.Vector3();
+      for(let i=0;i<p.count;i++){
+        const u=uv.getX(i),v=1-uv.getY(i);
+        coarse.set(sampleElevation(nx,u,v),sampleElevation(ny,u,v),sampleElevation(nz,u,v)).normalize();
+        normals.setXYZ(i,coarse.x,coarse.y,coarse.z);
+        detailed.fromBufferAttribute(detailNormals,i);
+        coarse.lerp(detailed,attributes[4*i+3]).normalize();
+        detailNormals.setXYZ(i,coarse.x,coarse.y,coarse.z);
+      }
+      mesh.morphAttributes.normal=[detailNormals];
       mesh.setAttribute('position',p);
       mesh.setAttribute('normal',normals);
       bindPaperDetail(material,pigment);
@@ -106,8 +144,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       return Math.min(chartDry,x,w-x,z,d-z,bank ? bank(x,z) : Infinity);
     };
     if(landmark)details.add(landmark);
-    else if(panel && recipe.roof && (panel.profile==='city' || panel.geography?.kind==='city' || panel.schematicTown)) {
-      const center=recipe.framing?.[panel.id]?.anchor??(panel.profile==='coast' ? [81,45] : [w/2,d/2]);
+    else if(panel && recipe.roof && town) {
       details.add(buildSettlement(panel.id,center,recipe.roof,dry,height));
     }else if(cover && (!panel || panel.anchor || panel.geography)){
       const woods=buildChartWoods(origin,scale,cover,height,dry);

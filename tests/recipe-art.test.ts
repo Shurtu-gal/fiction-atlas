@@ -71,7 +71,11 @@ test('a detailed apron shares its source color and geometry at the chart edge',(
   const center=68*181+90;
   assert.equal(coverage.getW(center),1);
   assert.ok(target.getY(center)>base.getY(center));
-  assert.ok(geometry.morphAttributes.normal?.length);
+  const normals=geometry.getAttribute('normal'),detail=geometry.morphAttributes.normal?.[0];
+  assert.ok(detail);
+  for(let i=0;i<coverage.count;i++)if(coverage.getW(i)===0){
+    for(let c=0;c<3;c++)assert.equal(normals.getComponent(i,c),detail.getComponent(i,c));
+  }
 });
 
 test('open ground accepts regional journeys in chart space across the patch boundary',()=>{
