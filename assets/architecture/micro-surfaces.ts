@@ -55,24 +55,24 @@ export function shadeArchitecture(material: MeshStandardMaterial) {
       float pigment = 1.;
       if (surface > .5 && surface < 1.5) {
         float base = smoothstep(.02, .53, max(0., coordinate.y));
-        float patch = grainFromCell(floor(coordinate * vec2(3.7, 4.2)));
+        float mottling = grainFromCell(floor(coordinate * vec2(3.7, 4.2)));
         float wash = sin(coordinate.x * 2.1 + coordinate.y * 3.4) * sin(coordinate.y * 5.6 - coordinate.x * 3.8);
-        pigment = mix(.76 + patch * .13, 1., base) + wash * .055;
+        pigment = mix(.76 + mottling * .13, 1., base) + wash * .055;
       } else if (surface < 2.5 && surface > 1.5) {
-        vec2 module = vec2(.29, .31);
-        pigment = blockCourses(coordinate / module, footprint / module, true, false);
+        vec2 unitSize = vec2(.29, .31);
+        pigment = blockCourses(coordinate / unitSize, footprint / unitSize, true, false);
       } else if (surface < 3.5 && surface > 2.5) {
-        vec2 module = vec2(.54, .25);
-        pigment = blockCourses(coordinate / module, footprint / module, false, false);
+        vec2 unitSize = vec2(.54, .25);
+        pigment = blockCourses(coordinate / unitSize, footprint / unitSize, false, false);
         pigment *= mix(.77, 1., smoothstep(.0, .7, coordinate.y));
       } else if (surface < 4.5 && surface > 3.5) {
-        vec2 module = vec2(2.1, .27);
-        pigment = blockCourses(coordinate / module, footprint / module, false, true);
+        vec2 unitSize = vec2(2.1, .27);
+        pigment = blockCourses(coordinate / unitSize, footprint / unitSize, false, true);
         pigment += sin(coordinate.y * 69. + sin(coordinate.x * 4.) * .46) * .055 *
           (1. - smoothstep(.018, .10, footprint.y));
       } else if (surface > 4.5) {
-        vec2 module = vec2(.34, .24);
-        pigment = blockCourses(coordinate / module, footprint / module, false, true);
+        vec2 unitSize = vec2(.34, .24);
+        pigment = blockCourses(coordinate / unitSize, footprint / unitSize, false, true);
       }
       diffuseColor.rgb *= pigment;
       diffuseColor.a *= vArchitecture.w;
