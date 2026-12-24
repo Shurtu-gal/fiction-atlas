@@ -358,8 +358,8 @@ export class WorldMap {
   }
 
   focusCityPlan(id: string) {
-    if (!this.profile.cityPlans?.has(id)) return;
     const panel = this.snapshot?.panels.find(candidate => candidate.id === id);
+    if (!this.profile.cityPlans?.has(id) && !panel?.town) return;
     if (!panel || (!panel.plan && panel.geography?.kind !== 'city') || !hasTerrain(panel)) return;
     this.selection = '';
     this.openTerrain(panel);
@@ -548,7 +548,7 @@ export class WorldMap {
     this.enterTerrain(panel);
     const frame = this.profile.framing[panel.id];
     let distance = this.fitScene() * ((point ? frame?.pointFit : frame?.fit) ??
-      (panel.profile==='headland' ? (point ? .65 : .78) : panel.profile==='avenue' ? .89 : panel.schematicTown ? .84 : 1));
+      (panel.town ? .60 : panel.profile==='headland' ? (point ? .65 : .78) : panel.profile==='avenue' ? .89 : panel.schematicTown ? .84 : 1));
     const sceneScale = this.sceneScale;
     let local: Point = point ?? frame?.focus ?? [this.sceneWidth/2,this.sceneDepth/2];
     if(course?.length && this.streetPlan(panel)) {
@@ -558,6 +558,9 @@ export class WorldMap {
       // Keep a little more than one street of context around the endpoints.
       const fit=distanceFor(Math.max(27,(east-west)*1.55+11),Math.max(30,(south-north)*1.45+12),this.aspect());
       distance=Math.min(distance,fit*sceneScale);
+    } else if(point && panel.town && feature?.city) {
+      const reach=Math.max(...feature.path.map(([a,b])=>Math.hypot(a-point[0],b-point[1])));
+      distance=Math.min(distance,distanceFor(2.4*reach+28,1.9*reach+26,this.aspect())*sceneScale);
     } else if (point && feature?.city && feature.city === this.profile.waterfront?.city) {
       const reach = Math.max(...feature.path.map(([a,b])=>Math.hypot(a-point[0],b-point[1])));
       distance=Math.min(distance,Math.max(5.1,distanceFor(2.4*reach+12,1.9*reach+10,this.aspect())*sceneScale));
@@ -649,7 +652,7 @@ export class WorldMap {
     if (!hasTerrain(panel)) return;
     const center = panel.anchor?.at ?? insetCenter;
     const framing = this.profile.framing[panel.id];
-    const localAnchor = framing?.anchor ?? (panel.profile === 'coast' ? [81,45] : [this.sceneWidth/2, this.sceneDepth/2]);
+    const localAnchor = panel.town?.anchor ?? framing?.anchor ?? (panel.profile === 'coast' ? [81,45] : [this.sceneWidth/2, this.sceneDepth/2]);
     const sceneScale = framing?.scale ?? (panel.profile==='headland' || panel.profile==='avenue' ? .065 :
       panel.profile==='approach' ? .085 : panel.schematicTown ? .125 : panel.profile==='coast' ? .44 :
       panel.geography?.kind==='city' ? .22 : landscapeScale);
@@ -1076,7 +1079,8 @@ export class WorldMap {
         if(line instanceof THREE.Mesh)line.material.depthTest=pitch>.04;
       }
     }
-    this.waterInk.update(this.camera,width,height,this.cut,this.stage.visible ? this.surfaceBlend(this.pose.distance) : 0,this.renderer?.getPixelRatio() ?? 1);
+    this.waterInk.update(this.camera,width,height,this.cut,this.stage.visible ? this.surfaceBlend(this.pose.distance) : 0,
+      this.renderer?.getPixelRatio() ?? 1,Boolean(this.activePanel?.town?.waterReturn));
     const animating=this.settleFigures(time);
     const seeingThrough = this.exploringClouds || this.mode === 'terrain' || this.flight?.returning;
     const mist = this.clearPlaces && this.mode !== 'inset'

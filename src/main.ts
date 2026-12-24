@@ -152,10 +152,14 @@ element('zoom-in').addEventListener('click', () => atlas.zoom(1.4));
 element('zoom-out').addEventListener('click', () => atlas.zoom(1 / 1.4));
 element('retry').addEventListener('click', () => void selectCheckpoint(checkpointId, true));
 element('close-search').addEventListener('click', hideIndex);
+function availablePlans(){
+  return reading?.towns ? new Set(reading.towns.map(t=>t.city)) : profile.cityPlans;
+}
 plans.addEventListener('click',()=>{
-  if (!snapshot || search.disabled || !profile.cityPlans) return;
+  const plans=availablePlans();
+  if (!snapshot || search.disabled || !plans) return;
   const city=currentPanel();
-  if(viewport.dataset.view==='region' && city && profile.cityPlans.has(city.id)){
+  if(viewport.dataset.view==='region' && city && plans.has(city.id)){
     visitPlan(city.id);
     return;
   }
@@ -166,7 +170,7 @@ plans.addEventListener('click',()=>{
   list.replaceChildren();
   count.textContent='City plans';
   searchStatus.hidden=true;
-  for(const id of profile.cityPlans){
+  for(const id of plans){
     const location=snapshot.panels.find(p=>p.id===id);
     if(!location || (!location.plan && location.geography?.kind!=='city')) continue;
     addSearchRow(location.name, location.plan?.note ?? location.geography?.note ?? '','place',()=>visitPlan(id));
@@ -336,8 +340,8 @@ function updateCaption() {
   const feature = view === 'terrain' && snapshot?.names?.find(f => f.id === viewport.dataset.feature);
   const journey = view==='terrain' && snapshot?.entries.find(e=>e.id===viewport.dataset.journey);
   const street=view==='terrain' && panel && viewport.dataset.street;
-  const localPlan = view==='region' && panel && profile.cityPlans?.has(panel.id);
-  plans.hidden = !snapshot || !atlas.available || !profile.cityPlans?.size || (view!=='world' && !localPlan);
+  const localPlan = view==='region' && panel && availablePlans()?.has(panel.id);
+  plans.hidden = !snapshot || !atlas.available || !availablePlans()?.size || (view!=='world' && !localPlan);
   plans.textContent = localPlan ? 'Explore city' : 'City plans';
   cityMarkers.hidden=!(panel && view==='terrain' && viewport.dataset.isolated);
   if(!cityMarkers.hidden) cityMarkers.textContent=panel?.geography?.kind==='city' ? 'Show city markers' : 'Show nearby markers';
@@ -583,7 +587,9 @@ function drawIndex(current: Snapshot) {
         addSearchRow(plate.title, plate.reference, 'place', () => {
           hideDetails();
           hideIndex();
-          if(plate.bounds) atlas.focusSheet(i,plate.bounds);
+          const town=reading?.towns?.find(t=>t.map===i+1);
+          if(town)atlas.focusCityPlan(town.city);
+          else if(plate.bounds) atlas.focusSheet(i,plate.bounds);
           else atlas.focusPanel(plate.places[0]);
           viewport.focus({ preventScroll: true });
         });
@@ -702,7 +708,8 @@ function showName(f:MapName) {
   atlas.focusName(f);
   openCard([nameKind[f.kind], f.region].filter(Boolean).join(' · '),f.name);
   detail.append(node('p','reference-text',f.note),node('p','location-note','Approximate placement · '+(f.city ? 'City plan' : 'Regional map')));
-  const source = f.maps.map(m=>reading?.plates[m-1]?.reference).join(' · ');
+  const source = f.maps.map(m=>reading?.plates[m-1]?.reference).join(' · ')
+    || reading?.towns?.find(t=>t.city===f.city)?.source;
   const ref = node('div','reference');
   ref.append(node('p','citation',source || 'Physical atlas · Published map series'));
   detail.append(ref);

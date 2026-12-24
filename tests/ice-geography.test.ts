@@ -45,3 +45,28 @@ test('all named settlements are on land and all 22 channel tips meet their recei
     assert.ok(overlap>=0&&overlap<2,f.id+' → '+host+' · '+overlap);
   }
 });
+
+test('the plan and its names start together, survive later books and never enter the public chart',()=>{
+  const earlier=output.get('checkpoints/asoiaf/a-game-of-thrones/start.json');
+  assert.doesNotMatch(JSON.stringify([chart,earlier]),/dragonpit|rosby-road|waterReturn/i);
+  for (const book of review.volumes.slice(1)){
+    const state=output.get('checkpoints/asoiaf/'+book.id+'/start.json') as {reading:import('../engine/reading/reading.ts').Reading};
+    const town=state.reading.towns?.[0];
+    assert.ok(town);
+    assert.equal(town.volume,'a-clash-of-kings');
+    assert.equal(town.plan.sites.filter(s=>s.kind==='gate').length,7);
+    assert.equal(town.plan.sites.filter(s=>s.kind!=='gate').length,3);
+    assert.equal(state.reading.names.filter(n=>n.city===town.city).length,16);
+    assert.deepEqual(town.plan.roads.find(r=>r.id==='rosby-road')?.points[0],town.plan.sites.find(s=>s.id==='iron-gate')?.at);
+  }
+});
+
+test('printed quays and landmarks stay dry while the bay and river meet outside the circuit',async()=>{
+  const {signedDistance}=await import('../engine/terrain/geometry.ts');
+  const plan=review.towns![0].plan;
+  const water=[...plan.shore,...plan.waterReturn!];
+  for(const item of plan.sites) assert.ok(signedDistance(water,...item.at)<0,item.name);
+  for(const road of plan.roads)for(const p of road.points)assert.ok(signedDistance(water,...p)<0,road.name);
+  for(const [x,z] of [[43,82],[68,80],[83,70],[92,48],[93,24]])assert.ok(signedDistance(water,x,z)>0);
+  for(const [x,z] of plan.wall)assert.ok(signedDistance(water,x,z)<0,'submerged wall at '+x+','+z);
+});

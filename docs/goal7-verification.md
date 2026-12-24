@@ -18,3 +18,9 @@ Read the logs in the private working folder `.review/goal7/`. Keep local book im
 ## Resume from this point
 
 Preserve the in-progress town renderer, data and test changes. Recheck working-tree differences before editing. Verify plan orientation, bank, gates, access roads, joins and earlier-book fallback at both widths. Repeat with a held request and mid-descent rewind. Keep these changes separate from the documentation commits. Return results to the joint [first-pass review](../FIRST-PASS.md) alongside the other two worlds before expanding the city. Verify the other regions independently. Leave this goal open until each check has evidence.
+
+## First joint batch · city plan
+
+The earlier capture gap above now has a first comparison. In the local folder `.review/goal7/city1/` the narrow view showed a large blunt blue channel crossing the foot of the scene. The next pair exposed an offset between the regional pen and local bank. In `city4/` at 680 and 1,280 pixels the pen yields to the modeled water and the city sits on the dry bank. Compare `printed-capital`, `earlier-capital`, the keep, River Row and the river gate at each width. The northern transition to the broader coast and road continuation still need the wider geographic pass.
+
+The build checked all five editions. Focused tests cover all wall controls, gate counts, road vertices, the bay, street grades, access and later-book source inheritance. Three browser cases passed including both plan descents, a held earlier-book response and the independent control and viewpoint rewind. The remaining settlements and eastern survey edge stay open. See the [source decisions](../series/asoiaf/SOURCES.md).

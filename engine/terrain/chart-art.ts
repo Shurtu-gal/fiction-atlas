@@ -90,11 +90,12 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
 export function bindPaperDetail(material:THREE.MeshStandardMaterial,blend:{value:number}) {
   material.onBeforeCompile = shader => {
     shader.uniforms.paperBlend = blend;
-    shader.vertexShader = 'attribute vec4 terrainPigment; varying float paperCoverage;\n'+shader.vertexShader.replace(
-      '#include <begin_vertex>','#include <begin_vertex>\npaperCoverage=terrainPigment.a;');
+    shader.vertexShader = 'attribute vec4 terrainPigment; varying float paperCoverage; varying vec3 localInk;\n'+shader.vertexShader.replace(
+      '#include <begin_vertex>','#include <begin_vertex>\npaperCoverage=terrainPigment.a; localInk=terrainPigment.rgb;');
     shader.fragmentShader = /* glsl */`
       uniform float paperBlend;
       varying float paperCoverage;
+      varying vec3 localInk;
       float paperHash(vec2 p) {
         vec3 q=fract(p.xyx*vec3(.1031,.1079,.0973));
         q+=dot(q,q.yzx+33.33);
@@ -112,6 +113,7 @@ export function bindPaperDetail(material:THREE.MeshStandardMaterial,blend:{value
       float footprint=length(fwidth(paperPoint));
       float grain=paperWash(paperPoint*8.)*(1.-smoothstep(.035,.12,footprint))*.13;
       float stain=paperWash(paperPoint*2.)*(1.-smoothstep(.16,.53,footprint))*.11;
+      if (localInk.r>0.) diffuseColor.rgb=mix(diffuseColor.rgb,localInk,paperBlend*paperCoverage);
       diffuseColor.rgb*=1.+(grain+stain)*paperCoverage*paperBlend;
     `);
   };

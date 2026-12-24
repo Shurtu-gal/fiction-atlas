@@ -45,7 +45,7 @@ test('the imported chart passes the seam opacity to both ends of each river reac
   ink.update(camera, 600, 450, cut, 1);
   const bank = ink.object.children.find(item => item instanceof LineSegments2 && !item.material.worldUnits);
   assert.ok(bank instanceof LineSegments2);
-  assert.match(bank.material.vertexShader,/max\(linewidth, projectedWidth\)/);
+  assert.match(bank.material.vertexShader,/clamp\(projectedWidth, linewidth, 6\.0\)/);
   assert.equal(bank.material.alphaToCoverage, false);
   assert.equal(bank.material.defines.WATER_SOFT_EDGE, '');
   const parameters = bank.geometry.getAttribute('waterParameters');

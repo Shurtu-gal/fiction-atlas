@@ -7,7 +7,8 @@ import { chartWidth,chartDepth,frameFor } from '../camera/frame.ts';
 import { compileWater,type WaterFeature } from './water.ts';
 import { sheetWaterDistance } from './water-sheet.ts';
 import { apronWeight,sampleElevation } from './relief-grid.ts';
-import { worldGeometry } from './geometry.ts';
+import { buildPrintedTown } from './printed-town.ts';
+import { signedDistance,worldGeometry } from './geometry.ts';
 import { drawWater } from '../renderer/water-surface.ts';
 import type { MapPanel, Point, ReliefGrid } from '../series/atlas-types.ts';
 import type { SceneProfile, RegionalTerrain } from '../series/scene.ts';
@@ -76,6 +77,9 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       (panel.profile==='city' || panel.geography?.kind==='city' || panel.schematicTown);
     const center=panel && recipe.framing?.[panel.id]?.anchor || (panel?.profile==='coast' ? [81,45] : [w/2,d/2]) as Point;
     const siteLevel=town ? heightAt(origin[0]+center[0]*scale,origin[1]+center[1]*scale)/scale : 0;
+    const printed=panel?.town;
+    const tidal=printed?.waterReturn && [...printed.shore,...printed.waterReturn];
+    const summits=printed?.sites.filter(s=>s.kind!=='gate');
     const chartHeight=(x:number,z:number)=>
       sampleElevation(grid,(origin[0]+x*scale)/chartWidth,(origin[1]+z*scale)/chartDepth)/scale;
     const height=(x:number,z:number)=>{
@@ -84,6 +88,24 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       const edge=Math.min(x,w-x,z,d-z);
       let local=bank ? THREE.MathUtils.lerp(parent,Math.max(-1.5,Math.min(1,bank(x,z)*.45)),
         THREE.MathUtils.smoothstep(edge,0,12)) : parent;
+      if(printed){
+        // The broad chart bank is drawn for reading at a distance. Rebuild
+        // the finer inlet and hill slopes together. Ease back to the chart
+        // near the *tile* edge, never along the fortifications.
+        const shore=tidal ? -signedDistance(tidal,x,z) : local;
+        const coast=THREE.MathUtils.smoothstep(shore,0,2.1);
+        let level=THREE.MathUtils.clamp(.56*shore,-2,.96)
+          + coast*(.12*paperNoise(x*.23,z*.23)+.2*paperNoise(x*.084,z*.084));
+        for(const site of summits??[]){
+          const dx=x-site.at[0],dz=z-site.at[1];
+          level+=Math.exp(-(dx*dx+dz*dz)/83)*(site.kind==='keep'?3.2:2.4)*coast;
+        }
+        const outside=-signedDistance(printed.wall,x,z);
+        const settle=THREE.MathUtils.smoothstep(outside,1,25);
+        if(shore>0)level+=settle*THREE.MathUtils.smoothstep(shore,1,16)*
+          Math.min(5,Math.max(0,chartHeight(x,z)-level));
+        return THREE.MathUtils.lerp(chartHeight(x,z),level,THREE.MathUtils.smoothstep(edge,0,14));
+      }
       if(mountain) {
         const roughness=paperNoise(east*1.3,south*1.3)*.55+paperNoise(east*3.2,south*3.2)*.16;
         local+=roughness*THREE.MathUtils.smoothstep(local,.08,1.8);
@@ -101,7 +123,16 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       const x=p.getX(i),z=p.getZ(i);
       p.setY(i,chartHeight(x,z));
       target.setY(i,height(x,z));
-      attributes[i*4+3]=mountain ? apronWeight(x,z,w,d) : 1;
+      attributes[i*4+3]=printed ? THREE.MathUtils.smoothstep(Math.min(x,w-x,z,d-z),0,11)
+        : mountain ? apronWeight(x,z,w,d) : 1;
+      if(printed) {
+        const shore=tidal ? -signedDistance(tidal,x,z) : height(x,z);
+        const inside=THREE.MathUtils.smoothstep(signedDistance(printed.wall,x,z),-2.3,2.1);
+        const grain=paperNoise(x*.53,z*.53)*.12+paperNoise(x*.123,z*.123)*.16;
+        const ink=new THREE.Color('#979157').lerp(new THREE.Color('#b89970'),inside)
+          .lerp(new THREE.Color('#d8ba88'),1-THREE.MathUtils.smoothstep(shore,0,1.5)).multiplyScalar(1+grain);
+        ink.toArray(attributes,i*4);
+      }
       if(mountain) uv.setXY(i,(origin[0]+x*scale)/chartWidth,1-(origin[1]+z*scale)/chartDepth);
     }
     mesh.morphAttributes.position=[target];
@@ -143,7 +174,8 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       const chartDry=Math.min(east,chartWidth-east,south,chartDepth-south,-water.shoreDistance(east,south))/scale;
       return Math.min(chartDry,x,w-x,z,d-z,bank ? bank(x,z) : Infinity);
     };
-    if(landmark)details.add(landmark);
+    if(printed && recipe.roof)details.add(buildPrintedTown(printed,recipe.roof,height));
+    else if(landmark)details.add(landmark);
     else if(panel && recipe.roof && town) {
       details.add(buildSettlement(panel.id,center,recipe.roof,dry,height));
     }else if(cover && (!panel || panel.anchor || panel.geography)){
@@ -156,8 +188,13 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   return {
     id:pack.id,bounds:pack.bounds,assets:pack.requires,sheetSize:[w,d],framing:recipe.framing??{},
     principal:new Set(recipe.highlights),worldMaterial,
-    channelCoverage([x,z],cut,blend,width=Infinity){
+    channelCoverage([x,z],cut,blend,width=Infinity,localBank=false){
       if(x<=cut.x || x>=cut.z || z<=cut.y || z>=cut.w) return 1;
+      if(localBank){
+        // Hand a channel to the same short apron used by a surveyed bank.
+        const edge=Math.min(x-cut.x,cut.z-x,z-cut.y,cut.w-z)*w/(cut.z-cut.x);
+        return 1-THREE.MathUtils.smoothstep(THREE.MathUtils.smoothstep(edge,0,11)*blend,.04,.91);
+      }
       const coverage=apronWeight(x-cut.x,z-cut.y,cut.z-cut.x,cut.w-cut.y)*blend;
       // The bed's shader also feathers its coverage. Keep the chart stroke
       // solid until the regional water underneath is substantially opaque.

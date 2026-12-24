@@ -69,6 +69,11 @@ export function mountAtlas(root:HTMLElement, pack:SeriesPack, scene:SceneProfile
         const reading=loaded.reading;
         const snapshot=composeMap(geography,land,loaded);
         if (scene.preparePlans) snapshot.panels=scene.preparePlans(snapshot.panels,volumeId,id);
+        if(reading.towns) snapshot.panels=snapshot.panels.map(panel=>{
+          const sheet=reading.towns!.find(t=>t.city===panel.id);
+          return sheet ? {...panel,town:sheet.plan,plan:{source:sheet.source,
+            note:'City plan · Printed walls, landmarks and streets. Individual buildings are illustrative.'}} : panel;
+        });
         snapshot.names=reading.names;
         const charted=clearPlaces(reading);
         const discovery={charted,prior:reading.priorDiscovery,mentioned:new Set(reading.mentions.map(m=>m.place))};

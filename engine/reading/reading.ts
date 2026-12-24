@@ -14,6 +14,7 @@ export interface Reading {
   scenes: SceneSetting[];
   priorDiscovery: readonly DiscoveryArea[];
   coverage: Coverage;
+  towns?: {city:string;volume:string;source:string;map?:number;plan:import('../terrain/printed-town.ts').PrintedTown}[];
   viewpoints?: Readonly<Record<string, string>>;
   names: MapName[];
   index: PrintedName[];
@@ -57,6 +58,22 @@ export function validateReading(pack: SeriesPack, value: unknown, volume: AtlasB
   const sections = [...r.coverage.reviewed,...r.coverage.partial];
   if (sections.length !== new Set(sections).size || sections.some(s => !volume.sections.some(c => c.id === s))) return false;
   const hasMap = (n: number) => Number.isInteger(n) && n >= 1 && n <= r.plates!.length;
+  if(r.towns!==undefined){
+    if(pack.legacy || !Array.isArray(r.towns) || new Set(r.towns.map(t=>t?.city)).size!==r.towns.length)return false;
+    const local=(p:unknown)=>Array.isArray(p) && p.length===2 && p.every(Number.isFinite)
+      && p[0]>=0 && p[0]<=120 && p[1]>=0 && p[1]<=90;
+    const path=(p:unknown,n:number)=>Array.isArray(p) && p.length>=n && p.every(local);
+    for(const sheet of r.towns){
+      if(!sheet || !places.has(sheet.city) || typeof sheet.source!=='string' || !sheet.source.trim())return false;
+      const earlier=pack.volumes.slice(0,pack.volumes.findIndex(b=>b.id===volume.id));
+      if(sheet.map===undefined ? !earlier.some(b=>b.id===sheet.volume) :
+        sheet.volume!==volume.id || !hasMap(sheet.map) || !r.plates[sheet.map-1]?.places?.includes(sheet.city))return false;
+      const t=sheet.plan;
+      if(!t || (t.anchor!==undefined && !local(t.anchor)) || !path(t.wall,3) || !path(t.shore,2) || (t.waterReturn!==undefined && !path(t.waterReturn,2)) || !Array.isArray(t.sites) || !Array.isArray(t.roads)
+        || !t.sites.every(s=>s && local(s.at) && ['gate','dome','keep','arena'].includes(s.kind))
+        || !t.roads.every(line=>line && path(line.points,2)))return false;
+    }
+  }
   if (!Array.isArray(r.index) || !r.index.every((i:PrintedName) => i && typeof i.name === 'string' && hasMap(i.map)
       && (i.place === undefined || r.plates?.[i.map-1]?.places?.includes(i.place)))
     || !Array.isArray(r.names) || !r.names.every((label:MapName) => label && typeof label.id === 'string'

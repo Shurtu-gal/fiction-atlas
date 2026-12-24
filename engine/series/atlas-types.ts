@@ -169,6 +169,7 @@ export interface MapPanel extends PhysicalSheet {
   hasStory?: boolean;
   charted?: boolean;
   schematicTown?: boolean;
+  town?: import('../terrain/printed-town.ts').PrintedTown;
   plan?: { note: string; source: string; edition?: string };
 }
 export interface MapSnapshot extends Omit<Snapshot, 'panels'> {

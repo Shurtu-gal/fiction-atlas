@@ -189,6 +189,27 @@ export function compileReview(review:Review) {
       const prior=index===0?[]:review.plates.filter(p=>review.volumes.slice(0,index).some(b=>b.id===(p.volume??review.volumes[0].id)))
         .flatMap(p=>review.places.filter(s=>!s.learned && s.plate===p.id).map(s=>[s.at[0],s.at[1],s.radius??10] as const));
       const reading=makeReading(book,id,plates,mentions,visits,prior);
+      for(const town of review.towns??[]){
+        const plate=review.plates.find(p=>p.id===town.plate);
+        const city=pack.geography.find(p=>p.id===town.city);
+        assert.ok(plate && city?.kind==='city','City plan needs a printed source and host settlement');
+        const sourceVolume=plate.volume??review.volumes[0].id;
+        const map=available.findIndex(row=>row.source===plate)+1;
+        if(!map && !review.volumes.slice(0,index).some(v=>v.id===sourceVolume))continue;
+        const source=map ? plates[map-1].reference : attribution(plate.id);
+        const plan=town.plan;
+        (reading.towns??=[]).push({city:city.id,volume:sourceVolume,source,plan,...(map?{map}:{})});
+        const base={maps:map?[map]:[],city:city.id,region:city.name};
+        unique([...plan.sites,...plan.roads],'city feature');
+        for(const {id,name,note,at:[x,z]} of plan.sites){
+          const reach=5;
+          reading.names.push({...base,id,name,kind:'landmark',note,path:[[x-reach,z],[x+reach,z]]});
+        }
+        for(const {id,name,points} of plan.roads){
+          if(!name)continue;
+          reading.names.push({...base,id,name,kind:'road',note:'Approximate course on the city map.',path:points});
+        }
+      }
       const revealed=viewpoints.filter(([section])=>safe.has(section));
       if(revealed.length)reading.viewpoints=Object.fromEntries(revealed);
       for(const line of review.water)if(line.label){

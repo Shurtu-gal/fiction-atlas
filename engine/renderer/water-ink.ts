@@ -71,7 +71,9 @@ function lineBatch(size: number, color: number, linewidth: number, worldUnits: b
     if(!worldUnits) material.vertexShader=material.vertexShader.replace('offset *= linewidth;',`
       float clipDepth = position.y < .5 ? clipStart.w : clipEnd.w;
       float projectedWidth = vWaterWidth * .5 * resolution.y * projectionMatrix[1][1] / max(.001, clipDepth);
-      offset *= max(linewidth, projectedWidth);
+      // A cartographic stroke should never expand into a blunt-ended
+      // river covering the terrain outside a close-up sheet.
+      offset *= clamp(projectedWidth, linewidth, 6.0);
     `);
     // Preserve the derivative-based soft edge without also sending the
     // faded opacity to multisample coverage during normal alpha blending.
@@ -214,7 +216,7 @@ export class WaterInk {
     }
   }
 
-  update(camera: THREE.Camera, width: number, height: number, cut: THREE.Vector4, blend: number, pixelRatio = 1) {
+  update(camera: THREE.Camera, width: number, height: number, cut: THREE.Vector4, blend: number, pixelRatio = 1, localBank = false) {
     this.cut.value.copy(cut);
     this.blend.value = blend;
     this.density.value = pixelRatio;
@@ -269,8 +271,8 @@ export class WaterInk {
         const style = this.projectedInk ? undefined : chooseWaterStyle({ ...local, width, kind: 'channel', importance: 'major' }, channel.styles[i - 1]);
         channel.styles[i - 1] = style;
         const bankWeight = style?.bankWeight ?? 0;
-        const startCoverage = this.channelCoverage(a, cut, blend, channel.width);
-        const endCoverage = this.channelCoverage(b, cut, blend, channel.width);
+        const startCoverage = this.channelCoverage(a, cut, blend, channel.width,localBank);
+        const endCoverage = this.channelCoverage(b, cut, blend, channel.width,localBank);
         if (startCoverage <= 0 && endCoverage <= 0) continue;
         if (bankWeight > 0) bankCount = writeReach(this.banks, bankCount, bankWeight);
         if (bankWeight < 1) strokeCount = writeReach(this.strokes, strokeCount, 1 - bankWeight);
