@@ -159,3 +159,17 @@ test('a basin rejects misplaced, crossing and overlapping islands',()=>{
   broken.water.find(f=>f.id==='gods-eye-run')!.holes=[[[251,293],[252,295],[253,293]]];
   assert.throws(()=>compileReview(broken),/Expected a lake island/);
 });
+
+test('the opening South plate places a dry island inside Gods Eye, clear of its outlet',()=>{
+  const network=compileWater(chart.water);
+  const island=chart.source.geography.find(p=>p.id==='isle-of-faces')!;
+  assert.equal(island.kind,'island');
+  const [x,y]=island.at;
+  assert.ok(network.shoreDistance(x,y)<-.5);
+  for(let i=0;i<48;i++){
+    const a=i*Math.PI/24;
+    assert.ok(network.shoreDistance(x+2.5*Math.cos(a),y+1.85*Math.sin(a))>0);
+  }
+  assert.ok(network.shoreDistance(251.24,300.86)>0);
+  assert.ok(network.shoreDistance(...chart.source.geography.find(p=>p.id==='gods-eye')!.at)>0);
+});

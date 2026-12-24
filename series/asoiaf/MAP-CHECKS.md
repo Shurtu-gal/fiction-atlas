@@ -113,3 +113,7 @@ The [settlement register](FIRST-PASS.md) accounts for 45 city records. The group
 - [ ] **Relief** · `hills-norvos`, `velvet-hills`
 - [ ] **Cover · forest** · `qohor-wood`
 - [ ] **Cover · steppe** · `flatlands`
+
+### Update to the South sheet findings, 25 December
+
+The original single-ring observation above describes the earlier build. James Sinclair’s *The South*, book 1 opening plate 00002.jpg, places the Isle of Faces inside Gods Eye near pixel (307, 306) on the 557 × 824 sheet. The independent smaller book 3 rendering agrees on the separation. The print establishes a name and position at the first opening, without any story or settlement claim. I traced the outer bays and an approximate dry ring, kept the outlet in the southern end and placed the lake anchor in open water below the island. The importer checks the inner shore for intersections. The geography tests sample dry ground, a full circuit of water and the outlet. The associated road and river findings above still need their own checks.
