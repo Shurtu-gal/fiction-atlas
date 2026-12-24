@@ -1,17 +1,21 @@
 import * as THREE from 'three';
+import { buildVegetation,type PlantInstance } from '../../../engine/renderer/vegetation.ts';
+import { architectureSurface as surface, shadeArchitecture } from '../../../assets/architecture/micro-surfaces.ts';
 import type { Point } from '../../../engine/series/atlas-types.ts';
-import { avenue, bankDistance, corridors, docks as landings, lake, line, markets, quarry, river } from '../letheras-plan.ts';
+import { avenue, bankDistance, corridors, docks as landings, lake, line, markets, quarry, river, yards } from '../letheras-plan.ts';
 
 type Height = (x: number, z: number) => number;
 type Vertex = readonly [x: number, y: number, z: number];
 type Lot = { x: number; z: number; width: number; depth: number };
 type Paint = { walls: string[]; roofs: string[]; stone: string };
+type Finish = typeof surface[keyof typeof surface];
 type Architecture = (lot: Lot, roof: 'gable' | 'hip' | 'flat' | 'tower', project: (point: Point) => Point,
   height: number, palette: Paint) => void;
 
 const lightStone = new THREE.Color(0xc3b69b);
 const darkStone = new THREE.Color(0xa99880);
 const paving = new THREE.Color(0xbaa98c);
+const coping = new THREE.Color(0xd2bf9f);
 const wards = { walls: ['d6bb94','beae8e','ddc899'], roofs: ['896044','ab784d','63766d','57675f'], stone: 'baab8d' };
 const docks = { walls: ['c9b28a','d9c09a','ab9a7e'], roofs: ['526e63','576663','92704d','876353'], stone: 'b1a68d' };
 const southernWards = { walls: ['d3ba94','c2ad8b','d9c39e'], roofs: ['9b6849','aa7858','8d674e','69766b'], stone: 'b4a588' };
@@ -31,36 +35,108 @@ function strip(a: Point, b: Point, width: number): Point[] {
 }
 
 function batch() {
-  const positions: number[] = [], colors: number[] = [];
-  function face(tint: THREE.Color, ...points: readonly Vertex[]) {
+  const positions: number[] = [], colors: number[] = [], architecture: number[] = [];
+  function face(tint: THREE.Color, finish: Finish, points: readonly Vertex[]) {
+    const origin = new THREE.Vector3(...points[0]);
+    const first = new THREE.Vector3(...points[1]).sub(origin);
+    const second = new THREE.Vector3(...points[2]).sub(origin);
+    const normal = new THREE.Vector3().crossVectors(first, second).normalize();
+    const usePlan = finish === surface.paving && Math.abs(normal.y) > .65;
+    const tangent = new THREE.Vector3(-normal.z, 0, normal.x);
+    if (!tangent.lengthSq()) tangent.set(1, 0, 0);
+    if (finish === surface.timber) {
+      // Follow the long axis of planks, beams and posts, including end grain.
+      tangent.copy(first);
+      const edge = new THREE.Vector3();
+      for (let i = 1; i < points.length; i++) {
+        edge.set(...points[(i+1)%points.length]).sub(new THREE.Vector3(...points[i]));
+        if (edge.lengthSq() > tangent.lengthSq()) tangent.copy(edge);
+      }
+      const component = [tangent.x, tangent.y, tangent.z].reduce((a,b) => Math.abs(a) > Math.abs(b) ? a : b);
+      if (component < 0) tangent.negate();
+    }
+    tangent.normalize();
+    const cross = new THREE.Vector3().crossVectors(normal, tangent);
+    if (cross.y < 0) cross.negate();
+    const samples = points.map(p => {
+      if (usePlan) return [p[0], p[2], finish, 1];
+      const point = new THREE.Vector3(...p);
+      if (finish === surface.timber || finish === surface.plain) point.sub(origin);
+      return [point.dot(tangent), point.dot(cross), finish, 1];
+    });
     for (let i = 1; i < points.length - 1; i++) {
-      for (const p of [points[0],points[i],points[i+1]]) {
-        positions.push(...p);
+      for (const index of [0, i, i+1]) {
+        positions.push(...points[index]);
         colors.push(tint.r,tint.g,tint.b);
+        architecture.push(...samples[index]);
       }
     }
   }
-  function block(ring: readonly Point[], lower: readonly number[], upper: readonly number[], tint: THREE.Color) {
+  function block(ring: readonly Point[], lower: readonly number[], upper: readonly number[], tint: THREE.Color,
+    side: Finish, cap: Finish = side) {
     const bottom = ring.map((p,i) => vertex(p,lower[i]));
     const top = ring.map((p,i) => vertex(p,upper[i]));
+    const positiveWinding = ring.reduce((sum, [x,z], i) => {
+      const [nextX,nextZ] = ring[(i+1)%ring.length];
+      return sum + x*nextZ - z*nextX;
+    },0) > 0;
     for (let i = 0; i < ring.length; i++) {
       const j = (i+1) % ring.length;
-      face(tint,bottom[i],top[i],top[j],bottom[j]);
+      const panel = [bottom[i],top[i],top[j],bottom[j]];
+      face(tint,side,positiveWinding ? panel : panel.reverse());
     }
-    face(tint,...top.toReversed());
+    face(tint,cap,positiveWinding ? top.reverse() : top);
   }
   function mesh(name: string, shadow: boolean) {
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions,3));
     geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors,3));
+    geometry.setAttribute('architecture', new THREE.Float32BufferAttribute(architecture,4));
     geometry.computeVertexNormals();
-    const mesh = new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.92 }));
+    const material = new THREE.MeshStandardMaterial({ vertexColors:true,roughness:.92 });
+    shadeArchitecture(material);
+    const mesh = new THREE.Mesh(geometry,material);
     mesh.name=name;
     mesh.castShadow=shadow;
     mesh.receiveShadow=true;
     return mesh;
   }
   return { face, block, mesh };
+}
+
+type Batch = ReturnType<typeof batch>;
+
+function masonryCrossing(layer: Batch, a: Point, b: Point, width: number, start: number, end: number, rise: number) {
+  const length = Math.hypot(b[0]-a[0], b[1]-a[1]);
+  const count = Math.max(10, Math.ceil(length/.45));
+  const deck = (t: number) => start*(1-t)+end*t+.09+rise*Math.sin(Math.PI*t);
+  const opening = (t: number) => {
+    const sweep = Math.sqrt(Math.max(0,1-((t-.5)/.40)**2));
+    return Math.min(deck(t)-.24,-.24+(deck(.5)+.06)*sweep);
+  };
+  const edgeWidth = width > 1.5 ? .23 : .12;
+  const railHeight = width > 1.5 ? .26 : .19;
+  for (let i = 0; i < count; i++) {
+    const t = i/count, u = (i+1)/count;
+    const tile = strip(linear(a,b,t),linear(a,b,u),width);
+    const top = [deck(t),deck(u),deck(u),deck(t)];
+    const bottom = [opening(t),opening(u),opening(u),opening(t)];
+    const course = bottom.map(y => y+.16);
+    const trim = i%3 ? lightStone : coping;
+    layer.face(paving,surface.paving,tile.map((p,j)=>vertex(p,top[j])).reverse());
+    layer.face(darkStone,surface.masonry,tile.map((p,j)=>vertex(p,bottom[j])));
+    for (const [from,to] of [[0,1],[2,3]]) {
+      const panel = (lower: number[], upper: number[]) => [vertex(tile[from],lower[from]),vertex(tile[from],upper[from]),
+        vertex(tile[to],upper[to]),vertex(tile[to],lower[to])];
+      layer.face(trim,surface.masonry,panel(bottom,course));
+      layer.face(darkStone,surface.masonry,panel(course,top));
+      const rail = strip(tile[from],tile[to],edgeWidth);
+      const grade = [top[from],top[to],top[to],top[from]];
+      const crown = grade.map(y => y+railHeight+(i===0 || i===count-1 ? .10 : 0));
+      layer.block(rail,grade,crown,lightStone,surface.masonry);
+      layer.block(strip(tile[from],tile[to],edgeWidth+.04),crown,crown.map(y=>y+.045),coping,surface.masonry,surface.paving);
+    }
+  }
 }
 
 export function buildLetheras(height: Height, house: Architecture) {
@@ -95,7 +171,7 @@ export function buildLetheras(height: Height, house: Architecture) {
         const tile=strip(linear(a,b,step/count),linear(a,b,(step+1)/count),width);
         if (tile.some(p=>height(...p)<.12)) continue;
         const tint=paving.clone().multiplyScalar(.95+.08*Math.sin(i*3.17+step)**2);
-        streets.face(tint,...tile.toReversed().map(p=>vertex(p,height(...p)+lift)));
+        streets.face(tint,surface.paving,tile.toReversed().map(p=>vertex(p,height(...p)+lift)));
       }
     }
   }
@@ -113,8 +189,10 @@ export function buildLetheras(height: Height, house: Architecture) {
       const ring:Point[]=[[x,start],[x+.94,start+b-a],[x+.94,end+b-a],[x,end]];
       const from=height(x,a+side*1.20),to=height(x+.94,b+side*1.20);
       const top=[from,to,to,from].map(h=>Math.max(.26,h+.05));
-      stonework.block(ring,ring.map(p=>Math.min(-.26,height(...p)-.09)),top,
-        lightStone.clone().multiplyScalar(.92+.09*Math.sin(x*1.87)**2));
+      const course=top.map(y=>y-.065);
+      stonework.block(ring,ring.map(p=>Math.min(-.26,height(...p)-.09)),course,
+        lightStone.clone().multiplyScalar(.92+.09*Math.sin(x*1.87)**2),surface.masonry);
+      stonework.block(ring,course,top,coping,surface.masonry,surface.paving);
       lane([[x,a+side*2.22],[x+.94,b+side*2.22]],1.70,.09);
     }
   }
@@ -122,18 +200,7 @@ export function buildLetheras(height: Height, house: Architecture) {
   function bridge(a:Point,b:Point,width:number) {
     const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
     if (length<3 || length>12 || height(...a)<.12 || height(...b)<.12 || height(...linear(a,b,.5))>=-.10) return;
-    const start=height(...a),end=height(...b);
-    const top=(t:number)=>start+(end-start)*t+.09+.86*Math.sin(Math.PI*t);
-    const count=Math.ceil(length/.48);
-    for (let i=0;i<count;i++) {
-      const tile=strip(linear(a,b,i/count),linear(a,b,(i+1)/count),width);
-      const level=[top(i/count),top((i+1)/count),top((i+1)/count),top(i/count)];
-      bridges.block(tile,level.map(y=>y-.35),level,darkStone);
-      for (const [from,to] of [[0,1],[3,2]]) {
-        const rail=[level[from],level[to],level[to],level[from]];
-        bridges.block(strip(tile[from],tile[to],.25),rail,rail.map(y=>y+.30),lightStone);
-      }
-    }
+    masonryCrossing(bridges,a,b,width,height(...a),height(...b),.86);
   }
   for (const x of [39,80,93]) {
     const cut=banks(x);
@@ -207,14 +274,14 @@ export function buildLetheras(height: Height, house: Architecture) {
 export function buildCentralLetheras(height:Height,house:Architecture) {
   const group = new THREE.Group();
   group.name='Central Letheras';
-  const stone=batch(), roads=batch(), footbridges=batch(), platforms=batch(), cloth=batch(), trees=batch();
+  const stone=batch(), roads=batch(), footbridges=batch(), platforms=batch(), cloth=batch();
   const timber=new THREE.Color(0x855335), boards=new THREE.Color(0xbf8756);
   const canvas=[0xab4428,0x427a7e,0xe8bf74,0xa65835,0xf4dcaa].map(c=>new THREE.Color(c));
   const square=(x:number,z:number,w:number,d:number):Point[]=>[
     [x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2],
   ];
-  function solid(layer:ReturnType<typeof batch>, shape:Point[],bottom:number,top:number,color:THREE.Color) {
-    layer.block(shape,shape.map(()=>bottom),shape.map(()=>top),color);
+  function solid(layer:Batch, shape:Point[],bottom:number,top:number,color:THREE.Color,side:Finish,cap=side) {
+    layer.block(shape,shape.map(()=>bottom),shape.map(()=>top),color,side,cap);
   }
   const rand = (a:number,b:number)=>{
     const seed=Math.sin(19.371*a+64.5*b)*12413.137;
@@ -233,7 +300,9 @@ export function buildCentralLetheras(height:Height,house:Architecture) {
           const points=[at(j/n,radius-.04),at((j+1)/n,radius-.04),at((j+1)/n,radius+.6),at(j/n,radius+.6)];
           if(points.some(p=>bankDistance(...p)<-.13)) continue;
           const cap=points.map(p=>Math.max(.26,height(...p)+.045));
-          stone.block(points,points.map(()=>-.14),cap,j%4?lightStone:darkStone);
+          const ledge=cap.map(y=>y-.065);
+          stone.block(points,points.map(()=>-.20),ledge,j%4?lightStone:darkStone,surface.masonry);
+          stone.block(points,ledge,cap,coping,surface.masonry,surface.paving);
         }
       }
     }
@@ -277,7 +346,7 @@ export function buildCentralLetheras(height:Height,house:Architecture) {
         occupy(p,width*.5+1.0);
         const tile=strip(p,q,width);
         if(tile.some(v=>height(...v)<.10))continue;
-        roads.face(paving,...tile.toReversed().map(v=>vertex(v,height(...v)+.055)));
+        roads.face(paving,surface.paving,tile.toReversed().map(v=>vertex(v,height(...v)+.055)));
       }
     }
   }
@@ -297,17 +366,11 @@ export function buildCentralLetheras(height:Height,house:Architecture) {
     }
     if(start<4||end>intervals-4) continue;
     const from=linear(a,b,(start-4)/intervals),to=linear(a,b,(end+4)/intervals);
-    const groundA=height(...from),groundB=height(...to);
-    const level=(t:number)=>groundA*(1-t)+groundB*t+.065+.52*Math.sin(t*Math.PI);
-    for(let j=0;j<9;j++){
-      const p=linear(from,to,j/9),q=linear(from,to,(j+1)/9);
-      const tile=strip(p,q,.92);
-      const cap=[level(j/9),level((j+1)/9),level((j+1)/9),level(j/9)];
-      footbridges.block(tile,cap.map(y=>y-.24),cap,j%2?lightStone:paving);
-      occupy(p,1.35);
-    }
+    masonryCrossing(footbridges,from,to,.92,height(...from),height(...to),.52);
+    for(let j=0;j<=9;j++) occupy(linear(from,to,j/9),1.35);
   }
-  // Two groups of landing stages and a wider shipyard to the west.
+  // The two groups of commercial piers and the western shipyard follow the
+  // north bank. The deck furniture and slip profiles are illustrative.
   const northMark = (x:number) => {
     for (let i=1;i<river.length;i++) {
       const a=river[i-1],b=river[i];
@@ -315,19 +378,35 @@ export function buildCentralLetheras(height:Height,house:Architecture) {
     }
     return 0;
   };
-  for (const [lo,hi,count] of [[21.1,30.6,4],...landings.map(path=>[path[0][0],path.at(-1)![0],5])]) {
-    for(let i=0;i<count;i++) {
-      const x=lo+(hi-lo)*i/(count-1), edge=northMark(x), w=count===4?1.27:.78;
-      const z=edge-.12;
-      const length=count===4?3.68:2.69;
-      occupy([x,edge-1.2],1.75);
-      for(let j=0;j<10;j++) {
-        const tile=square(x,z+length*((j+.5)/10-.5),w,length*.098);
-        solid(platforms,tile,.34,.48,j%3?boards:timber);
-      }
-      for(const offset of [-.38,.38]) for(const s of [-.46,.46])
-        solid(platforms,square(x+offset*w,z+s*length,.17,.17),-.42,.65,timber);
+  function berth(x: number, width: number, length: number, slip: boolean) {
+    const edge = northMark(x), slope = (northMark(x+.15)-northMark(x-.15))/.30;
+    const unit = Math.hypot(1,slope);
+    const at = (across: number, along: number): Point => [x+(across-slope*along)/unit, edge+(slope*across+along)/unit];
+    const deck = (distance: number) => slip ? .25-distance*.17 : .45;
+    occupy(at(0,-1.2),width/2+1.2);
+    const count = Math.ceil(length/.23);
+    for(let j=0;j<count;j++) {
+      const from=length*(j/count-.52), to=from+length/count-.012;
+      const board = [at(-width/2,from),at(width/2,from),at(width/2,to),at(-width/2,to)];
+      const top = [deck(from),deck(from),deck(to),deck(to)];
+      platforms.block(board,top.map(y=>y-.10),top,j%5?boards:timber,surface.timber);
     }
+    for(const side of [-1,1]) {
+      const offset = side*width*(slip?.29:.39);
+      const from = -length*.49, to = length*.47;
+      const beam = strip(at(offset,from),at(offset,to),slip?.14:.13);
+      const top = [deck(from),deck(to),deck(to),deck(from)].map(y=>y+(slip?.055:-.10));
+      platforms.block(beam,top.map(y=>y-.13),top,timber,surface.timber);
+      for (const s of [-.45,.02,.43]) {
+        const along = length*s, [px,pz] = at(offset,along);
+        solid(platforms,square(px,pz,.15,.15),-.48,deck(along)+(slip?.07:.19),timber,surface.timber);
+      }
+    }
+  }
+  for (let i=0;i<3;i++) berth(linear(yards[0],yards.at(-1)!,(i+.18)/2.36)[0],1.62,3.65,true);
+  for (const [k,path] of landings.entries()) {
+    const start=path[0][0], end=path.at(-1)![0];
+    for(let i=0;i<5;i++) berth(start+(end-start)*i/4,k===0?.81:.95,2.56+.21*((i+2*k)%3),false);
   }
   for (const [k,[x,z]] of markets.entries()) {
     for(let i=-2;i<=2;i++) for(const j of [-1,1]) {
@@ -335,14 +414,27 @@ export function buildCentralLetheras(height:Height,house:Architecture) {
       if(site.some(p=>height(...p)<.22))continue;
       const y=height(px,pz);
       occupy([px,pz],1.85);
-      solid(roads,square(px,pz,1.48,1.58),y-.12,y+.046,lightStone);
-      solid(cloth,square(px,pz,1.06,.62),y+.05,y+.61,timber);
+      solid(roads,square(px,pz,1.42,1.49),y-.12,y+.046,lightStone,surface.masonry,surface.paving);
+      const counter = k===0 ? .59 : .52;
+      solid(cloth,square(px,pz,1.06,.62),y+.05,y+counter,timber,surface.timber);
+      solid(cloth,square(px,pz,1.16,.72),y+counter,y+counter+.08,boards,surface.timber);
       for(const dx of [-.52,.52]) for(const dz of [-.5,.5])
-        solid(cloth,square(px+dx,pz+dz,.09,.09),y,y+1.01,timber);
-      const ridge: Vertex[]=[[px-.71,y+1.24,pz],[px+.71,y+1.24,pz]];
+        solid(cloth,square(px+dx,pz+dz,.09,.09),y,y+1.04,timber,surface.timber);
       const pigment=canvas[(i+2+2*k+(j>0?1:0))%canvas.length];
-      for(const side of [-1,1]) cloth.face(pigment,[px-.71,y+.89,pz+side*.68],
-        [px+.71,y+.89,pz+side*.68],ridge[1],ridge[0]);
+      const ridge = y+(k===0?1.29:1.20), eave = y+.96;
+      for(let panel=0;panel<5;panel++) {
+        const x0=px-.68+panel*.272, x1=x0+.272;
+        const tint=panel%2===0 ? pigment : canvas[k===0?4:2];
+        for(const side of [-1,1]) {
+          const z0=pz+side*.62, z1=pz+side*.34;
+          const outer: Vertex[]=[[x0,eave,z0],[x1,eave,z0],[x1,eave+.16,z1],[x0,eave+.16,z1]];
+          const inner: Vertex[]=[outer[3],outer[2],[x1,ridge,pz],[x0,ridge,pz]];
+          const hem: Vertex[]=[[x1,eave,z0],[x0,eave,z0],[x0,eave-.13,z0],[x1,eave-.13,z0]];
+          cloth.face(tint,surface.plain,side>0 ? outer : outer.reverse());
+          cloth.face(tint,surface.plain,side>0 ? inner : inner.reverse());
+          cloth.face(tint,surface.plain,side>0 ? hem : hem.reverse());
+        }
+      }
     }
   }
   // Different lot axes on the two banks keep the development parallel to
@@ -377,7 +469,7 @@ export function buildCentralLetheras(height:Height,house:Architecture) {
       occupy([x,z],1.98);
     }
   }
-  const leaf=[0x50784c,0x42634b,0x739058,0x637845].map(color=>new THREE.Color(color));
+  const trees:PlantInstance[]=[];
   // Group trees on the lake walk and on the less built-up fringes.
   for(let i=0;i<520;i++) {
     const angle=i*2.39996;
@@ -386,16 +478,14 @@ export function buildCentralLetheras(height:Height,house:Architecture) {
     const z=i<28?lake[1]+r*Math.cos(angle):5+72*rand(i,34);
     if(occupied.has(key(x,z))||height(x,z)<.52|| (i>=28 && z>20 && z<62 && rand(i,6)>.28)) continue;
     const y=height(x,z),size=.43+rand(i,9)*.52;
-    const peak:Vertex=[x,y+size*2.3,z],trunk:Vertex=[x,y-.08,z];
-    for(let j=0;j<6;j++){
-      const ring=(k:number):Vertex=>[x+Math.cos(k*Math.PI/3)*size,y+size*.94,z+Math.sin(k*Math.PI/3)*size];
-      trees.face(leaf[i%4],peak,ring(j+1),ring(j));
-      trees.face(leaf[(i+1)%4],trunk,ring(j),ring(j+1));
-    }
+    trees.push({x,y,z,height:size*2.93,bearing:angle,form:i%6===1?1:i%3===0?2:0,shade:rand(i,39)});
     occupy([x,z],.94);
   }
+  const grove=buildVegetation(trees,[],height);
+  grove.object.name='Lake walk and groves';
+  grove.update(16,0);
   group.add(roads.mesh('Letheras streets',false),stone.mesh('Stone embankments',true),
     footbridges.mesh('Canal bridges',true),platforms.mesh('Timber piers',true),
-    cloth.mesh('Market awnings',true),trees.mesh('Lake walk and groves',true));
+    cloth.mesh('Market awnings',true),grove.object);
   return group;
 }
