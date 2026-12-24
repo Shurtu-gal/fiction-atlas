@@ -1,4 +1,5 @@
-import { discoveryAreas, insideDiscovery } from '../src/map-discovery.ts';
+import { composeMap } from '../src/geographic-atlas.ts';
+import { discoveryAreas, insideDiscovery, type DiscoveryArea } from '../src/map-discovery.ts';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -56,6 +57,9 @@ test('the duplicated western sheets show coast, corridor and inland territories 
 
 test('each exported chapter contains exactly its printed maps, released mentions and verified scene settings', () => {
   const byBook: Record<string, Mention[]> = JSON.parse(readFileSync('series/malazan/research/mentions.json','utf8'));
+  // Reconstruct the inheritance from completed books only. A new entry in
+  // the universal guide or a mention must never clear a future map.
+  const inherited = new Map<string, DiscoveryArea>();
   let seen = 0;
   for (const [index, volume] of library.entries()) {
     const completed = new Set<string>();
@@ -78,6 +82,15 @@ test('each exported chapter contains exactly its printed maps, released mentions
         }
       }
       assert.deepEqual(r.scenes,expected);
+      assert.deepEqual(r.priorDiscovery, [...inherited.values()], volume.id+' '+id+' inherited geography');
+      if (id === positions.at(-1)!.id) {
+        const charted = new Set([...platesByBook[index].flatMap(p=>p.places), ...expected.map(s=>s.place)]);
+        const guides = r.names.filter(n=>n.maps.length && !n.city);
+        for (const area of discoveryAreas(composeMap(geography,{},raw).panels, charted, guides)) {
+          const key = area[0]+','+area[1];
+          if (area[2] > (inherited.get(key)?.[2] ?? 0)) inherited.set(key,area);
+        }
+      }
       if (id==='start') assert.deepEqual([raw.panels,raw.entries],[[],[]]);
       else assert.ok(raw.entries.length,volume.id+' has no opening story records');
       if (index === 0 && completed.size<=7) {
