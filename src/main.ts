@@ -582,8 +582,17 @@ function drawIndex(current: Snapshot) {
     const region = f.region ? ' · '+f.region : '';
     addSearchRow(f.name,nameKind[f.kind]+region+scale+(f.maps.length?' · Opening map '+f.maps.join(' & '):''),'place',()=>showName(f));
   }
-  if (!query) list.append(node('li', 'entry-group', 'World geography'));
-  for (const area of areas) if (area!==directArea && (query || !mentionAt(area.id))) addAreaRow(area);
+  if (query) {
+    for (const area of areas) if (area!==directArea) addAreaRow(area);
+  } else {
+    const remaining = areas.filter(area=>!mentionAt(area.id));
+    for (const anchored of [true,false]) {
+      const group = remaining.filter(area=>Boolean(area.anchor)===anchored);
+      if (!group.length) continue;
+      list.append(node('li','entry-group',anchored?'World geography':'Local insets'));
+      group.forEach(addAreaRow);
+    }
+  }
   if (!query && print.length) list.append(node('li','entry-group','On the printed maps'));
   for (const f of print) if (!exact.includes(f)) addPrintedRow(f);
   list.scrollTop = 0;
@@ -606,7 +615,7 @@ function addPrintedRow(f:PrintedName) {
 function addAreaRow(area: Panel) {
   const type = area.geography?.kind;
   const title = type ? type[0].toUpperCase() + type.slice(1) : area.anchor ? 'Map area' : 'Local inset';
-  const note = area.plan?.source ?? (!area.geography && area.hasStory ? 'Chapter location' : mentionAt(area.id)) ?? (charted.has(area.id) && reading?.plates.some(p => p.places.includes(area.id))
+  const note = (!area.geography && area.hasStory ? 'Chapter location' : mentionAt(area.id)) ?? area.plan?.source ?? (charted.has(area.id) && reading?.plates.some(p => p.places.includes(area.id))
     ? 'On the opening map' : undefined);
   addSearchRow(area.name, note ? title + ' · ' + note : title, 'place', () => {
     hideDetails();

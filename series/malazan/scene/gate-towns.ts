@@ -259,7 +259,7 @@ export function buildGateTown(id: Town, height: Height, house: House): THREE.Gro
     const remoteBase = Math.min(height(remoteX - 1.9, remoteZ), height(remoteX + 1.9, remoteZ)) + .25;
     arch(roadArch, (u, v) => [remoteX + u, remoteZ + v], remoteBase, 1.93, .53, 2.1, 3.13, warmStone, lightStone);
     roadArch.add(city, 'Balahn road arch');
-    const approach: Point[] = [[approachX(-3), -3], [x, northGateZ], [x, courtZ], [60, 50], [62.5, 63], [64, 75]];
+    const approach: Point[] = [[29,-41],[37,-30],[42,-19],[approachX(-3), -3], [x, northGateZ], [x, courtZ], [60, 50], [62.5, 63], [64, 75]];
     pave(approach, 3.23, 0xcab08d, .105);
 
     const concourse = rectangle(x, courtZ, 15.7, 9.3);

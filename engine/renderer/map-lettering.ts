@@ -7,6 +7,17 @@ type Line = { feature:MapName; group:SVGGElement; guide:SVGPathElement; caption:
 type Projection = (p: Point, local:boolean) => Point | undefined;
 const distance = (a:Point,b:Point) => Math.hypot(a[0]-b[0],a[1]-b[1]);
 
+function compactLabelBox(x:number,y:number,c:number,s:number,half:number,bend:number):Box {
+  // The quadratic baseline runs between zero and bend. Reserve space
+  // for the 14px lettering and its outline above and below that baseline.
+  const top = Math.min(0,bend)-15, bottom = Math.max(0,bend)+6;
+  const middle = (top+bottom)/2, height = (bottom-top)/2;
+  const cx = x-s*middle, cy = y+c*middle;
+  const ex = Math.abs(c*half)+Math.abs(s*height);
+  const ey = Math.abs(s*half)+Math.abs(c*height);
+  return {left:cx-ex,right:cx+ex,top:cy-ey,bottom:cy+ey};
+}
+
 // Only visible type is drawn. An invisible guide sets the curvature and never
 // masquerades as a road, boundary or route. All dimensions here are CSS pixels.
 export class MapLettering {
@@ -123,7 +134,7 @@ export class MapLettering {
           const x = p[0] - s*offset, y = p[1] + c*offset + 3;
           const ex = Math.abs(c*half)+Math.abs(s*10)+Math.abs(s*bend);
           const ey = Math.abs(s*half)+Math.abs(c*11)+Math.abs(c*bend);
-          const box={left:x-ex,right:x+ex,top:y-ey-3,bottom:y+ey};
+          const box = compact ? compactLabelBox(x,y,c,s,half,bend) : {left:x-ex,right:x+ex,top:y-ey-3,bottom:y+ey};
           if (box.left<5||box.top<5||box.right>width-5||box.bottom>height-5) continue;
           if (occupied.some(r=>box.left<r.right+3&&box.right>r.left-3&&box.top<r.bottom+2&&box.bottom>r.top-2)) continue;
           guide.setAttribute('d','M '+(-half)+' '+bend+' Q 0 '+(-bend)+' '+half+' '+bend);

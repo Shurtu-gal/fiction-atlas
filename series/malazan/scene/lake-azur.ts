@@ -80,9 +80,10 @@ export const basinInk = `
     if (p.x>699. && p.x<720. && p.y>198. && p.y<212. && pixel<.48) {
       float trailDistance=1.;
       ${trailMarks(rhiviTrail)}
-      float size=clamp(pixel*1.15,.084,.16);
+      float size=clamp(pixel*1.15,.037,.16);
       float soft=pixel*.6;
-      float fade=1.-smoothstep(.23,.48,pixel);
+      float fade=(1.-smoothstep(.23,.48,pixel))*smoothstep(.016,.044,pixel);
+      fade*=mix(smoothstep(1.6,3.8,length(p-vec2(700.,211.))),1.,smoothstep(.048,.11,pixel));
       float edge=size+max(pixel,.045);
       paper=mix(paper,vec3(.92,.74,.43),.80*fade*(1.-smoothstep(edge-soft,edge+soft,trailDistance)));
       paper=mix(paper,vec3(.089,.034,.011),fade*(1.-smoothstep(size-soft,size+soft,trailDistance)));
