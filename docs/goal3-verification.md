@@ -1,0 +1,26 @@
+# Malazan geography review
+
+The [plate register](../series/malazan/research/plate-register.md) records the treatment of 20 opening maps across the ten novels. The [separate catalogue](../series/malazan/research/map-catalogue.md) accounts for all 31 Malazan Maps listings and identifies which ones overlap. Seven are city plans. The catalogue includes different eras, local sheets and maps from outside the ten books. Research notes and the [local visual comparison](../.review/goal3/compare.html) contain later geography. Keep them outside the reader.
+
+## What changed
+
+- The [eastern](../series/malazan/research/review-east.md), [northern](../series/malazan/research/review-north.md) and [western](../series/malazan/research/review-west.md) checks compare the edition with the rendered geography. The register counts occurrences across printings. There are 204 world destinations, 351 regional guides, 119 local guides, five aliases and 325 references that lead to the printed sheet only. Some destinations represent a host region. Ambiguous or unsupported placements keep a source without an invented coordinate.
+- The atlas keeps Lake Azur legible at small sizes. Ordinary lakes use separate thresholds for appearing and disappearing. Basin shading and fine contour lines respond to size. The river ink remains continuous at distance. The water audit covers 127 chart features, 21 local features and 11 connections. Malaz City's two river walks stay on land and the river continues upstream. Blackdog and Moranth have grouped stands, intermediate foliage and ground cover.
+- Use **City plans** on the overview or **Explore city** from a relevant region. Thirteen physical destinations have dedicated treatment. The remaining 56 of the 69 city sites retain illustrative layouts. Darujhistan has its own renderer. The other 68 reuse the material library at close range. Buildings are illustrative even in cities with a published plan.
+- Unta keeps its street clearance and eastern wharves across books. Its gardens and painted skyline appear separately. Coral has an earlier and a later shore plan. The historical inset has no world pin and becomes available only when the river description is safe. Search groups local insets separately. See [placement](map-spaces.md) and [reader history](reading-and-time.md) for the distinction between a new source and a physical change.
+
+## Reproduction
+
+Build with `npm run build`. Run `node scripts/check-release.mjs`, `node scripts/plate-register.ts --check`, `node scripts/audit-water.ts` and `node --test tests/*.test.ts`. With the local Goal 2B build present, run `node scripts/check-malazan-plates.ts` to check all 273 positions. Each phase of the city plans is verified against the novel and chapter. Map names changed at 273 positions. The lookup index and accumulated exploration each changed at 246. The strict story comparison reported differences at 29 positions. The additional audit checked the exact centre and extent of the revised Sekala and Vathar guides at 16 and 23 positions respectively, including overlap. All other story fields matched.
+
+The release and 154 unit checks passed. The local build has manifest digest `7964f4562cc1d847132bf448395ba3714af657f7937f918f7606f5e4267f9870`. The minified client still exceeds Vite’s 500 kB warning threshold.
+
+The production run in `.review/goal3/phase3-final.log` passed 90 of 92 tests. Two new assertions read description text from the source field. After that correction, the test caught houses moving when a road layer disappeared in the next book. The fix keeps the same open space across checkpoints. Both widths passed in the 22-test rerun, alongside seven development checks. The rerun also covers the unplaced index group and the updated caption. See `.review/goal3/verified-views.log`.
+
+To review the captures locally, run `node scripts/goal3-review.mjs`. It assembles 112 views, including 32 pairs, from this machine’s private review folders. The terrain pairs use matched zoom distances. The city comparisons use the same navigation actions. Unta’s framing has widened to include its waterfront. Its two checkpoint views use identical framing. The comparison remains separate from the reader.
+
+The final Malaz City paving change passed another 11 production tests covering the full two-width plate tour and city catalogue, the fresh close-ups, selected journeys and the smallest window. All 92 production cases have a passing result across these runs. The last rerun was targeted. The verified copy is in `.review/goal3/verified-build-final/`. Check the release, walkthrough and unit logs in `.review/goal3/geography8.log` and `.review/goal3/malaz-walks.log`.
+
+## Limits
+
+A test that reaches a source does not validate a whole map. The opening-sheet tour samples one target on each sheet at 1440 and 680 pixels. The city tour covers every named city plan at 1280 and 680 pixels. The detailed terrain comparison samples two forests and several zoom levels around Genabackis. Local widths, colour, tree density, roof positions, road bends and relief are interpretive. The [story audit](../ROADMAP.md) remains a later goal. [Goal 9B](../GOAL-9B.md) owns the final cross-world artwork, motion and texture review.

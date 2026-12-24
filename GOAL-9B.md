@@ -8,6 +8,8 @@ Make every built atlas readable and convincing through the full descent, from a 
 - Inspect the worst cases in the running atlas. Start with flat roofs, featureless walls and ground, repeating stone, dense and sparse tree stands, distant rivers, lake contours, ports and the seam between town and region. Include at least one oblique grazing angle. Test a late and an early state of a changed place.
 - Keep measurements for cold start, warm return, frame times including the 95th percentile, visible triangles, texture residency, bytes and the number of resources after repeated travel. Keep device, pixel ratio, route, checkpoint and viewport fixed. A different device needs a new baseline.
 
+Preserve these [Goal 3 review cases](docs/goal3-verification.md) in the comparison set. Malaz City and Letheras have textured buildings, but roof repetition, verge transitions and the endings of narrow streets remain visible. The upper ends of rivers can look blunt at close range. Forests are denser but need less uniform crowns and a better transition to the grass. Compare the unplaced inset edges with the main world. A history change must keep the same camera on the same place, even as the objects in view change.
+
 ## Improve the material library and each world
 
 1. Fit the size of tiles, stones, boards and ground details to the local scene. Vary large patterns without making the texture slide on motion. Keep horizon silhouettes, foundations, doorways and shadows legible with scans switched off.
