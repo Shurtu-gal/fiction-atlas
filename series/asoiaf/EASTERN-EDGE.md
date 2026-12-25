@@ -2,7 +2,21 @@
 
 **Internal review. Contains geography from later volumes.** Coordinates are in the `known-world` chart, with east and south increasing. Point and segment indexes are zero-based. A segment is indexed by its starting point. [Reviewed geometry](review.json) · [Source register](SOURCES.md)
 
-## Where the printed coast ends
+## Wider physical survey
+
+The 2012 *Known World* sheet by Jonathan Roberts supplies the north coast beyond the Free Cities, Ibben and the northern island banks, the Red Waste coast, the Jade Sea islands, and the headlands on either side of the Saffron Straits. The local overview, eastern detail, Asshai detail and *Slaver’s Bay* were read together. Adam Whitehead’s world relief after Galanix helped resolve the wooded coast, the north Sothoryos headlands and visible stretches of both shores farther south. Whitehead and Galanix draw on the published world map. Agreement between them helps resolve legibility and does not count as an independent witness. [The Known World and detail images](https://www.fantasticmaps.com/2013/03/official-world-map-of-a-song-of-ice-and-fire/) · [Slaver’s Bay](https://www.fantasticmaps.com/2013/03/slavers-bay/) · [Whitehead’s relief and forest map](https://atlasoficeandfireblog.wordpress.com/2016/03/28/details-of-the-maps-roads-mountains-forests/)
+
+The four Quartermaester variants share a February 2012 reconstruction by theMountainGoat, based on Tear’s map. They support a broad transition into northern Sothoryos and are weaker evidence for the Southern Sea island groups and the land east of Slaver’s Bay. Martin identified those differences before the published atlas appeared. The image legend credits theMountainGoat and Tear with underlying copyright attributed to George R. R. Martin. It specifies CC BY-NC-SA 3.0 Unported, requiring attribution, noncommercial use and a compatible licence when sharing an adaptation. The four archived files served only as comparisons. Jonathan Roberts’ publisher illustrations and Whitehead’s reconstruction remain private study references with their image reuse terms unconfirmed. The reader uses the newly redrawn coordinates without the source images or their typography. [Quartermaester](https://quartermaester.info/) · [Speculative map and source notes](https://www.sermountaingoat.co.uk/map/) · [CC BY-NC-SA 3.0 Unported](https://creativecommons.org/licenses/by-nc-sa/3.0/)
+
+The mainland uses the two novel-sheet coast controls at `(606.748, 258.760)` and `(790.510, 511.903)`. The eastern registration narrows progressively to fit the `1000 × 600` frame and brings the published end of the east coast into the chart. Island sizes and ridge heights remain schematic. The longer published Sothoryos coast and Naath’s complete outline fit after registering the south locally to the mapped island chain. Naath and the existing Sothoryos region pin move onto their revised land. The southern feather starts independently near the limit of each truncated landmass, with open water in between. The printed north-facing Ulthos shore and the Saffron Straits remain visible. The full sizes of Sothoryos and Ulthos and the continuation beyond the last eastern sheets remain unresolved.
+
+The new features are physical geometry without map labels, city models, routes, political borders or chronology. The external cartography is recorded as a physical source rather than a chapter sheet. The existing plate and prose gates still govern the names. Check the original Meereen and New Ghis separation, then look east towards the main Jade Sea island at `(846, 530)` and the open Saffron Straits at `(934, 570)`. At `(722, 570)`, the Sothoryos bays and forest should read above the feather. The water between the two southern survey limits should remain blue at `(860, 600)`.
+
+## Earlier novel-sheet-only chart
+
+The details below document the pre-extension geometry and the controls that informed the registration. The indexed ring spans, old survey fades, and capture expectations refer to that earlier chart.
+
+### Where the printed coast ends
 
 The same artificial eastward extension appears in the saved 1280 px book 1 and book 5 overviews and the 680 px book 3 and book 5 overviews. It projects from north of the Forest of Qohor and east of Ghiscar to the right edge. Shelf lines make both extensions read as coast. The two open ends come from separate local charts.
 
@@ -14,14 +28,14 @@ The same artificial eastward extension appears in the saved 1280 px book 1 and b
 
 `eastern-shore` is a single 88-point fill ring. Segments `15–17` link p15 to p16 `(1000, 251.195)`, p17 `(1000, 512.463)`, and p18. The two points on `x=1000` were inserted by hand in `.review/goal7/draw.py`. Retain `18–87` followed by `0–15` as the continuous observed coast, including the `87→0` join. Points `55–87` come from the Free Cities sheet. The Valyria–Free Cities stitch at `54→55` is near Volantis and belongs to overlap review.
 
-## Treatment and controls
+### Earlier treatment and controls
 
 - Distinguish the closed polygon for land classification from the visible coast. Classify the three synthetic segments as an uncharted limit and keep them out of the shelf lines, surf, and relief used to depict a shoreline. No mapped coast joins p15 to p18. A straight chord between them cuts across the Valyria coverage and would put Meereen outside the land fill.
 - Fade to a neutral survey margin beyond the two supported ends. Use `free.bounds = [320.366, 191.741, 611.055, 447.253]` and `valyria.bounds = [536.817, 388.945, 795.991, 600]` as approximate coverage guides. At `(680, 330)` the ground is east of the Free Cities sheet and north of the Valyria coverage. At `(820, 465)` it is beyond Valyria's eastern frame. Keep this interior visually uncharted. A neutral fade also avoids drawing a hard stair along the sheet bounds. Keep the two coast runs visible right up to the fade and retain the bay, coast and islands inside the survey.
 - Check Qohor `(583.493, 313.214)` and Volantis `(565.406, 430.198)` on the western side. Check Mantarys `(626.471, 425.185)`, Meereen `(757.232, 407.583)`, Yunkai `(746.662, 421.561)` and Astapor `(731.393, 455.731)` along the Valyria coverage. Useful eastern wet controls are the Gulf of Grief pin `(691.460, 493.006)` and the Summer Sea pin `(674.625, 547.108)`. Preserve the independent `cedars-shore` and `new-ghis-shore` rings. `new-ghis-shore` spans `x=737.657–759.190`, `y=509.315–519.928`.
 - `sothoryos-shore` has a separate southern crop issue. Points `0–3`, `6–8` and `13–14` lie on `y=600` in the current review. Check the shoreline between points `9–12`, from `(716.908, 588.267)` to `(761.930, 598.104)`, against the printed northern Sothoryos coast. Any fill closure on the bottom frame should read as a survey limit. Keep Naath, the Basilisk Isles and the known coast distinguishable. The book 5 key covers some southeastern detail. Matching `valyria` and `valyria-5` bounds in the review do not establish a shared registration.
 
-## Width and checkpoint checks
+### Earlier width and checkpoint checks
 
 - **1280 px.** Load the book 5 overview at **Not started** and compare with `1280-a-dance-with-dragons-overview.png`. Follow the Shivering Sea shoreline east from Qohor's north and the Ghiscar shore east from the Gulf of Grief. Both should fade without long parallel shelf rings. Select Meereen and verify the pin remains dry at the river and bay. In overview or a nearby zoom, check that the New Ghis island is separated from the mainland by water.
 - **680 px.** Open the book 5 overview at **Not started** and compare with `680-a-dance-with-dragons-overview.png`. The former broad gold rectangle should read as a soft survey limit. Zoom once into the eastern part to check the bay and New Ghis, then rewind to book 1 at **Not started**. The fade should persist, and book 5 sheet access and any label lacking early evidence should follow their normal checkpoint gates.

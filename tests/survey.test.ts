@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { compileSurvey, type SurveyBounds } from '../engine/terrain/survey.ts';
+import { compileSurvey, surveyMargin, type SurveyBounds } from '../engine/terrain/survey.ts';
 
 const sheets: SurveyBounds[] = [[0, 0, 611.055, 600], [536.817, 388.945, 795.991, 600]];
 
@@ -48,12 +48,22 @@ import {read} from '../importer/files.ts';
 import {compileReview} from '../importer/compile.ts';
 import type {ChartData,Review} from '../importer/model.ts';
 
-test('the production chart derives its open limits directly from the two registered sheets',()=>{
+test('the production chart feathers beyond the wider survey and between its actual southern limits',()=>{
   const data=read<Review>('series/asoiaf/review.json');
   const chart=compileReview(data).get('worlds/asoiaf.json') as ChartData;
-  const unknown=compileSurvey(chart.survey!);
+  const source=data.physicalSources!.find(p=>p.id===data.easternSurvey![0].plate)!;
+  assert.deepEqual(chart.survey,[source.bounds]);
+  const unknown=surveyMargin(chart.survey,chart.northernEdge,chart.southernEdges)!;
   for(const place of chart.source.geography)assert.ok(unknown(...place.at)<.02,place.id);
-  for(const point of [[680,330],[820,465],[976,251],[930,512]])assert.equal(unknown(point[0],point[1]),1);
+  for(const [x,z] of [[680,330],[820,465],[930,512],[722,570],[934,570],[860,600]]){
+    assert.equal(unknown(x,z),0,[x,z].join(','));
+  }
+  for(const [x,z] of [[1000,270],[1000,530],[625,600],[715,600],[794,600],[911,600],[960,600]]){
+    assert.equal(unknown(x,z),1,[x,z].join(','));
+  }
+  assert(unknown(975,280)>.2 && unknown(975,280)<.6);
+  assert(unknown(715,590)>.2 && unknown(715,590)<.8);
+  assert(unknown(968,575)>0 && unknown(968,575)<.5);
   data.easternSurvey![0].plate='nonexistent';
   assert.throws(()=>compileReview(data),/Unregistered survey/);
 });

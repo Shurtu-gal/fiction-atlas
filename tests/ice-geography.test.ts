@@ -22,7 +22,7 @@ test('the five volumes preserve the trial IDs and withhold later control and cha
   assert.throws(()=>compileReview(broken),/Invalid change of control/);
 });
 
-test('all named settlements are on land and all 22 channel tips meet their receiving waters',()=>{
+test('all named settlements are on land and all 25 channel tips meet their receiving waters',()=>{
   const network=compileWater(chart.water);
   for(const place of review.places){
     const distance=network.shoreDistance(...place.at);
@@ -33,9 +33,10 @@ test('all named settlements are on land and all 22 channel tips meet their recei
     'the-green-fork':'trident','blue-fork':'trident','red-fork':'trident',tumblestone:'red-fork',
     'gods-eye-run':'blackwater',scourge:'greenblood','upper-rhoyne':'rhoyne',
     noyne:'rhoyne',qho:'rhoyne',selhoru:'rhoyne',
+    'inner-east-west-fork':'inner-east-long-basin','inner-east-outlet':'eastern-shore','shadow-land-river':'eastern-shore',
   };
   const rivers=network.features.filter(f=>f.geometry.type==='line');
-  assert.equal(rivers.length,22);
+  assert.equal(rivers.length,25);
   for(const f of rivers){
     if(f.geometry.type!=='line')continue;
     const tip=f.geometry.points.at(-1)!;
@@ -43,6 +44,25 @@ test('all named settlements are on land and all 22 channel tips meet their recei
     const receiver=network.features.find(w=>w.id===host)!;
     const overlap=(receiver.kind==='coast'?-1:1)*receiver.distance(...tip);
     assert.ok(overlap>=0&&overlap<2,f.id+' → '+host+' · '+overlap);
+  }
+  const outlet=rivers.find(f=>f.id==='inner-east-outlet')!;
+  const lake=network.features.find(f=>f.id==='inner-east-long-basin')!;
+  assert.ok(outlet.geometry.type==='line' && lake.distance(...outlet.geometry.points[0])>0);
+});
+
+test('the wider survey keeps islands separate, straits open and the eastern lakes inland',()=>{
+  const network=compileWater(chart.water);
+  const dry = [[680,330],[820,465],[822,182],[846,530],[910,539],[722,570],[948,575]] as const;
+  const sea = [[815,540],[854,557],[888,546],[934,570],[860,600]] as const;
+  const basins = [[929,374],[840,402]] as const;
+  for(const point of dry)assert.ok(network.shoreDistance(...point)<-1,point.join(','));
+  for(const point of [...sea,...basins])assert.ok(network.shoreDistance(...point)>1,point.join(','));
+  for(const point of basins)assert.ok(network.features.find(f=>f.id==='eastern-shore')!.distance(...point)>10);
+
+  for(const name of ['a-game-of-thrones/start','a-dance-with-dragons/epilogue']){
+    const checkpoint=output.get('checkpoints/asoiaf/'+name+'.json');
+    assert.ok(checkpoint,name);
+    assert.doesNotMatch(JSON.stringify(checkpoint),/inner-east|southeast-outer|jade-mainland|known-world-study|The Known World/);
   }
 });
 
