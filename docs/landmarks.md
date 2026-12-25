@@ -4,6 +4,8 @@
 
 ## Find a place or its evidence
 
+After `npm run atlas:build`, run `npm run inventory -- places-01` and open `.review/places-01/index.html` directly. A fresh name protects existing guides. Search by name, choose a series, filter to catalogue cities, and expand a chapter for its builders, sources and next checks. Append `#asoiaf/castle-black` or `#malazan/moons-spawn` for direct access. With the [private archive](private-archive.md) available, use `npm run inventory -- art-01 --private` to include local studies, historical captures where present and unmatched research leads. Keep this private guide beside its source checkout. No application server is required.
+
 | World | Places in compiled reader | Catalogue cities | Design and evidence |
 | --- | ---: | ---: | --- |
 | Malazan | 179 | 69 | [Malazan cities, insets and Moon’s Spawn](#malazan) |

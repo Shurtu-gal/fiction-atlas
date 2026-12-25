@@ -16,6 +16,7 @@
     "test:unit": "npm run atlas:build && node --test tests/*.test.ts",
     "test:e2e": "playwright test",
     "test": "npm run test:unit && npm run test:e2e",
+    "inventory": "node scripts/inventory/landmarks.mjs --guide",
     "review": "node scripts/review/compare.mjs",
     "review:check": "node scripts/review/check.mjs",
     "format": "prettier --write \"*.ts\" \"{assets,engine,importer,reader,scripts,series,tests}/**/*.{js,cjs,mjs,ts}\"",

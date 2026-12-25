@@ -1,5 +1,6 @@
 // Read the existing reader build. JSON goes to stdout; no captures or archives are changed.
 import { existsSync, readFileSync } from 'node:fs';
+import { writeGuide } from './write-guide.mjs';
 import { releases as inventoryReleases } from './releases.mjs';
 import { checkpointsFor } from '../../engine/reading/reading.ts';
 import { chartRecipe } from '../../series/chart-recipe.ts';
@@ -210,7 +211,38 @@ function captureReferences(archive, world, place, mobile = false) {
   }));
 }
 
+// These supplied studies arrived separately from the research catalogue.
+// Link only local evidence and keep it outside the reader's source records.
+const studies = {
+  'asoiaf/castle-black': [
+    'wall/wall.png',
+    'wall/portrait.png',
+    'wall/tower.png',
+    'wall/north.png',
+    'wall-castle-black-comparison.jpg',
+  ],
+  'asoiaf/the-wall': ['wall/wall.png', 'wall/north.png'],
+  'inheritance/ellesmera': ['ellesmera.png'],
+  'inheritance/uru-baen': ['urubaen.png'],
+  'inheritance/kirtan': ['kirtan-forest.png'],
+  'malazan/darujhistan': ['darujhistan.webp', 'darujhistan-styles.png'],
+  'malazan/moons-spawn': ['moons-spawn.png'],
+};
+
+function suppliedImages(world, id) {
+  return (studies[world + '/' + id] ?? [])
+    .map((name) => {
+      const path = 'references/images/' + name;
+      if (existsSync(new URL(path, root))) return path;
+      if (name.startsWith('wall/')) return '.review/black/art/' + name.slice(5);
+      return path;
+    })
+    .filter((path) => existsSync(new URL(path, root)));
+}
+
 const flags = process.argv.slice(2);
+const guide = flags[0] === '--guide' ? (flags.splice(0, 2)[1] ?? '') : undefined;
+if (guide !== undefined && !/^[a-z0-9-]+$/.test(guide)) throw Error('Provide a fresh guide name');
 const privateEvidence = flags.includes('--private');
 const selectors = flags.filter((flag) => flag !== '--private');
 if (selectors.length > 1 || selectors.some((selector) => !/^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(selector))) {
@@ -244,6 +276,7 @@ for (const [world, data] of Object.entries(inventory.worlds)) {
       geography: permanentPlace ?? null,
       ...(subSites && { printedSubSites: subSites }),
       ...(archive && {
+        suppliedImages: suppliedImages(world, id),
         references: placeReferences(archive, world, place.name, referenceIds),
         historicalCaptures: captureReferences(archive, world, id),
       }),
@@ -260,6 +293,7 @@ for (const [world, data] of Object.entries(inventory.worlds)) {
         visibility: 'At witnessed checkpoints only; positions are approximate. Never interpolate a route.',
         sightings,
         ...(archive && {
+          suppliedImages: suppliedImages(world, id),
           references: placeReferences(archive, world, name),
           historicalCaptures: ['pale', 'darujhistan', 'coral'].flatMap((place) =>
             captureReferences(archive, world, place, true),
@@ -292,18 +326,15 @@ for (const [world, data] of Object.entries(inventory.worlds)) {
 }
 
 if (!Object.keys(worlds).length) throw new Error('Unknown world: ' + worldFilter);
-console.log(
-  JSON.stringify(
-    {
-      schemaVersion: 1,
-      privateEvidenceRequested: privateEvidence,
-      ...(archive && {
-        archiveAvailable: archive.inventoryAvailable,
-        courtCaptureManifestAvailable: archive.framesAvailable,
-      }),
-      worlds,
-    },
-    null,
-    2,
-  ),
-);
+const result = {
+  schemaVersion: 1,
+  privateEvidenceRequested: privateEvidence,
+  ...(archive && {
+    archiveAvailable: archive.inventoryAvailable,
+    courtCaptureManifestAvailable: archive.framesAvailable,
+  }),
+  worlds,
+};
+
+if (guide) writeGuide(guide, result);
+else console.log(JSON.stringify(result, null, 2));
