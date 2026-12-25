@@ -2,6 +2,10 @@
 
 **Internal working file. Contains later geography.** [Goal 6](../../GOAL-6.md) · [Settlement designs and evidence](FIRST-PASS.md) · [Source decisions](SOURCES.md) · [Reviewed records](review.json)
 
+## Westlands physical geography follow-up
+
+The [source log](SOURCES.md#westlands-relief-and-drainage-follow-up) records the additional northern ranges, Rhovanion waterways and western and southern foothills. The [compiled checks](../../tests/arda-atlas.test.ts) sample the Rushdown confluences, dry islands at Girdley and Tol Brandir, separate Ethir channels, the Rhûn hills and woodland, and the transition from southern Ephel Dúath into Núrn. Place points, roads and reading releases use their prior registrations.
+
 ## Gondor and adjoining road and river networks
 
 The new traces connect Tharbad, the Fords of Isen, Edoras and Minas Tirith, with separate branches to Isengard and Helm’s Deep. At the other end of the Great West Road, the Pelennor link reaches the Anduin crossing at Osgiliath. The east-bank junction connects the Harad Road with the Morgul Vale. The Harad Road crosses the Poros and Harnen. A separate cross-river link joins Pelargir to the Poros crossing, and inland roads reach Pelargir from Minas Tirith and Lamedon. The standing Old Forest Road now joins the High Pass route on the east bank of the Old Ford and continues to the River Running.
