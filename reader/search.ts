@@ -1,5 +1,5 @@
-import type { AtlasEntry, MapSnapshot } from './atlas-types.ts';
-import { nameKind } from './chart-names.ts';
+import type { AtlasEntry, MapSnapshot } from '../engine/series/atlas-types.ts';
+import { nameKind } from '../engine/reading/chart-names.ts';
 import type { Reading } from '../engine/reading/reading.ts';
 
 export const kindLabels = { place: 'Place', character: 'Character', army: 'Army', route: 'Route' };

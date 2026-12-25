@@ -8,15 +8,15 @@ import {
   basinRivers,
   lakeDistance,
   lakeOutline,
-} from '../src/lake-azur.ts';
+} from '../series/malazan/scene/lake-azur.ts';
 import { fossLocal, tenderAxis } from '../series/malazan/daru-water.ts';
 import { data } from '../series/malazan/facts.ts';
 import { physicalSheets, storyLayers } from '../series/malazan/physical-sheets.ts';
 import { geography } from '../series/malazan/geography.ts';
-import { daruScale, daruWharf } from '../src/daru-art.ts';
-import { composeMap } from '../src/geographic-atlas.ts';
-import { buildSnapshot } from '../src/snapshots.ts';
-import { buildOpenTerrain, populateLandscape } from '../src/terrain-scene.ts';
+import { daruScale, daruWharf } from '../series/malazan/scene/daru-art.ts';
+import { composeMap } from '../engine/reading/geographic-atlas.ts';
+import { buildSnapshot } from '../engine/reading/snapshots.ts';
+import { buildOpenTerrain, populateLandscape } from '../series/malazan/scene/terrain-scene.ts';
 
 test('a free pan or regional route across Lake Azur uses the real city and shoreline, never a generic town', () => {
   const panel = composeMap(

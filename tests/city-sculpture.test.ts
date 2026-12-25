@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Mesh, Raycaster, Vector3 } from 'three';
-import { buildDaru, daruEastWall, daruScale, daruWharf } from '../src/daru-art.ts';
+import { buildDaru, daruEastWall, daruScale, daruWharf } from '../series/malazan/scene/daru-art.ts';
 import { geography } from '../series/malazan/geography.ts';
 import { cityNames } from '../series/malazan/labels-city.ts';
-import { along } from '../src/chart-names.ts';
+import { along } from '../engine/reading/chart-names.ts';
 
 test('the city has stable, grounded districts and finite texture coordinates', () => {
   const ground = (x: number, z: number) => Math.min(9, Math.max(-2, (z - 32) * 0.2 + Math.sin(0.2 * x)));

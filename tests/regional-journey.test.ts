@@ -1,13 +1,13 @@
+import { fileFor } from '../series/malazan/checkpoints.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { fileFor } from '../src/reading.ts';
 import { library } from '../series/malazan/library.ts';
-import type { Snapshot } from '../src/atlas-types.ts';
-import { daruEastWall, daruScale, daruWharf } from '../src/daru-art.ts';
+import type { Snapshot } from '../engine/series/atlas-types.ts';
+import { daruEastWall, daruScale, daruWharf } from '../series/malazan/scene/daru-art.ts';
 import { cityNames } from '../series/malazan/labels-city.ts';
 import { geography } from '../series/malazan/geography.ts';
-import { lakeOutline } from '../src/world-art.ts';
+import { lakeOutline } from '../series/malazan/scene/world-art.ts';
 
 const at = (n: number, id: string): Snapshot =>
   JSON.parse(readFileSync('public/' + fileFor(library[n - 1], id), 'utf8'));

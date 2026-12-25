@@ -61,11 +61,11 @@ try {
       continue;
     }
     const page = await openPage(1280);
-    await page.route('**/src/main.ts*', (route) =>
+    await page.route('**/reader/main.ts*', (route) =>
       route.fulfill({
         contentType: 'application/javascript',
         body: `
-      import {startLibrary} from '/src/library.ts';
+      import {startLibrary} from '/reader/library.ts';
       import {WorldMap} from '/engine/renderer/world-map.ts';
       document.head.insertAdjacentHTML('beforeend','<style>body{margin:0}#atlas>*:not(#map),#map>*:not(canvas){display:none}#map,canvas{display:block;width:100vw;height:100vh}</style>');
       startLibrary((pack,scene)=>{

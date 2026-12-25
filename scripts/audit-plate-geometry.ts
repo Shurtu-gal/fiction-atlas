@@ -1,9 +1,9 @@
+import { fileFor } from '../series/malazan/checkpoints.ts';
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { along, type MapName } from '../engine/reading/chart-names.ts';
 import type { Reading } from '../engine/reading/reading.ts';
 import { waterLineDistance } from '../engine/terrain/water.ts';
-import { fileFor } from '../src/reading.ts';
 import { geography } from '../series/malazan/geography.ts';
 import { library } from '../series/malazan/library.ts';
 import { canopyAt } from '../series/malazan/scene/world-art.ts';

@@ -1,8 +1,9 @@
+import { type Reading } from '../engine/reading/reading.ts';
+import { fileFor } from '../series/malazan/checkpoints.ts';
 // Audit what is actually published. Store the result outside the reader so a
 // search in an early volume cannot accidentally import future sheet keys.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
-import { fileFor, type Reading } from '../src/reading.ts';
 import { library } from '../series/malazan/library.ts';
 import { geography } from '../series/malazan/geography.ts';
 import { platesByBook } from '../series/malazan/plate-index.ts';

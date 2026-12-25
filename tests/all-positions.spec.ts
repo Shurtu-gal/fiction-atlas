@@ -1,8 +1,8 @@
+import { checkpointsFor, type Reading } from '../engine/reading/reading.ts';
+import { fileFor } from '../series/malazan/checkpoints.ts';
 import { expect, test } from '@playwright/test';
 import { library } from '../series/malazan/library.ts';
-import { checkpointsFor, fileFor } from '../src/reading.ts';
-import type { Reading } from '../src/reading.ts';
-import type { Snapshot } from '../src/atlas-types.ts';
+import type { Snapshot } from '../engine/series/atlas-types.ts';
 
 // Exercise the real selector, delivery path, renderer, search and cards for
 // every book position. Alternate widths to keep the large pass affordable.

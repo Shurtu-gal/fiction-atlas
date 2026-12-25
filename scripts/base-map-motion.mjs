@@ -145,16 +145,14 @@ function observeTextures() {
     // Only retain dimensions and an ID so the observer cannot keep textures alive.
     if (!ids.has(texture)) ids.set(texture, ++nextId);
     if (!textures.has(gl)) textures.set(gl, new Map());
-    textures
-      .get(gl)
-      .set(ids.get(texture), {
-        target: kind,
-        internalFormat,
-        width,
-        height,
-        depth,
-        levels: levels === null ? null : Math.trunc(levels),
-      });
+    textures.get(gl).set(ids.get(texture), {
+      target: kind,
+      internalFormat,
+      width,
+      height,
+      depth,
+      levels: levels === null ? null : Math.trunc(levels),
+    });
   }
   track('texStorage2D', (gl, [target, levels, format, width, height]) =>
     allocated(gl, target, format, width, height, 1, levels),

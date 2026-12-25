@@ -1,4 +1,4 @@
-import type { AtlasData, Fact, Reference, Snapshot } from './atlas-types.ts';
+import type { AtlasData, Fact, Reference, Snapshot } from '../series/atlas-types.ts';
 
 function referenceFor(
   fact: Fact,

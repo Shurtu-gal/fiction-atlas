@@ -6,12 +6,17 @@ import type { SceneProfile } from '../engine/series/scene.ts';
 import { mountAtlas } from '../engine/renderer/atlas.ts';
 import { startLibrary, chooseWorld } from './library.ts';
 import { storageKeys } from '../engine/reading/progress.ts';
-import { nameKind, type MapName, type PrintedName } from './chart-names.ts';
+import { nameKind, type MapName, type PrintedName } from '../engine/reading/chart-names.ts';
 import { checkpointsFor, type Reading } from '../engine/reading/reading.ts';
-import type { CloudDiscovery } from './map-discovery.ts';
-import type { AtlasEntry, MapPanel as Panel, MapSnapshot as Snapshot, SourceRef } from './atlas-types.ts';
-import { storyCoverage } from './coverage.ts';
-import { fieldNotes, type ChapterNotes } from './field-notes.ts';
+import type { CloudDiscovery } from '../engine/reading/map-discovery.ts';
+import type {
+  AtlasEntry,
+  MapPanel as Panel,
+  MapSnapshot as Snapshot,
+  SourceRef,
+} from '../engine/series/atlas-types.ts';
+import { storyCoverage } from '../engine/reading/coverage.ts';
+import { fieldNotes, type ChapterNotes } from '../engine/reading/field-notes.ts';
 
 function element<T extends HTMLElement = HTMLElement>(id: string): T {
   const match = document.getElementById(id);

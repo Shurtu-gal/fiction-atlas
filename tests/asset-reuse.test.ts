@@ -14,7 +14,7 @@ import {
 import { Facades } from '../assets/architecture/facades.ts';
 import { buildStoneArch, stoneArchId } from '../assets/architecture/stone-arch.ts';
 import { limestoneId, SurfaceCache, type LoadSurfaceTexture } from '../engine/materials/catalog.ts';
-import { drawCrossing } from '../src/daru-crossing.ts';
+import { drawCrossing } from '../series/malazan/scene/daru-crossing.ts';
 import { buildFord } from './fixtures/estuary/bridge.ts';
 
 test('opaque architectural shadows cannot retain a released colour map', () => {

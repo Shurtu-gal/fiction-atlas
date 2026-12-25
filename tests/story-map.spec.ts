@@ -1,6 +1,6 @@
+import { fileFor } from '../series/malazan/checkpoints.ts';
 import { expect, test, type Page } from '@playwright/test';
 import { library } from '../series/malazan/library.ts';
-import { fileFor } from '../src/reading.ts';
 
 async function visit(page: Page, name: string) {
   await page.locator('#search').fill(name);

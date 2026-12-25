@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Mesh, Raycaster, Texture, Vector3 } from 'three';
 import { data } from '../series/malazan/facts.ts';
-import { daruScale, daruWharf } from '../src/daru-art.ts';
-import { composeMap } from '../src/geographic-atlas.ts';
+import { daruScale, daruWharf } from '../series/malazan/scene/daru-art.ts';
+import { composeMap } from '../engine/reading/geographic-atlas.ts';
 import { geography } from '../series/malazan/geography.ts';
 import { physicalSheets, storyLayers } from '../series/malazan/physical-sheets.ts';
-import { buildSnapshot } from '../src/snapshots.ts';
-import { buildRegionalTerrain } from '../src/terrain-scene.ts';
+import { buildSnapshot } from '../engine/reading/snapshots.ts';
+import { buildRegionalTerrain } from '../series/malazan/scene/terrain-scene.ts';
 
 function city(checkpoint: string) {
   const panel = composeMap(

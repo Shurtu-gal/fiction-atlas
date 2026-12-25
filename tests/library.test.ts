@@ -1,9 +1,10 @@
+import { checkpointsFor, makeReading } from '../engine/reading/reading.ts';
+import { fileFor, isReading } from '../series/malazan/checkpoints.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { library } from '../series/malazan/library.ts';
 import { platesByBook } from '../series/malazan/plate-index.ts';
 import { geography } from '../series/malazan/geography.ts';
-import { checkpointsFor, fileFor, isReading, makeReading } from '../src/reading.ts';
 
 test('the 273 positions follow the omnibus, including both different endings', () => {
   const positions = library.map(checkpointsFor);

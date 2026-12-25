@@ -5,7 +5,7 @@ import { Box3, Mesh } from 'three';
 import type { MapLandmark } from '../engine/series/atlas-types.ts';
 import { validateSnapshot } from '../engine/reading/checkpoint.ts';
 import { checkpointsFor } from '../engine/reading/reading.ts';
-import { buildSnapshot } from '../src/snapshots.ts';
+import { buildSnapshot } from '../engine/reading/snapshots.ts';
 import { compileStory, type StoryRows } from '../series/malazan/compile-story.ts';
 import { library } from '../series/malazan/library.ts';
 import { data } from '../series/malazan/facts.ts';

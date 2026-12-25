@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Raycaster, Texture, Vector3 } from 'three';
 import { data } from '../series/malazan/facts.ts';
-import type { Point } from '../src/atlas-types.ts';
-import { daruRoadHeight, daruScale, daruWharf } from '../src/daru-art.ts';
-import { buildSnapshot } from '../src/snapshots.ts';
-import { buildRegionalTerrain } from '../src/terrain-scene.ts';
+import type { Point } from '../engine/series/atlas-types.ts';
+import { daruRoadHeight, daruScale, daruWharf } from '../series/malazan/scene/daru-art.ts';
+import { buildSnapshot } from '../engine/reading/snapshots.ts';
+import { buildRegionalTerrain } from '../series/malazan/scene/terrain-scene.ts';
 
 const city = buildSnapshot(data, 'chapter-5').panels.find((p) => p.id === 'darujhistan')!;
 const [x, z] = city.anchor!.at;

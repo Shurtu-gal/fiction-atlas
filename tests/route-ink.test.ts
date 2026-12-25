@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Line2 } from 'three/addons/lines/Line2.js';
-import type { AtlasEntry } from '../src/atlas-types.ts';
-import { drawRoute } from '../src/route-ink.ts';
+import type { AtlasEntry } from '../engine/series/atlas-types.ts';
+import { drawRoute } from '../engine/renderer/route-ink.ts';
 
 const entry: AtlasEntry = {
   id: 'walk',

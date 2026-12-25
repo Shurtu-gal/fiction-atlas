@@ -3,10 +3,10 @@ import test from 'node:test';
 import { Mesh, Raycaster, Vector3 } from 'three';
 import { data } from '../series/malazan/facts.ts';
 import { physicalSheets } from '../series/malazan/physical-sheets.ts';
-import type { Point } from '../src/atlas-types.ts';
-import { buildCityArt } from '../src/city-art.ts';
-import { buildSnapshot } from '../src/snapshots.ts';
-import { signedDistance } from '../src/terrain-scene.ts';
+import type { Point } from '../engine/series/atlas-types.ts';
+import { buildCityArt } from '../series/malazan/scene/city-art.ts';
+import { buildSnapshot } from '../engine/reading/snapshots.ts';
+import { signedDistance } from '../series/malazan/scene/terrain-scene.ts';
 
 const terrain = physicalSheets(data).genabaris.terrain;
 const land = terrain.find(({ tone }) => tone === 'land');

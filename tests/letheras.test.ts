@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Mesh } from 'three';
-import { buildCityArt } from '../src/city-art.ts';
+import { buildCityArt } from '../series/malazan/scene/city-art.ts';
 import { corridors, lake, local, wardHeight } from '../series/malazan/letheras-plan.ts';
 import { letherasNames } from '../series/malazan/labels-letheras.ts';
 

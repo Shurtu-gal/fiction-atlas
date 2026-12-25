@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import type { AtlasEntry, MapSnapshot } from '../src/atlas-types.ts';
-import { createSearchIndex, searchable } from '../src/search.ts';
+import type { AtlasEntry, MapSnapshot } from '../engine/series/atlas-types.ts';
+import { createSearchIndex, searchable } from '../reader/search.ts';
 const place = (name: string, aliases: string[] = []): AtlasEntry => ({
   name,
   id: name,

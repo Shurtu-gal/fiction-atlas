@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { PlaneGeometry } from 'three';
-import { sampleElevation, apronWeight, reliefNormals } from '../src/relief-grid.ts';
+import { sampleElevation, apronWeight, reliefNormals } from '../engine/terrain/relief-grid.ts';
 
 const field = { columns: 2, rows: 2, heights: [0, 3, 6, 20] };
 

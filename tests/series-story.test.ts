@@ -1,13 +1,12 @@
+import { checkpointsFor } from '../engine/reading/reading.ts';
+import { isSnapshot, fileFor } from '../series/malazan/checkpoints.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { library } from '../series/malazan/library.ts';
 import { compileStory, type StoryRows } from '../series/malazan/compile-story.ts';
-import { buildSnapshot } from '../src/snapshots.ts';
-import { checkpointsFor } from '../src/reading.ts';
-import { isSnapshot } from '../src/checkpoint.ts';
+import { buildSnapshot } from '../engine/reading/snapshots.ts';
 import { readFileSync } from 'node:fs';
-import { fileFor } from '../src/reading.ts';
-import type { Snapshot } from '../src/atlas-types.ts';
+import type { Snapshot } from '../engine/series/atlas-types.ts';
 
 test('two titles are linked in book two on the first explicit confirmation, without a sighting', () => {
   const read = (id: string): Snapshot =>

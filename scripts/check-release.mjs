@@ -1,3 +1,5 @@
+import { checkpointsFor } from '../engine/reading/reading.ts';
+import { fileFor } from '../series/malazan/checkpoints.ts';
 // Inspect the files the reader will receive, without calling the story compiler.
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -5,7 +7,6 @@ import { relative, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { library } from '../series/malazan/library.ts';
-import { checkpointsFor, fileFor } from '../src/reading.ts';
 
 const root = new URL('../', import.meta.url);
 const get = (path) => readFileSync(new URL(path, root));

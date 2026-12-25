@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { data } from '../series/malazan/facts.ts';
-import { buildSnapshot } from '../src/snapshots.ts';
+import { buildSnapshot } from '../engine/reading/snapshots.ts';
 
 test('the opening snapshot matches the independent prologue reading', () => {
   const before = buildSnapshot(data, 'start');

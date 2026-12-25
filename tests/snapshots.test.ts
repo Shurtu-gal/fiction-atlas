@@ -1,8 +1,8 @@
+import { isSnapshot } from '../series/malazan/checkpoints.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { buildSnapshot } from '../src/snapshots.ts';
-import { isSnapshot } from '../src/checkpoint.ts';
-import type { AtlasData, SourceRef } from '../src/atlas-types.ts';
+import { buildSnapshot } from '../engine/reading/snapshots.ts';
+import type { AtlasData, SourceRef } from '../engine/series/atlas-types.ts';
 
 const prologue: SourceRef = { section: 'Prologue', scene: 1, paragraph: 5 };
 const chapter: SourceRef = { section: 'Chapter 1', scene: 2, paragraph: 20 };

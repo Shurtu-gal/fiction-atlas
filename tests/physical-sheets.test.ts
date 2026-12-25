@@ -3,10 +3,10 @@ import test from 'node:test';
 import { Mesh } from 'three';
 import { data } from '../series/malazan/facts.ts';
 import { physicalSheets, storyLayers } from '../series/malazan/physical-sheets.ts';
-import type { Geography, MapSnapshot, Point } from '../src/atlas-types.ts';
-import { buildCityArt } from '../src/city-art.ts';
-import { composeMap } from '../src/geographic-atlas.ts';
-import { buildSnapshot } from '../src/snapshots.ts';
+import type { Geography, MapSnapshot, Point } from '../engine/series/atlas-types.ts';
+import { buildCityArt } from '../series/malazan/scene/city-art.ts';
+import { composeMap } from '../engine/reading/geographic-atlas.ts';
+import { buildSnapshot } from '../engine/reading/snapshots.ts';
 
 const places = [
   ['malaz-city', 'Malaz City', [543, 321]],

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Raycaster, Vector3 } from 'three';
-import { Facades } from '../src/architectural-materials.ts';
-import { daruRoadHeight as maitenRoadHeight } from '../src/daru-crossing.ts';
-import { daruRoadHeight, drawOuterRoads, nearOuterRoad } from '../src/daru-roads.ts';
+import { Facades } from '../assets/architecture/facades.ts';
+import { daruRoadHeight as maitenRoadHeight } from '../series/malazan/scene/daru-crossing.ts';
+import { daruRoadHeight, drawOuterRoads, nearOuterRoad } from '../series/malazan/scene/daru-roads.ts';
 
 const ground = (x: number, z: number) => {
   const d = Math.abs(x - 46);

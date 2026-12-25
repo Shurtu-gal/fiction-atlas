@@ -1,6 +1,6 @@
+import { fileFor } from '../series/malazan/checkpoints.ts';
 import { expect, test } from '@playwright/test';
 import { library } from '../series/malazan/library.ts';
-import { fileFor } from '../src/reading.ts';
 
 test('the last volume restores earlier terrain, labels and cards across consecutive changes', async ({
   page,

@@ -1,4 +1,4 @@
-import { openSeries } from '../../../src/main.ts';
+import { openSeries } from '../../../reader/main.ts';
 import { chartScene } from '../../../engine/terrain/chart.ts';
 import { estuary } from './series.ts';
 import { buildFord } from './bridge.ts';

@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { library } from '../series/malazan/library.ts';
 import { compileStory } from '../series/malazan/compile-story.ts';
-import { buildSnapshot } from '../src/snapshots.ts';
-import { composeMap } from '../src/geographic-atlas.ts';
+import { buildSnapshot } from '../engine/reading/snapshots.ts';
+import { composeMap } from '../engine/reading/geographic-atlas.ts';
 import { geography } from '../series/malazan/geography.ts';
-import { isReliefGrid, isTerrainMesh, sampleElevation } from '../src/relief-grid.ts';
+import { isReliefGrid, isTerrainMesh, sampleElevation } from '../engine/terrain/relief-grid.ts';
 
 const first = {
   s: 4,

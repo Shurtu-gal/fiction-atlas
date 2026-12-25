@@ -1,12 +1,15 @@
 import { chartRecipe } from '../series/chart-recipe.ts';
 import { preferences } from './preferences.ts';
-import { bundledSeries, library } from './series-registry.ts';
+import { malazan as bundledSeries } from '../series/malazan/series.ts';
+import catalog from '../series/library.json' with { type: 'json' };
 import { profile } from '../series/malazan/scene/profile.ts';
 import { defineSeries, type SeriesPack } from '../engine/series/pack.ts';
 import { chartScene } from '../engine/terrain/chart.ts';
 import type { SceneProfile } from '../engine/series/scene.ts';
 import type { ChartData } from '../importer/model.ts';
 
+// Only the original pack is bundled. The other charts load by ID on selection.
+const library = [{ id: bundledSeries.id, title: bundledSeries.title }, ...catalog];
 const { read, save } = preferences();
 const storageKey = 'fiction-atlas:library';
 type Launch = (pack: SeriesPack, scene: SceneProfile) => void;

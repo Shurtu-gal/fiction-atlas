@@ -1,3 +1,5 @@
+import { checkpointsFor, clearPlaces, makeReading, type Mention } from '../engine/reading/reading.ts';
+import { fileFor, isReading, isSnapshot } from '../series/malazan/checkpoints.ts';
 import { published, write } from '../importer/files.ts';
 import { capustanNames } from '../series/malazan/capustan-plan.ts';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -10,25 +12,16 @@ import { eastNames, eastIndex } from '../series/malazan/labels-east.ts';
 import { northNames, northIndex } from '../series/malazan/labels-north.ts';
 import { westNames, westIndex } from '../series/malazan/labels-west.ts';
 import { geography } from '../series/malazan/geography.ts';
-import { chartKey } from '../src/chart-names.ts';
-import {
-  checkpointsFor,
-  clearPlaces,
-  fileFor,
-  isReading,
-  makeReading,
-  type Mention,
-} from '../src/reading.ts';
-import { composeMap } from '../src/geographic-atlas.ts';
-import { discoveryAreas, mergeDiscovery, type DiscoveryArea } from '../src/map-discovery.ts';
+import { chartKey } from '../engine/reading/chart-names.ts';
+import { composeMap } from '../engine/reading/geographic-atlas.ts';
+import { discoveryAreas, mergeDiscovery, type DiscoveryArea } from '../engine/reading/map-discovery.ts';
 import { book } from '../series/malazan/book.ts';
 import { data } from '../series/malazan/facts.ts';
 import { compileStory, type StoryRows } from '../series/malazan/compile-story.ts';
 import { landmarkObservations } from '../series/malazan/scene/landmark-observations.ts';
 import { physicalSheets, storyLayers } from '../series/malazan/physical-sheets.ts';
-import { buildSnapshot } from '../src/snapshots.ts';
-import { isSnapshot } from '../src/checkpoint.ts';
-import { isReliefGrid, isTerrainMesh } from '../src/relief-grid.ts';
+import { buildSnapshot } from '../engine/reading/snapshots.ts';
+import { isReliefGrid, isTerrainMesh } from '../engine/terrain/relief-grid.ts';
 
 const checkpoints: readonly string[] = book.checkpoints.map((chapter) => chapter.id);
 const bySection: readonly string[] = book.checkpoints.map((chapter) => chapter.completed);

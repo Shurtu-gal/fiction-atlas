@@ -18,8 +18,8 @@
     "test": "npm run test:unit && npm run test:e2e",
     "review": "node scripts/review.mjs",
     "review:check": "node scripts/check-review.mjs",
-    "format": "prettier --write \"*.ts\" \"{assets,engine,importer,scripts,series,src,tests}/**/*.{js,mjs,ts}\"",
-    "format:check": "prettier --check \"*.ts\" \"{assets,engine,importer,scripts,series,src,tests}/**/*.{js,mjs,ts}\"",
+    "format": "prettier --write \"*.ts\" \"{assets,engine,importer,reader,scripts,series,tests}/**/*.{js,cjs,mjs,ts}\"",
+    "format:check": "prettier --check \"*.ts\" \"{assets,engine,importer,reader,scripts,series,tests}/**/*.{js,cjs,mjs,ts}\"",
     "check": "npm run format:check && tsc --noEmit"
   },
   "dependencies": {

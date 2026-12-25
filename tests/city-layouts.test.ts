@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto';
 import { Mesh } from 'three';
 import { citySites } from '../series/malazan/city-sites.ts';
 import { geography } from '../series/malazan/geography.ts';
-import { buildCityArt } from '../src/city-art.ts';
-import { sitePlan } from '../src/site-plan.ts';
+import { buildCityArt } from '../series/malazan/scene/city-art.ts';
+import { sitePlan } from '../engine/terrain/site-plan.ts';
 
 test('city plans run along the local bank and do not put a wharf in dry terrain', () => {
   const north = sitePlan('coast', (_, z) => (z < 40 ? -1 : 0.4), 0.1, 0.2);

@@ -7,7 +7,7 @@ test('the passage between the Malyn ports stays afloat at landscape scale', asyn
   await page.goto('/');
   const course = regionalJourney('house-of-chains', 'chapter-3', 125, 'Across the Malyn Sea from Tanys');
   const dry = await page.evaluate(async (points) => {
-    const path = '/src/world-art.ts';
+    const path = '/series/malazan/scene/world-art.ts';
     const art = (await import(path)).createWorldArt();
     const heights = art.hillside(698, 154, 0.05, 337);
     const invalid = [];
@@ -25,7 +25,7 @@ test('the passage between the Malyn ports stays afloat at landscape scale', asyn
 test('each northern hill guide runs over land and the two sides leave a valley', async ({ page }) => {
   await page.goto('/');
   const result = await page.evaluate(async (spines) => {
-    const path = '/src/world-art.ts';
+    const path = '/series/malazan/scene/world-art.ts';
     const art = (await import(path)).createWorldArt();
     const wet: string[] = [];
     for (const [name, line] of Object.entries(spines)) {
@@ -58,7 +58,7 @@ test('the detailed terrain puts settlements and labelled bodies of water on the 
     (p) => ['lake', 'city', 'channel', 'island'].includes(p.kind) || p.radius,
   );
   const misplaced = await page.evaluate(async (questions) => {
-    const mod = '/src/world-art.ts';
+    const mod = '/series/malazan/scene/world-art.ts';
     const art = (await import(mod)).createWorldArt();
     const errors: string[] = [];
     for (const entry of questions) {
@@ -88,7 +88,7 @@ test('the river past Li Heng has a wet channel at the spacing used for the open 
 }) => {
   await page.goto('/');
   const dry = await page.evaluate(async () => {
-    const path = '/src/world-art.ts';
+    const path = '/series/malazan/scene/world-art.ts';
     const art = (await import(path)).createWorldArt();
     const step = 1000 / (art.grid.columns - 1) / 8;
     const left = 487.5,
@@ -109,7 +109,7 @@ test('campaign towns stand on land and named waters stay connected at both terra
 }) => {
   await page.goto('/');
   const results = await page.evaluate(async () => {
-    const artPath = '/src/world-art.ts',
+    const artPath = '/series/malazan/scene/world-art.ts',
       labels = '/series/malazan/campaign-names.ts',
       waters = '/series/malazan/genabackis-water.ts';
     const art = (await import(artPath)).createWorldArt();

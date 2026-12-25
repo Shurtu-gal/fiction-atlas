@@ -1,11 +1,11 @@
-import { daruScale } from '../src/daru-art.ts';
+import { daruScale } from '../series/malazan/scene/daru-art.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Raycaster, Texture, Vector3 } from 'three';
 import { data } from '../series/malazan/facts.ts';
-import type { Panel, Point } from '../src/atlas-types.ts';
-import { buildSnapshot } from '../src/snapshots.ts';
-import { buildRegionalTerrain, sceneDepth, sceneWidth } from '../src/terrain-scene.ts';
+import type { Panel, Point } from '../engine/series/atlas-types.ts';
+import { buildSnapshot } from '../engine/reading/snapshots.ts';
+import { buildRegionalTerrain, sceneDepth, sceneWidth } from '../series/malazan/scene/terrain-scene.ts';
 
 function sampleLocalMesh(panel: Panel, scale: number) {
   assert.ok(panel.anchor && panel.relief);

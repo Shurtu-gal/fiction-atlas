@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { library } from '../series/malazan/library.ts';
 import { compileStory } from '../series/malazan/compile-story.ts';
-import { buildSnapshot } from '../src/snapshots.ts';
+import { buildSnapshot } from '../engine/reading/snapshots.ts';
 
 test('a published building area is inherited by sightings but not a mention, a rumour or another city', () => {
   const reference = {

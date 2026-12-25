@@ -1,9 +1,9 @@
+import { checkpointsFor } from '../engine/reading/reading.ts';
+import { isSnapshot, fileFor } from '../series/malazan/checkpoints.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import type { Snapshot } from '../src/atlas-types.ts';
-import { isSnapshot } from '../src/checkpoint.ts';
-import { checkpointsFor, fileFor } from '../src/reading.ts';
+import type { Snapshot } from '../engine/series/atlas-types.ts';
 import { library } from '../series/malazan/library.ts';
 
 const book = library[0],

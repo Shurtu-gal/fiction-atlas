@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Texture } from 'three';
-import { buildOpenTerrain } from '../src/terrain-scene.ts';
+import { buildOpenTerrain } from '../series/malazan/scene/terrain-scene.ts';
 
 const base = { columns: 321, rows: 193, heights: Array(321 * 193).fill(0.54) };
 const range = (x: number, z: number) => (x < 400 ? -1 : 0.6 + Math.max(0, 9 - Math.abs(z - 250) * 2));

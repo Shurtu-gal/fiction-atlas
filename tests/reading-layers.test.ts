@@ -1,5 +1,7 @@
-import { composeMap } from '../src/geographic-atlas.ts';
-import { discoveryAreas, insideDiscovery, type DiscoveryArea } from '../src/map-discovery.ts';
+import { checkpointsFor, clearPlaces, type Mention, type Reading } from '../engine/reading/reading.ts';
+import { isSnapshot, fileFor, isReading } from '../series/malazan/checkpoints.ts';
+import { composeMap } from '../engine/reading/geographic-atlas.ts';
+import { discoveryAreas, insideDiscovery, type DiscoveryArea } from '../engine/reading/map-discovery.ts';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,17 +9,8 @@ import { library } from '../series/malazan/library.ts';
 import { platesByBook } from '../series/malazan/plate-index.ts';
 import { sceneSettings } from '../series/malazan/scene-settings.ts';
 import { geography } from '../series/malazan/geography.ts';
-import { along } from '../src/chart-names.ts';
+import { along } from '../engine/reading/chart-names.ts';
 import type { StoryRows } from '../series/malazan/compile-story.ts';
-import { isSnapshot } from '../src/checkpoint.ts';
-import {
-  checkpointsFor,
-  clearPlaces,
-  fileFor,
-  isReading,
-  type Mention,
-  type Reading,
-} from '../src/reading.ts';
 
 test('a later book inherits mapped areas without importing earlier stories or revealing distant mentions', () => {
   const read = (index: number, section: string) =>
