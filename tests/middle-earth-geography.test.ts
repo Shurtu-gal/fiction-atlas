@@ -47,6 +47,19 @@ test('the western water shapes and the margins distinguish published shores from
   assert.ok(network.shoreDistance(997, 350) < 0, 'the clipped eastern land does not turn into sea');
 });
 
+test('South Gondor has distinct coastal bends and the surveyed shores meet the sheet edges', () => {
+  assert.ok(network.shoreDistance(540, 503) > 3, 'open water south of the Anduin delta');
+  assert.ok(network.shoreDistance(534, 521) < -1, 'coastal projection south of the bay');
+  assert.ok(network.shoreDistance(536, 545) > 1, 'recess midway to the Harnen');
+  assert.ok(network.shoreDistance(536, 555) < -1, 'land before the Harnen estuary');
+  assert.ok(network.shoreDistance(182, 1) > 2, 'water north of the rounded Forochel cape');
+  assert.ok(network.shoreDistance(182, 9) < -1, 'land inside the rounded Forochel cape');
+  assert.ok(network.shoreDistance(210, 1) > 0, 'Forochel opens beyond the north edge');
+  assert.ok(network.shoreDistance(295, 1) < 0, 'land east of the icebay meets the north edge');
+  assert.ok(network.shoreDistance(502, 599) > 0, 'sea west of the cropped Harad coast');
+  assert.ok(network.shoreDistance(507, 599) < 0, 'land east of the cropped Harad coast');
+});
+
 test('woodland and marsh transitions retain their relation to roads and the rivers', () => {
   const cover = compileCover(chart.cover!);
   assert.equal(cover(625, 170).kind, 'forest');

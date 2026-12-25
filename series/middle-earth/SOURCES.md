@@ -71,6 +71,12 @@ The Return reprints of panels 1–4, the Return front-matter contours and the we
 
 The source maps were consulted as cartographic evidence. The new geometry consists of authored lines, shapes and heights. No source artwork or textures accompany it.
 
+## Western and southern coastline refinement
+
+The owned Return reprints `Art_P1572.jpg`, `Art_P1574.jpg` and `Art_P1575.jpg` resolve the bends on either shore of the Icebay of Forochel and around the Gulf of Lune, the headland at Eryn Vorn, the Greyflood mouth and the Anfalas shore. Detail 4 shows a projection south of the Anduin delta followed by a shallower recess before the Harnen. Those coastal bends replace the nearly straight reach. The Greyflood centreline extends slightly through its revised mouth. Detail 3 and the Return front-matter contours cross-check the Serni opening and the separate channels of the Anduin fan.
+
+The northwest detail resolves the tip of the cape on the west side of Forochel below the printed edge. Water wraps around the cape into the icebay. The eastern shore cuts across the north edge, and the coast beyond the Harnen reaches the southern edge. Coast vertices between the registered geographic controls are schematic. The published detail sheets corroborate the detached Himling and Tolfalas and leave smaller offshore features unresolved.
+
 # Reading order for the three owned editions
 
 | Volume ID | Printed books | Narrative chapters | Other section starts | Checkpoints |
