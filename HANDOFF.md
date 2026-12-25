@@ -2,7 +2,7 @@
 
 **Branch** `v3-multiseries` in `/Users/aspadhy/personal/fiction-atlas`. The previous branch `v2-malazan` remains at `10ccfad`. Work in the local checkout where the private references and captures are available.
 
-**Next step** — Finish the [four-world plan](https://chatgpt.com/space/page_b80e42ecdef0819187a5bd526a659c25) with the reader. The latest request covers reference analysis and planning before implementation. The visual redesign still needs approval. Earlier goals, deadlines, spending targets and automatic continuation instructions in the [archive](docs/archive/GOAL.md) have expired.
+**Implementation approved.** Start the [four-world redesign](https://chatgpt.com/space/page_b80e42ecdef0819187a5bd526a659c25) with the base maps. Use the existing parsed series data, local reference images and saved comparisons. Skip EPUB parsing and repeat research. The planning phase is closed. Implementation and visual acceptance are separate. Old goals and deadlines in the [archive](docs/archive/GOAL.md) have expired.
 
 **Budget** — 4,000 credits total for this revision across all four series, including planning. A new chat does not restart the allowance. Check actual usage before reporting a balance. An early visual review after roughly 300–400 credits and a 2,000 / 2,000 split between maps and later work are proposals.
 
