@@ -7,6 +7,7 @@ import { buildHillVillage, hillVillageRise } from './hill-village.ts';
 import { buildTerracedPort } from './terraced-port.ts';
 import { buildOuterCanopy } from './outer-canopy.ts';
 import { buildWoodlandSite } from './woodland-site.ts';
+import { lightGlade } from './woodland-light.ts';
 import { surfaceControls } from './surface-field.ts';
 import { updateForestView } from '../renderer/vegetation.ts';
 import { buildChartWoods } from './chart-woods.ts';
@@ -444,6 +445,9 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       const ground=bindGroundMaterial(material,temperateGroundScans,
         new THREE.Vector2(chartWidth,chartDepth),redraw,undefined,scale,controls);
       groundLayers.set(patch,{ground,bounds});
+    }
+    if(form==='glade'||form==='loft'){
+      lightGlade(details,material,new THREE.Vector3(center[0],height(...center),center[1]),pigment);
     }
     return patch;
   }

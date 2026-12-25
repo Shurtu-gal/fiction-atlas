@@ -450,6 +450,27 @@ function hexDwelling(mesh: Sculpture, foliage: Sculpture, at: Point3, tree: Pine
           }
         }
       } else {
+        if (!upper) {
+          // Recess the face behind the roots. The threshold follows the
+          // curve as the stair flares out toward the clearing.
+          const behind=(p:Point3)=>blend(p,[at[0],p[1],at[2]],.135);
+          const frame=[left,...arch,right], inner=frame.map(behind);
+          mesh.strip(frame,inner,bark,.19);
+          for(const sign of [-1,1]){
+            const leaf=(t:number,y:number)=>bay(.5+sign*(opening-.06*t),tall*y,radius-.37-.73*t);
+            mesh.strip([leaf(0,0),leaf(1,0)],[leaf(0,.56),leaf(1,.64)],woven,.17);
+            const scroll=[[.012,.06],[.024,.53],[.15,.72],[.14,.82],[.06,.8],[.051,.72],[.092,.68]];
+            mesh.branch(scroll.map(([t,y])=>leaf(.22+4*t,.65*y)),[.05,.046,.041,.038,.034,.029,.022],brass,5,j);
+          }
+          for(let k=0;k<4;k++){
+            const y=.036-.14*k;
+            const steps=(d:number,h:number)=>Array.from({length:9},(_,i)=>
+              bay(.5+(i-4)*(.067+.009*k),h,radius+d+.12*Math.sin(i*Math.PI/8)));
+            const nose=steps(.41+.41*k,y);
+            mesh.strip(steps(k*.41-.16,y),nose,sapwood,.43);
+            mesh.strip(nose,steps(.41+.41*k,y-.16),bark,.32);
+          }
+        }
         // Overhead pendant hangs clear of the entrance.
         const lantern=move(arch[5],0,-.21,.07);
         mesh.branch([arch[5],lantern,move(lantern,0,-.15,0)],[.048,.155,.01],amber,6,j);
