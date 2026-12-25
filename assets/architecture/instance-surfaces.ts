@@ -6,6 +6,8 @@ const finishes=new Map<string,[Surface,string]>([
   ['gable',['Tile','shared:material/clay-tile']],
   ['block',['Limestone','shared:material/limestone']],
   ['round',['Limestone','shared:material/limestone']],
+  ['vault',['Limestone','shared:material/limestone']],
+  ['hip',['Tile','shared:material/clay-tile']],
   ['plaster',['Plaster','shared:material/plaster']],
   ['joinery',['Carpentry','shared:material/timber']],
 ]);

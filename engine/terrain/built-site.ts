@@ -1,4 +1,5 @@
 import {appendCascade} from './cascade.ts';
+import {vault,type SiteArchitecture} from '../../assets/architecture/structure.ts';
 import {plantFootprint} from './ground-cover.ts';
 import {boardwalks} from './boardwalk.ts';
 import * as THREE from 'three';
@@ -42,6 +43,7 @@ function plaster(){
 // Keep roofs, timber, stone and foliage in a handful of shared draw calls.
 // Unit meshes have their origin at the middle, with Y as the vertical axis.
 const shapes={
+  vault,hip:()=>new THREE.CylinderGeometry(.15,Math.SQRT1_2,1,4).rotateY(Math.PI/4),
   block:()=>new THREE.BoxGeometry(),round:()=>new THREE.CylinderGeometry(.5,.5,1,12),
   peak:()=>new THREE.ConeGeometry(.5,1,10),gable,
   crown:()=>new THREE.IcosahedronGeometry(.53,0),
@@ -52,7 +54,7 @@ const shapes={
 };
 type Shape=keyof typeof shapes;
 
-export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
+export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:SiteArchitecture) {
   const c=plan.colors,shadow='#302c27';
   const group=new THREE.Group();
   group.name='Chapter approach';
@@ -349,6 +351,7 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
     }
   }
 
+  if(architecture)plan=architecture.build(plan,{add,height,dry});
   const decks=boardwalks(plan.paths,height);
   for(const run of plan.paths)for(let k=1;k<run[1].length;k++){
     if(run[0]==='road')continue;

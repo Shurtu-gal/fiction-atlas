@@ -24,6 +24,7 @@ import { apronWeight,reliefNormals,sampleElevation } from './relief-grid.ts';
 import { siteChannelBank,siteChannels,siteRelief } from './site-relief.ts';
 import { dressInstances } from '../../assets/architecture/instance-surfaces.ts';
 import { buildSite } from './built-site.ts';
+import type {SiteArchitecture} from '../../assets/architecture/structure.ts';
 import { buildPrintedTown } from './printed-town.ts';
 import { signedDistance,worldGeometry } from './geometry.ts';
 import { drawWater } from '../renderer/water-surface.ts';
@@ -55,6 +56,7 @@ export interface ChartRecipe {
   framing?: SceneProfile['framing'];
   relief?: (x:number,z:number)=>number;
   builders?: Record<string,(panel:MapPanel,redraw?:()=>void)=>THREE.Object3D>;
+  architecture?:Record<string,SiteArchitecture>;
 }
 
 function worldMaterial(texture:THREE.Texture,cut:THREE.Vector4) {
@@ -136,7 +138,9 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     let controls:THREE.DataTexture|undefined;
     const groundMask=mountain ? new Float32Array(p.count*4) : undefined;
     const bank=panel?.terrain.some(shape=>shape.tone==='river'||shape.tone==='water') && sheetWaterDistance(panel);
-    const site=panel?.approach?.site;
+    const released=panel?.approach?.site;
+    const architecture=released && recipe.architecture?.[panel.id];
+    const site=released && architecture?.grade ? architecture.grade(released) : released;
     const town=panel && recipe.roof && !recipe.builders?.[panel.id] &&
       (panel.profile==='city' || panel.geography?.kind==='city' || panel.schematicTown);
     const center=panel && recipe.framing?.[panel.id]?.anchor || (panel?.profile==='coast' ? [81,45] : [w/2,d/2]) as Point;
@@ -365,7 +369,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     else if(site && relief){
       // Sample the same triangle heights the GPU sees. Thin raised paths can
       // otherwise sink behind an interpolated shoulder on a steep slope.
-      details.add(buildSite(site,relief.bank,sampledHeight()));
+      details.add(buildSite(site,relief.bank,sampledHeight(),architecture));
     }
     else if(port)details.add(buildTerracedPort(center,dry,height,form));
     else if(form==='wood'||form==='glade'||form==='loft'){
