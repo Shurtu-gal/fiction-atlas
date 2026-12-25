@@ -1,14 +1,51 @@
 import type {Point} from '../series/atlas-types.ts';
 import {waterBounds,waterLineDistance} from './water.ts';
-import {paperNoise} from './chart-art.ts';
+import {fleck,paperNoise} from './engraving.ts';
 
 export interface Crest {points:Point[];width:number;height:number}
+
+// Walk by distance along the divide, independent of the spacing of the
+// traced controls. A mid-slope fork and a lower distal spur create alternating
+// interfluves. The floor of each mapped river is still cut by the water field.
+function foothills({points,width,height}:Crest):Crest[]{
+  const ribs:Crest[]=[];
+  if(width<5 || height<3.6)return ribs;
+  const [a,b]=points[0];
+  let seed=Math.round(a*617+b*193);
+  const roll=()=>fleck(seed++,317);
+  let remaining=width*(.4+.5*roll());
+  for(let i=1;i<points.length;i++){
+    const [x,z]=points[i-1],dx=points[i][0]-x,dz=points[i][1]-z;
+    const length=Math.hypot(dx,dz);
+    if(!length)continue;
+    const u=dx/length,v=dz/length;
+    while(remaining<length){
+      const bend=roll()-.5;
+      for(const side of [-1,1]){
+        const reach=width*(1.35+1.37*roll()), spread=width*(.24+.24*roll());
+        const slope=height*(.32+.24*roll());
+        const offset=remaining+width*(roll()-.5)*.6;
+        const at=(t:number,turn:number):Point=>{
+          const run=offset+reach*(bend*t+turn), rise=side*reach*t;
+          return [x+u*run-v*rise,z+v*run+u*rise];
+        };
+        const foot=at(.59,.18*roll()-.09),elbow=at(.32,.22*roll()-.11);
+        ribs.push({points:[at(.14,0),elbow,foot],width:spread,height:slope});
+        ribs.push({points:[foot,at(.81,.24*roll()-.12),at(1,.43*roll()-.215)],
+          width:spread*.81,height:slope*(.43+.28*roll())});
+      }
+      remaining+=width*(.83+roll()*.98);
+    }
+    remaining-=length;
+  }
+  return ribs;
+}
 
 // A ridge is an authored watershed. Distort its spine by less than a third
 // of its breadth, then split the slopes into tributary ridges. Always use
 // chart coordinates so a zoomed patch samples the same folds as the paper.
 export function chartRelief(controls:readonly Crest[]){
-  const ridges=controls.map(crest=>{
+  const ridges=[...controls,...controls.flatMap(foothills)].map(crest=>{
     const b=waterBounds(crest.points), margin=crest.width*3.3;
     return {...crest,left:b.left-margin,right:b.right+margin,top:b.top-margin,bottom:b.bottom+margin};
   });
@@ -34,7 +71,7 @@ export function chartRelief(controls:readonly Crest[]){
       if(d>=3)continue;
       // Narrow arête over a broad foot. The skirt dies away before the
       // next valley, including where the ends of two spines meet.
-      const mass=r.height*(.35*Math.exp(-2.7*d)+.65*Math.exp(-d*d*.83));
+      const mass=r.height*(.40*Math.exp(-2.5*d)+.60*Math.exp(-d*d*.72));
       influence=Math.max(influence,mass);
     }
     if(influence<.003)return 0;

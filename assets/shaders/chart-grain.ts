@@ -77,14 +77,18 @@ export const chartGrain=/* glsl */`
     // individual crowns when a branch spans enough pixels to be legible.
     float stand=keys.a;
     float backing=texture2D(coastField,sheetUV(uv+vec2(-.002,.003))).a;
-    float wash=smoothstep(.08,.64,stand+.21*(grove.r-.5)+.12*(b.r-.5));
+    float wash=smoothstep(.09,.81,stand+.36*(grove.r-.5)+.24*(b.r-.5));
     float woods=wash*(1.-local);
     float detail=smoothstep(.02,.18,footprint);
-    float crown=(grove.g-.34)*1.92+(b.g-.36)*.58+(a.g-.35)*.53;
-    float moss=(grove.r-.5)*.50+(b.r-.5)*.16;
-    vec3 foliage=mix(land*vec3(.45,.68,.61),vec3(.021,.068,.036),.48);
-    foliage*=1.+clamp(crown*detail+moss,-.82,1.34);
-    foliage+=vec3(.097,.113,.027)*max(0.,crown+.42*moss)*detail;
+    float crown=(grove.g-.34)*1.29+(b.g-.36)*.44+(a.g-.35)*.43;
+    // Large stands vary with the drainage and light, at a much longer
+    // wavelength than the marks defining individual tree crowns.
+    float opening=weather(.024*p+1.9*weather(.036*p))+.42*weather(.061*p);
+    float moss=(grove.r-.5)*.64+(b.r-.5)*.29;
+    vec3 standColour=mix(vec3(.009,.047,.042),vec3(.104,.171,.051),smoothstep(-.26,.48,opening));
+    vec3 foliage=mix(land*vec3(.38,.62,.67),standColour,.67);
+    foliage*=1.+clamp(crown*detail+moss,-.78,1.27);
+    foliage+=vec3(.059,.069,.024)*max(0.,crown+.42*moss)*detail;
     land=mix(land,foliage,woods);
     land*=1.-.34*max(0.,backing-stand)*(1.-local)*(1.-smoothstep(.04,.2,keys.b));
     vec3 sea=colour*(1.+(a.b-.5)*.53+(c.b-.5)*.23+tone*.49);
