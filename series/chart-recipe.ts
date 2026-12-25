@@ -2,12 +2,22 @@ import type { ChartData } from '../importer/model.ts';
 import type { ChartRecipe } from '../engine/terrain/chart.ts';
 import { chartRelief } from '../engine/terrain/chart-relief.ts';
 import { districts, forestClimates } from './land-colour.ts';
-import { mordorTerrain } from './middle-earth/mordor.ts';
+import type { Geography } from '../engine/series/atlas-types.ts';
+import type { Elevation } from '../engine/series/scene.ts';
+import { westlandsTerrain } from './middle-earth/highlands.ts';
+import { alagaesiaTerrain } from './inheritance/highlands.ts';
+import { iceAndFireTerrain } from './asoiaf/highlands.ts';
 import { openCoast, outerCover, outerRanges } from './outer-shores.ts';
 
 // Bind optional terrain to the current edition's public geography. A series
 // can supply relief and stone without putting place IDs into the renderer.
-const geology = new Map([['middle-earth', mordorTerrain]]);
+export type Geology=(ridges:Elevation,places:readonly Geography[])=>
+  {relief:Elevation} & Pick<ChartRecipe,'bedrock'|'confinement'>;
+const geology = new Map<string,Geology>([
+  ['middle-earth',westlandsTerrain],
+  ['inheritance',alagaesiaTerrain],
+  ['asoiaf',iceAndFireTerrain],
+]);
 
 export function chartRecipe(chart:ChartData):ChartRecipe {
   const {id,geography}=chart.source;

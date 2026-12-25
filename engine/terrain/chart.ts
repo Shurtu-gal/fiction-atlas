@@ -41,6 +41,8 @@ export interface ChartRecipe {
   forestClimate?:(east:number,south:number)=>number;
   districts?:readonly District[];
   bedrock?:Bedrock;
+  // A narrow rock gorge can rise much faster than an alluvial bank.
+  confinement?:(east:number,south:number)=>number;
   survey?: readonly SurveyBounds[];
   strokes?: PlateLine[];
   northernEdge?: SurveyEdge;
@@ -90,7 +92,9 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const openWoods=new WeakMap<RegionalTerrain,(places: readonly MapPanel[], roads: readonly (readonly Point[])[])=>THREE.Group>();
   const heightAt=(x:number,z:number)=>{
     const dry=-terrainShore(x,z);
-    return dry<0 ? Math.max(-1.5,.35*dry) : Math.min(1,dry*.24)+(recipe.relief?.(x,z)??0)*THREE.MathUtils.smoothstep(dry,0,9);
+    if(dry<0)return Math.max(-1.5,.35*dry);
+    const bankWidth=dry>=9?9:9-7*(recipe.confinement?.(x,z)??0);
+    return Math.min(1,dry*.24)+(recipe.relief?.(x,z)??0)*THREE.MathUtils.smoothstep(dry,0,bankWidth);
   };
   const gradients=new WeakMap<ReliefGrid,ReliefGrid[]>();
   function surfaceNormals(grid:ReliefGrid){
@@ -215,7 +219,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
           // authored site grades alone. Return to the parent at the rim.
           const distance=-riverBank(east,south);
           if(distance>0 && distance<26){
-            const shoulder=distance*(.22+.008*distance+.076*roll+.068*drift);
+            const shoulder=distance*(.22+.008*distance+.076*roll+.068*drift+5.8*(recipe.confinement?.(east,south)??0));
             const cut=Math.min(local,shoulder);
             local=THREE.MathUtils.lerp(cut,local,THREE.MathUtils.smoothstep(distance,16,26));
           }
