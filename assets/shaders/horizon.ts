@@ -1,8 +1,14 @@
-// Outside the last control point there is no geographical assertion. Use a
-// short, irregular continuation of the pigments that actually touch the edge.
-// Open water can run to the horizon. Land loses contrast in an atmospheric
-// wash rather than acquiring a new straight coast at the paper boundary.
+import {margin} from '../../engine/terrain/outside.ts';
+
+// Continue the same land polygons beyond the survey. At the limit of the
+// illustration both land and sea yield to neutral paper, never to open sea.
 export const horizonInk=/* glsl */`
+  uniform sampler2D outerField;
+  uniform float sheetPad;
+  vec2 sheetUV(vec2 uv){
+    vec2 size=vec2(1000.,600.);
+    return (uv*size+sheetPad)/(size+2.*sheetPad);
+  }
   float edgeRand(vec2 p) {
     vec3 q=fract(p.xyx*vec3(.1067,.1099,.1727));
     q+=dot(q,q.yxz+33.33);
@@ -22,67 +28,55 @@ export const horizonInk=/* glsl */`
     float gap=-min(interior.x,interior.y);
     vec2 p=pos*.013;
     float depth=coverField.r;
-    if(gap < -54. && depth<.50)return colour;
+    float edge=gap-sheetPad;
+    if(edge<=-36. && depth<.48)return colour;
     float n=weather(p), banks=weather(vec2(p.x*.57+p.y*.83,p.y*.57-p.x*.83)*2.3+1.8*n);
     float broken=weather(p*7.43+1.4*banks)+.35*weather(p*18.6);
     float swirl=n+.51*banks+.20*broken;
-    float seaFade=smoothstep(115.,680.,gap-45.*swirl);
-    vec3 ocean=mix(vec3(.009,.044,.096),vec3(.004,.016,.029),seaFade);
     float tooth=weather(pos*1.8)+.38*weather(pos*vec2(.13,.51));
     float ribbon=weather(vec2(.36*pos.x,1.96*pos.y)+.6*banks);
-    ocean*=1.+.31*swirl+.26*weather(pos*.0038)+.18*tooth+.12*ribbon;
-    if(gap > 255.){ coverField=vec4(1.,0.,1.,0.);return ocean; }
-    vec3 printColour=mix(colour,ocean,smoothstep(.53,1.,depth)*.94);
-    if(gap < -54.)return printColour;
+    vec3 ocean=mix(vec3(.007,.037,.077),vec3(.018,.091,.138),
+      clamp(.46+.58*swirl+.47*weather(pos*.0038),0.,1.));
+    ocean*=1.+.15*tooth+.11*ribbon;
+    vec3 printed=mix(colour,ocean,smoothstep(.50,1.,depth)*.97);
+    if(edge<=-36.)return printed;
 
-    // Continue only the banks that really touch the survey boundary.
-    // Use a sheared field of inland samples for pigments, independently
-    // of land coverage, so neither an island nor an inlet gets replicated.
+    float fade=smoothstep(78.,304.,gap+swirl*53.);
+    vec3 paper=vec3(.134,.149,.142)*(1.+swirl*.21+.11*broken+.12*tooth);
+    if(gap>330.){coverField=vec4(0.,0.,1.,0.);return paper;}
+    vec2 texel=1./vec2(textureSize(outerField,0));
+    vec2 at=(.5*(pos+${margin}.)+.5)*texel;
+    vec2 terrain=textureLod(outerField,at,0.).rg;
+    float d=(terrain.r*255.-128.)/8.+(2.8*broken+.73*tooth)*smoothstep(1.,12.,gap);
+    float land=smoothstep(-.86,.86,d);
     vec2 over=pos-clamp(pos,vec2(0.),extent);
-    float r=length(over);
-    vec2 bend=vec2(-over.y,over.x);
-    vec2 edge=pos-over+bend*(.34+.67*n+.26*banks)+
-      (vec2(banks,broken)+vec2(broken,n)*.45)*min(11.,r*.52);
-    vec2 q=clamp(edge/extent,vec2(.0002),vec2(.9998));
-    q.y=1.-q.y;
-    float offshore=textureLod(field,q,min(4.6,1.+r*.096)).r;
-    vec4 bank=textureLod(field,q,.5);
-    float land=(1.-smoothstep(.016,.29,offshore))*smoothstep(.13,.68,bank.g);
-    float broad=1.-smoothstep(.015,.6,textureLod(field,q,5.8).r);
-    land*=mix(1.,broad,smoothstep(0.,34.,r));
-    float feather=weather(p*1.23+9.7)+.52*banks+.13*broken;
-    // A chart often ends exactly on a vegetation polygon. Blend across
-    // this last brush width with the undiluted wash a few units inland.
-    vec2 normal=vec2(step(interior.x,interior.y),step(interior.y,interior.x))*sign(.5*extent-pos);
-    // Gather the continuation from a strip running along the edge.
-    // Reflecting the normal coordinate here duplicates entire mountain peaks.
-    float drag=smoothstep(-45.,-3.,gap+14.*swirl);
-    vec2 back=edge-bend*.48;
-    back+=normal*(9.+7.*banks+6.*broken)*drag;
-    back+=min(26.,r*.86)*vec2(banks+.27*broken,broken*.59+n);
-    back=clamp(back,vec2(1.),extent-1.);
-    vec2 source=vec2(back.x/1000.,1.-back.y/600.);
-    float level=mix(.6,4.96,drag)+min(1.1,.042*r);
-    vec3 stain=textureLod(sheet,source,level).rgb;
-    float sea=smoothstep(.02,.55,textureLod(field,source,level).r);
-    vec3 echo=textureLod(sheet,q+normal*vec2(.008,-.014),min(6.,4.68+r*.055)).rgb;
-    vec3 outer=mix(stain,echo,.16+.75*sea);
-    outer*=1.+.56*swirl+.38*broken+.22*tooth;
-    vec3 cloud=mix(vec3(.022,.061,.094),vec3(.18,.26,.29),.52+.64*banks-.44*n);
-    cloud*=1.+.59*broken+.16*tooth;
-    float fog=smoothstep(-26.,64.,gap+feather*71.);
-    float visible=1.-smoothstep(10.,114.,gap+59.*feather);
-    outer=mix(outer,cloud,fog);
-    float coast=mix(coverField.g,land,smoothstep(0.,2.,gap));
-    // Carry the woodcut over the same strokes as the land pigment.
-    // The tree line dissolves in patchy stands well past the last sheet.
-    float trees=mix(coverField.a,bank.a,smoothstep(0.,4.,r));
-    float fade=smoothstep(-12.,70.,gap+feather*47.+swirl*26.);
-    coverField.a=trees*(1.-fade)*coast;
-    coverField.g=coast*visible;
-    coverField.b=smoothstep(15.,130.,gap+swirl*56.);
-    printColour=mix(printColour,cloud,smoothstep(-30.,9.,gap)*coast*fog);
-    float lead=mix(1.,clamp(34.+25.*swirl+19.*banks,16.,53.),coast*(1.-sea));
-    return mix(printColour,mix(ocean,outer,coast*visible),smoothstep(-lead,1.5,gap));
+    vec2 normal=gap>0.?normalize(over):vec2(0.,1.);
+    // Carry the regional colour, without stretching the last row of cliffs.
+    vec2 bank=pos-over+normal*(sheetPad-14.+9.*banks+5.*broken)
+      +vec2(-normal.y,normal.x)*(swirl+broken*.35)*min(32.,max(0.,edge)*.45);
+    bank=clamp(bank,vec2(0.,0.)-sheetPad,extent+sheetPad);
+    vec2 inner=sheetUV(bank/extent);
+    inner.y=1.-inner.y;
+    vec4 ink=textureLod(field,inner,4.);
+    vec3 soil=textureLod(sheet,inner,4.85).rgb;
+    vec3 base=mix(vec3(.24,.25,.149),soil,smoothstep(.26,.94,ink.g));
+    if(sheetPad==0.)base=vec3(.39,.54,.55);
+    float height=terrain.g*19.6;
+    float light=terrain.g-textureLod(outerField,at-vec2(1.2,1.)*texel,0.).g;
+    float rock=smoothstep(.5,4.7,height);
+    vec3 stone=mix(vec3(.184,.184,.16),vec3(.68,.72,.72),smoothstep(5.,11.,height+2.*broken));
+    vec3 ground=mix(base,stone,rock);
+    ground*=max(.28,1.+.54*swirl+.35*broken+.14*tooth+rock*clamp(light*4.4,-.67,.8));
+    float shoal=1.-smoothstep(.1,11.,-d);
+    vec3 coast=ocean+vec3(.018,.095,.093)*shoal*shoal;
+    coast+=vec3(.10,.14,.10)*(1.-smoothstep(.12,1.4,abs(d)));
+    float trees=ink.a*(1.-rock)*land;
+    float join=smoothstep(-34.,0.,edge+swirl*min(19.,max(0.,-edge)));
+    if(sheetPad==0. && gap<0.) {
+      land=coverField.g;
+      join*=smoothstep(.3,.97,land)*smoothstep(-25.,0.,gap);
+    }
+    coverField=mix(coverField,vec4(clamp(-d/12.,0.,1.),land,fade,trees),join);
+    return mix(printed,mix(mix(coast,ground,land),paper,fade),join);
   }
 `;

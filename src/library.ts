@@ -1,3 +1,4 @@
+import {openCoast,outerRanges} from '../series/outer-shores.ts';
 import catalog from '../series/library.json' with { type:'json' };
 import { activeSeries } from './series-registry.ts';
 import { profile } from '../series/malazan/scene/profile.ts';
@@ -62,10 +63,10 @@ async function switchTo(id:string,launch:Launch){
       const pack=defineSeries(chart.source);
       const palette=chart.palette;
       const recipe={
-        ...palette,water:chart.water,cover:chart.cover,survey:chart.survey,strokes:chart.strokes,northernEdge:chart.northernEdge,
+        ...palette,water:chart.water.map(openCoast),cover:chart.cover,survey:chart.survey,strokes:chart.strokes,northernEdge:chart.northernEdge,
         southernEdges:chart.southernEdges,
         highlights:chart.overview??pack.geography.map(p=>p.id),
-        relief:chartRelief(chart.ridges)
+        relief:chartRelief([...chart.ridges,...(outerRanges[id]??[])])
       };
       launch(pack,chartScene(pack,recipe));
     }

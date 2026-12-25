@@ -1,5 +1,5 @@
 import {bindGroundCover,groundCover} from './ground-cover.ts';
-import { surveyMargin,type SurveyBounds,type SurveyEdge } from './survey.ts';
+import { type SurveyBounds,type SurveyEdge } from './survey.ts';
 import { bindGroundMaterial, pathMargins, type GroundDetail } from './ground.ts';
 import { landscapeScreenScale } from './ground-view.ts';
 import { temperateGroundScans } from '../../assets/materials/nature/surfaces.ts';
@@ -12,7 +12,7 @@ import { compileCover, type LandCover } from './cover.ts';
 import { registerShelf,shelfField,shorelineCoverage,withSeaContours } from './coastal-ink.ts';
 import { strokePlate,rampart,nearbyRamparts,type PlateLine } from './plate-lines.ts';
 import { buildSettlement } from './settlement.ts';
-import { bindPaperDetail,paintChartPaper,paintSurveyMargin,paperNoise } from './chart-art.ts';
+import { bindPaperDetail,paintChartPaper,paperNoise } from './chart-art.ts';
 import * as THREE from 'three';
 import { chartWidth,chartDepth,frameFor } from '../camera/frame.ts';
 import { compileWater,shoreBand,type WaterFeature } from './water.ts';
@@ -70,22 +70,13 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const cover=recipe.cover?.length?compileCover(recipe.cover.map(area=>({...area,points:area.points.map(toChart),holes:area.holes?.map(ring=>ring.map(toChart))}))):undefined;
   const [w,d]=[120,90];
   const mountain=recipe.mountain;
-  const survey=surveyMargin(recipe.survey,recipe.northernEdge,recipe.southernEdges);
   const strokes=recipe.strokes?.map(line=>({...line,points:line.points.map(toChart)}));
   const undressed=new WeakMap<RegionalTerrain,()=>void>();
   const groundLayers=new WeakMap<RegionalTerrain,{ground:GroundDetail; bounds:THREE.Box3}>();
   const openWoods=new WeakMap<RegionalTerrain,(places: readonly MapPanel[], roads: readonly (readonly Point[])[])=>THREE.Group>();
   const heightAt=(x:number,z:number)=>{
     const dry=-terrainShore(x,z);
-    const raw=dry<0 ? Math.max(-1.5,.35*dry) : Math.min(1,dry*.24)+(recipe.relief?.(x,z)??0)*THREE.MathUtils.smoothstep(dry,0,9);
-    if(!survey || dry<0)return raw;
-    // Ease out relief before the artificial closing segment can carve
-    // a straight escarpment across a range. Keep real shores fully wet.
-    const distance=Math.min(x,chartWidth-x,z,chartDepth-z);
-    if(distance>48)return raw;
-    const wall=survey(x<48?0:x>chartWidth-48?chartWidth:x,z<48?0:z>chartDepth-48?chartDepth:z);
-    const air=1-THREE.MathUtils.smoothstep(distance,1,40+paperNoise(x*.037,z*.041)*14);
-    return THREE.MathUtils.lerp(raw,.18,air*THREE.MathUtils.smoothstep(wall,0,.6));
+    return dry<0 ? Math.max(-1.5,.35*dry) : Math.min(1,dry*.24)+(recipe.relief?.(x,z)??0)*THREE.MathUtils.smoothstep(dry,0,9);
   };
   const gradients=new WeakMap<ReliefGrid,ReliefGrid[]>();
   function surfaceNormals(grid:ReliefGrid){
@@ -384,12 +375,16 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     },
     createWorldArt(adaptive=true){
       const canvas=document.createElement('canvas');
-      canvas.width=chartWidth*2;canvas.height=chartDepth*2;
+      // Render the same continuous height, floodplain and forest fields
+      // through the sheet edge. The extra band covers the desktop frame.
+      const pad=adaptive && recipe.survey ? 128 : 0;
+      canvas.width=(chartWidth+pad*2)*2;canvas.height=(chartDepth+pad*2)*2;
       const ctx=canvas.getContext('2d')!;
       ctx.scale(2,2);
+      ctx.translate(pad,pad);
       const coasts=water.features.filter(f=>f.kind==='coast');
       ctx.fillStyle=coasts.length?recipe.sea:recipe.land;
-      ctx.fillRect(0,0,chartWidth,chartDepth);
+      ctx.fillRect(-pad,-pad,chartWidth+2*pad,chartDepth+2*pad);
       for(const f of water.features){
         if(f.geometry.type!=='polygon'){
           if(!adaptive) {
@@ -418,6 +413,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         mask.width=canvas.width; mask.height=canvas.height;
         const ink=mask.getContext('2d')!;
         ink.scale(2,2);
+        ink.translate(pad,pad);
         for(const f of water.features) {
           if(f.geometry.type!=='polygon' || f.kind==='lake')continue;
           ink.globalCompositeOperation=f.kind==='inlet'?'destination-out':'source-over';
@@ -433,12 +429,11 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         shelf=shelfField(raster.data,mask.width,mask.height,2);
         shore=shorelineCoverage(raster.data,mask.width,mask.height);
       }
-      const forest=mountain ? paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain},recipe.relief??(()=>0),cover,water.features.map(f=>f.geometry),shelf) : undefined;
+      const forest=mountain ? paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain},recipe.relief??(()=>0),cover,water.features.map(f=>f.geometry),shelf,pad) : undefined;
       if(strokes)strokePlate(ctx,strokes);
-      const unknown=survey && paintSurveyMargin(ctx,survey);
-      if(shelf) registerShelf(canvas,shelf,shore,unknown,forest);
+      if(shelf) registerShelf(canvas,shelf,shore,undefined,forest,pad);
       const grid={columns:321,rows:193,heights:Array.from({length:321*193},(_,i)=>heightAt((i%321)*chartWidth/320,Math.floor(i/321)*chartDepth/192))};
-      return {canvas,grid,water,cityCoast:()=>undefined,hillside:(left,top,step)=>(i,j)=>heightAt(left+i*step,top+j*step)};
+      return {canvas,grid,water,relief:recipe.relief,cityCoast:()=>undefined,hillside:(left,top,step)=>(i,j)=>heightAt(left+i*step,top+j*step)};
     },
     buildRegionalTerrain:(panel,origin,scale,grid,texture,_inset,_coast,roads,redraw)=>build(panel,origin,scale,grid,texture,redraw,roads),
     buildOpenTerrain:(x,z,grid,texture)=>build(undefined,[x-w/2,z-d/2],1,grid,texture),

@@ -35,7 +35,7 @@ export const seaContours = /* glsl */`
     float d=shelf.r*12.;
     vec2 derivative=vec2(dFdx(d),dFdy(d));
     float css=max(.018, length(derivative)*coastPixelRatio);
-    float scale=length(fwidth(uv*vec2(1000.,600.)))*coastPixelRatio;
+    float scale=length(fwidth(uv*(vec2(1000.,600.)+2.*sheetPad)))*coastPixelRatio;
     // At world scale a single fine outer wave suffices. At larger scales
     // reveal progressively closer waves, then yield to the actual water.
     float detail=smoothstep(.046,.19,scale)*(1.-smoothstep(2.1,5.,scale));

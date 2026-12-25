@@ -50,7 +50,22 @@ export function shelfField(mask:Uint8ClampedArray,w:number,h:number,ratio:number
   return distance;
 }
 
+const margins=new WeakMap<HTMLCanvasElement,number>();
 const fields=new WeakMap<HTMLCanvasElement,Uint8Array>();
+const outsideFields=new WeakMap<THREE.Texture,THREE.DataTexture>();
+export function registerOutside(texture:THREE.Texture,field:{data:Uint8Array;columns:number;rows:number}){
+  const image=new THREE.DataTexture(field.data,field.columns,field.rows,THREE.RGFormat);
+  image.minFilter=image.magFilter=THREE.LinearFilter;
+  image.needsUpdate=true;
+  outsideFields.set(texture,image);
+  const dispose=()=>{
+    image.dispose();
+    outsideFields.delete(texture);
+    texture.removeEventListener('dispose',dispose);
+  };
+  texture.addEventListener('dispose',dispose);
+}
+
 const blocks=new WeakMap<THREE.Texture,THREE.DataTexture>();
 const leases=new WeakMap<THREE.Texture,THREE.DataTexture>();
 
@@ -69,7 +84,8 @@ export function shorelineCoverage(mask:Uint8ClampedArray,width:number,height:num
   return result;
 }
 
-export function registerShelf(canvas:HTMLCanvasElement,field:Uint8Array,shore?:Uint8Array,unknown?:Uint8Array,forest?:Uint8Array){
+export function registerShelf(canvas:HTMLCanvasElement,field:Uint8Array,shore?:Uint8Array,unknown?:Uint8Array,forest?:Uint8Array,pad=0){
+  margins.set(canvas,pad);
   if(!shore){fields.set(canvas,field);return;}
   if((forest && forest.length!==field.length) || shore.length!==field.length || (unknown && unknown.length!==field.length))throw Error('Incompatible shelf channels');
   const stride=unknown||forest?4:2;
@@ -89,6 +105,7 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
   const image=chart.image as HTMLCanvasElement;
   const field=fields.get(image);
   if(!field)return material;
+  const pad=margins.get(image)??0;
   const stride=field.length/(image.width*image.height);
   let map=leases.get(chart);
   if(!map){
@@ -124,11 +141,14 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
   material.customProgramCacheKey=()=>key+'/shelf-'+stride+'-'+local;
   material.onBeforeCompile=(shader,renderer)=>{
     compile.call(material,shader,renderer);
+    shader.uniforms.sheetPad={value:pad};
     shader.uniforms.coastField={value:map};
+    shader.uniforms.outerField={value:outsideFields.get(chart)??null};
     shader.uniforms.coastPixelRatio=ratio;
     if(stride>1){
       shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',
-        '#include <map_fragment>\n diffuseColor.rgb=refineShore(diffuseColor.rgb, vMapUv, map);');
+        THREE.ShaderChunk.map_fragment.replaceAll('vMapUv','sheetUV(vMapUv)')+
+        '\n diffuseColor.rgb=refineShore(diffuseColor.rgb, sheetUV(vMapUv), map);');
     }
     const block=blocks.get(chart);
     const weight=local?'detailBlend * paperCoverage':'0.';
@@ -137,8 +157,8 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
     // over the open end of the sheet, before stamping individual crowns.
     shader.fragmentShader=horizonInk+seaContours+(block?chartGrain:'')+
       shader.fragmentShader.replace('#include <color_fragment>',[
-        'vec4 inks=texture2D(coastField,vMapUv);',
-        'diffuseColor.rgb=engraveCoast(diffuseColor.rgb,vMapUv);',
+        'vec4 inks=texture2D(coastField,sheetUV(vMapUv));',
+        'diffuseColor.rgb=engraveCoast(diffuseColor.rgb,sheetUV(vMapUv));',
         'diffuseColor.rgb=chartHorizon(diffuseColor.rgb,vMapUv,map,coastField,inks);',
         block?'diffuseColor.rgb=inkWash(diffuseColor.rgb,vMapUv,'+weight+',inks);':'',
         '#include <color_fragment>',

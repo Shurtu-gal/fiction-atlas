@@ -76,7 +76,7 @@ export const chartGrain=/* glsl */`
     // Read a shadow on the field side of the canopy edge. Only stamp
     // individual crowns when a branch spans enough pixels to be legible.
     float stand=keys.a;
-    float backing=texture2D(coastField,uv+vec2(-.002,.003)).a;
+    float backing=texture2D(coastField,sheetUV(uv+vec2(-.002,.003))).a;
     float wash=smoothstep(.08,.64,stand+.21*(grove.r-.5)+.12*(b.r-.5));
     float woods=wash*(1.-local);
     float detail=smoothstep(.02,.18,footprint);

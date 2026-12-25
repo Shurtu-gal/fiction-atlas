@@ -11,6 +11,8 @@ import { MapLettering } from './map-lettering.ts';
 import { along, type MapName } from '../reading/chart-names.ts';
 import { sampleElevation } from '../terrain/relief-grid.ts';
 import { signedDistance, buildingTop } from '../terrain/geometry.ts';
+import { outsideSurvey } from '../terrain/outside.ts';
+import { registerOutside } from '../terrain/coastal-ink.ts';
 import { horizonGeometry } from '../terrain/horizon.ts';
 
 const landscapeScale = 0.52;
@@ -223,7 +225,9 @@ export class WorldMap {
     this.worldTexture = new THREE.CanvasTexture(worldImage);
     this.worldTexture.colorSpace = THREE.SRGBColorSpace;
     this.worldTexture.anisotropy = 8;
-    this.world = new THREE.Mesh(horizonGeometry(this.atlasGrid), profile.worldMaterial(this.worldTexture, this.cut));
+    const outside=outsideSurvey(atlas.water,atlas.relief);
+    registerOutside(this.worldTexture,outside);
+    this.world = new THREE.Mesh(horizonGeometry(this.atlasGrid,outside.height), profile.worldMaterial(this.worldTexture, this.cut));
     this.waterInk = new WaterInk(atlas.water, (x,z)=>this.worldHeight(x,z), profile.channelCoverage);
     this.world.add(this.waterInk.object);
     this.scene.background = new THREE.Color(0x0b2232);

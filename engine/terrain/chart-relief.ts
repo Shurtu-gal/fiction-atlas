@@ -13,14 +13,16 @@ export function chartRelief(controls:readonly Crest[]){
     return {...crest,left:b.left-margin,right:b.right+margin,top:b.top-margin,bottom:b.bottom+margin};
   });
   // Most of an atlas is open ground. Keep the same candidate order in each bin.
-  const bins=Array.from({length:32*19},()=>[] as typeof ridges);
+  const margin=5, stride=32+margin*2, rows=19+margin*2;
+  const bins=Array.from({length:stride*rows},()=>[] as typeof ridges);
   for(const r of ridges){
-    for(let j=Math.max(0,r.top>>5);j<=Math.min(18,r.bottom>>5);j++)
-      for(let i=Math.max(0,r.left>>5);i<=Math.min(31,r.right>>5);i++)bins[i+j*32].push(r);
+    for(let j=Math.max(0,(r.top>>5)+margin);j<=Math.min(rows-1,(r.bottom>>5)+margin);j++)
+      for(let i=Math.max(0,(r.left>>5)+margin);i<=Math.min(stride-1,(r.right>>5)+margin);i++)bins[i+j*stride].push(r);
   }
   return (x:number,z:number)=>{
     let influence=0,warpX=0,warpZ=0,near=false;
-    const local=x>=0&&x<=1000&&z>=0&&z<=600?bins[(x>>5)+(z>>5)*32]:ridges;
+    const col=(x>>5)+margin,row=(z>>5)+margin;
+    const local=col>=0&&col<stride&&row>=0&&row<rows?bins[col+row*stride]:ridges;
     for(const r of local){
       if(x<r.left||x>r.right||z<r.top||z>r.bottom)continue;
       if(!near){

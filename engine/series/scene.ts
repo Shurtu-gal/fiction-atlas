@@ -17,6 +17,7 @@ export type LocalField = (left:number,top:number,step:number,count:number)=>(i:n
 export interface WorldArt {
   canvas: HTMLCanvasElement;
   grid: ReliefGrid;
+  relief?: Elevation;
   water: WaterNetwork;
   cityCoast(origin:Point,scale:number): ReliefGrid|undefined;
   hillside: LocalField;

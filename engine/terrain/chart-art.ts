@@ -32,12 +32,14 @@ export function valleyWash(lines:readonly WaterGeometry[],columns:number,rows:nu
   return field;
 }
 
-export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:string; sea:string; mountain:string},relief:Elevation,cover?:CoverField,water:readonly WaterGeometry[]=[],shelf?:Uint8Array) {
-  const step = 1, columns = chartWidth/step+1, rows = chartDepth/step+1;
+export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:string; sea:string; mountain:string},relief:Elevation,cover?:CoverField,water:readonly WaterGeometry[]=[],shelf?:Uint8Array,pad=0) {
+  const step = 1, columns = (chartWidth+2*pad)/step+1, rows = (chartDepth+2*pad)/step+1;
   const elevations = new Float32Array(columns*rows);
-  const floodplain=valleyWash(water,columns,rows);
+  const courses=pad ? water.map(g=>g.type==='polygon'?g:
+    {...g,points:g.points.map(([x,z])=>[x+pad,z+pad] as const)}) : water;
+  const floodplain=valleyWash(courses,columns,rows);
   for (let j=0; j<rows; j++) for (let i=0; i<columns; i++) {
-    const x = i*step, z = j*step;
+    const x = i*step-pad, z = j*step-pad;
     const hill = relief(x,z);
     elevations[j*columns+i] = hill*(1-.68*floodplain[j*columns+i]);
   }
@@ -58,7 +60,7 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
   const pigments=cover ? [0,1,2].map(()=>new Float32Array(wash.length)) : undefined;
   const inks = {forest:[-105,-95,-58],desert:[46,2,-15],steppe:[15,8,1],tundra:[50,56,93],marsh:[-57,-27,-7]};
   for (let j=0; j<rows; j++) for (let i=0; i<columns; i++) {
-    const k = j*columns+i, x = i*step, z = j*step, h = elevations[k];
+    const k = j*columns+i, x = i*step-pad, z = j*step-pad, h = elevations[k];
     const dx = (elevations[k+Number(i<columns-1)]-elevations[k-Number(i>0)])/(2*step);
     const dz = (elevations[k+(j<rows-1?columns:0)]-elevations[k-(j>0?columns:0)])/(2*step);
     const slope = Math.hypot(dx,dz);
@@ -73,8 +75,10 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
     lit[k]=(diffuse*.79+face*.30+recess*.64)*(.22+.78*hill);
     exposed[k] = hill*(.48+.48*smoothstep(h,1.7,7));
     if(cover && pigments){
-      const {kind,weight}=cover(clamp(x+paperNoise(x*.055,z*.055)*14+paperNoise(x*.29,z*.24)*6,7,chartWidth-7),
-        clamp(z+paperNoise(x*.08,z*.08)*11+paperNoise(x*.22,z*.27)*7,7,chartDepth-7));
+      const over=Math.max(0,-x,-z,x-chartWidth,z-chartDepth);
+      const bend=paperNoise(x*.023,z*.021)*Math.min(78,over*1.6);
+      const {kind,weight}=cover(clamp(x+bend+paperNoise(x*.055,z*.055)*15+paperNoise(x*.29,z*.24)*6,7,chartWidth-7),
+        clamp(z-bend+paperNoise(x*.08,z*.08)*12+paperNoise(x*.22,z*.27)*7,7,chartDepth-7));
       if(kind){
         if(kind==='forest'){
           // Stand-scale clearings and thinner trees around exposed summits.
@@ -121,6 +125,8 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       const nw = j*columns+i, sw = nw+columns;
       const at = (field:Float32Array) => lerp(lerp(field[nw],field[nw+1],s),lerp(field[sw],field[sw+1],s),v);
       const p = 4*(y*width+x);
+      // Fully deep ocean is shaded entirely on the GPU.
+      if(shelf && shelf[p/4]===255)continue;
       const dry = contrastSq>0 ? clamp(((px[p]-sea[0])*contrast[0]+(px[p+1]-sea[1])*contrast[1]
         +(px[p+2]-sea[2])*contrast[2])/contrastSq,0,1) : 1;
       forest[y*width+x]=Math.round(255*dry*at(canopy));
@@ -189,16 +195,4 @@ export function bindPaperDetail(material:THREE.MeshStandardMaterial,blend:{value
       diffuseColor.rgb*=1.+(grain+stain)*paperCoverage*detailBlend;
     `);
   };
-}
-
-// Suppress engraved shoreline strokes at an artificial survey closure.
-// Pigment continues into the surrounding wash on the same mesh.
-export function paintSurveyMargin(ctx:CanvasRenderingContext2D,unknown:Elevation){
-  const {width,height}=ctx.canvas;
-  const mask=new Uint8Array(width*height);
-  for(let j=0;j<height;j++)for(let i=0;i<width;i++){
-    const x=(i+.5)*chartWidth/width, z=(j+.5)*chartDepth/height;
-    mask[j*width+i]=Math.round(255*unknown(x,z));
-  }
-  return mask;
 }
