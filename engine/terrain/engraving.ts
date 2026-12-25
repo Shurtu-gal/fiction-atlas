@@ -51,7 +51,14 @@ export function engraveRelief(base: Float32Array,cols:number,rows:number,width:n
     const slope=(x*.75+z*.66)/Math.sqrt(.42+x*x+z*z);
     const convex=h-(surface[k+1]+surface[k-1]+surface[k+width]+surface[k-width])*.25;
     const uplight=Math.max(0,surface[k-2-2*width]-h-.43,(surface[k-4-3*width]-h-1.2)*.6);
-    const relief=33*slope+clamp(convex*62,-22,24)-Math.min(29,uplight*21);
+    // Cast shadows across narrow valleys. Increasing the sampling distance
+    // progressively keeps direct light on ridges above a lower neighbour.
+    let shade=0;
+    if(i>23 && j>18){
+      const far=Math.max(surface[k-8-6*width]-2.1,surface[k-14-11*width]-3.9,surface[k-23-18*width]-6.8);
+      shade=smoothstep(far-h,-.5,2.7);
+    }
+    const relief=30*slope+clamp(convex*79,-27,29)-Math.min(23,uplight*18)-shade*29;
     light[k]=Math.round(smoothstep(h,.1,1.8)*relief);
   }
   return light;

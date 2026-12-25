@@ -80,6 +80,12 @@ export function chartRelief(controls:readonly Crest[]){
     const cleft=Math.abs(paperNoise(b/10+shoulder*.77,a/8+shoulder));
     const ledge=Math.abs(paperNoise((.6*a+.8*b)/4+cleft,(.6*b-.8*a)/5));
     const spurs=paperNoise((a-b*.5)/12,(b+a*.5)/15);
-    return influence*Math.max(.32,1.15+.57*shoulder+.20*spurs-.93*cleft-.51*ledge);
+    // Large folds lift groups of summits together. Break the repeated
+    // light-facing sides of neighbouring divides into shorter, uneven facets.
+    const fold=paperNoise(x/37-warpZ,z/33+warpX);
+    const talus=Math.abs(paperNoise((a*.52+b*.86)/6+2*shoulder,(b*.52-a*.86)/4+fold));
+    const corrie=Math.max(0,.16-cleft)*talus;
+    return influence*Math.max(.32,1.17+.49*shoulder+.22*spurs-.76*cleft-.46*ledge
+      +.57*fold-.37*talus+2.4*corrie);
   };
 }

@@ -161,12 +161,13 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       const stone = at(exposed), stain = at(wash);
       const chip=stone>.01?paperNoise((u+.43*z)*.61,(z-.43*u)*.48):0;
       const cut=engraving[p/4];
-      const light=at(lit)*.76+chip*.42*stone;
+      const light=at(lit)*.69+chip*.28*stone;
       const crag=stone*fleck(y,x)*.75;
       // Snow persists in high catchments. Keep lower, exposed spurs in
       // rock so a chain does not turn into a row of equal white teeth.
       const snowline=stone>0 ? paperNoise(u*.036,z*.028)*5.8+paperNoise(z*.014,u*.012)*2.4 : 0;
-      const summit = smoothstep(at(elevations)+chip*2.7+light*.69+cut*.014+snowline,7.9,13.2);
+      const summit = smoothstep(at(elevations)+chip*2.8+light*.63+cut*.021+snowline,7.5,11.3);
+      const sunlit=clamp(.59+light*.48+cut*.009,.15,1);
       const pasture=(1-stone)*(1.-Math.min(1,at(canopy)+at(sand)));
       const bank=at(floodplain)*(1.-stone*.83);
       const scrub=at(sand);
@@ -178,8 +179,8 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       const climate=thirst+soil*.59;
       for (let c=0; c<3; c++) {
         const cliff=rock[c]*.39+[98,105,118][c]*.61;
-        const shadedStone=(cliff-land[c])*stone+light*(light>0?63-c*3:53-c*9)+summit*(73+c*16)
-          +cut*(cut>0?.90-c*.05:.85-c*.13)+crag*chip*38;
+        const shadedStone=(cliff-land[c])*stone+light*(light>0?63-c*3:53-c*9)+summit*(46+c*15+37*sunlit)
+          +cut*(cut>0?.87-c*.09:.84-c*.115)+crag*chip*38;
         const greens=c===0?-37+climate*67:c===1?-25+climate*38:-17+climate*10;
         const dryEarth=scrub*((c===0?56:c===1?36:31)*soil+(c===0?-9:c===1?-13:-4)*thirst);
         const river=c===0?-57:c===1?-24:-3;
