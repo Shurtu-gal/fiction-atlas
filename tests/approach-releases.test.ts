@@ -7,6 +7,17 @@ import type {Reading} from '../engine/reading/reading.ts';
 
 function load(id:string){return read<Review>('series/'+id+'/review.json')}
 
+test('neutral ground retains the plate locator while the title follows its release',()=>{
+  const files=compileReview(load('middle-earth'));
+  const title=/A Part of the Shire/;
+  assert.doesNotMatch(JSON.stringify(files.get('worlds/middle-earth.json')),title);
+  const snapshot=(step:string)=>files.get('checkpoints/middle-earth/fellowship/'+step+'.json') as {reading:Reading};
+  assert.doesNotMatch(JSON.stringify(snapshot('start')),title);
+  const source=(step:string)=>snapshot(step).reading.approaches!.find(a=>a.place==='hobbiton')!.source;
+  assert.match(source('start'),/Opening map 1/);
+  assert.match(source('prologue'),title);
+});
+
 test('physical charts keep story architecture out and earlier volumes carry forward at every position',()=>{
   const cases=[
     {series:'inheritance', count:273, place:'ellesmera', first:'wood',

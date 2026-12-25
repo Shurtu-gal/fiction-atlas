@@ -60,7 +60,17 @@ export function compileReview(review:Review) {
     assert.ok(title,'Unregistered source plate · '+id);
     return title;
   }
-  const physicalAttribution=(id:string)=>physical.get(id)??attribution(id);
+  // Physical land can be open before the reader unlocks its named sheet.
+  // Keep a stable locator for that land. The reading snapshot releases the
+  // title separately, including for a plate-based settlement approach.
+  const deferred=new Map<string,string>();
+  for(const book of review.volumes){
+    review.plates.filter(p=>(p.volume??review.volumes[0].id)===book.id).forEach((p,i)=>{
+      if(p.after || book!==review.volumes[0])
+        deferred.set(p.id,book.title+(p.reference?' · Reference map ':' · Opening map ')+(i+1));
+    });
+  }
+  const physicalAttribution=(id:string)=>physical.get(id)??deferred.get(id)??attribution(id);
   const roads=review.roads??[];
   unique([...review.water,...roads],'physical line');
   const roadSources=roads.map(road=>{
@@ -156,7 +166,7 @@ export function compileReview(review:Review) {
         assert.ok(['city','region','continent','lake','sea','island','channel'].includes(kind)&&
           typeof approximate==='boolean' && note.trim(),'Bad location · '+id);
         checkPoint(at);
-        return {id,name,kind,at,note,source:attribution(plate),approximate,...(mark!==undefined?{mark}:{}),...(vernacular!==undefined?{vernacular}:{}),...(approximate?{radius:radius??10}:{})};
+        return {id,name,kind,at,note,source:deferred.get(plate)??attribution(plate),approximate,...(mark!==undefined?{mark}:{}),...(vernacular!==undefined?{vernacular}:{}),...(approximate?{radius:radius??10}:{})};
       })
     },
     water:review.water.map(({id,kind,plate,points,width,holes})=>{
@@ -252,7 +262,7 @@ export function compileReview(review:Review) {
     if('plate' in a) {
       assert.ok(!('volume' in a) && !('section' in a),'Conflicting approach sources · '+place);
       assert.ok(mapped.get(place)?.plate===a.plate,'Unrelated terrain plate · '+place);
-      return {order:-1,chapter:-1,view:{...base,source:attribution(a.plate)}};
+      return {order:-1,chapter:-1,plate:a.plate,view:{...base,source:attribution(a.plate)}};
     }
     const order=review.volumes.findIndex(b=>b.id===a.volume);
     const book=review.volumes[order];
@@ -329,8 +339,11 @@ export function compileReview(review:Review) {
       const known=new Map<string,Approach>();
       for(const a of approaches){
         if(a.order>index || (a.order===index && a.chapter>=n))break;
-        if(releases.visible(a.view.place) || reading.locations?.some(p=>p.id===a.view.place))
-          known.set(a.view.place,a.view);
+        if(!releases.visible(a.view.place) && !reading.locations?.some(p=>p.id===a.view.place))continue;
+        const plate=a.plate && review.plates.find(p=>p.id===a.plate);
+        const released=!plate || available.some(row=>row.source===plate) ||
+          review.volumes.slice(0,index).some(v=>v.id===(plate.volume??review.volumes[0].id));
+        known.set(a.view.place,released ? a.view : {...a.view,source:physicalAttribution(plate.id)});
       }
       if(known.size)reading.approaches=[...known.values()];
       for(const town of review.towns??[]){
