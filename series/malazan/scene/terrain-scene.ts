@@ -760,13 +760,16 @@ export function buildRegionalTerrain(
     if (lake) {
       // Carry the unnamed western inlet across the nested Azur sheet.
       const east=origin[0]+x*scale;
-      if (east<westMouth[0]+.73) {
+      if (east<westMouth[0]+2.6) {
         // Hold the registered channel open until it reaches the lake, then
         // blend its bed into the shelf before the centreline's rounded cap.
         const d=waterLineDistance(campaignChannels.west,east,origin[1]+z*scale);
-        const channel=1-THREE.MathUtils.smoothstep(d,.44,.73);
+        // Continue the grade on dry land. Stopping the cut at the edge of
+        // the water leaves a high lip that conceals the entire inlet.
+        const channel=1-THREE.MathUtils.smoothstep(d,.88,2.6);
         const mouth=1-THREE.MathUtils.smoothstep(bank,-.025,.69);
-        level=THREE.MathUtils.lerp(level,Math.min(level,(d-.44)*.72/scale),channel*mouth);
+        const grade=(d-.44)*(d<.44?.72:.32)/scale;
+        level=THREE.MathUtils.lerp(level,Math.min(level,grade),channel*mouth);
       }
       const radius=tenderRadius(x,z);
       if (radius<1.65) level=Math.max(level,1.25*(1-radius));

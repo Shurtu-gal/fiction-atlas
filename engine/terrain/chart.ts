@@ -73,6 +73,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const band=12,terrainShore=shoreBand(water,band);
   const basins=compileWater(water.features.filter(feature=>feature.geometry.type==='polygon'));
   const basinShore=shoreBand(basins,band);
+  const riverBank=shoreBand({...water,features:water.features.filter(f=>f.kind==='river')},26);
   const cover=recipe.cover?.length?compileCover(recipe.cover.map(area=>({...area,points:area.points.map(toChart),holes:area.holes?.map(ring=>ring.map(toChart))}))):undefined;
   const [w,d]=[120,90];
   const mountain=recipe.mountain;
@@ -187,6 +188,17 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       if(mountain) {
         const roughness=paperNoise(east*1.3,south*1.3)*.55+paperNoise(east*3.2,south*3.2)*.16;
         local+=roughness*THREE.MathUtils.smoothstep(local,.08,1.8);
+        if(!panel && local>.08){
+          // Give an incised river a low alluvial bench and gentler spurs.
+          // Leave the bed, registered ridges outside the valley, and all
+          // authored site grades alone. Return to the parent at the rim.
+          const distance=-riverBank(east,south);
+          if(distance>0 && distance<26){
+            const shoulder=distance*(.28+.008*distance+.084*paperNoise(east*.21,south*.19));
+            const cut=Math.min(local,shoulder);
+            local=THREE.MathUtils.lerp(cut,local,THREE.MathUtils.smoothstep(distance,16,26));
+          }
+        }
         // Soften the occupied hillside. Leave the bed and outer edge intact.
         if(town && panel?.geography?.mark!=='site' && siteLevel>.5 && local>.5){
           const radius=Math.hypot((x-center[0])/49,(z-center[1])/34);

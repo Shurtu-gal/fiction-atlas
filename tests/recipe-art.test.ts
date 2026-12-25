@@ -48,6 +48,23 @@ function settlementTransforms(patch:ReturnType<ReturnType<typeof chartScene>['bu
   return boxes;
 }
 
+test('a mountain river cuts shoulders into the valley while leaving its high divide intact',()=>{
+  const stream:Point[]=[[512,300],[605,300]];
+  const profile=chartScene(estuary,{...recipe,relief:()=>8,water:[...recipe.water,{
+    id:'river',kind:'river',geometry:{type:'line',points:stream.map(frameFor(estuary.bounds).fromChart),width:1.35},
+    release:'permanent',precision:'schematic',source:'Fixture',importance:'major',
+  }]});
+  const patch=profile.buildOpenTerrain(560,300,grid,texture,()=>()=>0);
+  assert.ok(patch.height(60,45)<0);
+  for(const d of [3,6,9,12,15]){
+    for(const side of [-1,1]){
+      const shoulder=patch.height(60,45+d*side);
+      assert.ok(shoulder>0 && shoulder<d*.57,'bank rises abruptly at '+d);
+    }
+  }
+  assert.ok(patch.height(60,69)>8.5);
+});
+
 test('roof pigment enables deterministic dry-land city batches only',()=>{
   const scene=chartScene(estuary,recipe);
   const build=(panel:MapPanel)=>scene.buildRegionalTerrain(panel,[440,255],1,grid,texture,false);

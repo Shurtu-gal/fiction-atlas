@@ -90,6 +90,15 @@ test('western inlet has a wet, painted bed through both sides of the regional jo
   });
   populateLandscape(region,[city],{grid,texture,roads:[]});
   const lake=region.lake!;
+  // A narrow dry shoulder above both banks prevents the enclosing hills
+  // from forming a dam across a tilted view of the inlet.
+  for(const x of [683.5,684,684.5]){
+    const z=220.85-(x-682.4)*.21/5.15;
+    for(const side of [-1,1]){
+      const h=region.height(x,z+.7*side);
+      assert.ok(h>0 && h<.18,'bank step at '+x+', '+z+' height '+h);
+    }
+  }
   for(const patch of [region,lake]) {
     const vertices=patch.water.geometry.getAttribute('position'), bed=patch.water.geometry.getAttribute('bed');
     let samples=0;
