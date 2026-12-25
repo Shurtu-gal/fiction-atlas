@@ -4,6 +4,19 @@
 
 This is a snapshot of the current records, including repeated locations. A feature box stays open until its placement and rendering pass comparison at the applicable scales. The sheet audit below records the evidence and what still needs a retest.
 
+## Goal 2 · first base map review
+
+I registered the two opening *Eragon* panels in their existing 767 × 497 joint frame, using the approximate x = 500.65 sheet join in atlas units. The *Brisingr* reprints helped distinguish the smaller land forms from labels. The *Inheritance* overview checked continuity through the join, and its larger west and east prints checked individual shores and valleys. Paolini’s coloured regional map helped interpret the change from steppe into Hadarac. The reader’s two supplied maps helped establish a terrain hierarchy. All reference images remain in the private research catalogue. [Plate evidence](SOURCES.md) · [Private research review](../../research/REVIEW.md)
+
+| Area | Changes and limits |
+| --- | --- |
+| Western Sea and Surda | Broke up the northern headland, added two detached skerries and followed the smaller inlets along the Surdan coast. Vroengard now has interior relief. Kept the chart’s tested Teirm and Kuasta bay approaches and the channel between Nía and Beirland. The coast at the join leads into the western Beors. |
+| Spine and central basins | Split the long Spine crest around the Palancar slopes, Toark pass and western cliffs. The ridge along the west shore of Tüdosten and both woods on its east shore have different cover and grade. Refined the shores of Woadark, Leona, Tüdosten, Ardwen, Röna and Eldor. Kept four detached clusters of low outcrops in Hadarac, with open ground between them. The desert and steppe margins are approximate. |
+| River valleys | Followed the finer bends of the Ramr, including the loop southeast of Bullridge and western branch. Refined the Toark through Woadark and past the eastern pass. Followed the lower Jiet out to tidewater, and kept the two approaches to Hedarth distinct until they meet east of town. The Beartooth follows the dry saddle between ridges and still stops where its course becomes obscure. |
+| Beors and surveyed edge | Split the broad ranges into ridges with different crests, foothills and valley openings around Orthíad, Buragh, the Beartooth, the Az Ragni and Farthen Dûr. Heights and flank shapes are illustrative. The southern Beors and the eastern land continue past the atlas frame. The current map feathers those survey limits. Paolini’s wider Elëa image supports the continuation, and the Eastern Reaches map depicts the Edda farther east. Their scale and intermediate river bends remain unresolved. Tarnag’s quay and lake remain part of the existing narrated approach. |
+
+Regional comparisons can use the Kuasta coast at [145, 311], the Tüdosten ridge at [354, 441], the Hadarac outcrops around [608, 270], the western Beor coast across the join at [500, 563], and the Farthen Dûr shoulder and Az Ragni gorge at [884, 508]. Coordinates are in chart units.
+
 ## Follow-up at de49175
 
 Read the observations below as the initial comparison. The current register reflects the corrections. The west panel of the first book and `04-00008.jpg` corroborate the land connection at Eoam. Removed the second shoreline and used an uncertain symbol at [93.6, 494.8]. The east panel and `04-00009.jpg` put the Edda above Hedarth and Az Ragni below. Their shared junction is now east of the town. Restored the small pool along the Beartooth. The dashed national boundary follows the opening plate around Surda. Its styling separates it from a journey. These are approximate traces.
