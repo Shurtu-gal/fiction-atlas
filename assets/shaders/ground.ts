@@ -106,7 +106,9 @@ export const groundColor = /* glsl */`
     mat2 strokes=mat2(.74,-.81,.31,2.12);
     vec3 brush=groundMottle(strokes*groundUV+wash.x*1.32);
     float brushWeight=1.-smoothstep(.12,.38,groundFootprint);
-    float tooth=(brush.x-.5)*brushWeight;
+    // Snow buries the combed marks of grass. Reusing their full contrast
+    // on a broad white slope creates rows across the ice.
+    float tooth=(brush.x-.5)*brushWeight*(1.-.82*field.g);
     float patchTone=wash.x-.5+.52*tooth;
     // Break up the lip of snow banks and patches of scree. Re-normalize
     // after interpolation so a saturated cliff never adds light to snow.
@@ -125,7 +127,7 @@ export const groundColor = /* glsl */`
     vec3 litter=mix(vec3(.074,.106,.041),vec3(.151,.112,.046),wash.x);
     vec3 stratum=mix(vec3(.149,.177,.194),vec3(.348,.316,.279),wash.x);
     vec3 drift=mix(vec3(.65,.413,.193),vec3(.788,.61,.347),wash.x);
-    vec3 frost=mix(vec3(.51,.653,.788),vec3(.836,.89,.93),smoothstep(.22,.94,brush.x));
+    vec3 frost=mix(vec3(.51,.653,.788),vec3(.836,.89,.93),smoothstep(.07,.93,wash.x+.38*tooth));
     vec3 pigment=grass*meadow+soil*loam+cover.z*litter+rock*stratum+cover.x*drift+cover.y*frost;
     float strokesWeight=.22+.5*organic+.27*rock;
     pigment*=1.+tooth*strokesWeight;
@@ -220,7 +222,8 @@ export const groundColor = /* glsl */`
     }
     // Fracture the large faces with intersecting, uneven planes. Use the
     // height of the same bed as the scans, including on sheer slopes.
-    float cutWeight=(rock+.45*cover.y)*(1.-smoothstep(.055,.23,rockFootprint));
+    float exposed=rock+.45*cover.y*smoothstep(.05,.46,rock);
+    float cutWeight=exposed*(1.-smoothstep(.055,.23,rockFootprint));
     if(cutWeight>.01){
       vec3 planeU=vec3(.76,.21,.52), planeV=vec3(-.21,1.32,.63);
       vec2 foldUV=vec2(dot(rockPoint,planeU),dot(rockPoint,planeV))+.58*wash.x;
