@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync,writeFileSync} from 'node:fs';
 
 import {views} from './base-map-frames.mjs';
-const second=process.env.ATLAS_REVIEW_ROUND==='2';
-const root=second?'.review/maps-2b/':'.review/maps-2/';
-const baseline=second?'previous':'before';
+const third=process.env.ATLAS_REVIEW_ROUND==='3';
+const second=third||process.env.ATLAS_REVIEW_ROUND==='2';
+const root=third?'.review/maps-3/':second?'.review/maps-2b/':'.review/maps-2/';
+const baseline=second&&!third?'previous':'before';
 const worlds={
   malazan:['Malazan','Seven Cities','Follow the north coast between the two seas and look for the low country between the mountain belts.'],
   inheritance:['Inheritance','Beor Mountains','Trace the Spine along the west coast. In the south, follow the valleys between the Beor ridges.'],
@@ -23,24 +24,44 @@ const frames=run=>JSON.parse(readFileSync(root+run+'/frames.json','utf8'));
 const before=frames(baseline),after=frames('after');
 const expected=Object.keys(worlds).flatMap(id=>choices[id].flatMap(([view])=>[1280,680].map(width=>[id,view,width].join('-'))));
 for(const list of [before,after])assert.deepEqual(list.map(f=>f.name).sort(),[...expected].sort());
+function verifyImages(paths,width){
+  const images=paths.map(path=>readFileSync(root+path+'.png'));
+  for(const image of images){
+    assert.equal(image.readUInt32BE(0),0x89504e47);
+    assert.equal(image.readUInt32BE(16),width,paths[0]);
+    assert.equal(image.readUInt32BE(20),800,paths[0]);
+  }
+  assert(!images[0].equals(images[1]),'Identical capture '+paths[0]);
+}
 for(const name of expected){
   const [a,b]=[before,after].map(list=>list.find(f=>f.name===name));
   assert.deepEqual(a.frame,b.frame,name);
   assert.deepEqual(a.pose,b.pose,name);
   assert(a.triangles>0 && b.triangles>0,name);
-  const images=[baseline,'after'].map(run=>readFileSync(root+run+'/'+name+'.png'));
-  for(const image of images){
-    assert.equal(image.readUInt32BE(0),0x89504e47);
-    assert.equal(image.readUInt32BE(16),Number(name.split('-').at(-1)),name);
-    assert.equal(image.readUInt32BE(20),800,name);
+  verifyImages([baseline,'after'].map(run=>run+'/'+name),Number(name.split('-').at(-1)));
+}
+const movies={}, references={
+  malazan:'../maps-2b/comparison/world-2025.png',
+  inheritance:'../../references/images/alagaesia-relief.png',
+  'middle-earth':'../../references/images/westlands-parchment.png',
+  asoiaf:'../../references/images/map_natural.jpg',
+};
+if(third){
+  const {worlds:trips}=JSON.parse(readFileSync(root+'motion-final/summary.json','utf8'));
+  for(const id of Object.keys(worlds)){
+    for(const width of [1280,680])verifyImages(['reader-before','reader'].map(run=>run+'/'+id+'-'+width),width);
+    choices[id].splice(1,0,['reader','Opening reader view']);
+    const trip=trips.find(t=>t.world===id);
+    assert(trip?.returned && !trip.errors.length && existsSync(root+'motion-final/'+id+'.mp4'),id);
+    movies[id]={place:trip.place,...trip.performance,heap:trip.peak.jsHeapMiB};
+    if(!existsSync(root+references[id]))delete references[id];
   }
-  assert(!images[0].equals(images[1]),'Identical capture '+name);
 }
 const reading=[1280,680].filter(w=>existsSync(root+'pale-'+w+'.png')).map(w=>
   '<a href="pale-'+w+'.png">Chapter 2 · '+w+' px</a>').join(' &nbsp; ');
-const other=second?'../maps-2/index.html':'../maps-2b/index.html';
-const adjacent=existsSync(root+other)?'<a href="'+other+'">'+(second?'First review':'Second review')+'</a>':'';
-const readers=second&&Object.keys(worlds).every(id=>[680,1280].every(w=>existsSync(root+'reader/'+id+'-'+w+'.png')));
+const other=second&&!third?'../maps-2/index.html':'../maps-2b/index.html';
+const adjacent=existsSync(root+other)?'<a href="'+other+'">'+(second&&!third?'First review':'Second review')+'</a>':'';
+const readers=second&&!third&&Object.keys(worlds).every(id=>[680,1280].every(w=>existsSync(root+'reader/'+id+'-'+w+'.png')));
 writeFileSync(root+'index.html',`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Four worlds · Physical map review</title>
@@ -51,7 +72,7 @@ header,.line,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 header,.line{justify-content:space-between}small{font:600 11px system-ui;letter-spacing:.16em;text-transform:uppercase;color:#e1bf84}
 h1{font:400 clamp(27px,3vw,42px)/1.14 Georgia,serif;margin:.16em 0}
 button,select{background:#102c33;border:1px solid #335158;border-radius:6px;font:inherit;color:inherit;padding:7px 11px;cursor:pointer}
-select{max-width:100%}select:hover,button:hover{background:#24434a}button[aria-pressed=true]{background:#e7c897;color:#15232a}
+select,.tools{max-width:100%}select:hover,button:hover{background:#24434a}button[aria-pressed=true]{background:#e7c897;color:#15232a}
 a{color:#efd2a3;text-underline-offset:4px}p{color:#b7c8c9;margin:10px 0 15px}
 #pair{isolation:isolate;position:relative;max-width:100%;margin:0 auto;border-radius:4px;overflow:hidden;background:#0a202d;--split:50%}
 img{display:block;width:100%;height:100%;object-fit:contain}
@@ -67,7 +88,7 @@ i:after{content:'‹  ›';font:20px/34px Georgia;text-align:center;position:abs
 @media(max-width:650px){body{font-size:13px}button,select{padding:7px 9px}.tools{gap:5px}}
 </style>
 <main>
-<header><div><small>Fiction Atlas &nbsp; / &nbsp; Base maps &nbsp; / &nbsp; ${second?"02":"01"}</small><h1>Four worlds in relief</h1></div>
+<header><div><small>Fiction Atlas &nbsp; / &nbsp; Base maps &nbsp; / &nbsp; ${third?"03":second?"02":"01"}</small><h1>Four worlds in relief</h1></div>
 <div class="tools"><select id="world" aria-label="World">${Object.entries(worlds).map(([id,[name]])=>'<option value="'+id+'">'+name+'</option>').join('')}</select>
 <select id="scale" aria-label="Map scale"></select>
 <select id="width" aria-label="Window size"><option value="1280">Desktop · 1280</option><option value="680">Split · 680</option></select></div></header>
@@ -77,12 +98,17 @@ i:after{content:'‹  ›';font:20px/34px Georgia;text-align:center;position:abs
 <span class="tag" id="original">Before</span><span class="tag" id="revised">After</span><i aria-hidden="true"></i>
 <input type="range" min="0" max="100" value="50" aria-label="Proportion showing the original map"></div>
 <div class="line"><a id="left">Original PNG</a><div class="tools"><button data-value="100">Before</button><button data-value="50">Compare</button><button data-value="0">After</button></div><a id="right">Revised PNG</a></div>
-<footer>Drag the divider or focus it and use the arrow keys. Both sides use the same camera and window. Story layers are off.
-${second?'The outer wash illustrates where the surveyed land continues. Names and events still depend on reading progress.':''}
+<footer>Drag the divider or focus it and use the arrow keys. Both sides use the same camera and window. ${third?'Physical views hide labels and story layers. Opening views show the reader with a fresh profile.':'Story layers are off.'}
+${third?'Land beyond the original sheets and smaller branching ridges are illustrative.':second?'The outer wash illustrates where the surveyed land continues. Names and events still depend on reading progress.':''}
+${third?`<div class="line"><div class="tools"><a id="trip">Watch the flight</a><a id="trace">Frame data</a><a id="reference">Local reference</a></div>
+<div class="tools">${['overview','region'].filter(k=>existsSync(root+'after-'+k+'.jpg')).map(k=>'<a href="after-'+k+'.jpg">'+(k==='overview'?'Four worlds':'Four regions')+'</a>').join(' ')}</div></div>
+<p id="stats"></p>
+<details><summary>How to read the measurements</summary><p>Headless Chrome recorded a continuous approach, wheel zoom, pan, rotation, tilt and return at 1280 × 800. All four runs returned to their initial camera and checkpoint. Timings use successive map draws during active motion. Recordings play at 30 fps. Peak JavaScript heap excludes GPU memory.</p></details>`:''}
 <p>${readers?'<a id="reader">Opening reader view</a>':''}${adjacent}</p>
 ${reading?'<details><summary>Optional reading view · Gardens of the Moon through Chapter 2</summary>'+reading+'</details>':''}</footer></main>
 <script>
 const worlds=${JSON.stringify(worlds)},choices=${JSON.stringify(choices)},get=id=>document.getElementById(id);
+const movies=${JSON.stringify(movies)},references=${JSON.stringify(references)};
 const pair=get('pair'),slider=pair.querySelector('input'),buttons=document.querySelectorAll('[data-value]');
 function slide(){
   pair.style.setProperty('--split',slider.value+'%');
@@ -103,12 +129,21 @@ function show(){
   const order=get('scale').selectedIndex;
   const [key,caption]=choices[id][order];
   get('position').textContent=(order+1)+' / '+choices[id].length;
-  get('guide').textContent=guide;
+  get('guide').textContent=key==='reader'?'Compare the first view with the reader controls and labels visible.':guide;
   pair.style.width=w+'px'; pair.style.aspectRatio=w+' / 800';size();
   const area=name+' · '+caption;
   get('old').alt=area+' before';get('new').alt=area+' after';
-  get('old').src=get('left').href='${baseline}/'+path;
-  get('new').src=get('right').href='after/'+path;
+  get('old').src=get('left').href=key==='reader'?'reader-before/'+id+'-'+w+'.png':'${baseline}/'+path;
+  get('new').src=get('right').href=key==='reader'?'reader/'+id+'-'+w+'.png':'after/'+path;
+  if(movies[id]){
+    const m=movies[id];
+    get('trip').textContent='Watch the flight to '+m.place;
+    get('trip').href='motion-final/'+id+'.mp4';
+    get('trace').href='motion-final/'+id+'.json';
+    get('reference').hidden=!references[id];
+    if(references[id])get('reference').href=references[id];
+    get('stats').textContent=m.meanFps.toFixed(1)+' fps average · '+m.p95Ms.toFixed(1)+' ms at the 95th percentile · '+m.worstMs+' ms longest frame · '+Math.round(m.heap)+' MiB peak JS heap';
+  }
   if(get('reader'))get('reader').href='reader/'+id+'-'+w+'.png';
   const address='#'+[id,key,w].join('/');
   if(location.hash!==address)history.replaceState(null,'',address);
@@ -137,4 +172,4 @@ function restore(){
 window.onhashchange=restore;
 restore();slide();
 </script></html>`);
-console.log('Verified '+expected.length+' matched camera pairs. Open '+root+'index.html');
+console.log('Verified '+expected.length+' matched camera pairs'+(third?', eight opening pairs and four return trips':'')+'. Open '+root+'index.html');
