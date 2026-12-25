@@ -41,6 +41,7 @@ const westMouth=campaignChannels.west.at(-1)!;
 const ground = new THREE.Color(0x6e8f47);
 const portGrass = new THREE.Color(0x558256);
 const rock = new THREE.Color(0xb7a58a);
+const mockLimestone = new THREE.Color(0x9e917b);
 const sand = new THREE.Color(0xc6b181);
 const shallows = new THREE.Color(0x3f7e75);
 const waterBlue = new THREE.Color(0x214d60);
@@ -146,6 +147,12 @@ function quarryRadius(x:number,z:number) {
   return Math.hypot(u/5.25,v/6.2)+.067*Math.sin(u*2.2+v*.81)+.04*Math.sin(v*2.68);
 }
 
+function mockCliffFace(x: number, z: number) {
+  // The headland narrows toward the bay. Short ledges break up its brow
+  // where the southern slope turns into the shore below the Hold.
+  return 27.4 - .35 * (x - 84) + .46 * Math.sin(x * 1.64) + .24 * Math.sin(x * 3.17) - z;
+}
+
 function describeSurface(panel: Panel) {
   const authored = panel.relief?.field;
   const coasts = sheetWaterDistance(panel);
@@ -153,6 +160,10 @@ function describeSurface(panel: Panel) {
   const textures = panel.terrain.filter((shape) => shape.tone === 'field' || shape.tone === 'road');
   const albedo = authored?.colors?.map((hex) => new THREE.Color('#' + hex));
   const darker = new THREE.Color();
+  const mockHeadland = panel.id === 'malaz-city';
+  const ease = THREE.MathUtils.smoothstep;
+  const bluffWeight = (x: number, z: number, coast: number) =>
+    ease(x, 76, 85) * ease(z, 10, 18) * ease(coast, .35, 2.7);
 
   const height = (x: number, z: number) => {
     if (authored) {
@@ -168,7 +179,9 @@ function describeSurface(panel: Panel) {
     const folds = Math.max(0, ...relief.map(({ shape, height: crest }) =>
       THREE.MathUtils.smoothstep(signedDistance(shape, x, z), -7.5, 8) * (crest ?? 0)));
     const grain = Math.sin(x * .19 + z * .11) * Math.cos(z * .24 - x * .08);
-    return THREE.MathUtils.smoothstep(coast, 0, 3.5) * (.36 + folds + grain * .28);
+    const bluff = mockHeadland && x > 76 && x < 102
+      ? 1.95 * bluffWeight(x, z, coast) * ease(mockCliffFace(x, z), -.95, 1.86) : 0;
+    return ease(coast, 0, 3.5) * (.36 + folds + grain * .28) + bluff;
   };
 
   function color(x: number, z: number, y: number, target: THREE.Color) {
@@ -198,6 +211,12 @@ function describeSurface(panel: Panel) {
       if (distance < 0) continue;
       target.lerp(terrain.tone === 'road' ? pathTint : fieldTint,
         (terrain.tone === 'road' ? .54 : .24) * THREE.MathUtils.smoothstep(distance, 0, .85));
+    }
+    if (mockHeadland && x > 76 && x < 102 && y > .3) {
+      const ledge = mockCliffFace(x, z);
+      const face = ease(ledge, -2.2, -.48) * (1 - ease(ledge, 1.34, 2.47));
+      const stratum = .85 + .15 * Math.cos(y * 9.4 + x * .48) ** 2;
+      target.lerp(mockLimestone, face * bluffWeight(x, z, coast) * stratum * .84);
     }
     const grain = Math.sin(x * 5.21 + z * 1.71) * Math.sin(z * 3.71 - x * 1.27);
     return target.multiplyScalar(1 + grain * .038);

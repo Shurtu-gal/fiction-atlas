@@ -5,7 +5,7 @@ import { signedDistance } from '../../../engine/terrain/geometry.ts';
 import { waterLineDistance } from '../../../engine/terrain/water.ts';
 import * as THREE from 'three';
 import type { Point, Terrain } from '../../../engine/series/atlas-types.ts';
-import { spans, walks } from '../malaz-streets.ts';
+import { rampartWay, spans, walks } from '../malaz-streets.ts';
 import { citySites } from '../city-sites.ts';
 import { sitePlan } from '../../../engine/terrain/site-plan.ts';
 import { buildGateTown } from './gate-towns.ts';
@@ -677,13 +677,20 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
   }
 
   function keep(footprint: readonly Point[]) {
-    const wallHeight = 1.91;
-    const batteredStone = masonry.clone().multiplyScalar(.83);
-    const coping = ashlar.clone().multiplyScalar(.94);
+    const wallHeight = 1.46;
+    const batteredStone = new THREE.Color(0x807461);
+    const coping = new THREE.Color(0xc4b396);
+    const slate = new THREE.Color(0x39464b);
+    function curtain(a: Point, b: Point) {
+      const foot = strip(a, b, 1.79), shoulder = strip(a, b, .97);
+      box(buildings, foot.map(p => vertex(p, ground(p) - .46)),
+        shoulder.map(p => vertex(p, ground(p) + .48)), batteredStone, surface.masonry);
+      masonryStrip(a, b, .91, wallHeight);
+    }
     for (const [index, a] of footprint.entries()) {
       const b = footprint[(index + 1) % footprint.length];
       if (index !== 4) {
-        masonryStrip(a, b, .91, wallHeight);
+        curtain(a, b);
         continue;
       }
       // The approach reaches the southern curtain. Leave daylight under its arch.
@@ -691,7 +698,7 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
       masonryStrip(a, gateA, .91, wallHeight);
       masonryStrip(gateB, b, .91, wallHeight);
       const sill = Math.max(ground(gateA), ground(gateB));
-      const lintel = sill + wallHeight + .33;
+      const lintel = sill + 2.24;
       for (let i = 0; i < 10; i++) {
         const rise = (t: number) => sill + .87 + .64 * Math.sin(Math.PI * t) ** .7;
         const from = i / 10, to = (i + 1) / 10;
@@ -710,14 +717,26 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
         const jamb = corners({ x, z, width: .33, depth: 1.24 });
         levelStone(jamb, sill - .42, sill + 1.06, coping, surface.masonry);
       }
+      const gate = linear(gateA, gateB, .5);
+      const parapet = strip(gateA, gateB, .96);
+      levelStone(parapet, lintel + .04, lintel + .34, masonry);
+      for (const t of [.14, .50, .86]) {
+        const [x, z] = linear(gateA, gateB, t);
+        levelStone(corners({ x, z, width: .26, depth: .43 }), lintel + .31, lintel + .65, coping);
+      }
+      const [x, z] = gate;
+      // The foot of the arch remains open between the guard turrets.
+      for (const side of [-1, 1]) stoneTower([x + side * 1.40, z - .25], 1.01, 1.46, 2.46 + (side + 1) * .15);
     }
 
-    for (const at of [[83.4, 21.9], [86.2, 17.2], [90.3, 23.3]] as const) stoneTower(at, 1.61, 1.74, 3.82);
+    // From the bay, the tall landward watch rises behind a wide, dark hall.
+    stoneTower([84.8, 19.55], 2.04, 2.18, 6.37);
+    stoneTower([90.65, 22.9], 1.42, 1.54, 2.54);
     const [x, z] = [93.1, 18.6];
     const drum = (radius: number): Point[] => Array.from({ length: 16 }, (_, i) =>
       [x + radius * Math.cos(i * Math.PI / 8), z + radius * Math.sin(i * Math.PI / 8)]);
     const base = drum(1.48), shoulder = drum(1.20), cornice = drum(1.32);
-    const top = Math.max(...base.map(ground)) + 3.72;
+    const top = Math.max(...base.map(ground)) + 3.49;
     const plinth = base.map((point) => vertex(point, ground(point) - .44));
     const shoulderLevel = shoulder.map((point) => vertex(point, top - 2.67));
     box(buildings, plinth, shoulderLevel, batteredStone, surface.masonry);
@@ -731,17 +750,31 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
       opening(shoulder[i], shoulder[next], top - 1.44, top - .77, .49, .26);
     }
 
-    const hall = { x: 88.2, z: 19.9, width: 3.95, depth: 2.70 };
+    const hall = { x: 88.85, z: 19.1, width: 5.45, depth: 2.83 };
     const masonryBase = Math.max(...corners(hall).map(ground));
     const footing = corners(hall, .20);
+    const eaves = masonryBase + 2.67;
     box(buildings, footing.map((point) => vertex(point, ground(point) - .32)),
       footing.map((point) => vertex(point, masonryBase + .47)), batteredStone, surface.masonry);
-    stoneTower([hall.x, hall.z], hall.width, hall.depth, 5.13);
-    for (const offset of [-1.48, 1.48]) {
-      const buttress = corners({ x: hall.x + offset, z: hall.z + 1.34, width: .31, depth: .71 });
-      const cap = corners({ x: hall.x + offset, z: hall.z + 1.35, width: .24, depth: .46 });
+    const hallWalls = corners(hall);
+    levelStone(hallWalls, masonryBase + .41, eaves, masonry);
+    levelStone(corners(hall, .10), eaves - .18, eaves + .07, coping);
+    const [a, b, c, d] = corners(hall, .16).map(p => vertex(p, eaves + .055));
+    const west: Vertex = [a[0], eaves + 1.44, hall.z];
+    const east: Vertex = [b[0], west[1], hall.z];
+    panel(buildings, slate, surface.tile, [a, west, east, b], [a, b]);
+    panel(buildings, slate.clone().multiplyScalar(1.22), surface.tile, [west, d, c, east], [d, c]);
+    panel(buildings, masonry, surface.masonry, [a, d, west], [a, d]);
+    panel(buildings, masonry, surface.masonry, [b, east, c], [b, c]);
+    levelStone(strip([west[0], hall.z], [east[0], hall.z], .12), west[1] - .04, west[1] + .08, slate);
+    for (const t of [.18, .39, .61, .82]) {
+      for (const side of [0, 2]) opening(hallWalls[side], hallWalls[side + 1], eaves - 1.3, eaves - .45, t, .052);
+    }
+    for (const offset of [-1.57, 0, 1.57]) {
+      const buttress = corners({ x: hall.x + offset, z: hall.z + 1.42, width: .37, depth: .85 });
+      const cap = corners({ x: hall.x + offset, z: hall.z + 1.43, width: .26, depth: .46 });
       box(buildings, buttress.map((point) => vertex(point, ground(point) - .21)),
-        cap.map((point) => vertex(point, masonryBase + 3.07)), masonry, surface.masonry);
+        cap.map((point) => vertex(point, eaves - .38)), batteredStone, surface.masonry);
     }
   }
 
@@ -1379,6 +1412,22 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
     for (const [x,start,end] of spans) bridge(x,start,end);
     for (const walk of walks) groundedRoad(walk,1.33,.095,capstone,p=>ground(p)>0,[0,0]);
 
+    // Wide limestone treads bind the zigzag climb to the cliff. Their lower
+    // edges sink into the grade, leaving risers only where the path steepens.
+    for (let i = 3; i < rampartWay.length; i++) {
+      const from = rampartWay[i - 1], to = rampartWay[i];
+      const count = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / .49);
+      for (let step = 0; step < count; step++) {
+        const a = linear(from, to, step / count), b = linear(from, to, (step + 1) / count);
+        const tread = strip(a, b, 1.27);
+        const levels = tread.map(ground);
+        const top = Math.max(...levels) + .14;
+        const tint = capstone.clone().multiplyScalar(.87 + (step % 3) * .061);
+        box(stonework, tread.map((p, j) => vertex(p, levels[j] - .14)),
+          tread.map(p => vertex(p, top)), tint, surface.masonry);
+      }
+    }
+
     const timber = new THREE.Color(0xa17b51);
     const piles = new THREE.Color(0x624e3e);
     const wharfEdge = (z: number) => {
@@ -1431,13 +1480,47 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
       if (y<=.055 || walks.some(path=>waterLineDistance(path,x,z)<.88)) continue;
       gardens.push({x,y,z,height:1.14+.45*(1+Math.cos(i)),shade:(i*.67)%1,bearing:i*2.37,form:i%4===0?1:0});
     }
-    const ridge=[15,27,39,51,63,75,83].map(x=>[x,73.42-.00165*(x-41)**2] as Point);
+    // Break the southern curtain on the axis of the river crossing.
+    // The two gate drums share the same lintel, with a free passage below.
+    const ridge=[15,27,39,51,58.15,61.85,74,83].map(x=>[x,73.42-.00165*(x-41)**2] as Point);
+    for(const [i,[x,z]] of ridge.entries()){
+      const gate=i===4||i===5;
+      const r=gate?1.03:i%3===0?1.25:.87;
+      const y=ground([x,z]),top=y+(gate?3.17:2.14+.31*Math.cos(i));
+      const ring=(width:number)=>Array.from({length:12},(_,j):Point=>[
+        x+Math.sin(j*Math.PI/6)*width,z+Math.cos(j*Math.PI/6)*width]);
+      slab(ring(r),y-.74,top,weatheredStone);
+      slab(ring(r*1.16),top-.22,top+.06,capstone);
+      for(let k=0;k<8;k++){
+        const t=k*Math.PI/4;
+        slab(corners({x:x+r*Math.cos(t),z:z+r*Math.sin(t),width:.36,depth:.36}),top,top+.42,masonry);
+      }
+      if(gate){
+        const eaves=ring(r*.95);
+        const slate=new THREE.Color(0x424449);
+        box(stonework,eaves.map(p=>vertex(p,top+.12)),ring(.26).map(p=>vertex(p,top+1.39)),slate,surface.tile);
+      }
+    }
     for(let i=1;i<ridge.length;i++){
+      if(i===5){
+        const level=Math.max(ground(ridge[4]),ground(ridge[5]));
+        const opening=strip(ridge[4],ridge[5],1.27);
+        slab(opening,level+1.74,level+2.33,masonry);
+        panel(stonework,weatheredStone,surface.masonry,opening.map(p=>vertex(p,level+1.74)));
+        slab(strip(ridge[4],ridge[5],1.54),level+2.32,level+2.49,capstone);
+        continue;
+      }
       const part=strip(ridge[i-1],ridge[i],.82);
       const floor=part.map(p=>vertex(p,ground(p)-.42));
       box(stonework,floor,part.map(p=>vertex(p,ground(p)+1.23)),masonry,surface.masonry);
       const coping = strip(ridge[i-1],ridge[i],1.04);
       box(stonework,coping.map(p=>vertex(p,ground(p)+1.12)),coping.map(p=>vertex(p,ground(p)+1.33)),capstone,surface.masonry);
+      const count=Math.ceil((ridge[i][0]-ridge[i-1][0])/1.35);
+      for(let j=1;j<count;j++){
+        const a=linear(ridge[i-1],ridge[i],j/count);
+        const y=ground(a);
+        slab(corners({x:a[0],z:a[1]+.29,width:.61,depth:.43}),y+1.28,y+1.69,masonry);
+      }
     }
     group.add(mesh(stonework,'River crossings, central quays and southern wall',true));
   }

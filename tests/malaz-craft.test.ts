@@ -73,6 +73,16 @@ test('the eastern wharf gives its plank decks and bridge paving world-scale coor
   assert.ok(Math.max(...plankAcross) - Math.min(...plankAcross) > .25);
 });
 
+test('the southern curtain is open on the bridge axis with a stone lintel overhead',()=>{
+  const works=part('River crossings, central quays and southern wall');
+  for(const x of [59.55,60,60.45]){
+    const from=new Vector3(x,1.4,75);
+    assert.equal(new Raycaster(from,new Vector3(0,0,-1),0,4).intersectObject(works,false).length,0);
+    from.z=72.82;
+    assert.ok(new Raycaster(from,new Vector3(0,1,0),0,2).intersectObject(works,false).length);
+  }
+});
+
 test('the hold has a walk-through southern gate with masonry over its opening', () => {
   const walls = part('Walls and rooflines');
   const approach = new Vector3(1, 0, 7).normalize();
