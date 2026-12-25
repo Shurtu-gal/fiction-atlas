@@ -2,7 +2,7 @@ import { MathUtils } from 'three';
 import { paperNoise as noise } from '../../engine/terrain/engraving.ts';
 import { divide, dunes } from '../../engine/terrain/landforms.ts';
 import type { Bedrock } from '../../engine/terrain/chart-art.ts';
-import type { Geology } from '../chart-recipe.ts';
+import type { Geology } from '../chart-profile.ts';
 
 const { smoothstep, lerp } = MathUtils;
 
