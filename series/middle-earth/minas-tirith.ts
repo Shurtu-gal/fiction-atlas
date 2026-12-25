@@ -43,53 +43,107 @@ function crown(kit:Masonry,x:number,z:number,h:number){
   add('round',x,y+body+6.51,z,.094,1.45,.094,ivory);
 }
 
-// A continuous tapering lookout sits above four cross passages. Carve
-// their voids out of the masonry rather than burying paths in a heightfield.
+// Bedding planes run diagonally down the entire spur. Slice them at the
+// lintels so that each tunnel cuts into the same outcrop. Each pair gives
+// a trace at the crest and the depth of a ridge or split in that face.
+const beds=[
+  [55,.35],[56.9,.94],[57.32,.38],[58.8,1.16],[59.65,.87],[60.2,.03],
+  [60.43,.44],[61.65,1.28],[62.03,.95],[62.82,.2],[63.07,.66],[63.9,.26],[64.4,.13],[65.7,1.06],[66.22,.94],
+  [66.6,1.34],[67.53,.3],[67.84,.87],[68.57,1.53],[69.14,1.14],[69.4,1.37],[70.1,.34],[70.38,.1],
+  [71.26,.93],[72.81,1.27],[73.16,1.11],[73.46,.54],[73.72,.92],[74.2,.17],[74.51,.95],[75.88,.64],
+  [76.39,.08],[78,.35],
+];
+function outcrop({ground}:Masonry,top:number,cuts:Point[]){
+  const atX=(a:Vertex,b:Vertex,x:number):Vertex=>
+    [x,a[1],a[2]+(b[2]-a[2])*(x-a[0])/(b[0]-a[0])];
+  for(const side of [-1,1]){
+    function row(west:number,y:number):Vertex[]{
+      const drop=top-y,nose=77.56+.024*drop+.14*Math.sin(drop*1.67);
+      // Rake softens towards the base. Keep stations aligned across
+      // the crest and tunnel roofs, weather each face separately.
+      const rake=drop*(.71-.012*drop);
+      const ridge=beds.map(([crest,rib],i):Vertex=>{
+        const split=.26*Math.sin(crest*1.75+drop*.73);
+        const x=Math.min(nose,crest+rake+split);
+        const taper=Math.min(1,(nose-x)/1.88);
+        const core=1.03+(76.2-x)*.069+drop*.045;
+        const ledge=.21*Math.sin(drop*1.21+i*.48+side)+.14*Math.sin(i*2.13+side*drop);
+        const flank=core+(rib+ledge)*Math.min(1,.24+drop*.52);
+        return [x,y,45+side*taper*flank];
+      });
+      const j=ridge.findIndex(p=>p[0]>=west);
+      return ridge.fill(atX(ridge[j-1],ridge[j],west),0,j);
+    }
+    const centre=([x,y]:Vertex):Vertex=>[x,y,45];
+    const panel=(tint:number,...face:Vertex[])=>ground.panel(tint,...(side>0?face:face.reverse()));
+    const cap=(a:Vertex,b:Vertex,above=false)=>{
+      const face=b[2]===45?[a,b,centre(a)]:[a,b,centre(b),centre(a)];
+      if(above)panel(0xbfb5a4,...face);
+      else panel(0x776c60,...face.reverse());
+    };
+    let ceiling=top;
+    for(const [i,[west,floor]] of cuts.entries()){
+      const east=cuts[i+1]?.[0]??Infinity;
+      const n=Math.ceil((ceiling-floor)/1.5);
+      let upper=row(west,ceiling);
+      for(let k=1;k<=n;k++){
+        const lower=row(west,ceiling+(floor-ceiling)*k/n);
+        const a=upper[0],b=lower[0];
+        panel(0x887d72,b,a,centre(a),centre(b));
+        for(let j=1;j<beds.length;j++){
+          const l=upper[j-1],r=upper[j],u=lower[j-1],v=lower[j];
+          const tint=[0xb8ac97,0xc6baa5,0xa69d92,0xd3c8b3,0xb4ab9f,0xb2a691][j%6];
+          if(l[0]<r[0]){
+            panel(tint,r,l,u);
+            if(ceiling===top&&k===1)cap(l,r,true);
+          }
+          if(u[0]<v[0]){
+            // Split the sill at the next abutment. This keeps a common
+            // edge above and below the joint even on the narrowest seam.
+            if(k===n&&u[0]<east&&east<v[0]){
+              const seam=atX(u,v,east);
+              panel(tint,u,seam,r);
+              panel(tint,seam,v,r);
+              cap(u,seam);
+            }else{
+              panel(tint,u,v,r);
+              if(k===n&&v[0]<=east)cap(u,v);
+            }
+          }
+        }
+        upper=lower;
+      }
+      ceiling=floor;
+    }
+  }
+}
+
 function spur(kit:Masonry){
   const {add,height,stone}=kit;
   const top=height(52,45)+.7;
   const slots=[[56.45,59.08],[59.08,62.1],[62.1,66.3],[66.3,71.6],[71.6,76.2]];
+  const cuts:Point[]=[];
   for(const [i,[west,east]] of slots.entries()){
-    const x=(west+east)/2,w=east-west,d=4.18-.68*i;
-    const arch=i===0 ? top-.65 : portal(kit,x,45,0,w,d+.72,1.68,1.46,'#cfc3ad');
-    if(top>arch)add('block',x,(top+arch)/2,45,w+.012,top-arch,d,'#a59c8d');
-    for(const side of [-1,1]){
-      // Slanted strata break across the beds above each arch. Project the
-      // base further out than the parapet and keep the mouths unobstructed.
-      if(i>0){
-        const face=(j:number,k:number):Vertex=>{
-          const t=k/4,u=j/7;
-          const noise=Math.sin(2.37*j+5.3*i+side*.63+k*.94);
-          const dx=Math.sin(u*pi)*(.23*noise+.92*(1-t));
-          const dy=Math.sin(t*pi)*(.52*noise+.18*Math.sin(j));
-          const lip=(.14+.83*(.5+.5*noise)+1.22*(1-t))*Math.sin(u*pi);
-          return [west+w*u+dx,arch-.08+t*(top-arch+.08)+dy,45+side*(d*.5+.018+lip)];
-        };
-        for(let j=0;j<7;j++)for(let k=0;k<4;k++){
-          const a=face(j,k),b=face(j+1,k),c=face(j+1,k+1),e=face(j,k+1);
-          const pigment=[0xb0a491,0xa59c91,0xb6af9d,0xa99f93][(3*i+j*7+Math.floor(k/3))%4];
-          stone.panel(pigment,a,b,e);stone.panel(k<2?0xa49687:pigment,b,c,e);
-          if(k===3)stone.panel(0xada591,e,c,[c[0],top,45],[e[0],top,45]);
-          if(k===0)stone.panel(0x776e64,a,b,[b[0],arch,45],[a[0],arch,45]);
-        }
-      }
-      const low=height(east,45+d*.48*side)-1;
-      add('block',east-.12,(top+low)/2,45+side*(d*.5-.05),.54,top-low,.7,'#b4aa93',0,.016);
-      add('block',x,top+.53,45+side*(d*.5-.11),w+.14,.98,.32,alabaster);
-      add('block',x,top+1.07,45+side*(d*.5-.11),w+.18,.15,.42,ivory);
-    }
-    add('block',x,top+.03,45,w+.035,.36,d+.57,ivory);
+    const x=(west+east)/2,w=east-west;
+    const arch=i===0 ? top-.65 : portal(kit,x,45,0,w,5.56-.21*i,1.68,1.46,'#cfc3ad');
+    cuts.push([west,arch]);
   }
-  const y=height(76.4,45);
+  cuts.push([76.2,height(77.9,45)-.68]);
+  outcrop(kit,top,cuts);
+
+  // A single tapered paved walk above the fissures, ending at the point.
   for(const side of [-1,1]){
-    const toe:Vertex=[78.1,y-.65,45],nose:Vertex=[77.47,top,45];
-    const left:Vertex=[75.92,y-.65,45+side*2.12],right:Vertex=[76.05,top,45+side*.95];
-    const seam:Vertex=[77.24,y+(top-y)*.46,45+side*1.29];
-    stone.panel(0x948977,left,toe,seam);stone.panel(0xb2a795,toe,nose,seam);
-    stone.panel(0xc8bda6,seam,nose,right);stone.panel(0xaa9d86,left,seam,right);
-    stone.panel(0x968d80,left,right,[75.92,y-.65,45]);
-    stone.panel(0xe1d8c3,nose,right,[76.05,top,45]);
-    add('block',76.7,top+.58,45+side*.43,1.92,1.16,.37,ivory,side*.58);
+    const rim=(x:number,y:number):Vertex=>[x,top+y,45+side*(.79+(76.2-x)*.079)];
+    const a=rim(56.45,0),b=rim(76.2,0),nose:Vertex=[77.56,top,45];
+    stone.panel(0xede5d4,[a[0],top+.2,45],rim(a[0],.2),rim(b[0],.2),[b[0],top+.2,45]);
+    stone.panel(0xede5d4,rim(b[0],.2),[b[0],top+.2,45],[nose[0],top+.2,45]);
+    for(const [start,end] of [[a,b],[b,nose]]){
+      const dx=end[0]-start[0],dz=end[2]-start[2],length=Math.hypot(dx,dz);
+      const x=(start[0]+end[0])/2,z=(start[2]+end[2])/2,yaw=-Math.atan2(dz,dx);
+      add('block',x,top+.39,z,length+.12,1.22,.33,alabaster,yaw);
+      add('block',x,top+1.05,z,length+.14,.18,.48,ivory,yaw);
+      add('block',x,top+.05,z,length+.14,.24,.52,ivory,yaw);
+    }
   }
   // The short paved cut between the two road endpoints in each tunnel.
   return [[74.3,42.5,74.5,47.5],[69,42.3,69,47.5],[64,42.7,64.3,47.1],[60.3,43,60.7,47.6]]
@@ -137,6 +191,7 @@ function wards(kit:Masonry,plan:SitePlan){
 }
 
 export const minasTirith:SiteArchitecture={
+  finishes:{ground:'rock-face'},
   grade(plan){
     // Leave the six rims, field grades and river surveyed. Recede the
     // two foothills along the burial road so the rear walls have a saddle
