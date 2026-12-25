@@ -68,8 +68,8 @@ class Sculpture {
     for (let j = 1; j < sides - 1; j++) this.face(last[0], last[j], last[j + 1]);
   }
 
-  // The same profile primitive grows the hexagonal walls, mossy roofs and curved pods.
-  shell(at: Point3, profile: readonly Ring[], sides: number, yaw: number, ink: Ink, seed: number, roughness = .05) {
+  // An incomplete ring leaves a real opening between the last two ribs.
+  shell(at: Point3, profile: readonly Ring[], sides: number, yaw: number, ink: Ink, seed: number, roughness = .05, panels = sides) {
     const rings = profile.map(([h, width, depth], i) => Array.from({ length: sides }, (_, j) => {
       const angle = yaw + j * tau / sides;
       const plait = pick(seed, j, 1);
@@ -77,12 +77,27 @@ class Sculpture {
       return this.vertex([at[0] + width * shape * Math.cos(angle), at[1] + h, at[2] + depth * shape * Math.sin(angle)],
         ink, .20 + .28 * plait + .32 * i / (profile.length - 1) + .10 * pick(seed + i, j, 2));
     }));
-    for (let i = 1; i < rings.length; i++) for (let j = 0; j < sides; j++) {
+    for (let i = 1; i < rings.length; i++) for (let j = 0; j < panels; j++) {
       const k = (j + 1) % sides;
       this.face(rings[i - 1][j], rings[i][j], rings[i - 1][k]);
       this.face(rings[i - 1][k], rings[i][j], rings[i][k]);
     }
     return rings;
+  }
+
+  strip(a: readonly Point3[], b: readonly Point3[], ink: Ink, shade: number) {
+    const left = a.map(p=>this.vertex(p,ink,shade));
+    const right = b.map(p=>this.vertex(p,ink,shade+.07));
+    for (let i=1;i<a.length;i++) {
+      this.face(left[i-1],left[i],right[i-1]);
+      this.face(right[i-1],left[i],right[i]);
+    }
+  }
+
+  floor(outline: readonly Point3[], center: Point3) {
+    const middle = this.vertex(center,sapwood,.58);
+    const edge = outline.map(p=>this.vertex(p,sapwood,.44));
+    for (let i=0;i<outline.length;i++) this.face(middle,edge[(i+1)%outline.length],edge[i]);
   }
 
   leaf(a: Point3, b: Point3, width: number, ink: Ink, shade: number) {
@@ -176,22 +191,28 @@ function groundPaint(group: THREE.Group, height: Sample, dry: Sample) {
   return { wash, trail, finish };
 }
 
-function oldPine(wood: Sculpture, leaves: Sculpture, at: Point, base: number, tall: number, lean: Point,
-  radius: number, crown: number, seed: number, height: Sample, dry: Sample) {
-  const [x,z] = at;
-  const stem = (t: number): Point3 => [x + lean[0] * t ** 1.3, base + tall * t, z + lean[1] * t ** 1.3];
-  wood.branch([[x,base-.34,z], stem(.18), stem(.38), stem(.63), stem(.83), stem(1.02)],
-    [radius * 1.43,radius,radius*.76,radius*.56,radius*.34,.025], bark, 13, seed);
-  for (let i = 0; i < 7; i++) {
-    const a = i * tau / 7 + .22 * pick(seed, i, 3), r = radius * (3.2 + 1.9 * pick(seed, i, 2));
-    const foot: Point = [x + r * Math.cos(a), z + r * Math.sin(a)];
-    const mid: Point = [x + (foot[0] - x) * .56, z + (foot[1] - z) * .56];
-    if (dry(...foot) <= .1 || dry(...mid) <= .1) continue;
-    wood.branch([[x,base + radius * .88,z],[mid[0],height(...mid) + radius*.16,mid[1]],
-      [foot[0],height(...foot) - .11,foot[1]]], [radius * .48,radius*.23,.023], bark, 6, seed + i);
+function stem(tree: Pine, base: number, t: number): Point3 {
+  const bow = Math.sin(t*tau)*tree.radius*.46;
+  return [tree.at[0]+tree.lean[0]*t**1.3+bow,base+tree.tall*t,tree.at[1]+tree.lean[1]*t**1.3-.47*bow];
+}
+
+function oldPine(wood: Sculpture, leaves: Sculpture, tree: Pine, base: number, seed: number, height: Sample, dry: Sample, housed: boolean) {
+  const { at:[x,z], radius, reach:crown } = tree;
+  const shaft = (t: number) => stem(tree,base,t);
+  wood.branch([[x,base-.36,z],...[.055,.14,.26,.43,.57,.68,.79,.89,1.02].map(shaft)],
+    [1.92,1.34,1.08,.97,.8,.69,.59,.47,.31,.028].map(r=>radius*r),bark,16,seed);
+  // When the trunk forms a house, its buttresses replace the exposed roots.
+  if (!housed) for (let i = 0; i < 8; i++) {
+    const angle = i*tau/8+.22*pick(seed,i,3), span = radius*(2.8+1.9*pick(seed,i,2));
+    const roots = [.17,.46,.75,1].map((t,j): Point3=>{
+      const a=angle+.19*Math.sin(Math.PI*t);
+      const tx=x+Math.cos(a)*span*t, tz=z+Math.sin(a)*span*t;
+      return [tx,height(tx,tz)+radius*[1.76,.56,.15,-.14][j],tz];
+    });
+    if(roots.every(([x,,z])=>dry(x,z)>.1)) wood.branch(roots,[radius*.68,radius*.43,radius*.22,.045],bark,7,seed+i);
   }
   for (let tier = 0; tier < 5; tier++) {
-    const t = .735 + tier * .057, [a,y,b] = stem(t), span = crown * (1 - tier * .17);
+    const t = .735 + tier * .057, [a,y,b] = shaft(t), span = crown * (1 - tier * .17);
     for (let i = 0; i < 7; i++) {
       const angle = i * tau / 7 + tier * .39 + pick(seed + tier, i, 0) * .34;
       const reach = span * (.73 + pick(seed + tier, i, 1) * .35);
@@ -199,198 +220,288 @@ function oldPine(wood: Sculpture, leaves: Sculpture, at: Point, base: number, ta
       wood.branch([[a,y-.24,b],[a+dx*.55,y+.09,b+dz*.55],[a+dx,y+.49,b+dz]], [.15*(1-tier*.13),.073,.013], bark, 5, seed+i);
       leaves.leaf([a+dx*.13,y-.16,b+dz*.13],[a+dx*1.08,y+.38,b+dz*1.08],reach*.26,needle,.37+tier*.054);
       leaves.leaf([a+dx*.31,y+.35,b+dz*.31],[a+dx*.89,y+.78,b+dz*.89],reach*.22,needle,.45+tier*.066);
-      for (let j = 0; j < 7; j++) {
-        const step = .30 + j * .093, skew = (j % 2 ? 1 : -1) * (.53 - step * .29);
+      for (let j = 0; j < 4; j++) {
+        const step = .29 + j * .18, skew = (j % 2 ? 1 : -1) * (.53 - step * .29);
         const start: Point3 = [a+dx*step,y+.36+step*.18,b+dz*step];
         const end: Point3 = [start[0]+dx*.27-dz*skew,start[1]+.39+pick(seed+i,j,5)*.6,start[2]+dz*.27+dx*skew];
         const shade = .20 + tier * .07 + pick(seed + i, j, 2) * .37;
-        leaves.leaf(start,end,reach*(.13 - tier * .013),needle,shade);
-        leaves.leaf([start[0],start[1]-.38,start[2]],[end[0]+.15,end[1]-.54,end[2]],reach*.106,needle,shade*.71);
+        leaves.leaf(start,end,reach*(.165 - tier * .013),needle,shade);
+        leaves.leaf([start[0],start[1]-.38,start[2]],[end[0]+.15,end[1]-.54,end[2]],reach*.127,needle,shade*.71);
       }
     }
   }
 }
 
-// The dark rim provides depth and keeps the warm interior legible under bright overhead light.
-function arch(mesh: Sculpture, at: Point3, angle: number, width: number, tall: number, lit: boolean) {
-  const facade = (u: number, y: number, out: number): Point3 => [
-    at[0] + Math.sin(angle)*u + Math.cos(angle)*out, at[1] + y,
-    at[2] - Math.cos(angle)*u + Math.sin(angle)*out,
-  ];
-  const rim = (scale: number, out: number) => [
-    facade(-width * scale, 0, out), facade(-width * scale, tall*.48, out),
-    ...Array.from({ length: 7 }, (_, i) => facade(-Math.cos(i * Math.PI / 6) * width * scale * .93,
-      tall * (.48 + .52 * Math.sin(i * Math.PI / 6)), out)),
-    facade(width * scale, tall*.48, out), facade(width * scale, 0, out),
-  ];
-  const border = rim(1, .12), inside = rim(.85, .09);
-  mesh.branch([...border,border[0]], [...border,border[0]].map(() => width * .19), sapwood, 5, 28);
-  const center = mesh.vertex(facade(0, tall * .34, .092), lit ? amber : recess, lit ? .88 : .47);
-  const tint = inside.map((p, i) => mesh.vertex(p, lit ? amber : recess, .34 + .47 * pick(118, i, 4)));
-  for (let i = 0; i < tint.length; i++) mesh.face(center, tint[i], tint[(i + 1) % tint.length]);
-  if (!lit) return;
-  mesh.branch([facade(0, -.01, .128),facade(width*.04,tall*.52,.131),facade(0,tall*.95,.129)],
-    [width*.043,width*.06,width*.041], bark, 4, 39);
-  mesh.branch([facade(-width*.78,tall*.5,.131),facade(0,tall*.43,.134),facade(width*.78,tall*.5,.131)],
-    [width*.035,width*.055,width*.032], bark, 4, 40);
+const move = ([x,y,z]: Point3, dx: number, dy: number, dz: number): Point3 => [x+dx,y+dy,z+dz];
+const blend = (a: Point3,b: Point3,t: number): Point3 => [
+  a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,
+];
+
+// The tread, its two stringers and both rails use the same cross-sections.
+// Keeping the section explicit also lets the stair wrap a leaning trunk.
+type Section = (offset: number, lift: number) => Point3;
+
+function walk(mesh: Sculpture, sections: Section[], width: number, stairs: boolean, outerOnly = false) {
+  const ends = [-width,width];
+  for (let i=1;i<sections.length;i++) {
+    const a = sections[i-1], b = sections[i];
+    const rise = stairs ? b(0,0)[1]-a(0,0)[1] : 0;
+    const tread = (s: Section,h: number) => ends.map(d => s(d,h));
+    const bottom = tread(a,-.18), top = tread(b,-.18);
+    const start = tread(a,rise), finish = tread(b,0);
+    if (stairs) mesh.strip(tread(a,0),start,woven,.36);
+    mesh.strip(start,finish,sapwood,.56+.09*pick(14,i,0));
+    mesh.strip(top,bottom,bark,.25);
+    for (const j of [0,1]) {
+      mesh.strip([bottom[j],top[j]],[start[j],finish[j]],woven,.52);
+    }
+  }
+  for (const d of outerOnly ? [width] : ends) {
+    const rail = sections.map(s=>s(d,.72));
+    const edge = sections.map(s=>s(d,-.13));
+    mesh.branch(edge,edge.map(()=>.092),bark,5,187);
+    mesh.branch(rail,rail.map(()=>.049),sapwood,5,185);
+    for (let j=0;j<sections.length;j+=3) {
+      const a=sections[j], b=sections[Math.min(j+3,sections.length-1)];
+      mesh.branch([a(d,-.1),a(d*1.12,.32),rail[j]],[.068,.044,.038],woven,4,181);
+      if (a===b || outerOnly) continue;
+      const curl = [a(d,.12),blend(a(d,.46),b(d,.46),.23),blend(a(d,.64),b(d,.64),.64),b(d,.32),b(d,.02)];
+      mesh.branch(curl,[.046,.039,.034,.037,.049],sapwood,4,183);
+    }
+  }
 }
 
-function hexDwelling(mesh: Sculpture, foliage: Sculpture, at: Point3) {
-  const yaw = Math.PI / 3;
-  const flare = (rings: readonly Ring[]) =>
-    rings.map(([h,w,d]): Ring => [h*1.18,w*1.23,d*1.23]);
-  mesh.shell(at, flare([[-.4,3.24,2.68],[.17,3.21,2.65],[1.24,2.85,2.54],[2.89,2.95,2.47]]),
-    6, yaw, woven, 27, 0);
-  mesh.shell(at, flare([[2.52,3.36,2.92],[2.80,3.56,3.05],[3.01,3.22,2.87],[3.42,2.26,1.94]]),
-    6, yaw, thatch, 42, .025);
-  mesh.shell(at, flare([[3.02,2.24,1.99],[3.52,2.11,1.82],[4.85,1.94,1.76]]),
-    6, yaw, woven, 29, 0);
-  mesh.shell(at, flare([[4.71,2.38,2.08],[4.92,2.51,2.18],[5.34,2.06,1.80],[6.0,1.26,1.04],[6.55,.22,.17],[6.59,0,0]]),
-    6, yaw, thatch, 41, .04);
-
-  const rim = (side: number, t: number, h: number, r: number, d: number, reveal: number): Point3 => {
-    const a = yaw + side * tau / 6, b = yaw + (side + 1) * tau / 6, normal = (a+b)/2;
-    return [at[0]+r*1.23*THREE.MathUtils.lerp(Math.cos(a),Math.cos(b),t)+Math.cos(normal)*reveal,at[1]+h*1.18,
-      at[2]+d*1.23*THREE.MathUtils.lerp(Math.sin(a),Math.sin(b),t)+Math.sin(normal)*reveal];
+function crossing(mesh: Sculpture, a: Point3, b: Point3, bend: number, arch = 0) {
+  const steps = arch ? 18 : Math.max(6,Math.ceil((b[1]-a[1])/.54)*3);
+  const line = (t: number): Point3 => {
+    const point=blend(a,b,t);
+    // Turn into the first south landing squarely to keep its rail clear.
+    if (bend===0) return [a[0]+(b[0]-a[0])*Math.sin(t*Math.PI/2),point[1],a[2]+(b[2]-a[2])*t*t];
+    return move(point,0,arch*Math.sin(Math.PI*t),bend*Math.sin(Math.PI*t)**2);
   };
-  for (let side = 0; side < 6; side++) {
-    const angle = yaw + (side + .5) * tau / 6;
-    mesh.branch([rim(side,0,-.22,3.24,2.68,.03),rim(side,0,.8,3.08,2.6,.06),rim(side,0,2.88,2.95,2.48,.06),
-      rim(side,0,3.44,2.24,1.95,.06),rim(side,0,4.82,1.94,1.77,.06),rim(side,0,5.15,2.1,1.83,.05)],
-    [.29,.23,.18,.12,.11,.026], bark, 7, side+53);
-    const front = side === 0;
-    // Two staggered sets of grown ribs leave doors and windows open between their curves.
-    for (const t of [.08,.25,.75,.92]) {
-      mesh.branch([rim(side,t,-.04,3.22,2.65,.035),rim(side,t*.86+.071,.85,3.04,2.62,.061),
-        rim(side,t*.73+.145,1.67,2.92,2.54,.10),rim(side,t > .5 ? .95 : .05,2.66,3.13,2.72,.07)],
-      [.071,.059,.063,.022], sapwood, 5, side*4+Math.round(t*10));
-      mesh.branch([rim(side,t,3.43,2.15,1.87,.06),rim(side,t*.94+.031,4.17,2.04,1.83,.06),
-        rim(side,t > .5 ? .97 : .03,4.83,1.95,1.77,.07)], [.067,.051,.024], sapwood, 5, side+38);
-    }
-    for (const [y,w,d] of [[2.82,3.55,3.06],[4.93,2.52,2.19]]) {
-      const frond = Array.from({length:8},(_,i) => rim(side,i/7,y+.06*Math.sin(i*Math.PI/7),w,d,.04));
-      mesh.branch(frond,frond.map((_,i) => .065+.045*Math.sin(i*Math.PI/7)),sapwood,6,57+side);
-    }
-    arch(mesh,rim(side,.5,front ? .06 : .81,3.18,2.67,.06),angle,front ? .78 : .49,front ? 2.64 : 1.49,!front);
-    if (front) for (const t of [.19,.81]) {
-      arch(mesh,rim(side,t,.94,3.04,2.59,.08),angle,.29,1.27,true);
-    }
-    arch(mesh,rim(side,.5,3.58,2.13,1.88,.065),angle,.49,1.19,true);
-    for (let tuft = 0; tuft < 8; tuft++) {
-      const s = pick(side,tuft,4), high = tuft % 3 !== 0;
-      foliage.leaf(rim(side,s,high ? 4.99 : 2.88,high ? 2.27 : 3.36,high ? 1.99 : 2.92,.07),
-        rim(side,s+.07,high ? 4.75 : 2.66,high ? 2.64 : 3.67,high ? 2.29 : 3.29,.03), .16, moss, .58);
-    }
+  const sections = Array.from({length:steps+1},(_,i): Section => {
+    const t=i/steps, point=line(t), tangent=v(line(t+.001)).sub(v(line(t-.001)));
+    tangent.y=0;
+    tangent.normalize();
+    return (d,h)=>move(point,-tangent.z*d,h,tangent.x*d);
+  });
+  walk(mesh,sections,.54,!arch);
+}
+
+function fork(mesh: Sculpture, tree: Pine, height: Sample, end: Point3) {
+  const grade=height(...tree.at), rise=end[1]-grade;
+  const start=stem(tree,grade,Math.max(.015,(rise-3.2)/tree.tall));
+  const length=Math.hypot(end[0]-start[0],end[2]-start[2]);
+  const bow=Math.min(1.2,rise*.33);
+  const limb=Array.from({length:8},(_,i): Point3=>{
+    const t=i/7;
+    return move(blend(start,end,t),0,bow*Math.sin(Math.PI*t)*(1-t*1.1),0);
+  });
+  mesh.branch(limb,[.52,.46,.39,.32,.27,.22,.19,.16],bark,8,162);
+  if (length<1.1) return;
+  const side=v(end).sub(v(start));
+  for(const sign of [-1,1]) {
+    const tip=move(end,sign*side.z/length*1.12,0,-sign*side.x/length*1.12);
+    mesh.branch([limb[2],move(blend(limb[2],tip,.36),0,-.22,0),move(blend(limb[2],tip,.73),0,-.14,0),tip],
+      [.25,.19,.135,.095],woven,6,169);
   }
 }
 
-function platform(mesh: Sculpture, at: Point3, rx: number, rz: number, seed: number, opening: number) {
-  const around = (a: number, y: number, scale: number): Point3 =>
-    [at[0]+rx*scale*Math.cos(a),at[1]+y,at[2]+rz*scale*Math.sin(a)];
-  mesh.shell(at, [[-.52,0,0],[-.21,rx*.78,rz*.81],[-.09,rx,rz],[.07,rx*.98,rz*.98],
-    [.11,rx*.83,rz*.85],[.105,0,0]], 14, .16, sapwood, seed);
-  const rail: Point3[] = [];
-  for (let j = 0; j <= 12; j++) {
-    const a = opening + .45 + j * (tau - .90) / 12;
-    const high = .71 + .12 * pick(seed, j, 6);
-    const point = around(a, high, .92);
-    mesh.branch([around(a,-.14,.91),around(a,.28,.99),point], [.11,.072,.055], sapwood, 5, seed+j);
-    if (j < 12) {
-      mesh.branch([around(a,.12,.97),around(a+.24,.26,.98),around(a+.46,.59,.95)],
-        [.055,.045,.035], sapwood, 5, seed+j);
-      mesh.branch([around(a,.52,.94),around(a+.25,.25,.97),around(a+.46,.10,.96)],
-        [.035,.048,.046], woven, 5, seed+j+277);
+// Facets are open between the roots. A recessed window sits behind each
+// arch except at the two entrances, where the floor carries through.
+function hexDwelling(mesh: Sculpture, foliage: Sculpture, at: Point3) {
+  const corner = (i: number, radius: number, y: number) =>
+    move(at,radius*Math.cos(i*tau/6),y,.88*radius*Math.sin(i*tau/6));
+  for(const upper of [false,true]) {
+    const radius=upper?2.78:3.92, bottom=upper?3.32:.18, tall=upper?2.36:2.84;
+    const eave=radius+.63, top=bottom+tall;
+    const ring=(r:number,h:number)=>Array.from({length:6},(_,j)=>corner(j,r,h));
+    mesh.floor(ring(eave,top+.30),move(at,0,top+.30,0));
+    mesh.shell(at,[[top,radius,.88*radius],[top+.21,eave,.88*eave]],6,0,bark,18,0);
+    if(!upper) {
+      mesh.floor(ring(radius,bottom),move(at,0,bottom,0));
+      mesh.shell(at,[[-.84,radius,.88*radius],[bottom,radius,.88*radius]],6,0,bark,17,0);
     }
-    rail.push(point);
+    for(let j=0;j<6;j++){
+      const door=j===(upper?0:1);
+      const bay=(t:number,y:number,r=radius)=>blend(corner(j,r,bottom+y),corner(j+1,r,bottom+y),t);
+      const opening=door ? .245 : .37;
+      const curve=(i:number)=>{
+        const a=Math.PI*i/10;
+        return bay(.5-opening*Math.cos(a),tall*(.53+.43*Math.sin(a)));
+      };
+      const arch=Array.from({length:11},(_,i)=>curve(i));
+      const sill=door?0:.14*tall;
+      const left=bay(.5-opening,sill), right=bay(.5+opening,sill);
+      mesh.strip(arch,arch.map(([x,,z]): Point3=>[x,at[1]+top,z]),woven,.46);
+      for(const sign of [-1,1]){
+        const jamb=(t:number)=>[bay(.5+t*sign,0),bay(.5+t*sign,tall)];
+        mesh.strip(jamb(.5),jamb(opening),woven,.47);
+      }
+      if (!door) {
+        mesh.strip([bay(.5-opening,0),bay(.5+opening,0)],[left,right],bark,.56);
+        const pane = [left,...arch,right].map(p=>blend(p,[at[0],p[1],at[2]],.055));
+        mesh.strip([left,...arch,right],pane,bark,.1);
+        const mid=mesh.vertex(bay(.5,tall*.46,radius*.945),amber,.55);
+        const glass=pane.map((p,i)=>mesh.vertex(p,recess,i<2||i>10 ? .3 : .85));
+        for(let i=0;i<glass.length;i++) mesh.face(mid,glass[i],glass[(i+1)%glass.length]);
+        mesh.branch([bay(.5,sill),bay(.5,tall*.5),arch[5]],[.079,.052,.04],sapwood,5,j);
+        for(const sign of [-1,1]) {
+          const veins=[[0,.26],[.16,.47],[.245,.52],[.28,.69],[.19,.78],[.10,.71],[0,.56]];
+          mesh.branch(veins.map(([d,h])=>bay(.5+d*sign,tall*h)),[.053,.049,.046,.042,.038,.032,.031],sapwood,4,j);
+        }
+      }
+      mesh.branch([left,...arch,right],[.17,.126,.115,.105,.095,.09,.083,.09,.095,.105,.115,.126,.17],bark,6,j);
+      const foot=upper?bottom-.05:-.36;
+      const root=[corner(j,radius+(upper ? .86 : 1.25),foot),corner(j,radius+.36,bottom+.3),
+        corner(j,radius+.08,bottom+tall*.38),corner(j,radius+.04,bottom+tall*.75),corner(j,eave-.20,top)];
+      mesh.branch(root,[.23,.39,.33,.27,.31],bark,8,24+j);
+      const edge=(t:number)=>bay(t,tall+.23,eave);
+      const frond=Array.from({length:13},(_,i)=>edge(i/12));
+      mesh.branch(frond,frond.map(()=>.19),thatch,7,45+j);
+      for (let s=0;s<20;s++) {
+        const t=pick(j,s,2), len=.18+.33*pick(j,s,3);
+        foliage.leaf(edge(t),bay(t+.045,tall+.18-len,eave+.28),.14,moss,.46+pick(j,s,1)*.39);
+      }
+      if(upper) {
+        const swell=[corner(j,2.63,top+.2),corner(j,1.62,top+.64),corner(j,1.14,top+1.46),corner(j,.85,top+2.82)];
+        mesh.branch(swell,[.32,.46,.33,.12],bark,7,36+j);
+      }
+    }
   }
-  mesh.branch(rail, rail.map((_,i) => i % 4 ? .061 : .073), sapwood, 5, seed + 1);
-  for (let i = 0; i < 5; i++) {
-    const a = i * tau / 5 + .3;
-    mesh.branch([around(a,-.27,.32),around(a,-.20,.69),around(a,.08,.99)], [.105,.085,.035], bark, 5, seed+i);
+  mesh.shell(at,[[5.95,2.82,2.56],[6.23,1.98,1.72],[6.97,1.31,1.17],[8.31,.88,.76]],12,0,bark,54);
+}
+
+// The five galleries alternate across their supporting pines. Each half
+// flight changes side, leaving the previous arrival clear on the landing.
+function gallery(mesh: Sculpture, at: Point3, gates: number[]) {
+  const rim = [[2.1,.58],[2.1,1.92],[.67,2.24],[-.67,2.24],[-2.1,1.92],[-2.1,.58],
+    [-2.26,0],[-2.1,-.58],[-2.1,-1.92],[-.67,-2.24],[.67,-2.24],[2.1,-1.92],[2.1,-.58],[2.26,0]];
+  const ring=(r:number,h:number)=>rim.map(([x,z])=>move(at,x*r,h,z*r));
+  const base=ring(.65,-.38), mid=ring(1.04,-.12), floor=ring(1,0);
+  const loop=(points:Point3[])=>[...points,points[0]];
+  mesh.floor(floor,at);
+  mesh.strip(loop(base),loop(mid),bark,.48);
+  mesh.strip(loop(mid),loop(floor),thatch,.68);
+  mesh.floor(base,move(at,0,-.55,0));
+  for(const [i,a] of floor.entries()){
+    const b=floor[(i+1)%floor.length];
+    mesh.branch([mid[i],move(a,0,.53,0)],[.088,.043],bark,5,i);
+    if(gates.includes(i))continue;
+    const lip=[move(a,0,.53,0),move(blend(a,b,.5),0,.46,0),move(b,0,.53,0)];
+    mesh.branch(lip,[.054,.046,.054],sapwood,4,i+1);
+    mesh.branch([a,move(blend(a,b,.5),0,.45,0),b],[.051,.042,.051],woven,4,i+2);
   }
 }
 
-function pod(mesh: Sculpture, at: Point3, scale: number, seed: number, angle: number) {
-  const profile: readonly Ring[] = [[0,.25,.25],[.16,.84,.79],[.49,1.09,.98],[1.22,1.01,.91],[1.66,.73,.69]];
-  const cap: readonly Ring[] = [[1.31,.89,.88],[1.65,.90,.84],[1.90,.68,.68],[2.09,.38,.37],[2.22,0,0]];
-  const grow = (rings: readonly Ring[]) => rings.map(([h,w,d]): Ring => [h*scale,w*scale,d*scale]);
-  mesh.shell(at, grow(profile), 12, .24, woven, seed);
-  mesh.shell(at, grow(cap), 12, .32, thatch, seed+6);
-  for (const yaw of [angle - .85, angle, angle + .90]) {
-    const a: Point3 = [at[0] + Math.cos(yaw)*scale*.99, at[1] + scale*.63, at[2] + Math.sin(yaw)*scale*.93];
-    arch(mesh,a,yaw,scale*.25,scale*.71,true);
-  }
-  for (let i = 0; i < 9; i++) {
-    const a = i*tau/9;
-    const around = (r: number, h: number): Point3 =>
-      [at[0]+r*scale*Math.cos(a),at[1]+h*scale,at[2]+r*.93*scale*Math.sin(a)];
-    mesh.branch([around(.30,.08),around(1.03,.55),around(1.02,1.22),around(.48,1.97)], [.079,.06,.044,.023], sapwood, 5, seed+i);
+// A hollow lantern with open bays and upswept leaf ribs. The outer radii
+// change independently of the headroom so the low rooms remain usable.
+function lantern(mesh: Sculpture, at: Point3, width: number, height: number, seed: number) {
+  const sides=24;
+  const point=(j:number,r:number,h:number): Point3=>{
+    const a=tau*(j+2)/sides;
+    return move(at,r*width*Math.cos(a),h,r*width*.84*Math.sin(a));
+  };
+  const crown = [[1.26,1.73,.48],[1.31,1.88,.33],[.92,2.03,.16],[.5,2.26,.06],[.17,height-.42,0],[.02,height,0]];
+  const petals=Array.from({length:sides+1},(_,j)=>{
+    const pulse=(.5+.5*Math.cos(tau*j/4))**1.4;
+    return crown.map(([r,h,lift])=>point(j,r*(1+.12*pulse),h+lift*pulse));
+  });
+  for(let j=0;j<sides;j++) {
+    mesh.strip(petals[j],petals[j+1],thatch,.27+.32*pick(seed,j,3));
+    if(j%4)continue;
+    const post=[point(j,1.1,0),point(j,.94,.46),point(j,.92,1.18),point(j,1.02,1.66),petals[j][0]];
+    mesh.branch(post,[.18,.13,.088,.14,.079],bark,6,seed+j);
+    mesh.branch(petals[j],[.054,.074,.072,.058,.042,.017],sapwood,5,seed+j);
+    const arch=[post[1],point(j,1,1.13),point(j+1,1,1.59),point(j+2,1,1.78),
+      point(j+3,1,1.59),point(j+4,1,1.13),point(j+4,.94,.46)];
+    mesh.branch(arch,[.085,.073,.068,.08,.064,.075,.08],sapwood,5,seed+j);
+    if(j===4)continue;
+    const reveal = arch.map(p=>blend(p,[at[0],p[1],at[2]],.084));
+    mesh.strip(reveal,reveal.map(([x,,z]): Point3=>[x,at[1],z]),j===0||j===8?amber:recess,.19);
+    mesh.branch([point(j+2,.9,0),point(j+2,.93,.94),arch[3]],[.054,.048,.035],woven,4,seed+j);
   }
 }
 
-function branchHouse(mesh: Sculpture, anchors: readonly Pine[], at: Point3, height: Sample) {
-  const levels: Point3[] = [
-    [at[0]-.89,at[1]+1.59,at[2]+1.91],
-    [at[0]+.90,at[1]+3.51,at[2]+1.22],
-    [at[0]-.67,at[1]+5.59,at[2]+.13],
-    [at[0]+.83,at[1]+7.54,at[2]-.54],
-    [at[0]-.35,at[1]+9.58,at[2]-1.51],
+function branchHouse(mesh: Sculpture, anchors: readonly Pine[], at: Point3, height: Sample, landing?: Point3) {
+  const levels = [
+    move(at,3.69,1.35,-.16), move(at,-4.31,3.45,-.16), move(at,3.37,5.55,-.64),
+    move(at,-3.93,7.65,.24), move(at,2.64,9.75,-1.08),
   ];
-  for (const [i, level] of levels.entries()) {
-    const seed = 90+i;
-    const rx = 3.69-i*.20, rz = 2.60-i*.16;
-    platform(mesh,level,rx,rz,seed, i % 2 ? .7 : 2.05);
-    if (i > 0 && i % 2 === 0) pod(mesh,[level[0]+.33,level[1]+.14,level[2]-.68],.87,seed+7,1.37);
-    if (i % 2) pod(mesh,[level[0]+.70,level[1]+.14,level[2]-.54],.79,seed+7,1.52);
-    for (const [j, tree] of anchors.entries()) {
-      const root = level[1]-.96-j*.17;
-      const rise = Math.max(0,(root-height(...tree.at))/tree.tall)**1.3;
-      const x = tree.at[0]+tree.lean[0]*rise, z = tree.at[1]+tree.lean[1]*rise;
-      const edge: Point3 = [level[0]+(x-level[0])*.33,level[1]-.16,level[2]+(z-level[2])*.41];
-      mesh.branch([[x,root,z],[(x+edge[0])*.5,level[1]-.91,(z+edge[2])*.5],
-        edge,[level[0]-(x-level[0])*.12,level[1]-.19,level[2]-(z-level[2])*.09]],
-      [.34-i*.021,.26-i*.018,.145,.055], bark, 7, seed+j);
-    }
+  const gates=[[2,4],landing?[0,4,11]:[0,11],[7,4],[0,11],[7]];
+  for (const [i,level] of levels.entries()) {
+    gallery(mesh,level,gates[i]);
+    fork(mesh,anchors[i%2?0:2],height,move(level,0,-.24,0));
+    fork(mesh,anchors[1],height,move(level,.32,-.22,i===3 ? -1.32 : -1.03));
+    lantern(mesh,level,[1.26,1.18,1.09,1.12,1.27][i],[2.84,3.42,2.78,3.14,3.43][i],90+i);
+    if(!i)continue;
+    const direction=i%2?1:-1;
+    crossing(mesh,move(levels[i-1],-2.04*direction,0,1.25*direction),
+      move(level,2.04*direction,0,1.25*direction),.55*direction);
   }
-  // Two interlaced limbs link the terraces, with a bent stair at each rise.
-  for (let i = 1; i < levels.length; i++) {
-    const from = levels[i-1], to = levels[i];
-    const side = i % 2 === 0 ? 1 : -1;
-    const walk = Array.from({length:9}, (_,j): Point3 => {
-      const t = j/8, bulge = Math.sin(t*Math.PI)*.7;
-      return [THREE.MathUtils.lerp(from[0],to[0],t)+side*(1.48+bulge),
-        THREE.MathUtils.lerp(from[1],to[1],t)+.04,
-        THREE.MathUtils.lerp(from[2]+1.14,to[2]+1.05,t)+bulge];
+  const approach=move(at,.36,0,3.37);
+  crossing(mesh,[approach[0],height(approach[0],approach[2])+.02,approach[2]],move(levels[0],0,0,2.12),0);
+  if(landing)crossing(mesh,landing,move(levels[1],-2.04,0,1.25),.17,.75);
+}
+
+// The crown rooms have a bowed outline. Eight stems follow the wall
+// into the roof and meet above a ring of recessed, almond-shaped lights.
+function crownRoom(mesh: Sculpture, at: Point3, width: number, tall: number) {
+  const profile: Ring[] = [[0,.72,.72],[.11,.96,.92],[.34,1,.98],[.59,.92,.89],[.72,.8,.77]];
+  const cap: Ring[] = [[.59,1.06,1.03],[.64,1.14,1.08],[.73,.88,.83],[.86,.47,.41],[1,.03,.03]];
+  const scale = (rings: Ring[]) => rings.map(([h,x,z]): Ring => [h*tall,x*width,z*width]);
+  mesh.shell(at,scale(profile),24,7*tau/24,woven,280,.016,22);
+  mesh.shell(at,scale(cap),24,0,thatch,281,.018);
+  function radial(angle:number, radius:number, height:number): Point3 {
+    return move(at,Math.cos(angle)*width*radius,height*tall,Math.sin(angle)*width*radius*.98);
+  }
+  for(let i=0;i<8;i++){
+    const angle=(i+.5)*tau/8;
+    const rib=[...profile.slice(0,-1),...cap].map(([y,r])=>radial(angle,r+.025,y));
+    mesh.branch(rib,[.16,.105,.085,.117,.12,.096,.082,.061,.037],bark,6,282+i);
+    const opening=angle+tau/16;
+    if (i===1) {
+      const portal = [-1,1].map(sign=>profile.slice(0,4).map(([y,r])=>radial(opening+sign*tau/24,r,y)));
+      mesh.branch([...portal[0],radial(opening,.92,.62),...portal[1].reverse()],
+        [.09,.08,.07,.07,.09,.07,.07,.08,.09],sapwood,5,284);
+      continue;
+    }
+    const almond=Array.from({length:13},(_,j)=>{
+      const a=tau*j/12, y=.34+.215*Math.cos(a);
+      return radial(opening+.235*Math.sin(a),1.046-.32*Math.abs(.34-y),y);
     });
-    for (const p of walk) mesh.branch([[p[0]-.34,p[1],p[2]],[p[0]+.34,p[1],p[2]]], [.095,.097], sapwood, 5, i+70);
-    const handrail = walk.map(([x,y,z]): Point3 => [x+side*.42,y+.46,z+.06]);
-    mesh.branch(handrail,handrail.map(() => .052),sapwood,5,i+82);
-    for(let j=0;j<walk.length;j+=2) mesh.branch([walk[j],handrail[j]],[.061,.041],woven,5,i+j);
+    mesh.branch(almond,almond.map(()=>.054),sapwood,5,283+i);
+    const center=mesh.vertex(radial(opening,1.06,.34),amber,.83);
+    const edge=almond.map(p=>mesh.vertex(p,recess,.58));
+    for(let j=1;j<edge.length;j++) mesh.face(center,edge[j-1],edge[j]);
+    mesh.branch([almond[0],radial(opening,1.07,.34),almond[6]],[.048,.038,.049],woven,4,i);
   }
 }
 
-function eyrie(mesh: Sculpture, at: Point3) {
-  const [x,y,z] = at, landing: Point3 = [x+.5,y+9.75,z+.3];
-  platform(mesh,landing,2.54,2.23,265,1.52);
-  const rooms = [[-3.12,11.13,.63,1.29],[2.64,12.08,.28,1.18],[.32,13.12,.81,1.02]];
-  for (const [i,[dx,dy,dz,scale]] of rooms.entries()) {
-    const room: Point3 = [x+dx,y+dy,z+dz];
-    pod(mesh,room,scale,230+i,1.58);
-    mesh.branch([[x+.46,y+8.4,z-.34],[x+dx*.44,y+dy-.96,z+dz*.47],[x+dx,y+dy-.13,z+dz],
-      [x+dx*1.11,y+dy+.9,z+dz*.94]], [.53,.31,.24,.025], bark, 8, 236+i);
-    mesh.branch([landing,[x+dx*.67,y+dy-.3,z+dz*.53],[x+dx,y+dy+.19,z+dz]], [.32,.19,.095], sapwood, 7, 239+i);
+// The curved stair grows from the trunk itself. The top tread arrives at
+// the south edge of one room, then a short rising span leads to the other.
+function eyrie(mesh: Sculpture, tree: Pine, height: Sample) {
+  const grade=height(...tree.at);
+  const rise=11.82, start=height(tree.at[0],tree.at[1]+4.16)-grade+.03;
+  const sections = Array.from({length:64},(_,i): Section=>{
+    const t=i/63, angle=Math.PI+(t-1)*tau*2.25;
+    const y=start+(rise-start)*t;
+    const center=stem(tree,grade,Math.max(0,y)/tree.tall);
+    const radius=2.32-.56*t+1.84*(1-THREE.MathUtils.smoothstep(t,0,.19));
+    return (d,h)=>move(center,(radius+d)*Math.cos(angle),h+Math.min(0,y),(radius+d)*Math.sin(angle));
+  });
+  walk(mesh,sections,.61,true,true);
+  for (let i=0;i<sections.length;i+=3) {
+    const r=sections[i], root=stem(tree,grade,Math.max(0,(rise*i/63-1.23)/tree.tall));
+    mesh.branch([root,r(-.68,-.42),r(.44,-.12)],[.29,.19,.09],bark,6,250+i);
   }
-  const rail: Point3[] = [];
-  const count = 62;
-  for (let i = 0; i <= count; i++) {
-    const t = i/count, a = 1.52 + (t-1)*tau*2.32;
-    const stem = .33*t, step = y + .16 + t*9.59;
-    const radial = (r: number, rise: number): Point3 => [x+stem+Math.cos(a)*r,step+rise,z+Math.sin(a)*r];
-    mesh.branch([radial(.74,-.04),radial(1.55,.01),radial(1.91,.01)], [.21,.145,.12], sapwood, 6, 241+i);
-    rail.push(radial(1.92,.55));
-    if (i % 4 === 0) mesh.branch([radial(1.74,-.08),radial(1.97,.21),rail[i]],[.088,.075,.061],bark,5,244+i);
-  }
-  mesh.branch(rail,rail.map(() => .064),sapwood,5,243);
+  const west=move(sections[63](0,0),0,0,-2.18), east=move(west,6.24,1.45,.25);
+  gallery(mesh,west,[2,11]);
+  gallery(mesh,east,[7]);
+  for (const room of [west,east]) fork(mesh,tree,height,move(room,0,-.24,0));
+  crownRoom(mesh,west,1.53,3.72);
+  crownRoom(mesh,east,1.29,3.34);
+  crossing(mesh,move(west,2.04,0,-1.25),move(east,-2.04,0,-1.25),-.23);
 }
 
 function bower(wood: Sculpture, foliage: Sculpture, at: Point, height: Sample) {
@@ -478,7 +589,7 @@ export function buildWoodlandSite(center: Point, dry: Sample, height: Sample, st
   const grove: Pine[] = [
     {at:world(-15.1,12.2),tall:14.7,lean:[2.71,-.75],radius:.84,reach:3.80},
     {at:world(17.8,13.5),tall:15.4,lean:[-2.71,-1.22],radius:.87,reach:4.13},
-    {at:world(-8.28,-5.21),tall:18.4,lean:[-.79,-1.84],radius:.96,reach:5.27},
+    {at:dwelling,tall:18.4,lean:[-.56,-.91],radius:1.28,reach:5.27},
     {at:gallery[0],tall:18.8,lean:[-.68,-1.73],radius:.74,reach:4.25},
     {at:gallery[1],tall:20.2,lean:[.85,-1.77],radius:.72,reach:4.68},
     {at:gallery[2],tall:18.7,lean:[1.48,-.38],radius:.68,reach:3.93},
@@ -528,7 +639,7 @@ export function buildWoodlandSite(center: Point, dry: Sample, height: Sample, st
   }
   for (const [i,tree] of pineSites.entries()) {
     const y = height(...tree.at);
-    oldPine(pineWood,pineNeedles,tree.at,y,tree.tall,tree.lean,tree.radius,tree.reach,i+145,height,margin);
+    oldPine(pineWood,pineNeedles,tree,y,i+145,height,margin,exposed && tree.at === dwelling);
     paint.wash(tree.at,tree.reach*1.09,tree.reach*.84,['#2d362f','#64734c'],.59,i+19,.117);
   }
   pineWood.attach(site,material,'Mature trunks and roots');
@@ -546,17 +657,18 @@ export function buildWoodlandSite(center: Point, dry: Sample, height: Sample, st
     glade.name = 'Flower glade and grown dwellings';
     const structures = new Sculpture(), flora = new Sculpture();
     flowers(flora,center,height,margin,route);
-    if (margin(...dwelling) > 5.05) {
-      const grade = Math.min(height(...dwelling),...[[-2.3,-1.5],[2.3,-1.5],[-2.3,1.5],[2.3,1.5]]
-        .map(([dx,dz]) => height(dwelling[0]+dx,dwelling[1]+dz)));
-      hexDwelling(structures,flora,[dwelling[0],grade+.08,dwelling[1]]);
+    let landing: Point3 | undefined;
+    if (pineSites.some(tree => tree.at === dwelling)) {
+      const grade = height(...dwelling);
+      hexDwelling(structures,flora,[dwelling[0],grade,dwelling[1]]);
+      landing = [dwelling[0]+3.94,grade+3.32,dwelling[1]];
       paint.wash(dwelling,4.9,4.0,['#3b3b2a','#66654a'],.46,28,.119);
     }
     const branchAt = world(8.31,-3.84);
     const supports = pineSites.filter(tree => gallery.includes(tree.at));
     if (margin(...branchAt) > 5.8 && supports.length === gallery.length) {
       const grade = Math.max(height(...branchAt),...gallery.map(p => height(...p)));
-      branchHouse(structures,supports,[branchAt[0],grade,branchAt[1]],height);
+      branchHouse(structures,supports,[branchAt[0],grade,branchAt[1]],height,landing);
       paint.wash(branchAt,5.4,3.6,['#363b2d','#556048'],.41,33,.119);
     }
     const shade = world(4.99,4.38);
@@ -564,11 +676,13 @@ export function buildWoodlandSite(center: Point, dry: Sample, height: Sample, st
     structures.attach(glade,architecture,'Grown dwellings and woven bower');
     flora.attach(glade,material,'Glade flowers and roof sprigs');
     site.add(glade);
-    if (stage === 'loft' && pineSites.some(tree => tree.at === crown)) {
+    const lodgingTree = pineSites.find(tree => tree.at === crown);
+    if (stage === 'loft' && lodgingTree) {
       const lodging = new THREE.Group();
       lodging.name = 'Crown lodging';
       const rooms = new Sculpture();
-      eyrie(rooms,[crown[0],height(...crown),crown[1]]);
+      eyrie(rooms,lodgingTree,height);
+      paint.trail([world(-6.24,1.9),world(-12,2.1),world(-17.5,-.6),world(-20.1,-4.37),world(-21.5,-4.34)],.83);
       rooms.attach(lodging,architecture,'Grown spiral stair and suspended rooms');
       site.add(lodging);
     }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { Box3, Group, InstancedMesh, Matrix4, Mesh, Vector3 } from 'three';
+import { Box3, Group, InstancedMesh, Matrix4, Mesh, Raycaster, Vector3 } from 'three';
 import type { Point } from '../engine/series/atlas-types.ts';
 import { buildWoodlandSite } from '../engine/terrain/woodland-site.ts';
 
@@ -91,4 +91,42 @@ test('the full woodland uses a bounded number of batched meshes and triangles', 
   });
   assert.ok(meshes <= 12);
   assert.ok(triangles < 150_000, `${triangles} triangles`);
+});
+
+test('the glade walk joins the upper house to a five-level climb supported by three trunks', () => {
+  const early = buildWoodlandSite(center,everywhere,()=>0,'wood');
+  const glade = buildWoodlandSite(center,everywhere,()=>0,'glade');
+  const loft = buildWoodlandSite(center,everywhere,()=>0,'loft');
+  const buildings = glade.getObjectByName('Grown dwellings and woven bower');
+  assert.ok(buildings instanceof Mesh);
+  assert.equal(early.getObjectByName(buildings.name),undefined);
+  const after = loft.getObjectByName(buildings.name);
+  assert.ok(after instanceof Mesh);
+  assert.deepEqual(buildings.geometry.getAttribute('position').array,after.geometry.getAttribute('position').array);
+
+  // Probe actual deck triangles, branch attachments and headroom.
+  const surface = (x: number, z: number, y: number, margin: number) => {
+    const ray = new Raycaster(new Vector3(center[0]+x,y+margin,center[1]+z),new Vector3(0,-1,0),0,2*margin);
+    return ray.intersectObject(buildings,false).some(hit=>Math.abs(hit.face!.normal.y)>.68);
+  };
+  for (const [x,z,y] of [[12,-4,1.35],[4,-4,3.45],[12,-4,5.55],[4,-4,7.65],[11,-4,9.75]]) {
+    assert.ok(surface(x,z,y,.09),'missing landing at '+[x,z,y]);
+  }
+  for (const [x,z] of [[3.16,-7.24],[10.27,-8.48],[14.74,-3.87]]) {
+    const ray = new Raycaster(new Vector3(center[0]+x,8,center[1]+z),new Vector3(0,-1,0),0,5);
+    assert.ok(ray.intersectObject(buildings,false).length,'no support reaches pine at '+[x,z]);
+  }
+  for (let i=0;i<=20;i++) {
+    const t=i/20;
+    const x=-3.55+5.5*t, z=-3.45+.65*t, y=3.32+.13*t+.75*Math.sin(t*Math.PI);
+    assert.ok(surface(x,z,y,.15),'gap in crossing at '+t);
+    const ray = new Raycaster(new Vector3(center[0]+x,y+.15,center[1]+z),new Vector3(0,1,0),0,1.3);
+    assert.equal(ray.intersectObject(buildings,false).length,0,'obstruction at '+t);
+  }
+  const trunks=glade.getObjectByName('Mature trunks and roots');
+  assert.ok(trunks instanceof Mesh);
+  for (const [x,z,y] of [[-7.5,-.8,.3],[7.84,-6.04,4.73],[8.67,-.47,.26]]) {
+    const ray = new Raycaster(new Vector3(center[0]+x,y,center[1]+z),new Vector3(0,1,0),0,1.26);
+    assert.equal(ray.intersectObjects([buildings,trunks],false).length,0,'blocked path at '+[x,z,y]);
+  }
 });
