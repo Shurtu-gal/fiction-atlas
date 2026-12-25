@@ -55,9 +55,9 @@ test('the wider survey keeps islands separate, straits open and the eastern lake
   const dry = [[680,330],[820,465],[822,182],[846,530],[910,539],[722,570],[948,575]] as const;
   const sea = [[815,540],[854,557],[888,546],[934,570],[860,600]] as const;
   const basins = [[929,374],[840,402]] as const;
-  for(const point of dry)assert.ok(network.shoreDistance(...point)<-1,point.join(','));
-  for(const point of [...sea,...basins])assert.ok(network.shoreDistance(...point)>1,point.join(','));
-  for(const point of basins)assert.ok(network.features.find(f=>f.id==='eastern-shore')!.distance(...point)>10);
+  for(const point of dry)assert.ok(network.shoreDistance(point[0],point[1])<-1,point.join(','));
+  for(const point of [...sea,...basins])assert.ok(network.shoreDistance(point[0],point[1])>1,point.join(','));
+  for(const point of basins)assert.ok(network.features.find(f=>f.id==='eastern-shore')!.distance(point[0],point[1])>10);
 
   for(const name of ['a-game-of-thrones/start','a-dance-with-dragons/epilogue']){
     const checkpoint=output.get('checkpoints/asoiaf/'+name+'.json');
