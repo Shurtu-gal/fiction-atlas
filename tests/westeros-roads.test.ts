@@ -5,7 +5,8 @@ import type { Reading } from '../engine/reading/reading.ts';
 import type { Point } from '../engine/series/atlas-types.ts';
 import { compileWater } from '../engine/terrain/water.ts';
 import { compileReview } from '../importer/compile.ts';
-import type { ChartData, Review } from '../importer/model.ts';
+import type { Review } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 
 const review: Review = JSON.parse(readFileSync('series/asoiaf/review.json', 'utf8'));
 const output = compileReview(review);

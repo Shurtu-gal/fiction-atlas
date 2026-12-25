@@ -6,7 +6,8 @@ import { compileCover } from '../engine/terrain/cover.ts';
 import { surveyMargin } from '../engine/terrain/survey.ts';
 import { compileWater } from '../engine/terrain/water.ts';
 import { compileReview } from '../importer/compile.ts';
-import type { ChartData, Review } from '../importer/model.ts';
+import type { Review } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 
 const review: Review = JSON.parse(
   readFileSync(new URL('../series/middle-earth/review.json', import.meta.url), 'utf8'),

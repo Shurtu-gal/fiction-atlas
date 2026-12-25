@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { mordorTerrain } from '../series/middle-earth/mordor.ts';
 import { sampleSurface } from '../engine/terrain/surface-field.ts';
 import { read } from '../importer/files.ts';
-import type { ChartData, Review } from '../importer/model.ts';
+import type { Review } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 import { chartRecipe } from '../series/chart-recipe.ts';
 import { chartRelief } from '../engine/terrain/chart-relief.ts';
 

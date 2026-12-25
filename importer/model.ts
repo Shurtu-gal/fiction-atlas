@@ -1,7 +1,7 @@
-import type { AtlasBook, SeriesSource } from '../engine/series/manifest.ts';
+import type { AtlasBook } from '../engine/series/manifest.ts';
 import type { Certainty, EntryKind, Geography, Point } from '../engine/series/atlas-types.ts';
 import type { LandCover } from '../engine/terrain/cover.ts';
-import type { WaterFeature } from '../engine/terrain/water.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 
 type Id = string;
 export interface Volume extends AtlasBook {
@@ -63,7 +63,7 @@ export interface Review {
   space: Id;
   era: string;
   calendar: string;
-  palette: { land: string; sea: string; mountain: string; roof: string };
+  palette: ChartData['palette'];
   plates: {
     id: Id;
     title: string;
@@ -107,19 +107,6 @@ export interface Review {
   ridges: { id: Id; points: Point[]; width: number; height: number; plate: Id }[];
   volumes: Volume[];
   events: Observation[];
-}
-
-export interface ChartData {
-  source: SeriesSource;
-  northernEdge?: import('../engine/terrain/survey.ts').SurveyEdge;
-  southernEdges?: import('../engine/terrain/survey.ts').SurveyEdge[];
-  strokes?: import('../engine/terrain/plate-lines.ts').PlateLine[];
-  survey?: import('../engine/terrain/survey.ts').SurveyBounds[];
-  overview?: Id[];
-  palette: Review['palette'];
-  water: WaterFeature[];
-  cover?: LandCover[];
-  ridges: Pick<Review['ridges'][number], 'points' | 'width' | 'height'>[];
 }
 
 export interface Inventory {

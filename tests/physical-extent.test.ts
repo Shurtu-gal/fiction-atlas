@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import { surveyMargin, southernMargin } from '../engine/terrain/survey.ts';
 import { read } from '../importer/files.ts';
 import { compileReview } from '../importer/compile.ts';
-import type { Review, ChartData } from '../importer/model.ts';
+import type { Review } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 import type { WaterPoint } from '../engine/terrain/water.ts';
 
 test('refined shores never cut across themselves or nearby island rings', () => {

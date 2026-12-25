@@ -1,5 +1,5 @@
-import type { Point } from '../engine/series/atlas-types.ts';
-import { waterSegmentDistanceSq } from '../engine/terrain/water.ts';
+import type { Point } from '../series/atlas-types.ts';
+import { waterSegmentDistanceSq } from './water.ts';
 
 // Interpolate *through* the registered stations. A chord-length limit
 // keeps a short headland between longer stretches from overshooting.

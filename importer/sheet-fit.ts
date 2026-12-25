@@ -57,4 +57,10 @@ export function fitSheet(review: Review): Review {
   return s;
 }
 
-export const compileEdition = (review: Review) => compileReview(fitSheet(riverControls(review)));
+export function compileEdition(review: Review) {
+  const water = review.water.map((line) => ({
+    ...line,
+    points: riverControls(review.id, line.id, line.points),
+  }));
+  return compileReview(fitSheet({ ...review, water }));
+}

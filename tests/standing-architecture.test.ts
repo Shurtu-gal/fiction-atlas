@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { read } from '../importer/files.ts';
-import type { ChartData } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 import { chartRecipe } from '../series/chart-recipe.ts';
 import { chartScene } from '../engine/terrain/chart.ts';
 import type { MapPanel } from '../engine/series/atlas-types.ts';

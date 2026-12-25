@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { compileWater } from '../engine/terrain/water.ts';
 import { compileReview } from '../importer/compile.ts';
-import type { ChartData, Review } from '../importer/model.ts';
+import type { Review } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 
 const review: Review = JSON.parse(readFileSync('series/middle-earth/review.json', 'utf8'));
 const chart = compileReview(review).get('worlds/middle-earth.json') as ChartData;

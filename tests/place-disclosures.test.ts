@@ -4,7 +4,8 @@ import { read } from '../importer/files.ts';
 import { compileReview } from '../importer/compile.ts';
 import { defineSeries } from '../engine/series/pack.ts';
 import { clearPlaces, validateReading, type Reading } from '../engine/reading/reading.ts';
-import type { ChartData, Review } from '../importer/model.ts';
+import type { Review } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 
 const review = read<Review>('series/asoiaf/review.json');
 const files = compileReview(review);

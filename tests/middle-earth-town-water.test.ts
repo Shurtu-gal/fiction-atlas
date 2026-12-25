@@ -6,7 +6,8 @@ import { siteChannelBank, siteRelief } from '../engine/terrain/site-relief.ts';
 import { compileWater } from '../engine/terrain/water.ts';
 import { compileReview } from '../importer/compile.ts';
 import { read } from '../importer/files.ts';
-import type { ChartData, Review } from '../importer/model.ts';
+import type { Review } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 
 const review = read<Review>('series/middle-earth/review.json');
 const files = compileReview(review);

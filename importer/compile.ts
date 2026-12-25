@@ -12,8 +12,9 @@ import { compileWater, waterPolygonSampler } from '../engine/terrain/water.ts';
 import { checkpointsFor, makeReading, validateReading } from '../engine/reading/reading.ts';
 import { validateSnapshot } from '../engine/reading/checkpoint.ts';
 import type { AtlasEntry, Panel, Point, Reference, SourceRef } from '../engine/series/atlas-types.ts';
-import type { Observation, ChartData, Review, Volume } from './model.ts';
-import { fairWater } from './water-controls.ts';
+import type { Observation, Review, Volume } from './model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
+import { fairWater } from '../engine/terrain/water-controls.ts';
 import { unique } from './evidence.ts';
 
 function checkPoint(p: Point) {

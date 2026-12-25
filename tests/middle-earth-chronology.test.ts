@@ -6,7 +6,8 @@ import { validateSnapshot } from '../engine/reading/checkpoint.ts';
 import { checkpointsFor, type Reading } from '../engine/reading/reading.ts';
 import { compileReview } from '../importer/compile.ts';
 import { compileWater } from '../engine/terrain/water.ts';
-import type { ChartData, Review } from '../importer/model.ts';
+import type { Review } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 
 test('Appendix B discloses the overlap without adding chronology to earlier snapshots or the world', () => {
   const review: Review = JSON.parse(readFileSync('series/middle-earth/review.json', 'utf8'));

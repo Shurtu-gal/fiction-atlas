@@ -1,4 +1,4 @@
-import type { ChartData } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 import type { ChartRecipe } from '../engine/terrain/chart.ts';
 import { chartRelief } from '../engine/terrain/chart-relief.ts';
 import { districts, forestClimates } from './land-colour.ts';

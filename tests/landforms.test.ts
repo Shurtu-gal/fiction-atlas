@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { read } from '../importer/files.ts';
-import type { ChartData } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 import { chartRecipe } from '../series/chart-recipe.ts';
 import { divide, dunes } from '../engine/terrain/landforms.ts';
 import { highlands, mineral } from '../series/malazan/highlands.ts';

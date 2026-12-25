@@ -52,7 +52,8 @@ test('invalid bounds fail when preparing the survey', () => {
 
 import { read } from '../importer/files.ts';
 import { compileReview } from '../importer/compile.ts';
-import type { ChartData, Review } from '../importer/model.ts';
+import type { Review } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 
 test('the production chart feathers beyond the wider survey and between its actual southern limits', () => {
   const data = read<Review>('series/asoiaf/review.json');

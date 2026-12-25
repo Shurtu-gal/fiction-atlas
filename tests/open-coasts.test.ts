@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { read } from '../importer/files.ts';
-import type { ChartData } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 import { openCoast, outerRanges } from '../series/outer-shores.ts';
 import { compileWater, type WaterPoint } from '../engine/terrain/water.ts';
 import { outsideSurvey } from '../engine/terrain/outside.ts';

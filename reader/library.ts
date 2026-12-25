@@ -6,7 +6,7 @@ import { profile } from '../series/malazan/scene/profile.ts';
 import { defineSeries, type SeriesPack } from '../engine/series/pack.ts';
 import { chartScene } from '../engine/terrain/chart.ts';
 import type { SceneProfile } from '../engine/series/scene.ts';
-import type { ChartData } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 
 // Only the original pack is bundled. The other charts load by ID on selection.
 const library = [{ id: bundledSeries.id, title: bundledSeries.title }, ...catalog];

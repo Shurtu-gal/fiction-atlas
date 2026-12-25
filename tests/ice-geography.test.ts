@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import { compileReview } from '../importer/compile.ts';
 import { read } from '../importer/files.ts';
 import { compileEdition } from '../importer/sheet-fit.ts';
-import type { ChartData, Review } from '../importer/model.ts';
+import type { Review } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 import { compileWater } from '../engine/terrain/water.ts';
 
 const review = read<Review>('series/asoiaf/review.json');

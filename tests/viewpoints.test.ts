@@ -4,7 +4,8 @@ import { validateReading, type Reading } from '../engine/reading/reading.ts';
 import type { Snapshot } from '../engine/series/atlas-types.ts';
 import { defineSeries } from '../engine/series/pack.ts';
 import { compileReview } from '../importer/compile.ts';
-import type { ChartData, Review } from '../importer/model.ts';
+import type { Review } from '../importer/model.ts';
+import type { ChartData } from '../engine/series/chart-data.ts';
 
 const review: Review = {
   id: 'fixture',
