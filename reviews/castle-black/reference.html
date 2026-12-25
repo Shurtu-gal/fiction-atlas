@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>The Wall · Reference and reader</title>
+<style>
+*{box-sizing:border-box}body{background:#0a1922;color:#c8d8dd;margin:0 auto;max-width:1250px;padding:25px;font:16px/1.5 system-ui}
+h1,h2{font:normal 32px/1.2 Georgia;color:#f6dbac;margin:16px 0 8px}h2{font-size:23px}nav{display:flex;flex-wrap:wrap;gap:16px}
+a{color:#f7dba9}figure{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px auto 35px;background:#102530;padding:10px}
+figure a{color:#c6d8e3;text-decoration:none;font:13px/2 system-ui;letter-spacing:.055em}
+img{display:block;width:100%;max-height:81vh;object-fit:contain;background:#07151e}section{padding-top:4px;border-top:1px solid #2e424e}
+@media(max-width:600px){figure{grid-template-columns:1fr}}
+</style>
+<h1>The Wall and Castle Black</h1>
+<nav><a href=index.html>31 comparisons</a><a href=#north>Beyond the Wall</a><a href=#wall>The Kingsroad</a><a href=#tower>The Lord Commander’s Tower</a><a href=#portrait>The lift</a><a href=final/app.png>Reader opening</a></nav>
+<p>Each pair puts your artwork alongside a live browser capture of the local atlas. Click either image for its original resolution. The artwork guides the composition. The reader uses its own map coordinates and daylight.</p>
+<main></main>
+<script>
+for(const [key,view,title,caption] of [
+['north','northB','Beyond the Wall','The firs follow the Milkwater valley and spread east to the coast. The patrol strip separates them from the open Gift. The northern mountain profiles follow the atlas relief.'],
+['wall','wall','The Kingsroad','Follow the two tracks from Mole’s Town to the unwalled yard. The hamlet is an illustrative extension of the Castle Black site.'],
+['tower','towerB','The Lord Commander’s Tower','A projecting stone watch chamber rises above the halls and the adjoining round stair turret.'],
+['portrait','portrait','The lift and stair','The timber frame and suspended cage share the measured crest with the switchback stair. The reader retains cool daylight and warm windows.']
+]){
+ const section=document.createElement('section');section.id=key;
+ section.innerHTML='<h2>'+title+'</h2>'+caption+'<figure></figure>';
+ for(const [file,label] of [['../../references/images/wall/'+key+'.png','Your reference'],['plates/'+view+'.webp','Fiction Atlas']]){
+   const a=document.createElement('a');a.href=file;a.textContent=label;
+   const image=new Image();image.alt=label+' · '+title;image.src=file;a.append(image);
+   section.lastChild.append(a);
+ }
+ document.querySelector('main').append(section);
+}
+</script></html>

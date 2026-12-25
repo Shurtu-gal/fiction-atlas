@@ -1,0 +1,23 @@
+{
+  "scope": "draft",
+  "selected": [
+    "city",
+    "loft",
+    "white",
+    "winter",
+    "castle-black"
+  ],
+  "sides": [
+    {
+      "side": "before",
+      "run": "v4-handoff-before",
+      "commit": "dde2c5346ce24ec1b314f38d47d5fba46d6679b0"
+    },
+    {
+      "side": "after",
+      "run": "v4-handoff-after",
+      "commit": "93b7bac8492d186540fb7f3cab86684d8f08abbe"
+    }
+  ],
+  "node": "v26.12.1"
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "world": "inheritance",
+    "id": "loft",
+    "exits": [
+      {
+        "heapMiB": 57,
+        "geometries": 11,
+        "textures": 9
+      },
+      {
+        "heapMiB": 57,
+        "geometries": 11,
+        "textures": 9
+      },
+      {
+        "heapMiB": 57,
+        "geometries": 11,
+        "textures": 9
+      }
+    ],
+    "errors": []
+  },
+  {
+    "world": "malazan",
+    "id": "city",
+    "exits": [
+      {
+        "heapMiB": 74,
+        "geometries": 5,
+        "textures": 16
+      },
+      {
+        "heapMiB": 74,
+        "geometries": 5,
+        "textures": 16
+      },
+      {
+        "heapMiB": 74,
+        "geometries": 5,
+        "textures": 16
+      }
+    ],
+    "errors": []
+  },
+  {
+    "world": "middle-earth",
+    "id": "white",
+    "exits": [
+      {
+        "heapMiB": 58,
+        "geometries": 5,
+        "textures": 17
+      },
+      {
+        "heapMiB": 58,
+        "geometries": 5,
+        "textures": 17
+      },
+      {
+        "heapMiB": 58,
+        "geometries": 5,
+        "textures": 17
+      }
+    ],
+    "errors": []
+  },
+  {
+    "world": "asoiaf",
+    "id": "winter",
+    "exits": [
+      {
+        "heapMiB": 65,
+        "geometries": 5,
+        "textures": 18
+      },
+      {
+        "heapMiB": 65,
+        "geometries": 5,
+        "textures": 18
+      },
+      {
+        "heapMiB": 65,
+        "geometries": 5,
+        "textures": 18
+      }
+    ],
+    "errors": []
+  },
+  {
+    "world": "asoiaf",
+    "id": "highgarden",
+    "exits": [
+      {
+        "heapMiB": 64,
+        "geometries": 5,
+        "textures": 16
+      },
+      {
+        "heapMiB": 64,
+        "geometries": 5,
+        "textures": 16
+      },
+      {
+        "heapMiB": 64,
+        "geometries": 5,
+        "textures": 16
+      }
+    ],
+    "errors": []
+  },
+  {
+    "world": "middle-earth",
+    "id": "rivendell",
+    "exits": [
+      {
+        "heapMiB": 58,
+        "geometries": 5,
+        "textures": 17
+      },
+      {
+        "heapMiB": 58,
+        "geometries": 5,
+        "textures": 17
+      },
+      {
+        "heapMiB": 58,
+        "geometries": 5,
+        "textures": 17
+      }
+    ],
+    "errors": []
+  },
+  {
+    "world": "inheritance",
+    "id": "teirm",
+    "exits": [
+      {
+        "heapMiB": 57,
+        "geometries": 11,
+        "textures": 17
+      },
+      {
+        "heapMiB": 57,
+        "geometries": 11,
+        "textures": 17
+      },
+      {
+        "heapMiB": 58,
+        "geometries": 11,
+        "textures": 17
+      }
+    ],
+    "errors": []
+  },
+  {
+    "world": "malazan",
+    "id": "malaz-city",
+    "exits": [
+      {
+        "heapMiB": 73,
+        "geometries": 4,
+        "textures": 16
+      },
+      {
+        "heapMiB": 74,
+        "geometries": 4,
+        "textures": 16
+      },
+      {
+        "heapMiB": 74,
+        "geometries": 4,
+        "textures": 16
+      }
+    ],
+    "errors": []
+  }
+]
