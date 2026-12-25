@@ -49,11 +49,12 @@ const streets: Path[] = [
   [[72,70],[81,63],[84,58],[82,55],[81,51],[86,47.5],[88,44],[92,42]],
   [[73,26],[75,31],[79,38],[82,42.4],[86,47.5],[92.5,49.6],[97.6,49.2],[101,48],[105,46],[111,45]],
   [[99,32],[103,40],[101,48],[99.7,50.3],[100.4,53.2],[102.6,56.8],[103.9,62],[103,69]],
-  [[92.5,49.6],[93.1,53],[97,56],[102.6,56.8],[108,59],[114,59]],
+  [[92.5,49.6],[93.1,53],[97,56],[102.6,56.8],[108,60],[114,59]],
   [[92,66],[97.2,64],[103.9,62],[109,60]],
+  [[52,31.8],daruWharf,[55,33],[58,36]],
   [[82,42.4],[78,46],[71,47],[62,45],[53,45],[48,46]],
 ];
-const streetHalf = (i:number)=>i<2 || i===7 ? .525 : .385;
+const streetHalf = (i:number)=>i<2 || i===7 || i===11 ? .525 : .385;
 const bridgeApproach: Path = [[16,41],[19.07,43.05],[24.93,46.95],[27,48.5],[29,48]];
 export const daruRoadMargin = pathMargins([
   ...streets.map((points,i)=>({points,halfWidth:streetHalf(i)})),
@@ -151,7 +152,7 @@ export function buildDaru(elevation:(x:number,z:number)=>number, redraw?:()=>voi
         const mid=(j+.5)/n,w=(i%2 && d<1.4?.085:.112)/d;
         const y=top-k*step-.12, bottom=y-(i%2?.33:.28);
         const color=(j+i)%3===1?0x325e60:shade;
-        wood.shadedPanel(0xa99072,ivory,point(mid+w*1.34,bottom-.034,.014),point(mid-w*1.34,bottom-.034,.014),
+        if(d>1.5 || i===entrance) wood.shadedPanel(0xa99072,ivory,point(mid+w*1.34,bottom-.034,.014),point(mid-w*1.34,bottom-.034,.014),
           point(mid-w*1.34,y+.039,.014),point(mid+w*1.34,y+.039,.014));
         wood.shadedPanel(color,0x292e31,point(mid+w,bottom,.023),point(mid-w,bottom,.023),
           point(mid-w,y,.023),point(mid+w,y,.023));
@@ -256,14 +257,29 @@ export function buildDaru(elevation:(x:number,z:number)=>number, redraw?:()=>voi
   const west:Point=[80.68,43.85];
   const tierTowers:Path=[west,third[0],third[1],third[3]];
   const reservedTowers=[...gateTowers,...tierTowers];
+  // A complete soffit in the same limestone batch as the walls. The
+  // stone arch faces leave a through-opening in the geometry and shadow.
+  function arcade(x:number,z:number,angle:number,r:number,d:number,spring:number,rise:number,top:number|((x:number,z:number)=>number)) {
+    const at=(u:number,h:number,v:number):XYZ=>[x+u*Math.cos(angle)-v*Math.sin(angle),h,z+u*Math.sin(angle)+v*Math.cos(angle)];
+    const arch=(i:number,side:number):XYZ=>at(Math.cos(i*Math.PI/9)*r,spring+Math.sin(i*Math.PI/9)*rise,d*side);
+    for(let i=0;i<9;i++) {
+      stone.panel(0x906949,arch(i,-1),arch(i+1,-1),arch(i+1,1),arch(i,1));
+      for(const s of [-1,1]) {
+        const a=arch(i,s),b=arch(i+1,s);
+        const upper=([u,,v]:XYZ):XYZ=>[u,typeof top==='number'?top:top(u,v),v];
+        stone.panel(i%2?limestone:ivory,a,b,upper(b),upper(a));
+      }
+    }
+  }
   function wall(path:Path,h:number,gates:Path) {
     eachSpan(path,1.02,(a,b,angle,length)=>{
       const [x,z]=interpolate(a,b,.5);
       const high=Math.max(marshGrade(a),marshGrade(b))+h;
       const culvert=Math.abs(x-46)<1.45 && crossesFoss(z);
       const gate=gates.some(([u,v])=>Math.hypot(x-u,z-v)<1.42);
+      if(gate) return;
       const foot=rect(x,z,length+.055,.61,angle);
-      solid(stone,foot,culvert ? high-h-.35 : gate?high-.19:Math.min(...foot.map(grade))-.27,high,0xd1b28b);
+      solid(stone,foot,culvert ? high-h-.35 : Math.min(...foot.map(grade))-.27,high,0xd1b28b);
       box(stone,x,z,length+.055,.81,high-.14,.22,ivory,angle);
       for(const t of [.23,.73]) {
         const [u,v]=interpolate(a,b,t);
@@ -279,13 +295,19 @@ export function buildDaru(elevation:(x:number,z:number)=>number, redraw?:()=>voi
       const next=path[path.findIndex(p=>p[0]===x&&p[1]===z)+1];
       if(!next) continue;
       const angle=Math.atan2(next[1]-z,next[0]-x);
-      for(const dir of [-1,1]) turret(x+dir*1.5*Math.cos(angle),z+dir*1.5*Math.sin(angle),.85,h+1.1);
+      const y=elevation(x,z), archTop=y+(h>1.2?2.18:1.82);
+      for(const dir of [-1,1]) {
+        turret(x+dir*1.55*Math.cos(angle),z+dir*1.55*Math.sin(angle),.85,h+1.1);
+        box(stone,x+dir*.91*Math.cos(angle),z+dir*.91*Math.sin(angle),.34,.9,y-.75,archTop-y+.75,limestone,angle);
+      }
+      arcade(x,z,angle,.74,.45,y+1.05,archTop-y-1.18,archTop);
+      box(stone,x,z,2.5,1.08,archTop,.12,ivory,angle);
     }
   }
   wall([curtain[0],gateTowers[0]],1.68,[]);
   wall([gateTowers[1],curtain[2],[25,67],[26,68],[27,69],...curtain.slice(4)],1.68,[[26,68],[67,71],[111,45]]);
   // Let the road pass through the two tier walls between flanking towers.
-  wall([...second.slice(0,5),west],1.12,[[40,52],[64,53]]);
+  wall([...second.slice(0,5),west],1.12,[[40,52],[51,56],[64,53]]);
   wall([third[0],...second.slice(6)],1.12,[]);
   wall(third.slice(0,2),1.04,[]);
   wall(third.slice(3),1.04,[[91,62]]);
@@ -295,25 +317,113 @@ export function buildDaru(elevation:(x:number,z:number)=>number, redraw?:()=>voi
   drawOuterRoads(stone,paving,elevation,box);
   const segments: {a:Point,b:Point,angle:number,r:number}[]=[];
   function street(path:Path,width:number) {
-    eachSpan(path,100,(a,b,angle)=>segments.push({a,b,angle,r:width*.5}));
+    eachSpan(path,100,(a,b,angle)=>{
+      segments.push({a,b,angle,r:width*.5});
+      if(a[0]>=46 || b[0]<=46) return;
+      const [,z]=interpolate(a,b,(46-a[0])/(b[0]-a[0]));
+      const deck=(x:number,z:number)=>marshGrade([x,z])+.081;
+      const opening=1.09/Math.cos(angle);
+      const rise=Math.max(.17,deck(46,z)-.4);
+      arcade(46,z,angle,opening,width*.5,.15,rise,deck);
+      for(const side of [-1,1]) {
+        const point=(s:number,t:number):Point=>[46+s*Math.cos(angle)-t*Math.sin(angle),z+s*Math.sin(angle)+t*Math.cos(angle)];
+        const abutment=[point(side*opening,-width*.5),point(side*2.02,-width*.5),point(side*2.02,width*.5),point(side*opening,width*.5)];
+        abutment.forEach((p,i)=>{
+          const q=abutment[(i+1)%4];
+          stone.shadedPanel(0x897159,limestone,up(p,-.55),up(q,-.55),up(q,deck(...q)),up(p,deck(...p)));
+        });
+        for(let i=-3;i<3;i++){
+          const a=point(i*.58,side*(width*.5-.06)),b=point((i+1)*.58,side*(width*.5-.06));
+          const [px,pz]=interpolate(a,b,.5);
+          box(stone,px,pz,.6,.12,deck(px,pz)-.09,.29,limestone,angle);
+        }
+      }
+    });
     eachSpan(path,.52,(a,b,angle,len)=>{
       const [x,z]=interpolate(a,b,.5);
       const slab=rect(x,z,len+.055,width,angle);
       paving.panel(0xe8cca1,...slab.map(p=>up(p,marshGrade(p)+.082)));
-      if (Math.abs(x-46)<1.94 && z>=41 && z<66) {
-        for (const [u,v] of [[0,1],[2,3]]) {
-          const p=slab[u],q=slab[v];
-          stone.panel(limestone,up(p,marshGrade(p)-.17),up(q,marshGrade(q)-.17),up(q,marshGrade(q)+.08),up(p,marshGrade(p)+.08));
-        }
-      }
     });
   }
   streets.forEach((path,i)=>street(path,streetHalf(i)*2));
   for(const path of [curtain,second,third,strand])
     eachSpan(path,100,(a,b,angle)=>segments.push({a,b,angle,r:.59}));
-  // Follow the nearest street when turning the roof ridge and leave the
-  // printed approach, hilltops and park clear of anonymous lots.
-  const reserves = [[90,38,5.2],[108,58,2.45],[100,64,2.42],[80,68,2.28],[76,32,2.51],[26,68,2.6],[27,48.5,3.5]];
+  // Slender trees ring the courts without closing the main street axes.
+  function cypress(x:number,z:number,h:number) {
+    const y=elevation(x,z);
+    const foot=ring(x,z,h*.097,6), crown=ring(x,z,h*.126,6);
+    box(wood,x,z,.095,.095,y-.1,h*.3,beam);
+    foot.forEach((p,i)=>{
+      const j=(i+1)%6;
+      leaves.shadedPanel(0x263d30,0x485a31,up(foot[j],y+h*.17),up(p,y+h*.17),up(crown[i],y+h*.42),up(crown[j],y+h*.42));
+      leaves.panel(i%2?0x556837:0x435830,up(crown[j],y+h*.42),up(crown[i],y+h*.42),[x,y+h,z]);
+    });
+  }
+  // The courts are illustrative. Vary the plan, height and opening of
+  // each hall so the summit retains the dominant silhouette.
+  const squares=[
+    [32,56,2.7,.9,'pavilion'],[55,50,3.25,1.69,'hall'],[70,42,2.95,1.17,'dome'],
+    [71,62,3.18,1.55,'market'],[95,45,2.87,1.27,'terrace'],
+  ] as const;
+  for(const [x,z,r,radius,form] of squares) {
+    const base=ring(x,z,r,12);
+    // Carry the full footprint of the market's corner piers, including
+    // the setback of the polygon edges between adjacent vertices.
+    const inner=ring(x,z,form==='market'?2.2:radius+.35,12);
+    const sill=Math.max(...inner.map(grade))+.14;
+    for(let i=0;i<12;i++) {
+      const j=(i+1)%12;
+      const paved=(p:Point)=>up(p,grade(p)+.095);
+      paving.panel(0xd3b98e,paved(base[j]),paved(base[i]),paved(inner[i]),paved(inner[j]));
+    }
+    solid(stone,inner,Math.min(...inner.map(grade))-.19,sill,limestone);
+    if(form==='market') {
+      const eave=sill+1.88;
+      for(const side of [-1,1]) {
+        for(const u of [-1.65,-.55,.55,1.65]) {
+          box(stone,x+u,z+side*.98,.22,.23,sill-.04,1.94,limestone);
+        }
+        for(const u of [-1.1,0,1.1]) arcade(x+u,z+side*.98,0,.44,.115,sill+1.24,.46,eave);
+        box(stone,x+side*1.65,z,.23,.24,sill-.04,1.94,limestone);
+        box(wood,x,z+side*.98,3.96,.27,eave,.12,beam);
+        const a:XYZ=[x-2,eave+.12,z+side*1.37],b:XYZ=[x+2,eave+.12,z+side*1.37];
+        const c:XYZ=[x+1.38,eave+1.02,z],d:XYZ=[x-1.38,eave+1.02,z];
+        tile.shadedPanel(0x814332,0xcd7449,a,b,c,d);
+        const end=x+side*2;
+        tile.panel(0xb3593b,[end,eave+.12,z-1.37],[end,eave+.12,z+1.37],side>0?c:d);
+      }
+    } else if(form==='pavilion' || form==='terrace') {
+      const height=form==='pavilion'?1.32:1.62;
+      gallery(x,z,sill,radius,height,8);
+      if(form==='pavilion') vault(x,z,sill+height+.15,radius*1.23,1.06,bronze);
+      else spire(tile,x,z,radius*1.33,sill+height+.15,1.19,jade);
+    } else {
+      const hall=form==='hall', eave=sill+(hall?2.87:1.96);
+      const drum=ring(x,z,radius,12);
+      solid(stone,drum,sill,eave,hall?0xe9ca91:0xd49665);
+      apertures(drum,eave-.22,hall?2:1,.8);
+      if(hall) gallery(x,z,sill,radius+.25,1.24,12);
+      solid(stone,ring(x,z,radius+.15,12),eave-.17,eave+.04,ivory);
+      vault(x,z,eave+.04,radius+.2,radius*.94,hall?jade:0xd7863b);
+    }
+    for(const [a,b] of ring(x,z,r-.12,form==='market'?4:8))
+      cypress(a,b,1.76+.79*plantSample(Math.round(a),Math.round(b),1105,5));
+    foundations.push([x,z,r]);
+  }
+  const reserves = [[90,38,6.05],[108,58,2.45],[100,64,2.42],[80,68,2.28],[76,32,2.51],[26,68,2.6],
+    [27,48.5,3.5],[52,32,2.92],[62.9,31.35,2.58],...squares.map(([x,z,r])=>[x,z,r+.76])];
+  // The long lake-facing stores and their covered loading walk flank the
+  // approach. The timber supports extend to the sloping apron below them.
+  house(62.9,31.72,4.56,1.55,0,2,false,0);
+  for(let i=0;i<=5;i++) {
+    const x=60.6+i*.92,y=elevation(x,30.17);
+    box(wood,x,30.17,.15,.16,y-.1,1.42-y,beam);
+  }
+  for(let i=0;i<5;i++) arcade(61.06+i*.92,30.17,0,.385,.08,.99,.24,1.25);
+  box(wood,62.9,30.17,4.91,.16,1.24,.16,beam);
+  tile.shadedPanel(0x884431,0xd07854,[60.37,1.37,29.95],[65.43,1.37,29.95],[65.43,1.67,31],[60.37,1.67,31]);
+
+  // Keep the printed approach, hilltops and park clear of anonymous lots.
   let houses=0;
   for(let row=0;row<24;row++) for(let col=0;col<45;col++) {
     const x=26+col*1.97+.39*Math.sin(row*.92)+random()*.17;
@@ -339,8 +449,8 @@ export function buildDaru(elevation:(x:number,z:number)=>number, redraw?:()=>voi
       if (margin>1.05 && (x>86 || houses%3===0)) court(x,z,Math.min(margin*1.23,1.68),facing);
       continue;
     }
-    const floors = random()<.25?1:random()<.76?2:3;
-    if(random()<.036) turret(x,z,.65,2.35);
+    const floors = z<35&&x<75 ? 1+(random()<.55?1:0) : random()<.19?1:random()<.64?2:3;
+    if(random()<.028) turret(x,z,.65,2.65+random()*1.5);
     else house(x,z,size*(.88+.17*random()),size*(.69+.19*random()),facing+random()*.1-.05,
       floors,(x>95 && z>49) || random()<.14,entrance);
     houses++;
@@ -398,72 +508,129 @@ export function buildDaru(elevation:(x:number,z:number)=>number, redraw?:()=>voi
       tree(x,z,.85+random()*2);
     }
   }
-  // A colonnaded drum on the uppermost terrace. No named owners, banners or
-  // other story state in these permanent architectural silhouettes.
-  const crown=elevation(90,38)+.38;
+  // Roof profiles run from the eave to the final boss. Each pair is a
+  // horizontal radius and a rise, both relative to the springing ring.
+  function vault(x:number,z:number,y:number,r:number,h:number,colour:number,facets=12,boss=true) {
+    const profile:Path=[[1,0],[.99,.19],[.91,.43],[.74,.67],[.49,.86],[.16,1]];
+    let base=ring(x,z,r,facets),low=y;
+    for(const [radius,rise] of profile.slice(1)) {
+      const cap=ring(x,z,radius*r,facets),high=y+h*rise;
+      base.forEach((p,i)=>{
+        const j=(i+1)%facets;
+        const tint=i%2?colour:pigments(colour,ivory,.12);
+        tile.shadedPanel(rise===.19?pigments(tint,shade,.3):tint,tint,
+          up(base[j],low),up(p,low),up(cap[i],high),up(cap[j],high));
+      });
+      base=cap; low=high;
+    }
+    if(boss) spire(wood,x,z,r*.18,y+h,r*.53,bronze);
+  }
+  function gallery(x:number,z:number,y:number,r:number,h:number,n:number) {
+    const width=r*.14;
+    for(const [a,b] of ring(x,z,r,n)) {
+      solid(stone,ring(a,b,width*.5,6),y-.04,y+h,limestone);
+      solid(stone,ring(a,b,width*.76,6),y+h*.85,y+h,ivory);
+    }
+    solid(stone,ring(x,z,r*1.14,n),y+h-.02,y+h+.15,ivory);
+  }
+  // The summit stands above a stepped retaining wall. The central drum,
+  // small half-domes, open lantern and two unequal towers share a dais.
+  // These are illustrative forms with no owners or chapter state.
+  const crown=elevation(90,38)+.32;
   foundations.push([90,38,4.96],[108,58,2.08],[20.36,66.5,2.49]);
   for(let i=0;i<3;i++) {
-    const radius=4.83-.61*i;
-    solid(stone,ring(90,38,radius,12),crown+(i===0?-5:.52*i-.53),crown+.52*i,limestone);
-    solid(stone,ring(90,38,radius+.11,12),crown+.52*i-.13,crown+.52*i+.1,ivory);
+    const radius=4.83-.45*i, y=crown+.41*i;
+    solid(stone,ring(90,38,radius,16),i===0?y-5:y-.41,y,limestone);
+    solid(stone,ring(90,38,radius+.1,16),y-.13,y+.08,ivory);
   }
-  solid(stone,ring(90,38,2.65,16),crown+1.1,crown+3.05,0xd4af7e);
-  for (const [x,z] of ring(90,38,3.16,20)) {
-    solid(stone,ring(x,z,.155,6),crown+1.05,crown+3.03,ivory);
-    solid(wood,ring(x,z,.22,6),crown+2.89,crown+3.08,bronze);
+  const hall=ring(90,38,2.94,16);
+  solid(stone,hall,crown+.86,crown+4.35,0xc69568);
+  apertures(hall,crown+4.22,2,.86);
+  gallery(90,38,crown+.9,3.5,1.85,16);
+  for(const [x,z] of [[87.1,38],[92.9,38],[90,35.1],[90,40.9]]) {
+    const wing=ring(x,z,1.08);
+    solid(stone,wing,crown+.86,crown+3.12,limestone);
+    apertures(wing,crown+3,1,.63);
+    vault(x,z,crown+3.12,1.21,1.17,verdigris);
   }
-  solid(stone,ring(90,38,3.57,20),crown+3,crown+3.35,ivory);
-  spire(tile,90,38,3.77,crown+3.35,1.23,jade,20);
-  solid(stone,ring(90,38,1.7,12),crown+3.8,crown+4.89,limestone);
-  apertures(ring(90,38,1.7,12),crown+4.78,1,.55);
-  for(let i=0;i<5;i++) {
-    const a=i*Math.PI/10,b=a+Math.PI/10;
-    const low=ring(90,38,1.93*Math.cos(a),16),high=ring(90,38,1.93*Math.cos(b),16);
-    low.forEach((p,j)=>{
-      const k=(j+1)%low.length;
-      tile.panel(j%2?jade:verdigris,up(low[k],crown+4.89+1.72*Math.sin(a)),up(p,crown+4.89+1.72*Math.sin(a)),
-        up(high[j],crown+4.89+1.72*Math.sin(b)),up(high[k],crown+4.89+1.72*Math.sin(b)));
-    });
+  solid(stone,ring(90,38,3.14,16),crown+4.22,crown+4.49,ivory);
+  vault(90,38,crown+4.49,3.29,3.37,jade,24,false);
+  solid(stone,ring(90,38,.94),crown+7.66,crown+7.97,limestone);
+  gallery(90,38,crown+7.97,.74,1.19,8);
+  vault(90,38,crown+9.31,.98,1.08,bronze);
+  for(const [x,z,h] of [[86.95,35,6.2],[93.05,41,5.3]]) {
+    const tower=ring(x,z,.76,8);
+    solid(stone,tower,crown-.2,crown+h,limestone);
+    apertures(tower,crown+h-.21,3,1);
+    solid(stone,ring(x,z,.97,8),crown+h-.19,crown+h+.08,ivory);
+    gallery(x,z,crown+h+.08,.68,1.12,8);
+    spire(tile,x,z,.97,crown+h+1.35,1.89,jade);
+    spire(wood,x,z,.11,crown+h+3.12,.61,bronze);
   }
-  spire(wood,90,38,.19,crown+6.58,1.21,bronze);
-  for (const [x,z] of [[86,35],[94,35],[86,41],[94,41]]) turret(x,z,.78,2.65);
   house(100,64,3.2,2.45,-.25,3,true);
   house(80,68,3.65,2.6,.06,3);
-  const bell=elevation(108,58)+4.2;
+  const bell=elevation(108,58)+5.62;
   const tower=rect(108,58,2.3,2.3);
-  solid(stone,tower,bell-6,bell,0xdcc199);
-  apertures(tower,bell-.4,3,.92);
+  solid(stone,tower,bell-7,bell,0xdcc199);
+  apertures(tower,bell-.4,3,1.2);
   box(stone,108,58,2.65,2.65,bell-.22,.34,ivory);
-  for (const [x,z] of tower) box(stone,x,z,.32,.32,bell,1.69,ivory);
-  spire(wood,108,58,.55,bell+.46,.78,bronze);
-  box(wood,108,58,2.94,2.94,bell+1.67,.21,beam);
-  spire(tile,108,58,2.09,bell+1.88,1.94,jade,4);
+  for (const [x,z] of tower) {
+    box(stone,x,z,.32,.32,bell-6.1,8.05,ivory);
+    box(stone,x,z,.48,.48,bell+1.7,.25,limestone);
+  }
+  spire(wood,108,58,.55,bell+.54,1.4,bronze);
+  box(wood,108,58,2.94,2.94,bell+1.94,.21,beam);
+  spire(tile,108,58,2.09,bell+2.15,2.47,jade,4);
+  spire(wood,108,58,.16,bell+4.4,.79,bronze);
 
-  // Retaining wall, timber landing stages, piles and small moored craft.
+  // The broad loading apron joins the registered wharf to the inland lane.
+  // Both ends of its central landing stay level with the stone coping.
   eachSpan(strand,1.2,(a,b,angle,length)=>{
     const [x,z]=interpolate(a,b,.5);
     if (Math.abs(x-46.7)<1.55) return; // Open the quay at the Foss.
-    const top=Math.max(.42,grade(a),grade(b))+.12;
-    box(stone,x,z,length+.08,1.06,-1,top+1,0xbda67c,angle);
-    box(stone,x,z,length+.08,1.18,top,.14,limestone,angle);
-    box(wood,x-.48*Math.sin(-angle),z-.48*Math.cos(angle),.13,.14,top,.37,beam,angle);
+    const top=Math.max(.54,grade(a)+.1,grade(b)+.1);
+    box(stone,x,z,length+.08,1.06,-1,top+.87,0xbda67c,angle);
+    box(stone,x,z,length+.08,1.18,top-.13,.13,limestone,angle);
   });
-  for (const [x,z,l] of [[36,42.2,4],[40.4,39.5,5],[43.6,36,6.7],[49,31.4,5],[52,30.2,8],
-    [57,29,5.5],[61,29,7.4],[64,29,5],[69,26.8,6.4],[74,24,4.8],[80,22,6.2]]) {
-    const angle=.22;
+  box(stone,52,30.61,4.38,2.95,-1,1.49,0xbda67c);
+  box(paving,52,30.61,4.62,3,.49,.08,limestone);
+  // Adapt the arms to the changing bank. Stop short of the shallow ground
+  // inside the mole, and leave the mouth of the Foss free for traffic.
+  const piers=[
+    [35,42.27,5,.47],[39.4,40.5,4.4,.71],[42.6,36.87,5.3,.66],
+    [49,31.25,5.1,.12],[52,29.25,7.6,0],[56.5,29,4.7,0],[61,29,6.3,.08],
+    [64,29,4.2,.15],[68.1,27.3,6.8,.39],[72.4,24.97,5.1,.43],
+  ];
+  for(const [x,z,length,angle] of piers) {
+    const main=x===daruWharf[0],width=main?1.84:1.08;
     const along=(t:number,off:number):Point=>[x-t*Math.sin(angle)+off*Math.cos(angle),z-t*Math.cos(angle)-off*Math.sin(angle)];
-    for(let t=0;t<l;t+=.36) box(wood,...along(t,0),1.22,.35,.36,.16,pick([0x9b6743,0x885637,0xb88052]),-angle);
-    for(let t=0;t<l;t+=1.39) for(const sign of [-1,1]) {
-      const [u,v]=along(t,.55*sign);
-      solid(wood,ring(u,v,.091,6),-1,.77,beam);
+    const deck=main?.57:.54;
+    box(wood,...along(length/2,0),width,length,deck-.22,.22,beam,-angle);
+    const n=Math.ceil(length/.32);
+    for(let i=0;i<n;i++) {
+      const edge=(j:number,s:number)=>up(along(j*length/n,width*s*.5),deck+.003);
+      wood.panel(pick([0x9b6743,0x885637,0xb88052]),edge(i,-1),edge(i,1),edge(i+1,1),edge(i+1,-1));
     }
-    const [u,v]=along(l*.78,1.45);
-    const hull:Point[]=[[u-.51,v+.98],[u-.43,v-.69],[u,v-1.63],[u+.43,v-.69],[u+.51,v+.98],[u,v+1.41]];
-    solid(wood,hull,-.3,.32,beam);
-    box(wood,u,v,.69,1.57,.31,.09,0xbe8750);
-    box(wood,u,v,.061,.08,.32,1.96,beam);
-    wood.panel(0xffebbb,[u,.71,v],[u,2.22,v],[u+.41,.75,v-1.24]);
+    const spans=Math.ceil(length/1.4);
+    for(let i=0;i<=spans;i++) for(const sign of [-1,1]) {
+      const [u,v]=along((length-.25)*i/spans+.12,(width/2-.08)*sign);
+      solid(wood,ring(u,v,.095,6),Math.min(-.5,elevation(u,v)-.17),deck+.24,beam);
+    }
+    if(x===39.4 || x===64 || x===49) continue;
+    const scale=main?1.38:length>5?1:.83;
+    const hull=(t:number,off:number)=>along(length*.73+t*scale,width*.5+.25+(.57+off)*scale);
+    solid(wood,[hull(-1.21,-.34),hull(.32,-.53),hull(1.65,0),hull(.32,.53),hull(-1.21,.34)],-.3,.32,beam);
+    box(wood,...hull(0,0),.68*scale,1.85*scale,.31,.1,0xbe8750,-angle);
+    box(wood,...hull(0,0),.065,.07,.32,2.55*scale,beam,-angle);
+    if(x!==61) {
+      const peak=up(hull(0,0),.32+2.48*scale),foot=up(hull(.01,0),.69);
+      const clew=up(hull(-1.26,-.77),.8),belly=up(hull(-.58,-.57),.4+1.32*scale);
+      wood.panel(0xffebbb,peak,belly,clew);
+      wood.panel(0xf4d5a2,peak,foot,belly);
+      wood.panel(0xe5bd88,foot,clew,belly);
+    }
   }
+
   // On the plan the mole angles out from the northeastern shore,
   // with the harbour light at the turn on its lakeward end.
   eachSpan([[89,19.5],[79,14.6],[75,15.8]],1.1,(a,b,angle,len)=>{
