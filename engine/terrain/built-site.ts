@@ -76,6 +76,7 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
   const shadow='#302c27';
   const group=new THREE.Group();
   group.name='Chapter approach';
+  const forestPost=plan.pieces.some(([kind])=>kind==='watch-oak');
   const parts=new Map<Shape,{matrix:THREE.Matrix4;color:THREE.Color}[]>();
   const trees:PlantInstance[]=[];
   const pose=new THREE.Object3D();
@@ -154,7 +155,7 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
           Math.hypot(run,climb),d*.05,c.wood,a-Math.PI/2,-Math.atan2(run,climb));
         // Smaller clusters break the canopy into sunlit tips and shaded
         // undersides without adding extra draw calls.
-        if(dz<.55)part('crown',dx*w*.29,dz*d*.29,rise,w*.37,h*.28,d*.37,
+        if(dz<.55)part('foliage',dx*w*.29,dz*d*.29,rise,w*.37,h*.28,d*.37,
           shade(tone??c.green,.59+random()*.41),a);
         const spread=dz>.52?.12:.29;
         for(let leaf=0;leaf<11;leaf++){
@@ -164,7 +165,9 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
           const v=d*(dz*spread+r*Math.cos(twig)-.065);
           const y=h*(.91-r*.7+random()*.065);
           const size=.136+random()*.112;
-          part('crown',u,v,y,w*size,h*size,d*size,shade(tone??c.green,.74+random()*.96),twig);
+          part('foliage',u,v,y,w*size,h*size,d*size,shade(tone??c.green,.82+random()*1.54),twig);
+          if(leaf%2===0)part('foliage',u+.86*Math.sin(twig),v+.86*Math.cos(twig),y+.064*h,
+            w*size*.54,h*size*.49,d*size*.6,shade('#698441',.48+.118*(leaf%5)),a);
         }
       }
       const forward=d*.34;
@@ -180,6 +183,28 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
         box(sign*walk*.45,forward,deck+.9,.19,.19,reach,c.wood);
       }
       part('gable',0,forward,deck+h*.19,walk*1.18,h*.105,reach*1.2,c.roof);
+      // Frame the riverward lookout and brace it against the fork.
+      for(const sign of [-1,1]){
+        part('joinery',sign*walk*.34,forward,deck-.61,.31,.76,reach+.84,c.wood);
+        for(let j=1;j<7;j++){
+          const v=forward+reach*(j-4)*.124;
+          part('joinery',sign*walk*.45,v,deck+.52,.105,.82,.106,c.wood);
+        }
+        for(const face of [-1,1]){
+          const z=forward+face*.44*reach;
+          part('joinery',0,z,deck+h*.136,walk*1.06,.26,.23,c.wood);
+          part('joinery',sign*walk*.45,forward+face*reach*.24,deck+h*.174,
+            reach*.52,.25,.23,c.wood,-Math.PI/2,-face*.48);
+        }
+        // A narrow ladder at the landward edge of the platform.
+        part('joinery',-walk*.46,forward+sign*.63,deck*.51,.15,deck*1.08,.15,c.wood);
+      }
+      for(let j=0;j<24;j++)part('joinery',-walk*.46,forward,.35+j*deck/24,.15,.13,1.36,shade(c.wood,1.62));
+      for(let i=0;i<9;i++){
+        const a=i*tau/9;
+        part('round',w*.081*Math.sin(a),w*.081*Math.cos(a),h*.08,w*.022,h*.235,w*.032,
+          shade(c.wood,.91+i%3*.11),a-Math.PI/2,.42);
+      }
       return;
     }
     if(kind==='tree'||kind==='pine'){
@@ -243,6 +268,29 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
       for(let k=0;k<10;k++){
         const a=k*tau/10,span=h*(.19+.76*random());
         part('block',Math.sin(a)*w*.38,Math.cos(a)*d*.38,span*.5,w*.28,span,d*.2,stone,a);
+      }
+      return;
+    }
+    if(forestPost && kind==='house'){
+      // Low shelters have a single unbroken roof, woven side panels,
+      // and a deep verge over the door. No urban dormers or chimney.
+      const y=.63*h;
+      part('plaster',0,0,y*.5,w*.91,y,d*.88,shade(c.wood,1.54));
+      for(const sign of [-1,1]){
+        for(let i=-3;i<=3;i++){
+          if(sign===1 && i===0)continue;
+          part('joinery',w*i*.145,sign*d*.444,y*.49,.13,y*1.04,.14,c.wood);
+        }
+        for(const v of [-.36,.36])part('joinery',sign*w*.46,v*d,y*.49,.17,y*.98,.14,c.wood);
+        part('joinery',0,sign*d*.46,y,w*.98,.16,.19,c.wood);
+        part('joinery',sign*.284*w,.46*d,.39*h,.16*w,.53,.11,shadow);
+        part('joinery',sign*.284*w,.47*d,.29*h,.19*w,.09,.27,c.wood);
+      }
+      part('joinery',0,d*.46,h*.27,.212*w,.54*h,.18,shade(c.wood,.41));
+      part('gable',0,.037*d,h*.79,w*1.18,.43*h,d*1.27,shade(roof,1.24));
+      part('joinery',0,.037*d,h,w*1.21,.135,.18,c.wood);
+      for(const sign of [-1,1])for(let k=1;k<6;k++){
+        part('joinery',0,d*(.037+sign*k*.105),h*(1.01-k*.071),w*1.16,.068,.12,shade(roof,.76));
       }
       return;
     }
