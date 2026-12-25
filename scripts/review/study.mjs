@@ -57,6 +57,8 @@ export function compareFrames(a, b) {
   for (const x of b) {
     const y = lookup.get(x.name);
     assert.ok(y, x.name);
+    // Early galleries recorded just the requested place, before activePanel was captured.
+    assert.equal(x.activePanel, y.activePanel, x.name + ' active panel');
     for (const k of [
       'place',
       'world',
@@ -112,6 +114,22 @@ export async function capture(run, port, scope, ...selected) {
     channel: process.env.FICTION_ATLAS_BROWSER_CHANNEL ?? 'chrome',
     args: ['--enable-precise-memory-info'],
   });
+  writeFileSync(
+    dir + '/environment.json',
+    JSON.stringify(
+      {
+        browser: browser.version(),
+        channel: process.env.FICTION_ATLAS_BROWSER_CHANNEL ?? 'chrome',
+        platform: process.platform,
+        architecture: process.arch,
+        node: process.version,
+        reducedMotion: true,
+      },
+      null,
+      2,
+    ),
+    { flag: 'wx' },
+  );
   async function inspect([world, place, book, section, id]) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
     const errors = [];

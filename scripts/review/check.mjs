@@ -1,11 +1,13 @@
 // Check the actual file-based gallery, including links created by JavaScript.
 // The optional contact sheet uses one view per study, up to eight pairs.
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
-const [name, option] = process.argv.slice(2);
-assert(name && /^[a-z0-9-]+$/.test(name) && (!option || option === '--sheet'));
+const [name, ...options] = process.argv.slice(2);
+assert(name && /^[a-z0-9-]+$/.test(name));
+assert(options.every((flag) => ['--sheet', '--identical'].includes(flag)));
+const makeSheet = options.includes('--sheet');
 const folder = '.review/' + name;
 const browser = await chromium.launch({ channel: process.env.FICTION_ATLAS_BROWSER_CHANNEL ?? 'chrome' });
 try {
@@ -13,7 +15,8 @@ try {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('requestfailed', (req) => errors.push(req.url()));
-  await page.goto(pathToFileURL(folder + '/index.html').href);
+  const gallery = pathToFileURL(folder + '/index.html');
+  await page.goto(gallery.href);
   const divider = page.locator('#split');
   await divider.focus();
   await page.keyboard.press('ArrowLeft');
@@ -22,7 +25,7 @@ try {
     await page.locator('.stage').evaluate((stage) => stage.style.getPropertyValue('--split')),
     '49%',
   );
-  const count = await page.evaluate(async (makeSheet) => {
+  const pairs = await page.evaluate(async (makeSheet) => {
     const { frames } = JSON.parse(document.querySelector('#captures').textContent);
     const samples = new Map();
     for (const frame of frames) {
@@ -55,11 +58,22 @@ try {
       }
       document.body.replaceChildren(sheet);
     }
-    return frames.length;
-  }, option === '--sheet');
+    return frames.map(({ images }) => images);
+  }, makeSheet);
+  const count = pairs.length;
   assert(count > 0);
   assert.deepEqual(errors, []);
-  if (option)
+  // Exact file identity is useful for a refactor. Artwork passes expect differences.
+  if (options.includes('--identical')) {
+    const changes = [];
+    for (const images of pairs) {
+      const [left, right] = images.map((path) => readFileSync(new URL(path, gallery)));
+      if (!left.equals(right)) changes.push(images[1]);
+    }
+    assert.deepEqual(changes, [], 'PNG files differ: ' + changes.join(', '));
+    console.log(count, 'byte-identical PNG pairs.');
+  }
+  if (makeSheet)
     writeFileSync(folder + '/contact.png', await page.screenshot({ fullPage: true }), { flag: 'wx' });
   console.log(count, 'matched pairs decoded. Slider keyboard control passed.');
 } finally {

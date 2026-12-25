@@ -24,6 +24,7 @@ test('a comparison fails on checkpoint, framing or render-layer drift, not chang
   const shot = {
     world: 'example',
     place: 'quay',
+    activePanel: 'quay',
     book: 'one',
     section: 'start',
     form: 'site',

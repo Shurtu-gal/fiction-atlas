@@ -304,6 +304,7 @@ function restore(){
 window.onhashchange=restore;
 restore();slide();
 </script></html>`,
+  { flag: 'wx' },
 );
 console.log(
   'Verified ' +

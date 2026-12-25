@@ -19,7 +19,7 @@ const reader = third && ['reader', 'reader-before'].includes(label);
 const dir = root + label;
 mkdirSync(root, { recursive: true });
 // Fail before launching Chrome if this round's evidence already exists.
-mkdirSync(dir, { recursive: !third });
+mkdirSync(dir);
 const origin = 'http://127.0.0.1:' + port;
 const browser = await chromium.launch({
   channel: process.env.FICTION_ATLAS_BROWSER_CHANNEL || 'chrome',
