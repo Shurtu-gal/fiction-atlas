@@ -60,17 +60,7 @@ export function compileReview(review:Review) {
     assert.ok(title,'Unregistered source plate · '+id);
     return title;
   }
-  // Physical land can be open before the reader unlocks its named sheet.
-  // Keep a stable locator for that land. The reading snapshot releases the
-  // title separately, including for a plate-based settlement approach.
-  const deferred=new Map<string,string>();
-  for(const book of review.volumes){
-    review.plates.filter(p=>(p.volume??review.volumes[0].id)===book.id).forEach((p,i)=>{
-      if(p.after || book!==review.volumes[0])
-        deferred.set(p.id,book.title+(p.reference?' · Reference map ':' · Opening map ')+(i+1));
-    });
-  }
-  const physicalAttribution=(id:string)=>physical.get(id)??deferred.get(id)??attribution(id);
+  const physicalAttribution=(id:string)=>physical.get(id)??attribution(id);
   const roads=review.roads??[];
   unique([...review.water,...roads],'physical line');
   const roadSources=roads.map(road=>{
@@ -166,7 +156,7 @@ export function compileReview(review:Review) {
         assert.ok(['city','region','continent','lake','sea','island','channel'].includes(kind)&&
           typeof approximate==='boolean' && note.trim(),'Bad location · '+id);
         checkPoint(at);
-        return {id,name,kind,at,note,source:deferred.get(plate)??attribution(plate),approximate,...(mark!==undefined?{mark}:{}),...(vernacular!==undefined?{vernacular}:{}),...(approximate?{radius:radius??10}:{})};
+        return {id,name,kind,at,note,source:attribution(plate),approximate,...(mark!==undefined?{mark}:{}),...(vernacular!==undefined?{vernacular}:{}),...(approximate?{radius:radius??10}:{})};
       })
     },
     water:review.water.map(({id,kind,plate,points,width,holes})=>{
@@ -343,7 +333,9 @@ export function compileReview(review:Review) {
         const plate=a.plate && review.plates.find(p=>p.id===a.plate);
         const released=!plate || available.some(row=>row.source===plate) ||
           review.volumes.slice(0,index).some(v=>v.id===(plate.volume??review.volumes[0].id));
-        known.set(a.view.place,released ? a.view : {...a.view,source:physicalAttribution(plate.id)});
+        // A geographic pin retains its bibliographic citation. Until the
+        // sheet unlocks, keep its title out of the browsable approach list.
+        known.set(a.view.place,released ? a.view : {...a.view,source:'Physical geography'});
       }
       if(known.size)reading.approaches=[...known.values()];
       for(const town of review.towns??[]){
