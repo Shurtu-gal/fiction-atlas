@@ -11,27 +11,75 @@ type Ink = readonly [shadow: string, light: string];
 type Pine = { at: Point; tall: number; lean: Point; radius: number; reach: number };
 
 const tau = Math.PI * 2;
-const bark: Ink = ['#3c302b', '#927155'];
-const sapwood: Ink = ['#77624e', '#e2bc88'];
-const woven: Ink = ['#715644', '#c89c70'];
-const thatch: Ink = ['#394e43', '#91a475'];
-const needle: Ink = ['#203e39', '#698756'];
-const moss: Ink = ['#5d713f', '#bec879'];
-const amber: Ink = ['#ae7d52', '#edd8a9'];
-const recess: Ink = ['#211e1b', '#413328'];
+const bark: Ink = ['#211c25', '#916040'];
+const sapwood: Ink = ['#753c22', '#ffdb8f'];
+const woven: Ink = ['#49252a', '#ca8651'];
+const thatch: Ink = ['#0c3031', '#68af72'];
+const needle: Ink = ['#123334', '#83ac50'];
+const moss: Ink = ['#19452e', '#c5dd49'];
+const amber: Ink = ['#e07828', '#fffab7'];
+const recess: Ink = ['#0b1020', '#20242e'];
+const brass: Ink = ['#c78132', '#ffe697'];
+const blossom: Ink = ['#ce3543', '#ffc380'];
 const color = (ink: Ink, shade: number) => new THREE.Color(ink[0]).lerp(new THREE.Color(ink[1]), shade);
 const pick = (seed: number, index: number, channel: number) => plantSample(seed, index, 81, channel);
 const v = (p: Point3) => new THREE.Vector3(...p);
 
+// Keep all timbers, planting and glazing in the same batches. Grain runs
+// up the shaft while the smaller-scale flecks break up the planted rims.
+function woodlandMaterial() {
+  const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .86, side: THREE.DoubleSide });
+  material.onBeforeCompile = shader => {
+    const varying = 'varying vec3 timberPoint; varying vec2 finishMask;\n';
+    shader.vertexShader = varying + shader.vertexShader.replace('#include <begin_vertex>', `
+      #include <begin_vertex>
+      timberPoint = position;
+      finishMask = uv;
+    `);
+    shader.fragmentShader = varying + `
+      float timberHash(vec2 st) {
+        vec3 p = fract(vec3(st.xyx) * vec3(.1031,.1030,.0973));
+        p += dot(p,p.yzx + 33.33);
+        return fract((p.x + p.y)*p.z);
+      }
+      float timberNoise(vec2 p) {
+        vec2 cell = floor(p), f = fract(p);
+        f = f*f*(3.-2.*f);
+        return mix(mix(timberHash(cell),timberHash(cell+vec2(1.,0.)),f.x),
+                   mix(timberHash(cell+vec2(0.,1.)),timberHash(cell+1.),f.x),f.y);
+      }
+    ` + shader.fragmentShader.replace('#include <color_fragment>', `
+      #include <color_fragment>
+      vec3 p = timberPoint;
+      vec2 knots = p.xz + .12*sin(p.y*1.6 + 2.*p.zx) + .028*cos(4.2*p.y + 5.*p.xz);
+      float grain = timberNoise(knots*7.)*2. - 1.;
+      float leaf = timberNoise((p.xz + p.y*vec2(.61,-.82))*12.)*2. - 1.;
+      float detail = 1. - smoothstep(.025,.16,length(fwidth(p)));
+      float dappling = timberNoise(p.xz*1.45+p.y*.38)*2. - 1.;
+      float bark = max(finishMask.x,0.);
+      float lawn = max(-finishMask.x,0.);
+      diffuseColor.rgb *= 1. + .28*dappling + detail*(.58*bark*grain + .67*lawn*leaf);
+      diffuseColor.rgb += bark*smoothstep(.64,1.,dappling + .32*grain*detail)*vec3(.04,.095,.007);
+    `).replace('#include <emissivemap_fragment>', `
+      #include <emissivemap_fragment>
+      totalEmissiveRadiance += finishMask.y * diffuseColor.rgb;
+    `);
+  };
+  return material;
+}
+
 class Sculpture {
   private positions: number[] = [];
   private tints: number[] = [];
+  private finishes: number[] = [];
   private faces: number[] = [];
 
   vertex(p: Point3, ink: Ink, shade: number) {
     const tint = color(ink, shade);
     const i = this.positions.length / 3;
     this.positions.push(...p);
+    this.finishes.push(ink === bark || ink === woven ? 1 : ink === moss || ink === needle ? -1 : 0,
+      ink === amber ? 1.22 : ink === brass || ink === blossom ? .21 : ink === moss ? .14 : 0);
     this.tints.push(tint.r, tint.g, tint.b);
     return i;
   }
@@ -54,9 +102,9 @@ class Sculpture {
       return Array.from({ length: sides }, (_, j) => {
         const angle = j * tau / sides;
         const texture = pick(seed, j, 0);
-        const radius = radii[i] * (.84 + .26 * texture);
+        const radius = radii[i] * (.84 + .26 * texture + .06*Math.sin(i*1.49 + angle*4));
         const pos = v(p).addScaledVector(axis, radius * Math.cos(angle)).addScaledVector(cross, radius * Math.sin(angle));
-        return this.vertex(pos.toArray(), ink, .22 + .44 * texture + .18 * Math.cos(angle + .8));
+        return this.vertex(pos.toArray(), ink, .14 + .57 * texture + .18 * Math.cos(angle + .8) + .09*pick(seed+i,j,9));
       });
     });
     for (let i = 1; i < brush.length; i++) for (let j = 0; j < sides; j++) {
@@ -94,9 +142,9 @@ class Sculpture {
     }
   }
 
-  floor(outline: readonly Point3[], center: Point3) {
-    const middle = this.vertex(center,sapwood,.58);
-    const edge = outline.map(p=>this.vertex(p,sapwood,.44));
+  floor(outline: readonly Point3[], center: Point3, finish=sapwood) {
+    const middle = this.vertex(center,finish,.58);
+    const edge = outline.map(p=>this.vertex(p,finish,.44));
     for (let i=0;i<outline.length;i++) this.face(middle,edge[(i+1)%outline.length],edge[i]);
   }
 
@@ -118,6 +166,7 @@ class Sculpture {
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.Float32BufferAttribute(this.positions, 3));
     geometry.setAttribute('color', new THREE.Float32BufferAttribute(this.tints, 3));
+    geometry.setAttribute('uv', new THREE.Float32BufferAttribute(this.finishes, 2));
     geometry.setIndex(this.faces);
     geometry.computeVertexNormals();
     const surface = new THREE.Mesh(geometry, material);
@@ -159,7 +208,7 @@ function groundPaint(group: THREE.Group, height: Sample, dry: Sample) {
     const curve = new THREE.CatmullRomCurve3(points.map(([x,z]) => new THREE.Vector3(x, 0, z)));
     const length = curve.getLength(), steps = Math.ceil(length / .6);
     const edges = [-1, -.56, .03, .57, 1], density = [0, .43, .65, .46, 0];
-    const tints = edges.map(t => color(['#776349', '#cbb47a'], .64 - Math.abs(t) * .45));
+    const tints = edges.map(t => color(['#655232', '#e8b970'], .64 - Math.abs(t) * .45));
     let previous: Point[] = [];
     for (let i = 0; i <= steps; i++) {
       const t = i / steps, point = curve.getPointAt(t), tangent = curve.getTangentAt(t);
@@ -199,8 +248,39 @@ function stem(tree: Pine, base: number, t: number): Point3 {
 function oldPine(wood: Sculpture, leaves: Sculpture, tree: Pine, base: number, seed: number, height: Sample, dry: Sample, housed: boolean) {
   const { at:[x,z], radius, reach:crown } = tree;
   const shaft = (t: number) => stem(tree,base,t);
+  const taper = housed ? [.82,.79,.79,.95,.83] : [1.92,1.34,1.08,.97,.8];
   wood.branch([[x,base-.36,z],...[.055,.14,.26,.43,.57,.68,.79,.89,1.02].map(shaft)],
-    [1.92,1.34,1.08,.97,.8,.69,.59,.47,.31,.028].map(r=>radius*r),bark,16,seed);
+    [...taper,.69,.59,.47,.31,.028].map(r=>radius*r),bark,20,seed);
+
+  // Long lateral leaders divide well below the crown. Sweep them away
+  // from the southern opening so the house and the stair remain legible.
+  const wide = radius > 1.8;
+  const arms = wide ? [3.34,-.24,4.8,2.92,.36] : [3.46,5.86,4.5];
+  for(const [i,a] of arms.entries()) {
+    const angle = a + .48*(pick(seed,i,6)-.5);
+    const start=shaft((wide ? .36 : .59) + i*.074);
+    const span=crown*(wide ? 1.03 : .92);
+    const along=(t:number,lift:number,side=0)=>move(start,
+      span*(t*Math.cos(angle)-side*Math.sin(angle)),lift*span,
+      span*(t*Math.sin(angle)+side*Math.cos(angle)));
+    const bough=[start,along(.16,.24),along(.34,.37,.06),along(.58,.44,.03),along(.83,.48,-.04),along(1,.65)];
+    wood.branch(bough,[.47,.36,.26,.17,.09,.026].map(k=>k*radius),bark,8,seed+i);
+    for(const sign of [-1,1]) {
+      const tip=along(.79,.78,sign*.42);
+      wood.branch([bough[2],along(.52,.49,sign*.19),along(.63,.67,sign*.28),tip],
+        [.19,.14,.079,.018].map(k=>k*radius),bark,5,seed+i+1);
+    }
+    for(let j=0;j<19;j++) {
+      const t=.52+.52*pick(seed+i,j,6), side=(pick(seed+i,j,5)-.5)*.75;
+      const h=.44+.22*t+Math.abs(side)*.46;
+      const origin=along(t,h-.11,side*.79);
+      const tip=along(t+.19,h+.09*pick(seed+i,j,3),side*1.51);
+      const light=.35+.36*pick(seed+i,j,7);
+      leaves.leaf(origin,tip,span*.125,needle,light);
+      leaves.leaf(origin,move(tip,.22,-.42,.18),span*.09,needle,light*.62);
+      if (j%3===0) leaves.leaf(origin,move(tip,-.23,-.24,-.49),span*.102,moss,light*.91);
+    }
+  }
   // When the trunk forms a house, its buttresses replace the exposed roots.
   if (!housed) for (let i = 0; i < 8; i++) {
     const angle = i*tau/8+.22*pick(seed,i,3), span = radius*(2.8+1.9*pick(seed,i,2));
@@ -265,8 +345,9 @@ function walk(mesh: Sculpture, sections: Section[], width: number, stairs: boole
       const a=sections[j], b=sections[Math.min(j+3,sections.length-1)];
       mesh.branch([a(d,-.1),a(d*1.12,.32),rail[j]],[.068,.044,.038],woven,4,181);
       if (a===b || outerOnly) continue;
-      const curl = [a(d,.12),blend(a(d,.46),b(d,.46),.23),blend(a(d,.64),b(d,.64),.64),b(d,.32),b(d,.02)];
-      mesh.branch(curl,[.046,.039,.034,.037,.049],sapwood,4,183);
+      const curl = [[0,.03],[.14,.38],[.36,.59],[.68,.63],[.89,.43],[.8,.21],[.54,.19],[.48,.34],[.61,.38]];
+      mesh.branch(curl.map(([t,h])=>blend(a(d,h),b(d,h),t)),[.049,.044,.041,.039,.036,.031,.03,.027,.02],brass,4,183);
+      if (!stairs) hangingGarden(mesh,t=>blend(a(d,-.09),b(d,-.09),t),j,7);
     }
   }
 }
@@ -297,7 +378,7 @@ function fork(mesh: Sculpture, tree: Pine, height: Sample, end: Point3) {
     const t=i/7;
     return move(blend(start,end,t),0,bow*Math.sin(Math.PI*t)*(1-t*1.1),0);
   });
-  mesh.branch(limb,[.52,.46,.39,.32,.27,.22,.19,.16],bark,8,162);
+  mesh.branch(limb,[.70,.62,.46,.38,.29,.23,.21,.16],bark,8,162);
   if (length<1.1) return;
   const side=v(end).sub(v(start));
   for(const sign of [-1,1]) {
@@ -307,17 +388,30 @@ function fork(mesh: Sculpture, tree: Pine, height: Sample, end: Point3) {
   }
 }
 
+function hangingGarden(leafage: Sculpture, edge: (t: number) => Point3, seed: number, count: number) {
+  for(let i=0;i<count;i++){
+    const root=edge((i+pick(seed,i,1))/count);
+    const a=pick(seed,i,2)*tau;
+    const length=.15+.39*pick(seed,i,3);
+    const dx=Math.cos(a)*.26, dz=Math.sin(a)*.26;
+    const tip=move(root,dx,length*.55,dz);
+    leafage.leaf(root,tip,.105,moss,.37+.5*pick(seed,i,4));
+    leafage.leaf(root,move(root,-.6*dz,-length,.6*dx),.12,needle,.43);
+    if (i%4===0) leafage.leaf(move(tip,-.07,-.06,-.08),move(tip,.09,.03,.07),.092,
+      i%3 ? blossom : brass,.68);
+  }
+}
+
 // Facets are open between the roots. A recessed window sits behind each
 // arch except at the two entrances, where the floor carries through.
-function hexDwelling(mesh: Sculpture, foliage: Sculpture, at: Point3) {
+function hexDwelling(mesh: Sculpture, foliage: Sculpture, at: Point3, tree: Pine) {
   const corner = (i: number, radius: number, y: number) =>
     move(at,radius*Math.cos(i*tau/6),y,.88*radius*Math.sin(i*tau/6));
   for(const upper of [false,true]) {
-    const radius=upper?2.78:3.92, bottom=upper?3.32:.18, tall=upper?2.36:2.84;
-    const eave=radius+.63, top=bottom+tall;
+    const radius=upper?2.96:3.92, bottom=upper?3.32:.18, tall=upper?3.07:2.84;
+    const eave=radius+.88, top=bottom+tall;
     const ring=(r:number,h:number)=>Array.from({length:6},(_,j)=>corner(j,r,h));
-    mesh.floor(ring(eave,top+.30),move(at,0,top+.30,0));
-    mesh.shell(at,[[top,radius,.88*radius],[top+.21,eave,.88*eave]],6,0,bark,18,0);
+    mesh.floor(ring(radius,top+.30),move(at,0,top+.30,0),thatch);
     if(!upper) {
       mesh.floor(ring(radius,bottom),move(at,0,bottom,0));
       mesh.shell(at,[[-.84,radius,.88*radius],[bottom,radius,.88*radius]],6,0,bark,17,0);
@@ -325,7 +419,7 @@ function hexDwelling(mesh: Sculpture, foliage: Sculpture, at: Point3) {
     for(let j=0;j<6;j++){
       const door=j===(upper?0:1);
       const bay=(t:number,y:number,r=radius)=>blend(corner(j,r,bottom+y),corner(j+1,r,bottom+y),t);
-      const opening=door ? .245 : .37;
+      const opening=door ? .24 : .411;
       const curve=(i:number)=>{
         const a=Math.PI*i/10;
         return bay(.5-opening*Math.cos(a),tall*(.53+.43*Math.sin(a)));
@@ -342,34 +436,61 @@ function hexDwelling(mesh: Sculpture, foliage: Sculpture, at: Point3) {
         mesh.strip([bay(.5-opening,0),bay(.5+opening,0)],[left,right],bark,.56);
         const pane = [left,...arch,right].map(p=>blend(p,[at[0],p[1],at[2]],.055));
         mesh.strip([left,...arch,right],pane,bark,.1);
-        const mid=mesh.vertex(bay(.5,tall*.46,radius*.945),amber,.55);
+        const mid=mesh.vertex(bay(.5,tall*.4,radius*.945),j%3===1 ? amber : recess,.33);
         const glass=pane.map((p,i)=>mesh.vertex(p,recess,i<2||i>10 ? .3 : .85));
         for(let i=0;i<glass.length;i++) mesh.face(mid,glass[i],glass[(i+1)%glass.length]);
-        mesh.branch([bay(.5,sill),bay(.5,tall*.5),arch[5]],[.079,.052,.04],sapwood,5,j);
+        mesh.branch([bay(.5,sill),bay(.5,tall*.5),arch[5]],[.079,.052,.04],brass,5,j);
         for(const sign of [-1,1]) {
-          const veins=[[0,.26],[.16,.47],[.245,.52],[.28,.69],[.19,.78],[.10,.71],[0,.56]];
-          mesh.branch(veins.map(([d,h])=>bay(.5+d*sign,tall*h)),[.053,.049,.046,.042,.038,.032,.031],sapwood,4,j);
+          for (const [y,span] of [[.18,.38],[.51,.35]]) {
+            const scroll=[[0,0],[.09,.24],[.26,.42],[.31,.71],[.23,.95],[.10,.90],[.064,.62],[.14,.51],[.175,.62]];
+            mesh.branch(scroll.map(([d,h])=>bay(.5+d*sign,tall*(y+h*span))),
+              [.065,.052,.048,.04,.036,.033,.032,.029,.023],brass,4,j);
+          }
         }
+      } else {
+        // Overhead pendant hangs clear of the entrance.
+        const lantern=move(arch[5],0,-.21,.07);
+        mesh.branch([arch[5],lantern,move(lantern,0,-.15,0)],[.048,.155,.01],amber,6,j);
       }
       mesh.branch([left,...arch,right],[.17,.126,.115,.105,.095,.09,.083,.09,.095,.105,.115,.126,.17],bark,6,j);
       const foot=upper?bottom-.05:-.36;
-      const root=[corner(j,radius+(upper ? .86 : 1.25),foot),corner(j,radius+.36,bottom+.3),
+      const root=[corner(j,radius+(upper ? (j===0?.36:.86) : 1.25),foot),corner(j,radius+.36,bottom+.3),
         corner(j,radius+.08,bottom+tall*.38),corner(j,radius+.04,bottom+tall*.75),corner(j,eave-.20,top)];
       mesh.branch(root,[.23,.39,.33,.27,.31],bark,8,24+j);
-      const edge=(t:number)=>bay(t,tall+.23,eave);
-      const frond=Array.from({length:13},(_,i)=>edge(i/12));
-      mesh.branch(frond,frond.map(()=>.19),thatch,7,45+j);
-      for (let s=0;s<20;s++) {
-        const t=pick(j,s,2), len=.18+.33*pick(j,s,3);
-        foliage.leaf(edge(t),bay(t+.045,tall+.18-len,eave+.28),.14,moss,.46+pick(j,s,1)*.39);
+      for (const sign of [-1,1]) {
+        const limb=[corner(j,radius+.13,bottom+tall*.81), corner(j,radius+.39,bottom+.55),
+          corner(j+sign*.09,radius+.64,bottom+.14),corner(j+sign*.21,radius+(upper?.79:1.52),foot)];
+        mesh.branch(limb,[.17,.22,.18,.052],woven,6,39+j+sign);
       }
+
+      // The roof grows from a faceted wall into broad, scalloped turf.
+      // Keep the east landing level and free of planting under the bridge.
+      const garden=(t:number, f:number)=>{
+        const scallop=Math.sin(t*Math.PI);
+        const wave=.10*Math.sin((t+j)*tau*1.5)+.14*Math.sin((j+t)*tau/1.5);
+        const reach=eave+.48*scallop+wave;
+        return bay(t,tall+.30+f*(wave+.12*scallop),radius+f*(reach-radius));
+      };
+      const points=Array.from({length:13},(_,i)=>i/12);
+      const lip=points.map(t=>garden(t,1));
+      const underside=lip.map(p=>move(p,0,-.27,0));
+      mesh.strip(points.map(t=>bay(t,tall)),underside,bark,.21);
+      mesh.strip(underside,lip,needle,.44);
+      mesh.strip(points.map(t=>garden(t,0)),points.map(t=>garden(t,.62)),moss,.42);
+      mesh.strip(points.map(t=>garden(t,.62)),lip,moss,.68+.18*pick(34,j,4));
+      const leftEnd=!upper && j===0 ? 3 : 0, rightEnd=!upper && j===5 ? 10 : 13;
+      if (!upper && j!==0 && j!==5) hangingGarden(foliage,t=>garden(t,.42),62+j,26);
+      mesh.branch(lip.slice(leftEnd,rightEnd),points.slice(leftEnd,rightEnd).map(t=>.12+.11*pick(5+j,t*12,1)),moss,5,45+j);
+      hangingGarden(foliage,t=>garden((leftEnd+(rightEnd-leftEnd-1)*t)/12,.98),23+j,30);
       if(upper) {
-        const swell=[corner(j,2.63,top+.2),corner(j,1.62,top+.64),corner(j,1.14,top+1.46),corner(j,.85,top+2.82)];
-        mesh.branch(swell,[.32,.46,.33,.12],bark,7,36+j);
+        const swell=[corner(j,2.93,top+.19),corner(j,2.02,top+.49),corner(j+.12,1.61,top+1.37),
+          move(stem(tree,at[1],.47),Math.cos(j*tau/6)*.81,0,Math.sin(j*tau/6)*.81)];
+        mesh.branch(swell,[.34,.59,.48,.19],bark,8,36+j);
+        hangingGarden(foliage,t=>garden(t,.49),36+j,25);
       }
     }
   }
-  mesh.shell(at,[[5.95,2.82,2.56],[6.23,1.98,1.72],[6.97,1.31,1.17],[8.31,.88,.76]],12,0,bark,54);
+  mesh.shell(at,[[6.43,3.24,2.76],[6.88,2.16,1.82],[7.44,1.74,1.52],[8.99,1.13,1.14]],18,0,bark,54);
 }
 
 // The five galleries alternate across their supporting pines. Each half
@@ -388,6 +509,11 @@ function gallery(mesh: Sculpture, at: Point3, gates: number[]) {
     const b=floor[(i+1)%floor.length];
     mesh.branch([mid[i],move(a,0,.53,0)],[.088,.043],bark,5,i);
     if(gates.includes(i))continue;
+    hangingGarden(mesh,t=>blend(a,b,t),48+i,6);
+    if (i===1 || i===10) {
+      const lamp=move(a,0,.55,0);
+      mesh.branch([lamp,move(lamp,0,.18,0),move(lamp,0,.39,0)],[.048,.115,.01],amber,6,i);
+    }
     const lip=[move(a,0,.53,0),move(blend(a,b,.5),0,.46,0),move(b,0,.53,0)];
     mesh.branch(lip,[.054,.046,.054],sapwood,4,i+1);
     mesh.branch([a,move(blend(a,b,.5),0,.45,0),b],[.051,.042,.051],woven,4,i+2);
@@ -402,25 +528,56 @@ function lantern(mesh: Sculpture, at: Point3, width: number, height: number, see
     const a=tau*(j+2)/sides;
     return move(at,r*width*Math.cos(a),h,r*width*.84*Math.sin(a));
   };
-  const crown = [[1.26,1.73,.48],[1.31,1.88,.33],[.92,2.03,.16],[.5,2.26,.06],[.17,height-.42,0],[.02,height,0]];
+  const crown = [[1.36,1.78,.72],[1.43,1.93,.43],[.92,2.13,.19],[.54,height*.43+1.14,.07],[.17,height-.42,0],[.02,height,0]];
   const petals=Array.from({length:sides+1},(_,j)=>{
     const pulse=(.5+.5*Math.cos(tau*j/4))**1.4;
-    return crown.map(([r,h,lift])=>point(j,r*(1+.12*pulse),h+lift*pulse));
+    return crown.map(([r,h,lift])=>{
+      const bend=((h-1.78)/(height-1.78))**2;
+      return move(point(j,r*(1+.14*pulse),h+lift*pulse),.63*bend,0,-.37*bend);
+    });
   });
   for(let j=0;j<sides;j++) {
     mesh.strip(petals[j],petals[j+1],thatch,.27+.32*pick(seed,j,3));
     if(j%4)continue;
     const post=[point(j,1.1,0),point(j,.94,.46),point(j,.92,1.18),point(j,1.02,1.66),petals[j][0]];
     mesh.branch(post,[.18,.13,.088,.14,.079],bark,6,seed+j);
-    mesh.branch(petals[j],[.054,.074,.072,.058,.042,.017],sapwood,5,seed+j);
+    mesh.branch(petals[j],[.076,.084,.072,.058,.042,.017],brass,5,seed+j);
     const arch=[post[1],point(j,1,1.13),point(j+1,1,1.59),point(j+2,1,1.78),
       point(j+3,1,1.59),point(j+4,1,1.13),point(j+4,.94,.46)];
     mesh.branch(arch,[.085,.073,.068,.08,.064,.075,.08],sapwood,5,seed+j);
     if(j===4)continue;
     const reveal = arch.map(p=>blend(p,[at[0],p[1],at[2]],.084));
-    mesh.strip(reveal,reveal.map(([x,,z]): Point3=>[x,at[1],z]),j===0||j===8?amber:recess,.19);
+    const center=mesh.vertex(point(j+2,.925,.81),j===0||j===8||j===16 ? amber : recess,.41);
+    const opening=[point(j,.89,0),...reveal,point(j+4,.89,0)];
+    const rim=opening.map(p=>mesh.vertex(p,recess,.86));
+    for(let i=0;i<rim.length;i++) mesh.face(center,rim[i],rim[(i+1)%rim.length]);
     mesh.branch([point(j+2,.9,0),point(j+2,.93,.94),arch[3]],[.054,.048,.035],woven,4,seed+j);
   }
+}
+
+// Lower floors are open vaulted loggias. The spring of each arch
+// divides into two limbs that pick up the actual floor above.
+function loggia(mesh: Sculpture, base: Point3, upper: Point3, seed: number) {
+  const point=(deck: Point3,j:number,r:number,y:number)=>
+    move(deck,Math.cos(tau*j/6)*r,y,Math.sin(tau*j/6)*r*.86);
+  for(let j=0;j<6;j++) {
+    const hip=point(base,j,1.14,1.46);
+    mesh.branch([point(base,j,1.47,0),point(base,j,1.24,.47),hip,
+      point(base,j,1.24,2.59),point(upper,j,1.49,-.27)],[.35,.25,.17,.12,.26],bark,7,seed+j);
+    for(const sign of [-1,1]){
+      const rib=[hip,point(base,j+sign*.13,1.09,2.16),point(base,j+sign*.31,1.14,2.51),
+        point(base,j+sign*.5,1.21,2.74),point(upper,j+sign*.56,1.49,-.24)];
+      mesh.branch(rib,[.124,.107,.074,.089,.155],woven,6,seed+j);
+    }
+    if (j===1)continue;
+    const a=point(base,j,1.18,.05), b=point(base,j+1,1.18,.05);
+    const bow=Array.from({length:9},(_,i)=>move(blend(a,b,i/8),0,.82+.23*Math.sin(i*tau/8),0));
+    mesh.branch(bow,bow.map(()=>.044),brass,4,j);
+    hangingGarden(mesh,t=>blend(a,b,t),seed+j,8);
+  }
+  const center=move(upper,0,-.44,0);
+  mesh.branch([center,move(center,0,-.73,0),move(center,0,-1.12,0),move(center,0,-1.56,0)],
+    [.12,.07,.37,.018],amber,8,seed);
 }
 
 function branchHouse(mesh: Sculpture, anchors: readonly Pine[], at: Point3, height: Sample, landing?: Point3) {
@@ -433,7 +590,9 @@ function branchHouse(mesh: Sculpture, anchors: readonly Pine[], at: Point3, heig
     gallery(mesh,level,gates[i]);
     fork(mesh,anchors[i%2?0:2],height,move(level,0,-.24,0));
     fork(mesh,anchors[1],height,move(level,.32,-.22,i===3 ? -1.32 : -1.03));
-    lantern(mesh,level,[1.26,1.18,1.09,1.12,1.27][i],[2.84,3.42,2.78,3.14,3.43][i],90+i);
+    if (i===0 || i===1) loggia(mesh,level,levels[i+2],90+i);
+    else if (i===2) crownRoom(mesh,level,1.32,3.54);
+    else lantern(mesh,level,i===3?1.26:1.51,i===3?4.16:5.03,90+i);
     if(!i)continue;
     const direction=i%2?1:-1;
     crossing(mesh,move(levels[i-1],-2.04*direction,0,1.25*direction),
@@ -500,7 +659,7 @@ function eyrie(mesh: Sculpture, tree: Pine, height: Sample) {
   gallery(mesh,east,[7]);
   for (const room of [west,east]) fork(mesh,tree,height,move(room,0,-.24,0));
   crownRoom(mesh,west,1.53,3.72);
-  crownRoom(mesh,east,1.29,3.34);
+  crownRoom(mesh,east,1.29,4.98);
   crossing(mesh,move(west,2.04,0,-1.25),move(east,-2.04,0,-1.25),-.23);
 }
 
@@ -537,6 +696,14 @@ function flowers(mesh: Sculpture, center: Point, height: Sample, dry: Sample, ro
     const x = center[0] + dx+(pick(i,j,0)-.5)*4.9;
     const z = center[1] + dz+(pick(i,j,1)-.5)*3.5;
     if (dry(x,z) < .32 || Math.abs(x-route(z)) < 1.25) continue;
+    for(let k=0;k<6;k++) {
+      const angle=2.4*k, dx=.59*Math.cos(angle), dz=.59*Math.sin(angle);
+      const a=x+dx, b=z+dz;
+      if(dry(a,b)<.16) continue;
+      const floor=height(a,b);
+      mesh.leaf([a,floor+.06,b],[a+dx*.54,floor+.22+.31*pick(i+j,k,7),b+dz*.54],
+        .083,moss,.29+.50*pick(i+k,j,8));
+    }
     const y = height(x,z), h = .25 + .26*pick(i,j,2), a = pick(i,j,3)*tau;
     const tx = x+Math.cos(a)*.10, tz = z+Math.sin(a)*.10;
     mesh.leaf([x,y+.04,z],[tx,y+h,tz],.038,moss,.43);
@@ -550,29 +717,13 @@ function flowers(mesh: Sculpture, center: Point, height: Sample, dry: Sample, ro
   }
 }
 
-function woodlandCrowns(trees: readonly PlantInstance[], center: Point, height: Sample) {
+function woodlandCrowns(trees: readonly PlantInstance[], height: Sample) {
   const crowns = new THREE.Group();
   crowns.name = 'Pine crowns';
-  const core: PlantInstance[] = [], outer: PlantInstance[] = [];
-  for (const tree of trees) {
-    const distance = Math.hypot(tree.x-center[0],(tree.z-center[1])*1.16);
-    (distance < 35 ? core : outer).push(tree);
-  }
-  for (const [plants, close] of [[outer,false],[core,true]] as const) {
-    if (!plants.length) continue;
-    const { object } = buildVegetation(plants,[],height,close,{spread:.62});
-    const [aerial,rooted] = object.children;
-    for (const mesh of (close ? rooted : aerial).children.slice()) if (mesh instanceof THREE.InstancedMesh) {
-      crowns.add(mesh);
-    }
-    if (close) {
-      for (const child of aerial.children) if (child instanceof THREE.Mesh) child.geometry.dispose();
-      for (const child of rooted.children) if (child instanceof THREE.Mesh) {
-        child.geometry.dispose();
-        child.material.dispose();
-      }
-    }
-  }
+  // Even the aerial batches hand off to two levels of branching trees
+  // by screen size. No dormant high-resolution core mesh is needed.
+  const { object } = buildVegetation([...trees],[],height,false,{spread:.62});
+  for (const mesh of object.children[0].children.slice()) crowns.add(mesh);
   return crowns;
 }
 
@@ -587,19 +738,19 @@ export function buildWoodlandSite(center: Point, dry: Sample, height: Sample, st
   const gallery: Point[] = [world(3.16,-7.24),world(10.27,-8.48),world(14.74,-3.87)];
   const dwelling = world(-7.5,-3.45), crown = world(-21.5,-8.5);
   const grove: Pine[] = [
-    {at:world(-15.1,12.2),tall:14.7,lean:[2.71,-.75],radius:.84,reach:3.80},
-    {at:world(17.8,13.5),tall:15.4,lean:[-2.71,-1.22],radius:.87,reach:4.13},
-    {at:dwelling,tall:18.4,lean:[-.56,-.91],radius:1.28,reach:5.27},
-    {at:gallery[0],tall:18.8,lean:[-.68,-1.73],radius:.74,reach:4.25},
-    {at:gallery[1],tall:20.2,lean:[.85,-1.77],radius:.72,reach:4.68},
-    {at:gallery[2],tall:18.7,lean:[1.48,-.38],radius:.68,reach:3.93},
-    {at:crown,tall:21.8,lean:[.63,-1.71],radius:1.09,reach:4.91},
-    {at:world(-15.34,-5.95),tall:15.4,lean:[-1.67,-.89],radius:.66,reach:3.70},
+    {at:world(-15.1,12.2),tall:22.4,lean:[-6.71,-.75],radius:1.26,reach:3.80},
+    {at:world(17.8,13.5),tall:19.4,lean:[1.71,-1.22],radius:1.38,reach:4.13},
+    {at:dwelling,tall:25.4,lean:[-2.25,-1.6],radius:1.91,reach:6.42},
+    {at:gallery[0],tall:21.8,lean:[-.68,-1.73],radius:.99,reach:4.25},
+    {at:gallery[1],tall:25.2,lean:[.85,-1.77],radius:1.36,reach:4.68},
+    {at:gallery[2],tall:21.7,lean:[2.48,-.38],radius:1.04,reach:3.93},
+    {at:crown,tall:26.8,lean:[.63,-1.71],radius:1.09,reach:4.91},
+    {at:world(-15.34,-5.95),tall:19.4,lean:[1.67,-.89],radius:.86,reach:3.70},
     {at:world(1.6,-14.52),tall:17.5,lean:[1.2,-.83],radius:.72,reach:5.0},
   ];
   const pineSites = grove.filter(tree => margin(...tree.at) > tree.reach*1.35+Math.hypot(...tree.lean)+.3);
 
-  const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95, side: THREE.DoubleSide });
+  const material = woodlandMaterial();
   const pines = scatterVegetation({left:0,top:0,right:120,bottom:90}, 1461, {
     spacing: 3.99,
     density(x,z) {
@@ -625,14 +776,14 @@ export function buildWoodlandSite(center: Point, dry: Sample, height: Sample, st
     },
     form(_x,_z,sample) { return sample < .93 ? 1 : sample < .985 ? 2 : 0; },
   });
-  site.add(woodlandCrowns(pines,center,height));
+  site.add(woodlandCrowns(pines,height));
 
   const paint = groundPaint(site,height,margin);
   const pineWood = new Sculpture(), pineNeedles = new Sculpture();
   if (exposed) {
-    paint.wash(world(.7,2.6),17.2,13.13,['#939356','#c8bb79'],.80,65,.111);
-    paint.wash(world(-1.1,5.2),9.6,5.7,['#9a9753','#d9c78e'],.56,67,.113);
-    paint.wash(world(6.4,1.29),7.2,6.65,['#a6a36a','#ccc78b'],.56,74,.115);
+    paint.wash(world(.7,2.6),17.2,13.13,['#22452c','#97b846'],.75,65,.111);
+    paint.wash(world(-1.1,5.2),9.6,5.7,['#49732f','#b4ce59'],.51,67,.113);
+    paint.wash(world(6.4,1.29),7.2,6.65,['#88a345','#cfcd72'],.67,74,.115);
   }
   for (const [i,tree] of pines.entries()) if (i % 2 === 0) {
     paint.wash([tree.x,tree.z],tree.height*.35,tree.height*.29,['#343f31','#58654a'],.32,i+32);
@@ -650,30 +801,28 @@ export function buildWoodlandSite(center: Point, dry: Sample, height: Sample, st
     paint.trail([world(3.35,6.4),world(-.97,4.64),world(-3.9,2.84),world(-6.24,1.9),world(-7.65,-.65)],.85);
     paint.trail([world(2.42,3.3),world(5.6,2.89),world(8.05,1.82),world(8.67,-.47)],.88);
 
-    const architecture = material.clone();
-    architecture.emissive.set('#8d7651');
-    architecture.emissiveIntensity = .12;
     const glade = new THREE.Group();
     glade.name = 'Flower glade and grown dwellings';
     const structures = new Sculpture(), flora = new Sculpture();
     flowers(flora,center,height,margin,route);
     let landing: Point3 | undefined;
-    if (pineSites.some(tree => tree.at === dwelling)) {
+    const houseTree = pineSites.find(tree => tree.at === dwelling);
+    if (houseTree) {
       const grade = height(...dwelling);
-      hexDwelling(structures,flora,[dwelling[0],grade,dwelling[1]]);
+      hexDwelling(structures,flora,[dwelling[0],grade,dwelling[1]],houseTree);
       landing = [dwelling[0]+3.94,grade+3.32,dwelling[1]];
-      paint.wash(dwelling,4.9,4.0,['#3b3b2a','#66654a'],.46,28,.119);
+      paint.wash(dwelling,7.9,6.4,['#16241e','#25322b'],.93,28,.119);
     }
     const branchAt = world(8.31,-3.84);
     const supports = pineSites.filter(tree => gallery.includes(tree.at));
     if (margin(...branchAt) > 5.8 && supports.length === gallery.length) {
       const grade = Math.max(height(...branchAt),...gallery.map(p => height(...p)));
       branchHouse(structures,supports,[branchAt[0],grade,branchAt[1]],height,landing);
-      paint.wash(branchAt,5.4,3.6,['#363b2d','#556048'],.41,33,.119);
+      paint.wash(branchAt,8.7,5.1,['#14221b','#354334'],.62,33,.119);
     }
     const shade = world(4.99,4.38);
     if (margin(...shade) > 2.85) bower(structures,flora,shade,height);
-    structures.attach(glade,architecture,'Grown dwellings and woven bower');
+    structures.attach(glade,material,'Grown dwellings and woven bower');
     flora.attach(glade,material,'Glade flowers and roof sprigs');
     site.add(glade);
     const lodgingTree = pineSites.find(tree => tree.at === crown);
@@ -683,7 +832,7 @@ export function buildWoodlandSite(center: Point, dry: Sample, height: Sample, st
       const rooms = new Sculpture();
       eyrie(rooms,lodgingTree,height);
       paint.trail([world(-6.24,1.9),world(-12,2.1),world(-17.5,-.6),world(-20.1,-4.37),world(-21.5,-4.34)],.83);
-      rooms.attach(lodging,architecture,'Grown spiral stair and suspended rooms');
+      rooms.attach(lodging,material,'Grown spiral stair and suspended rooms');
       site.add(lodging);
     }
   }

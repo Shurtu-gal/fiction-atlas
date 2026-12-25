@@ -130,3 +130,30 @@ test('the glade walk joins the upper house to a five-level climb supported by th
     assert.equal(ray.intersectObjects([buildings,trunks],false).length,0,'blocked path at '+[x,z,y]);
   }
 });
+
+test('the same broad boughs frame the dwelling before and after its release', () => {
+  const wood = buildWoodlandSite(center,everywhere,()=>0,'wood');
+  const glade = buildWoodlandSite(center,everywhere,()=>0,'glade');
+  const loft = buildWoodlandSite(center,everywhere,()=>0,'loft');
+  const crowns = [wood,glade,loft].map(site => {
+    const sprays = site.getObjectByName('High sprays of needles');
+    assert.ok(sprays instanceof Mesh);
+    return sprays.geometry.getAttribute('position').array;
+  });
+  assert.deepEqual(crowns[0],crowns[1]);
+  assert.deepEqual(crowns[1],crowns[2]);
+
+  const trunk = glade.getObjectByName('Mature trunks and roots');
+  assert.ok(trunk instanceof Mesh);
+  // Probe through the westward and eastward limbs, clear of the central
+  // shaft and below the first whorl of the pine crown.
+  for (const [x,y] of [[-11,12],[-4,14]]) {
+    const ray = new Raycaster(new Vector3(center[0]+x,y-1.15,center[1]+.5),
+      new Vector3(0,0,-1),0,8);
+    const limb = Array.from({length:24},(_,i)=>{
+      ray.ray.origin.y = y-1.15+i*.1;
+      return ray.intersectObject(trunk,false).length > 0;
+    });
+    assert.ok(limb.filter(Boolean).length >= 3, 'missing load-bearing limb at '+[x,y]);
+  }
+});
