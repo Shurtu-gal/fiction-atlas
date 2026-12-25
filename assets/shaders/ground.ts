@@ -69,9 +69,8 @@ export const groundFragment = /* glsl */`
     vec3 green = vec3(.24, .30, .12) * max(left, right * .66);
     return (1. - soilCover) * (root * (green + tip * vec3(.18, .24, .10)) - shadow * vec3(.18, .20, .16));
   }
-  // Each face uses the same projection and mip footprint for pigment, ARM
-  // and normal. Accumulate the normal as a screen-space surface gradient,
-  // so turning a cliff through a corner cannot reverse the bump direction.
+  // Keep derivatives for mip selection. Lift a sampled slope into the
+  // projection's own pair of chart axes, independent of camera position.
   void stoneFace(vec2 p, vec2 dx, vec2 dy, float amount,
     inout vec3 color, inout vec2 bump, inout float roughness) {
     if (amount < .003) return;
@@ -79,7 +78,7 @@ export const groundFragment = /* glsl */`
     vec2 slope=textureGrad(rockNormals,p,dx,dy).xy*2.-1.;
     vec3 rock=textureGrad(rockScan,p,dx,dy).rgb;
     color+=amount*(.64+.36*arm.x)*clamp(.43+2.65*rock,.42,1.92);
-    bump+=amount*vec2(dot(dx,slope),dot(dy,slope));
+    bump+=amount*slope;
     roughness+=amount*clamp(arm.y,.48,.99);
   }
 `;
@@ -91,7 +90,7 @@ export const groundColor = /* glsl */`
   float groundCoverage=vGroundMask.x*detailBlend*smoothstep(.015,.11,reliefPoint.y);
   float paintWeight=groundCoverage*groundPatternWeight*(1.-smoothstep(.47,1.2,groundFootprint));
   float groundRoughness=.95;
-  vec2 groundBump=vec2(0.);
+  vec3 groundBump=vec3(0.);
   vec3 rockPoint=vec3(groundUV.x,reliefPoint.y*groundUnitScale,groundUV.y);
   vec3 rockX=dFdx(rockPoint), rockY=dFdy(rockPoint);
   float rockFootprint=max(length(rockX),length(rockY));
@@ -102,7 +101,8 @@ export const groundColor = /* glsl */`
     float wet=field.a;
     mat2 washBasis=mat2(.19,-.09,.07,.29);
     vec3 wash=groundMottle(washBasis*groundUV);
-    vec2 washD=vec2(dot(wash.yz,washBasis*groundX),dot(wash.yz,washBasis*groundY));
+    vec2 washSlope=wash.yz*washBasis;
+    vec2 washD=vec2(dot(washSlope,groundX),dot(washSlope,groundY));
     mat2 strokes=mat2(.74,-.81,.31,2.12);
     vec3 brush=groundMottle(strokes*groundUV+wash.x*1.32);
     float brushWeight=1.-smoothstep(.12,.38,groundFootprint);
@@ -158,8 +158,7 @@ export const groundColor = /* glsl */`
       float tuft=(flecks.y*.42+flecks.z*.71)*nearDetail*organic;
       washColor*=1.+tuft*vec3(.26,.22,.10);
       washColor+=vec3(.102,.079,.018)*grass*max(0.,tuft)*smoothstep(.29,.68,brush.x);
-      vec2 strokeD=vec2(dot(bristle*groundX,flecks.yz),dot(bristle*groundY,flecks.yz));
-      groundBump+=strokeD*(nearDetail*(.033*grass+.016*(cover.z+cover.x+soil)+.004*cover.y));
+      groundBump.xz+=(flecks.yz*bristle)*(nearDetail*(.033*grass+.016*(cover.z+cover.x+soil)+.004*cover.y));
     }
     float marksFootprint=groundFootprint*1.95;
     float marksWeight=1.-smoothstep(.08,.33,marksFootprint);
@@ -182,7 +181,7 @@ export const groundColor = /* glsl */`
       float ripple=crossing*17.+17.*wash.x+5.*tooth;
       float grainStrength=driftStrength*(1.-smoothstep(.04,.13,groundFootprint));
       washColor*=1.+driftStrength*(.24*driftFace+.07*driftLip-.018)+grainStrength*.046*sin(ripple);
-      groundBump+=vec2(dot(groundX,wind),dot(groundY,wind))
+      groundBump.xz+=wind
         *(.21*driftStrength*driftFace+.09*grainStrength*cos(ripple));
     }
     // Cool sastrugi collect against the lee of exposed rock. Avoid a
@@ -193,8 +192,7 @@ export const groundColor = /* glsl */`
       float iceCover=cover.y*(1.-smoothstep(.054,.19,rockFootprint));
       float lip=smoothstep(.54,.91,crust.x);
       washColor*=1.+iceCover*(lip-.28)*vec3(.17,.135,.095);
-      vec2 iceD=vec2(dot(iceBasis*groundX,crust.yz),dot(iceBasis*groundY,crust.yz));
-      groundBump+=iceD*(.023*iceCover);
+      groundBump.xz+=(crust.yz*iceBasis)*(.023*iceCover);
     }
     if(scanWeight*organic>.001) {
       mat2 meadowBasis=mat2(.92,.39,-.39,.92)/7.9;
@@ -214,26 +212,30 @@ export const groundColor = /* glsl */`
       washColor*=1.+scanWeight*organic*mix(scanTone,vec3(fiber),.74);
       vec2 leavesN=textureGrad(groundMeadowNormal,meadowUV,meadowX,meadowY).xy*2.-1.;
       vec2 earthN=textureGrad(groundEarthNormal,earthUV,earthX,earthY).xy*2.-1.;
-      groundBump+=mix(vec2(dot(meadowX,leavesN),dot(meadowY,leavesN))*7.9,
-        vec2(dot(earthX,earthN),dot(earthY,earthN))*5.4,earthWeight)*scanWeight*organic;
+      groundBump.xz+=mix((leavesN*meadowBasis+dot(leavesN,warp)*washSlope)*7.9,
+        (earthN*earthBasis-dot(earthN,warp)*washSlope)*5.4,earthWeight)*scanWeight*organic;
     }
     if(stoneWeight>.001){
-      vec3 axes=abs(cross(rockX,rockY));
+      // The geometric cross product is constant per triangle. Orient the
+      // blend with the interpolated, morph-aware world normal so a crest
+      // never changes texture projection at a tessellation edge.
+      vec3 axes=abs(inverseTransformDirection(vNormal,viewMatrix));
       axes*=axes;
       axes/=max(1e-14,axes.x+axes.y+axes.z);
       vec3 stoneColor=vec3(0.);
-      vec2 stoneBump=vec2(0.);
+      vec3 stoneBump=vec3(0.);
       float rough=0.;
       // A continuous fold through all three projections. Its derivative
       // also enters the normal and the mip footprint on each face.
       vec3 bend=vec3(.79,.61,-.22);
       vec3 p=rockPoint/3.3+bend*wash.x;
       vec3 dx=rockX/3.3+bend*washD.x,dy=rockY/3.3+bend*washD.y;
-      stoneFace(p.zy,dx.zy,dy.zy,axes.x,stoneColor,stoneBump,rough);
-      stoneFace(p.xz,dx.xz,dy.xz,axes.y,stoneColor,stoneBump,rough);
-      stoneFace(p.xy,dx.xy,dy.xy,axes.z,stoneColor,stoneBump,rough);
+      stoneFace(p.zy,dx.zy,dy.zy,axes.x,stoneColor,stoneBump.zy,rough);
+      stoneFace(p.xz,dx.xz,dy.xz,axes.y,stoneColor,stoneBump.xz,rough);
+      stoneFace(p.xy,dx.xy,dy.xy,axes.z,stoneColor,stoneBump.xy,rough);
       washColor*=mix(vec3(1.),stoneColor,stoneWeight);
-      groundBump+=3.3*stoneBump*stoneWeight;
+      groundBump+=stoneBump*stoneWeight;
+      groundBump.xz+=3.3*dot(stoneBump,bend)*washSlope*stoneWeight;
       groundRoughness=mix(groundRoughness,rough,stoneWeight);
     }
     // Fracture the large faces with intersecting, uneven planes. Use the
@@ -243,8 +245,6 @@ export const groundColor = /* glsl */`
     if(cutWeight>.01){
       vec3 planeU=vec3(.76,.21,.52), planeV=vec3(-.21,1.32,.63);
       vec2 foldUV=vec2(dot(rockPoint,planeU),dot(rockPoint,planeV))+.58*wash.x;
-      vec2 foldX=vec2(dot(rockX,planeU),dot(rockX,planeV))+.58*washD.x;
-      vec2 foldY=vec2(dot(rockY,planeU),dot(rockY,planeV))+.58*washD.y;
       vec3 rib=groundMottle(foldUV);
       vec3 split=groundMottle(foldUV*2.9+rib.x*1.67);
       float fault=rib.x-.5+.26*(split.x-.5);
@@ -252,17 +252,35 @@ export const groundColor = /* glsl */`
       float facet=smoothstep(-.04,.04,fault);
       washColor*=1.+cutWeight*(.30*facet-.058-.39*gully+.49*(split.x-.5));
       vec2 bevel=(rib.yz+.46*split.yz)*(2.*facet-1.);
-      groundBump+=vec2(dot(foldX,bevel),dot(foldY,bevel))*(.49*cutWeight);
+      vec3 cut=planeU*bevel.x+planeV*bevel.y;
+      cut.xz+=.58*(bevel.x+bevel.y)*washSlope;
+      groundBump+=cut*(.49*cutWeight);
       // Subdivide the face itself. A top-down projection smears into long
       // vertical pixels when the camera approaches an escarpment.
-      vec2 bedding=vec2(dot(rockPoint,vec3(1.83,-.46,.86)),dot(rockPoint,vec3(.43,3.26,-.66)));
+      vec3 bedU=vec3(1.83,-.46,.86),bedV=vec3(.43,3.26,-.66);
+      vec2 bedding=vec2(dot(rockPoint,bedU),dot(rockPoint,bedV));
       vec3 strata=groundMottle(bedding+vec2(rib.x,split.x)*.94);
       vec3 chips=groundMottle(bedding*2.84+strata.x);
       float ledge=strata.x+.32*(chips.x-.5);
       float cleft=1.-smoothstep(.012,.142+rockFootprint,abs(ledge-.38));
       float ledgeWeight=cutWeight*(1.-smoothstep(.029,.153,rockFootprint));
       washColor*=1.+ledgeWeight*(.35*smoothstep(.37,.50,ledge)-.36*cleft-.12+.47*(chips.x-.5));
-      groundBump+=vec2(dot(foldX,strata.yz),dot(foldY,strata.yz))*.26*ledgeWeight;
+      vec3 grit=strata.y*bedU+strata.z*bedV;
+      float fine=1.-smoothstep(.012,.058,rockFootprint);
+      if(fine>.001) {
+        // Split the bedding into chips on near walls. Both scales stay
+        // fixed to the rock, including where a slope is almost vertical.
+        mat2 turn=mat2(.8,.6,-.6,.8);
+        vec2 q=turn*bedding*5.1+.91*chips.x;
+        vec3 seam=groundMottle(q);
+        float joint=1.-smoothstep(.01,.12+rockFootprint,abs(seam.x-.46));
+        float dust=groundMottle(turn*q*2.37+seam.x).x-.5;
+        float resolved=1.-smoothstep(.006,.025,rockFootprint);
+        washColor*=1.+fine*ledgeWeight*(.38*(seam.x-.5)+.047-.23*joint+.47*dust*resolved);
+        vec2 d=seam.yz*turn;
+        grit+=(d.x*bedU+d.y*bedV)*(.74*fine);
+      }
+      groundBump+=grit*.13*ledgeWeight;
     }
     // Keep reflected sky light in the hollows and fade to the chart at the apron.
     washColor*=1.-vCavity*vec3(.51,.43,.32);
@@ -272,11 +290,11 @@ export const groundColor = /* glsl */`
 `;
 
 export const groundNormal = /* glsl */`
-  vec3 groundViewX=dFdx(-vViewPosition), groundViewY=dFdy(-vViewPosition);
+  // Project onto the smooth tangent plane. Reconstructing it from the
+  // triangle's screen derivatives caused abrupt light changes on cliffs.
   if (dot(groundBump,groundBump)>1e-14) {
-    vec3 axisX=cross(groundViewY,normal),axisY=cross(normal,groundViewX);
-    float det=dot(groundViewX,axisX);
-    vec3 slope=(axisX*groundBump.x+axisY*groundBump.y)*sign(det)/max(abs(det),1e-12);
+    vec3 gradient=mat3(viewMatrix)*groundBump;
+    vec3 slope=gradient-normal*dot(normal,gradient);
     normal=normalize(normal+slope*(.69*paintWeight));
   }
 `;
