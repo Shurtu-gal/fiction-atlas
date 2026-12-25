@@ -32,7 +32,17 @@ test('fast terrain distances equal the clipped full survey across holes, inlets 
     {...base,id:'pond',kind:'lake',geometry:{type:'polygon',rings:[[[8,5],[18,7],[18,17],[9,17]],[[12,10],[15,10],[15,13],[12,13]]]}},
   ];
   const network=compileWater(features),near=shoreBand(network,3);
+  // An empty block of a coastal survey is sea. An empty block of the
+  // same inland-only survey has no water. Visit a distant block first.
+  const inland=compileWater(features.slice(1).concat({...base,id:'oxbow',kind:'lake',
+    geometry:{type:'polygon',rings:[[[129,1],[132,1],[132,4],[129,4]]]}}));
+  const rivers=shoreBand(inland,3);
+  assert.equal(near(320,320),3);
+  assert.equal(rivers(320,320),-3);
+  assert.equal(rivers(128,2),-1);
+  assert.equal(rivers(127,2),-2);
   for(let x=-8;x<54;x+=.41)for(let z=-7;z<62;z+=.75){
     assert.ok(Math.abs(near(x,z)-Math.min(3,Math.max(-3,network.shoreDistance(x,z))))<1e-6);
+    assert.ok(Math.abs(rivers(x,z)-Math.min(3,Math.max(-3,inland.shoreDistance(x,z))))<1e-6);
   }
 });

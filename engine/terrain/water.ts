@@ -145,9 +145,28 @@ export function shoreBand(network:WaterNetwork,radius:number) {
       if(x<bounds.left-reach || x>bounds.right+reach || z<bounds.top-reach || z>bounds.bottom+reach)return -radius;
       return Math.min(radius,Math.max(-radius,sample(x,z)));
     };
-    return {...feature,distance};
+    return {...feature,distance,reach};
   });
-  return shoreSampler(local,radius);
+  if(local.length<5)return shoreSampler(local,radius);
+  // A detailed patch can ask for the bank distance 100,000 times. Reuse
+  // the short list of features that can reach each block, including any
+  // enclosing landmass even where the coast itself is far away.
+  const hasLand=local.some(f=>f.kind==='coast');
+  const blocks=new Map<number,Map<number,ReturnType<typeof shoreSampler>>>();
+  const size=32;
+  return (x:number,z:number)=>{
+    const i=Math.floor(x/size),j=Math.floor(z/size);
+    let row=blocks.get(j);
+    if(!row){row=new Map();blocks.set(j,row);}
+    let sample=row.get(i);
+    if(!sample){
+      const nearby=local.filter(({bounds:b,reach})=>b.right+reach>=i*size && b.left-reach<=(i+1)*size
+        && b.bottom+reach>=j*size && b.top-reach<=(j+1)*size);
+      sample=shoreSampler(nearby,radius,hasLand);
+      row.set(i,sample);
+    }
+    return sample(x,z);
+  };
 }
 
 function channelBand(line:Extract<WaterGeometry,{type:'line'}>,reach:number){
@@ -163,14 +182,14 @@ function channelBand(line:Extract<WaterGeometry,{type:'line'}>,reach:number){
   };
 }
 
-function shoreSampler(features:readonly CompiledWaterFeature[],radius=Infinity) {
+function shoreSampler(features:readonly CompiledWaterFeature[],radius=Infinity,chartedLand=false) {
   const coasts = features.filter(feature => feature.kind === 'coast');
   const overrides = features.filter(feature => feature.kind === 'island');
   const water = features.filter(feature => feature.kind !== 'coast' && feature.kind !== 'island');
   return (x: number, z: number) => {
     let distance = -radius;
-    if (coasts.length) {
-      let dry = -Infinity;
+    if (coasts.length || chartedLand) {
+      let dry = -radius;
       for (const feature of coasts) dry = Math.max(dry, feature.distance(x, z));
       distance = -dry;
     }

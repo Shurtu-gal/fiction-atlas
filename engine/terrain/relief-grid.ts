@@ -1,4 +1,29 @@
 import type { ReliefGrid, TerrainMesh } from '../series/atlas-types.ts';
+import type { PlaneGeometry } from 'three';
+
+// A relief patch has indexed positions and a dedicated normal buffer.
+// Sum oriented triangle areas directly, retaining the plane's diagonals
+// and the same vertex order at the boundary and in both morph states.
+export function reliefNormals(plane:PlaneGeometry){
+  const p=plane.getAttribute('position').array,indices=plane.index!.array;
+  const normal=plane.getAttribute('normal'), n=normal.array;
+  n.fill(0);
+  for(let i=0;i<indices.length;i+=3){
+    const a=indices[i]*3,b=indices[i+1]*3,c=indices[i+2]*3;
+    const u=p[c]-p[b],v=p[c+1]-p[b+1],w=p[c+2]-p[b+2];
+    const r=p[a]-p[b],s=p[a+1]-p[b+1],t=p[a+2]-p[b+2];
+    const x=v*t-w*s,y=w*r-u*t,z=u*s-v*r;
+    n[a]+=x;n[a+1]+=y;n[a+2]+=z;
+    n[b]+=x;n[b+1]+=y;n[b+2]+=z;
+    n[c]+=x;n[c+1]+=y;n[c+2]+=z;
+  }
+  for(let i=0;i<n.length;i+=3){
+    const x=n[i],y=n[i+1],z=n[i+2];
+    const scale=1/(Math.sqrt(x*x+y*y+z*z)||1);
+    n[i]*=scale;n[i+1]*=scale;n[i+2]*=scale;
+  }
+  normal.needsUpdate=true;
+}
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 

@@ -15,7 +15,7 @@ import * as THREE from 'three';
 import type { MapPanel as Panel, Point, ReliefGrid, Terrain } from '../../../engine/series/atlas-types.ts';
 import { dressCity } from '../../../assets/architecture/city-surfaces.ts';
 import { buildCityArt, hasIllustratedFootprint } from './city-art.ts';
-import { apronWeight, sampleElevation } from '../../../engine/terrain/relief-grid.ts';
+import { apronWeight, reliefNormals, sampleElevation } from '../../../engine/terrain/relief-grid.ts';
 import { surfaceControls, joinSurfaceRim } from '../../../engine/terrain/surface-field.ts';
 import { mineral } from '../highlands.ts';
 import { canopyAt, sevenCitiesBlend, blackdogBounds, blackdogCanopyAt, lakeOutline, woodlandBeltAt, woodlandStandAt } from './world-art.ts';
@@ -577,7 +577,7 @@ export function buildOpenTerrain(x: number, z: number, grid: ReliefGrid, texture
     position.setY(n, y);
     geometry.attributes.uv.setXY(n, u, 1 - v);
   }
-  geometry.computeVertexNormals();
+  reliefNormals(geometry);
   applyGroundSlope(geometry,position,masks,pigments,1);
   const controls=surfaceControls(geometry,masks,chartSize,1,malazanHabitat,trailMargin);
   geometry.morphAttributes.position = [new THREE.BufferAttribute(detailed, 3)];
@@ -585,7 +585,7 @@ export function buildOpenTerrain(x: number, z: number, grid: ReliefGrid, texture
   for (let n = 0; n < position.count; n++) {
     position.setY(n, sampleElevation(grid, position.getX(n) / chartWidth, position.getZ(n) / chartDepth));
   }
-  geometry.computeVertexNormals();
+  reliefNormals(geometry);
   geometry.setAttribute('terrainPigment', new THREE.BufferAttribute(pigments, 4));
   const pigment = {value: 0};
   const surface = new THREE.Mesh(geometry, nearMaterial(texture, pigment, 0, .28));

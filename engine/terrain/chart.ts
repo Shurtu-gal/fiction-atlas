@@ -20,7 +20,7 @@ import * as THREE from 'three';
 import { chartWidth,chartDepth,frameFor } from '../camera/frame.ts';
 import { compileWater,shoreBand,type WaterFeature } from './water.ts';
 import { sheetWaterDistance } from './water-sheet.ts';
-import { apronWeight,sampleElevation } from './relief-grid.ts';
+import { apronWeight,reliefNormals,sampleElevation } from './relief-grid.ts';
 import { siteChannelBank,siteChannels,siteRelief } from './site-relief.ts';
 import { dressInstances } from '../../assets/architecture/instance-surfaces.ts';
 import { buildSite } from './built-site.ts';
@@ -276,7 +276,8 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     }
     mesh.morphAttributes.position=[target];
     mesh.setAttribute('terrainPigment',new THREE.BufferAttribute(attributes,4));
-    mesh.computeVertexNormals();
+    // Mountain charts copy the parent normals at every vertex below.
+    if(!mountain)reliefNormals(mesh);
     const details=new THREE.Group(), pigment={value:0};
     const material=new THREE.MeshStandardMaterial({color:mountain ? 'white' : recipe.land,
       map:mountain ? texture : null,roughness:mountain ? .98 : 1});
@@ -285,7 +286,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       // Interior slopes also need target normals when the relief comes up.
       const normals=mesh.getAttribute('normal').clone();
       mesh.setAttribute('position',target);
-      mesh.computeVertexNormals();
+      reliefNormals(mesh);
       // Match the parent triangles' interpolated lighting along all four
       // edges. Recomputing normals on the small triangles exposes the cut.
       const [nx,ny,nz]=surfaceNormals(grid);
