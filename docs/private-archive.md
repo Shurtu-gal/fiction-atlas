@@ -2,6 +2,12 @@
 
 [Handoff](../HANDOFF.md) · [Visual workflow](visual-review.md) · [Source register](../references/references.md)
 
+## Published private snapshot
+
+The private GitHub branches were pushed and verified after the initial local handoff. The research branch now includes a compact gallery under `reviews/index.html`. Open it from a separate checkout. The first and final Castle Black sliders use compressed copies. The reference viewer reads the original artwork from the same branch. All 43 pairs and four artwork comparisons were checked. Preserve the original full-resolution studies in the working archive.
+
+The two temporary gallery ZIPs were removed after checking each member against the local files. The full historical capture directory remains local. Seven disposable verified-build folders were removed. Older reports and manifests describe their original state.
+
 ## Where things live
 
 | Location | Contents and purpose |
@@ -9,7 +15,7 @@
 | `main` and `v4-codecleanup` | Reader, parsed series records, production materials, attribution, tests, documentation and review tools. New galleries can be generated without the archive. |
 | `research-and-review` | Separate private branch with the source research shelf, comparison builds, saved plates and supplied Wall studies. See its `ARCHIVE.md` and `ARCHIVE.sha256`. These files contain spoilers and third-party material. |
 | Original local `.review/` | Historical galleries, scripts, recordings, intermediate failures and artwork pairings. This directory stays outside Git. Keep the entire tree and its relative links. |
-| Original local `research/portable/Fiction-Atlas-Research.zip` | Additional 388,707,634-byte copy. SHA-256 `adb685ec6abe9509eedba1698641f54854cf519a934d5269c8f002ed52402b1b`. All 643 member contents matched the 643 source files. Preserve the ZIP locally. The duplicate exceeds a normal GitHub file size and stays ignored. |
+| Original local `research/portable/Fiction-Atlas-Research.zip` | Additional 388,707,634-byte copy. SHA-256 `adb685ec6abe9509eedba1698641f54854cf519a934d5269c8f002ed52402b1b`. All 643 member contents matched the 643 source files. This duplicate was removed locally after verifying every member and all six GitHub branch tips. Recover the shelf from the research branch. |
 
 Use an access-controlled repository. A branch in the same repository shares its audience. Anyone with repository read access may retrieve private objects. Keep study materials separate from the shipped, individually attributed assets. Inspect creators, licence terms and access before any future distribution. Linked artwork or a downloadable model does not confer redistribution rights.
 
@@ -23,7 +29,7 @@ cd ../atlas-research
 shasum -a 256 --quiet -c ARCHIVE.sha256
 ```
 
-On another machine after the branch is available remotely, use `origin/research-and-review` in the worktree command. This handoff created local branches only. Check `git branch -a` before assuming a remote copy exists. The ordinary application branch is usable by itself. Open `research/index.html` directly to browse the shelf. Read `research/README.md` for coverage, revisions and rights notes. In this separate tree, install dependencies, run `npm run atlas:build`, then `npm run inventory -- recovered-01 --private`. Open `.review/recovered-01/index.html`. The catalogue can link saved images without the historical gallery backup.
+On another machine after the branch is available remotely, use `origin/research-and-review` in the worktree command. The initial handoff created local branches and the subsequent publication verified them on GitHub. Check `git branch -a` before assuming a remote copy exists. The ordinary application branch is usable by itself. Open `research/index.html` directly to browse the shelf. Read `research/README.md` for coverage, revisions and rights notes. In this separate tree, install dependencies, run `npm run atlas:build`, then `npm run inventory -- recovered-01 --private`. Open `.review/recovered-01/index.html`. The catalogue can link saved images without the historical gallery backup.
 
 The archive is a snapshot. For new development keep the applications and archives in separate worktrees. If a future main revision needs local artwork in place, copy only the verified private inputs into an **empty**, ignored destination in a fresh checkout. Do not merge the branch or stage its private paths on main.
 
