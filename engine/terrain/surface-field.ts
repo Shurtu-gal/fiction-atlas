@@ -20,6 +20,7 @@ export interface SurfaceInput {
   weight:number;
   canopy:number;
   moisture:number;
+  bedrock?:number;
   pathClearance:number;
 }
 
@@ -40,8 +41,9 @@ export function sampleSurface(input:SurfaceInput):SurfaceWeights {
     +canopy*.12+wind*.15-exposure*.1-.22*slope) : 1;
   const cliffs=smoothstep(slope,.032,.31);
   const high=smoothstep(elevation+wind*2.4+patch*2.1-exposure*1.1,7.5,11.3);
-  const snow=Math.max(high,kind==='tundra'?weight:0)*(1-.72*cliffs)*(1-.85*track);
-  const stone=(1-snow)*unit(cliffs+.46*smoothstep(elevation,3,7)+.18*shore)*(1-.8*track);
+  const bedrock=input.bedrock??0;
+  const snow=Math.max(high,kind==='tundra'?weight:0)*(1-.72*cliffs)*(1-.85*track)*(1-bedrock);
+  const stone=(1-snow)*Math.max(bedrock,unit(cliffs+.46*smoothstep(elevation,3,7)+.18*shore)*(1-.8*track));
   const open=1-snow-stone;
   const sand=open*(1-track)*Math.max(arid*(1-.63*wetness),shore*.64*(1-.68*canopy));
   const litter=(open-sand)*unit(canopy*1.25)*(1-track);
@@ -52,7 +54,7 @@ export function sampleSurface(input:SurfaceInput):SurfaceWeights {
     plantDensity:dry ? unit((grass+.11*litter)*(.83+.44*wetness+.28*patch)*(1-track)) : 0};
 }
 
-type Habitat = (east:number,south:number) => Pick<SurfaceInput,'kind'|'weight'|'canopy'>;
+type Habitat = (east:number,south:number) => Pick<SurfaceInput,'kind'|'weight'|'canopy'|'bedrock'>;
 
 /**
  * Sample the already registered bed, including carved channels and local roads.
@@ -71,6 +73,7 @@ export function surfaceControls(mesh:THREE.PlaneGeometry, masks:Float32Array, ch
   const cols=Math.ceil((x0+width*scale)/step)-left+2, rows=Math.ceil((z0+height*scale)/step)-top+2;
   const rgba=new Uint8Array(cols*rows*4);
   const dry=new Uint8Array(cols*rows*3);
+  let tint:Uint8Array|undefined;
   let needsRock=false,needsOrganic=false;
   const dx=width*scale/nx,dz=height*scale/nz;
   const surface:SurfaceInput={east:0,south:0,elevation:0,slope:0,exposure:0,bank:0,
@@ -93,6 +96,11 @@ export function surfaceControls(mesh:THREE.PlaneGeometry, masks:Float32Array, ch
       surface.kind=land.kind;
       surface.weight=land.weight;
       surface.canopy=land.canopy;
+      surface.bedrock=land.bedrock;
+      if(land.bedrock){
+        tint??=new Uint8Array(cols*rows);
+        tint[k]=Math.round(255*land.bedrock);
+      }
       surface.moisture=masks[n*4+3];
       surface.pathClearance=path?.(east,south)??Infinity;
       const w=sampleSurface(surface);
@@ -109,11 +117,13 @@ export function surfaceControls(mesh:THREE.PlaneGeometry, masks:Float32Array, ch
       dry[3*k+2]=Math.round(w.plantDensity*255);
     }
   }
+  const exposed=tint && new Uint8Array(positions.count);
   for(let j=0,n=0;j<=nz;j++){
     const v=(z0+j*dz)/step-top, row=Math.floor(v)*cols, b=v%1;
     for(let i=0;i<=nx;i++,n++){
       const u=(x0+i*dx)/step-left,a=u%1, k=3*(row+Math.floor(u));
       const stone=filtered(dry,k,3*cols,a,b);
+      if(exposed && tint)exposed[n]=Math.round(255*filtered(tint,row+Math.floor(u),cols,a,b,1));
       const soil=filtered(dry,k+1,3*cols,a,b);
       masks[4*n+1]=Math.max(stone,masks[4*n+1]*.8);
       masks[4*n+2]=Math.max(soil,masks[4*n+2]*.85);
@@ -124,14 +134,15 @@ export function surfaceControls(mesh:THREE.PlaneGeometry, masks:Float32Array, ch
   texture.magFilter=texture.minFilter=THREE.LinearFilter;
   texture.offset.set((.5-left)/cols,(.5-top)/rows);
   texture.repeat.set(1/(step*cols),1/(step*rows));
-  texture.userData={needsRock,needsOrganic};
+  if(exposed)mesh.setAttribute('bedrockTint',new THREE.Uint8BufferAttribute(exposed,1,true));
+  texture.userData={needsRock,needsOrganic,bedrock:Boolean(exposed)};
   texture.needsUpdate=true;
   return texture;
 }
 
-function filtered(values:Uint8Array,k:number,stride:number,a:number,b:number){
-  return (((1-a)*values[k]+a*values[k+3])*(1-b)
-    +((1-a)*values[k+stride]+a*values[k+stride+3])*b)/255;
+function filtered(values:Uint8Array,k:number,stride:number,a:number,b:number,channels=3){
+  return (((1-a)*values[k]+a*values[k+channels])*(1-b)
+    +((1-a)*values[k+stride]+a*values[k+stride+channels])*b)/255;
 }
 
 /**

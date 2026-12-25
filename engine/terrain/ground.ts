@@ -149,7 +149,8 @@ export function bindGroundMaterial(
 
   const compile = material.onBeforeCompile;
   const key = material.customProgramCacheKey();
-  material.customProgramCacheKey = () => key + '/ground-scans';
+  const bedrock=controls?.userData.bedrock===true;
+  material.customProgramCacheKey = () => key + (bedrock?'/bedrock':'/ground-scans');
   material.onBeforeCompile = (shader, renderer) => {
     compile.call(material, shader, renderer);
     Object.assign(shader.uniforms, uniforms);
@@ -159,6 +160,11 @@ export function bindGroundMaterial(
       .replace('#include <color_fragment>', groundColor + '\n#include <color_fragment>')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, groundRoughness, paintWeight);')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + groundNormal);
+    if(bedrock){
+      shader.vertexShader='attribute float bedrockTint; varying float vBedrock;\n'+
+        shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvBedrock=bedrockTint;');
+      shader.fragmentShader='#define TINTED_ROCK\nvarying float vBedrock;\n'+shader.fragmentShader;
+    }
   };
 
   return {

@@ -15,7 +15,7 @@ import { compileCover, type LandCover } from './cover.ts';
 import { registerShelf,shelfField,shorelineCoverage,withSeaContours } from './coastal-ink.ts';
 import { strokePlate,rampart,nearbyRamparts,type PlateLine } from './plate-lines.ts';
 import { buildSettlement } from './settlement.ts';
-import { bindPaperDetail,paintChartPaper,paperNoise,type District } from './chart-art.ts';
+import { bindPaperDetail,paintChartPaper,paperNoise,type Bedrock,type District } from './chart-art.ts';
 import * as THREE from 'three';
 import { chartWidth,chartDepth,frameFor } from '../camera/frame.ts';
 import { compileWater,shoreBand,type WaterFeature } from './water.ts';
@@ -40,6 +40,7 @@ export interface ChartRecipe {
   cover?: readonly LandCover[];
   forestClimate?:(east:number,south:number)=>number;
   districts?:readonly District[];
+  bedrock?:Bedrock;
   survey?: readonly SurveyBounds[];
   strokes?: PlateLine[];
   northernEdge?: SurveyEdge;
@@ -292,7 +293,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         controls=surfaceControls(mesh,groundMask,new THREE.Vector2(chartWidth,chartDepth),scale,(east,south)=>{
           const {kind,weight}=localCover?.(east,south)??{weight:0};
           const canopy=kind==='forest' ? chartStand(east,south,weight) : 0;
-          return {kind,weight,canopy};
+          return {kind,weight,canopy,bedrock:recipe.bedrock?.(east,south)?.weight};
         },paths);
         mesh.setAttribute('terrainGround',new THREE.BufferAttribute(groundMask,4));
       }
@@ -500,7 +501,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         shelf=shelfField(raster.data,mask.width,mask.height,2);
         shore=shorelineCoverage(raster.data,mask.width,mask.height);
       }
-      const forest=mountain ? paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain,districts:recipe.districts},recipe.relief??(()=>0),cover,water.features.map(f=>f.geometry),shelf,pad) : undefined;
+      const forest=mountain ? paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain,districts:recipe.districts,bedrock:recipe.bedrock},recipe.relief??(()=>0),cover,water.features.map(f=>f.geometry),shelf,pad) : undefined;
       if(strokes)strokePlate(ctx,strokes);
       if(shelf) registerShelf(canvas,shelf,shore,undefined,forest,pad);
       const grid={columns:321,rows:193,heights:Array.from({length:321*193},(_,i)=>heightAt((i%321)*chartWidth/320,Math.floor(i/321)*chartDepth/192))};

@@ -139,6 +139,11 @@ export const groundColor = /* glsl */`
     pigment*=1.+tooth*strokesWeight;
     // Keep local palette differences in the sunlit grass and the roads.
     vec3 washColor=mix(diffuseColor.rgb,pigment,.53+.17*rock+.23*cover.y+.18*soil);
+    #ifdef TINTED_ROCK
+      // Keep the mapped mineral colour under the same cliff projections,
+      // fractures and lighting as the ordinary stone around it.
+      washColor=mix(washColor,diffuseColor.rgb*1.07+vec3(.011,.009,.008),vBedrock);
+    #endif
     washColor*=1.+patchTone*.15+tooth*(.19-.11*cover.y);
     float nearDetail=1.-smoothstep(.031,.143,groundFootprint);
     if(nearDetail>.001) {

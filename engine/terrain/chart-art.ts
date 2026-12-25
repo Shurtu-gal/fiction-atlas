@@ -54,7 +54,11 @@ function regionalColour(districts:readonly District[]){
   };
 }
 
-export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:string; sea:string; mountain:string;districts?:readonly District[]},relief:Elevation,cover?:CoverField,water:readonly WaterGeometry[]=[],shelf?:Uint8Array,pad=0) {
+// Local rock provinces may replace the default pasture, snow and scree
+// pigments. Colours are expressed in the same sRGB bytes as the canvas.
+export type Bedrock=(x:number,z:number)=>{weight:number;colour:[number,number,number]}|undefined;
+
+export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:string; sea:string; mountain:string;districts?:readonly District[];bedrock?:Bedrock},relief:Elevation,cover?:CoverField,water:readonly WaterGeometry[]=[],shelf?:Uint8Array,pad=0) {
   const step = 1, columns = (chartWidth+2*pad)/step+1, rows = (chartDepth+2*pad)/step+1;
   const elevations = new Float32Array(columns*rows);
   const courses=pad ? water.map(g=>g.type==='polygon'?g:
@@ -183,6 +187,7 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       const shoal=(1-depth)**2, foam=1-smoothstep(depth,.01,.128);
       const seaTone=dry<1?.5*paperNoise(u*.015,z*.015)+paperNoise(u*.057,z*.054)*.26:0;
       const climate=thirst+soil*.59;
+      const outcrop=dry>0 ? palette.bedrock?.(u-pad,z-pad) : undefined;
       for (let c=0; c<3; c++) {
         const cliff=rock[c]*.34+[121,111,106][c]*.66;
         const shadedStone=(cliff-land[c])*stone+light*(light>0?51-c*4:49-c*10)+summit*(48+c*11+29*sunlit)
@@ -192,7 +197,11 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
         const river=c===0?-48:c===1?-21:-12;
         const lagoon=shoal*(c===0?2:c===1?43:44)+foam*(c===0?44:35)+seaTone*32-9;
         const paper=(shadedStone+dryEarth+stain*(1-.46*stone)+pasture*greens+bank*river)*dry+lagoon*(1-dry);
-        px[p+c] += paper + grain + (pigments ? dry*at(pigments[c]) : 0);
+        const base=px[p+c]+paper+(pigments ? dry*at(pigments[c]) : 0);
+        if(outcrop){
+          const local=outcrop.colour[c]+light*(43-4*c)+cut*(cut>0?.71:.47)+chip*11;
+          px[p+c]=grain+lerp(base,Math.max(12,local),dry*outcrop.weight);
+        }else px[p+c]=grain+base;
       }
     }
   }
