@@ -1,6 +1,6 @@
 # Adding a world to Fiction Atlas
 
-The reader handles one series at a time. [The roadmap](archive/ROADMAP.md) lists the publication order. Use the [Estuary test world](../tests/fixtures/estuary/) as a small example and [the Malazan pack](../series/malazan/) as the worked example.
+The reader handles one series at a time. See the [current roadmap](../ROADMAP.md) and [runtime walkthrough](architecture.md). Use the [Estuary test world](../tests/fixtures/estuary/) as a small example and [the Malazan pack](../series/malazan/) as the worked example.
 
 ## How a world reaches the renderer
 
@@ -18,7 +18,7 @@ Most terrain only needs ridges, water, cover and palette data. Reserve procedura
 
 ### Regional terrain and zoom
 
-The chart recipe looks up a geology function by series ID. It receives the edition’s fitted ridges and public geography. It returns elevation and can also supply exposed rock colour and a measure of how tightly steep banks enclose a channel. This last value narrows the shelf beside the water. The existing water geometry still defines the bed.
+The chart recipe selects a [series profile](../series/chart-profile.ts) by ID and calls its terrain function. It receives the edition’s fitted ridges and public geography. It returns elevation and can also supply exposed rock colour and a measure of how tightly steep banks enclose a channel. This last value narrows the shelf beside the water. The existing water geometry still defines the bed.
 
 - [Middle-earth](../series/middle-earth/highlands.ts) combines the Mordor profile with Erebor and the Misty Mountains. [Alagaësia](../series/inheritance/highlands.ts) ties the isolated peaks, basin and dunes to public place coordinates.
 - [Ice & Fire](../series/asoiaf/highlands.ts) uses the fitted physical sheet for the Bones, Red Waste, Frostfangs and Valyrian remnants. The renderer needs no later chapter names to show these landforms.
@@ -47,10 +47,4 @@ FICTION_ATLAS_BROWSER_CHANNEL=chrome npm run test:e2e -- shorelines.spec.ts seri
 FICTION_ATLAS_BROWSER_CHANNEL=chrome npx playwright test -c tests/goal2-preview.config.ts
 ```
 
-For a matched comparison, keep a private baseline with its own distribution and camera records. The capture script uses a dedicated browser profile and a loopback server. The review script reads the original and corrected measurements and generates a local comparison page. The evidence folder is excluded from Git.
-
-```sh
-node scripts/compare-readings.mjs .review/goal2/baseline/checkpoints dist/checkpoints
-node scripts/goal2-capture.mjs --build dist --output .review/goal2/final --compare .review/goal2/before/metrics.json
-node scripts/goal2-review.mjs
-```
+For new work, follow the [visual review guide](visual-review.md). It builds a matched gallery from Git revisions without a private baseline. The older `goal2-*` and `compare-readings` scripts reproduce a historical production comparison with its own distribution, measurements and fixed output paths. Keep those in a separate scratch checkout.

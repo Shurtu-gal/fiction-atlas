@@ -2,6 +2,8 @@
 
 Castle Black works as a single landscape composition. Follow the Kingsroad north from Mole’s Town into an open yard between timber halls and stone towers. The ice dominates the skyline. The stair and suspended cage explain how people reach the crest. A cleared patrol strip separates the Wall from the Haunted Forest, whose green canopy carries through from the chart to the boughs. Build and review in that order. Joinery and surface scans cannot repair a misplaced barrier, an isolated hamlet or a weak skyline.
 
+[Reproduce the 23 cameras](visual-review.md) · [Locate the artwork](private-archive.md) · [Runtime trace](architecture.md#worked-trace--castle-black)
+
 ## Source evidence and interpretation
 
 | Input | What it supports | What the atlas authors |
@@ -16,7 +18,7 @@ The studio references guide contrast and composition as well as form. The annota
 
 ## From plate to scene
 
-The public chart stroke and the released approach both originate in [the Ice and Fire review data](../series/asoiaf/review.json). The former describes the barrier. The latter supplies a `SitePlan` with ten pieces and a focus at `[60,39]` with fit `0.82`. [The chart recipe](../series/chart-recipe.ts) registers `castleBlack` by place ID. In [the chart builder](../engine/terrain/chart.ts), the architecture lookup requires `panel.approach.site`. Before Chapter 19 is completed, the printed marker and physical geography remain available. At Chapter 19 the approach can use the grade, model and surroundings. Rewinding removes that release. A reference filename or place ID alone cannot release the model.
+The public chart stroke and the released approach both originate in [the Ice and Fire review data](../series/asoiaf/review.json). The former describes the barrier. The latter supplies a `SitePlan` with ten pieces and a focus at `[60,39]` with fit `0.82`. [The Ice and Fire profile](../series/asoiaf/chart.ts) registers `castleBlack` by place ID. In [the chart builder](../engine/terrain/chart.ts), the architecture lookup requires `panel.approach.site`. Before Chapter 19 is completed, the printed marker and physical geography remain available. At Chapter 19 the approach can use the grade, model and surroundings. Rewinding removes that release. A reference filename or place ID alone cannot release the model.
 
 Site coordinates are east and south in the nominal 120 × 90 patch. Read chart-to-local coordinates as `(position - origin) / scale` and local-to-chart coordinates as `origin + scale × position`. Heights in the site and camera fixtures use their respective local and chart units. The dimensions here are authored rendering dimensions. The raw North plate registration, projected chart and local patch each use a different scale. See [map spaces](map-spaces.md).
 

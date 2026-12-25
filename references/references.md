@@ -1,8 +1,10 @@
 # Fiction Atlas references
 
-Private study images live in `images/` beside these notes. Some show later places and journeys.
+Use the [private branch guide](../docs/private-archive.md) to locate the study images beside these notes. Some show later places and journeys.
 
 ## A Song of Ice and Fire
+
+The supplied Wall studies are private visual references. Their creators and reuse permissions have not been established here. The [aerial composition](images/wall/wall.png), [low view](images/wall/portrait.png), [north plate](images/wall/north.png) and [command tower](images/wall/tower.png) informed the [site guide](../docs/castle-black.md). The [saved comparison](images/wall-castle-black-comparison.jpg) preserves the first illustrated pairing.
 
 Use the [published map](https://www.fantasticmaps.com/2013/03/official-world-map-of-a-song-of-ice-and-fire/) for major landmarks and the speculative terrain for relief, woodland and river valleys.
 
