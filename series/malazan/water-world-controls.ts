@@ -1,5 +1,5 @@
 import type { Crest } from '../../engine/terrain/chart-relief.ts';
-import { roundWaterRing, type WaterPoint } from '../../engine/terrain/water.ts';
+import { roundWaterRing, waterBounds, type WaterPoint } from '../../engine/terrain/water.ts';
 
 import { scatteredIslands, shoreArcs, southPolarCoast } from './physical-shores.ts';
 
@@ -245,8 +245,10 @@ export function shoreline(points: readonly WaterPoint[], random: () => number, n
     // Follow both sides of the Bay of Nap as part of the actual coast.
     if (start[0] === 555 && start[1] === 305) {
       while (edge.length && edge[edge.length - 1] !== start) edge.pop();
-      edge.push([556,300],[553,296],[555,293],[550,287],[548,282],[543,279],[540,273.8],
-        [539.6,274.3],[540,278],[544,282],[544,286],[547,291],[545,297],[548,301]);
+      edge.push([556.4,302.1],[557.2,298.7],[554.7,296.1],[554.9,293.4],[551.5,291.7],
+        [552.7,289.4],[550,287],[548,282],[544.7,281.4],[543,279],[540,273.8],
+        [539.6,274.3],[540,278],[542.4,280.8],[541.9,282.4],[544.4,284.8],[544,286],
+        [547,291],[545.6,292.7],[546.7,295.7],[543.8,296.9],[547.9,298.8],[548,301]);
     }
   }
   // Replace the compact arc after subdivision so the seeded contours
@@ -284,7 +286,25 @@ export function shoreline(points: readonly WaterPoint[], random: () => number, n
       edge.splice(0,end+1,...arc);
     }
   }
-  return roundWaterRing(edge, 3);
+  const coast=roundWaterRing(edge,3);
+  // Small island chains lose their headlands when every turn is rounded
+  // at the same radius. Give the sparse stretches a finer, shared bed of
+  // rock. Sample in chart space so adjacent shores turn together, without
+  // changing the random stream that registers subsequent continents.
+  const {left,right,top,bottom}=waterBounds(points);
+  if(Math.max(right-left,bottom-top)>120)return coast;
+  const rim:ArtPoint[]=[];
+  for(let i=0;i<coast.length;i++){
+    const [x,z]=coast[i], [u,v]=coast[(i+1)%coast.length];
+    const n=Math.ceil(Math.hypot(x-u,z-v)/.43);
+    for(let k=0;k<n;k++){
+      const a=x+(u-x)*k/n,b=z+(v-z)*k/n;
+      const dx=.82*(noise(a*.44,b*.53,53)-.5)+.27*(noise(a*1.2,b*1.14,74)-.5);
+      const dz=.88*(noise(a*.49,b*.4,7)-.5)+.24*(noise(a*1.24,b*1.16,63)-.5);
+      rim.push([a+dx,b+dz]);
+    }
+  }
+  return rim;
 }
 
 // Generalised channels from the regional plates. The same paths cut the

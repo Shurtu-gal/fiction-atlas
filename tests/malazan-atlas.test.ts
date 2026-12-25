@@ -26,6 +26,14 @@ test('the revised Fist and Falari cuts retain their dividing shores and islands'
   checkSurface([[562,392],[585,449],[533,247],[538.8,273.3],[562,266],[543,321]],false);
 });
 
+test('the broken Falari and Napan coasts keep city anchors dry and water passages open',()=>{
+  for(const site of geography.filter(p=>p.kind==='city' && p.at[0]>450 && p.at[0]<590 && p.at[1]>185 && p.at[1]<330))
+    assert.ok(chart.shoreDistance(...site.at)<0,site.name);
+  checkSurface([[549,207],[527,221],[549,292],[552,302],[506,214],[536,228]],true);
+  assert.ok(surveyedCrests(532,195)>surveyedCrests(529,221)+1.8);
+  assert.ok(surveyedCrests(561,235)>surveyedCrests(546,248)+1.2);
+});
+
 test('the Bluerose Sea has an open reach around islands and shoreline settlements', () => {
   checkSurface([[149,358],[151.5,357.7],[156.7,358.9],[162.3,347.9],[166.5,359]],true);
   checkSurface([[159,341],[154.5,348],[152,352],[167,354.5],[170,349],

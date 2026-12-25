@@ -40,6 +40,19 @@ const crests: Crest[] = [
   {points:[[525,256],[530,259],[532,264]],width:1.8,height:3.4},
   {points:[[508,261],[505,265],[499,268]],width:1.9,height:2.7},
   {points:[[555,276],[557,281],[555,288],[558,294]],width:3.2,height:2.7},
+  // Lower divides of the island chain. Keep the ports and the middle
+  // of the Strom Sea below the exposed ridges.
+  {points:[[503,218],[504.5,222],[502.2,226.6]],width:1.65,height:3.25},
+  {points:[[513,194.8],[515.3,191.2]],width:1.48,height:2.45},
+  {points:[[533,189.4],[532,195],[535.4,200.5],[534,206]],width:2.05,height:3.45},
+  {points:[[538.2,207.4],[540,212.2],[544.1,215.7]],width:1.56,height:2.62},
+  {points:[[559,231],[561.4,234.8],[565,238.3]],width:1.62,height:2.93},
+  {points:[[554,252],[559.2,255.9],[560.9,260.6]],width:1.62,height:2.45},
+  {points:[[489.4,302],[493,298],[495.8,293.6]],width:2.16,height:3.25},
+  {points:[[540,325.3],[541.2,322.9],[545.5,320.8]],width:1.47,height:2.12},
+  {points:[[576.4,285.2],[580.9,283.2]],width:1.43,height:2.12},
+  {points:[[569.8,314.1],[573.5,311.5],[577.1,307.2]],width:1.73,height:2.81},
+  {points:[[454,320],[460.6,317.2],[467,318.3],[471.5,321.9]],width:2.6,height:3.45},
 
   // Northwestern Lether and the horseshoe around the Bluerose Sea.
   {points:[[85,333],[89,330],[94,330.8],[100,332.2],[106,332.1]],width:2.7,height:4.75},
@@ -171,6 +184,12 @@ const northern: Crest[] = [
   {points:[[474,124],[478,129],[483,130]],width:2.1,height:3.5},
   {points:[[538,103],[541,107],[548,109]],width:2.35,height:3.7},
   {points:[[548,125],[554,123],[556,120]],width:2.15,height:3.1},
+  // Weathered upland margins and low sandstone spurs on Otataral.
+  {points:[[570.1,64],[575.5,72],[574.8,76.4]],width:2.2,height:2.45},
+  {points:[[588,76.5],[584.2,79],[579.4,84.7]],width:2.4,height:2.84},
+  {points:[[575,89],[579.8,94],[579.4,100.2],[576.6,104]],width:2.45,height:2.95},
+  {points:[[567.8,99.8],[570.3,103.6]],width:1.64,height:2.34},
+  {points:[[506,68.7],[510.2,66]],width:1.6,height:2.17},
 ];
 
 // The wider field gives the narrow crests a skirt of foothills. Leave the
@@ -210,6 +229,8 @@ function beltDistance(x: number,z: number,belts: readonly Belt[]) {
 const fennForest: readonly Belt[] = [[507,263.4,6.8,2.8,.12],[515,264.5,7.6,3.55,-.1],
   [524,262,8.4,3.5,-.24],[531.5,258.8,4.8,2.7,-.19],[541.9,250.65,4.5,2.1,-.12],
   [543.8,251.6,3.4,2.1,.12],[543.3,267.1,2.6,4.7,-.35]];
+const falariWoods: readonly Belt[] = [[506.1,225.3,4.8,2.4,-.22],[530.8,203,3.1,4.8,.5],
+  [540.2,211.5,3.5,2.4,.46],[561,234.6,4.9,1.8,.29],[514,235.5,2.4,2,.4]];
 const forestHorn: readonly Belt[] = [[489,296,6.7,6.0,.24],[495,300.3,8.9,8.15,.28],
   [504,298.4,10.2,8.6,-.23],[514.3,296.6,8.8,6.25,-.18],[521.1,294.6,4.3,3.2,-.2]];
 const himatan: readonly Belt[] = [[446,359,5.6,9.3,.4],[451,369.3,9.25,12.5,.25],
@@ -228,6 +249,7 @@ const southernGenabackisWoods: readonly Belt[] = [[694,253,7.5,3.9,.24],[700,257
 export function surveyedCanopy(x: number,z: number) {
   let shape: readonly Belt[];
   if (x>475 && x<560 && z>241 && z<313) shape = z<278 ? fennForest : forestHorn;
+  else if (x>493 && x<573 && z>189 && z<=241) shape = falariWoods;
   else if (x>438 && x<486 && z>346 && z<436) shape = himatan;
   else if (x>764 && x<804 && z>342 && z<370) shape = assailWoods;
   else if (x>520 && x<638 && z>436 && z<482) shape = stratemWoods;
@@ -278,7 +300,8 @@ const wetBelts: readonly Belt[] = [[99,362,23,13,-.54],[130,372,29,8,.16],[127,4
   [767.1,295.7,12.4,6.4,-.1],[754.1,389.4,10.2,6.75,-.22],[752.5,408,7.5,11.2,.12],
   [774.6,421.3,10.3,13,-.12],[782.8,439.5,13.3,9.2,.13],
   [115.8,320.9,9.1,4.2,-.16],[148.6,348.1,5.1,8.6,.12],[164.5,367.9,8.55,3.3,-.2]];
-const heathBelts: readonly Belt[] = [[739.5,303.9,7.5,7.5,-.22],[745.8,296.9,6.1,6.9,.23],
+const heathBelts: readonly Belt[] = [[546.3,247.6,10.1,9,.27],[515,285,19,5.7,-.08],
+  [535.7,198,9.5,5.6,.24],[739.5,303.9,7.5,7.5,-.22],[745.8,296.9,6.1,6.9,.23],
   [785.6,295.6,11.3,7.3,.05],[747.4,380.9,11.2,8.2,-.18],
   [765.1,403.3,11.4,10.6,.16],[764.4,447.3,10.1,21.5,.27],[786,459.1,15.2,8.1,-.2]];
 const coldColor = [179,194,186];
@@ -290,7 +313,7 @@ export function regionalGround(x: number,z: number,detail: number) {
   const dry = 1-smooth(.4,1.14,beltDistance(x,z,dryBelts)+(detail-.49)*.24);
   const frost = 1-smooth(.43,1.14,beltDistance(x,z,frostBelts)+(detail-.49)*.21);
   const wet = 1-smooth(.28,1.16,beltDistance(x,z,wetBelts)+(detail-.49)*.33);
-  const heath = x>723 && x<812 && z>283 && z<484
+  const heath = (x>723 && x<812 && z>283 && z<484) || (x>480 && x<568 && z>180 && z<308)
     ? 1-smooth(.18,1.15,beltDistance(x,z,heathBelts)+(detail-.49)*.5) : 0;
   return { dry, frost, wet, heath, dryColor, coldColor, wetColor, heathColor };
 }

@@ -262,7 +262,10 @@ function worldHeights(land: Uint8Array, valley: Valley) {
     const crags = noise(x / 5.5, z / 6.5, 31);
     const survey = sevenCitiesBlend(x,z);
     const regional = regionalBlend(x,z);
-    const inland = smooth(0, 6 - 2.8 * regional, shore[i]);
+    // A small island rarely has more than one or two dry samples on
+    // this grid. Preserve some elevation right behind the shore so its
+    // interior can resolve into a ridge when sampled at print density.
+    const inland = smooth(0,6-2.8*regional,shore[i])+.16*(1-smooth(1,3,shore[i]));
     const chain = regional < 1 ? ridgeSignal(x, z, landforms[island - 1].ranges ?? []) : 0;
     let landHeight = .67 + low * 2.85 + 3 * fault * fault * low + .76 * crags + chain * (5.8 + 4.8 * fault);
     if (regional) {
@@ -350,7 +353,7 @@ function paintedRelief(elevations: readonly number[], valley: Valley) {
         const range = surveyedRelief(east,southward,basin);
         const tread = noise(east*.16,southward*.17,125);
         const detail = range + .95 + tread*.85 - basin*.83;
-        coarse += (detail-coarse)*regional*smooth(.08,1.34,coarse)*.72;
+        coarse += (detail-coarse)*regional*smooth(.03,.94,coarse)*.78;
       }
       const survey=sevenCitiesBlend(east,southward);
       if(survey>0){
@@ -417,7 +420,8 @@ function paintedRelief(elevations: readonly number[], valley: Valley) {
         const meadow = scrub+(ground.wetColor[channel]-scrub)*ground.wet*(1-low*.68)*.82;
         const sandstone = meadow+(dry-meadow)*arid*(1-low)*.81;
         const clay = sandstone+(ground.dryColor[channel]-sandstone)*ground.dry*(1-low*.6)*(cool ? .58 : .94);
-        const surface = clay+(ground.coldColor[channel]-clay)*ground.frost*.88;
+        const frost = ground.frost*(.47+.45*smooth(1.4,5.1,e+2.4*(patch-.5)));
+        const surface = clay+(ground.coldColor[channel]-clay)*frost;
         const facet = Math.max(high,rock*.39);
         const wash = (brush-.5)*(channel===0 ? 86 : channel===1 ? 49 : 23) * (1-facet*.65);
         const bank = floodplain * (channel===0 ? -51 : channel===1 ? -19 : -7);
@@ -474,9 +478,9 @@ function engraveShelf(chart: ImageData, field:Uint8Array) {
     const edge = 1 - smooth(.18, .65, d);
     const shelf = 1 - smooth(.65, 5, d);
     const k = i * 4;
-    data[k] = (data[k] + shelf * 9) * (1 - .35 * edge);
-    data[k+1] = (data[k+1] + shelf * 18) * (1 - .35 * edge);
-    data[k+2] = (data[k+2] + shelf * 15) * (1 - .29 * edge);
+    data[k] = (data[k] + shelf * 6) * (1 - .35 * edge);
+    data[k+1] = (data[k+1] + shelf * 12) * (1 - .35 * edge);
+    data[k+2] = (data[k+2] + shelf * 10) * (1 - .29 * edge);
   }
 }
 
