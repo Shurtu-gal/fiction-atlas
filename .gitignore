@@ -14,3 +14,6 @@ __pycache__/
 series/malazan/research/*.html
 public/worlds/
 public/landscapes/
+
+# Local research catalogue and private reference originals
+/research/
