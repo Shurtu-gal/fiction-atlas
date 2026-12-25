@@ -4,6 +4,19 @@
 
 This is a snapshot of the current records, including repeated locations. A feature box stays open until its placement and rendering pass comparison at the applicable scales. The sheet audit below records the evidence and what still needs a retest.
 
+## Goal 2 · Alagaësia terrain refinement
+
+The opening *Eragon* panels set the chart positions. The *Brisingr* reprints and enlarged *Inheritance* panels help distinguish small marks from coastline and peak shading. The *Inheritance* overview checks the sheet join. The locally supplied illustrated and relief maps help interpret the relative size of mountain groups, the Western Sea islands and the transition from woodland and steppe into Hadarac. The contours, channel widths and biome limits are schematic. [Plate and edition register](SOURCES.md)
+
+| Area | Chart treatment and source limits |
+| --- | --- |
+| Western Sea | Refined Vroengard’s divided arms, the smaller southern islands and several cliff and inlet stations on the mainland. Added two small skerries in the northern group. A closed dark mark on the outboard Iron Cliffs promontory appears blue on the colour print and is represented by a small unnamed tarn. Its precise outline and drainage are uncertain. |
+| The Spine | Broadened the crest and added lower flanks behind Narda, on the Fundor headland and along the Iron Cliffs. The Anora remains below both walls of Palancar Valley, the Toark runs through the pass, and the Jiet is open from Leona Lake to tidewater. The Gray Heath swells and coastal uplands around Feinster are approximate. |
+| Weldenvarden and Hadarac | Simplified the overlapping trace along the canopy edge. The forest crosses the plate join and runs around both the Ardwen clearing and the open northeast pocket before reaching the Ília Fëon lobe. The Gaena keeps its successive bends and both lake contacts. The Hadarac sand grades toward the Beor foothills. Surdan steppe extends beyond the printed political line. |
+| The Beors | Broadened the western and eastern shoulders and placed lower foothills where the ranges rise from Surda and Hadarac. The more confined Beartooth floor and the Az Ragni gorge pass between higher slopes. The Beartooth ends where the printed line is obscured. Tarnag’s lake and quay are still part of its chapter-gated approach. Creek heads, peak heights and continuations beyond the plates are unresolved. |
+
+The staged chart was opened in the atlas renderer at 1280 × 800 and 680 × 800, with matching whole-chart and Beor frames. Compiled-data tests sample both sides of the two Beor valleys, the open water between skerries, the tarn shoreline, the mouth of the Toark, both Gaena lake contacts and the continuous woodland at the join.
+
 ## Goal 2 · first base map review
 
 The registration check keeps the Narda approach on dry land and meets the Ramr at the surveyed coast. The road to Teirm runs south of the upper bend and crosses the eastern Toark once at the pass. The sheet supports the corridor and crossing. The bends between them remain approximate.
