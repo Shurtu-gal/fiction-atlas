@@ -1,5 +1,6 @@
 // Local dev reader only. Capture a new immutable run, then validate it against an earlier one.
 // node scripts/scene-study.mjs capture p2-start 4262
+// node scripts/scene-study.mjs capture p2-final 4263 p2-start  (reuse close camera heights)
 // node scripts/scene-study.mjs compare p2-start p2-final
 // node scripts/scene-study.mjs contrasts p2-biomes 4263
 import assert from 'node:assert/strict';
@@ -40,8 +41,10 @@ export function matchFrames(before,after){
   });
 }
 
-async function capture(run,port,study=false){
+async function capture(run,port,study=false,reference){
   const dir=folder(run), frames=[];
+  const heights=new Map(reference ? JSON.parse(readFileSync(folder(reference)+'/frames.json','utf8'))
+    .map(f=>[f.name,f.pose.y]) : []);
   assert(/^\d+$/.test(port));
   mkdirSync(resolve('.review'),{recursive:true});
   mkdirSync(dir);
@@ -109,8 +112,13 @@ async function capture(run,port,study=false){
           await page.waitForFunction(()=>window.decoding===0);
         }
         const name=[world,stage,width].join('-');
-        const data=await page.evaluate(async()=>{
+        // Changes in relief move the camera target vertically. Re-render at
+        // the saved height only for approaches. Never reframe the opening.
+        const targetY=(stage==='close'||stage==='search') ? heights.get(name) : undefined;
+        const data=await page.evaluate(async targetY=>{
           const m=window.readerMap;
+          const naturalY=m.pose.y;
+          if(Number.isFinite(targetY))m.pose={...m.pose,y:targetY};
           const start=performance.now();
           m.queue();
           await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
@@ -119,12 +127,13 @@ async function capture(run,port,study=false){
           return {
             book:document.querySelector('#volume').value,checkpoint:document.querySelector('#checkpoint').value,
             pose:{x,y,z,distance,yaw,pitch:m.renderedPitch,fov:m.camera.fov,zoom:m.camera.zoom},
+            ...(naturalY!==y?{naturalY}:{}),
             layers:window.physical?'landscape':'reader',dpr:m.renderer.getPixelRatio(),
             view:m.mode,open:m.openCenter,panel:m.activePanel?.id,
             ms:performance.now()-start,calls:info.render.calls,triangles:info.render.triangles,
             ...info.memory,heap:performance.memory?.usedJSHeapSize
           };
-        });
+        },targetY);
         assert.deepEqual(errors,[]);
         if(stage==='close')assert(data.open,world+' expected unmarked land, got '+data.panel);
         if(stage==='search')assert.equal(data.panel,'kirtan');
@@ -200,6 +209,7 @@ async function capture(run,port,study=false){
 function compare(before,after){
   const read=run=>JSON.parse(readFileSync(folder(run)+'/frames.json','utf8'));
   const pairs=matchFrames(read(before),read(after));
+  const locked=pairs.filter(([,f])=>f.naturalY!==undefined).length;
   for(const pair of pairs)for(const [index,{name,width,height}] of pair.entries()){
     assert(/^[a-z0-9-]+$/.test(name));
     const bytes=readFileSync(folder(index?after:before)+'/'+name+'.png');
@@ -214,6 +224,7 @@ input{display:block;margin:15px 0;width:100%;accent-color:#e3bb76}
 figure{position:relative;margin:auto}img{display:block;width:100%}#left{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
 i{position:absolute;top:0;bottom:0;left:50%;width:1px;background:white}footer{display:flex;justify-content:space-between}
 </style><header><h1>Fiction Atlas · Landscape study</h1>
+${locked?'<p>'+locked+' approaches use the earlier camera height because ground elevation changed. The reader openings use the default camera.</p>':''}
 <button id="prev" aria-label="Previous">‹</button> <select aria-label="View">${pairs.map(([f])=>'<option value="'+f.name+'">'+f.name+'</option>').join('')}</select> <button id="next" aria-label="Next">›</button>
 <input type="range" value="50" aria-label="Comparison split"><footer><span>${before}</span><span>${after}</span></footer></header>
 <figure><img id="right" alt="Candidate"><img id="left" alt="Baseline"><i></i></figure>
@@ -229,8 +240,8 @@ show();</script></html>`;
 }
 
 if(fileURLToPath(import.meta.url)===resolve(process.argv[1])){
-  const [action,a,b]=process.argv.slice(2);
-  if(action==='capture'||action==='contrasts')await capture(a,b,action==='contrasts');
+  const [action,a,b,reference]=process.argv.slice(2);
+  if(action==='capture'||action==='contrasts')await capture(a,b,action==='contrasts',reference);
   else if(action==='compare')compare(a,b);
   else throw Error('Use capture or contrasts <run> <port> or compare <before> <after>');
 }

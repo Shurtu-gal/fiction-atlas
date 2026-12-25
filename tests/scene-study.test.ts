@@ -13,7 +13,7 @@ test('review rejects a missing frame, a duplicate or a mismatched camera, resolu
   assert.throws(()=>matchFrames([frame,other],[other]));
   assert.throws(()=>matchFrames([frame,frame],[frame,other]));
   assert.throws(()=>matchFrames([frame,other],[frame,frame]));
-  for(const diff of [{pose:{...pose,yaw:0}},{width:1280},{height:680},{dpr:2},{layers:'reader'},
+  for(const diff of [{pose:{...pose,yaw:0}},{pose:{...pose,y:.1},naturalY:0},{width:1280},{height:680},{dpr:2},{layers:'reader'},
     {world:'elsewhere'},{checkpoint:'two'},{book:'other'}]){
     assert.throws(()=>matchFrames([frame],[{...frame,...diff}]));
   }
