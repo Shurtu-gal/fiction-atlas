@@ -1,0 +1,345 @@
+[
+  {
+    "title": "Southern departures",
+    "place": "Southern departures",
+    "kind": "study",
+    "region": "Genabackis",
+    "creator": "Atlas plate comparison",
+    "realm": "Malazan world",
+    "era": "Gardens of the Moon",
+    "source": "Complete Malazan omnibus · Gardens of the Moon · OPS/f0011-01.gif / Complete Malazan omnibus · Memories of Ice · OPS/map1.jpg",
+    "links": [
+      "malazan/plate-1.1",
+      "malazan/plate-3.1",
+      "malazan/1.1-109-morn",
+      "malazan/1.1-110-to-elingarth",
+      "malazan/3.1-108-morn",
+      "malazan/3.1-109-to-elingarth"
+    ],
+    "aliases": [
+      "Morn",
+      "To Elingarth"
+    ],
+    "note": "The Morn and Elingarth labels lead beyond the campaign frame. Regional arrows are bearings rather than surveyed endpoints.",
+    "design": "Do not close the mainland at the campaign crop. Consult the southern Genabackis sheet for the next landform.",
+    "inspection": "Earlier plate review and printed index compared"
+  },
+  {
+    "title": "Darujhistan city key",
+    "place": "Darujhistan city key",
+    "kind": "study",
+    "region": "Darujhistan",
+    "creator": "Atlas plate comparison",
+    "realm": "Malazan world",
+    "era": "Gardens of the Moon",
+    "source": "Complete Malazan omnibus · Gardens of the Moon · OPS/rmap1.jpg / Complete Malazan omnibus · Toll the Hounds · OPS/rmap8.jpg",
+    "links": [
+      "malazan/plate-1.2",
+      "malazan/plate-8.1",
+      "malazan/1.2-36-despots-barbican",
+      "malazan/1.2-37-quips-bar",
+      "malazan/8.1-36-despots-barbican",
+      "malazan/8.1-37-quips-bar"
+    ],
+    "aliases": [
+      "Despot’s Barbican",
+      "Quip’s Bar"
+    ],
+    "note": "Key 3 sits below the waterfront in the central part of the plan. Key 7 lies in the eastern high district. Both sheets share a numbered plan.",
+    "design": "Keep the local key distinct from the numbered chapter system. Rotate by the oblique compass before mapping approaches.",
+    "inspection": "Earlier plate review and printed index compared"
+  },
+  {
+    "title": "The eastern capital and the southeast island chain",
+    "place": "The eastern capital and the southeast island chain",
+    "kind": "study",
+    "region": "Quon Tali and Falar",
+    "creator": "Atlas plate comparison",
+    "realm": "Malazan world",
+    "era": "House of Chains",
+    "source": "Complete Malazan omnibus · House of Chains · OPS/11.jpg / Complete Malazan omnibus · The Bonehunters · OPS/rmap9.jpg",
+    "links": [
+      "malazan/plate-4.1",
+      "malazan/plate-6.1",
+      "malazan/4.1-27-nap-isles",
+      "malazan/4.1-28-unta-bay",
+      "malazan/6.1-33-geni",
+      "malazan/6.1-36-nap",
+      "malazan/6.1-37-napan-isles"
+    ],
+    "aliases": [
+      "Nap Isles",
+      "Unta Bay",
+      "Geni",
+      "Nap",
+      "Napan Isles"
+    ],
+    "note": "The Napan Isles are scattered east and south of the Nap Sea. The capital and Unta Bay are much farther northeast. The two island-group labels are variants.",
+    "design": "Keep the off-shore islands discrete. Individual port sizes and the extent of the differently named capital bay remain unresolved.",
+    "inspection": "Earlier plate review and printed index compared"
+  },
+  {
+    "title": "Malyn basin and northern cuts",
+    "place": "Malyn basin and northern cuts",
+    "kind": "study",
+    "region": "Northwestern Genabackis",
+    "creator": "Atlas plate comparison",
+    "realm": "Malazan world",
+    "era": "House of Chains",
+    "source": "Complete Malazan omnibus · House of Chains · OPS/rmap5.jpg",
+    "links": [
+      "malazan/plate-4.2",
+      "malazan/4.2-42-blacktooth-bay",
+      "malazan/4.2-43-brightback",
+      "malazan/4.2-52-n-stick-in-hole",
+      "malazan/4.2-57-redhouse",
+      "malazan/4.2-58-s-stick-in-hole",
+      "malazan/4.2-65-treller-cut",
+      "malazan/4.2-66-tundra",
+      "malazan/4.2-67-upper-malyn"
+    ],
+    "aliases": [
+      "Blacktooth Bay",
+      "Brightback",
+      "N. Stick-in-Hole",
+      "Redhouse",
+      "S. Stick-in-Hole",
+      "Treller Cut",
+      "Tundra",
+      "Upper Malyn"
+    ],
+    "note": "Two separate Stick-in-Hole names fall in the indentation west of Nape Bay. Upper Malyn and Redhouse lie on the northern side of the basin. The tundra extends above the northern range.",
+    "design": "Keep a land barrier between the inner water and western ocean. Recheck faint northwest lettering before assigning individual coves.",
+    "inspection": "Local plate and lettering inventory reviewed"
+  },
+  {
+    "title": "Upland bays and the Mott woods",
+    "place": "Upland bays and the Mott woods",
+    "kind": "study",
+    "region": "Northwestern Genabackis",
+    "creator": "Atlas plate comparison",
+    "realm": "Malazan world",
+    "era": "House of Chains",
+    "source": "Complete Malazan omnibus · House of Chains · OPS/rmap5.jpg",
+    "links": [
+      "malazan/plate-4.2",
+      "malazan/4.2-48-middle",
+      "malazan/4.2-50-mott-east-wood",
+      "malazan/4.2-51-mott-south-wood",
+      "malazan/4.2-54-notch",
+      "malazan/4.2-55-oraz-wood",
+      "malazan/4.2-56-prospect-bay",
+      "malazan/4.2-59-sidewind",
+      "malazan/4.2-60-slow-wood-swamp",
+      "malazan/4.2-61-sorol-forest"
+    ],
+    "aliases": [
+      "Middle",
+      "Mott East Wood",
+      "Mott South Wood",
+      "Notch",
+      "Oraz Wood",
+      "Prospect Bay",
+      "Sidewind",
+      "Slow Wood Swamp",
+      "Sorol Forest"
+    ],
+    "note": "Sidewind and the point at Prospect Bay form successive coastal controls below Genabaris. Mott and Oraz flank a short coastal indentation. Several discrete woods interrupt the hills and separate the lake basin from the open plain.",
+    "design": "Avoid merging every woodland into Blackdog. The lower Fool’s River passes the swamp, distinct from the river by Blued.",
+    "inspection": "Local plate and lettering inventory reviewed"
+  },
+  {
+    "title": "Swamps, paired lakes and the eastern outlet",
+    "place": "Swamps, paired lakes and the eastern outlet",
+    "kind": "study",
+    "region": "Northwestern Genabackis",
+    "creator": "Atlas plate comparison",
+    "realm": "Malazan world",
+    "era": "House of Chains",
+    "source": "Complete Malazan omnibus · House of Chains · OPS/rmap5.jpg",
+    "links": [
+      "malazan/plate-4.2",
+      "malazan/4.2-44-buck-swamp",
+      "malazan/4.2-45-burnout-wood",
+      "malazan/4.2-46-duck",
+      "malazan/4.2-47-easterns-wood",
+      "malazan/4.2-49-morass",
+      "malazan/4.2-53-north-horsehead-lake",
+      "malazan/4.2-62-south-horsehead-lake",
+      "malazan/4.2-63-step-mouth-bay",
+      "malazan/4.2-64-tarken-river"
+    ],
+    "aliases": [
+      "Buck Swamp",
+      "Burnout Wood",
+      "Duck",
+      "Eastern’s Wood",
+      "Morass",
+      "North Horsehead Lake",
+      "South Horsehead Lake",
+      "Step Mouth Bay",
+      "Tarken River"
+    ],
+    "note": "Two small lakes appear one above the other beside Bettrys. Buck Swamp sits near the Malyn shore, with other woods and marshes toward Marktown. Step Mouth Bay faces the large inland sea. The Tarken approaches from the east.",
+    "design": "Preserve the separation between the paired waters and the lower basin. Duck and similarly short labels have uncertain type. Keep each label at local precision.",
+    "inspection": "Local plate and lettering inventory reviewed"
+  },
+  {
+    "title": "Pan’arak · relief in an older basin",
+    "place": "Pan’arak · relief in an older basin",
+    "kind": "study",
+    "region": "Pan’arak Oasis · Raraku region",
+    "creator": "Atlas plate comparison",
+    "realm": "Malazan world",
+    "era": "House of Chains",
+    "source": "Complete Malazan omnibus · House of Chains · OPS/14.jpg",
+    "links": [
+      "malazan/plate-4.3",
+      "malazan/4.3-1-ancient-beach-ridge",
+      "malazan/4.3-2-dunes",
+      "malazan/4.3-3-groves",
+      "malazan/4.3-4-old-west-coast-road",
+      "malazan/4.3-5-panarak-oasis",
+      "malazan/4.3-6-steppes",
+      "malazan/4.3-7-stone-forest",
+      "malazan/4.3-8-the-basin",
+      "malazan/4.3-9-the-coral-islands"
+    ],
+    "aliases": [
+      "Ancient Beach Ridge",
+      "Dunes",
+      "Groves",
+      "Old (West) Coast Road",
+      "Pan’arak Oasis",
+      "Steppes",
+      "Stone Forest",
+      "The Basin",
+      "The Coral Islands"
+    ],
+    "note": "North points left on the page. A road skirts below an ancient beach ridge from the west. The groves and stone forest sit above the basin, and coral rises along the southern edge.",
+    "design": "Read the coral forms as land relief in this view. Compare the small league scale before associating it with an approximate Raraku location.",
+    "inspection": "Local plate and lettering inventory reviewed"
+  },
+  {
+    "title": "Quon Tali · lakes and lowlands",
+    "place": "Quon Tali · lakes and lowlands",
+    "kind": "study",
+    "region": "Quon Tali",
+    "creator": "Atlas plate comparison",
+    "realm": "Malazan world",
+    "era": "The Bonehunters",
+    "source": "Complete Malazan omnibus · The Bonehunters · OPS/rmap9.jpg",
+    "links": [
+      "malazan/plate-6.1",
+      "malazan/6.1-29-bastial",
+      "malazan/6.1-31-cullis",
+      "malazan/6.1-34-haran",
+      "malazan/6.1-35-ice-fields",
+      "malazan/6.1-38-new-seti",
+      "malazan/6.1-40-seti",
+      "malazan/6.1-43-the-horn"
+    ],
+    "aliases": [
+      "Bastial",
+      "Cullis",
+      "Haran",
+      "Ice Fields",
+      "New Seti",
+      "Seti",
+      "The Horn"
+    ],
+    "note": "Lake Seti is west of Ero Lake. New Seti and Seti have separate marks. Cullis and Bastial are farther west. The high ice is at the northern margin and the Horn lies below Forest Horn far to the south.",
+    "design": "Use the two lakes and the continental extremities to check orientation. Avoid merging the three Seti names.",
+    "inspection": "Local plate and lettering inventory reviewed"
+  },
+  {
+    "title": "Quon Tali · divided drainages",
+    "place": "Quon Tali · divided drainages",
+    "kind": "study",
+    "region": "Quon Tali",
+    "creator": "Atlas plate comparison",
+    "realm": "Malazan world",
+    "era": "The Bonehunters",
+    "source": "Complete Malazan omnibus · The Bonehunters · OPS/rmap9.jpg",
+    "links": [
+      "malazan/plate-6.1",
+      "malazan/6.1-28-aska",
+      "malazan/6.1-30-bloor",
+      "malazan/6.1-32-feny",
+      "malazan/6.1-39-roth",
+      "malazan/6.1-41-telo",
+      "malazan/6.1-42-thade",
+      "malazan/6.1-44-wal-pond"
+    ],
+    "aliases": [
+      "Aska",
+      "Bloor",
+      "Feny",
+      "Roth",
+      "Telo",
+      "Thade",
+      "Wal Pond"
+    ],
+    "note": "The Idryn corridor meets an indented coast opposite Kartool. Smaller marks lie in different drainage systems on either side of the eastward high ground. Wal Pond is near the island chain.",
+    "design": "Keep the broad water and hill controls. Several town labels touch contour ink. No additional roads, harbours or walls can be recovered from those dots.",
+    "inspection": "Local plate and lettering inventory reviewed"
+  },
+  {
+    "title": "Malaz · islands at the harbour",
+    "place": "Malaz · islands at the harbour",
+    "kind": "study",
+    "region": "Malaz City",
+    "creator": "Atlas plate comparison",
+    "realm": "Malazan world",
+    "era": "The Bonehunters",
+    "source": "Complete Malazan omnibus · The Bonehunters · OPS/rmap11.jpg",
+    "links": [
+      "malazan/plate-6.3",
+      "malazan/6.3-19-mud-island",
+      "malazan/6.3-20-old-lookout-island",
+      "malazan/6.3-21-old-point-keep",
+      "malazan/6.3-24-south-harbour",
+      "malazan/6.3-26-worm-island"
+    ],
+    "aliases": [
+      "Mud Island",
+      "Old Lookout Island",
+      "Old Point Keep",
+      "South Harbour",
+      "Worm Island"
+    ],
+    "note": "The bay opens to the east. Small islands are drawn offshore, including one near the northern tip and another toward the southern approach. South Harbour and Old Point Keep lie below the city.",
+    "design": "Use the indentation and islets together. The linework in the harbour does not resolve a reef or the depth of a dredged channel.",
+    "inspection": "Local plate and lettering inventory reviewed"
+  },
+  {
+    "title": "Malaz · the two margins of the urban area",
+    "place": "Malaz · the two margins of the urban area",
+    "kind": "study",
+    "region": "Malaz City",
+    "creator": "Atlas plate comparison",
+    "realm": "Malazan world",
+    "era": "The Bonehunters",
+    "source": "Complete Malazan omnibus · The Bonehunters · OPS/rmap11.jpg",
+    "links": [
+      "malazan/plate-6.3",
+      "malazan/6.3-16-autumn",
+      "malazan/6.3-17-farms-and-pastures",
+      "malazan/6.3-18-fist-road",
+      "malazan/6.3-22-redcave-river",
+      "malazan/6.3-23-ridge",
+      "malazan/6.3-25-tiller"
+    ],
+    "aliases": [
+      "Autumn",
+      "Farms and Pastures",
+      "Fist Road",
+      "Redcave River",
+      "Ridge",
+      "Tiller"
+    ],
+    "note": "Fist Road curves above the cultivated northern edge, behind Mock’s Cliff. The southern margin follows a low ridge above the Redcave River. Tiller and Autumn are on the outer southeast side.",
+    "design": "Leave the latter two as names. Keep the Redcave separate from the main Malaz and its lesser branch through the core.",
+    "inspection": "Local plate and lettering inventory reviewed"
+  }
+]

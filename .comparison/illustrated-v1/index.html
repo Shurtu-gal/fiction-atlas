@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101d26">
+    <title>Gardens of the Moon · Fiction Atlas</title>
+    <script type="module" crossorigin src="/assets/index-BVCa0e6u.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Dx_9XO1H.css">
+  </head>
+  <body>
+    <main class="atlas-shell" id="atlas">
+      <div id="map" class="atlas-map" tabindex="0" aria-label="Interactive world map. Use the arrow keys to pan and plus or minus to zoom.">
+        <div id="labels" class="map-labels"></div>
+      </div>
+      <header class="atlas-header">
+        <div class="book-heading">
+          <span class="atlas-mark" aria-hidden="true"></span>
+          <div>
+            <p class="book-series" id="series"></p>
+            <h1 id="title"></h1>
+          </div>
+        </div>
+        <div class="reading-control">
+          <label for="checkpoint">Reading checkpoint</label>
+          <div class="checkpoint-wrap">
+            <select id="checkpoint"></select>
+          </div>
+        </div>
+      </header>
+
+      <div class="lookup" id="lookup">
+        <div class="search-bar">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input type="search" id="search" aria-label="Search the atlas" aria-controls="search-results"
+            autocomplete="off" spellcheck="false" placeholder="Find a place, character, or army" disabled>
+        </div>
+        <div id="search-results" class="search-results" hidden>
+          <div class="result-heading">
+            <span id="result-count" aria-live="polite">Atlas index</span>
+            <button type="button" id="close-search" class="icon-close" aria-label="Close the atlas index">×</button>
+          </div>
+          <p id="empty-search" class="empty-search" aria-live="polite" hidden></p>
+          <ul id="entries" class="entries"></ul>
+        </div>
+      </div>
+
+      <div id="load-error" class="load-error" role="alert" hidden>
+        <span>Couldn’t load this checkpoint.</span>
+        <button type="button" id="retry">Retry</button>
+      </div>
+      <section id="details" class="source-card" aria-label="Source card" tabindex="-1" hidden></section>
+
+      <footer class="map-caption" aria-live="polite">
+        <p class="map-eyebrow" id="map-view">World atlas</p>
+        <h2 id="map-title">World overview</h2>
+        <p id="map-note"></p>
+      </footer>
+
+      <div class="map-controls" role="group" aria-label="Map controls">
+        <div class="zoom-controls">
+          <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+        </div>
+        <button id="overview" class="overview-control" type="button" aria-label="Return to overview">
+          <span class="overview-symbol" aria-hidden="true"></span>
+          <span>Overview</span>
+        </button>
+      </div>
+    </main>
+  </body>
+</html>

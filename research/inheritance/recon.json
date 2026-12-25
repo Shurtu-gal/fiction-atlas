@@ -1,0 +1,836 @@
+[
+  {
+    "kind": "model",
+    "title": "Daret · riverbank houses and kitchen plots",
+    "place": "Daret",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "Hotline_101 and MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/cinematic-the-medieval-town-of-daret/",
+    "preview": "https://www.youtube.com/watch?v=qjtqvk6py5g",
+    "download": "https://i.ytimg.com/vi/qjtqvk6py5g/maxresdefault.jpg",
+    "image": "inheritance/recon/daret.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "The close aerial view places modest gabled houses beside a broad waterway. Trees and cultivated strips continue along the far bank, and planted ground threads among the roofs on the near side.",
+    "design": "Test a small cluster close to the river with gardens behind houses. Use the settlement study for the Ninor placement and leave the market footprint, bank geometry and approach unspecified by the still.",
+    "links": [
+      "inheritance/places-daret",
+      "inheritance/settlements-10",
+      "inheritance/geography-15",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Aroughs · merchant frontage",
+    "place": "Aroughs",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "Izet and MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/the-southern-city-of-aroughs-world-of-eragon/",
+    "preview": "https://www.youtube.com/watch?v=dg7UrdD59uo",
+    "download": "https://i.ytimg.com/vi/dg7UrdD59uo/maxresdefault.jpg",
+    "image": "inheritance/recon/aroughs.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "The narrow preview shows a tall red frontage, a heavy timber overhang, a lower stone course and climbing greenery. The builder’s page describes three canals approaching from the north and mills further upstream.",
+    "design": "Use the image as a building-section study. Compare the three canals and two walled levels separately before fixing grades, bridge crossings and district layout.",
+    "links": [
+      "inheritance/places-aroughs",
+      "inheritance/settlements-22",
+      "inheritance/geography-9",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Teirm · pale defenses and elevated keep",
+    "place": "Teirm",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "Sjmarf and MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/timelapse-video-the-port-city-of-teirm/",
+    "preview": "https://www.youtube.com/watch?v=Ac5VLemGmkc",
+    "download": "https://i.ytimg.com/vi/Ac5VLemGmkc/maxresdefault.jpg",
+    "image": "inheritance/recon/teirm-timelapse.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "A tall pale-stone complex steps above the narrower foreground buildings. Tall square towers, repeated openings and a crenellated face distinguish the fortified mass from the lower roofs.",
+    "design": "Set up a low dockside silhouette and a clearly elevated defended town. The view looks up at the city and gives no reliable harbor plan. Use the separate atlas road study to place the two approaches.",
+    "links": [
+      "inheritance/places-teirm",
+      "inheritance/settlements-7",
+      "inheritance/crossings-1",
+      "inheritance/geography-8",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Ceunon · street frontage in the later build",
+    "place": "Ceunon",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "Izet and MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/ceunon-world-of-eragon/",
+    "preview": "https://www.youtube.com/watch?v=HpU4TM5wIrM",
+    "download": "https://i.ytimg.com/vi/HpU4TM5wIrM/maxresdefault.jpg",
+    "image": "inheritance/recon/ceunon.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "Timber houses with deep eaves edge a mid-width lane. Recessed doorways, scattered green verges and shallow changes in grade soften the street edge.",
+    "design": "Use the companion map for port, gates and main routes. This frame is useful for street proportions and eaves, with no view of the bay or outer defenses.",
+    "links": [
+      "inheritance/places-ceunon",
+      "inheritance/settlements-3",
+      "inheritance/companion-0",
+      "inheritance/studies-19",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Ceunon · waterfront of the older build",
+    "place": "Ceunon",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "Bacon_Nation and MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/cinematic-ceunon-city/",
+    "preview": "https://www.youtube.com/watch?v=rAC-Kkcltyk",
+    "download": "https://i.ytimg.com/vi/rAC-Kkcltyk/maxresdefault.jpg",
+    "image": "inheritance/recon/ceunon-old.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "An elevated oblique view shows tiled roofs between open water and a tall landward wall with repeated towers. The screen captures an earlier layout than the project’s 2023 city.",
+    "design": "Use this view to compare how a compact port meets defended land approaches. Check all paths, shipbuilding spaces and shoreline joins against the published city map.",
+    "links": [
+      "inheritance/places-ceunon",
+      "inheritance/settlements-3",
+      "inheritance/companion-0",
+      "inheritance/studies-20",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Dauth · tall civic frontage",
+    "place": "Dauth",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "Striga808 and MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/the-city-of-dauth-world-of-eragon/",
+    "preview": "https://www.youtube.com/watch?v=HjRKJd2RuT4",
+    "download": "https://i.ytimg.com/vi/HjRKJd2RuT4/maxresdefault.jpg",
+    "image": "inheritance/recon/dauth.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "The video still shows a pale street-facing row alternating broad ground openings and repeated little windows, with a slender tower and high roof behind. The project links Dauth to travelers on the Jiet route and to resident craftspeople.",
+    "design": "Try a low working neighborhood viewed against taller civic roofs. Reserve a separate pass for the water approach and workshops, which are outside the thumbnail.",
+    "links": [
+      "inheritance/places-dauth",
+      "inheritance/settlements-21",
+      "inheritance/geography-13",
+      "inheritance/geography-11",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Aberon · castle mass above the town",
+    "place": "Aberon",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "TorchwoodRC, Bakes32 and MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/aberon-city/",
+    "preview": "https://www.youtube.com/watch?v=h2cRwqq6s1Q",
+    "download": "https://i.ytimg.com/vi/h2cRwqq6s1Q/maxresdefault.jpg",
+    "image": "inheritance/recon/aberon.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "The short presents a pale, turreted stronghold beyond foreground fields. Rising stone and tightly grouped defenses give a stronger silhouette than the low enclosed street visible in the older cinematic.",
+    "design": "Establish the Borromeo bluff and the open foreground approach before placing neighborhoods. Treat tower count and field pattern as decisions made for the fan build.",
+    "links": [
+      "inheritance/places-aberon",
+      "inheritance/places-surda",
+      "inheritance/settlements-23",
+      "inheritance/geography-10",
+      "inheritance/geography-11",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Dras-Leona · cathedral over low roofs",
+    "place": "Dras-Leona",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/the-city-of-dras-leona-world-of-eragon/",
+    "preview": "https://www.youtube.com/watch?v=ZPnJA9CS7yQ",
+    "download": "https://i.ytimg.com/vi/ZPnJA9CS7yQ/maxresdefault.jpg",
+    "image": "inheritance/recon/dras-leona.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "The camera looks upward over orange-brown buildings to several dark spires. The chosen angle makes the cathedral dominate the neighborhood from well below the nave roof.",
+    "design": "Keep ordinary blocks low enough that the cathedral can carry the skyline. The frame gives limited evidence on street width and none on the layout toward the lake or Helgrind.",
+    "links": [
+      "inheritance/places-dras-leona",
+      "inheritance/settlements-14",
+      "inheritance/gallery-5",
+      "inheritance/landmarks-8",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Gil’ead · market roofs within the ring",
+    "place": "Gil’ead",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "Izet and MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/cinematic-the-city-of-gil-ead/",
+    "preview": "https://www.youtube.com/watch?v=UGXzQFz_RxE",
+    "download": "https://i.ytimg.com/vi/UGXzQFz_RxE/maxresdefault.jpg",
+    "image": "inheritance/recon/gilead.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "An oblique view crosses closely grouped red roofs, an open paved space and a distant curtain wall with regularly spaced towers. The gallery separately labels views from Isenstar and of the fortress.",
+    "design": "Use the density gradient and wall silhouette as design prompts. Compare the official companion illustration for city form before assigning the lake edge or barracks to specific blocks.",
+    "links": [
+      "inheritance/places-gil-ead",
+      "inheritance/settlements-11",
+      "inheritance/companion-1",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Belatona · a waterfront district in progress",
+    "place": "Belatona",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "MCAlagaesia Team",
+    "url": "https://www.youtube.com/watch?v=JxrkTgpC54Q",
+    "preview": "https://www.youtube.com/watch?v=JxrkTgpC54Q",
+    "download": "https://i.ytimg.com/vi/JxrkTgpC54Q/maxresdefault.jpg",
+    "image": "inheritance/recon/belatona.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "The work-in-progress view shows small pitched roofs fanning toward water, a taller inland cluster and colored guide lines on unbuilt ground.",
+    "design": "Block the water edge and the taller inland structure before street detailing. Treat the colored lines, isolated arc and empty lots as construction evidence only.",
+    "links": [
+      "inheritance/places-belatona",
+      "inheritance/settlements-15",
+      "inheritance/landmarks-9",
+      "inheritance/terrain-notes-7",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Lithgow · inhabited plain and a tall roof marker",
+    "place": "Lithgow",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "Fredo747, Bakes32 and MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/cinematic-lithgow-human-city/",
+    "preview": "https://www.youtube.com/watch?v=9mUWc-s7H1A",
+    "download": "https://i.ytimg.com/vi/9mUWc-s7H1A/maxresdefault.jpg",
+    "image": "inheritance/recon/lithgow.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "The silhouetted city has low, layered rooflines and one taller, pointed roof at the right. The companion gallery distinguishes the entrance, farms and tower in its captions.",
+    "design": "Give the low plain settlement one long-range marker. The dawn exposure conceals building footprints and gives no basis for wall length or precise heights.",
+    "links": [
+      "inheritance/places-lithgow",
+      "inheritance/settlements-6",
+      "inheritance/landmarks-10",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Petrovya · market frontage and farm produce",
+    "place": "Petrovya",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/cinematic-town-of-petrovya/",
+    "preview": "https://www.youtube.com/watch?v=ZvOWKbqsRCc",
+    "download": "https://i.ytimg.com/vi/ZvOWKbqsRCc/maxresdefault.jpg",
+    "image": "inheritance/recon/petrovya.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "An oblique street view shows a timber-framed gable backed by shopfront awnings and an assortment of produce stalls under the eaves.",
+    "design": "Test how a work yard and market lane touch the main route. Place the town against the mapped lake bend independently, because the market frame omits the shore.",
+    "links": [
+      "inheritance/places-petrovya",
+      "inheritance/settlements-19",
+      "inheritance/geography-14",
+      "inheritance/landmarks-10",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Melian · fields before the roof line",
+    "place": "Melian",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "MCAlagaesia Team",
+    "url": "https://www.youtube.com/watch?v=lU5ETkczQkw",
+    "preview": "https://www.youtube.com/watch?v=lU5ETkczQkw",
+    "download": "https://i.ytimg.com/vi/lU5ETkczQkw/maxresdefault.jpg",
+    "image": "inheritance/recon/melian.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "A low view looks through extensive cultivated ground toward shallow roofs, a few taller structures and scattered vegetation on the flat skyline.",
+    "design": "Use this as a flatland approach reference. Retain the region’s mapped detached woodland as a separate land cover feature and do not derive its distance from the crop foreground.",
+    "links": [
+      "inheritance/places-melian",
+      "inheritance/settlements-17",
+      "inheritance/terrain-notes-9",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Carvahall · roofs between river and valley wall",
+    "place": "Carvahall",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "Hotline_101 and MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/mcalagaesia-town-of-carvahall/",
+    "preview": "https://www.youtube.com/watch?v=8XxW-4lGOgI",
+    "download": "https://i.ytimg.com/vi/8XxW-4lGOgI/maxresdefault.jpg",
+    "image": "inheritance/recon/carvahall-cinematic.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "A low ribbon of closely spaced gabled houses follows a curved reach of water. Tall conifers stand among the roofs, with the pale enclosing valley walls far beyond.",
+    "design": "Use the sequence of river, narrow building strip and mountain backdrop. Verify Igualda Falls and Garrow’s farm from their linked terrain records. Keep brightly striped roofs and precise spacing provisional.",
+    "links": [
+      "inheritance/places-carvahall",
+      "inheritance/settlements-0",
+      "inheritance/studies-14",
+      "inheritance/terrain-notes-3",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Therinsford · house set among cultivated lots",
+    "place": "Therinsford",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "Hotline_101 and MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/cinematic-therinsford/",
+    "preview": "https://www.youtube.com/watch?v=xvJqCe7InKA",
+    "download": "https://i.ytimg.com/vi/xvJqCe7InKA/maxresdefault.jpg",
+    "image": "inheritance/recon/therinsford.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "The image shows a modest house immediately beyond lush crops bounded by short posts. The gallery description puts the old Riders’ outpost farther away at the valley entrance.",
+    "design": "Test separate lots along the farm approach and preserve a distant view to the valley’s entrance. Place the bridge and Anora independently because they are outside the still.",
+    "links": [
+      "inheritance/places-therinsford",
+      "inheritance/settlements-1",
+      "inheritance/geography-19",
+      "inheritance/terrain-notes-3",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Doru Araeba · greenery under pale overhangs",
+    "place": "Doru Araeba",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "Izet, Kia_Wolf and MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/doru-araeba-the-capital-of-vroengard/",
+    "preview": "https://www.youtube.com/watch?v=zDnwxtQSCcY",
+    "download": "https://i.ytimg.com/vi/zDnwxtQSCcY/maxresdefault.jpg",
+    "image": "inheritance/recon/doru-araeba.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "Pale angular projections hang above dense undergrowth. This is a contained ruin detail, and the shot does not locate its pale masses on the island or reveal the full city plan.",
+    "design": "Use the contrast between overscale pale forms and low plants at one approach. Derive the lake and mountain basin from the location study, leaving the purpose of individual forms open.",
+    "links": [
+      "inheritance/places-doru-araeba",
+      "inheritance/places-vroengard",
+      "inheritance/settlements-4",
+      "inheritance/studies-17",
+      "inheritance/landmarks-4",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Ellesméra · upright and canopy tiers",
+    "place": "Ellesméra",
+    "region": "Alagaësia · East",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "TheNecromancer13 and MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/ellesm-ra-the-elven-capital/",
+    "preview": "https://www.youtube.com/watch?v=9GNKPUlbX8k",
+    "download": "https://i.ytimg.com/vi/9GNKPUlbX8k/maxresdefault.jpg",
+    "image": "inheritance/recon/ellesmera.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "Viewed upward through dark trees, a narrow upright supports projecting pale platforms and meets the canopy. The short’s composition shows the effect of stacked architecture through the clearing.",
+    "design": "Test how low-angle views hide and reveal inhabited levels. Use Paolini’s hand-drawn site plan for the cliff and woodland layout and his branch studies for continuous trunks.",
+    "links": [
+      "inheritance/places-ellesmera",
+      "inheritance/designs-0",
+      "inheritance/designs-1",
+      "inheritance/settlements-26",
+      "inheritance/priorities-3",
+      "inheritance/plate-east"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Sílthrim · lights behind a wooded skyline",
+    "place": "Sílthrim",
+    "region": "Alagaësia · East",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "MCAlagaesia Team",
+    "url": "https://www.youtube.com/watch?v=-0g1GTU98s4",
+    "preview": "https://www.youtube.com/watch?v=-0g1GTU98s4",
+    "download": "https://i.ytimg.com/vi/-0g1GTU98s4/maxresdefault.jpg",
+    "image": "inheritance/recon/silthrim.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "The twilight cover shows a dark uneven canopy and several warm lights at different heights, with a lit central silhouette. The overlay and low exposure conceal the street plan.",
+    "design": "Use the view as a lighting test for quiet pockets against a dark tree line. Set the Ardwen shoreline from the atlas. Building forms remain provisional.",
+    "links": [
+      "inheritance/places-silthrim",
+      "inheritance/places-ardwen",
+      "inheritance/settlements-29",
+      "inheritance/landmarks-12",
+      "inheritance/plate-east"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Ília Fëon · crossing the canopy",
+    "place": "Ília Fëon",
+    "region": "Alagaësia · East",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/ilia-feon---elven-city/",
+    "preview": "https://www.youtube.com/watch?v=_h1-sr4ADAc",
+    "download": "https://i.ytimg.com/vi/_h1-sr4ADAc/maxresdefault.jpg",
+    "image": "inheritance/recon/ilia-feon.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "A narrow elevated crossing in the open spans between large vegetated masses. Roofs emerge at staggered heights between trees.",
+    "design": "Try a few distinct canopy elevations and one legible route between tree masses. Leave bridge geometry and the precise forest edge to original design guided by the map.",
+    "links": [
+      "inheritance/places-ilia-feon",
+      "inheritance/settlements-31",
+      "inheritance/geography-18",
+      "inheritance/terrain-notes-13",
+      "inheritance/plate-east"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Hedarth · compact trade outpost at the forest edge",
+    "place": "Hedarth",
+    "region": "Alagaësia · East",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/cinematic-hedarth/",
+    "preview": "https://www.youtube.com/watch?v=qu51cMJLT1E",
+    "download": "https://i.ytimg.com/vi/qu51cMJLT1E/maxresdefault.jpg",
+    "image": "inheritance/recon/hedarth-cinematic.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "In an overhead view several pitched timber roofs cluster around a center with open strips between larger buildings and the trees. The wide horizon contrasts with the denser foreground town.",
+    "design": "Use the compact cluster as one option for a landing-to-market transition. Fix the confluence and land approach from the map. The water network is outside this shot.",
+    "links": [
+      "inheritance/places-hedarth",
+      "inheritance/settlements-32",
+      "inheritance/geography-16",
+      "inheritance/terrain-notes-14",
+      "inheritance/plate-east"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Buragh · ledges and gray stone across a cut",
+    "place": "Buragh",
+    "region": "Alagaësia · East",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/buragh-dwarven-city-world-of-eragon/",
+    "preview": "https://www.youtube.com/watch?v=BGJ0dLSp0XM",
+    "download": "https://i.ytimg.com/vi/BGJ0dLSp0XM/maxresdefault.jpg",
+    "image": "inheritance/recon/buragh.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "The cropped scene looks over pale stone ledges across a deep, shadowed opening to further construction and conifers. Stepped massing ties the build to a rocky slope.",
+    "design": "Test stackable ledges around one open cut. The equally stepped Minecraft blocks exaggerate intervals and say little about geology or the underground route.",
+    "links": [
+      "inheritance/places-buragh",
+      "inheritance/settlements-34",
+      "inheritance/geography-17",
+      "inheritance/plate-east"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Orthíad · deep chamber lit from below",
+    "place": "Orthíad",
+    "region": "Alagaësia · East",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/the-dwarven-city-of-orth-ad/",
+    "preview": "https://www.youtube.com/watch?v=o8Ja-fWJD_8",
+    "download": "https://i.ytimg.com/vi/o8Ja-fWJD_8/maxresdefault.jpg",
+    "image": "inheritance/recon/orthiad.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "The short shows a bright lava-colored floor slanting below a nearly dark cavern rim with visible openings farther above. There is too little architectural detail to determine district shape.",
+    "design": "Compare the contrast of a warm floor and a dark ceiling to the placement study. Treat the bright material and extent of the cavern as the builders’ interpretation.",
+    "links": [
+      "inheritance/places-orthiad",
+      "inheritance/settlements-33",
+      "inheritance/studies-13",
+      "inheritance/plate-east"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Tarnag · uphill passage between stone buildings",
+    "place": "Tarnag",
+    "region": "Alagaësia · East",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/tarnag/",
+    "preview": "https://www.youtube.com/watch?v=hfK5Qkx02VM",
+    "download": "https://i.ytimg.com/vi/hfK5Qkx02VM/maxresdefault.jpg",
+    "image": "inheritance/recon/tarnag.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "A dark, low-angle still looks up a narrow stepped passage between stone fronts toward rocky rising ground. The sunset catches upper walls and leaves the route in deep shadow.",
+    "design": "Test climbing routes between terraces and leave sight lines open toward the city’s temple. The image does not show the whole city, river approach or temple cupola.",
+    "links": [
+      "inheritance/places-tarnag",
+      "inheritance/settlements-35",
+      "inheritance/plate-east"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Tronjheim · lights around the central shaft",
+    "place": "Tronjheim",
+    "region": "Alagaësia · East",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "Hellomynameis99 and MCAlagaesia Team",
+    "url": "https://www.youtube.com/watch?v=knST0BrsI8s",
+    "preview": "https://www.youtube.com/watch?v=knST0BrsI8s",
+    "download": "https://i.ytimg.com/vi/knST0BrsI8s/maxresdefault.jpg",
+    "image": "inheritance/recon/tronjheim.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "The camera looks up at pale concentric tiers bisected by purple accents, with a small dark form near the bright upper opening. This is a planning timelapse rather than an as-built survey.",
+    "design": "Make the central void legible in a section model first. Take dimensions, nested structure and the mountain envelope from the author’s drawings. Treat halo colors and repeated block spacing as experimental.",
+    "links": [
+      "inheritance/places-farthen-dur",
+      "inheritance/settlements-38",
+      "inheritance/designs-14",
+      "inheritance/designs-15",
+      "inheritance/designs-19",
+      "inheritance/plate-east"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Aberon · houses between pale fortifications",
+    "place": "Aberon",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "TorchwoodRC, Bakes32 and MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/aberon-city/",
+    "preview": "https://www.youtube.com/watch?v=7-jokbVWLqU",
+    "download": "https://i.ytimg.com/vi/7-jokbVWLqU/maxresdefault.jpg",
+    "image": "inheritance/recon/aberon-cinematic.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "The earlier wide frame shows a low, paved lane flanked by shallow pitched roofs within much taller pale crenellated walls. Small plots and trees break up the space at ground level.",
+    "design": "Use the difference in scale between house rows and stone enclosures. The picture gives little information about the bluff and the town as a whole, which the later exterior view addresses from a different angle.",
+    "links": [
+      "inheritance/places-aberon",
+      "inheritance/places-surda",
+      "inheritance/settlements-23",
+      "inheritance/geography-10",
+      "inheritance/geography-11",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Galfni · steep bowl and terraced snow cover",
+    "place": "Galfni",
+    "region": "Alagaësia · East",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "MCAlagaesia Team",
+    "url": "https://www.youtube.com/watch?v=HJZYMn9uJMo",
+    "preview": "https://www.youtube.com/watch?v=HJZYMn9uJMo",
+    "download": "https://i.ytimg.com/vi/HJZYMn9uJMo/maxresdefault.jpg",
+    "image": "inheritance/recon/galfni.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Unchanged public preview kept for private study. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s published video thumbnail viewed. One camera angle of the fan build.",
+    "note": "A sharply stepped snowy ridge rises above folded valley terrain in the cinematic preview. Buildings and entrances are difficult to distinguish in this wide angle.",
+    "design": "Use this as a terrain massing study for an approach through the southeastern Beors. Infer no city elevation, gate location or precise snow line from the render.",
+    "links": [
+      "inheritance/places-galfni",
+      "inheritance/settlements-37",
+      "inheritance/plate-east"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Helgrind · independently modeled pinnacles",
+    "place": "Helgrind",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "Gabri G.",
+    "url": "https://embed-3dwarehouse-classic.sketchup.com/model/a8f8212579860a1b9a311917cf2ae9a7/Helgrind",
+    "accessed": "2026-12-25",
+    "rights": "3D Warehouse General Model License is listed for the model. See https://3dwarehouse.sketchup.com/tou. Unchanged public preview kept privately. Thumbnail rights remain with their owners. No project assets or model obtained.",
+    "inspection": "Public 3D Warehouse thumbnail viewed. The published model file was not downloaded.",
+    "note": "The render places three dominant needle-like summits and a lower spur above a single broad foot. The gray setting and face texture emphasize a cleft at the base. A gray silhouette behind the front needles makes depth legible.",
+    "design": "Use a few narrow spires on a shared base and keep the recessed foot legible from the approach. Compare the Inheritance Project illustration and Shiprock precedent for profile and material. The render’s precise spire count, heights and footprint remain interpretive.",
+    "links": [
+      "inheritance/places-helgrind",
+      "inheritance/landmarks-8",
+      "inheritance/gallery-7",
+      "inheritance/studies-16",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ],
+    "download": "https://download-warehouse.sketchup.com/warehouse/v1.0/content/public/719b4c28-26a3-430e-a787-1cfdf419e4e8",
+    "image": "inheritance/recon/helgrind.webp",
+    "dimensions": "910 × 512",
+    "pair": [
+      "inheritance/recon-26",
+      "inheritance/gallery-7"
+    ]
+  }
+]

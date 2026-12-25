@@ -1,0 +1,303 @@
+[
+  {
+    "title": "Seven Cities · earlier atlas",
+    "place": "Seven Cities",
+    "region": "Seven Cities",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Reader-supplied screen capture · 526df5bc",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "malazan/references/atlas-seven-cities.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "malazan/supplied-2",
+      "malazan/plate-2.1",
+      "malazan/plate-6.2",
+      "malazan/priorities-0"
+    ],
+    "note": "The Clatar basin has long angular banks. The northern inlets and channels are simplified, the land around Sepik is sparse and a single bright ridge dominates the middle of the page.",
+    "design": "Compare settlements, channels and range alignments against both printings. This frame shows a selection of labels. Missing text can reflect zoom or reading position.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "malazan/baseline-0",
+      "malazan/supplied-2"
+    ]
+  },
+  {
+    "title": "Darujhistan · misplaced hill label",
+    "place": "Darujhistan",
+    "region": "Darujhistan",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Reader-supplied screen capture · 9c5e9804",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "malazan/references/atlas-city-top.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "malazan/supplied-0",
+      "malazan/plate-1.1",
+      "malazan/priorities-2"
+    ],
+    "note": "The Gadrobi Hills text lies over the roofs east of the city marker. Several district labels overlap roofs near the shore.",
+    "design": "Check the hill position across levels and give city labels independent space.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "malazan/baseline-1",
+      "malazan/supplied-0"
+    ]
+  },
+  {
+    "title": "Darujhistan · intermittent small town",
+    "place": "Darujhistan",
+    "region": "Darujhistan",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Reader-supplied screen capture · e456b255",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "malazan/references/atlas-city-small.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "malazan/supplied-0",
+      "malazan/supplied-3"
+    ],
+    "note": "A short group of rows with two jetties occupies the shoreline. Towers and full wall circuits are absent from this capture.",
+    "design": "Check the transition between distant settlement and city detail with a consistent anchor. The capture does not establish a software cause.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "malazan/baseline-2",
+      "malazan/supplied-3"
+    ]
+  },
+  {
+    "title": "Two Ox Gate · bridge approach",
+    "place": "Two Ox Gate",
+    "region": "Two Ox Gate",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Reader-supplied screen capture · 402b680d",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "malazan/references/atlas-city-gate.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "malazan/supplied-0",
+      "malazan/priorities-2"
+    ],
+    "note": "The timber surface and stone parapets stop against a pale road. The gate opening is hard to distinguish between two towers. The water ends immediately beyond the bridge in this view.",
+    "design": "Locate both abutments, follow the road through the wall and keep the visible river continuous.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "malazan/baseline-3",
+      "malazan/supplied-0"
+    ]
+  },
+  {
+    "title": "Lake Azur · earlier regional shoreline",
+    "place": "Lake Azur",
+    "region": "Lake Azur",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Reader-supplied screen capture · bd450ce9",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "malazan/references/atlas-azur-near.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "malazan/companion-0",
+      "malazan/basins-0"
+    ],
+    "note": "Long straight facets break the lightly shaded southern rim. The Maiten label reaches well beyond the visible stroke.",
+    "design": "Test the transition to the city’s local waters separately from line sharpness.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "malazan/baseline-4",
+      "malazan/companion-0"
+    ]
+  },
+  {
+    "title": "Borthen Park · route and tree scale",
+    "place": "Borthen Park",
+    "region": "Borthen Park",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Reader-supplied screen capture · 6d8983d8",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "malazan/references/atlas-borthen.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "malazan/supplied-0",
+      "malazan/supplied-3"
+    ],
+    "note": "Large repeated discs compete with the park name, roofs and cliff edge. The pointed trees lack intermediate branches.",
+    "design": "Read the position and spacing of route marks against the ground and walls. Compare tree masses to a doorway at the same level.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "malazan/baseline-5",
+      "malazan/supplied-0"
+    ]
+  },
+  {
+    "title": "Foss and Ridge roads · south wall",
+    "place": "Ridge Road",
+    "region": "Ridge Road",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Reader-supplied screen capture · b97658c6",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "malazan/references/atlas-ridge.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "malazan/supplied-0",
+      "malazan/priorities-2"
+    ],
+    "note": "The broad road fades beneath the shadow of the wall. A separate visible channel is hard to follow where the Foss should cross.",
+    "design": "Check Ridge Road, the Foss and the gate at one scale with the plan independently oriented.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "malazan/baseline-6",
+      "malazan/supplied-0"
+    ]
+  },
+  {
+    "title": "Lake Azur · earlier distant contours",
+    "place": "Lake Azur",
+    "region": "Lake Azur",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Reader-supplied screen capture · 2cd9652a",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "malazan/references/atlas-azur-far.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "malazan/companion-0",
+      "malazan/basins-0"
+    ],
+    "note": "Stepped lines form three strong rings inside the lake, while the surrounding terrain is continuous.",
+    "design": "Compare thin strokes at a matched display size. Preserve the lake on the overview without preserving every ring.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "malazan/baseline-7",
+      "malazan/baseline-4"
+    ]
+  },
+  {
+    "title": "Genabackis · continental water detail",
+    "place": "Genabackis",
+    "region": "Genabackis",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Reader-supplied screen capture · 44f34136",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "malazan/references/atlas-genabackis.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "malazan/supplied-1",
+      "malazan/plate-1.1"
+    ],
+    "note": "Small lakes remain prominent as flat strokes while thin river segments appear broken. The outer coast has finer contour lines.",
+    "design": "Check which waters remain meaningful at this scale before comparing detailed shorelines.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "malazan/baseline-8",
+      "malazan/supplied-1"
+    ]
+  },
+  {
+    "title": "Genabackis · regional water network",
+    "place": "Genabackis",
+    "region": "Genabackis",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Reader-supplied screen capture · 1ee5da68",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "malazan/references/atlas-genabackis-close.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "malazan/supplied-1",
+      "malazan/plate-4.2",
+      "malazan/basins-1"
+    ],
+    "note": "The lead and northern inland seas are flat teal. Sharp river elbows and long uniform reaches contrast with the textured ground.",
+    "design": "Check tributaries and basin orientation first, then tune taper and styling at regional scale.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "malazan/baseline-9",
+      "malazan/plate-4.2"
+    ]
+  },
+  {
+    "title": "Blackdog Forest · earlier canopy",
+    "place": "Blackdog Forest",
+    "region": "Blackdog Forest",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Reader-supplied screen capture · 3f338fba",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "malazan/references/atlas-blackdog.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "malazan/plate-4.2",
+      "malazan/basins-0"
+    ],
+    "note": "An almost bare hill shows through spaced individual trees between the visible settlements. The ground colour carries more of the forest than the canopy.",
+    "design": "Compare the woodland edge with adjacent open plain before judging individual tree detail.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "malazan/baseline-10",
+      "malazan/plate-4.2"
+    ]
+  }
+]

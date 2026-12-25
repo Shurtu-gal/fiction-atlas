@@ -1,0 +1,116 @@
+[
+  {
+    "title": "Seven Cities · what the mainland frame leaves out",
+    "kind": "study",
+    "region": "Seven Cities",
+    "place": "Seven Cities",
+    "pair": [
+      "malazan/supplied-2",
+      "malazan/plate-6.2"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-2.2",
+      "malazan/plate-2.3",
+      "malazan/plate-4.3",
+      "malazan/studies-3",
+      "malazan/basins-2",
+      "malazan/basins-3",
+      "malazan/basins-4"
+    ],
+    "tags": [
+      "Review priority",
+      "Map gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "Start at the Otataral narrows, then work west to Sepik and south to Aren. The long chart and the later regional plate repeat some coastlines. The arrows west point into a continuation of the mainland. The close sheets distinguish inland Karas and Clatar from the neighbouring open sea.",
+    "design": "Check that the mainland extends beyond the western frame and that both inland basins retain land on the seaward side. Use the tighter sheets for channels and woodland. A route painted on a historical sheet cannot establish a coastline.",
+    "precision": "Comparison at the indicated scale"
+  },
+  {
+    "title": "Lether · what belongs between the sheets",
+    "kind": "study",
+    "region": "Lether",
+    "place": "Lether",
+    "pair": [
+      "malazan/plate-7.1",
+      "malazan/plate-10.1"
+    ],
+    "links": [
+      "malazan/plate-5.1",
+      "malazan/plate-9.1",
+      "malazan/companion-5",
+      "malazan/studies-8",
+      "malazan/basins-7"
+    ],
+    "tags": [
+      "Review priority",
+      "Map gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "The two plates show different parts of one landmass. One gives the river country and offshore islands. The other concentrates on the Kolanse coast. Their page edges cannot be joined at equal scale.",
+    "design": "Carry both coastlines into a common outer shape using the wider reconstruction. Preserve the dry interior at lower precision. Keep the Letheras canal plan at city scale. Treat the repeated western survey as related evidence.",
+    "precision": "Comparison at the indicated scale"
+  },
+  {
+    "title": "Daru Bay · align the sheet before following the roads",
+    "kind": "study",
+    "region": "Darujhistan",
+    "place": "Darujhistan",
+    "pair": [
+      "malazan/supplied-0",
+      "malazan/companion-0"
+    ],
+    "links": [
+      "malazan/plate-1.2",
+      "malazan/plate-8.1",
+      "malazan/city-sites-12",
+      "malazan/studies-26",
+      "malazan/studies-27",
+      "malazan/studies-28"
+    ],
+    "tags": [
+      "Review priority",
+      "Map gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "The north arrow points diagonally up and right on the supplied plan. Distinguish the Maiten approach to Brownrun Bay from the Foss crossing at Ridge Road and the south wall. Look across water from Worrytown to Tender Island. The campaign sheet places the hills beyond the city.",
+    "design": "Use the compass before interpreting directions. Hold the Foss crossing and show any untraced in-city reach toward the lake as schematic. Do not infer a named connection from an unlabelled street. Keep hill lettering clear of the city.",
+    "precision": "Comparison at the indicated scale"
+  },
+  {
+    "title": "Dated observations · mobile landmarks and other realms",
+    "kind": "study",
+    "region": "Genabackis",
+    "place": "Genabackis",
+    "pair": [
+      "malazan/plate-1.1",
+      "malazan/plate-3.1"
+    ],
+    "links": [
+      "malazan/studies-0",
+      "malazan/studies-1",
+      "malazan/studies-2",
+      "malazan/studies-11",
+      "malazan/studies-17",
+      "malazan/studies-18",
+      "malazan/studies-19",
+      "malazan/studies-20",
+      "malazan/studies-21",
+      "malazan/studies-24",
+      "malazan/basins-11"
+    ],
+    "tags": [
+      "Review priority",
+      "Map gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "Compare fixed lake and mountain anchors before interpreting campaign labels. Treat Moon’s Spawn as a dated observation with a possible silhouette, never a fixed mountain. The Kharkanas sheets have internal relationships but no agreed fit to this grid.",
+    "design": "Give mobile landmarks a time and place witness. Preserve a separate coordinate frame for uncertain realms. The world reconstructions have shared ancestry, so count repeated solutions once.",
+    "precision": "Comparison at the indicated scale"
+  }
+]

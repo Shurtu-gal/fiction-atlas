@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Twelve landscapes of Middle-earth",
+    "place": "Middle-earth",
+    "region": "Middle-earth",
+    "kind": "art",
+    "note": "The collage contrasts dark enclosed woods, lit platforms, grassy hills, dense stone terraces and an open water approach. Each panel has a different horizon and scale cue.",
+    "design": "Use the scenes to compare profiles and light. Verify the placement of each feature with the appropriate book. Individual source frames and rights are unconfirmed.",
+    "image": "middle-earth/references/twelve-settings.png",
+    "inspection": "Supplied image inspected",
+    "source": "Reader collection · twelve-settings",
+    "creator": "Attribution unconfirmed",
+    "rights": "Private study only. Image supplied by reader.",
+    "aliases": [
+      "Mirkwood",
+      "Rivendell",
+      "Lothlórien",
+      "Argonath",
+      "The Shire",
+      "Grey Havens",
+      "Minas Tirith",
+      "Esgaroth",
+      "Fangorn",
+      "Bree",
+      "Helm’s Deep",
+      "Edoras"
+    ]
+  }
+]

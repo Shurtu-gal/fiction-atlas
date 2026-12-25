@@ -1,0 +1,110 @@
+[
+  {
+    "title": "Alagaësia · two interpretations of one region",
+    "kind": "study",
+    "region": "Alagaësia",
+    "place": "Alagaësia",
+    "pair": [
+      "inheritance/supplied-1",
+      "inheritance/supplied-2"
+    ],
+    "links": [
+      "inheritance/plate-print-4-both",
+      "inheritance/studies-0",
+      "inheritance/studies-1",
+      "inheritance/studies-2",
+      "inheritance/studies-4",
+      "inheritance/geography-0",
+      "inheritance/geography-1",
+      "inheritance/companion-6"
+    ],
+    "tags": [
+      "Review priority",
+      "Map gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "Both supplied landscapes put the Spine behind the west coast and the Beors south of the Hadarac. Their mountains use very different footprints. The Beors occupy a deep belt of valleys on the relief image. Pictorial peaks on the colour plate crowd the labels. Neither frame covers Elëa.",
+    "design": "Check the underlying book outline before drawing either silhouette. Keep open space in the desert and follow forest and rivers past the page edge where the larger survey supports them. Use the author’s world context for the other coasts. Seasonal snow cannot fix a permanent climate zone.",
+    "precision": "Comparison at the indicated scale"
+  },
+  {
+    "title": "Tüdosten and the Ramr · two specific disagreements",
+    "kind": "study",
+    "region": "Tüdosten",
+    "place": "Tüdosten",
+    "pair": [
+      "inheritance/plate-print-4-west",
+      "inheritance/supplied-1"
+    ],
+    "links": [
+      "inheritance/plate-print-4-both",
+      "inheritance/terrain-notes-5",
+      "inheritance/terrain-notes-8",
+      "inheritance/terrain-notes-9"
+    ],
+    "tags": [
+      "Review priority",
+      "Map gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "The narrow ridge is west of Tüdosten and the two separate woods are east. Check the current eastern curve against the print. Farther north the relief image draws the Ramr closer to Urû’baen than the printed loop.",
+    "design": "Keep the opposite shores and the open strip between the woods. Prefer the printed loop at regional scale. The apparent Tüdosten outlet on the relief image needs an independent check before it can be connected.",
+    "precision": "Comparison at the indicated scale"
+  },
+  {
+    "title": "Forest and mountains · carry terrain across the fold",
+    "kind": "study",
+    "region": "Du Weldenvarden",
+    "place": "Du Weldenvarden",
+    "pair": [
+      "inheritance/plate-print-4-west",
+      "inheritance/plate-print-4-east"
+    ],
+    "links": [
+      "inheritance/plate-print-4-both",
+      "inheritance/terrain-notes-10",
+      "inheritance/terrain-notes-11",
+      "inheritance/terrain-notes-15",
+      "inheritance/terrain-notes-17",
+      "inheritance/companion-5"
+    ],
+    "tags": [
+      "Review priority",
+      "Map gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "The plate split cuts through the northern forest and the southern mountains. The small Beartooth pool and the much larger lake reached farther along the valley have different roles. The line disappears under ridge symbols.",
+    "design": "Use the full spread to check the forest and mountain belt. Keep the Beartooth reach between the ridges. An extension to the Az Ragni in an interpretation does not settle the downstream connection.",
+    "precision": "Comparison at the indicated scale"
+  },
+  {
+    "title": "Ellesméra · which parts are actually supported",
+    "kind": "study",
+    "region": "Ellesméra",
+    "place": "Ellesméra",
+    "pair": [
+      "inheritance/supplied-0",
+      "inheritance/supplied-4"
+    ],
+    "links": [
+      "inheritance/studies-9",
+      "inheritance/studies-10",
+      "inheritance/studies-11",
+      "inheritance/terrain-notes-10",
+      "inheritance/supplied-3",
+      "inheritance/supplied-2"
+    ],
+    "tags": [
+      "Review priority",
+      "Artwork gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "Compare the enclosed walkways and tiny human scale against the immense living trunks. The separate bridge detail in Related records is cropped from the wide painting. The forest dwellings have an author reference. Neither the supplied landscape nor the detail establishes a town plan.",
+    "design": "Allow the canopy and trunks to carry the silhouette. Treat bridges, roof gardens, visual prominence of a single tree and exact street positions as art decisions requiring separate support. Keep any crop of the same painting in the same evidence family.",
+    "precision": "Comparison at the indicated scale"
+  }
+]

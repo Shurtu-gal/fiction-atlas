@@ -1,0 +1,159 @@
+[
+  {
+    "kind": "map",
+    "title": "Elëa · rectilinear relief",
+    "place": "Elëa",
+    "region": "Elëa",
+    "realm": "Elëa",
+    "era": "World of Eragon · cartography",
+    "creator": "Christopher Paolini and collaborators · Paolini.net",
+    "url": "https://www.paolini.net/2024/08/01/elea-rectilinear/",
+    "download": "https://www.paolini.net/wp-content/uploads/2024/08/world.topo_.bathy_.200410.3x21600x10800-IMMEDIT2-LogoFrame-REDUCED.jpg",
+    "image": "inheritance/surveys/elea.jpg",
+    "dimensions": "2379 × 1200",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "The whole planet includes additional land masses beyond the familiar western coastline. Do not close the local map into a continent where the survey ends.",
+    "design": "Compare shared landmarks before assuming projection, scale or a common date. Edge shading and decorative symbols give approximate areas.",
+    "links": [
+      "inheritance/surveys-1",
+      "inheritance/studies-0"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Alagaësia · print map",
+    "place": "Alagaësia",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "World of Eragon · cartography",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/art/paolini-artwork/",
+    "download": "https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesia.jpg",
+    "image": "inheritance/surveys/alagaesia-print.jpg",
+    "dimensions": "3071 × 1981",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "The coast, mountain spine, desert margin and eastern river network can be checked against the two book halves and the colour study.",
+    "design": "Compare shared landmarks before assuming projection, scale or a common date. Edge shading and decorative symbols give approximate areas.",
+    "links": [
+      "inheritance/surveys-2",
+      "inheritance/plate-west",
+      "inheritance/plate-east"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Alagaësia · coloured map",
+    "place": "Alagaësia",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "World of Eragon · cartography",
+    "creator": "Christopher Paolini · colour by Immanuela Mejer",
+    "url": "https://www.paolini.net/art/paolini-artwork/",
+    "download": "https://www.paolini.net/wp-content/uploads/2022/02/ColorMapofAlagaësia.jpg",
+    "image": "inheritance/surveys/alagaesia-colour.jpg",
+    "dimensions": "1080 × 819",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "Read the long forest edge against the foothills and compare the change in terrain toward the Beors with the supplied crops.",
+    "design": "Compare shared landmarks before assuming projection, scale or a common date. Edge shading and decorative symbols give approximate areas.",
+    "links": [
+      "inheritance/supplied-2",
+      "inheritance/supplied-1",
+      "inheritance/surveys-1",
+      "inheritance/studies-3"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Eastern Reaches · colour map",
+    "place": "Eastern Reaches",
+    "region": "Eastern Reaches",
+    "realm": "Elëa",
+    "era": "The Fork, the Witch, and the Worm",
+    "creator": "Christopher Paolini · Paolini.net",
+    "url": "https://www.paolini.net/art/paolini-artwork/",
+    "download": "https://www.paolini.net/wp-content/uploads/2022/02/FWW-EasternReachesMap-FINAL-COLOR-REDUCED.jpg",
+    "image": "inheritance/surveys/eastern-reaches.jpg",
+    "dimensions": "730 × 995",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "This is a separate survey east of the familiar lands. Check the lake margins and mountain names before joining edges.",
+    "design": "Compare shared landmarks before assuming projection, scale or a common date. Edge shading and decorative symbols give approximate areas.",
+    "links": [
+      "inheritance/surveys-0",
+      "inheritance/studies-0"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Alagaësia · fan mail sheet",
+    "place": "Alagaësia",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "World of Eragon · cartography",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/2015/01/19/map-of-alagaesia/",
+    "download": "https://www.paolini.net/wp-content/uploads/2015/01/Alagaesia-for_fan_mail.jpg",
+    "image": "inheritance/surveys/fan-mail.jpg",
+    "dimensions": "1420 × 916",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "Large title, river names and mountain symbols can be compared to the signed colour plate.",
+    "design": "Compare shared landmarks before assuming projection, scale or a common date. Edge shading and decorative symbols give approximate areas.",
+    "links": [
+      "inheritance/surveys-2",
+      "inheritance/plate-print-4-both"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Coastline in progress",
+    "place": "Alagaësia",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "World of Eragon · cartography",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/2015/01/19/map-of-alagaesia/",
+    "download": "https://www.paolini.net/wp-content/uploads/2015/01/Alagaesia-Map-1-pic-1-pnet.jpg",
+    "image": "inheritance/surveys/pencil.jpg",
+    "dimensions": "1200 × 866",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "The worked west coast gives way to faint pencil inland. Blank paper records drawing progress.",
+    "design": "Compare shared landmarks before assuming projection, scale or a common date. Edge shading and decorative symbols give approximate areas.",
+    "links": [
+      "inheritance/surveys-4",
+      "inheritance/studies-1"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "The signed colour print",
+    "place": "Alagaësia",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "World of Eragon · cartography",
+    "creator": "Paolini.net · photograph credit unconfirmed",
+    "url": "https://www.paolini.net/2019/09/17/2019-color-map-prints/",
+    "download": "https://www.paolini.net/wp-content/uploads/2019/09/DSC_6342-modifiedWeb.jpg",
+    "image": "inheritance/surveys/printed-colour.jpg",
+    "dimensions": "1200 × 1028",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "Signed printed map photographed at an angle. The print is a variant of the same artwork.",
+    "design": "Compare shared landmarks before assuming projection, scale or a common date. Edge shading and decorative symbols give approximate areas.",
+    "links": [
+      "inheritance/surveys-2",
+      "inheritance/studies-2"
+    ]
+  }
+]

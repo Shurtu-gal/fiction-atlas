@@ -1,0 +1,59 @@
+[
+  {
+    "title": "Westlands · earlier atlas",
+    "place": "Westlands",
+    "region": "Westlands",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Earlier local survey · jointfinal/1280-return-of-the-king-overview.png",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "middle-earth/references/atlas-overview.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "middle-earth/plate-west",
+      "middle-earth/plate-gondor",
+      "middle-earth/priorities-0"
+    ],
+    "note": "Large lowlands are almost uniform in value. There is a visible transition in the northern hills. The river network thins toward the southeast and the western shores have long smooth sections.",
+    "design": "Use regional sheets to check the coast and lower Anduin before assigning vegetation. Rotate the general plate clockwise to compare.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "middle-earth/baseline-0",
+      "middle-earth/plate-west"
+    ]
+  },
+  {
+    "title": "Rivendell · earlier river valley",
+    "place": "Rivendell",
+    "region": "Rivendell",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Earlier local survey · joint-final/middle-earth/1280-rivendell.png",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "middle-earth/references/atlas-valley.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "middle-earth/companion-24",
+      "middle-earth/companion-25",
+      "middle-earth/companion-43",
+      "middle-earth/priorities-3"
+    ],
+    "note": "A small cluster of gabled blocks occupies a rounded slope. The far bank and the abrupt end of the water beside the fall are exposed.",
+    "design": "Trace the course in and out of the frame. Compare the approach and distant mountain enclosure with both directions of the sketches.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "middle-earth/baseline-1",
+      "middle-earth/companion-24"
+    ]
+  }
+]

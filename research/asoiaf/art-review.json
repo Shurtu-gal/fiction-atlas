@@ -1,0 +1,322 @@
+[
+  {
+    "title": "Winterfell — gatehouse and winter town",
+    "place": "Winterfell",
+    "region": "Central North",
+    "realm": "Westeros",
+    "era": "Book companion · The World of Ice & Fire",
+    "kind": "art",
+    "creator": "Ted Nasmith",
+    "url": "https://www.tednasmith.com/george-r-r-martin/winterfell/",
+    "inspection": "Artist’s page and central portion of painting inspected in Chrome",
+    "note": "I saw a lower crenellated gate framed by round turrets, a second taller defensive line, and massive towers of different profiles behind it. The painter compresses distance. The image does not establish the interior plan.",
+    "design": "Use the small winter-town buildings to establish scale before the main gate. Retain the double walls, uneven courts and broken tower from the site evidence. Work out the original gate profile independently.",
+    "source": "Artist’s notes above and the book illustration credit at https://awoiaf.westeros.org/index.php/File:Ted_Nasmith_A_Song_of_Ice_and_Fire_Winterfell.jpg. Indexed visual description at https://www.pinterest.com/pin/game-of-thrones-castles-winterfell-in-snowy-splendor--425660602260008356/.",
+    "rights": "© Ted Nasmith. Reference only. No asset license.",
+    "links": [
+      "asoiaf/places-winterfell"
+    ],
+    "aliases": [
+      "Winter Town"
+    ]
+  },
+  {
+    "title": "Winterfell — WesterosCraft exhibition view",
+    "place": "Winterfell",
+    "region": "Central North",
+    "realm": "Westeros",
+    "era": "Fan reconstruction · 2018 exhibition preview",
+    "kind": "model",
+    "creator": "WesterosCraft contributors",
+    "url": "https://westeroscraft.com/projects/winterfell",
+    "inspection": "Project history and exhibition caption read. Image index supplied a description of the exhibition preview. Build version and individual renderer unconfirmed. Minecraft world not loaded.",
+    "note": "The indexed exhibition preview describes high grey walls and towers enclosing courts with substantial tree cover. The project describes combining point-of-view passages with an aesthetic influenced by the television adaptation in its 2015 rebuild.",
+    "design": "Test whether the godswood and open courts remain distinguishable in a distant view. Use the site study for their placement, with tower spacing and vegetation gaps as layout decisions.",
+    "source": "Build versions and the 2015 credits appear on the project page. Caption and indexed exhibition preview at https://www.wallpaper.com/art/victoria-and-albert-museum-video-games-exhibition.",
+    "rights": "Fan project and render credited above. Reference only. No asset license.",
+    "links": [
+      "asoiaf/places-winterfell"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "King’s Landing — novel front-matter plan",
+    "place": "King’s Landing",
+    "region": "Blackwater estuary",
+    "realm": "Westeros",
+    "era": "Novel front matter · A Clash of Kings",
+    "kind": "art",
+    "creator": "James Sinclair",
+    "url": "https://awoiaf.westeros.org/index.php/A_Clash_of_Kings-Map_of_King%27s_Landing",
+    "inspection": "Existing local plate viewed directly. The plate bears Sinclair’s map credit. The public link indexes the plate’s labels.",
+    "note": "The three contour groups sit apart inside the wall. The Red Keep is closest to the shore at the mouth. A dotted line crosses the Blackwater between two dots by the chain towers. River Row runs inside the river wall, and the Fishmarket is drawn on the water side of that wall.",
+    "design": "Use the compass and measured controls already logged in the capital site study. At model scale, preserve three distinct rises, the dockside sequence and the wall crossings. Treat hill heights and building massing as schematic.",
+    "source": "A Clash of Kings, front-matter King’s Landing plan. Existing study copy: research/asoiaf/plates/capital.jpg. Control points: series/asoiaf/SOURCES.md and the capital study.",
+    "rights": "Copyrighted book plate. Reference only. No asset license.",
+    "links": [
+      "asoiaf/places-kings-landing"
+    ],
+    "aliases": [
+      "King's Landing"
+    ]
+  },
+  {
+    "title": "The Red Keep at King’s Landing — view across the city",
+    "place": "King’s Landing",
+    "region": "Blackwater estuary",
+    "realm": "Westeros",
+    "era": "Book companion · The World of Ice & Fire",
+    "kind": "art",
+    "creator": "Ted Nasmith",
+    "url": "https://www.tednasmith.com/george-r-r-martin/the-red-keep-at-kings-landing/",
+    "inspection": "Artist’s page and central portion of painting inspected in Chrome",
+    "note": "I saw warm red towers, a steeply stepped inner wall and a large roof mass. Smaller pale towers with a dome occupy a separate prominence beyond a field of small roofs. The artist identifies the distant landmark as the Great Sept.",
+    "design": "From the water, test whether the Keep reads as the first major landmark even with the Sept in view. Place both on their separate hills using the front-matter plan.",
+    "source": "Artist’s notes above and book credit at https://awoiaf.westeros.org/index.php/File:The_Red_Keep_by_Ted_Nasmith.png. Indexed visual description at https://awoiaf.westeros.org/index.php/Red_Keep.",
+    "rights": "© Ted Nasmith. Reference only. No asset license.",
+    "links": [
+      "asoiaf/places-kings-landing"
+    ],
+    "aliases": [
+      "King's Landing",
+      "Red Keep"
+    ]
+  },
+  {
+    "title": "King’s Landing from the Red Keep — production concept",
+    "place": "King’s Landing",
+    "region": "Blackwater estuary",
+    "realm": "Westeros",
+    "era": "HBO adaptation · Game of Thrones season 8",
+    "kind": "art",
+    "creator": "Floris Didden for Karakter",
+    "url": "https://didden.artstation.com/projects/PeoV08",
+    "inspection": "Artist’s captions and production account read. No visual inspection of the paintings or underlying 3D model.",
+    "note": "Didden describes a study from the Red Keep gate across the damaged city, using the production model assembled from Dubrovnik and a Belfast street set. This is useful documentation of how the screen city was integrated across shots.",
+    "design": "Test sightlines between the atlas’s book-plan landmarks from the Keep gate as well as from the water. Keep the show model’s street geometry and damage specific to its production context.",
+    "source": "Artist’s season 8 portfolio and his caption for the view from the Red Keep gate. Compare the locally inspected map in A Clash of Kings and the capital site study.",
+    "rights": "HBO copyright identified by artist. Reference only. No asset license.",
+    "links": [
+      "asoiaf/places-kings-landing"
+    ],
+    "aliases": [
+      "King's Landing",
+      "Red Keep"
+    ]
+  },
+  {
+    "title": "King’s Landing — WesterosCraft city build",
+    "place": "King’s Landing",
+    "region": "Blackwater estuary",
+    "realm": "Westeros",
+    "era": "Fan reconstruction · WesterosCraft city build",
+    "kind": "model",
+    "creator": "WesterosCraft contributors",
+    "url": "https://westeroscraft.com/projects/kings-landing",
+    "inspection": "Project description read. Image index supplied a description of the project’s own hero preview. Minecraft world not loaded.",
+    "note": "The indexed preview describes a cliffside red fortress, a separate tall pale building and a far more closely packed roofscape in between. The project notes describe separately planned landmark builds and acknowledge an earlier city version.",
+    "design": "Evaluate how the three landmarks remain recognizable above dense ordinary blocks. Keep the atlas road and gate locations from Sinclair’s plan, with block count and density set independently for the map’s viewing scale.",
+    "source": "Project history above. Indexed official hero view at https://westeroscraft.com/.",
+    "rights": "Fan model and screenshot. Reference only. No asset license.",
+    "links": [
+      "asoiaf/places-kings-landing"
+    ],
+    "aliases": [
+      "King's Landing"
+    ]
+  },
+  {
+    "title": "Castle Black and the Wall — book illustration",
+    "place": "Castle Black",
+    "region": "The Wall",
+    "realm": "Westeros",
+    "era": "Book companion · The World of Ice & Fire",
+    "kind": "art",
+    "creator": "Ted Nasmith",
+    "url": "https://www.tednasmith.com/george-r-r-martin/castle-black-and-the-wall/",
+    "inspection": "Artist’s commentary read. Image index supplied a description of the attributed preview. Full image not directly viewed.",
+    "note": "The indexed preview describes low buildings and towers under the ice and a switchback stair against the ice face. The vertical scale difference reinforces the site study’s contrast between the open yards and the much higher barrier.",
+    "design": "Show enough open ground for individual buildings and the end of the Kingsroad to read against the ice. Keep the Wall continuous past the settlement. Use the chapter evidence for the access structure at each checkpoint.",
+    "source": "Artist’s notes above. Indexed visual description at https://awoiaf.westeros.org/index.php/Castle_Black. Compare A Game of Thrones, Jon III, and the Castle Black site study.",
+    "rights": "© Ted Nasmith. Reference only. No asset license.",
+    "links": [
+      "asoiaf/places-castle-black"
+    ],
+    "aliases": [
+      "The Wall"
+    ]
+  },
+  {
+    "title": "Castle Black and the Wall — screen-based sculpture",
+    "place": "Castle Black",
+    "region": "The Wall",
+    "realm": "Westeros",
+    "era": "HBO adaptation · licensed physical sculpture",
+    "kind": "model",
+    "creator": "Factory Entertainment",
+    "url": "https://factoryent.com/products/game-of-thrones-castle-black-and-the-wall-desktop-sculpture",
+    "inspection": "Manufacturer’s description read. Image index supplied a description of the manufacturer’s product photo. Physical model not examined.",
+    "note": "The manufacturer says its designers were given access to HBO visual-effects files. The indexed product photo describes a low cluster of dark buildings, a tall ice face and a central lift. The abrupt edges are the limits of a physical display section.",
+    "design": "Check that the settlement reads beneath the ice at small scale. Retain the book study’s open yard and geographic continuity. The display section and lift assembly are specific to this representation.",
+    "source": "Manufacturer’s product description and indexed official product photo. Book comparison: A Game of Thrones, Jon III and the Castle Black site study.",
+    "rights": "Licensed physical collectible and product imagery. Reference only. No digital asset license.",
+    "links": [
+      "asoiaf/places-castle-black"
+    ],
+    "aliases": [
+      "The Wall"
+    ]
+  },
+  {
+    "title": "The Hightower at Oldtown — harbor approach",
+    "place": "Oldtown",
+    "region": "Lower Honeywine",
+    "realm": "Westeros",
+    "era": "Book companion · The World of Ice & Fire",
+    "kind": "art",
+    "creator": "Ted Nasmith",
+    "url": "https://www.tednasmith.com/george-r-r-martin/the-hightower-at-oldtown/",
+    "inspection": "Artist’s notes read. Image index supplied a description of the preview. Full image not directly viewed.",
+    "note": "The indexed preview describes the beacon rising from a rocky island above a low port and small sails. Nasmith says the seven-sided geometry was his suggestion. The older fortress underneath and the tower stepping are discussed in the artist’s notes.",
+    "design": "Use one isolated beacon to orient the approach into the Honeywine estuary, with a lower shore behind. Exact tower polygon and harbor quay positions remain design decisions.",
+    "source": "Artist’s commentary above. Indexed visual description at https://nl.pinterest.com/pin/844493660194311/. Compare A Feast for Crows, Samwell V and the Oldtown study.",
+    "rights": "© Ted Nasmith. Reference only. No asset license.",
+    "links": [
+      "asoiaf/places-oldtown"
+    ],
+    "aliases": [
+      "The Hightower",
+      "Battle Isle"
+    ]
+  },
+  {
+    "title": "Old Town — television environment concept",
+    "place": "Oldtown",
+    "region": "Lower Honeywine",
+    "realm": "Westeros",
+    "era": "HBO adaptation · Game of Thrones season 6",
+    "kind": "art",
+    "creator": "Floris Didden for Karakter",
+    "url": "https://karakter.artstation.com/projects/gOEvQ",
+    "inspection": "Studio and project notes read. Image index supplied a description of a preview of the studio artwork. Full image not directly viewed.",
+    "note": "The indexed preview describes a high beacon over tightly grouped roofs and waterways. Didden’s credit and account on the studio site explicitly tie the radial canals to Amsterdam as a design choice.",
+    "design": "Compare whether the beacon remains unmistakable from a high landward viewpoint as well as across the water. Use the existing Oldtown study for the Honeywine, Battle Isle, Whispering Sound and the harbor approach.",
+    "source": "Creator credit and canal design account at https://karakter.de/game-of-thrones/. Indexed visual description at https://www.pinterest.com/pin/457467274632859158/.",
+    "rights": "HBO adaptation concept artwork. Reference only. No asset license.",
+    "links": [
+      "asoiaf/places-oldtown"
+    ],
+    "aliases": [
+      "Old Town",
+      "The Hightower"
+    ]
+  },
+  {
+    "title": "The Eyrie — seven towers over the Vale",
+    "place": "The Eyrie",
+    "region": "Vale of Arryn",
+    "realm": "Westeros",
+    "era": "Book companion · The World of Ice & Fire",
+    "kind": "art",
+    "creator": "Ted Nasmith",
+    "url": "https://www.tednasmith.com/george-r-r-martin/the-eyrie/",
+    "inspection": "Artist’s notes read. Image index supplied a description of the preview, consistent with the existing study’s preview record. Full image not directly viewed.",
+    "note": "The indexed preview describes a cluster of narrow pale towers on a high crag, with a waterfall beside the rock. The mountain and falls dominate the approach described in the existing Eyrie study.",
+    "design": "Keep the seven towers close enough to form a small summit silhouette. Give the waterfall and lower stages room to establish the climb. Treat the rocky profile and tower geometry as original design work.",
+    "source": "Artist’s notes above and book credit at https://awoiaf.westeros.org/index.php/File:The_Eyrie-TN.jpg. Indexed visual description at https://nishitak.com/2014/01/29/art-for-asoiaf-fans/.",
+    "rights": "© Ted Nasmith. Reference only. No asset license.",
+    "links": [
+      "asoiaf/places-the-eyrie"
+    ],
+    "aliases": [
+      "Eyrie",
+      "Giant’s Lance"
+    ]
+  },
+  {
+    "title": "The Eyrie — early HBO exterior concept",
+    "place": "The Eyrie",
+    "region": "Vale of Arryn",
+    "realm": "Westeros",
+    "era": "HBO adaptation · Game of Thrones season 1 concept",
+    "kind": "art",
+    "creator": "Kimberley Pope",
+    "url": "https://awoiaf.westeros.org/index.php/File:Eyrie_by_Kim_Pope.jpg",
+    "inspection": "Attributed production image’s file record read. Image index supplied a description of that file’s preview. Artist’s linked legacy site unavailable.",
+    "note": "The indexed concept preview describes a stronghold on a sheer spire and a thin connection across a gap. Pope’s published designs include a separate gondola study. These make the access problem visible in a different way from Nasmith’s book painting.",
+    "design": "Make the approach visibly steep and broken into stages. Establish the route from Catelyn’s climb. Treat the TV access devices as concept comparisons.",
+    "source": "Season and artist credit on the file record. Indexed visual description of the same file at https://awoiaf.westeros.org/index.php/Category:Lords_Declarant. Gondola credit at https://gizmodo.com/game-of-thrones-concept-art-provides-a-ravens-eye-view-5906106.",
+    "rights": "© HBO. File record documents permission for its wiki display. Reference only. No asset license.",
+    "links": [
+      "asoiaf/places-the-eyrie"
+    ],
+    "aliases": [
+      "Eyrie",
+      "Giant’s Lance"
+    ]
+  },
+  {
+    "title": "Braavos — published city plan",
+    "place": "Braavos",
+    "region": "Northwestern Essos",
+    "realm": "Essos",
+    "era": "Author map set · The Lands of Ice and Fire",
+    "kind": "art",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/the-lands-of-ice-and-fire/",
+    "inspection": "Cartographer’s page and author’s edition listing read. Image index supplied descriptions of reproductions of the plate. Original sheet not directly viewed.",
+    "note": "The indexed plate distinguishes the sea entrance, Arsenal and separate canals, basins and islands. It gives a potential plan control for the sequence described in the Braavos site study, which currently treats local island shapes as schematic.",
+    "design": "When the source plate can be checked directly, register the approach from the sea and at least one independent crossing before using any fine shoreline relationships. Keep the Titan, the Arsenal and the city a sequence of distinct places.",
+    "source": "Author’s edition listing at https://georgerrmartin.com/grrm_book/the-lands-of-ice-and-fire-map-set/. Publisher preview credit at https://www.westeros.org/Gallery/Entry/14330. Indexed map visual description at https://habr.com/ru/companies/vk/articles/405443/.",
+    "rights": "Copyrighted published cartography. Reference only. No asset license.",
+    "links": [
+      "asoiaf/places-braavos"
+    ],
+    "aliases": [
+      "Titan of Braavos",
+      "The Arsenal"
+    ]
+  },
+  {
+    "title": "Titan of Braavos — published book illustration",
+    "place": "Braavos",
+    "region": "Northwestern Essos",
+    "realm": "Essos",
+    "era": "Book companion · The World of Ice & Fire",
+    "kind": "art",
+    "creator": "Paolo Puggioni",
+    "url": "https://www.paolopuggioni.com/titan-braavos/",
+    "inspection": "Artist’s illustrated process account read. Final plate not directly viewed.",
+    "note": "Puggioni reports moving from a statue set on rocks to a structure whose legs are carved from the rock at the two sides of the water gap. His process documents why rock and monument must be designed together for this approach.",
+    "design": "Build the passage first and let the lower monument emerge from the rock on both sides. Keep the scale of ships legible at the gap. Check the material break against the book description.",
+    "source": "Artist’s account and quoted description from A Feast for Crows, Arya I. Compare the Braavos site study’s sail-in sequence.",
+    "rights": "Copyrighted book illustration and preparatory art. Reference only. No asset license.",
+    "links": [
+      "asoiaf/places-braavos"
+    ],
+    "aliases": [
+      "Titan of Braavos"
+    ]
+  },
+  {
+    "title": "Braavos and the Titan — television establishing shot",
+    "place": "Braavos",
+    "region": "Northwestern Essos",
+    "realm": "Essos",
+    "era": "HBO adaptation · Game of Thrones season 4",
+    "kind": "model",
+    "creator": "Mackevision and HBO’s visual effects team",
+    "url": "https://www.artofvfx.com/game-of-thrones-the-titan-of-braavos/",
+    "inspection": "Studio credit and production account read. Image index supplied a description of the published still. Footage and 3D environment not directly inspected.",
+    "note": "The indexed still describes small vessels in the narrow water below the sculpture, with steep rock edges framing the navigable gap. The VFX studio says the city was built as a fully digital environment.",
+    "design": "Test the gap with a ship-level viewpoint first. At regional scale preserve the water connection through the Titan to the island city. Keep the book sources for the shape and material of the original monument.",
+    "source": "Studio’s release at https://www.prnewswire.com/news-releases/mackevision-wins-emmy-award-for-visual-effects-in-game-of-thrones-272690741.html and indexed still on the cited Art of VFX page.",
+    "rights": "HBO production imagery and digital environment. Reference only. No asset license.",
+    "links": [
+      "asoiaf/places-braavos"
+    ],
+    "aliases": [
+      "Titan of Braavos"
+    ]
+  }
+]

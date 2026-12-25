@@ -1,0 +1,213 @@
+[
+  {
+    "kind": "model",
+    "title": "Yazuac · a riverside building in development",
+    "place": "Yazuac",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "EnderBomb2000 and the MCAlagaësia Team",
+    "url": "https://brisin.gr/shadeslayer/",
+    "preview": "https://brisin.gr/shadeslayer/img/yazuac.png",
+    "download": "https://brisin.gr/shadeslayer/img/yazuac.png",
+    "image": "inheritance/additions/yazuac-shadeslayer.png",
+    "dimensions": "820 × 461",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Public preview saved unchanged for private study. No open license identified. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator archive identifies the builder and location directly above the screenshot.",
+    "note": "A steep timber gable rises above a stone base between a river, a narrow road and planted fields on a flat plain. The project post identifies the building as part of an in-progress redesign.",
+    "design": "Use this angle to compare river, field and road spacing around one building. Keep Yazuac’s size, skyline and arrangement anchored to the published settlement description.",
+    "links": [
+      "inheritance/places-yazuac",
+      "inheritance/settlements-9",
+      "inheritance/plate-west",
+      "inheritance/analogues-3"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Bullridge · farming town under construction",
+    "place": "Bullridge",
+    "region": "Alagaësia · West",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "TARDIScrew, Lubenqwe and the MCAlagaësia Team",
+    "url": "https://www.youtube.com/watch?v=uOarkVtWaao",
+    "preview": "https://www.youtube.com/watch?v=uOarkVtWaao",
+    "download": "https://i.ytimg.com/vi/uOarkVtWaao/hqdefault.jpg",
+    "image": "inheritance/additions/bullridge.jpg",
+    "dimensions": "480 × 360",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Public preview saved unchanged for private study. No open license identified. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s preview specifically names Bullridge and describes the beginning of construction.",
+    "note": "A rough path passes a low roof and a rectangular foundation. Groves and fields lie beyond, with water and a low ridge on the horizon.",
+    "design": "Use the sparse relationships between road, crops and water for an early layout study. Treat individual footprints and colors as choices from the unfinished fan build.",
+    "links": [
+      "inheritance/places-bullridge",
+      "inheritance/settlements-12",
+      "inheritance/plate-west",
+      "inheritance/analogues-4"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Kirtan · orchard at the woodland edge",
+    "place": "Kirtan",
+    "region": "Alagaësia · East",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "Chingom and the MCAlagaësia Team",
+    "url": "https://www.planetminecraft.com/project/fantasyelven-kirtan-by-chingom-on-mca/",
+    "preview": "https://www.youtube.com/watch?v=CbWerFIi458",
+    "download": "https://i.ytimg.com/vi/CbWerFIi458/maxresdefault.jpg",
+    "image": "inheritance/additions/kirtan.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Public preview saved unchanged for private study. No open license identified. Reuse and distribution rights unconfirmed.",
+    "inspection": "Creator’s project page explicitly links this cinematic and explains the imaginative design.",
+    "note": "The aerial still shows fruit-bearing trees, thick hedges and small planted plots in front of a continuous conifer canopy.",
+    "design": "Use the change from dense forest to tended ground to test an approach. The builder invented these details from a mapped location without a documented town plan.",
+    "links": [
+      "inheritance/places-kirtan",
+      "inheritance/settlements-27",
+      "inheritance/plate-east",
+      "inheritance/analogues-10"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Nädindel · planting and built form under canopy",
+    "place": "Nädindel",
+    "region": "Alagaësia · East",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "_DeltaWolf_, Bacon_Nation and the MCAlagaësia Team",
+    "url": "https://www.planetminecraft.com/project/cinematic-nadindel-elven-settlement/",
+    "preview": "https://www.youtube.com/watch?v=5onb0-1jMwE",
+    "download": "https://i.ytimg.com/vi/5onb0-1jMwE/hqdefault.jpg",
+    "image": "inheritance/additions/nadindel.jpg",
+    "dimensions": "480 × 360",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Public preview saved unchanged for private study. No open license identified. Reuse and distribution rights unconfirmed.",
+    "inspection": "Dedicated Nädindel cinematic and named builder project checked. The still is a limited ground-level view.",
+    "note": "Fruit-bearing branches, nearby trunks and layered foliage occupy most of the frame. A raised block-built edge appears at upper right through leaves.",
+    "design": "Use the low view to study how foliage hides built forms. Leave the settlement footprint and architectural details open.",
+    "links": [
+      "inheritance/places-niadindel",
+      "inheritance/settlements-28",
+      "inheritance/plate-east",
+      "inheritance/analogues-11"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Small hamlet · three-site film",
+    "place": "Furnost, Reavstone and Yazuac",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "MCAlagaesia Team",
+    "url": "https://www.youtube.com/watch?v=YiItRIRnrwg",
+    "download": "https://i.ytimg.com/vi/YiItRIRnrwg/maxresdefault.jpg",
+    "image": "inheritance/additions/furnost.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Public preview saved unchanged for private study. No open license identified. Reuse and distribution rights unconfirmed.",
+    "inspection": "Matched the public channel listing to the creator’s published preview and inspected the still. The full video was not reviewed.",
+    "note": "A circle of gabled buildings opens onto a grass common with thin tracks branching between roofs. The video covers three sites and its preview gives no unambiguous bearing.",
+    "design": "Compare building spacing at the scale of a small farm cluster. Leave the still unassigned until a labelled sequence establishes the site.",
+    "links": [
+      "inheritance/settlements-18",
+      "inheritance/settlements-24",
+      "inheritance/settlements-9",
+      "inheritance/additions-0"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction",
+      "Unassigned preview"
+    ],
+    "precision": "Regional build context only. Individual site unconfirmed."
+  },
+  {
+    "kind": "model",
+    "title": "Valley roofs · three-site film",
+    "place": "Ceris, Deldarad and Eoam",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "MCAlagaesia Team",
+    "url": "https://www.youtube.com/watch?v=qkHFhxo7Dhw",
+    "download": "https://i.ytimg.com/vi/qkHFhxo7Dhw/maxresdefault.jpg",
+    "image": "inheritance/additions/ceris.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Public preview saved unchanged for private study. No open license identified. Reuse and distribution rights unconfirmed.",
+    "inspection": "Matched the public channel listing to the creator’s published preview and inspected the still. The full video was not reviewed.",
+    "note": "A rough path descends through rock and trees to clustered timber roofs. The identity of the pictured settlement is unclear from a cover shared by three sites.",
+    "design": "Use the compressed view downhill to study how roofs emerge along a path. This gives no basis for placing a house at Ceris or a pass at Eoam.",
+    "links": [
+      "inheritance/settlements-30",
+      "inheritance/settlements-5",
+      "inheritance/analogues-12",
+      "inheritance/analogues-1"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction",
+      "Unassigned preview"
+    ],
+    "precision": "Regional build context only. Individual site unconfirmed."
+  },
+  {
+    "kind": "model",
+    "title": "Burning Plains · terrain construction study",
+    "place": "Burning Plains",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "Fan reconstruction · Inheritance Cycle",
+    "creator": "MCAlagaesia Team",
+    "url": "https://www.youtube.com/watch?v=F_xMGTQIwqE",
+    "download": "https://i.ytimg.com/vi/F_xMGTQIwqE/maxresdefault.jpg",
+    "image": "inheritance/additions/burning-plains.jpg",
+    "dimensions": "1280 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by the original rights holders. Public preview saved unchanged for private study. No open license identified. Reuse and distribution rights unconfirmed.",
+    "inspection": "Matched the public channel listing to the creator’s published preview and inspected the still. The full video was not reviewed.",
+    "note": "In this work-in-progress frame, rusty channels branch across a dark spotted ground surface with intact green land at its margin. Editing controls are visible.",
+    "design": "Compare edge contrast at the transition between grassland and disturbed ground. Test a few extended fissures and scattered dark patches at different scales. The palette and precise path are inventions of the build.",
+    "links": [
+      "inheritance/studies-15",
+      "inheritance/geography-8",
+      "inheritance/plate-west"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ],
+    "precision": "Construction technique only"
+  }
+]

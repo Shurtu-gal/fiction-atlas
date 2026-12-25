@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malazan atlas reader trial</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#263536;background:#e9e2d2}
+body{margin:0}
+main{max-width:640px;margin:6vh auto;padding:25px 28px;background:#fcf5e3;border:1px solid #c6af84;border-radius:9px}
+h1,h2{font-family:Palatino,Georgia,serif;font-weight:500;margin:0 0 12px;line-height:1.15}
+a{color:#294c57;font-weight:650}
+p{margin:0 0 14px}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}
+button,.controls a{font:inherit;padding:7px 12px;border:1px solid #967a4e;border-radius:5px}
+button{background:#263f47;color:#fff8e3;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+.controls a{background:#ece1c6;color:#203a43}
+textarea{display:block;box-sizing:border-box;width:100%;min-height:96px;margin:9px 0 15px;padding:9px;font:inherit;border:1px solid #bba57f;border-radius:4px;background:#fffbee}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Malazan atlas reader trial</h1>
+  <section id="setup">
+    <p>Open both atlases in separate tabs and set each to <strong>Before Chapter 2</strong>. Leave the redesign at its world overview. Return here to begin.</p>
+    <div class="controls">
+      <a href="/" target="originalAtlas">Original atlas</a>
+      <a href="http://127.0.0.1:4173/" target="newAtlas">Redesigned atlas</a>
+    </div>
+    <button id="begin" type="button">Ready for the first lookup</button>
+  </section>
+  <section id="round" hidden>
+    <h2 id="heading"></h2>
+    <p id="instruction"></p>
+    <button id="reveal" type="button">Show the question and start the timer</button>
+    <div id="lookup" hidden>
+      <p id="question"></p>
+      <p><a id="atlas-link">Open the atlas for this lookup</a></p>
+      <form id="answer-form">
+        <label for="answer">Your answer</label>
+        <textarea id="answer" required maxlength="1300"></textarea>
+        <button id="submit" type="submit">Record answer</button>
+      </form>
+    </div>
+    <p id="error" role="alert" hidden>Saving failed. Try recording this answer again.</p>
+  </section>
+  <section id="done" hidden>
+    <h2>Results saved</h2>
+    <p>Your answers and lookup times are saved on this Mac. You can return to the chat now.</p>
+  </section>
+</main>
+<script>
+const lookups = [
+  ['Redesigned', 'Where is the Mouse Quarter relative to the harbour, and what connects them?'],
+  ['Original', 'Where is Gerrom relative to the coast, and which road leads there?'],
+  ['Original', 'Where did Paran see the Bridgeburners in the opening scene, and how many did he see?'],
+  ['Redesigned', 'Where did Paran last see Laseen by the end of Chapter 1, and who accompanied him there?'],
+  ['Redesigned', 'Start at the world overview and find the coastal road. How does the road cross the terrain, and did you return to your world overview?'],
+];
+const byId = (id) => document.getElementById(id);
+const answers = [];
+let start;
+function next() {
+  const [version] = lookups[answers.length];
+  byId('heading').textContent = answers.length < 4
+    ? 'Lookup ' + (answers.length + 1) + ' of 4 · ' + version.toLowerCase() + ' atlas'
+    : 'Terrain walkthrough';
+  byId('instruction').textContent = answers.length < 4
+    ? 'Open the question when you’re ready. Switch to the specified atlas, then return here with your answer.'
+    : 'Use the redesigned atlas to orient yourself on the route, then describe what you saw.';
+  byId('reveal').textContent = answers.length < 4 ? 'Show the question and start the timer' : 'Show the terrain task';
+  byId('answer').value = '';
+  byId('reveal').hidden = false;
+  byId('lookup').hidden = true;
+}
+byId('begin').onclick = () => {
+  byId('setup').hidden = true;
+  byId('round').hidden = false;
+  next();
+};
+byId('reveal').onclick = () => {
+  const [version, question] = lookups[answers.length];
+  const original = version === 'Original';
+  const link = byId('atlas-link');
+  link.href = original ? '/' : 'http://127.0.0.1:4173/';
+  link.target = original ? 'originalAtlas' : 'newAtlas';
+  byId('question').textContent = question;
+  byId('reveal').hidden = true;
+  byId('lookup').hidden = false;
+  start = performance.now();
+};
+byId('answer-form').onsubmit = async (event) => {
+  event.preventDefault();
+  const answer = byId('answer').value.trim();
+  if (!answer) return;
+  const [version] = lookups[answers.length];
+  const result = { version, seconds: Math.round((performance.now()-start)/1000), answer };
+  if (answers.length < 4) {
+    answers.push(result);
+    next();
+    return;
+  }
+  byId('submit').disabled = true;
+  byId('error').hidden = true;
+  try {
+    const saved = await fetch('/trial-result', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify([...answers,result])
+    });
+    if (!saved.ok) throw Error('Save failed');
+    byId('round').hidden = true;
+    byId('done').hidden = false;
+  } catch {
+    byId('error').hidden = false;
+    byId('submit').disabled = false;
+  }
+};
+</script>
+</body>
+</html>

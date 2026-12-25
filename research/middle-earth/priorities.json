@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Westlands · a regional map with a rotated compass",
+    "kind": "study",
+    "region": "Westlands",
+    "place": "Westlands",
+    "pair": [
+      "middle-earth/plate-west",
+      "middle-earth/plate-gondor"
+    ],
+    "links": [
+      "middle-earth/studies-0",
+      "middle-earth/studies-1",
+      "middle-earth/studies-2",
+      "middle-earth/studies-13",
+      "middle-earth/studies-16",
+      "middle-earth/studies-18",
+      "middle-earth/terrain-notes-13",
+      "middle-earth/terrain-notes-17"
+    ],
+    "tags": [
+      "Review priority",
+      "Map gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "Turn the Westlands image clockwise before comparing the Anduin and White Mountains. The broad survey does not bound the east or south. Christopher Tolkien’s general map and later redraw have a publication history. The bends of the East Road between Weathertop and the ford illustrate edition differences.",
+    "design": "Keep the southern contour sheet local. Show relief on both banks at Emyn Muil. The two sheets place Celos on different sides of Sirith. Preserve the discrepancy and favour the contour plan for that local confluence.",
+    "precision": "Comparison at the indicated scale",
+    "url": "https://tolkiengateway.net/wiki/General_Map_of_Middle-earth",
+    "creator": "Atlas research · map history checked in Tolkien Gateway",
+    "era": "Third Age · general map and later drawing"
+  },
+  {
+    "title": "Arda · do not stretch one coastline across ages",
+    "kind": "study",
+    "region": "Beleriand",
+    "place": "Beleriand",
+    "pair": [
+      "middle-earth/companion-50",
+      "middle-earth/plate-northwest"
+    ],
+    "links": [
+      "middle-earth/companion-51",
+      "middle-earth/geography-20",
+      "middle-earth/studies-1",
+      "middle-earth/studies-2",
+      "middle-earth/studies-3",
+      "middle-earth/studies-4",
+      "middle-earth/studies-5",
+      "middle-earth/studies-6",
+      "middle-earth/studies-7",
+      "middle-earth/geography-25"
+    ],
+    "tags": [
+      "Review priority",
+      "Map gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "Use the Blue Mountains and surviving offshore landmarks to compare the older western lands with the later chart. Whole tracts have no safe modern counterpart. Númenor has a separate sheet. The western journey and Valinor depend on the model and date of the world.",
+    "design": "Keep Beleriand, Númenor and the later Westlands in dated frames. Store the Aman approach separately. Do not convert cosmological diagrams into a measured sea distance.",
+    "precision": "Comparison at the indicated scale",
+    "realm": "Arda · changing geography",
+    "era": "First through Third Ages"
+  },
+  {
+    "title": "Wilderland · separate the town from the mountain plan",
+    "kind": "study",
+    "region": "Wilderland",
+    "place": "Wilderland",
+    "pair": [
+      "middle-earth/companion-17",
+      "middle-earth/plate-northeast"
+    ],
+    "links": [
+      "middle-earth/companion-18",
+      "middle-earth/companion-37",
+      "middle-earth/companion-38",
+      "middle-earth/companion-40",
+      "middle-earth/companion-41",
+      "middle-earth/terrain-notes-9",
+      "middle-earth/geography-8"
+    ],
+    "tags": [
+      "Review priority",
+      "Map gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "Use Long Lake, Erebor and the forest river as a regional triangle. The mountain plan serves a different purpose. The two Lake-town illustrations show different conditions at one site.",
+    "design": "Keep the water approach and shore clear, retain open land between town and mountain, and date each building state. A local diagram cannot determine the width of the valley.",
+    "precision": "Comparison at the indicated scale"
+  },
+  {
+    "title": "Rivendell · compare opposite views down the valley",
+    "kind": "study",
+    "region": "Rivendell",
+    "place": "Rivendell",
+    "pair": [
+      "middle-earth/companion-25",
+      "middle-earth/companion-43"
+    ],
+    "links": [
+      "middle-earth/companion-22",
+      "middle-earth/companion-23",
+      "middle-earth/companion-24",
+      "middle-earth/companion-26",
+      "middle-earth/geography-1",
+      "middle-earth/supplied-0"
+    ],
+    "tags": [
+      "Review priority",
+      "Artwork gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "Read the gully and water first. The views looking east and west describe different horizons. Several of these drawings come from the same hand. The supplied montage adds an adaptation treatment at a different scale.",
+    "design": "Build the contour and river crossing before fitting the clustered roofs. A recognisable arch alone does not locate the house or its path.",
+    "precision": "Comparison at the indicated scale"
+  }
+]

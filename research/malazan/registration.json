@@ -1,0 +1,310 @@
+[
+  {
+    "title": "Genabackis campaigns · 1.1 and 3.1 · registration notes",
+    "region": "Genabackis campaigns · 1.1 and 3.1",
+    "place": "Genabackis campaigns",
+    "kind": "study",
+    "links": [
+      "malazan/plate-1.1",
+      "malazan/plate-3.1"
+    ],
+    "source": "review-east.md · Genabackis campaigns · 1.1 and 3.1",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "R. Tears follows the short reach north from One Eye Range into the Sogen just southwest of Sogena. The standalone image resolves the letters. — Added Tears River to the existing campaign tributary lettering path. The drawn reach uses schematic controls.\n\nR. Eryn is legible on both campaigns. It descends toward Coral from the Vision Mountains, west of the separate R. Maurik. The turn at the coast is crowded by city and map symbols. — The continuous Eryn channel enters the western recess of Coral Bay. The campaign controls put the mouth west of the city and the Stem on the other bank. The curves and width are approximate. The local 8.2 plan provides an independent coastal check.\n\nR. Gend by Genalle and R. Sogen by Sogena are legible on the enlarged first-volume plate. Gan, Toe, Letor, Maiten, Catlin, Maurik, Stem and Heath are distinct printed rivers. — Retain the existing names. The named Catlin follows the southern side of Capustan. The inlet near Dhavran and small reaches near Setta have no clear separate name.\n\nHoop, Evinor, Owndos, Ayjhan, Oraz and Shand read clearly on the larger campaign printing. The 4.2 inset independently supports Oraz. The mark under the southern lake is associated with Ket Tor. The earlier lettering can resemble Kel Tor. — Prefer the existing canonical spellings over the tentative Hope, Ortnal and Stand readings in the earlier inventory. Keep warranted search variants distinct from printed names.\n\nTulip’s and its settlement symbol are visible south of Apple in 1.1. The 3.1 coastline between Apple and Crest omits them. — Retain the settlement on the neutral atlas. Only 1.1 supplies a reference for this town.\n\nHoran is a settlement on an offshore island. Fall Isle is a printed island name. L. Blued is a water label distinct from the settlement Blued. The larger 4.2 map calls the basin Owndos Sea. — The chart places the settlements and waters separately. The island carrying Horan has no separate printed name. Lake Blued and Owndos Sea share schematic shore geometry.\n\nGreenwater Lake, Lead Sea, Pilgrim Lake, Malyn Sea and Crest Bay are recognizable water shapes. The dotted Rhivi Trail runs from Pale toward Patch, alongside the Rhivi Plain. — The atlas has corresponding water outlines and a terrain trail. The earlier eastern inventory describes the prior lookup-only treatment. Satellite waters and uncaptioned settlement dots remain unnamed.\n\nThe Twins is printed below the paired shoreline features west of Callows. Local water and relief marks crowd the label. — Retain the general position. The neutral landmark category leaves the precise landform unresolved.\n\nThe western ocean is printed as Meningalle Ocean and shares the atlas water with Seeker’s Deep. To Morn and To Elingarth give departure directions at the lower margin. Neither supplies a campaign location. The names, symbols and boundaries in the historical legend describe campaign state and stay outside the neutral geographic layer.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "Darujhistan · 1.2 and 8.1 · registration notes",
+    "region": "Darujhistan · 1.2 and 8.1",
+    "place": "Darujhistan",
+    "kind": "study",
+    "links": [
+      "malazan/plate-1.2",
+      "malazan/plate-8.1"
+    ],
+    "source": "review-east.md · Darujhistan · 1.2 and 8.1",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "Both plans show the same named features and numbered key. The compass is diagonal in the published image and the local atlas is fitted through the shoreline and city controls. The lake and wall courses, five districts, Raven Hills, named roads, outskirts and landmarks are covered by geography, lettering, or the sheet index. The following details constrain the interpretation.\n\nThe Maiten River approaches Brownrun Bay from the southwest. Maiten is the settlement west of the river. The Mole bends out from the northeastern shore, ending at the Lighthouse, and Tender Island is farther northeast across water from Worrytown.\n\nThe Foss is labelled south of Ridge. The drawn channel crosses Ridge Road and the south wall beside Marsh District. The sheet does not establish the full course through the built-up area to Daru Bay. The local terrain connections there are schematic. The card now makes that distinction.\n\nThe Second Tier Wall curves along the inland side of the lakefront. The Third Tier Wall borders the west of the Estate District. Jatem’s Worry leads east beyond that district. Gadar Quarry lies outside the east wall and north of Urs. Raven Hills and Farms sit beyond the city’s southern roads.\n\nArms Quarter, Warden Barracks, Borthen Park and High Gallows Hill have keyed positions at local precision. Quip’s Bar and Despot’s Barbican remain in the sheet lookup. The gated site names and personal holdings keep their existing access treatment. No keyed symbol certifies a footprint, elevation, or route through the streets.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "Capustan · 3.2 · registration notes",
+    "region": "Capustan · 3.2",
+    "place": "Capustan",
+    "kind": "study",
+    "links": [
+      "malazan/plate-3.2"
+    ],
+    "source": "review-east.md · Capustan · 3.2",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "Rotate the published plate 90° clockwise to put its compass north-up. It shows an irregular walled city, with the west and east gates opening to West Caravan Road and Fort Road, respectively. The north, west and east gates each have a market concourse inside. The Green lies near the northwest wall, and the Inner Square lies closer to the southern centre. South Caravan Road and Coast Road split southwest and southeast beyond the South Gate. There are two cemetery marks keyed 16. Key 23 is the Arch, near the southern centre. The regional campaigns establish the Catlin south of the city. The Capustan plate itself has no drawn river course.\n\nThe existing inventory gives the full printed key. The local plan can register neutral gates, roads, concourses and structures, preserving the selective index while leaving out story-sensitive holdings, military uses and named camps. Build terrace heights, individual building footprints and cross-river detail only from separately established evidence or present them as illustrative. The plate sets no exact scale for tying those details to the continental chart.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "Coral and surroundings · 8.2 · registration notes",
+    "region": "Coral and surroundings · 8.2",
+    "place": "Coral and surroundings",
+    "kind": "study",
+    "links": [
+      "malazan/plate-8.2"
+    ],
+    "source": "review-east.md · Coral and surroundings · 8.2",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "The north-up plan places the Trench Rises inland above the western forest, and the city at the eastern end of the bay. The campaign plates independently supply the neutral names Coral and Coral Bay. The later sheet shows a harbour at the southwest edge of the city, a road departing to the east, and a stretch of outer wall on that side. It prints the generic labels Forest, Road, Harbour and Outer Wall; the lookup qualifies Harbour as Coral Harbour for context. Forest and Road now join the existing local entries at sheet precision. The Trench Rises, forest edge, harbour and road lack a registered local fit and should not imply surveyed geometry or that the late plan describes the earlier city state. Later city naming, changed districts, named travel tracks, monuments and destinations remain in the research inventory.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "5.1 · Northern Lether · registration notes",
+    "region": "5.1 · Northern Lether",
+    "place": "5.1",
+    "kind": "study",
+    "links": [
+      "malazan/plate-5.1"
+    ],
+    "source": "review-west.md · 5.1 · Northern Lether",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "Dresh, Rennis and Trate already have world pins. The new markers follow the order of the coastal dots at Catch, Awl and Tulamesh, the inland order of First Reach and Brous, and the bank position of White Point east of the East Shake. The Brous town has an approximate inland marker. The separate Brous River stays sheet-only because the terrain lacks a distinct lower course there.\n\nBoth western printings support Saltsong’s Reach as the isolated small island below the long island on the seaward side of Katter Bight. The island is already drawn. The Lookout Mountains label uses the dry part of the relief north of the Moss. The Moss and East Shake lettering follows the existing regional channels. The northern sheet ends below White Point, so it cannot supply a link between the East Shake and Central Letheras.\n\nThe Reach follows the long drawn island on the seaward side of Katter Bight. All three western and northern printings place it north of Saltsong’s Reach. Its Northern Lether region distinguishes it in search from the Genabackis feature. Breed Bay, Reach Inlet and Fent Reach remain sheet references because the simplified northern coast obscures their individual shapes.\n\nKatter River is south of the Trate watercourse. The existing inlet cut and short drawn stream represent the Trate area. Katter and Old Katter keep separate printed forms. The atlas has too few controls here to fix the settlement and river independently. Tun, Lan, Cargo, Almas, The Manse and Five Points remain sheet references because their immediate terrain is missing or generalised. The expanded print and prose checks behind Cargo and Almas are recorded in the transcription.\n\nThe pointer to Letheras supplies direction beyond the frame. The forts, keep, tribal affiliations, border and symbol legend are inventory only. The small outpost marks cannot support a permanent geography or ownership layer.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "5.2 · Central Letheras · registration notes",
+    "region": "5.2 · Central Letheras",
+    "place": "5.2",
+    "kind": "study",
+    "links": [
+      "malazan/plate-5.2"
+    ],
+    "source": "review-west.md · 5.2 · Central Letheras",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "The 19 existing city guides cover the districts, markets, named streets and waterways, yards, docks and Settle Lake in the local frame. Docks appears twice in print and uses one lookup. Both landing groups and the upstream shipyards sit on the north bank. The Great Drain ends close to the river, with a possible connection unresolved. The regional Lether River has its separate guide on 7.1 and 9.1.\n\nWall is printed on the cropped northwestern corner. Its course has no registration to the authored city wall geometry, so it gains a local sheet reference. Settle Lake is key 4. The other numbered sites name residences, workplaces, institutions and story-sensitive buildings and remain in the private inventory. North and the plan title provide orientation and frame identification.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "7.1 · Western Lether · registration notes",
+    "region": "7.1 · Western Lether",
+    "place": "7.1",
+    "kind": "study",
+    "links": [
+      "malazan/plate-7.1"
+    ],
+    "source": "review-west.md · 7.1 · Western Lether",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "The Reaper’s Gale printing and the sharper 9.1 plate share the same base drawing. Shared settlement markers follow the Bluerose Sea’s western shore from Outbound through Jasp to the existing Bluerose pin. Korasch sits on the opposite shore southwest of Drene. Deselen and Trails follow the north side of the Dracons Sea between East Bay and Gress. The existing Dracons Sea, Ouster Sea, Bluerose Sea and Domain Ocean anchors stay in the geography register.\n\nThe regional Lether River guide follows the channel already cut through Letheras towards Gedry. The Pockface guide spans the group and centres on its western drawn islet, with a passage to the east for Reef Strait. Lekester is identified by the island itself. Ridge Island is printed as a separate name, but the group’s simplified islets lack one-to-one identification.\n\nThe placement of East Bay, Gress Bay and Deepwaters agrees with the modelled Dracons basin. Mawkesh Strait, Moon Bay, Peaks Bay, Blueglow Point, Hyacinth Passage, Hyacinth Reach, The Preserve and Sea Iban remain sheet-only. Their positions depend on headlands, islands, openings or shaped bays that the drawing generalises. Akryn Corridor stays sheet-only because the area guide for Akryn does not distinguish the narrower corridor on its eastern side.\n\nMiner Sluice, Bridle, Harness, Old Gedure, Sadon, Roster and Lenth stay sheet-only where the western coastal and river bends are compressed. Pesky small-scale dependencies around the lower Bluerose shore also leave Pearls, Stall, Wend, Santchur, Olived and the town Ouster sheet-only. The compressed Dracons margins and Pilott shore leave Obertull, Rance, Feint, Beller, Truce, Tallis, Mawkesh, Karyx, Fire, Korshenn, Twill, Ender, Port, Karn, Goss, Peck, Krass and Deal sheet-only. The symbols provide relative order without enough independent terrain controls to resolve close neighbours. Dual-use town and area names in this list refer to the town symbols.\n\nThe arrows labelled Dracons, fort symbols, affiliation wording, borders, political titles and the ambiguous labels Tiste and Brys stay in the private inventory. The older printed region-name guides depict areas on the two regional sheets. The Bluerose Mountains guide identifies the western highlands using the name from the prose. Reaper’s Gale chapter 6 also calls the same mountains the Bluerose Range. The transcription records the printed wording and related passages.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "9.1 · Western Lether · registration notes",
+    "region": "9.1 · Western Lether",
+    "place": "9.1",
+    "kind": "study",
+    "links": [
+      "malazan/plate-9.1"
+    ],
+    "source": "review-west.md · 9.1 · Western Lether",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "Rotated the Dust of Dreams plate clockwise. It shows the same coast, river junctions, settlements, mountain marks and islands as 7.1, in a tighter frame with the large northwestern title absent. Shared decisions and remaining names above apply to both copies. The two copies sharpen the evidence for spelling and placement within the drawing. They provide one geographic drawing.\n\nThe sharper print supports Deselen and Obertull, and makes Feint and Santchur legible. The fifth book’s glossary using Desden does not establish an alias for Deselen. The Atlas uses the printed name and leaves the disagreement explicit.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "10.1 · Kolanse · registration notes",
+    "region": "10.1 · Kolanse",
+    "place": "10.1",
+    "kind": "study",
+    "links": [
+      "malazan/plate-10.1"
+    ],
+    "source": "review-west.md · 10.1 · Kolanse",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "The existing Kolanse City, Kolanse Bay, White Spires Ocean and Estobanse anchors agree with the plate. Back, Danan, Hetok and Trelax gain settlement rings in the eastern valley. The ring order tracks the printed symbols along the southern side of the Ses Mountains. Hetok and Trelax flank the small inland basin in print. That basin and its channels are too small to resolve in the world terrain, so the rings describe the approximate neighbourhoods.\n\nSes Mountains, East Elan Plain, Valley of Blessed Gift and Pelasiar Sea retain their existing guides. Gest Pass sits on the western end of the relief south of Estobanse. The generic ridge there does not recover the notch, so Gest Pass remains sheet-only. The Glass Desert is a westward arrow and gains no footprint. The title Kolanse is a sheet-level heading. The printed name Estobanse Province links to the existing Estobanse region.\n\nThe Spire and North Citadel are withheld from the permanent chart. The Spire is a story-gated headland already handled by the scene registry. The southern river mouths and coastal sites are unnamed in the image. The decorative figure, compass and title are not features.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "2.1 · Seven Cities · registration notes",
+    "region": "2.1 · Seven Cities",
+    "place": "2.1",
+    "kind": "study",
+    "links": [
+      "malazan/plate-2.1"
+    ],
+    "source": "review-north.md · 2.1 · Seven Cities",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "Monkan sits northeast of Sepik, the Sepik Sea separates the group from the mainland, and the Otataral narrows separate Hissar from Dosin Pali. The Olyphara Forest belongs below its mountains and above the broad Jhag Odhan. The Ehrlitan Sea lettering belongs just west of the port, and the guide runs through water on the schematic atlas. Dhan is legible here. The third Brae name and the clipped Ugarat Odhan belong in the research inventory until a clearer reading is available. The Quon Tali and Falari arrows provide bearings only.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "2.2 · The Karas Sea and eastern coast · registration notes",
+    "region": "2.2 · The Karas Sea and eastern coast",
+    "place": "2.2",
+    "kind": "study",
+    "links": [
+      "malazan/plate-2.2"
+    ],
+    "source": "review-north.md · 2.2 · The Karas Sea and eastern coast",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "The Karas Hills bound the west of the lake, the Kundesh Hills run above the Sialk Odhan, and Bakutan Forest lies on the flank of the Caron Mountains. The printed lookup includes Lador. Its settlement symbol is north of the Lador Hills, while the nearby Ladoron label follows a separate hill. Dryj Spring, Qual Monastery and Unet Monastery are legible names at sheet precision. The Sekala flows into the south side of Karas. The earlier channel began offshore. The corrected short reach stays on the landward rim to its lake mouth. The Vathar independently meets the southern coast at Ubaryd. Keep event symbols out of the geographic lookup, while retaining independently supported place names such as Bat’rol.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "2.3 · The Clatar Sea and Aren · registration notes",
+    "region": "2.3 · The Clatar Sea and Aren",
+    "place": "2.3",
+    "kind": "study",
+    "links": [
+      "malazan/plate-2.3"
+    ],
+    "source": "review-north.md · 2.3 · The Clatar Sea and Aren",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "The enclosed Clatar Sea, Nahal and Geleen supply the main registration. Saniphir and Bylan’sh flank the Geleen Plain, with Benich north of the Bylan’sh belt and Kahr south of the plain. Rhegh Forest reads south of Kahr and northwest of Aren. The guide now lies in that gap. Preserve Dojal Odhan and Bylah Bay at sheet precision. The forest name west of Nahal and the hill above Uhlimon remain uncertain. The Vathar’s coastal outlet is corroborated by 2.2. The campaign line and numbered or crossed keys supply no geographic routes.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "4.1 · Quon Tali and Falar · registration notes",
+    "region": "4.1 · Quon Tali and Falar",
+    "place": "4.1",
+    "kind": "study",
+    "links": [
+      "malazan/plate-4.1"
+    ],
+    "source": "review-north.md · 4.1 · Quon Tali and Falar",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "Falair and Belade occupy the western peninsula, with Cabil just offshore. Walk, Belid, Strike Island and Delans sit around the Walk and Strom waters, with the Falari Sea outside the chain. The map prints Fenn Mountains for the ridge called Great Fenn Range on 6.1. At this scale Dal Hon can share the Dal Hon Plains guide. Nap Isles and Napan Isles name the same offshore group. The working Cawn Sea alias opens the inlet called Nap Sea on 6.1. Unta Bay is a separate inlet. The Aren, Drift Avalii and Sea of Storms lettering gives a direction from this sheet.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "4.2 · Northwestern Genabackis · registration notes",
+    "region": "4.2 · Northwestern Genabackis",
+    "place": "4.2",
+    "kind": "study",
+    "links": [
+      "malazan/plate-4.2"
+    ],
+    "source": "review-north.md · 4.2 · Northwestern Genabackis",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "Nape Bay and Rock Bay are within the closed Malyn Sea. The Greydog Lake guide follows its modeled basin east of Mott, with Greydog at the east end and the wood northeast of the lake. The plateau and Grinning Face labels preserve the order of the separate highland belts. Silver Lake feeds the Culvern, which joins the Maly below Ninsano Moat. Fool’s River is the independent Malybridge–Marktown–Stepmouth reach, already modeled and suitable for a guide. Each label follows its own registered water path. The corrected registry preserves the Culvern–Maly junction and keeps the western channel separate. Keep the Stick-in-Hole pair as distinct names and retain the existing Meningalle Ocean alias. The crowded crossing and eastern woodland lettering needs better evidence before promotion.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "4.3 · Pan’arak Oasis · registration notes",
+    "region": "4.3 · Pan’arak Oasis",
+    "place": "4.3",
+    "kind": "study",
+    "links": [
+      "malazan/plate-4.3"
+    ],
+    "source": "review-north.md · 4.3 · Pan’arak Oasis",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "Rotate clockwise to put the compass north up. The Old (West) Coast Road approaches from the west, below the Ancient Beach Ridge. The Stone Forest and Groves occupy the northwest and north of the oasis, while the Coral “Islands” are relief along the basin’s southern rim. Dunes and Steppes describe surrounding terrain. The Escarpment arrow gives a bearing to the southeast. The sheet can link to the broad Raraku region, with the oasis and its features available at sheet precision. The one-league bar gives a local scale without fixing the plan on the world chart. The numbered key stays in the research inventory.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "6.1 · Quon Tali · registration notes",
+    "region": "6.1 · Quon Tali",
+    "place": "6.1",
+    "kind": "study",
+    "links": [
+      "malazan/plate-6.1"
+    ],
+    "source": "review-north.md · 6.1 · Quon Tali",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "The Great Fenn Range stands north of Forest Fenn. Lake Seti is west of Ero Lake, and both are north of the Li Heng–Cawn corridor. The Idryn guide follows the printed channel under a name supplied by the gazetteer. Olonnus Sea is the north-facing inlet between the Fenn highlands and Wickan Plains. Its guide is in the water at the mouth of the schematic inlet. The Horn is the cape below Forest Horn, distinct from the adjoining Horn Ocean. The Napan Isles, Nap and Geni have their own printed names. Keep uncertain small settlements in the research inventory and treat the Korel arrow as directional.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "6.2 · Seven Cities · registration notes",
+    "region": "6.2 · Seven Cities",
+    "place": "6.2",
+    "kind": "study",
+    "links": [
+      "malazan/plate-6.2"
+    ],
+    "source": "review-north.md · 6.2 · Seven Cities",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "The second printing confirms the complete Clatar Sea outline, Ugarat Odhan east of Ugarat, and the Thalas and Jhena ranges. Its shared Ehrlitan Sea guide falls in the right coastal water. This printing supplies the full Ugarat Odhan label for the atlas. Dhan is clear on 2.1 and can retain that narrower sheet reference. The Perish, Nemil and Quon Tali arrows give bearings. The compressed name above Ugarat Odhan remains uncertain.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  },
+  {
+    "title": "6.3 · Malaz City · registration notes",
+    "region": "6.3 · Malaz City",
+    "place": "6.3",
+    "kind": "study",
+    "links": [
+      "malazan/plate-6.3"
+    ],
+    "source": "review-north.md · 6.3 · Malaz City",
+    "inspection": "Earlier comparison of plate and atlas. Implementation observations date to that review.",
+    "note": "Key 8 names the lesser channel at its northeastern mouth. Key 6 puts Riverwalk (N) on that channel’s south bank, toward the city. The revised guide follows the dry bank south of the lesser channel. Key 7 is south of the main channel. Raven Hill Park and the Old Upper Estates are printed between the channels, with the park farther south. The schematic fork compresses that span. The ridge wall is above the Redcave River, and the offshore islands and South Harbour stay tied to this city plan. Preserve Tiller and Autumn as bare names. The plan has no category for them. Farms and Pastures is a legible land-use label above Mock’s Cliff. Keep uncertain harbour lettering and existing access controls on keyed sites.",
+    "design": "Check each transferred feature against the linked print. The prior review records decisions and uncertainty. It does not certify today’s scene.",
+    "era": "Prior map review",
+    "tags": [
+      "Regional evidence"
+    ]
+  }
+]

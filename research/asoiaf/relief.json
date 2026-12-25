@@ -1,0 +1,680 @@
+[
+  {
+    "kind": "map",
+    "title": "Westeros · comparison from the Quartermaester cartographer",
+    "place": "Westeros",
+    "region": "Westeros",
+    "realm": "Known World",
+    "era": "Reconstruction · date unresolved",
+    "creator": "Ser Mountain Goat",
+    "url": "https://www.sermountaingoat.co.uk/map/",
+    "download": "https://www.sermountaingoat.co.uk/posts/google_earth/Westeros.jpg",
+    "image": "asoiaf/relief/wem.jpg",
+    "dimensions": "1328 × 3017",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "The mountain belts are dark within a pale coastal frame. Relief, water and open country are already differentiated before zooming.",
+    "design": "Compare with the unlabelled world overview from the same cartographer. Preserve ridge direction and spacing over a zoom. Never turn the brightness of labels or painted shading into elevation.",
+    "links": [
+      "asoiaf/surveys-5",
+      "asoiaf/studies-0",
+      "asoiaf/relief-3",
+      "asoiaf/recon-21"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail",
+    "further": [
+      [
+        "Quartermaester",
+        "https://quartermaester.info/"
+      ]
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Westeros · physical raised relief",
+    "place": "Westeros",
+    "region": "Westeros",
+    "realm": "Known World",
+    "era": "Reconstruction · date unresolved",
+    "creator": "Christopher Clarfin · model shown by Laughing Squid",
+    "url": "https://laughingsquid.com/westeros-3d-raised-relief-map/",
+    "download": "https://laughingsquid.com/wp-content/uploads/2026/03/Westeros-3D-Map.jpg",
+    "image": "asoiaf/relief/map0.jpg",
+    "dimensions": "1920 × 1080",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "Raking light makes connected ridge crests and valleys visible across the physical model. Open water gives the coastline a clean edge.",
+    "design": "Compare against the digital relief preview. Keep channels readable when reducing detail. Treat compression and vertical exaggeration as properties of this model, not measured heights.",
+    "links": [
+      "asoiaf/recon-21",
+      "asoiaf/relief-0",
+      "asoiaf/plate-north"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Reconstruction"
+  },
+  {
+    "kind": "map",
+    "title": "Known world · roads, forests and mountain belts",
+    "place": "Known World",
+    "region": "Known World",
+    "realm": "Known World",
+    "era": "Reconstruction · date unresolved",
+    "creator": "Adam Whitehead · Atlas of Ice and Fire",
+    "url": "https://atlasoficeandfireblog.wordpress.com/2016/03/28/details-of-the-maps-roads-mountains-forests/",
+    "download": "https://atlasoficeandfireblog.wordpress.com/wp-content/uploads/2016/03/world-map-roads-forests-mountains.png",
+    "image": "asoiaf/relief/ww.png",
+    "dimensions": "3588 × 2980",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "Areas of vegetation and relief cluster in narrow corridors and broad patches within a continuous land outline.",
+    "design": "Use the sparse sheet to find the edges of wooded slopes and crossings obscured by place names. Check these against printed passes and preserve unknown continuations beyond the paper.",
+    "links": [
+      "asoiaf/surveys-0",
+      "asoiaf/surveys-5",
+      "asoiaf/relief-4"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "The West · ocean frame",
+    "place": "Westeros",
+    "region": "Westeros",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/the-west/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/TheWest.jpg?ssl=1",
+    "image": "asoiaf/relief/westbig20.jpg",
+    "dimensions": "720 × 1080",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "Westeros shares this sheet with the opposite shore and the islands between them.",
+    "design": "Check how the Narrow Sea holds the landmasses together before moving in to individual bays. Retain the open eastern continuation.",
+    "links": [
+      "asoiaf/relief-0",
+      "asoiaf/plate-north",
+      "asoiaf/plate-south"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Free Cities · regional sheet",
+    "place": "Western Essos",
+    "region": "Western Essos",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/the-free-cities/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/FreeCities.jpg?ssl=1",
+    "image": "asoiaf/relief/frebig20.jpg",
+    "dimensions": "720 × 1080",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "From the north-south coastline, harbours lead inland along river and road corridors.",
+    "design": "Use the published map to cross-check the Quartermaester drawing. Check the eastern edge against a wider sheet rather than closing the coastline.",
+    "links": [
+      "asoiaf/plate-free",
+      "asoiaf/relief-3",
+      "asoiaf/surveys-5",
+      "asoiaf/studies-0"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Slaver’s Bay · wide sheet",
+    "place": "Southern Essos",
+    "region": "Southern Essos",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/slavers-bay/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/SlaversBay.jpg?ssl=1",
+    "image": "asoiaf/relief/slavbig20.jpg",
+    "dimensions": "1080 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "The broken peninsula lies west of a broad bay with cities along its east. Distant islands continue along the southern margin.",
+    "design": "Resolve channels through the broken coast first. Preserve the relationship between the inland road, head of the bay and coastal sites.",
+    "links": [
+      "asoiaf/plate-valyria-5",
+      "asoiaf/surveys-0",
+      "asoiaf/relief-4"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Beyond the Wall · whole northern sheet",
+    "place": "Beyond the Wall",
+    "region": "Beyond the Wall",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/beyond-the-wall/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/BeyondTheWallLowRes.jpg?ssl=1",
+    "image": "asoiaf/relief/sprbig20.jpg",
+    "dimensions": "720 × 1080",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "The mountains, wooded belt and coast frame a few very small stopping places.",
+    "design": "Test that the edge of a survey is distinguishable from a true coastal edge. Retain valley spaces at small scale.",
+    "links": [
+      "asoiaf/plate-beyond",
+      "asoiaf/relief-3"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Braavos · map detail",
+    "place": "Braavos",
+    "region": "Braavos",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/the-free-cities/braavos-for-game-of-thrones/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/Braavos_thumb.jpg?fit=360%2C392&ssl=1",
+    "image": "asoiaf/relief/brav.jpg",
+    "dimensions": "360 × 392",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "A tall sentinel and one long approach register before dozens of small islands.",
+    "design": "Use the city symbol to test recognisability. Retain multiple channels at regional scale.",
+    "links": [
+      "asoiaf/recon-22",
+      "asoiaf/places-braavos",
+      "asoiaf/relief-4"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Dragonstone · map detail",
+    "place": "Dragonstone",
+    "region": "Dragonstone",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/the-free-cities/dragonstone-for-game-of-thrones/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/Dragonstone.jpg?fit=388%2C320&ssl=1",
+    "image": "asoiaf/relief/drag.jpg",
+    "dimensions": "388 × 320",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "Curving wings rise from steep land with little flat ground at the waterline.",
+    "design": "The wing shape is an expressive convention. Check the actual exposed shore and headland against the text.",
+    "links": [
+      "asoiaf/boards-4",
+      "asoiaf/places-dragonstone",
+      "asoiaf/relief-4"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Lys · map detail",
+    "place": "Lys",
+    "region": "Lys",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/the-free-cities/lys-for-game-of-thrones/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/Lys.jpg?fit=606%2C575&ssl=1",
+    "image": "asoiaf/relief/lys.jpg",
+    "dimensions": "606 × 575",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "A line of built-up islands encloses narrow blue gaps. Several slender piers reach outside it.",
+    "design": "Preserve a legible water gap when the smaller streets disappear. Verify any bridges separately.",
+    "links": [
+      "asoiaf/plate-free",
+      "asoiaf/places-lys",
+      "asoiaf/relief-4"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Pentos · map detail",
+    "place": "Pentos",
+    "region": "Pentos",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/the-free-cities/pentos-2/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/Pentos1.jpg?fit=550%2C534&ssl=1",
+    "image": "asoiaf/relief/pent.jpg",
+    "dimensions": "550 × 534",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "Piers interrupt the enclosure at a recessed bay. Towers mark both the landward and seaward sides.",
+    "design": "Compare the mass of the enclosure to the waterfront opening. Treat tower count and interior streets as icon design.",
+    "links": [
+      "asoiaf/plate-free",
+      "asoiaf/places-pentos",
+      "asoiaf/relief-4"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Qarth · map detail",
+    "place": "Qarth",
+    "region": "Qarth",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/slavers-bay/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/Qarth_map.jpg?ssl=1",
+    "image": "asoiaf/relief/slavbig21.jpg",
+    "dimensions": "576 × 332",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "The focal mass sits beside a narrowing channel. Dry terrain extends behind the long approach.",
+    "design": "Preserve the constriction at the strait, keeping road termini distinct from the shore.",
+    "links": [
+      "asoiaf/relief-5",
+      "asoiaf/surveys-0"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Valyria · map detail",
+    "place": "Valyria",
+    "region": "Valyria",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/slavers-bay/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/Valyria.jpg?ssl=1",
+    "image": "asoiaf/relief/slavbig22.jpg",
+    "dimensions": "445 × 265",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "Broken grey relief leaves passages of different widths around a surviving island of detail.",
+    "design": "Inspect the negative space between fragments. Avoid filling straits with generalized relief.",
+    "links": [
+      "asoiaf/plate-valyria",
+      "asoiaf/places-valyria-region",
+      "asoiaf/relief-5"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Volantis · map detail",
+    "place": "Volantis",
+    "region": "Volantis",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/slavers-bay/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/Volantis_map.jpg?ssl=1",
+    "image": "asoiaf/relief/slavbig23.jpg",
+    "dimensions": "525 × 450",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "An inner circuit sits beside the river mouth while routes approach on opposite banks.",
+    "design": "Compare the two banks with the screen interpretation. Keep the bridge and the wider city at separate levels of detail.",
+    "links": [
+      "asoiaf/recon-20",
+      "asoiaf/relief-5",
+      "asoiaf/places-volantis"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Meereen and Yunkai · map detail",
+    "place": "Meereen and Yunkai",
+    "region": "Meereen and Yunkai",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/slavers-bay/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/Meereen.jpg?ssl=1",
+    "image": "asoiaf/relief/slavbig24.jpg",
+    "dimensions": "405 × 316",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "Neighbouring walled symbols differ visibly in area. Angular pyramids form a strong central group at Meereen.",
+    "design": "Ensure the two cities remain distinct in approach and footprint. Do not derive numerical area ratios from the marks.",
+    "links": [
+      "asoiaf/recon-23",
+      "asoiaf/recon-37",
+      "asoiaf/places-meereen",
+      "asoiaf/places-yunkai",
+      "asoiaf/relief-5"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Frostfangs · map detail",
+    "place": "Frostfangs",
+    "region": "Frostfangs",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/beyond-the-wall/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/frostfangs.jpg?ssl=1",
+    "image": "asoiaf/relief/sprbig21.jpg",
+    "dimensions": "679 × 521",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "Recessed passes interrupt the light crest line, with forest tapering into the valleys.",
+    "design": "Use continuous ridges with connected low ground leading away. Check the valley before adding small rock detail.",
+    "links": [
+      "asoiaf/plate-beyond",
+      "asoiaf/relief-6",
+      "asoiaf/places-frostfangs-range"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Fist of the First Men · map detail",
+    "place": "Fist of the First Men",
+    "region": "Fist of the First Men",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/beyond-the-wall/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/fist_of_the_first_men.jpg?ssl=1",
+    "image": "asoiaf/relief/sprbig22.jpg",
+    "dimensions": "417 × 417",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "A tiny broken ring in high woodland stands apart from the blue river bend.",
+    "design": "Keep the rise legible under forest cover. A single gap in canopy reads better than a large artificial clearing.",
+    "links": [
+      "asoiaf/plate-beyond",
+      "asoiaf/relief-6",
+      "asoiaf/places-fist-of-the-first-men"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Northern ranges · map detail",
+    "place": "Northern ranges",
+    "region": "Northern ranges",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/beyond-the-wall/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/Mountains.jpg?ssl=1",
+    "image": "asoiaf/relief/sprbig23.jpg",
+    "dimensions": "496 × 343",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "Overlapping spurs cast shadows toward the valley and converge on a higher spine.",
+    "design": "Compare with the forested flank. Preserve one coherent light direction and keep the pale valley floor continuous.",
+    "links": [
+      "asoiaf/relief-15",
+      "asoiaf/relief-6"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Bridge of Skulls · map detail",
+    "place": "Bridge of Skulls",
+    "region": "Bridge of Skulls",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/beyond-the-wall/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/Bridge_Of_Skulls.jpg?ssl=1",
+    "image": "asoiaf/relief/sprbig24.jpg",
+    "dimensions": "612 × 399",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "A narrow crossing spans an incised dark gorge close to the western ice terminus.",
+    "design": "Preserve the valley cut when zoomed out. Only add the fine crossing where the banks remain separate on screen.",
+    "links": [
+      "asoiaf/recon-27",
+      "asoiaf/relief-6",
+      "asoiaf/places-shadow-tower"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "The Neck · map detail",
+    "place": "The Neck",
+    "region": "The Neck",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/the-west/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/the_neck.jpg?ssl=1",
+    "image": "asoiaf/relief/westbig23.jpg",
+    "dimensions": "331 × 263",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "A very low, broken river network lies between wooded edges.",
+    "design": "Keep the marshes shallow and preserve the wider watery plain. Avoid a single widened channel standing for the whole wetland.",
+    "links": [
+      "asoiaf/plate-north",
+      "asoiaf/places-the-neck",
+      "asoiaf/relief-3"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Summer Isles · map detail",
+    "place": "Summer Isles",
+    "region": "Summer Isles",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/the-west/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/Summer_Isles_map.jpg?ssl=1",
+    "image": "asoiaf/relief/westbig24.jpg",
+    "dimensions": "638 × 427",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "A chain of very small islands curves around a larger green core.",
+    "design": "Simplify by island group and preserve open channels. Do not merge the entire arc into a continuous land bridge.",
+    "links": [
+      "asoiaf/surveys-0",
+      "asoiaf/relief-3"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Iron Islands · map detail",
+    "place": "Iron Islands",
+    "region": "Iron Islands",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/the-west/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/iron_islands_map.jpg?ssl=1",
+    "image": "asoiaf/relief/westbig25.jpg",
+    "dimensions": "306 × 259",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "Broad exposed water separates jagged island groups. Names sit well outside some shapes.",
+    "design": "Follow leader lines when transferring a label. Check the individual channels on the larger printed survey.",
+    "links": [
+      "asoiaf/plate-iron",
+      "asoiaf/places-iron-islands",
+      "asoiaf/relief-3"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Karhold · map detail",
+    "place": "Karhold",
+    "region": "Karhold",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/the-west/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/karhold_map.jpg?ssl=1",
+    "image": "asoiaf/relief/westbig26.jpg",
+    "dimensions": "642 × 643",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "A small inland marker lies west of coastal cliffs. A winding watercourse separates low ground from trees.",
+    "design": "Keep the sea cliff distant from the castle. Compare with the building study without shifting the whole settlement onto the shore.",
+    "links": [
+      "asoiaf/recon-31",
+      "asoiaf/places-karhold",
+      "asoiaf/relief-3"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  },
+  {
+    "kind": "map",
+    "title": "Stepstones · map detail",
+    "place": "Stepstones",
+    "region": "Stepstones",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/the-west/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/Stepstones_map.jpg?ssl=1",
+    "image": "asoiaf/relief/westbig27.jpg",
+    "dimensions": "500 × 241",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Compared the local image with its source context. A drawn convention or perspective can exaggerate dimensions.",
+    "note": "An irregular line of separated ridges interrupts the channel between larger shores.",
+    "design": "Preserve a passage at overview scale. Use the nearby peninsulas as orientation checks before placing individual islets.",
+    "links": [
+      "asoiaf/surveys-0",
+      "asoiaf/places-stepstones-label",
+      "asoiaf/relief-3"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Relief and scale"
+    ],
+    "category": "Cartographic detail"
+  }
+]

@@ -1,0 +1,117 @@
+[
+  {
+    "kind": "art",
+    "title": "Rivendell",
+    "place": "Rivendell",
+    "region": "Bruinen valley, Eriador",
+    "realm": "Middle-earth",
+    "era": "Third Age",
+    "creator": "Alan Lee",
+    "url": "https://scv.bu.edu/~aarondf/rivimages.html",
+    "download": "https://scv.bu.edu/~aarondf/Rivimages/tolk-lee10.jpg",
+    "image": "middle-earth/art/elf-alan-lee-rivendell.jpg",
+    "dimensions": "625 × 998",
+    "accessed": "2026-12-25",
+    "rights": "Alan Lee holds copyright. The public gallery scan credits Lee and Eriol. Private visual study only. No changes or redistribution.",
+    "inspection": "Full-size public image inspected and compared with the supplied montage. Source bytes preserved.",
+    "note": "A pale house sits on a wooded shelf beside high falls. A low single-span bridge crosses the white river beneath sheer walls that dominate the valley.",
+    "design": "Keep the building mass small relative to the gorge and show a descent to a constrained crossing. The bridge profile and building details reflect Lee’s interpretation.",
+    "category": "Settlement",
+    "tags": [
+      "External artwork",
+      "Elven settlement",
+      "Gorge"
+    ],
+    "links": [
+      "middle-earth/geography-1",
+      "middle-earth/settlements-5",
+      "middle-earth/supplied-0"
+    ]
+  },
+  {
+    "kind": "art",
+    "title": "The Fellowship in Lothlórien",
+    "place": "Lothlórien",
+    "region": "Vale of Anduin",
+    "realm": "Middle-earth",
+    "era": "Third Age",
+    "creator": "Anna Kulisz Yoo",
+    "url": "https://tolkiengateway.net/wiki/File:Anna_Kulisz_-_The_Fellowship_in_Lothlorien.jpg",
+    "download": "https://tolkiengateway.net/w/images/2/2b/Anna_Kulisz_-_The_Fellowship_in_Lothlorien.jpg",
+    "image": "middle-earth/art/elf-anna-kulisz-lothlorien.jpg",
+    "dimensions": "800 × 983",
+    "accessed": "2026-12-25",
+    "rights": "Copyright Anna Kulisz Yoo. The artist’s permission listed on Tolkien Gateway covers its use there. Private visual study only. No changes or redistribution.",
+    "inspection": "Full-size public image inspected and compared with the supplied montage. Source bytes preserved.",
+    "note": "Pale trunks rise into an unbroken gold canopy while the Fellowship appears as small silhouettes among long radial shadows. The understory is low and open.",
+    "design": "Give the woodland interior enough clear space for a group to walk together and reserve height for the broad luminous canopy. The painting supplies no positions for settlement platforms.",
+    "category": "Landscape",
+    "tags": [
+      "External artwork",
+      "Forest",
+      "Oil painting"
+    ],
+    "links": [
+      "middle-earth/geography-2",
+      "middle-earth/supplied-0"
+    ]
+  },
+  {
+    "kind": "art",
+    "title": "Butterflies Over Mirkwood",
+    "place": "Mirkwood",
+    "region": "Wilderland",
+    "realm": "Middle-earth",
+    "era": "Third Age",
+    "creator": "Ted Nasmith",
+    "url": "https://www.tednasmith.com/tolkien/butterflies-over-mirkwood/",
+    "download": "https://www.tednasmith.com/wp-content/uploads/2019/02/TN-Butterflies_Over_Mirkwood.jpg",
+    "image": "middle-earth/art/elf-ted-nasmith-mirkwood.jpg",
+    "dimensions": "1440 × 1080",
+    "accessed": "2026-12-25",
+    "rights": "Copyright Ted Nasmith, all rights reserved on artist’s image. Private visual study only. No changes or redistribution.",
+    "inspection": "Full-size public image inspected and compared with the supplied montage. Source bytes preserved.",
+    "note": "Bilbo grips a narrow branch above a ragged canopy of leafy crowns and projecting conifers. Dark butterflies stand out against the bright sky.",
+    "design": "Give the canopy an uneven silhouette with different tree heights and a marked light change above the crown line. The composition leaves routes below the canopy open.",
+    "category": "Landscape",
+    "tags": [
+      "External artwork",
+      "Forest",
+      "Canopy"
+    ],
+    "links": [
+      "middle-earth/geography-0",
+      "middle-earth/companion-31",
+      "middle-earth/supplied-0"
+    ]
+  },
+  {
+    "kind": "art",
+    "title": "Minas Tirith at Dawn",
+    "place": "Minas Tirith",
+    "region": "Gondor",
+    "realm": "Middle-earth",
+    "era": "Third Age",
+    "creator": "Ted Nasmith",
+    "url": "https://www.tednasmith.com/tolkien/minas-tirith-at-dawn/",
+    "download": "https://www.tednasmith.com/wp-content/uploads/2012/07/TN-Minas_Tirith_at_Dawn.jpg",
+    "image": "middle-earth/art/elf-ted-nasmith-minas-tirith.jpg",
+    "dimensions": "1300 × 932",
+    "accessed": "2026-12-25",
+    "rights": "Copyright Ted Nasmith, all rights reserved on artist’s image. Private visual study only. No changes or redistribution.",
+    "inspection": "Full-size public image inspected and compared with the supplied montage. Source bytes preserved.",
+    "note": "Pale walls form stacked arcs against the mountainside, with a projecting rock wedge and tall upper tower breaking the outline. The foreground has walls, slender trees and streams among green fields.",
+    "design": "Draw the skyline and city section together. Keep farmland around the lower approaches and use the painting as a massing study alongside the source text for wall color and gate positions.",
+    "category": "Built place",
+    "tags": [
+      "External artwork",
+      "City",
+      "Fortification"
+    ],
+    "links": [
+      "middle-earth/geography-7",
+      "middle-earth/settlements-10",
+      "middle-earth/supplied-0"
+    ]
+  }
+]

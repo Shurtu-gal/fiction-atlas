@@ -1,0 +1,111 @@
+[
+  {
+    "title": "Essos · the rectangle east of Qohor",
+    "kind": "study",
+    "region": "Essos",
+    "place": "Essos",
+    "pair": [
+      "asoiaf/plate-free",
+      "asoiaf/plate-valyria-5"
+    ],
+    "links": [
+      "asoiaf/geography-0",
+      "asoiaf/studies-0",
+      "asoiaf/studies-1",
+      "asoiaf/geography-2",
+      "asoiaf/geography-7",
+      "asoiaf/geography-10",
+      "asoiaf/geography-11",
+      "asoiaf/geography-28"
+    ],
+    "tags": [
+      "Review priority",
+      "Map gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "Two local surveys end at different eastings. The earlier atlas fill joins their endpoints to the outer rectangle with three artificial segments. The forest east of Qohor and the Ghiscari shore both continue past the frame. Quartermaester repeats tiles at wide scale.",
+    "design": "Check Volantis and the Gulf of Grief separately. Carry the broader geography through the frame using the published world map and mark the limit of the east survey. Keep the western peninsula and later broken shore in dated states. See the separate geography records for the Bone Mountains and Yi Ti.",
+    "precision": "Comparison at the indicated scale",
+    "locator": "Earlier review · series/asoiaf/EASTERN-EDGE.md · eastern-shore segments 15–17"
+  },
+  {
+    "title": "Sothoryos · the missing stretch of printed coast",
+    "kind": "study",
+    "region": "Sothoryos",
+    "place": "Sothoryos",
+    "pair": [
+      "asoiaf/plate-valyria",
+      "asoiaf/plate-valyria-5"
+    ],
+    "links": [
+      "asoiaf/terrain-notes-19",
+      "asoiaf/terrain-notes-20",
+      "asoiaf/geography-16",
+      "asoiaf/geography-17",
+      "asoiaf/geography-18",
+      "asoiaf/geography-19"
+    ],
+    "tags": [
+      "Review priority",
+      "Map gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "Nine of fifteen mainland points share the atlas bottom limit. The later print shows more of the western shore below that cutoff. A key covers part of the east. Naath is also cut short. The Isle of Tears leader points to the island bearing Gogossos.",
+    "design": "Check the two editions with independent transforms. Retain the west coast shown below the crop and keep water between the islands. Use the wider chart for additional coverage. Neither plate proves the shape of the whole southern continent.",
+    "precision": "Comparison at the indicated scale"
+  },
+  {
+    "title": "Iron Islands · follow the leader lines",
+    "kind": "study",
+    "region": "Iron Islands",
+    "place": "Iron Islands",
+    "pair": [
+      "asoiaf/plate-iron",
+      "asoiaf/plate-south-4"
+    ],
+    "links": [
+      "asoiaf/terrain-notes-6",
+      "asoiaf/plate-south"
+    ],
+    "tags": [
+      "Review priority",
+      "Map gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "The working Old Wyk shape falls near Blacktyde in the inset. Old Wyk is indicated between Great Wyk and Orkmont. Saltcliffe needs its own review. The mainland and the individual islands have unequal detail between the two scales.",
+    "design": "Use Seagard and the Cape of Eagles as mainland controls. Fit the island group separately, then check the water separating Pyke, Harlaw, Orkmont and Great Wyk. Never fit a small island to the midpoint of its lettering.",
+    "precision": "Comparison at the indicated scale"
+  },
+  {
+    "title": "A fortress and a capital · compare the right evidence",
+    "kind": "study",
+    "region": "Winterfell and King’s Landing",
+    "place": "Winterfell and King’s Landing",
+    "pair": [
+      "asoiaf/plate-north",
+      "asoiaf/plate-capital"
+    ],
+    "links": [
+      "asoiaf/settlements-7",
+      "asoiaf/settlements-4",
+      "asoiaf/art-review-0",
+      "asoiaf/art-review-1",
+      "asoiaf/art-review-2",
+      "asoiaf/art-review-3",
+      "asoiaf/art-review-4",
+      "asoiaf/art-review-5"
+    ],
+    "tags": [
+      "Review priority",
+      "Artwork gap"
+    ],
+    "source": "Side-by-side review · follow the paired images and supporting records",
+    "inspection": "Synthesis of linked research. External reference access is recorded on each source.",
+    "note": "The northern survey places Winterfell but its marker cannot give the size of its walls. The capital has a street plan. The fortress has separate descriptions and artist views for the gate, courts, walls, trees and surrounding settlement.",
+    "design": "Compare Winterfell to Deepwood Motte using consistent ground units and distinguish the enclosed courts from the winter town. For King’s Landing check streets and hills against the book plan first. Treat the artist’s view of the Red Keep as a skyline study.",
+    "precision": "Comparison at the indicated scale"
+  }
+]

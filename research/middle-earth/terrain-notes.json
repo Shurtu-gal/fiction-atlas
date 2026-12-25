@@ -1,0 +1,633 @@
+[
+  {
+    "title": "Westlands shore and offshore islands",
+    "place": "Bay of Belfalas",
+    "region": "Western coast",
+    "realm": "Westlands",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "The general plate shows the Gulf of Lhûn, the Baranduin estuary beside wooded Eryn Vorn, the Gwathló estuary farther southeast, Andrast and Belfalas. Tolfalas sits detached beyond the Ethir Anduin fan, off the tip of Belfalas. Himling is a separate offshore symbol in the northwest and is missing from the atlas coast.",
+    "design": "Use the innermost shore stroke from overlapping details. Keep Eryn Vorn on its peninsula and Tolfalas surrounded by water. Sea hatching gives no underwater relief. Top, east and south ends of the mainland polygon close against the chart frame. Treat those edges as an open extent in a wider view.",
+    "source": "The Return of the King, maps after the appendices, Art_P1571.jpg (overview) · The Return of the King, Art_P1572.jpg (detail 1) · The Return of the King, Art_P1574.jpg (detail 3) · The Return of the King, Art_P1575.jpg (detail 4) · The Return of the King, front matter, Art_Pxiv.jpg (contour sheet). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-westlands",
+      "middle-earth/water-tolfalas-coast",
+      "middle-earth/cover-eryn-vorn",
+      "middle-earth/plate-west-3",
+      "middle-earth/plate-northwest-3",
+      "middle-earth/plate-southwest-3",
+      "middle-earth/plate-southeast-3",
+      "middle-earth/plate-gondor"
+    ],
+    "aliases": [
+      "Tolfalas",
+      "Himling",
+      "Andrast",
+      "Eryn Vorn",
+      "Bay of Belfalas"
+    ]
+  },
+  {
+    "title": "The Water and Bywater Pool",
+    "place": "Bywater",
+    "region": "Westfarthing",
+    "realm": "Shire",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "The inset shows the Water coming from the direction of Rushock Bog, passing Hobbiton and widening by Bywater. The tighter lines here show a lane on the south side and water on its north. Farther east the Water reaches the Brandywine just upstream of the East Road bridge.",
+    "design": "At village scale widen one continuous stream beneath the Hill and keep the paired road visible. Use the short north feeder only as an unnamed, approximate connection. Pool edge, stream width, upstream continuation and the smaller inset branches need separate work before a detailed water plan.",
+    "source": "The Fellowship of the Ring, Prologue, Art_P024.jpg (ISBN 9780007322497). HarperCollins March 2009 EPUB from the 2004 reset.",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-the-water",
+      "middle-earth/water-bywater-pool-north-feeder",
+      "middle-earth/water-bywater-pool-water",
+      "middle-earth/plate-shire"
+    ],
+    "aliases": [
+      "The Water",
+      "Bywater Pool",
+      "Rushock Bog"
+    ]
+  },
+  {
+    "title": "Evendim outlet and the Stock-brook crossing",
+    "place": "Brandywine River",
+    "region": "Evendim and Eastfarthing",
+    "realm": "Eriador",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "Detail 1 places Nenuial against the Hills of Evendim and shows its outlet passing the Shire, Sarn Ford and Eryn Vorn. The inset shows the Stock-brook descending from Woody End through the Marish and entering between the bridge and Bucklebury Ferry.",
+    "design": "Join the two scales by the bridge, Old Forest and downstream ferry. Keep Stock on the west bank and Buckland on the east. Lake outline and estuary are regional approximations. Girdley Island and the Shirebourn near Deephallow are visible in the inset and lack their own standing water traces here.",
+    "source": "The Fellowship of the Ring, Prologue, Art_P024.jpg (ISBN 9780007322497) · The Return of the King, Art_P1572.jpg (detail 1). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-brandywine",
+      "middle-earth/water-evendim-lake",
+      "middle-earth/water-stock-brook",
+      "middle-earth/plate-shire",
+      "middle-earth/plate-northwest-3"
+    ],
+    "aliases": [
+      "Nenuial",
+      "Baranduin",
+      "Stock-brook",
+      "Sarn Ford",
+      "Girdley Island"
+    ]
+  },
+  {
+    "title": "Green Hill Country, Woody End and the Old Forest",
+    "place": "Woody End",
+    "region": "Eastfarthing and Buckland",
+    "realm": "Shire and Eriador",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "The Shire detail shows low hill groups south of the East Road, with broken woodland along their eastern continuation. Woodhall is at the wooded edge above the Marish. Across the Brandywine a separate Old Forest sits behind narrow Buckland and west of the Barrow-downs.",
+    "design": "Draw small overlapping rises and a broken wood above Woodhall. Check the regional Woody End polygon against the inset before carrying trees onto the Marish floor. Preserve the river and the inhabited strip between the two woods. Both ridge heights and canopy margins are schematic.",
+    "source": "The Fellowship of the Ring, Prologue, Art_P024.jpg (ISBN 9780007322497) · The Return of the King, Art_P1572.jpg (detail 1). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/ridges-green-hills",
+      "middle-earth/ridges-woody-end-hills",
+      "middle-earth/cover-wood-end",
+      "middle-earth/cover-old-wood",
+      "middle-earth/plate-shire",
+      "middle-earth/plate-northwest-3"
+    ],
+    "aliases": [
+      "Green Hill Country",
+      "Woodhall",
+      "Old Forest",
+      "Barrow-downs"
+    ]
+  },
+  {
+    "title": "The Blue Mountains on either side of the Lhûn",
+    "place": "Blue Mountains",
+    "region": "Lindon",
+    "realm": "Eriador",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "The Lhûn descends on the inland side of the northern mountains to Mithlond at the head of the Gulf. Separate mountain groups flank the water. Detail 1 shows several wood patches beside the northern range and woodland against the southern range in Harlindon.",
+    "design": "Keep the Gulf open between the two relief groups and landward of the outer havens. Break the generalized Lindon forest into printed clusters at regional zoom. The inventory’s single northern forest polygon misses the separate southern patch. The coast and headwaters need local inference at closer scales.",
+    "source": "The Return of the King, Art_P1572.jpg (detail 1) · The Return of the King, maps after the appendices, Art_P1571.jpg (overview). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-lhun",
+      "middle-earth/ridges-ered-luin",
+      "middle-earth/ridges-south-luin",
+      "middle-earth/cover-lindon-west",
+      "middle-earth/plate-northwest-3",
+      "middle-earth/plate-west-3"
+    ],
+    "aliases": [
+      "Ered Luin",
+      "Lune",
+      "Gulf of Lhûn",
+      "Mithlond",
+      "Forlond",
+      "Harlond"
+    ]
+  },
+  {
+    "title": "Evendim, the North Downs and Weather Hills",
+    "place": "Fornost",
+    "region": "Arthedain",
+    "realm": "Eriador",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "The Hills of Evendim frame the lake around the Annúminas side. The North Downs sit across open country around and beyond Fornost. The Weather Hills form a separate chain southeast of Fornost and end at Weathertop above the East–West Road.",
+    "design": "Keep the north-south spaces between these groups and keep Weathertop at the south end of its own hills. The atlas downs line stands for the North Downs. The separate South Downs east of Bree and the White Downs west of Hobbiton are visible in the plate and need their own relief records.",
+    "source": "The Return of the King, Art_P1572.jpg (detail 1). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/ridges-hills-of-evendim",
+      "middle-earth/ridges-downs",
+      "middle-earth/ridges-weather",
+      "middle-earth/plate-northwest-3"
+    ],
+    "aliases": [
+      "Emyn Uial",
+      "Annúminas",
+      "North Downs",
+      "Weather Hills",
+      "Amon Sûl"
+    ]
+  },
+  {
+    "title": "Hoarwell, Bruinen and the Greyflood below Tharbad",
+    "place": "Tharbad",
+    "region": "Eriador river country",
+    "realm": "Eriador",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "The East–West Road crosses the Hoarwell at Last Bridge and the Bruinen farther east below Rivendell. The rivers meet downstream of both crossings. The Glanduin approaches from the Misty Mountains through the separately marked Swanfleet wetland by Tharbad. The Greyflood continues to the coast past Lond Daer.",
+    "design": "Keep Bruinen and Hoarwell distinct above their joint channel and check the Tharbad crossing at the wetland’s west end. The common Greyflood join generalizes several wetland marks. Treat the fen channels and tide line at Lond Daer as unresolved.",
+    "source": "The Return of the King, Art_P1572.jpg (detail 1) · The Return of the King, Art_P1573.jpg (detail 2) · The Return of the King, Art_P1574.jpg (detail 3). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-hoarwell",
+      "middle-earth/water-bruinen",
+      "middle-earth/water-greyflood",
+      "middle-earth/water-glanduin",
+      "middle-earth/plate-northwest-3",
+      "middle-earth/plate-northeast-3",
+      "middle-earth/plate-southwest-3"
+    ],
+    "aliases": [
+      "Mitheithel",
+      "Loudwater",
+      "Gwathló",
+      "Swanfleet",
+      "Last Bridge",
+      "Lond Daer"
+    ]
+  },
+  {
+    "title": "The Misty Mountains, Lórien and the Gladden",
+    "place": "Lórien",
+    "region": "Misty Mountains and upper Anduin",
+    "realm": "Westlands",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "The printed mountain backbone runs south from Gundabad past High Pass, Moria and Fangorn toward the Gap. Gladden River reaches the Anduin amid field and marsh marks north of Lórien. The Golden Wood occupies part of the west-bank approach around the Celebrant and Nimrodel.",
+    "design": "Open a pass above Rivendell and preserve the Gap south of Isengard. The northern bend of the atlas spine also absorbs relief toward Angmar, which the plates distinguish. Hold the wood clear of the Anduin channel. Gladden wetland detail and the Lórien tributaries lack standing cover or channel detail.",
+    "source": "The Return of the King, Art_P1572.jpg (detail 1) · The Return of the King, Art_P1573.jpg (detail 2) · The Return of the King, Art_P1574.jpg (detail 3) · The Return of the King, maps after the appendices, Art_P1571.jpg (overview). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/ridges-misty",
+      "middle-earth/water-gladden",
+      "middle-earth/cover-golden-wood",
+      "middle-earth/plate-northwest-3",
+      "middle-earth/plate-northeast-3",
+      "middle-earth/plate-southwest-3",
+      "middle-earth/plate-west-3"
+    ],
+    "aliases": [
+      "Hithaeglir",
+      "Sîr Ninglor",
+      "Gladden Fields",
+      "Loeg Ningloron",
+      "Nimrodel",
+      "Celebrant"
+    ]
+  },
+  {
+    "title": "Grey Mountains and the northern chart edge",
+    "place": "Withered Heath",
+    "region": "Ered Mithrin and Forodwaith",
+    "realm": "Rhovanion and the north",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "The Grey Mountains extend east from near Gundabad. At their eastern end the detail shows two arms with the Withered Heath between them. Forodwaith is a broad label above the furthest relief and nearly disappears into the north frame.",
+    "design": "Keep the eastern arms detached across the heath and avoid fusing them to Erebor. The exact split and flank grades remain schematic. The Forodwaith tint is an atlas treatment of a named north. The plate gives neither a surveyed tundra boundary nor the land’s far northern extent.",
+    "source": "The Return of the King, maps after the appendices, Art_P1571.jpg (overview) · The Return of the King, Art_P1572.jpg (detail 1) · The Return of the King, Art_P1573.jpg (detail 2). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/ridges-grey",
+      "middle-earth/ridges-grey-north-arm",
+      "middle-earth/cover-forodwaith",
+      "middle-earth/plate-west-3",
+      "middle-earth/plate-northwest-3",
+      "middle-earth/plate-northeast-3"
+    ],
+    "aliases": [
+      "Ered Mithrin",
+      "Withered Heath",
+      "Forodwaith",
+      "Mount Gundabad"
+    ]
+  },
+  {
+    "title": "Erebor, Long Lake and the northern forest waterways",
+    "place": "Long Lake",
+    "region": "Northern Rhovanion",
+    "realm": "Rhovanion",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "Erebor stands apart immediately north of Long Lake. The Forest River comes from the Grey Mountains, crosses northern Mirkwood by the Wood-elves and reaches the lake from the west. The forest continues south past the Old Forest Road and bows inward at the East Bight before widening around Dol Guldur.",
+    "design": "Use a single mountain mass with a visible lake and western inlet at regional scale. Keep Esgaroth’s water setting. Keep the east-side indentation at the East Bight and a narrow Old Forest Road corridor. Mountains of Mirkwood are separately printed inside the woods and absent as a standing ridge. Lake banks and river widths need closer evidence.",
+    "source": "The Return of the King, Art_P1573.jpg (detail 2). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-long-lake-water",
+      "middle-earth/water-forest-river",
+      "middle-earth/ridges-erebor",
+      "middle-earth/cover-mirkwood-cover",
+      "middle-earth/plate-northeast-3"
+    ],
+    "aliases": [
+      "Lonely Mountain",
+      "Esgaroth",
+      "Forest River",
+      "East Bight",
+      "Dol Guldur"
+    ]
+  },
+  {
+    "title": "The Celduin and the Sea of Rhûn",
+    "place": "Sea of Rhûn",
+    "region": "Eastern Rhovanion and Rhûn",
+    "realm": "Rhûn",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "Celduin continues from Long Lake and receives Carnen from the Iron Hills before entering the northwest side of the Sea of Rhûn. Detail 2 shows the projecting shoreline, deep southern bay and distinct northeastern woods. A stippled interruption inside the eastern basin is consistent with an island.",
+    "design": "Route Carnen to the single downstream channel and use the south overlap to check the two tips around the bay. At Long Lake, preserve the separate west-bank Forest River inlet and southern Celduin outflow. The island’s outline is inferred. The southwestern hill symbols lack a standing ridge and the plates give little terrain beyond the shores.",
+    "source": "The Return of the King, Art_P1573.jpg (detail 2) · The Return of the King, Art_P1575.jpg (detail 4) · The Return of the King, maps after the appendices, Art_P1571.jpg (overview). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-running",
+      "middle-earth/water-carnen",
+      "middle-earth/water-rhun-basin",
+      "middle-earth/ridges-iron",
+      "middle-earth/cover-rhun-northeast-wood",
+      "middle-earth/plate-northeast-3",
+      "middle-earth/plate-southeast-3",
+      "middle-earth/plate-west-3"
+    ],
+    "aliases": [
+      "River Running",
+      "Celduin",
+      "Redwater",
+      "Carnen",
+      "Iron Hills",
+      "Sea of Rhûn"
+    ]
+  },
+  {
+    "title": "Rohan’s western gap and northern plain",
+    "place": "Fords of Isen",
+    "region": "Rohan and Enedwaith",
+    "realm": "Rohan",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "The Isen descends through the Isengard valley, crosses the Gap at the Fords and turns west to the coast. Adorn arrives from the White Mountains to join it west of the crossing. Fangorn is a distinctly shaded forest on the eastern mountain flank above the West Emnet.",
+    "design": "Keep a low gap between ranges, a visibly separate Adorn and open land between Fangorn and Edoras. Make Westfold, Eastfold, the Emnets and the Wold read as broad landforms. The Riddermark polygon is an illustrative plain tint and supplies neither a botanical boundary nor an exact realm border.",
+    "source": "The Return of the King, Art_P1574.jpg (detail 3) · The Return of the King, Art_P1575.jpg (detail 4) · The Return of the King, Art_P1572.jpg (detail 1). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-isen",
+      "middle-earth/water-adorn",
+      "middle-earth/cover-fangorn-cover",
+      "middle-earth/cover-riddermark",
+      "middle-earth/plate-southwest-3",
+      "middle-earth/plate-southeast-3",
+      "middle-earth/plate-northwest-3"
+    ],
+    "aliases": [
+      "Angren",
+      "Adorn",
+      "Gap of Rohan",
+      "Isengard",
+      "Fangorn",
+      "Westfold"
+    ]
+  },
+  {
+    "title": "White Mountains, Snowbourn and the Anfalas hills",
+    "place": "Edoras",
+    "region": "Rohan and western Gondor",
+    "realm": "Rohan and Gondor",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "The White Mountains separate Rohan and Gondor. The Snowbourn emerges by Edoras on the northern side and reaches the Entwash. The Lefnui runs south to the coast east of Andrast. The map separates low Pinnath Gelin behind Anfalas and the Belfalas uplands southeast of the Edhellond inlet.",
+    "design": "Keep northern and coastal drainage on opposite faces. Treat the Snowbourn within the Harrowdale approach as a local refinement. Preserve the Lefnui mouth at the western end of Anfalas, the low coastal hill belt and the separate Belfalas peninsula terrain. Regional symbols and ridge widths give no absolute elevations.",
+    "source": "The Return of the King, maps after the appendices, Art_P1571.jpg (overview) · The Return of the King, Art_P1574.jpg (detail 3) · The Return of the King, Art_P1575.jpg (detail 4) · The Return of the King, front matter, Art_Pxiv.jpg (contour sheet). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-snowbourn",
+      "middle-earth/water-lefnui",
+      "middle-earth/ridges-white",
+      "middle-earth/ridges-pinnath-gelin",
+      "middle-earth/ridges-belfalas-upland",
+      "middle-earth/plate-west-3",
+      "middle-earth/plate-southwest-3",
+      "middle-earth/plate-southeast-3",
+      "middle-earth/plate-gondor"
+    ],
+    "aliases": [
+      "Ered Nimrais",
+      "Snowbourn",
+      "Lefnui",
+      "Pinnath Gelin",
+      "Belfalas",
+      "Dor-en-Ernil"
+    ]
+  },
+  {
+    "title": "The Great River, Emyn Muil and the Cair Andros split",
+    "place": "Anduin",
+    "region": "Wilderland and eastern Gondor",
+    "realm": "Westlands",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "Read the trunk past the Old Ford and Undeeps into the Emyn Muil and over Rauros, then south to Cair Andros. The contour sheet shows a split around the island upstream of Osgiliath. Both printed banks carry Emyn Muil relief, with a broader hilled area on the east.",
+    "design": "Keep the island dry and rejoin both channels below it. The two existing Emyn axes are east of the atlas river centreline. Recheck the western group against the plate and keep the river corridor clear. The printed Langwell and Greylin headwaters lack separate standing traces. Branch widths and passes through the hills need closer evidence.",
+    "source": "The Return of the King, maps after the appendices, Art_P1571.jpg (overview) · The Return of the King, Art_P1573.jpg (detail 2) · The Return of the King, Art_P1575.jpg (detail 4) · The Return of the King, front matter, Art_Pxiv.jpg (contour sheet). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-anduin",
+      "middle-earth/water-anduin-east-branch",
+      "middle-earth/ridges-emyn",
+      "middle-earth/ridges-emyn-muil-east",
+      "middle-earth/plate-west-3",
+      "middle-earth/plate-northeast-3",
+      "middle-earth/plate-southeast-3",
+      "middle-earth/plate-gondor"
+    ],
+    "aliases": [
+      "Anduin",
+      "Old Ford",
+      "Undeeps",
+      "Emyn Muil",
+      "Rauros",
+      "Cair Andros"
+    ]
+  },
+  {
+    "title": "Entwash delta, Wetwang and the Dead Marshes",
+    "place": "Mouths of Entwash",
+    "region": "East Rohan and northern Ithilien",
+    "realm": "Rohan and Gondor",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "South of Rauros the Entwash reaches the Anduin from Rohan in a multi-branch fan. Mering Stream runs down past the beacon foothills into that fan. Nindalf is on the opposite bank. Dead Marshes marks lie farther north and east toward Dagorlad and Morannon.",
+    "design": "Draw three representative mouth lines with separate Anduin joins and feed Mering into the southern Entwash system. Distinguish wet ground from open channel water. Maintain the two named wetland centres and leave their transition soft. Exact mouths and seasonal boundary changes are unresolved.",
+    "source": "The Return of the King, Art_P1574.jpg (detail 3) · The Return of the King, Art_P1575.jpg (detail 4) · The Return of the King, front matter, Art_Pxiv.jpg (contour sheet). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-entwash",
+      "middle-earth/water-entwash-north-mouth",
+      "middle-earth/water-entwash-middle-mouth",
+      "middle-earth/water-mering-stream",
+      "middle-earth/cover-dead-marsh",
+      "middle-earth/cover-nindalf",
+      "middle-earth/plate-southwest-3",
+      "middle-earth/plate-southeast-3",
+      "middle-earth/plate-gondor"
+    ],
+    "aliases": [
+      "Onodló",
+      "Mering Stream",
+      "Nindalf",
+      "Wetwang",
+      "Dead Marshes",
+      "Dagorlad"
+    ]
+  },
+  {
+    "title": "The beacon woods and eastern White Mountain foothills",
+    "place": "Anórien",
+    "region": "Eastern White Mountains and North Ithilien",
+    "realm": "Gondor",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "The contour sheet puts wooded Halifirien close to the Mering Stream and Eilenach farther east in Drúadan Forest. Mindolluin backs Minas Tirith on the west side of the river. Emyn Arnen is a discrete hill group across the river in the southern bend.",
+    "design": "Show the beacons as local rises above the Anórien road. Keep Firien Wood and Drúadan Forest as separate foothill groups and preserve the city’s rising approach from the plain. Leave the Anduin floodplain open between the rocky city backdrop and Emyn Arnen. The sheet gives no terrain mesh or individual tree lines.",
+    "source": "The Return of the King, front matter, Art_Pxiv.jpg (contour sheet) · The Return of the King, Art_P1575.jpg (detail 4). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/ridges-halifirien",
+      "middle-earth/ridges-eilenach",
+      "middle-earth/ridges-mindolluin",
+      "middle-earth/ridges-emyn-arnen",
+      "middle-earth/cover-firien-wood",
+      "middle-earth/cover-druadan-forest",
+      "middle-earth/plate-gondor",
+      "middle-earth/plate-southeast-3"
+    ],
+    "aliases": [
+      "Halifirien",
+      "Firien Wood",
+      "Eilenach",
+      "Drúadan Forest",
+      "Mindolluin",
+      "Emyn Arnen"
+    ]
+  },
+  {
+    "title": "Ciril, Ringló and the Edhellond inlet",
+    "place": "Edhellond",
+    "region": "Lamedon and Belfalas",
+    "realm": "Gondor",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "The numbered details show Morthond descending from the White Mountains below Erech. The Ciril feeds Ringló in Lamedon. Ringló and Morthond meet inland of their common inlet by Edhellond. The independent contour sheet shows the Ciril and Ringló join before the downstream line leaves its frame.",
+    "design": "Check the westward lower outlet against the coast on detail 3 and keep Dol Amroth on the separate headland outside it. Preserve each inland valley and the order of the joins. The stitched mouth represents the broad connection and gives limited evidence for small tidal channels or quays.",
+    "source": "The Return of the King, Art_P1574.jpg (detail 3) · The Return of the King, Art_P1575.jpg (detail 4) · The Return of the King, front matter, Art_Pxiv.jpg (contour sheet). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-morthond",
+      "middle-earth/water-ringlo",
+      "middle-earth/water-ciril",
+      "middle-earth/plate-southwest-3",
+      "middle-earth/plate-southeast-3",
+      "middle-earth/plate-gondor"
+    ],
+    "aliases": [
+      "Morthond",
+      "Blackroot",
+      "Ringló",
+      "Ciril",
+      "Edhellond"
+    ]
+  },
+  {
+    "title": "The five rivers of Lebennin",
+    "place": "Lebennin",
+    "region": "Lower Anduin and Linhir",
+    "realm": "Gondor",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "The contour sheet shows Celos joining Sirith from the west, with the Sirith reaching the Anduin near Pelargir. The general sheet places Celos on the other side of Sirith. Erui joins the main river upstream, and Gilrain meets Serni at Linhir before their common coastal reach.",
+    "design": "Use the contour arrangement in regional views and explicitly preserve that edition discrepancy in the evidence. The standing line carries the Serni name below Linhir. Preserve the two Linhir branches, the Pelargir-side mouth and the separate Erui confluence. Riverbank section and tidal reach remain approximate.",
+    "source": "The Return of the King, front matter, Art_Pxiv.jpg (contour sheet) · The Return of the King, Art_P1574.jpg (detail 3) · The Return of the King, Art_P1575.jpg (detail 4). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-erui",
+      "middle-earth/water-sirith",
+      "middle-earth/water-celos",
+      "middle-earth/water-gilrain",
+      "middle-earth/water-serni",
+      "middle-earth/plate-gondor",
+      "middle-earth/plate-southwest-3",
+      "middle-earth/plate-southeast-3"
+    ],
+    "aliases": [
+      "Erui",
+      "Sirith",
+      "Celos",
+      "Gilrain",
+      "Serni",
+      "Linhir",
+      "Pelargir"
+    ]
+  },
+  {
+    "title": "Ethir Anduin, the Poros and the Harnen",
+    "place": "Ethir Anduin",
+    "region": "Lower Anduin, South Ithilien and Near Harad",
+    "realm": "Gondor and Harad",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "Poros flows west through its Harad Road crossing to join the Anduin upstream of the Ethir fan. On detail 4 Harnen runs from the southern mountains to its own coastal mouth far beyond Poros, with a separate Harad Road crossing. Its farther reaches lie outside the close Gondor sheet.",
+    "design": "Use the lower trunk and two displayed arms as a generalized Ethir fan, checking its seaward openings against the coastline and Tolfalas. The contour drawing shows additional mouth channels. Check three distinct water networks and leave unmapped southern and eastern country unfilled at closer zoom.",
+    "source": "The Return of the King, front matter, Art_Pxiv.jpg (contour sheet) · The Return of the King, Art_P1574.jpg (detail 3) · The Return of the King, Art_P1575.jpg (detail 4). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-ethir-north",
+      "middle-earth/water-ethir-south",
+      "middle-earth/water-poros",
+      "middle-earth/water-harnen",
+      "middle-earth/plate-gondor",
+      "middle-earth/plate-southwest-3",
+      "middle-earth/plate-southeast-3"
+    ],
+    "aliases": [
+      "Mouths of Anduin",
+      "Crossings of Poros",
+      "Harad Road",
+      "Harnen"
+    ]
+  },
+  {
+    "title": "Morgul Vale, Udûn and the mountain entrances to Mordor",
+    "place": "Udûn",
+    "region": "Northwestern Mordor and Ithilien",
+    "realm": "Mordor and Gondor",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "The northern and western rims meet around Udûn. Morannon opens north onto Dagorlad, and Isenmouthe is the narrow second opening south toward Gorgoroth. Farther down the western rim, Morgulduin descends from Minas Morgul toward Osgiliath and the Anduin. Orodruin has its own isolated symbol west of Barad-dûr, which stands at an Ash Mountains projection.",
+    "design": "Preserve both Udûn gaps and the Morgul Vale corridor when widening ridges. Give Orodruin a separate mass and show the plateau under its own subdued, illustrative surface. Confirm passes and the short Morgulduin confluence against the contour sheet. Symbols and ink provide no engineered gate dimensions or exact plateau limits.",
+    "source": "The Return of the King, Art_P1575.jpg (detail 4) · The Return of the King, front matter, Art_Pxiv.jpg (contour sheet). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-morgulduin",
+      "middle-earth/ridges-ephel",
+      "middle-earth/ridges-lithui",
+      "middle-earth/ridges-udun-west-spur",
+      "middle-earth/ridges-udun-east-spur",
+      "middle-earth/ridges-ash-spur",
+      "middle-earth/ridges-orodruin-cone",
+      "middle-earth/cover-gorgoroth",
+      "middle-earth/plate-southeast-3",
+      "middle-earth/plate-gondor"
+    ],
+    "aliases": [
+      "Morannon",
+      "Isenmouthe",
+      "Ephel Dúath",
+      "Ered Lithui",
+      "Barad-dûr",
+      "Orodruin",
+      "Plateau of Gorgoroth"
+    ]
+  },
+  {
+    "title": "Núrn and the inland Sea of Núrnen",
+    "place": "Sea of Núrnen",
+    "region": "Southern Mordor",
+    "realm": "Mordor",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien and Christopher Tolkien (source cartography)",
+    "inspection": "Local plate artwork visually checked. Corresponding JPEG bytes matched the owned EPUB assets.",
+    "note": "Detail 4 shows the lake below Gorgoroth inside Mordor’s southern rim, with a long southwest reach, a narrower northeast end and several apparent streams reaching its shores. The near Gondor contour sheet cuts off Núrn before the lake.",
+    "design": "Keep the sea an inland basin and distinguish it from the drier plateau to the northwest. The seven-point coast is an overview simplification. The streams on detail 4 have no matching standing water records. Leave their precise sources, widths, basin edge and country beyond the print extent open.",
+    "source": "The Return of the King, Art_P1575.jpg (detail 4) · The Return of the King, maps after the appendices, Art_P1571.jpg (overview) · The Return of the King, front matter, Art_Pxiv.jpg (contour sheet). HarperCollins March 2009 EPUB from the 2004 reset (Return ISBN 9780007322558).",
+    "rights": "Private research reference. No map artwork or redistribution rights recorded.",
+    "links": [
+      "middle-earth/water-nurnen-basin",
+      "middle-earth/plate-southeast-3",
+      "middle-earth/plate-west-3",
+      "middle-earth/plate-gondor"
+    ],
+    "aliases": [
+      "Núrnen",
+      "Nurn",
+      "Sea of Núrnen"
+    ]
+  }
+]

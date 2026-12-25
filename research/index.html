@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file:; style-src 'self' file:; script-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Fiction Atlas · Reference library</title>
+<link rel="stylesheet" href="shelf.css">
+<script defer src="archive.js"></script>
+<script defer src="shelf.js"></script>
+</head>
+<body>
+<div id="welcome">
+ <article>
+ <div class="mark">✧ &nbsp; FICTION ATLAS</div>
+ <h1>Reference library</h1>
+ <p>This private collection includes later maps, artwork and names from every book. It does not follow your reading progress.</p>
+ <button id="enter" class="accent">View research with spoilers →</button>
+ <small id="ready">Loading local catalogue…</small>
+ </article>
+</div>
+<main hidden>
+<header><div><div class="mark">✧ &nbsp; FICTION ATLAS &nbsp; / &nbsp; PRIVATE COLLECTION</div><h1>Reference library</h1></div>
+<div class="row"><button id="baselines">Atlas comparisons</button><button id="coverage">Coverage</button><button id="compare" disabled>Compare (0/2)</button><button id="lock">Hide</button></div></header>
+<nav id="modes" aria-label="Collection">
+<button id="art">Finished art</button><button id="latest">New studies</button><button id="places">Place index</button><button id="models">3D &amp; builds</button><button id="designs">Design pairs</button><button id="maps">Maps</button><button id="pins">Boards &amp; albums</button><button id="context">Context</button><button id="all">All references</button><button id="online">Online leads &amp; gaps</button>
+</nav>
+<p id="hint" hidden></p>
+<div id="collections" class="row" hidden aria-label="Collections">
+ <button data-set="">All boards</button>
+ <button data-set="Aerial series">Westeros aerial views</button>
+ <button data-set="Winterfell layouts">Winterfell layouts</button>
+ <button data-set="Place montages">Middle-earth montages</button>
+ <button data-set="Imgur albums">Imgur albums</button>
+ <button data-set="Regional comparisons">Regional comparisons</button>
+</div>
+<section class="controls">
+<label id="query">Search<input id="q" type="search" placeholder="Place, alias, artist or book…" autocomplete="off"></label>
+<label>Series<select id="series"></select></label>
+<label hidden>Place type<select id="placeType"></select></label>
+<label hidden>Best image evidence<select id="pictureType"></select></label>
+<label>Material<select id="kind"></select></label>
+<label>Evidence<select id="status"></select></label>
+<button id="reset">Reset</button>
+</section>
+<details id="filters"><summary>Artist, subject, region, realm and era</summary><div class="controls">
+<label>Artist<select id="creator"></select></label><label>Subject<select id="category"></select></label>
+<label>Region<select id="region"></select></label><label>Realm<select id="realm"></select></label><label>Era or edition<select id="era"></select></label>
+</div></details>
+<div class="row" id="ribbon"><span id="count" aria-live="polite"></span><label><input id="images" type="checkbox"> Local images only</label><span id="tray"></span></div>
+<section id="cards" aria-label="Search results"></section>
+<button id="more">Show more</button>
+</main>
+<dialog id="viewer" aria-labelledby="caption"><form method="dialog" class="row"><button type="button" id="previous" hidden>← Back</button><h2 id="caption">Reference</h2><button aria-label="Close">Close ×</button></form><div id="content"></div></dialog>
+</body></html>

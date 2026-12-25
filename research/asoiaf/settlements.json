@@ -1,0 +1,1068 @@
+[
+  {
+    "title": "The Shadow Tower site study",
+    "place": "The Shadow Tower",
+    "region": "The Wall",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Shadow_Tower",
+    "inspection": "Selected plate and local prose checked independently • see INDEPENDENT-REVIEW.md. Other details remain secondary.",
+    "note": "The westernmost occupied post lies by the mountains near the Wall’s western end. The Gorge offers a reported route around it.",
+    "design": "Show a compact post beneath the ice near the mountains. The position of other stations, the detailed line of the ice and the number of towers require more evidence.",
+    "source": "A Game of Thrones, The North plate. Jon III in A Game of Thrones places the station by the mountains. Jon IV in A Storm of Swords reports the Gorge bypass.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-shadow-tower"
+    ],
+    "aliases": [
+      "Shadow Tower"
+    ]
+  },
+  {
+    "title": "Castle Black site study",
+    "place": "Castle Black",
+    "region": "The Wall",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Castle_Black",
+    "inspection": "Local source register and linked source excerpts read.",
+    "note": "The Kingsroad reaches open ground below the Wall, where timber keeps and stone towers stand in an unwalled group.",
+    "design": "Let the approach road disperse into the open yard below ice that continues beyond the frame. Vary squat timber ranges and modest towers. Their placement and spacing are schematic.",
+    "source": "A Game of Thrones, The North plate. A Game of Thrones, ch. 19, Jon III, ¶70–73. See SITE-PLANS.md for the local scene check.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-castle-black"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Eastwatch by the Sea site study",
+    "place": "Eastwatch by the Sea",
+    "region": "The Wall",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "Ted Nasmith",
+    "url": "https://www.tednasmith.com/george-r-r-martin/eastwatch-by-the-sea/",
+    "inspection": "Artist page and wiki citation excerpts read. Painting details uninspected.",
+    "note": "The eastern end of the Wall meets the Bay of Seals at a small garrison port able to serve galleys. Ted Nasmith published a gouache interpretation.",
+    "design": "Give the ice a clear seaward end and lower the sightline from a compact garrison to a usable landing. The number and position of wharves and buildings are approximate.",
+    "source": "A Game of Thrones, The North plate. Jon III in A Game of Thrones identifies the station. Tyrion III reports its fisherfolk. A Feast for Crows, Samwell I, establishes the departure by sea. The North and Beyond the Wall anchor the ice terminus.",
+    "rights": "Ted Nasmith reserves all rights to the painting and website. Reference only.",
+    "links": [
+      "asoiaf/places-eastwatch-by-the-sea"
+    ],
+    "aliases": [
+      "Eastwatch",
+      "Eastwatch-by-the-Sea"
+    ]
+  },
+  {
+    "title": "Last Hearth site study",
+    "place": "Last Hearth",
+    "region": "Upper North",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Last_Hearth",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The Umber castle stands in forest near the Gift, east of the Kingsroad and north of the Last River. The plan is undocumented in the reviewed sources.",
+    "design": "At regional scale leave woodland between the castle, road and river. Use a single keep mark seen across a forest clearing. Treat any spur road and silhouette as illustrative.",
+    "source": "A Game of Thrones, The North. The World of Ice & Fire, The Seven Kingdoms: The North, adds context on the Umber seat.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-last-hearth"
+    ],
+    "aliases": [
+      "The Last Hearth"
+    ]
+  },
+  {
+    "title": "Deepwood Motte site study",
+    "place": "Deepwood Motte",
+    "region": "Wolfswood",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Deepwood_Motte",
+    "inspection": "Selected plate and local prose checked independently • see INDEPENDENT-REVIEW.md. Other details remain secondary.",
+    "note": "A longhall and watchtower crown a rounded, flat-topped hill in the northern Wolfswood. An oval palisade and ditch protect the lower bailey. Tidal flats lie northward.",
+    "design": "Frame a modest timber silhouette inside dense forest. At approach show the tower at one end of the hall and the low oval earthwork below. Keep the north coast distant and the field parcels schematic.",
+    "source": "A Game of Thrones, The North plate. A Clash of Kings, Theon II, for the flats. A Dance with Dragons, ch. 26, The Wayward Bride, for the built site.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-deepwood-motte"
+    ],
+    "aliases": [
+      "Deepwood"
+    ]
+  },
+  {
+    "title": "Karhold site study",
+    "place": "Karhold",
+    "region": "Northeastern North",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Karhold",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The Karstark castle stands on a forested river south of the Bay of Seals and west of the Grey Cliffs. Descriptions give strength and comparative scale with little exterior detail.",
+    "design": "Keep the castle mass small against the trees and make the watercourse the approach cue. A restrained keep mark reflects the evidence. The cliff bridge and paired keeps of the fan build are interpretive.",
+    "source": "A Game of Thrones, The North plate. A Storm of Swords, Bran I and Jaime V, support the castle and relative scale. The Lands of Ice and Fire, Westeros, gives its forested river setting. WesterosCraft’s Karhold project notes at https://westeroscraft.com/projects/karhold are a fan interpretation.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-karhold"
+    ],
+    "aliases": [
+      "Karl’s Hold",
+      "Karl's Hold"
+    ]
+  },
+  {
+    "title": "The Dreadfort site study",
+    "place": "The Dreadfort",
+    "region": "Northeastern North",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Dreadfort",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The Weeping Water runs below the stronghold on its north bank. Accounts give thick masonry, massive towers and pointed merlons.",
+    "design": "Use a heavy, compressed block above the river with a sharply jointed battlement profile at approach. Gate position, tower count and river crossing are unverified.",
+    "source": "A Game of Thrones, The North plate. A Dance with Dragons, ch. 12, Reek I, and ch. 17, Jon IV. The Lands of Ice and Fire, Westeros, identifies the riverbank.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-the-dreadfort"
+    ],
+    "aliases": [
+      "Dreadfort"
+    ]
+  },
+  {
+    "title": "Winterfell site study",
+    "place": "Winterfell",
+    "region": "Central North",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Winterfell",
+    "inspection": "Selected plate and local prose checked independently • see INDEPENDENT-REVIEW.md. Other details remain secondary.",
+    "note": "Winterfell sits on the Kingsroad between the Wolfswood and White Knife. Grey walls rise over uneven courts, with a broken tower and an enclosed godswood containing a dark pool and heart tree.",
+    "design": "Layer the grey curtains around uneven ground and let a broken tower distinguish the horizon. A pale trunk with red foliage marks the pool at close range. Footprints, elevations and bridge alignment are schematic.",
+    "source": "A Game of Thrones, The North plate. A Game of Thrones, ch. 2, Catelyn I, ¶1, 6–9, and ch. 8, Bran II, ¶9–16. See SITE-PLANS.md for the local scene check.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-winterfell"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Torrhen’s Square site study",
+    "place": "Torrhen’s Square",
+    "region": "Central North",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Torrhen%27s_Square",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The Tallhart seat occupies the north side of an inland lake southwest of Winterfell. Its stone walls have square towers at the corners.",
+    "design": "Read the low rectangular enclosure against open lake water. Use an inland view with a strong four-corner outline. Gate, lake access and exact geometry are undocumented.",
+    "source": "A Game of Thrones, The North plate. A Clash of Kings, ch. 37, Theon III, for walls and towers. The Lands of Ice and Fire, Westeros, for the north lake shore.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-torrhens-square"
+    ],
+    "aliases": [
+      "Torrhen's Square"
+    ]
+  },
+  {
+    "title": "White Harbor site study",
+    "place": "White Harbor",
+    "region": "Lower White Knife",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/White_Harbor",
+    "inspection": "Local source register and linked source excerpts read.",
+    "note": "The principal northern port lies at the mouth of the White Knife. Pale masonry and dark roofs rise behind the harbors, with Seal Rock marking the exposed approach.",
+    "design": "Follow the estuary toward the quays and place the city upslope. Keep the newly fortified jetty and occupied Seal Rock tied to Davos’s arrival. The precise basin contours and street plan are schematic.",
+    "source": "A Game of Thrones, The North plate. A Dance with Dragons, ch. 15, Davos II, ¶8–9 and 13–14. See SITE-PLANS.md for the local scene check.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-white-harbor"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Widow’s Watch site study",
+    "place": "Widow’s Watch",
+    "region": "Eastern coast of the North",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Widow%27s_Watch",
+    "inspection": "Selected plate and local prose checked independently • see INDEPENDENT-REVIEW.md. Other details remain secondary.",
+    "note": "The Flint seat stands near the tip of the eastern peninsula north of the Bite, with a view out to sea.",
+    "design": "Let the headland carry the identifiable profile, with a small watchful silhouette near its seaward end. A single tower is a cartographic abstraction. Masonry, exact site line and landing are undocumented.",
+    "source": "A Game of Thrones, The North. A Dance with Dragons, ch. 9, Davos I, reports a sighting of sails from the site.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-widows-watch"
+    ],
+    "aliases": [
+      "Widow's Watch"
+    ]
+  },
+  {
+    "title": "Moat Cailin site study",
+    "place": "Moat Cailin",
+    "region": "The Neck",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Moat_Cailin",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The raised Kingsroad passes through three surviving towers at the marshy north edge of the Neck. Black basalt blocks mark the lost curtain. One tower visibly leans.",
+    "design": "Keep the road narrow and visibly dry among pools, with broken towers commanding it from several sides. Exact ruin angles and flooded areas are schematic.",
+    "source": "A Game of Thrones, The North plate. A Game of Thrones, ch. 55, Catelyn VIII, for the causeway and standing ruins.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-moat-cailin"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "The Twins site study",
+    "place": "The Twins",
+    "region": "Northern Riverlands",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Twins",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "Matching stone keeps control a bridge across the swift Green Fork. A Water Tower guards the middle of the span, with moats isolating the keeps at either end.",
+    "design": "Give both banks near-symmetric silhouettes and let the central tower punctuate the grey crossing. Show a usable land approach on each bank. The connection to the Kingsroad and local outlines are approximate.",
+    "source": "A Game of Thrones, The North plate. A Game of Thrones, ch. 59, Catelyn IX, describes the crossing and the two castles.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-the-twins"
+    ],
+    "aliases": [
+      "Twins",
+      "The Crossing"
+    ]
+  },
+  {
+    "title": "Seagard site study",
+    "place": "Seagard",
+    "region": "Northern Riverlands",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Seagard",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The Mallister town and fortress face Ironman’s Bay in the shelter of the Cape of Eagles. Its Booming Tower gave warning of ships approaching from the west.",
+    "design": "Read the single bell tower above a compact coastal town and fort. Give the western horizon room in the approach frame. Dock form and the tower’s position within the walls are illustrative.",
+    "source": "A Game of Thrones, The South plate. A Clash of Kings, ch. 11, Theon I, for the bell and seaward watch. A Storm of Swords, Catelyn V, for the small fleet.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-seagard"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Riverrun site study",
+    "place": "Riverrun",
+    "region": "Upper Trident",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Riverrun",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "Riverrun occupies the wedge between the Tumblestone and the Red Fork. A floodable ditch can close off the landward side of the triangular stronghold.",
+    "design": "Carry both rivers to the east-pointing tip. Read the waterline and angled curtain as a single form. Show the landward ditch in the state attested for the scene. Wall geometry and heights are approximate.",
+    "source": "A Game of Thrones, The South. A Clash of Kings, ch. 45, Catelyn VI, for the approach and defensive geography. A Game of Thrones, Tyrion IX, for the defensive ditch and Catelyn XI for the keep.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-riverrun"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Harrenhal site study",
+    "place": "Harrenhal",
+    "region": "Gods Eye",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Harrenhal",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "Five very large fire-distorted towers and an immense curtain dominate the setting by the north shore of the Gods Eye. Only parts of the sprawling castle remain in use.",
+    "design": "Reserve far more visual ground than for a typical keep. Use asymmetrical warped crowns, dark stone and sparse occupied space at approach. The precise footprint and progression of decay remain approximate.",
+    "source": "A Clash of Kings, ch. 26, Arya VI, for the arrival and ch. 30, Arya VII, for the ruined scale and towers. A Game of Thrones, The South, for the lake setting.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-harrenhal"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "The Eyrie site study",
+    "place": "The Eyrie",
+    "region": "Vale of Arryn",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "Ted Nasmith",
+    "url": "https://www.tednasmith.com/george-r-r-martin/the-eyrie/",
+    "inspection": "Artist’s commentary and local passage notes read. The existing study records a preview inspection.",
+    "note": "Seven narrow white towers rise on the Giant’s Lance near a waterfall. The climb passes stages far below the castle, and the site overlooks the Vale.",
+    "design": "Show the mountain profile and water first, then seven compact spires high above the valley approach. Use the steep ascent as a framing cue. Nasmith’s alpine interpretation, footprints and tower spacing are illustrative.",
+    "source": "A Game of Thrones, The South plate. A Game of Thrones, ch. 34, Catelyn VI, ¶18–20 and 106–108, documents the approach, falls and seven towers. See SITE-PLANS.md.",
+    "rights": "Ted Nasmith reserves all rights to the painting and website. Reference only.",
+    "links": [
+      "asoiaf/places-the-eyrie"
+    ],
+    "aliases": [
+      "Eyrie"
+    ]
+  },
+  {
+    "title": "Gulltown site study",
+    "place": "Gulltown",
+    "region": "Vale coast",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Gulltown",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The Vale’s principal trading city sits around a natural harbor at the northern end of the Bay of Crabs, south of Runestone. Its trade can continue when inland passes close.",
+    "design": "Use a pronounced sheltering inlet with occupied quays behind the entrance, more urban than a minor fishing town and smaller than Lannisport. Wharf placement and the inland road are approximate.",
+    "source": "A Game of Thrones, The South. The World of Ice & Fire, The Seven Kingdoms: The Vale, describes the harbor. A Feast for Crows, Alayne II, mentions the port administration.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-gulltown"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "The Crag site study",
+    "place": "The Crag",
+    "region": "Westerlands coast",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Crag",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The Westerling seat faces the Sunset Sea northeast of Fair Isle. Tyrion describes a family castle slipping into ruin.",
+    "design": "Keep the coastal rock profile legible and make the sea-facing castle small and visibly worn. Use a broad landward approach. Cliff section, wall circuit and the extent of damage are illustrative.",
+    "source": "A Game of Thrones, The South, and A Feast for Crows, Iron Islands. A Storm of Swords, Tyrion III, supplies Tyrion’s assessment of its decay.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-the-crag"
+    ],
+    "aliases": [
+      "Crag"
+    ]
+  },
+  {
+    "title": "Casterly Rock site study",
+    "place": "Casterly Rock",
+    "region": "Westerlands coast",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "George R. R. Martin and Ted Nasmith",
+    "url": "https://georgerrmartin.com/notablog/2022/12/23/a-couple-of-rocks/",
+    "inspection": "Author’s commentary read. Calendar painting details uninspected.",
+    "note": "The fortress occupies a massive coastal promontory above Lannisport. Martin compares its silhouette to a crouched lion and identifies the lone summit watchtower and the caves cut into the Rock.",
+    "design": "Take the landform itself as the skyline. From the south distinguish the paired rocky projections, scale down the tiny summit tower and suggest a few sea openings. Interior levels and cliff topology are diagrammatic.",
+    "source": "A Game of Thrones, The South, and A Feast for Crows, Iron Islands. The World of Ice & Fire, The Westerlands: Casterly Rock, and Martin’s A Couple of Rocks (2022) document the form.",
+    "rights": "Author’s commentary and calendar artwork have separate authorship. Reference only.",
+    "links": [
+      "asoiaf/places-casterly-rock"
+    ],
+    "aliases": [
+      "The Rock"
+    ]
+  },
+  {
+    "title": "Lannisport site study",
+    "place": "Lannisport",
+    "region": "Westerlands coast",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Lannisport",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The trading port sits immediately south of Casterly Rock. A ring of high walls encloses an extensive urban waterfront with a fleet harbor.",
+    "design": "Frame a broad low quay line and town walls beneath the much greater mass of the Rock. Keep this harbor visually distinct from the fortress sea gates. Harbor basins, walls and street grid are schematic.",
+    "source": "A Game of Thrones, The South plate. A Feast for Crows, Iron Islands, anchors the port beside the Rock. The World of Ice & Fire, The Seven Kingdoms: The Westerlands, describes the walled harbor city.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-lannisport"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Golden Tooth site study",
+    "place": "Golden Tooth",
+    "region": "Westerlands uplands",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Golden_Tooth",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The small Lefford stronghold commands the hill-road corridor from the Riverlands into the Westerlands.",
+    "design": "Show the rise and narrowing road before the keep. Let the pass dominate a compact defensive silhouette. The precise gate arrangement, gradient and road switchbacks are unrecorded.",
+    "source": "A Game of Thrones, The South, and ch. 40, Catelyn VII, for wartime movement through the pass. The World of Ice & Fire, The Seven Kingdoms: The Westerlands, provides context.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-golden-tooth"
+    ],
+    "aliases": [
+      "The Golden Tooth",
+      "The Tooth"
+    ]
+  },
+  {
+    "title": "Maidenpool site study",
+    "place": "Maidenpool",
+    "region": "Bay of Crabs",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Maidenpool",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The south-bay port has pink stone walls, a castle on a hill and a busy harbor. Jonquil’s Pool is a freshwater bathhouse within the settlement.",
+    "design": "Use a pink curtain below the hilltop tower, with quays and shallow shore outside. A small inner court can suggest the bathhouse. Wall state changes with the story. Gate and bathhouse placement are approximate.",
+    "source": "A Game of Thrones, The South plate. A Storm of Swords, ch. 21, Jaime III, reports wartime damage. A Feast for Crows, Brienne III, IV and V, describe the port and later town fabric.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-maidenpool"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Duskendale site study",
+    "place": "Duskendale",
+    "region": "Blackwater approaches",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Duskendale",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "A headland to the south shelters a harbor town with pale walls and a market at the gate. The squat Dun Fort and its drum towers overlook the docks. Chalk cliffs rise to the north.",
+    "design": "Frame the curving shore between rocky shelter and pale cliffs. Use the low drum-towered fort over a modest walled port, with a shore road leading northeast. The market and waterfront plans remain approximate.",
+    "source": "A Feast for Crows, ch. 9, Brienne II, for the port, fort and road. A Game of Thrones, The South, anchors the town.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-duskendale"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "King’s Landing site study",
+    "place": "King’s Landing",
+    "region": "Blackwater estuary",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/A_Clash_of_Kings-Map_of_King%27s_Landing",
+    "inspection": "Local source register and linked source excerpts read.",
+    "note": "The capital stands at the Blackwater mouth with three distinct hills, a walled circuit with seven gates, and a dockside approach below the city.",
+    "design": "Follow the printed shore, gate relations and main streets. Give Aegon’s High Hill, Visenya’s Hill and Rhaenys’s Hill the Red Keep, Great Sept and Dragonpit as separate profiles. Ground heights, house blocks and waterfront joins are schematic.",
+    "source": "A Game of Thrones, The South. A Clash of Kings, front-matter King’s Landing plan. SOURCES.md and capital.md document compass rotation, shore and measured wall controls.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-kings-landing"
+    ],
+    "aliases": [
+      "King's Landing"
+    ]
+  },
+  {
+    "title": "Highgarden site study",
+    "place": "Highgarden",
+    "region": "The Reach",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Highgarden",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "Highgarden crowns a broad green hill above the Mander. Three white curtains rise in steps, with a briar labyrinth between the outer two walls.",
+    "design": "Stack white wall lines against the rounded hill and observe the river corridor at regional scale. Keep older squared towers low in the composition. The maze trace and approach grading are inferred.",
+    "source": "A Game of Thrones, The South. The World of Ice & Fire, The Reach: Highgarden, supplies the walls and hill. Catelyn II in A Clash of Kings provides route context.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-highgarden"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Oldtown site study",
+    "place": "Oldtown",
+    "region": "Lower Honeywine",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Oldtown",
+    "inspection": "Local source register and linked source excerpts read.",
+    "note": "The Honeywine opens into Whispering Sound. The Hightower stands on Battle Isle above the port and the river road follows the city waterfront.",
+    "design": "Let the solitary tall beacon lead ships into the estuary and hold the lower town to the banks. Keep the later harbor boom tied to Samwell’s scene. The city blocks and shoals are schematic.",
+    "source": "A Feast for Crows, ch. 45, Samwell V, ¶25, 34 and 76, for the approach, river road and city. A Game of Thrones, The South, supplies the regional setting.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-oldtown"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Storm’s End site study",
+    "place": "Storm’s End",
+    "region": "Shipbreaker Bay",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Storm%27s_End",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The fortress stands on cliffs above the exposed bay. A massive curved outer wall shelters a single enormous drum tower with a seaward face largely closed to the weather.",
+    "design": "Pair the heavy rounded outline with the sea cliff. Give the landward approach a broad open foreground. Cliff shape, gate geometry and the exact wall arc are schematic.",
+    "source": "A Game of Thrones, The South. A Clash of Kings, ch. 31, Catelyn III, describes the curtain and drum tower from approach.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-storms-end"
+    ],
+    "aliases": [
+      "Storm's End"
+    ]
+  },
+  {
+    "title": "Starfall site study",
+    "place": "Starfall",
+    "region": "Western Dorne",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Starfall",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The Dayne seat occupies an island at the mouth of the Torrentine below the western Red Mountains. A named tower gives the small castle an internal anchor.",
+    "design": "Keep both river channels visually open around a compact silhouette. Use one modest named tower as the vertical cue where source permits. Tower profile, crossing and shore shape are inferred.",
+    "source": "A Game of Thrones, The South. The World of Ice & Fire, Dorne: Kingdoms of the First Men, supplies the Dayne setting. A Storm of Swords, Arya VIII, names the Palestone Sword.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-starfall"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Yronwood site study",
+    "place": "Yronwood",
+    "region": "Northern Dorne",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Yronwood",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The fortress guards the southern end of the Boneway near a river mouth and the foothills above the Sea of Dorne.",
+    "design": "Sight from the pass toward low river country, with a compact stronghold commanding the transition. The landward gate, slope and local course of the road are illustrative.",
+    "source": "A Game of Thrones, The South. The World of Ice & Fire, Dorne: Kingdoms of the First Men, supplies the river and Boneway setting.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-yronwood"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Sunspear site study",
+    "place": "Sunspear",
+    "region": "Eastern Dorne",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Sunspear",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "Sea bounds the point on three sides and the shadow city stretches inland. The slender Spear Tower, domed Tower of the Sun and low dun Sandship have separate silhouettes.",
+    "design": "Frame a long coastal approach to the wall folds and straight Threefold Gate. Let close-packed fabric trail to the west. Winding Wall geometry, local streets and shore edges remain schematic.",
+    "source": "A Game of Thrones, The South plate. A Feast for Crows, ch. 2, The Captain of Guards, describes arrival from the Water Gardens. The World of Ice & Fire, Dorne, adds the coastal and urban relationships.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-sunspear"
+    ],
+    "aliases": [
+      "The Old Palace",
+      "Old Palace"
+    ]
+  },
+  {
+    "title": "Braavos site study",
+    "place": "Braavos",
+    "region": "Northwestern Essos",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Braavos",
+    "inspection": "Local source register and linked source excerpts read.",
+    "note": "A sea gap under the Titan leads into a sheltered lagoon, past the fortified Arsenal and into islands connected by bridges over narrow canals.",
+    "design": "Put the Titan at the threshold and lay the city low behind it, using bridges and land gaps to show the island fabric. The voyage line, islands and crossings are schematic.",
+    "source": "A Feast for Crows, ch. 6, Arya I, ¶21–33 and 41–46, describes the sail-in sequence. A Dance with Dragons, The Free Cities, supplies regional coast. Jonathan Roberts’s Braavos sheet in The Lands of Ice and Fire is a published plan for further comparison.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-braavos"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Lorath site study",
+    "place": "Lorath",
+    "region": "Shivering Sea",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Lorath",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The smallest Free City grew from fishing villages on the western side of the largest island at the mouth of Lorath Bay. The major maze on Lorassyon occupies a different island.",
+    "design": "Frame a modest fishing waterfront against exposed outer water, with the Lorassyon shore separate. Wharf, urban skyline and circuit are schematic. The ancient maze has its own island context.",
+    "source": "A Dance with Dragons, The Free Cities. The World of Ice & Fire, The Free Cities: Lorath, supplies the island relationship and origins.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-lorath-town"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Pentos site study",
+    "place": "Pentos",
+    "region": "Western Essos",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Pentos",
+    "inspection": "Local source register and linked source excerpts read.",
+    "note": "A sheltered bay fronts high walls, tiled roofs and square brick towers. The Sunrise Gate opens onto the overland route toward the Rhoyne.",
+    "design": "Set a repeating square tower rhythm over a low bay shore and include glimpses of enclosed estates. Give the east gate an inland approach. The harbor outline, estate positions and rampart trace are illustrative.",
+    "source": "A Dance with Dragons, The Free Cities plate. A Game of Thrones, ch. 3, Daenerys I, ¶4, 10 and 38, for city fabric. A Dance with Dragons, Tyrion II, for the eastward departure.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-pentos"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Myr site study",
+    "place": "Myr",
+    "region": "Sea of Myrth",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Myr",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "Myr stands on the eastern shore of the Sea of Myrth where a mainland Valyrian road meets the coast. The walled trading city has waterfront shrines.",
+    "design": "Let the enclosed water and mainland road converge on one low walled harbor mass. Suggest a red temple among smaller waterfront structures. Wharf profile and shrine positions are inferred.",
+    "source": "A Dance with Dragons, The Free Cities. The World of Ice & Fire, The Quarrelsome Daughters, and A Storm of Swords, Arya VIII, supply the city and a temple reference.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-myr"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Tyrosh site study",
+    "place": "Tyrosh",
+    "region": "Stepstones",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Tyrosh",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "Tyrosh is an island fortress by the northeastern Stepstones, with the Bleeding Tower at the harbor entrance and fused black stone in its inner walls.",
+    "design": "Show a dark inner circuit behind the lower harbor district and make the mouth tower the ship’s first cue. Island relief and the configuration of the harbor and walls remain schematic.",
+    "source": "A Dance with Dragons, The Free Cities. The World of Ice & Fire, The Quarrelsome Daughters, describes the walls. A Feast for Crows, Samwell IV, gives the passage by the Bleeding Tower.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-tyrosh"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Lys site study",
+    "place": "Lys",
+    "region": "Summer Sea",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Lys",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "Lys is a walled trading city on a fertile island off the Orange Shore, with palms and fruit trees and clear blue-green water.",
+    "design": "Give the southern sea approach a distinct open-water interval and keep vegetation visible behind the wall line. Gardens can inform texture. The precise harbor, relief and skyline are illustrative.",
+    "source": "A Dance with Dragons, The Free Cities. The World of Ice & Fire, The Quarrelsome Daughters, for fertile island, walls and maritime trade.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-lys"
+    ],
+    "aliases": [
+      "Lys the Lovely"
+    ]
+  },
+  {
+    "title": "Qohor site study",
+    "place": "Qohor",
+    "region": "Forest of Qohor",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Qohor",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The walled city meets the Qhoyne at the western edge of its namesake forest. A land route heads farther east and timber travels downriver.",
+    "design": "Let the tree line and river divide the approach. Set a stone gate on the land corridor with a low river landing as a trade cue. Landing, gate and street positions remain inferred.",
+    "source": "A Dance with Dragons, The Free Cities, for road context. The World of Ice & Fire, The Free Cities: Qohor, for placement, walls and commerce.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-qohor"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Norvos site study",
+    "place": "Norvos",
+    "region": "Hills of Norvos",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Norvos",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "Upper Norvos stands on a hill above the Noyne and has a stone wall. The lower city occupies muddy banks with wharves and a timber palisade.",
+    "design": "Use the steep vertical separation as the city’s primary form. Show riverside activity below the hill enclosure, with the priestly fortress and bells suggested above. Use the Sinner’s Steps as the connector and keep their precise grading approximate.",
+    "source": "A Dance with Dragons, The Free Cities. A Feast for Crows, ch. 2, The Captain of Guards, recalls the cities and bells. The World of Ice & Fire, The Free Cities: Norvos, supplies their defenses and the Sinner’s Steps.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-norvos"
+    ],
+    "aliases": [
+      "Great Norvos"
+    ]
+  },
+  {
+    "title": "Volantis site study",
+    "place": "Volantis",
+    "region": "Lower Rhoyne",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Volantis",
+    "inspection": "Local source register and linked source excerpts read.",
+    "note": "Both banks of the lower Rhoyne carry urban fabric. The occupied Long Bridge joins them, the Black Walls enclose the older east-bank core, and the western bank fronts the port.",
+    "design": "Use the bridge as the river crossing visible from afar and separate its crowded deck from the wall and quays. Allow the red temple a distinct mass. Bridge approaches, street edges and block positions are schematic.",
+    "source": "A Dance with Dragons, The Free Cities and ch. 27, Tyrion VII, ¶28, 31–33 and 57–68. See SITE-PLANS.md.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-volantis"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Mantarys site study",
+    "place": "Mantarys",
+    "region": "Northern Valyrian marches",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Mantarys",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "Mantarys stands at the head of the inland Sea of Sighs where the river descends from the Painted Mountains. Valyrian roads link the site to the broken peninsula and points east.",
+    "design": "Read the town as a small mass at a river-and-road junction. Use the lake and mountain front for recognition. City form is undocumented in the reviewed evidence and stories about its inhabitants supply no building cues.",
+    "source": "A Storm of Swords and A Dance with Dragons, Valyria. A Dance with Dragons, ch. 22, Tyrion VI, describes its position on the Demon Road.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-mantarys"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Tolos site study",
+    "place": "Tolos",
+    "region": "Black Cliffs coast",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Tolos",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "Tolos lies on the northwest shore of Slaver’s Bay along the Black Cliffs, with an inland road link toward Mantarys and Bhorash.",
+    "design": "Keep the port footprint subordinate to the cliff coast and suggest a small landing where the local terrain allows. The chart supports the route tie. The harbor profile and settlement fabric are unknown.",
+    "source": "A Storm of Swords and A Dance with Dragons, Valyria. The World of Ice & Fire, Ancient History: The Doom of Valyria, gives regional historical context.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-tolos"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Meereen site study",
+    "place": "Meereen",
+    "region": "Slaver’s Bay",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Meereen",
+    "inspection": "Local source register and linked source excerpts read.",
+    "note": "The largest bay city rises south of the Skahazadhan mouth. Its north and west walls face river and bay, with multicolor brick bastions and a Great Pyramid far above its peers.",
+    "design": "Hold the dominant pyramid and smaller stepped roofs together inside the dry footprint. Bring the river-wall and bay-wall edges together at the mouth. Keep terrace vegetation restrained and the street plan schematic.",
+    "source": "A Storm of Swords, Valyria and ch. 57, Daenerys V, ¶3–5, 14–15. A Dance with Dragons, ch. 2, Daenerys I, ¶18 and 40–43. See MEEREEN-CHECK.md.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-meereen"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Yunkai site study",
+    "place": "Yunkai",
+    "region": "Slaver’s Bay",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Yunkai",
+    "inspection": "Local source register and linked source excerpts read.",
+    "note": "Yunkai occupies the eastern bay between Meereen and Astapor. Yellow bricks identify its crumbling walls, towers and stepped pyramids.",
+    "design": "Use a subdued yellow skyline and a broken wall rim. Frame the city from the landward approach across open ground. Give its major pyramids height above the wall. Coast, gate alignment and monument positions are schematic.",
+    "source": "A Storm of Swords, Valyria and ch. 42, Daenerys IV, for the approach and walls. Ch. 57, Daenerys V, distinguishes the yellow brick.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-yunkai"
+    ],
+    "aliases": [
+      "Yellow City",
+      "The Yellow City"
+    ]
+  },
+  {
+    "title": "Astapor site study",
+    "place": "Astapor",
+    "region": "Slaver’s Bay",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Astapor",
+    "inspection": "Local source register and linked source excerpts read.",
+    "note": "Astapor lies near the Worm. Red brick walls, stepped pyramids and the open Plaza of Pride organize the approach from the harbor gate.",
+    "design": "Set red masonry and a broad parade space against the low river and shore. Place pyramids beyond the plaza at schematic offsets. Gate damage and burning belong to later chapters.",
+    "source": "A Storm of Swords, Valyria, ch. 23, Daenerys II, and ch. 27, Daenerys III, ¶44–45 and 100–104. A Dance with Dragons, The Windblown, supplies a later condition.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-astapor"
+    ],
+    "aliases": [
+      "Red City",
+      "The Red City"
+    ]
+  },
+  {
+    "title": "Pyke fortress site study",
+    "place": "Pyke",
+    "region": "Iron Islands",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Pyke",
+    "inspection": "Local source register and linked source excerpts read.",
+    "note": "The Greyjoy fortress extends from an exposed headland onto wave-cut stacks. Masonry and rope spans connect parts of the castle. Lordsport is a separate harbor.",
+    "design": "Break the silhouette into dark keeps over open water with an arch and lighter rope chords. Distinguish the land route from the harbor. Stack spacing, spans and orientation are schematic.",
+    "source": "A Game of Thrones, The South plate. A Clash of Kings, ch. 11, Theon I, ¶1–4 and 46–47. A Feast for Crows, Iron Islands, for surrounding channels. See SITE-PLANS.md.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-pyke"
+    ],
+    "aliases": [
+      "Castle Pyke"
+    ]
+  },
+  {
+    "title": "Dragonstone castle site study",
+    "place": "Dragonstone",
+    "region": "Blackwater Bay",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Dragonstone_Castle",
+    "inspection": "Local source register and linked source excerpts read.",
+    "note": "The stronghold sits on the island’s crags below the smoking Dragonmont at the mouth of Blackwater Bay. Stone towers and entry features take dragon forms.",
+    "design": "Keep the mountain, dark architectural mass and sea separate at regional scale. Let a small number of dragon silhouettes emerge from the walls at approach. The wall circuit, landing and tower positions are schematic.",
+    "source": "A Game of Thrones, The South. A Clash of Kings, Prologue, ¶1–4, 14 and 19, describes the castle and island. See SITE-PLANS.md.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-dragonstone"
+    ],
+    "aliases": [
+      "Dragonstone Castle"
+    ]
+  },
+  {
+    "title": "Greywater Watch site study",
+    "place": "Greywater Watch",
+    "region": "The Neck",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Greywater_Watch",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The Reed stronghold is reported to move in the Neck’s marshes. The route, exterior form and mechanism remain unresolved in the reviewed evidence.",
+    "design": "Frame a marsh-scale zone with reed beds and separated pools. A temporary schematic low shelter on a bog island can suggest the report. Omit a fixed footprint and paved approach.",
+    "source": "A Game of Thrones, The North plate. A Clash of Kings, ch. 21, Bran III, and ch. 28, Bran IV, for reports of the moving seat. The regional map reference is approximate.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-greywater-watch"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Hardhome site study",
+    "place": "Hardhome",
+    "region": "Beyond the Wall",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Hardhome",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The former coastal settlement occupied a sheltered deep harbor beneath a cliff punctured by caves. The published account leaves the abandoned town’s plan unresolved.",
+    "design": "Lead through deep water toward a broken headland and the cave openings. Keep signs of the vanished town minimal. Later people and ships are chapter-specific conditions.",
+    "source": "A Storm of Swords, Beyond the Wall, and A Dance with Dragons, ch. 39, Jon VIII, for the account of the harbor, cliff and caves.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-hardhome"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Craster’s Keep site study",
+    "place": "Craster’s Keep",
+    "region": "Haunted Forest",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Craster%27s_Keep",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "A small homestead on the ranging route uses a single long, low hall with a sod roof. The clearing and muddy yard are the immediate setting.",
+    "design": "Make the hall barely rise above the clearing and give the forest the dominant height. Treat fences, yard boundaries and route bends as schematic.",
+    "source": "A Storm of Swords, Beyond the Wall, for its regional position. A Clash of Kings, ch. 23, Jon III, for the yard and hall.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-crasters-keep"
+    ],
+    "aliases": [
+      "Craster's Keep"
+    ]
+  },
+  {
+    "title": "Bloody Gate site study",
+    "place": "Bloody Gate",
+    "region": "Mountains of the Moon",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Bloody_Gate",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The High Road narrows between cliff walls on the western land approach to the Vale. Twin watchtowers are linked by a covered grey stone span directly over the road.",
+    "design": "Use opposing cliff faces and a single crossing over a short pinch in the route. Parapets follow the rock. Road bends and tower footprints are approximate.",
+    "source": "A Game of Thrones, The South plate. A Game of Thrones, ch. 34, Catelyn VI, for the pass and defensive structure. The South gives the High Road setting.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-bloody-gate"
+    ],
+    "aliases": [
+      "The Bloody Gate"
+    ]
+  },
+  {
+    "title": "Fist of the First Men site study",
+    "place": "Fist of the First Men",
+    "region": "Haunted Forest",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Fist_of_the_First_Men",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "An isolated steep rise near the Milkwater lifts an old stone ringwork above the forest. The Wall expedition temporarily occupies its summit.",
+    "design": "Read the bare rocky hill before revealing a low uneven wall around sparse summit space. Release camp repairs with Jon’s arrival and leave exact gaps and slopes schematic.",
+    "source": "A Clash of Kings, Jon IV, describes the hill, ruined ringwall and arrival. A Storm of Swords, Beyond the Wall, anchors the site.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-fist-of-the-first-men"
+    ],
+    "aliases": [
+      "The Fist of the First Men"
+    ]
+  },
+  {
+    "title": "Thenn site study",
+    "place": "Thenn",
+    "region": "Northern Frostfangs",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Thenn_%28region%29",
+    "inspection": "Linked place account or citation excerpts read. Named primary passages still to check locally.",
+    "note": "The Thenn homeland is an inhabited high valley hidden in the northern Frostfangs. The chart identifies the valley and the reviewed passages supply no individual village location.",
+    "design": "Use a sheltered valley floor ringed by peaks. Hold building-level detail until an identified settlement or structural description can anchor it.",
+    "source": "A Storm of Swords, Beyond the Wall plate. A Storm of Swords, ch. 26, Jon III, and A Dance with Dragons, ch. 49, Jon X, describe the valley and its inhabitants.",
+    "rights": "Source cited for factual context. Book plates, artwork and photographs have separate rights. Reference only.",
+    "links": [
+      "asoiaf/places-thenn"
+    ],
+    "aliases": [
+      "Valley of Thenn"
+    ]
+  }
+]

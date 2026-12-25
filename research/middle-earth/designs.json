@@ -1,0 +1,29 @@
+[
+  {
+    "kind": "context",
+    "title": "Westlands · terrain reconstruction",
+    "place": "Middle-earth",
+    "region": "Westlands",
+    "realm": "Middle-earth",
+    "era": "Community reconstruction",
+    "creator": "ArdaCraft project contributors",
+    "url": "https://www.ardacraft.me/map/middle-earth-interactive-map?de743a25_page=2",
+    "download": "https://www.ardacraft.me/map-app/assets/middle-earth-map-preview.webp",
+    "image": "middle-earth/designs/marda.webp",
+    "dimensions": "960 × 766",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Local public preview inspected in the comparison grid. No game assets or world data included. The page may represent a different revision of the model.",
+    "note": "A continuous ridge divides woodland masses from open plains to the west.",
+    "design": "Compare with the published western sheet. Keep reconstruction boundaries and live project progress separate.",
+    "links": [
+      "middle-earth/plate-west",
+      "middle-earth/studies-21"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Community build",
+      "Drawing study"
+    ]
+  }
+]

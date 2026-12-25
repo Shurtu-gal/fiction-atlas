@@ -1,0 +1,455 @@
+[
+  {
+    "title": "Quartermaester interactive map",
+    "place": "Known World",
+    "region": "Westeros and Essos",
+    "era": "Main series and adaptations",
+    "realm": "Known World",
+    "kind": "map",
+    "creator": "Quartermaester site contributors",
+    "url": "https://quartermaester.info/",
+    "inspection": "Interactive map inspected in Chrome at regional and wider zoom",
+    "note": "Blackwater Bay and the Kingswood are legible together at the regional scale. At the wider view the sheet calls itself speculative. It shows a keyed distinction between settlement classes and repeats across a visible vertical frame. Its nobility control warns about arbitrary positions for unidentified seats.",
+    "design": "Use it to study layers, naming and land cover. Do not turn the tile repeat into geographic continuity. Compare the east and southern extents with the published world sheet.",
+    "rights": "Community interface and underlying map have separate authorship. No reusable rights verified.",
+    "links": [
+      "asoiaf/studies-1",
+      "asoiaf/plate-capital"
+    ]
+  },
+  {
+    "title": "The Lands of Ice and Fire",
+    "place": "Known World",
+    "region": "Westeros, Essos, southern seas",
+    "era": "Main-series cartographic baseline",
+    "realm": "Known World",
+    "kind": "map",
+    "creator": "Jonathan Roberts and George R. R. Martin",
+    "url": "https://www.fantasticmaps.com/the-lands-of-ice-and-fire/",
+    "inspection": "Cartographer’s page read",
+    "note": "Roberts lists twelve plates. City maps for Braavos and King’s Landing complement regions such as the Dothraki Sea, the Free Cities, and Beyond the Wall. The eastern plate records a maester’s limited knowledge.",
+    "design": "Use the plates to set hierarchy and zoom thresholds. Avoid filling sparse eastern geography from the apparent emptiness of the plate.",
+    "rights": "Published map art is copyrighted. The artist credits the full-resolution maps to Martin and Random House. Reference only.",
+    "aliases": [
+      "Braavos",
+      "King's Landing",
+      "Beyond the Wall",
+      "The Free Cities",
+      "Central Essos",
+      "Slaver's Bay",
+      "Dothraki Sea",
+      "The East"
+    ]
+  },
+  {
+    "title": "Timeline of major events",
+    "place": "Westeros and Essos",
+    "region": "Known World",
+    "era": "Dawn Age through main series",
+    "realm": "Known World",
+    "kind": "source",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Timeline_of_major_events",
+    "inspection": "Page read",
+    "note": "The timeline explicitly distinguishes early legend, recorded much later, from later events. It locates the Rhoynish Wars, Aegon’s Conquest, the Dance, and the conquest of Dorne in different periods.",
+    "design": "Attach uncertainty to ancient dates and geography. Era switching should account for later changes in rule rather than putting modern borders behind every event.",
+    "rights": "Wiki text policy states CC BY-SA unless otherwise marked. Individual media terms differ. Use as a citation.",
+    "aliases": [
+      "Dawn Age",
+      "Age of Heroes",
+      "Long Night",
+      "Aegon’s Conquest",
+      "Dance of the Dragons"
+    ]
+  },
+  {
+    "title": "Fire and Blood",
+    "place": "Dragonstone",
+    "region": "Crownlands",
+    "era": "Conquest through the early Targaryen dynasty",
+    "realm": "Westeros",
+    "kind": "source",
+    "creator": "George R. R. Martin",
+    "url": "https://georgerrmartin.com/grrm_book/fire-and-blood/",
+    "inspection": "Author’s book page read",
+    "note": "The synopsis places Dragonstone before the Conquest and identifies the Dance as a dynastic break. Martin also identifies House of the Dragon as an adaptation of the civil-war story in his separate release note.",
+    "design": "Use Dragonstone as an era-spanning anchor. Give the book and television adaptation distinct provenance for depictions.",
+    "rights": "Copyrighted book and illustration. Bibliographic/reference use.",
+    "aliases": [
+      "House of the Dragon",
+      "Dance of the Dragons"
+    ]
+  },
+  {
+    "title": "A Knight of the Seven Kingdoms",
+    "place": "Ashford",
+    "region": "The Reach",
+    "era": "Dunk and Egg",
+    "realm": "Westeros",
+    "kind": "source",
+    "creator": "George R. R. Martin and Gary Gianni",
+    "url": "https://penguinrandomhouselibrary.com/book/?isbn=9781101965887",
+    "inspection": "Publisher’s page read",
+    "note": "The official description places the three interlinked prequel novellas roughly a century before the main series. Gianni’s illustrations were commissioned for this edition. Ashford appears in the excerpt.",
+    "design": "Connect the novellas to smaller destinations such as Ashford, Standfast, and Whitewalls. Treat exact settlement placements according to their individual sources.",
+    "rights": "Copyrighted book and edition artwork. Bibliographic/reference use."
+  },
+  {
+    "title": "The Eyrie",
+    "place": "The Eyrie",
+    "region": "The Vale",
+    "era": "Main series",
+    "realm": "Westeros",
+    "kind": "art",
+    "creator": "Ted Nasmith",
+    "url": "https://www.tednasmith.com/george-r-r-martin/the-eyrie/",
+    "inspection": "Artist’s page and indexed preview inspected",
+    "note": "Slender towers and a sheer perch dominate the picture. Nasmith calls out the open-sided Sky Cells and identifies the castle’s perch partway up the mountain.",
+    "design": "Let the cliff, routes of ascent and exposed cells communicate altitude. A crown-on-the-summit icon would lose the relationship between castle and mountain.",
+    "rights": "Artist’s page explicitly reserves rights. Reference only.",
+    "aliases": [
+      "Giant’s Lance",
+      "Sky Cells"
+    ]
+  },
+  {
+    "title": "WesterosCraft project atlas",
+    "place": "Westeros",
+    "region": "All nine regions and beyond the Wall",
+    "era": "Book-inspired main series",
+    "realm": "Westeros",
+    "kind": "model",
+    "creator": "WesterosCraft volunteers",
+    "url": "https://westeroscraft.com/",
+    "inspection": "Project page read; world not loaded",
+    "note": "The fandom’s contiguous Minecraft interpretation covers the Frostfangs to Dorne. The public project index identifies finished and active projects and distinguishes major city, castle and smaller local builds.",
+    "design": "Compare how roads, field systems and town centers give major castles economic context. Cross-check house seats and geography against books.",
+    "rights": "Free to visit. Reuse terms for this build and its imagery were not verified. Study only.",
+    "aliases": [
+      "Winterfell",
+      "The Wall",
+      "Castle Black",
+      "King's Landing",
+      "Casterly Rock",
+      "Highgarden",
+      "Pyke",
+      "Lannisport",
+      "Harrenhal",
+      "Storm's End",
+      "Sunspear",
+      "Gulltown",
+      "White Harbor",
+      "Oldtown"
+    ]
+  },
+  {
+    "title": "Riverrun in WesterosCraft",
+    "place": "Riverrun",
+    "region": "Riverlands",
+    "era": "Main series",
+    "realm": "Westeros",
+    "kind": "model",
+    "creator": "WesterosCraft volunteers",
+    "url": "https://westeroscraft.com/projects/riverrun",
+    "inspection": "Build notes read; world not loaded",
+    "note": "The build notes use the Tumblestone and Red Fork confluence to define the triangular footprint. A controlled ditch can isolate the landward edge. The team credits Nasmith and Oblivion among the visual inspirations.",
+    "design": "Draw the active river channel, engineered ditch and water gate as distinct elements. Establish the confluence before designing the masonry.",
+    "rights": "Free to visit. Reuse terms for this build and its imagery were not verified. Study only.",
+    "aliases": [
+      "Tumblestone",
+      "Red Fork"
+    ]
+  },
+  {
+    "title": "Maidenpool in WesterosCraft",
+    "place": "Maidenpool",
+    "region": "Riverlands",
+    "era": "Main series and older town traditions",
+    "realm": "Westeros",
+    "kind": "model",
+    "creator": "WesterosCraft volunteers",
+    "url": "https://westeroscraft.com/projects/maidenpool",
+    "inspection": "Build notes read; world not loaded",
+    "note": "The build separates the commercial harbor and the town with a wall. Bibury influenced its adjoining stone houses. Florian’s Pool is a distinct local landmark and site of a legend.",
+    "design": "Map ordinary harbor-to-market travel and the gate landmarks so the town reads as a place people inhabit.",
+    "rights": "Free to visit. Reuse terms for this build and its imagery were not verified. Study only.",
+    "aliases": [
+      "Bay of Crabs",
+      "Florian's Pool"
+    ]
+  },
+  {
+    "title": "Sunspear in WesterosCraft",
+    "place": "Sunspear",
+    "region": "Dorne",
+    "era": "Main series",
+    "realm": "Westeros",
+    "kind": "model",
+    "creator": "WesterosCraft volunteers",
+    "url": "https://westeroscraft.com/projects/sunspear",
+    "inspection": "Build notes read; world not loaded",
+    "note": "The project pairs the seaside Sandship, Spear Tower and Tower of the Sun with the cramped Shadow City at the castle’s edge.",
+    "design": "Use density and shaded street enclosure to distinguish the satellite town, while retaining strong silhouettes at the main towers.",
+    "rights": "Free to visit. Reuse terms for this build and its imagery were not verified. Study only.",
+    "aliases": [
+      "Shadow City",
+      "Sandship"
+    ]
+  },
+  {
+    "title": "Nymeria’s voyage and settlement",
+    "place": "Ny Sar to the Greenblood",
+    "region": "Rhoyne, Sothoryos, Summer Isles and Dorne",
+    "era": "Rhoynish Wars",
+    "realm": "Known World",
+    "kind": "source",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Rhoynar_invasion",
+    "inspection": "Page read",
+    "note": "The tradition links an evacuation from the Rhoyne to stopovers in Sothoryos and the Summer Isles before Dorne. The stated fleet size is disputed by an in-world source.",
+    "design": "Represent uncertain stretches as route corridors and give each stopover its own source. Show the Dorne landfall at the river mouth.",
+    "rights": "Wiki text policy states CC BY-SA unless otherwise marked. Individual media terms differ. Use as a citation.",
+    "aliases": [
+      "Ten Thousand Ships",
+      "Zamettar",
+      "Abulu",
+      "Greenblood"
+    ]
+  },
+  {
+    "title": "Sun Chaser’s voyage",
+    "place": "Islands Aegon, Rhaenys and Visenya",
+    "region": "Sunset Sea and Asshai",
+    "era": "Early Targaryen dynasty",
+    "realm": "Known World",
+    "kind": "source",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Sun_Chaser",
+    "inspection": "Page read",
+    "note": "Elissa Farman’s expedition records three named islands in the Sunset Sea. Corlys’s later sighting of a weathered ship at Asshai is an identification he believed, without a demonstrated route.",
+    "design": "Use a discovery marker and logged track for the western islands. Record the possible Asshai sighting separately so it does not imply a mapped circumnavigation.",
+    "rights": "Wiki text policy states CC BY-SA unless otherwise marked. Individual media terms differ. Use as a citation.",
+    "aliases": [
+      "Elissa Farman",
+      "Alys Westhill",
+      "Corlys Velaryon"
+    ]
+  },
+  {
+    "title": "Yi Ti and the Five Forts",
+    "place": "Yi Ti",
+    "region": "Eastern Essos",
+    "era": "Imperial history through main series",
+    "realm": "Essos",
+    "kind": "source",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Yi_Ti",
+    "inspection": "Page read",
+    "note": "Yin and Jinqi face the Jade Sea. The Five Forts occupy a northeastern frontier between the Bleeding Sea and the Mountains of the Morn. The large imperial region has its own history of conflict and exchange.",
+    "design": "Give the coast and northern frontier different settlement patterns. Reserve certainty for named features and use open edges for the unresolved hinterland.",
+    "rights": "Wiki text policy states CC BY-SA unless otherwise marked. Individual media terms differ. Use as a citation.",
+    "aliases": [
+      "Yin",
+      "Jinqi",
+      "Five Forts",
+      "Plains of the Jogos Nhai"
+    ]
+  },
+  {
+    "title": "Ulthos gazetteer",
+    "place": "Ulthos",
+    "region": "Saffron Straits and southeast edge",
+    "era": "Known-world atlas baseline",
+    "realm": "Ulthos",
+    "kind": "source",
+    "creator": "A Wiki of Ice and Fire contributors",
+    "url": "https://awoiaf.westeros.org/index.php/Ulthosi",
+    "inspection": "Page read",
+    "note": "The charted northwest has jungle and an unnamed branching river. The Saffron Straits separate it from the Asshai and Shadow Lands coast. Its status as island or continent is unresolved.",
+    "design": "Leave unsigned waterways unnamed and let terrain fade outside the mapped shore. Avoid completing the coastline by symmetry.",
+    "rights": "Wiki text policy states CC BY-SA unless otherwise marked. Individual media terms differ. Use as a citation.",
+    "aliases": [
+      "Saffron Straits",
+      "Shadow Lands"
+    ]
+  },
+  {
+    "title": "City of Yeen",
+    "place": "Yeen",
+    "region": "Northern Sothoryos",
+    "era": "Ancient ruins and Rhoynar era",
+    "realm": "Sothoryos",
+    "kind": "art",
+    "creator": "Tom Hiebler",
+    "url": "https://hieblertom.artstation.com/projects/xz3ggE",
+    "inspection": "Artist’s project notes read",
+    "note": "Hiebler describes a five-metre-plus panorama built at a scale where individual trees held up in exhibition. The portfolio explicitly identifies the ruined city and names the exhibition photographer.",
+    "design": "Make jungle canopy the continuous mass and use ruins as breaks within it. Keep the unknown founders and southern geography unresolved.",
+    "rights": "Portfolio explicitly reserves rights. Reference only.",
+    "aliases": [
+      "Zamoyos"
+    ]
+  },
+  {
+    "title": "Summer Isles environment breakdown",
+    "place": "Summer Isles",
+    "region": "Summer Sea",
+    "era": "Unspecified",
+    "realm": "Known World",
+    "kind": "art",
+    "creator": "Manuel Grad",
+    "url": "https://blenderartists.org/t/useen-westeros-summer-isles/1141707",
+    "inspection": "Creator’s post and indexed preview inspected",
+    "note": "The preview shows a steep island rising into mist. Grad breaks down block-remeshed jungle ruins and procedural water in his Blender post.",
+    "design": "Compose coastal cliff, canopy and water at multiple scales. Use the ruin-making technique on original forms. No named island or canonical temple plan is established.",
+    "rights": "No reusable license verified. Study only."
+  },
+  {
+    "title": "Valyria – The Gate",
+    "place": "Valyria",
+    "region": "Smoking Sea",
+    "era": "Valyrian history, interpreted",
+    "realm": "Essos",
+    "kind": "art",
+    "creator": "Max Riess",
+    "url": "https://maxriess.artstation.com/projects/QzaeWr",
+    "inspection": "Artist’s project description and indexed preview inspected",
+    "note": "A tiny craft passes between monumental dragon figures in a misty river cleft. Riess credits a series about old Valyria with Sven Sauer; the image is an exhibition interpretation.",
+    "design": "Use a human-scale watercraft and steep gate approach to communicate scale. The precise monument and its date are interpretive.",
+    "rights": "No reusable license verified. Study only."
+  },
+  {
+    "title": "Meereen introduction matte paintings",
+    "place": "Meereen",
+    "region": "Slaver’s Bay",
+    "era": "Main series television adaptation",
+    "realm": "Essos",
+    "kind": "art",
+    "creator": "Rodeo FX Art Department",
+    "url": "https://rodeofx.artstation.com/projects/R3wvBE",
+    "inspection": "Studio’s project page read",
+    "note": "The studio identifies the matte paintings as the Season 4 introduction of the city. They document a production interpretation from a specific adaptation.",
+    "design": "Compare the city-wide reveal to the separate port and street scale. Use book sources to establish city facts and tag the adaptation on any visual comparison.",
+    "rights": "No reusable license verified. Study only."
+  },
+  {
+    "title": "The Dark City: Asshai",
+    "place": "Asshai",
+    "region": "Jade Sea and the Shadow Lands",
+    "era": "Undated interpretation",
+    "realm": "Essos",
+    "kind": "art",
+    "creator": "Sven Sauer and Mattepainting Studio",
+    "url": "https://www.mattepainting-studio.com/asshai",
+    "inspection": "Studio project page read",
+    "note": "The project treats Asshai as an interconnected series of paintings informed by discussions with the worldbook’s co-author. The enormous walled city and its sparse occupation are central themes in the supporting text.",
+    "design": "Separate the overall enclosure from occupation density. Use visible port approaches with uncertain interior detail, and distinguish the exhibition interpretation from mapped facts.",
+    "rights": "No reusable license verified. Study only.",
+    "aliases": [
+      "Asshai-by-the-Shadow"
+    ]
+  },
+  {
+    "title": "Coastal Cliff 01",
+    "place": "Maritime cliff terrain study",
+    "region": "Iron Islands and coastal Westeros",
+    "era": "All eras",
+    "realm": "Real-world analog",
+    "kind": "model",
+    "creator": "Rob Tuytel (photography and processing), Rico Cilliers (cleanup)",
+    "url": "https://polyhaven.com/a/coastal_cliff_01",
+    "inspection": "Asset and site license pages read",
+    "note": "This generic model has layered weathered rock, a grassy top edge and recessed shoreline. The publisher lists a 92-metre width and about 866,000 triangles.",
+    "design": "Free candidate for coastal formation, weathering and cliff collision tests. Reduce geometry and adapt the texture palette if selected.",
+    "rights": "Asset only: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), verified via publisher policy at https://polyhaven.com/license. Retain source and credits in project records. No changes made."
+  },
+  {
+    "title": "The World of Game of Thrones relief model",
+    "place": "Known World",
+    "region": "Westeros and western Essos",
+    "era": "Main-series adaptation-inspired",
+    "realm": "Known World",
+    "kind": "model",
+    "creator": "AlexFerrart3D",
+    "url": "https://sketchfab.com/3d-models/the-world-of-game-of-thrones-cbbc02121311422b914396777e5cd305",
+    "inspection": "Search listing read; model page unavailable",
+    "note": "Creator says Essos was deformed to fit Slaver’s Bay in the composition. The listing identifies it as a free downloadable model.",
+    "design": "Compare the compression risk of relief presentation at small scales. Avoid using this mesh for geographic measurement.",
+    "rights": "Search listing reports CC Attribution. Version, exact grant and underlying rights unverified. Reference lead only."
+  },
+  {
+    "title": "ASOIAF Artwork · Oldtown and Harrenhal",
+    "place": "Oldtown",
+    "region": "The Reach and Riverlands",
+    "era": "2012 repost · fictional period unconfirmed",
+    "realm": "Westeros",
+    "kind": "art",
+    "creator": "Original artist unconfirmed",
+    "url": "https://imgur.com/a/hba8v",
+    "inspection": "First two album paintings and captions inspected in Chrome",
+    "note": "The Hightower rises in broad steps to a narrow shaft with a lit beacon. A second picture puts the gate of Harrenhal beside water, with larger damaged silhouettes behind it.",
+    "design": "Compare the beacon with the Fire & Blood illustration. Treat the distance from gate to water as an interpretation. The remaining album images and original credit are open.",
+    "rights": "Image reference only • no licence confirmed. Link retained.",
+    "aliases": [
+      "Hightower",
+      "Harrenhal",
+      "Gods Eye"
+    ],
+    "links": [
+      "asoiaf/companion-3"
+    ]
+  },
+  {
+    "title": "Castles of Westoros · coastal stronghold",
+    "place": "Westerosi castles",
+    "region": "Westeros",
+    "era": "2012 repost · period unconfirmed",
+    "realm": "Westeros",
+    "kind": "context",
+    "creator": "Original artist unconfirmed",
+    "url": "https://imgur.com/a/castles-of-westoros-CE09d",
+    "inspection": "First album image inspected in Chrome",
+    "note": "Narrow openings are set into the side of a high, steep rock. A slender tower crowns the summit. The album did not give a reliable caption for this subject.",
+    "design": "Useful as an example of inhabited rock. The identity, architect and exact geometry remain open. Other plates unreviewed.",
+    "rights": "Image reference only • no licence confirmed. Link retained.",
+    "aliases": [
+      "Castles of Westeros"
+    ]
+  },
+  {
+    "title": "Castle Black and the Wall · aerial interpretation",
+    "place": "Castle Black",
+    "region": "The Wall",
+    "era": "Dance of the Dragons · artwork label 129–131 AC",
+    "realm": "Westeros",
+    "kind": "art",
+    "creator": "Original artist unconfirmed",
+    "url": "https://in.pinterest.com/pin/854839573066909336/",
+    "inspection": "Visible part of pin inspected • sign-in panel obscures right edge in Chrome",
+    "note": "The artist groups a small post below the ice, with a separate winch and switchback stair. The Kingsroad and Mole’s Town appear well in front of the base.",
+    "design": "Compare vertical separation and the open side toward the Gift. The image compresses distances and belongs to an earlier-period interpretation.",
+    "rights": "Image reference only • no licence confirmed. Link retained.",
+    "aliases": [
+      "The Wall",
+      "Mole’s Town"
+    ]
+  },
+  {
+    "title": "Highgarden · three garden walls",
+    "place": "Highgarden",
+    "region": "The Reach",
+    "era": "Dance of the Dragons · artwork label 129–131 AC",
+    "realm": "Westeros",
+    "kind": "art",
+    "creator": "Original artist unconfirmed",
+    "url": "https://in.pinterest.com/pin/343469909110045948/",
+    "inspection": "Visible part of pin inspected • sign-in panel obscures right edge in Chrome",
+    "note": "The graphic is marked AI modified. Three circuits climb above the Mander, with a garden, maze and upper keep given separate space.",
+    "design": "Use the distinction between garden terraces and the keep as a composition study only. The label and visible details supply no surveyed dimensions.",
+    "rights": "Image reference only • no licence confirmed. Link retained.",
+    "aliases": [
+      "The Mander",
+      "Briar Maze"
+    ]
+  }
+]

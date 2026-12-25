@@ -1,0 +1,92 @@
+[
+  {
+    "title": "Ellesméra · forest architecture",
+    "place": "Ellesméra",
+    "region": "Ellesméra",
+    "kind": "art",
+    "note": "Giant trunks extend through occupied levels. The people at the railings give a scale cue. A curved bridge dips through open air above the forest floor.",
+    "design": "Build the connected canopy first. Keep trunks continuous, cut small openings and fit structures among them. Bridge details are an interpretation.",
+    "image": "inheritance/references/ellesmera.png",
+    "inspection": "Supplied image inspected",
+    "source": "Reader collection · ellesmera",
+    "creator": "Attribution unconfirmed",
+    "rights": "Private study only. Image supplied by reader.",
+    "aliases": [
+      "Du Weldenvarden",
+      "Menoa tree",
+      "Elven architecture"
+    ]
+  },
+  {
+    "title": "Alagaësia · relief study",
+    "place": "Alagaësia",
+    "region": "Alagaësia",
+    "kind": "map",
+    "note": "The Spine forms a narrow coastal spine. The Beors spread across a much deeper zone with dark valleys. The desert broadens into a pale basin with detached rocky ridges.",
+    "design": "Compare the negative space between ranges and forest. Check land and rivers against Paolini before assigning precise boundaries.",
+    "image": "inheritance/references/alagesia-relief.png",
+    "inspection": "Supplied image inspected",
+    "source": "Reader collection · alagesia-relief",
+    "creator": "Attribution unconfirmed",
+    "rights": "Private study only. Image supplied by reader.",
+    "aliases": [
+      "Vroengard",
+      "Surda",
+      "Beor Mountains",
+      "The Spine",
+      "Hadarac Desert",
+      "Du Weldenvarden"
+    ]
+  },
+  {
+    "title": "Alagaësia · illustrated continent",
+    "place": "Alagaësia",
+    "region": "Alagaësia",
+    "kind": "map",
+    "note": "Tall angular peaks in the southeast contrast with tight woodland strokes around the north. The jagged edge of the canopy separates bays of open ground.",
+    "design": "Compare terrain hierarchy with the relief study. Verify the red dashed line before reading it as a route.",
+    "image": "inheritance/references/alagesia-illustrated.png",
+    "inspection": "Supplied image inspected",
+    "source": "Reader collection · alagesia-illustrated",
+    "creator": "Attribution unconfirmed",
+    "rights": "Private study only. Image supplied by reader.",
+    "aliases": [
+      "Ellesméra",
+      "Beors",
+      "Palancar Valley",
+      "Alagaesia"
+    ]
+  },
+  {
+    "title": "Woodland neighbourhood · bridge detail",
+    "place": "Ellesméra",
+    "region": "Ellesméra",
+    "kind": "art",
+    "note": "A pair of bridges meet two planted terraces at different heights. Fine rails contrast with very broad trunks.",
+    "design": "Use as a detail study of the same composition. It is not independent corroboration.",
+    "image": "inheritance/references/forest-bridge.png",
+    "inspection": "Supplied image inspected",
+    "source": "Reader collection · forest-bridge",
+    "creator": "Attribution unconfirmed",
+    "rights": "Private study only. Image supplied by reader.",
+    "aliases": [
+      "Du Weldenvarden"
+    ]
+  },
+  {
+    "title": "Tree dwelling · alternate interpretation",
+    "place": "Ellesméra",
+    "region": "Ellesméra",
+    "kind": "art",
+    "note": "Small openings and a vertical light shaft sit between thick, twisting trunks.",
+    "design": "Compare the relative sizes of doors and roots. Keep decorative spires illustrative.",
+    "image": "inheritance/references/woodland-home.png",
+    "inspection": "Supplied image inspected",
+    "source": "Reader collection · woodland-home",
+    "creator": "Attribution unconfirmed",
+    "rights": "Private study only. Image supplied by reader.",
+    "aliases": [
+      "Du Weldenvarden"
+    ]
+  }
+]

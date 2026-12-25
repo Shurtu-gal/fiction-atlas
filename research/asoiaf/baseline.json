@@ -1,0 +1,117 @@
+[
+  {
+    "title": "The Known World · earlier atlas",
+    "place": "Essos",
+    "region": "Essos",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Earlier local survey · jointfinal/1280-a-dance-with-dragons-overview.png",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "asoiaf/references/atlas-overview.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "asoiaf/plate-free",
+      "asoiaf/plate-valyria-5",
+      "asoiaf/priorities-0",
+      "asoiaf/priorities-1"
+    ],
+    "note": "The plan steps around Qohor, ending in a square corner over Meereen. The southern land is barely visible at the lower edge.",
+    "design": "Check the chart limits, view framing and artificial fill segments separately. Compare the two eastern plates with the broader map.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "asoiaf/baseline-0",
+      "asoiaf/plate-valyria-5"
+    ]
+  },
+  {
+    "title": "Winterfell · earlier castle",
+    "place": "Winterfell",
+    "region": "Winterfell",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Earlier local survey · joint-final/asoiaf/1280-winterfell.png",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "asoiaf/references/atlas-winterfell.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "asoiaf/settlements-7",
+      "asoiaf/art-review-0",
+      "asoiaf/art-review-1",
+      "asoiaf/priorities-3"
+    ],
+    "note": "Both wall lines are present. The central block has many identical openings. Much of the space between walls is empty and the pink tree stands out above a very small cluster.",
+    "design": "Compare court levels, tower profiles, the winter town and the depth of the enclosed woodland. Avoid drawing a scale conclusion from two different camera fits.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "asoiaf/baseline-1",
+      "asoiaf/baseline-2"
+    ]
+  },
+  {
+    "title": "Deepwood Motte · earlier timber seat",
+    "place": "Deepwood Motte",
+    "region": "Deepwood Motte",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Earlier local survey · joint-final/asoiaf/1280-deepwood-motte.png",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "asoiaf/references/atlas-motte.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "asoiaf/settlements-4",
+      "asoiaf/priorities-3"
+    ],
+    "note": "Four symmetrical towers bracket a roughly square enclosure. The slope continues toward water close behind it.",
+    "design": "Compare with the account of a flattened hilltop, lower bailey and oval earthworks. Check the separation between the defenses and the tidal flats.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "asoiaf/baseline-2",
+      "asoiaf/plate-north"
+    ]
+  },
+  {
+    "title": "King’s Landing · earlier city",
+    "place": "King’s Landing",
+    "region": "King’s Landing",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Earlier local survey · joint-final/asoiaf/1280-kings-landing.png",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "asoiaf/references/atlas-capital.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "asoiaf/plate-capital",
+      "asoiaf/art-review-2",
+      "asoiaf/art-review-3",
+      "asoiaf/art-review-4",
+      "asoiaf/priorities-3"
+    ],
+    "note": "A dark water plane meets a bright one along a straight seam at the top of the view. The Red Keep has little height over its neighbours and street labels carry much of the hierarchy.",
+    "design": "Inspect the shoreline and the levels of the hills against the city plan. Test the street from an actual gate. The shape of the court and towers needs separate evidence.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "asoiaf/baseline-3",
+      "asoiaf/plate-capital"
+    ]
+  }
+]

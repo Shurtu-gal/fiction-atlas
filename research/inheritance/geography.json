@@ -1,0 +1,454 @@
+[
+  {
+    "title": "Elëa globe projection and seasonal coverage",
+    "place": "Elëa",
+    "region": "World",
+    "era": "Murtagh Deluxe",
+    "realm": "Elëa",
+    "kind": "map",
+    "creator": "Christopher Paolini, color correction by Immanuela Meijer",
+    "url": "https://www.youtube.com/watch?v=GGW6hbNb8-4",
+    "inspection": "Author’s video description read",
+    "note": "Paolini says his rectilinear painting can wrap around a globe, shows northern winter conditions, and includes land at the north pole. He distinguishes it from the in-world Deluxe chart.",
+    "design": "Use the rectangular plate for the globe and a separate style for the in-world version. Treat seasonal snow as provisional.",
+    "rights": "Official video reference. No open license identified.",
+    "aliases": [
+      "Elea",
+      "North Pole",
+      "World of Eragon"
+    ]
+  },
+  {
+    "title": "Alagaësia’s name on the wider world map",
+    "place": "Alagaësia",
+    "region": "World and Western Sea",
+    "era": "Murtagh Deluxe",
+    "realm": "Elëa",
+    "kind": "context",
+    "creator": "Christopher Paolini, as transcribed by a fan interviewer",
+    "url": "https://www.reddit.com/r/Eragon/comments/1h9klgu",
+    "inspection": "Indexed interview excerpts read; direct open blocked",
+    "note": "In a transcribed answer, Paolini says the in-world lettering can appear to name the whole continent even though Alagaësia is a smaller portion of it.",
+    "design": "Avoid using the Alagaësia label as a polygon for the entire landmass. Keep the region label distinct from continent geometry.",
+    "rights": "Interview reference only.",
+    "aliases": [
+      "Alagaesia",
+      "Elëa"
+    ]
+  },
+  {
+    "title": "Elven landfall and the Broddring route",
+    "place": "Teirm",
+    "region": "Western Sea and the Spine",
+    "era": "Elven migration and Broddring foundation",
+    "realm": "Elëa",
+    "kind": "source",
+    "creator": "Christopher Paolini, writing as Heslant the Monk",
+    "url": "https://www.paolini.net/2014/12/03/eldest-deluxe-domia-abr-wyrda/",
+    "inspection": "Official publication page read",
+    "note": "The in-world chronicler places the elven landing at future Teirm in 5217 A.C. and gives the later Broddring sequence of intended Surda landfall, storm, Kuasta settlement, then Teirm in 7203 A.C. Their original coast is unnamed in this account.",
+    "design": "Create independently dated route layers and an uncertain origin for the human crossing. Teirm is a later label for the elven landing site.",
+    "rights": "Paolini International, all rights reserved.",
+    "aliases": [
+      "Alalëa",
+      "Alalea",
+      "Surda",
+      "Kuasta",
+      "Palancar Valley",
+      "Therinsford",
+      "Broddrings"
+    ]
+  },
+  {
+    "title": "Alalëa name and elven homeland",
+    "place": "Alalëa",
+    "region": "Beyond Alagaësia",
+    "era": "Before the elven migration",
+    "realm": "Elëa",
+    "kind": "source",
+    "creator": "Christopher Paolini / Paolini.net",
+    "url": "https://www.paolini.net/fans/invented-languages-inheritance-cycle/ancient-language/ancient-language-english-dictionary/",
+    "inspection": "Official dictionary entry read",
+    "note": "The glossary gives the name of the elves’ ancestral homeland and also a poetic meaning for the same word. The dictionary establishes spelling and identity without supplying coordinates.",
+    "design": "Use one place ID with diacritic-aware search and keep the glossary meaning out of geographic labels. Anchor the homeland with a map that actually identifies it.",
+    "rights": "Paolini International, all rights reserved.",
+    "aliases": [
+      "Alalea",
+      "Elven homeland"
+    ]
+  },
+  {
+    "title": "Early designs for the mapped continent",
+    "place": "Alagaësia",
+    "region": "Western coast and interior",
+    "era": "Eragon drafting history",
+    "realm": "Elëa",
+    "kind": "map",
+    "creator": "Christopher Paolini, with article by Mike Macauley",
+    "url": "https://www.paolini.net/2015/01/19/map-of-alagaesia/",
+    "inspection": "Article read",
+    "note": "Paolini’s drafts had a smaller Hadarac adjacent to the Wastelands. The eventual Beor Mountains and Du Weldenvarden took shape later while the coast and nearby island persisted.",
+    "design": "Keep production drafts in a publication-history view. Modern terrain should be aligned with the published geography, not the Wastelands concept.",
+    "rights": "Paolini International, all rights reserved.",
+    "aliases": [
+      "Wastelands",
+      "Hadarac Desert",
+      "Vroengard",
+      "Du Weldenvarden",
+      "Beor Mountains"
+    ]
+  },
+  {
+    "title": "The southern island group in a publisher map",
+    "place": "Southern Isles",
+    "region": "Southwestern Western Sea",
+    "era": "Inheritance Cycle",
+    "realm": "Elëa",
+    "kind": "map",
+    "creator": "Christopher Paolini, publisher preview",
+    "url": "https://cdn.penguin.co.uk/dam-assets/books/9780552552110/9780552552110-sample.pdf#page=3",
+    "inspection": "Publisher PDF map description read",
+    "note": "The printed map distinguishes the named islands Parlim, Uden, Illium, Beirland and Nía and separately labels Eoam in the same corner of the chart.",
+    "design": "Chart separate offshore shapes and apply the book plate’s island-label anchors. Verify whether each name marks an island or local feature before placing icons.",
+    "rights": "Publisher marks map copyrighted material.",
+    "aliases": [
+      "Beirland",
+      "Nía",
+      "Nia",
+      "Parlim",
+      "Uden",
+      "Illium",
+      "Eoam"
+    ]
+  },
+  {
+    "title": "Independent west-coast hazard labels",
+    "place": "Sharktooth",
+    "region": "Western Sea near the Spine",
+    "era": "Eragon illustrated edition",
+    "realm": "Elëa",
+    "kind": "map",
+    "creator": "Spenser Farnes, after Christopher Paolini",
+    "url": "https://cdn.penguin.co.uk/dam-assets/books/9780241681510/9780241681510-sample.pdf#page=3",
+    "inspection": "Publisher PDF map description read",
+    "note": "The printed map labels Sharktooth southwest of Teirm and distinguishes it from the numbered Boar’s Eye feature. It also identifies the Iron Cliffs.",
+    "design": "Use separate island, water-hazard and relief symbols and align the route overlay to the actual edition key.",
+    "rights": "Published map, all rights reserved.",
+    "aliases": [
+      "Boar’s Eye",
+      "Boar's Eye",
+      "Teirm",
+      "Iron Cliffs"
+    ]
+  },
+  {
+    "title": "From the overland Spine crossing to Narda’s barges",
+    "place": "Narda",
+    "region": "Northwestern coast",
+    "era": "Eldest",
+    "realm": "Elëa",
+    "kind": "source",
+    "creator": "Paolini.net Encyclopedia Alagaësia",
+    "url": "https://www.paolini.net/2016/05/03/encyclopedia-alagaesia-horst/",
+    "inspection": "Encyclopedia sections read",
+    "note": "The Carvahall group crosses the Spine to Narda, where limited seasonal passage pushes it onto multiple barges bound for Teirm. The same entry places a mill in Therinsford.",
+    "design": "Mark Narda as an overland-to-water transfer node. Give the upstream mill village and the port distinct route icons.",
+    "rights": "Paolini International, all rights reserved.",
+    "aliases": [
+      "Carvahall",
+      "Therinsford",
+      "Teirm",
+      "The Spine"
+    ]
+  },
+  {
+    "title": "Teirm’s external docks and the route to the Jiet",
+    "place": "Teirm",
+    "region": "Western coast to Surda",
+    "era": "Eldest",
+    "realm": "Elëa",
+    "kind": "source",
+    "creator": "Paolini.net Encyclopedia Alagaësia",
+    "url": "https://www.paolini.net/2017/10/04/jeod/",
+    "inspection": "Encyclopedia sections read",
+    "note": "The wharf is outside the city wall. Jeod’s route goes by sea past the Boar’s Eye to Dauth, followed by inland navigation up the Jiet toward the Burning Plains.",
+    "design": "Make quay-to-wall ordering readable at city scale and split the journey into open-sea and river segments.",
+    "rights": "Paolini International, all rights reserved.",
+    "aliases": [
+      "Dragon Wing",
+      "Boar’s Eye",
+      "Dauth",
+      "Jiet River",
+      "Burning Plains"
+    ]
+  },
+  {
+    "title": "Canal approach and mill country at Aroughs",
+    "place": "Aroughs",
+    "region": "Southern Alagaësia",
+    "era": "Inheritance",
+    "realm": "Elëa",
+    "kind": "model",
+    "creator": "Izet and the MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/the-southern-city-of-aroughs-world-of-eragon/",
+    "inspection": "Project description read",
+    "note": "The reconstruction describes three canals entering from the north and carrying traffic to upstream mills. It identifies Aroughs as the Empire’s southernmost city at story time.",
+    "design": "Lead the approach composition with the shared industrial water system. Place any later change of allegiance in a dated political layer.",
+    "rights": "Public server access described. No media or model reuse terms verified.",
+    "aliases": [
+      "Aroughs canals",
+      "Aroughs mills",
+      "Surda"
+    ]
+  },
+  {
+    "title": "Borromeo Castle in Aberon",
+    "place": "Aberon",
+    "region": "Surda",
+    "era": "Eldest and Inheritance",
+    "realm": "Elëa",
+    "kind": "source",
+    "creator": "Michael Macauley, The Inheritance Almanac, publisher excerpt",
+    "url": "https://randomhousekids.com/books/200541/the-inheritance-almanac-by-michael-macauley-edited-by-mark-vaz/",
+    "inspection": "Publisher excerpt read",
+    "note": "The castle is an austere seat of rule and the home of Orrin’s experimental laboratory. The almanac puts it at the heart of Aberon.",
+    "design": "Pair a defensive, workmanlike palace exterior with a distinct interior laboratory point in the city view.",
+    "rights": "Published book material, all rights reserved.",
+    "aliases": [
+      "Borromeo Castle",
+      "King Orrin’s laboratory"
+    ]
+  },
+  {
+    "title": "Surda’s negotiated postwar border",
+    "place": "Surda",
+    "region": "Southern Alagaësia",
+    "era": "End of Inheritance",
+    "realm": "Elëa",
+    "kind": "map",
+    "creator": "Paolini.net Encyclopedia Alagaësia",
+    "url": "https://www.paolini.net/2017/12/20/orrin/",
+    "inspection": "Encyclopedia text and map caption read; map preview unavailable",
+    "note": "Orrin’s entry confirms a negotiated enlargement that involved towns and lakes, and captions a separate postwar map. Its embedded image was unavailable in this inspection.",
+    "design": "Support separate before-and-after boundaries. Use a verified copy of the border illustration for specific annexations.",
+    "rights": "Paolini International, all rights reserved.",
+    "aliases": [
+      "Orrin",
+      "Nasuada",
+      "Postwar Surda"
+    ]
+  },
+  {
+    "title": "Jiet and Toark in the southern lake system",
+    "place": "Woodark Lake",
+    "region": "Central and southern Alagaësia",
+    "era": "Inheritance Cycle",
+    "realm": "Elëa",
+    "kind": "context",
+    "creator": "Italian Wikipedia contributors",
+    "url": "https://it.wikipedia.org/wiki/Luoghi_del_Ciclo_dell%27Eredit%C3%A0",
+    "inspection": "Hydrography entries read",
+    "note": "This community index describes the Ninor and Ramr as tributaries to Woodark Lake, with the Jiet and Toark leaving it. It also treats the Jiet as a navigable route in Eldest.",
+    "design": "Build the waterways as connected geometry. Treat the inflow and outflow orientation as a secondary lead to verify on the book map.",
+    "rights": "Community article reference. Check any embedded image separately.",
+    "aliases": [
+      "Woodlark Lake",
+      "Jiet River",
+      "Toark River",
+      "Ramr River",
+      "Ninor River",
+      "Lake Tüdosten"
+    ]
+  },
+  {
+    "title": "Dauth and the Wandering Tribes",
+    "place": "Dauth",
+    "region": "Surdan coast",
+    "era": "Inheritance Cycle",
+    "realm": "Elëa",
+    "kind": "model",
+    "creator": "Striga808 and the MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/the-city-of-dauth-world-of-eragon",
+    "inspection": "Project description read",
+    "note": "The fan build description identifies Lady Alarice as governor and Dauth as home to skilled craftspeople of the Wandering Tribes. Jeod’s official encyclopedia entry independently establishes Dauth as a voyage stop.",
+    "design": "Provide a marked landing point and space for visible working trades. Verify any proposed workshops or districts individually.",
+    "rights": "No open model reuse license verified.",
+    "aliases": [
+      "Lady Alarice",
+      "Wandering Tribes",
+      "Jiet River"
+    ]
+  },
+  {
+    "title": "Petrovya on the northern Surdan frontier",
+    "place": "Petrovya",
+    "region": "Surda",
+    "era": "Eldest-era border",
+    "realm": "Elëa",
+    "kind": "model",
+    "creator": "Time_Melon, bocbin and the MCAlagaesia Team, after DeathSoulzGaming",
+    "url": "https://www.planetminecraft.com/project/cinematic-town-of-petrovya/",
+    "inspection": "Project description read",
+    "note": "The team interprets Petrovya’s northerly position as useful for moving supplies across the border. It rebuilt an earlier layout and documents both design generations.",
+    "design": "Use a modest supply-route node rather than treating it as a major seaport. Confirm any specific smuggling routes before showing them as canon.",
+    "rights": "No open model reuse license verified.",
+    "aliases": [
+      "Petrøvya",
+      "Northern Surdan border"
+    ]
+  },
+  {
+    "title": "River market at Daret",
+    "place": "Daret",
+    "region": "Ninor corridor",
+    "era": "Eragon",
+    "realm": "Elëa",
+    "kind": "model",
+    "creator": "Hotline_101 and the MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/cinematic-the-medieval-town-of-daret/",
+    "inspection": "Project description and logs read",
+    "note": "The builders position their farming village west of the Ninor and give its market identifiable stalls. The source is a fan reconstruction.",
+    "design": "Use a small agricultural market symbol and establish bank orientation before deciding whether to place a crossing.",
+    "rights": "No open model reuse license verified.",
+    "aliases": [
+      "Ninor River",
+      "Yazuac"
+    ]
+  },
+  {
+    "title": "Hedarth at an elven-dwarven trade confluence",
+    "place": "Hedarth",
+    "region": "Edda corridor east of the Hadarac",
+    "era": "Eldest",
+    "realm": "Elëa",
+    "kind": "model",
+    "creator": "NicFlix_ and the MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/cinematic-hedarth/",
+    "inspection": "Project description read",
+    "note": "The project places the dwarf settlement at the Az Ragni and Edda junction and describes exchange with the elves.",
+    "design": "Make the confluence and transshipment legible at a settlement approach. Compare the bank placement with the book’s map.",
+    "rights": "No open model reuse license verified.",
+    "aliases": [
+      "Az Ragni",
+      "Edda River",
+      "Eldor"
+    ]
+  },
+  {
+    "title": "Buragh, a mapped dwarf settlement",
+    "place": "Buragh",
+    "region": "Beor Mountains",
+    "era": "Inheritance Cycle",
+    "realm": "Elëa",
+    "kind": "model",
+    "creator": "Hotline_101 and the MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/buragh-dwarven-city-world-of-eragon/",
+    "inspection": "Project description read",
+    "note": "The team explicitly distinguishes Buragh’s printed-map presence from its own creative choice to build in the side of an isolated ravine.",
+    "design": "Use published geography for the marker. Consider the ravine layout an optional design interpretation when developing settlements other than Tronjheim.",
+    "rights": "No open model reuse license verified.",
+    "aliases": [
+      "Beor Mountains",
+      "Tarnag"
+    ]
+  },
+  {
+    "title": "Ília Fëon and woodland water",
+    "place": "Ília Fëon",
+    "region": "Du Weldenvarden",
+    "era": "Inheritance Cycle",
+    "realm": "Elëa",
+    "kind": "model",
+    "creator": "Masmotte and the MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/ilia-feon---elven-city/",
+    "inspection": "Project description and change logs read",
+    "note": "The fan city is organized around a freshwater spring, with pond and stream vegetation among the documented additions.",
+    "design": "Use a spring-centered plan as an interpretive alternative to Ellesméra’s tree-centered identity. Verify the spring’s description with primary text before marking it as canon.",
+    "rights": "No open model reuse license verified.",
+    "aliases": [
+      "Ilia Feon",
+      "Ilia Fëon",
+      "Ceris"
+    ]
+  },
+  {
+    "title": "Edoc’sil and lost cities of the Fall",
+    "place": "Ristvak’baen",
+    "region": "Utgard and Du Weldenvarden",
+    "era": "Fall of the Dragon Riders",
+    "realm": "Elëa",
+    "kind": "source",
+    "creator": "Paolini.net Encyclopedia Alagaësia",
+    "url": "https://www.paolini.net/2015/12/09/encyclopedia-alagaesia-galbatorix/",
+    "inspection": "Encyclopedia text read",
+    "note": "Edoc’sil on Utgard was subsequently called Ristvak’baen. The account separately names Éwayëna and Luthivíra as destroyed elven cities without furnishing precise locations.",
+    "design": "Resolve Edoc’sil to the same place as Ristvak’baen, with era-specific display. Add the two destroyed cities as unlocated historical records.",
+    "rights": "Paolini International, all rights reserved.",
+    "aliases": [
+      "Edoc’sil",
+      "Edoc'sil",
+      "Utgard",
+      "Éwayëna",
+      "Luthivíra"
+    ]
+  },
+  {
+    "title": "Kulkaras and the historical Urgal view",
+    "place": "Kulkaras",
+    "region": "Distant Alagaësia, position unresolved",
+    "era": "Urgal legend before the Inheritance Cycle",
+    "realm": "Elëa",
+    "kind": "source",
+    "creator": "Christopher Paolini, interviewed by Entertainment Weekly, syndicated by Yahoo",
+    "url": "https://www.yahoo.com/entertainment/christopher-paolini-explains-why-returned-205448505.html",
+    "inspection": "Interview text read",
+    "note": "Paolini places Ilgra’s village and Vêrmund in Alagaësia’s distant history and emphasizes that the story is told from an Urgal point of view.",
+    "design": "Present the settlement as a legend-era record with an unresolved modern location. Do not use the anthology frame’s Mount Arngor as its coordinate.",
+    "rights": "Interview reference only.",
+    "aliases": [
+      "Vêrmund",
+      "Vermund",
+      "Ilgra’s village",
+      "The Worm of Kulkaras"
+    ]
+  },
+  {
+    "title": "El-Harím remains distinct from the published Murtagh itinerary",
+    "place": "El-Harím",
+    "region": "Location unresolved",
+    "era": "Fall-era references and Murtagh development",
+    "realm": "Elëa",
+    "kind": "context",
+    "creator": "Christopher Paolini, as quoted from an interview in r/Eragon",
+    "url": "https://www.reddit.com/r/Eragon/comments/181kxsl",
+    "inspection": "Interview quotation and fan discussion read",
+    "note": "In the reproduced answer Paolini distinguishes an earlier plan to take Murtagh to El-Harím from the location used after the story changed. The thread’s proposed identifications are speculative.",
+    "design": "Keep the ruin searchable without assigning coordinates or merging it with Nal Gorgoth. Track draft itineraries separately from published chronology.",
+    "rights": "Linked interview provenance should be checked before any reuse of quotations.",
+    "aliases": [
+      "El-Harim",
+      "El-harím",
+      "Nal Gorgoth"
+    ]
+  },
+  {
+    "title": "Political toponyms about a year after the Fall’s reversal",
+    "place": "Ilirea",
+    "region": "Nasuada’s realm",
+    "era": "Post-Inheritance",
+    "realm": "Elëa",
+    "kind": "source",
+    "creator": "Christopher Paolini, writing as Jeod",
+    "url": "https://www.paolini.net/2015/07/09/deluxe-letter-from-jeod/",
+    "inspection": "Official publication page read",
+    "note": "Jeod writes from Ilirea after the war. His report says Nasuada rejected the suggested kingdom name Varden Kingdom, and he does not settle on a substitute.",
+    "design": "Use Ilirea in the postwar map and date political labels. Avoid elevating Jeod’s rejected suggestion into a canonical realm name.",
+    "rights": "Paolini International, all rights reserved.",
+    "aliases": [
+      "Ilirea",
+      "Urû’baen",
+      "Nasuada’s kingdom",
+      "Varden Kingdom"
+    ]
+  }
+]

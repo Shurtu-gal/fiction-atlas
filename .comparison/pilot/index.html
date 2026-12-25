@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#202c27">
+    <title>Gardens of the Moon · Fiction Atlas</title>
+    <script type="module" crossorigin src="/assets/index-Ci2xIjBD.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-SBwBXoss.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand">Fiction Atlas</span>
+      </div>
+    </header>
+    <main class="workspace">
+      <div class="book-bar">
+        <div>
+          <p class="series" id="series"></p>
+          <h1 id="title"></h1>
+        </div>
+        <div class="progress">
+          <p id="checkpoint-label">Reading checkpoint</p>
+          <div id="checkpoints" class="segmented" role="group" aria-labelledby="checkpoint-label"></div>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="map-sheet" aria-label="Atlas map">
+          <div class="map-toolbar">
+            <div id="panels" class="panel-tabs" role="group" aria-label="Scene maps"></div>
+            <div class="segmented view-controls" role="group" aria-label="Map angle">
+              <button type="button" id="view-2d" aria-pressed="true">2D map</button>
+              <button type="button" id="view-3d" aria-pressed="false">3D tilt</button>
+            </div>
+          </div>
+          <div id="map" class="viewport" tabindex="0" aria-label="Interactive map. Use the arrow keys to pan.">
+            <p id="map-period" class="map-period" hidden></p>
+            <div id="labels" class="map-labels"></div>
+            <div id="map-message" class="map-message" hidden>
+              <span class="blank-mark" aria-hidden="true"></span>
+              <p id="map-status"></p>
+              <p id="map-help"></p>
+            </div>
+            <div id="zoom-controls" class="zoom" aria-label="Map zoom" hidden>
+              <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+              <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+              <button id="zoom-reset" type="button" aria-label="Fit map">↺</button>
+            </div>
+          </div>
+          <div class="map-footer">
+            <ul class="legend" aria-label="Map symbols">
+              <li><span class="key place" aria-hidden="true"></span>Place</li>
+              <li><span class="key character" aria-hidden="true"></span>Character</li>
+              <li><span class="key army" aria-hidden="true"></span>Army</li>
+              <li><span class="key route" aria-hidden="true"></span>Approximate route</li>
+            </ul>
+            <span class="map-scale">Scene schematics · separate scales</span>
+          </div>
+        </section>
+
+        <aside class="reader" aria-label="Atlas index and source cards">
+          <div class="index-header">
+            <div class="index-title"><h2>Atlas index</h2><span id="result-count" aria-live="polite"></span></div>
+            <label class="search" for="search">
+              <span class="search-icon" aria-hidden="true"></span>
+              <input type="search" id="search" aria-label="Search the atlas" placeholder="Find a place, character, or army" disabled>
+            </label>
+          </div>
+          <div id="load-error" class="load-error" role="alert" hidden>
+            <p>Couldn’t load this checkpoint.</p>
+            <button type="button" id="retry">Retry</button>
+          </div>
+          <section id="details" class="details" aria-label="Source card" tabindex="-1" hidden></section>
+          <p id="empty-search" class="empty-search" aria-live="polite"></p>
+          <ul id="entries" class="entries"></ul>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

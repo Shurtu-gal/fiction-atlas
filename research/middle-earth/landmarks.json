@@ -1,0 +1,343 @@
+[
+  {
+    "title": "A working valley within the Shire",
+    "region": "The Shire",
+    "realm": "Westlands",
+    "era": "Third Age",
+    "place": "A working valley within the Shire",
+    "aliases": [
+      "Bywater Pool",
+      "Green Hill Country",
+      "Woody End",
+      "The Shire"
+    ],
+    "links": [
+      "middle-earth/places-bywater-pool",
+      "middle-earth/places-green-hill-country",
+      "middle-earth/places-woody-end",
+      "middle-earth/places-shire-region",
+      "middle-earth/plate-shire",
+      "middle-earth/plate-northwest",
+      "middle-earth/companion-19"
+    ],
+    "kind": "study",
+    "creator": "Atlas study · Tolkien edition plates",
+    "source": "The Fellowship of the Ring · OEBPS/images/Art_P024.jpg / The Fellowship of the Ring · OEBPS/images/Art_P536.jpg",
+    "inspection": "Printed overview and local detail reviewed. Prose leads as cited in linked place records.",
+    "note": "Turn the inset clockwise. The pool widens beside Bywater. The road and hills are separate runs and the woodland thickens toward the eastern end. The large-scale Westlands map reduces much of this valley to a name.",
+    "design": "Build the folds of the valley before any roofs. Compare the Hill illustration for the relation of water and fields, without transferring the drawing’s perspective."
+  },
+  {
+    "title": "Fields before the forest",
+    "region": "Brandywine",
+    "realm": "Westlands",
+    "era": "Third Age",
+    "place": "Fields before the forest",
+    "aliases": [
+      "The Marish",
+      "Buckland",
+      "Old Forest",
+      "Sarn Ford"
+    ],
+    "links": [
+      "middle-earth/places-the-marish",
+      "middle-earth/places-buckland",
+      "middle-earth/places-old-forest",
+      "middle-earth/places-sarn-ford",
+      "middle-earth/plate-shire",
+      "middle-earth/plate-northwest"
+    ],
+    "kind": "study",
+    "creator": "Atlas study · Tolkien edition plates",
+    "source": "The Fellowship of the Ring · OEBPS/images/Art_P024.jpg / The Fellowship of the Ring · OEBPS/images/Art_P536.jpg",
+    "inspection": "Printed overview and local detail reviewed. Prose leads as cited in linked place records.",
+    "note": "The Marish is open low ground at the eastern side of the hills. The river divides it from Buckland. The Old Forest begins beyond the narrow settled strip and its hedge. Sarn Ford is a separate crossing downstream.",
+    "design": "Distinguish the ferry from the northern bridge and from the distant ford. A forest edge is a band of trees, while the river and the hedge form narrower boundaries."
+  },
+  {
+    "title": "The coast on either side of the gulf",
+    "region": "Lindon",
+    "realm": "Westlands",
+    "era": "Third Age",
+    "place": "The coast on either side of the gulf",
+    "aliases": [
+      "Gulf of Lune",
+      "Lindon",
+      "Blue Mountains"
+    ],
+    "links": [
+      "middle-earth/places-gulf-of-lune",
+      "middle-earth/places-lindon",
+      "middle-earth/places-blue-mountains",
+      "middle-earth/plate-west",
+      "middle-earth/plate-northwest"
+    ],
+    "kind": "study",
+    "creator": "Atlas study · Tolkien edition plates",
+    "source": "The Fellowship of the Ring · OEBPS/images/Art_P535.jpg / The Fellowship of the Ring · OEBPS/images/Art_P536.jpg",
+    "inspection": "Printed overview and local detail reviewed. Prose leads as cited in linked place records.",
+    "note": "Forlindon and Harlindon frame an inlet through the coastal ranges. The narrowing head is visually different from the open Atlantic-like coast beyond the horns.",
+    "design": "The haven belongs against the narrowing water. Keep the mountain arms apart and treat the offshore island as its own feature."
+  },
+  {
+    "title": "The long approach from the west",
+    "region": "Eriador",
+    "realm": "Westlands",
+    "era": "Third Age",
+    "place": "The long approach from the west",
+    "aliases": [
+      "Eriador",
+      "Weather Hills",
+      "Ford of Bruinen",
+      "Lake Evendim",
+      "Angmar",
+      "Hollin"
+    ],
+    "links": [
+      "middle-earth/places-eriador",
+      "middle-earth/places-weather-hills",
+      "middle-earth/places-ford-bruinen",
+      "middle-earth/places-evendim",
+      "middle-earth/places-angmar",
+      "middle-earth/places-hollin",
+      "middle-earth/plate-west",
+      "middle-earth/plate-northwest",
+      "middle-earth/companion-23",
+      "middle-earth/companion-25"
+    ],
+    "kind": "study",
+    "creator": "Atlas study · Tolkien edition plates",
+    "source": "The Fellowship of the Ring · OEBPS/images/Art_P535.jpg / The Fellowship of the Ring · OEBPS/images/Art_P536.jpg",
+    "inspection": "Printed overview and local detail reviewed. Prose leads as cited in linked place records.",
+    "note": "The upland lake and northern road country have room west of the Misty Mountains. The eastern road passes the end of the Weather Hills. The Bruinen crossing belongs near the eastern descent. Hollin opens farther south. Angmar is much farther north.",
+    "design": "Change elevation along the route. Compare the general road with Tolkien’s valley sketches and the history of the East Road curve before pinning any switchback.",
+    "url": "https://tolkiengateway.net/wiki/General_Map_of_Middle-earth"
+  },
+  {
+    "title": "Upper vale and passes",
+    "region": "Anduin",
+    "realm": "Westlands",
+    "era": "Third Age",
+    "place": "Upper vale and passes",
+    "aliases": [
+      "Misty Mountains",
+      "Carrock",
+      "Gladden Fields",
+      "Rhovanion"
+    ],
+    "links": [
+      "middle-earth/places-misty-mountains",
+      "middle-earth/places-carrock",
+      "middle-earth/places-gladden-fields",
+      "middle-earth/places-rhovanion",
+      "middle-earth/plate-northwest",
+      "middle-earth/plate-northeast"
+    ],
+    "kind": "study",
+    "creator": "Atlas study · Tolkien edition plates",
+    "source": "The Fellowship of the Ring · OEBPS/images/Art_P536.jpg / The Fellowship of the Ring · OEBPS/images/Art_P537.jpg",
+    "inspection": "Printed overview and local detail reviewed. Prose leads as cited in linked place records.",
+    "note": "The mountains divide two drainage systems. On the eastern side the Carrock sits by the upper Anduin. The Gladden join lies well to the south. The forest occupies much of the space farther east.",
+    "design": "Allow room for the open river corridor between ridge and forest. Reserve the rock for a close landmark. Check the Wilderland map before choosing an approach."
+  },
+  {
+    "title": "Two northern mountain systems",
+    "region": "Rhovanion",
+    "realm": "Westlands",
+    "era": "Third Age",
+    "place": "Two northern mountain systems",
+    "aliases": [
+      "Grey Mountains",
+      "Iron Hills",
+      "Sea of Rhûn",
+      "Brown Lands"
+    ],
+    "links": [
+      "middle-earth/places-grey-mountains",
+      "middle-earth/places-iron-hills",
+      "middle-earth/places-sea-of-rhun",
+      "middle-earth/places-brown-lands",
+      "middle-earth/plate-northeast",
+      "middle-earth/plate-southeast"
+    ],
+    "kind": "study",
+    "creator": "Atlas study · Tolkien edition plates",
+    "source": "The Fellowship of the Ring · OEBPS/images/Art_P537.jpg / The Fellowship of the Ring · OEBPS/images/Art_P539.jpg",
+    "inspection": "Printed overview and local detail reviewed. Prose leads as cited in linked place records.",
+    "note": "The Grey Mountains extend above the forest while the Iron Hills sit farther east. The Running River leads toward the inland sea beyond the wood. The Brown Lands fall near the forest’s southern reach.",
+    "design": "Use separate ridge lines and leave low country between them. The blank area beyond the inland sea cannot establish an ocean."
+  },
+  {
+    "title": "The western opening of Rohan",
+    "region": "Gap of Rohan",
+    "realm": "Westlands",
+    "era": "Third Age",
+    "place": "The western opening of Rohan",
+    "aliases": [
+      "Fangorn Forest",
+      "Rohan",
+      "Fords of Isen",
+      "White Mountains",
+      "Dunland"
+    ],
+    "links": [
+      "middle-earth/places-fangorn",
+      "middle-earth/places-rohan",
+      "middle-earth/places-fords-of-isen",
+      "middle-earth/places-white-mountains",
+      "middle-earth/places-dunland",
+      "middle-earth/plate-southwest",
+      "middle-earth/plate-west"
+    ],
+    "kind": "study",
+    "creator": "Atlas study · Tolkien edition plates",
+    "source": "The Fellowship of the Ring · OEBPS/images/Art_P538.jpg / The Fellowship of the Ring · OEBPS/images/Art_P535.jpg",
+    "inspection": "Printed overview and local detail reviewed. Prose leads as cited in linked place records.",
+    "note": "The southern end of the Misty Mountains leaves a gap before the White Mountains. Fangorn rises to the east of the last spurs. The fords belong to the crossing below the western mountain arm, with Dunland farther west.",
+    "design": "Keep the passage visible at regional zoom. A road symbol and a river crossing are separate controls. Avoid a continuous range closing the gap."
+  },
+  {
+    "title": "Long shore and island approach",
+    "region": "Gondor",
+    "realm": "Westlands",
+    "era": "Third Age",
+    "place": "Long shore and island approach",
+    "aliases": [
+      "Gondor",
+      "Anfalas",
+      "Belfalas",
+      "Tolfalas",
+      "Ethir Anduin",
+      "Lebennin"
+    ],
+    "links": [
+      "middle-earth/places-gondor-region",
+      "middle-earth/places-anfalas",
+      "middle-earth/places-belfalas",
+      "middle-earth/places-tolfalas",
+      "middle-earth/places-anduin-mouth",
+      "middle-earth/places-lebennin",
+      "middle-earth/plate-southwest",
+      "middle-earth/plate-southeast",
+      "middle-earth/plate-gondor"
+    ],
+    "kind": "study",
+    "creator": "Atlas study · Tolkien edition plates",
+    "source": "The Fellowship of the Ring · OEBPS/images/Art_P538.jpg / The Fellowship of the Ring · OEBPS/images/Art_P539.jpg / The Return of the King · OEBPS/images/Art_Pxiv.jpg",
+    "inspection": "Printed overview and local detail reviewed. Prose leads as cited in linked place records.",
+    "note": "The White Mountains feed several south-facing valleys. Anfalas leads into the projecting headland of Belfalas. Tolfalas remains offshore and distinct from the many mouths of the Anduin. Low Lebennin opens downstream of those mountain tributaries.",
+    "design": "Use the contour sheet to resolve small waters inland. The southernmost parts of the island and the bay need the wider view. Preserve open water at the river mouth."
+  },
+  {
+    "title": "Shelves above the falls",
+    "region": "Anduin",
+    "realm": "Westlands",
+    "era": "Third Age",
+    "place": "Shelves above the falls",
+    "aliases": [
+      "Emyn Muil",
+      "Falls of Rauros",
+      "Dead Marshes"
+    ],
+    "links": [
+      "middle-earth/places-emyn-muil",
+      "middle-earth/places-rauros",
+      "middle-earth/places-dead-marshes",
+      "middle-earth/plate-gondor",
+      "middle-earth/plate-southeast"
+    ],
+    "kind": "study",
+    "creator": "Atlas study · Tolkien edition plates",
+    "source": "The Return of the King · OEBPS/images/Art_Pxiv.jpg / The Fellowship of the Ring · OEBPS/images/Art_P539.jpg",
+    "inspection": "Printed overview and local detail reviewed. Prose leads as cited in linked place records.",
+    "note": "The falls occupy the outlet of the broken high ground. The fan and flats below the fall are distinct from the distant marshland on the approach to Mordor.",
+    "design": "Keep a short sharp change in river grade and an expansive spreading plain below. Use broken relief on both sides upstream."
+  },
+  {
+    "title": "Outer plain and interior basin",
+    "region": "Morannon",
+    "realm": "Westlands",
+    "era": "Third Age",
+    "place": "Outer plain and interior basin",
+    "aliases": [
+      "Dagorlad",
+      "Udûn",
+      "Hollow near the Morannon",
+      "Hollow near the Morannon"
+    ],
+    "links": [
+      "middle-earth/places-dagorlad",
+      "middle-earth/places-udun",
+      "middle-earth/places-morannon-approach",
+      "middle-earth/places-approach-appendix",
+      "middle-earth/plate-gondor",
+      "middle-earth/plate-southeast"
+    ],
+    "kind": "study",
+    "creator": "Atlas study · Tolkien edition plates",
+    "source": "The Return of the King · OEBPS/images/Art_Pxiv.jpg / The Fellowship of the Ring · OEBPS/images/Art_P539.jpg",
+    "inspection": "Printed overview and local detail reviewed. Prose leads as cited in linked place records.",
+    "note": "The enclosed depression is behind the gate. The battle plain is outside. The two hollow records represent an approach in The Two Towers IV.3 and an appendix chronology reference, both using the same general area. Neither is a second surveyed depression.",
+    "design": "Keep a single approximate approach outside the gate. Preserve each citation and the distinction between scene and chronology."
+  },
+  {
+    "title": "A plateau and a separate basin",
+    "region": "Mordor",
+    "realm": "Westlands",
+    "era": "Third Age",
+    "place": "A plateau and a separate basin",
+    "aliases": [
+      "Mordor",
+      "Ephel Dúath",
+      "Ered Lithui",
+      "Orodruin",
+      "Sea of Núrnen",
+      "Near Harad"
+    ],
+    "links": [
+      "middle-earth/places-mordor",
+      "middle-earth/places-ephel-duath",
+      "middle-earth/places-ered-lithui",
+      "middle-earth/places-orodruin",
+      "middle-earth/places-nurnen",
+      "middle-earth/places-near-harad",
+      "middle-earth/plate-southeast",
+      "middle-earth/plate-gondor"
+    ],
+    "kind": "study",
+    "creator": "Atlas study · Tolkien edition plates",
+    "source": "The Fellowship of the Ring · OEBPS/images/Art_P539.jpg / The Return of the King · OEBPS/images/Art_Pxiv.jpg",
+    "inspection": "Printed overview and local detail reviewed. Prose leads as cited in linked place records.",
+    "note": "The high northern and western edges shelter the plateau with its isolated peak. The inland sea occupies the lower southern country. The land of Near Harad extends below the regional range and beyond the sheet.",
+    "design": "Prioritize the enclosed northwestern corner and two distinct interior relief levels. Keep the distant southern edge open and use the general view where contours end."
+  },
+  {
+    "title": "Wooded heights and a city backstop",
+    "region": "Gondor",
+    "realm": "Westlands",
+    "era": "Third Age",
+    "place": "Wooded heights and a city backstop",
+    "aliases": [
+      "Anórien",
+      "Eilenach",
+      "Emyn Arnen",
+      "Mindolluin",
+      "Drúadan Forest"
+    ],
+    "links": [
+      "middle-earth/places-anorien",
+      "middle-earth/places-eilenach",
+      "middle-earth/places-emyn-arnen",
+      "middle-earth/places-mindolluin",
+      "middle-earth/places-druadan-forest",
+      "middle-earth/plate-gondor",
+      "middle-earth/plate-southeast"
+    ],
+    "kind": "study",
+    "creator": "Atlas study · Tolkien edition plates",
+    "source": "The Return of the King · OEBPS/images/Art_Pxiv.jpg / The Fellowship of the Ring · OEBPS/images/Art_P539.jpg",
+    "inspection": "Printed overview and local detail reviewed. Prose leads as cited in linked place records.",
+    "note": "The city is pressed against the eastern end of the mountain mass. Anórien and the forest heights sit on the western bank. Emyn Arnen occupies the land within the bend on the opposite side, downstream.",
+    "design": "Use the river to distinguish the two hill groups. Mindolluin should remain well above the city. The contour drawing sets relationships, not tree density or beacon dimensions."
+  }
+]

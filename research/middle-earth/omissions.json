@@ -1,0 +1,386 @@
+[
+  {
+    "title": "Tuckborough",
+    "place": "Tuckborough",
+    "region": "Green Hill Country",
+    "realm": "The Shire",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The label marks a Tooks’ settlement south of the East Road beside the hill country.",
+    "design": "Add a hamlet at its marked site and stop the lane at the extent of the inset.",
+    "source": "The Fellowship of the Ring, A Part of the Shire",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-shire"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Frogmorton",
+    "place": "Frogmorton",
+    "region": "Eastfarthing",
+    "realm": "The Shire",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The settlement appears on the East Road near the Water, east of Bywater and west of the Marish approaches.",
+    "design": "Add the road village against the existing eastbound corridor. The inset leaves the village plan open.",
+    "source": "The Fellowship of the Ring, A Part of the Shire",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-shire"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Deephallow",
+    "place": "Deephallow",
+    "region": "The Marish",
+    "realm": "The Shire",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The label marks a lowland settlement in the southern Marish, beside the Shirebourn junction with the Brandywine.",
+    "design": "Use a small settlement in the river lowlands. A named landing or additional Brandywine crossing needs separate evidence.",
+    "source": "The Fellowship of the Ring, A Part of the Shire",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-shire"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Girdley Island",
+    "place": "Girdley Island",
+    "region": "Upper Brandywine",
+    "realm": "The Shire",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition inset checked.",
+    "note": "The inset labels a narrow island within the Brandywine, between the Bridge of Stonebows and the river bend near Scary.",
+    "design": "Split the local river around a slim island above the bridge. Leave relief and both branch widths approximate.",
+    "source": "The Fellowship of the Ring, A Part of the Shire",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-shire"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Midgewater Marshes",
+    "place": "Midgewater Marshes",
+    "region": "Bree-land",
+    "realm": "Eriador",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "A small marked wetland lies east of Chetwood, north of the East Road and west of the Weather Hills.",
+    "design": "Add a confined wetland patch. Keep the road along its southern side and leave wetland depth open.",
+    "source": "The Return of the King, West of Middle-earth, detail 1",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-northwest-3"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Carn Dûm",
+    "place": "Carn Dûm",
+    "region": "Angmar",
+    "realm": "Eriador",
+    "era": "Late Third Age cartography",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "A separate labelled site lies at the west end of the Angmar uplands near the northern end of the North Downs.",
+    "design": "Add a historic site marker against the western mountain side. The plate supplies no surviving building plan.",
+    "source": "The Return of the King, West of Middle-earth, detail 1",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-northwest-3"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Mount Gundabad",
+    "place": "Mount Gundabad",
+    "region": "Northern Misty Mountains",
+    "realm": "Rhovanion / Angmar margins",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "A named mountain anchors the highland junction near the upper Langwell and Greylin country.",
+    "design": "Add a distinct summit at the range junction. The marking supplies neither elevation nor an exact border.",
+    "source": "The Return of the King, West of Middle-earth, details 1 and 2",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-northwest-3",
+      "middle-earth/plate-northeast-3"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Trollshaws",
+    "place": "Trollshaws",
+    "region": "Between the Hoarwell and Bruinen",
+    "realm": "Eriador",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "A separately stippled woodland lies between Last Bridge and the Ford of Bruinen, just north of the road.",
+    "design": "Add a bounded cover patch distinct from Hollin. Leave clearings and canopy species open.",
+    "source": "The Return of the King, West of Middle-earth, detail 1",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-northwest-3"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Nîn-in-Eilph",
+    "place": "Nîn-in-Eilph",
+    "region": "Upper Gwathló basin",
+    "realm": "Eriador",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "Swanfleet is individually marked around the lower Glanduin near the confluence above Tharbad.",
+    "design": "Add a separate wetland around the existing drainage upstream of the crossing. Preserve the distinct Nindalf farther east.",
+    "source": "The Return of the King, West of Middle-earth, details 1 and 2",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-northwest-3",
+      "middle-earth/plate-northeast-3"
+    ],
+    "aliases": [
+      "Swanfleet"
+    ],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Withered Heath",
+    "place": "Withered Heath",
+    "region": "Eastern Grey Mountains",
+    "realm": "Rhovanion",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The name occupies the gap between the two eastward arms of the Grey Mountains.",
+    "design": "Mark an open upland corridor between the traced arms. The plate does not define a pass road or vegetation density.",
+    "source": "The Return of the King, West of Middle-earth, detail 2",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-northeast-3"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Limlight",
+    "place": "Limlight",
+    "region": "Northern edge of the Wold",
+    "realm": "Rohan / Rhovanion margin",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The named tributary runs from Fangorn’s northern edge to the Anduin below the Field of Celebrant, upstream of the North Undeep.",
+    "design": "Add the north-side drainage as a separate tributary and align its mouth with the existing Anduin reach. Leave smaller headwaters unspecified.",
+    "source": "The Return of the King, West of Middle-earth, details 2 and 4",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-northeast-3",
+      "middle-earth/plate-southeast-3"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Sarn Gebir",
+    "place": "Sarn Gebir",
+    "region": "Anduin above Rauros",
+    "realm": "Rhovanion / Rohan margin",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition plate and prose checked.",
+    "note": "The named restriction is upriver of Rauros, among the Emyn Muil approaches. The narrative confirms rapids and a land bypass.",
+    "design": "Add a separate rough-water reach and place the portage only at local resolution. Keep exact banks and hazard extent open.",
+    "source": "The Return of the King, West of Middle-earth, details 3 and 4; The Fellowship of the Ring, Book II, The Great River",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-southwest-3",
+      "middle-earth/plate-southeast-3"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Tol Brandir",
+    "place": "Tol Brandir",
+    "region": "Nen Hithoel",
+    "realm": "Anduin / Emyn Muil",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition plate and prose checked.",
+    "note": "Prose places the steep Tindrock island between the facing heights of Amon Hen and Amon Lhaw, above the falls.",
+    "design": "Give the island two water channels and a steep profile. Treat the island outline as approximate since the source detail does not label it separately.",
+    "source": "The Fellowship of the Ring, Fellowshipofth_chap-21.html ¶110 and chap-22 ¶3, 12; Return of the King detail 4 and Gondor sheet for the Rauros context",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-southeast-3",
+      "middle-earth/plate-gondor"
+    ],
+    "aliases": [
+      "Tindrock"
+    ],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Dwimorberg",
+    "place": "Dwimorberg",
+    "region": "Dunharrow",
+    "realm": "Rohan",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition prose checked.",
+    "note": "The haunted height and its wooded approach frame the entrance to the Paths of the Dead, above the settled valley.",
+    "design": "Add a mountain anchor and a local approach at Dunharrow. Keep the underground connection schematic and layer it separately from surface tracks.",
+    "source": "The Return of the King, ReturnoftheKin_chap-2.html ¶80–104; Book V, The Passing of the Grey Company",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Stone of Erech",
+    "place": "Stone of Erech",
+    "region": "Upper Morthond valley",
+    "realm": "Gondor",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition plate and prose checked.",
+    "note": "Erech is marked on the southern side of the White Mountains, above the Morthond’s course. The narrative distinguishes the stone as a landmark.",
+    "design": "Add a site on the upper valley approach. Avoid drawing a precise tunnel alignment back to Dunharrow.",
+    "source": "The Return of the King, West of Middle-earth detail 3 and Gondor sheet; Book V, The Passing of the Grey Company",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-southwest-3",
+      "middle-earth/plate-gondor"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Andrast",
+    "place": "Andrast",
+    "region": "Western headland of Gondor",
+    "realm": "Gondor",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The headland projects beyond the mouths of the lower rivers, west of the Lefnui, with ridges running toward its tip.",
+    "design": "Name the existing broad coastal projection and add a restrained headland ridge. Treat the nested sea strokes as cartography.",
+    "source": "The Return of the King, West of Middle-earth, detail 3",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-southwest-3"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Calembel",
+    "place": "Calembel",
+    "region": "Ciril crossing",
+    "realm": "Gondor",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "A named settlement sits at the Ciril crossing along the mapped Lamedon-to-Pelargir route.",
+    "design": "Add a crossing settlement on the existing road trace. The contour sheet does not specify bridge material or a street network.",
+    "source": "The Return of the King, Gondor, Rohan and Mordor contour sheet",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "middle-earth/plate-gondor"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Cirith Ungol",
+    "place": "Cirith Ungol",
+    "region": "Ephel Dúath above the Morgul Vale",
+    "realm": "Mordor margin",
+    "era": "Late Third Age",
+    "kind": "study",
+    "creator": "J. R. R. Tolkien (book)",
+    "inspection": "Reader’s edition prose checked.",
+    "note": "The stairs and high passage climb above the Morgul road. The tower is a separate position associated with the upper crossing.",
+    "design": "Separate the low valley road, foot ascent and pass. Hold the underground route and tower bearing at local schematic scale.",
+    "source": "The Two Towers, Book IV, The Forbidden Pool, TwoTowers_chap-17.html ¶90; The Stairs of Cirith Ungol; The Return of the King, Book VI, The Tower of Cirith Ungol",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  }
+]

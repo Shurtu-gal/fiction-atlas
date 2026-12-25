@@ -1,0 +1,113 @@
+[
+  {
+    "kind": "map",
+    "title": "Malazan world · 2025",
+    "place": "World",
+    "region": "World",
+    "realm": "Malazan world",
+    "era": "2025",
+    "creator": "Adam Whitehead",
+    "url": "https://atlasoficeandfireblog.wordpress.com/2025/11/09/malazan-maps-of-the-fallen-redux-01-the-world/",
+    "download": "https://atlasoficeandfireblog.wordpress.com/wp-content/uploads/2025/11/malazan-world-map-2025.png",
+    "image": "malazan/surveys/world-2025.png",
+    "dimensions": "10000 × 5571",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "A later whole-world arrangement, useful for testing which ocean margins must remain in frame.",
+    "design": "Keep this wider frame distinct from local book sheets. Reconstructions share sources. A repeated coastline is not independent corroboration.",
+    "links": [
+      "malazan/surveys-1",
+      "malazan/studies-2",
+      "malazan/studies-10"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Malazan world · 2020",
+    "place": "World",
+    "region": "World",
+    "realm": "Malazan world",
+    "era": "2020",
+    "creator": "Adam Whitehead",
+    "url": "https://atlasoficeandfireblog.wordpress.com/2020/03/04/a-new-almost-definitive-malazan-world-map/",
+    "download": "https://atlasoficeandfireblog.wordpress.com/wp-content/uploads/2020/03/world-of-the-malazan-empire.png",
+    "image": "malazan/surveys/world-2020.png",
+    "dimensions": "10000 × 5571",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "Global fan reconstruction with polar land, ocean spacing and a legend. Compare the southern edge with the later redraw before choosing the navigation extent.",
+    "design": "Keep this wider frame distinct from local book sheets. Reconstructions share sources. A repeated coastline is not independent corroboration.",
+    "links": [
+      "malazan/surveys-2",
+      "malazan/studies-1"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Malazan world · 2019",
+    "place": "World",
+    "region": "World",
+    "realm": "Malazan world",
+    "era": "2019",
+    "creator": "Adam Whitehead",
+    "url": "https://atlasoficeandfireblog.wordpress.com/2019/04/17/the-new-improved-malazan-world-map/",
+    "download": "https://atlasoficeandfireblog.wordpress.com/wp-content/uploads/2019/04/malazan-world-map-2019.png",
+    "image": "malazan/surveys/world-2019.png",
+    "dimensions": "6936 × 3864",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "Compare coast shapes and relative positions with the underlying hand sketch. Unusually long southern limits are interpretive.",
+    "design": "Keep this wider frame distinct from local book sheets. Reconstructions share sources. A repeated coastline is not independent corroboration.",
+    "links": [
+      "malazan/surveys-3",
+      "malazan/studies-0"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Malazan world · Early sketch",
+    "place": "World",
+    "region": "World",
+    "realm": "Malazan world",
+    "era": "Early sketch",
+    "creator": "Steven Erikson · via Atlas of Ice and Fire",
+    "url": "https://atlasoficeandfireblog.wordpress.com/2019/04/17/the-new-improved-malazan-world-map/",
+    "download": "https://atlasoficeandfireblog.wordpress.com/wp-content/uploads/2019/04/original-malazan-world-map.jpg",
+    "image": "malazan/surveys/world-manuscript.jpg",
+    "dimensions": "2016 × 1504",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "Photographed hand sketch with marginal notes. Use broad ordering and blank space as a check on inferred joins.",
+    "design": "Keep this wider frame distinct from local book sheets. Reconstructions share sources. A repeated coastline is not independent corroboration.",
+    "links": [
+      "malazan/surveys-4",
+      "malazan/studies-13"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Malazan world · Early sketch · transcription",
+    "place": "World",
+    "region": "World",
+    "realm": "Malazan world",
+    "era": "Early sketch · transcription",
+    "creator": "Steven Erikson · reproduced by Atlas of Ice and Fire",
+    "url": "https://atlasoficeandfireblog.wordpress.com/2019/04/17/the-new-improved-malazan-world-map/",
+    "download": "https://atlasoficeandfireblog.wordpress.com/wp-content/uploads/2019/04/original-malazan-world-map.png",
+    "image": "malazan/surveys/world-manuscript-clean.png",
+    "dimensions": "2016 × 1504",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "A legible rendition of the same underlying sketch. The cleaned line and photo are a single witness.",
+    "design": "Keep this wider frame distinct from local book sheets. Reconstructions share sources. A repeated coastline is not independent corroboration.",
+    "links": [
+      "malazan/surveys-3",
+      "malazan/studies-0"
+    ]
+  }
+]

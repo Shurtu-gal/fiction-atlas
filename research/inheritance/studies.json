@@ -1,0 +1,391 @@
+[
+  {
+    "title": "Elëa, the official rectilinear world map",
+    "place": "Elëa",
+    "region": "World",
+    "era": "Murtagh Deluxe",
+    "realm": "Elëa",
+    "kind": "map",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/2024/08/01/elea-rectilinear/",
+    "inspection": "Page read",
+    "note": "The author’s world overview puts Alagaësia on one of several substantial continents. The announcement leaves many neighboring elements unnamed.",
+    "design": "Use a world-to-continent zoom tier. Preserve unlabeled coasts as geographic shapes without inventing polity names.",
+    "rights": "Paolini International, all rights reserved. Reference only.",
+    "aliases": [
+      "Elea",
+      "World of Eragon"
+    ]
+  },
+  {
+    "title": "Paolini’s original continental cartography",
+    "place": "Alagaësia",
+    "region": "Continent",
+    "era": "Inheritance Cycle",
+    "realm": "Elëa",
+    "kind": "map",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf",
+    "inspection": "PDF map description read",
+    "note": "The Spine follows the western coast, while the Hadarac spans the interior between the northern woodland and southeastern Beors. The ink map inventories small settlements as well as major cities.",
+    "design": "Establish continental routing and the major biome silhouettes before placing local landmarks. Keep orthography tied to a named edition.",
+    "rights": "Official printout. No open reuse terms identified.",
+    "aliases": [
+      "Alagaesia",
+      "Hadarac Desert",
+      "The Spine",
+      "Beor Mountains",
+      "Surda"
+    ]
+  },
+  {
+    "title": "Color map for the Eragon collector’s edition",
+    "place": "Alagaësia",
+    "region": "Continent",
+    "era": "Eragon",
+    "realm": "Elëa",
+    "kind": "map",
+    "creator": "Christopher Paolini and Immanuela Meijer",
+    "url": "https://www.paolini.net/2019/09/17/2019-color-map-prints/",
+    "inspection": "Page read",
+    "note": "Meijer painted over Paolini’s linework and designed the border, icons and legend for the Barnes & Noble edition. This is a candidate source of the submitted wiki crop.",
+    "design": "Study the regional palette and forest boundary; confirm any edited crop against this credited original.",
+    "rights": "All rights reserved. Public retail preview is a reference."
+  },
+  {
+    "title": "Submitted Ellesméra map crop",
+    "place": "Ellesméra",
+    "region": "Du Weldenvarden",
+    "era": "Inheritance Cycle",
+    "realm": "Elëa",
+    "kind": "map",
+    "creator": "Unverified crop creator",
+    "url": "https://inheritance.fandom.com/wiki/Ellesm%C3%A9ra?file=MapAlagaesiaColorNew+Ellesmera.png",
+    "inspection": "Fandom file viewer and place page inspected in Chrome",
+    "note": "The image matches the supplied colour overview, including the highlighted point in the northern forest, southern islands and dotted road network. Its highlighted copy is not independent. The Menoa Tree is discussed separately in the article.",
+    "design": "Keep the surrounding forest continuous and the tree a distinct subject. This map does not determine either the city boundary or the tree’s street position.",
+    "rights": "No independent file license verified. Wiki text terms do not establish permission for underlying artwork.",
+    "aliases": [
+      "Ellesmera"
+    ],
+    "links": [
+      "inheritance/supplied-2",
+      "inheritance/plate-east"
+    ]
+  },
+  {
+    "title": "Alagaësia Reimagined V2.0",
+    "place": "Alagaësia",
+    "region": "Continent",
+    "era": "Eragon: The Illustrated Edition",
+    "realm": "Elëa",
+    "kind": "map",
+    "creator": "Spenser Farnes (Stoneward13)",
+    "url": "https://stoneward13.artstation.com/projects/kQleL2",
+    "inspection": "Page read",
+    "note": "A fan reconstruction was revised through several rounds with Paolini for the illustrated Eragon edition. The artist’s brief establishes which revision gained official provenance.",
+    "design": "Record the edition beside every location you derive from this map and compare its river crossings and settlement markers with the original ink version.",
+    "rights": "Artist page states all rights reserved.",
+    "aliases": [
+      "Alagaesia Reimagined"
+    ]
+  },
+  {
+    "title": "Book of Remembrance map",
+    "place": "Alagaësia",
+    "region": "Continent",
+    "era": "The Book of Remembrance",
+    "realm": "Elëa",
+    "kind": "map",
+    "creator": "Augustinas Raginskis",
+    "url": "https://augustinasraginskis.artstation.com/projects/RKbo8O",
+    "inspection": "Page read",
+    "note": "Raginskis identifies the map as a Wraithmarked Creative commission for Paolini’s Book of Remembrance.",
+    "design": "Treat it as a separate publication layer. Reconcile unfamiliar markers with the narrative timeframe before carrying them into the main cycles.",
+    "rights": "Portfolio reference. No open reuse grant identified."
+  },
+  {
+    "title": "Map of the Eastern Reaches",
+    "place": "Mount Arngor",
+    "region": "Eastern Reaches",
+    "era": "The Fork, the Witch, and the Worm",
+    "realm": "Elëa",
+    "kind": "map",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/art/paolini-artwork/",
+    "inspection": "Gallery list read",
+    "note": "Paolini’s gallery lists a finished Eastern Reaches map separately from his regular Alagaësia map.",
+    "design": "Treat the eastern map as a second framing extent. Keep the precise join to the main plate provisional until both published maps can be compared.",
+    "rights": "Paolini International, all rights reserved.",
+    "aliases": [
+      "Mt. Arngor",
+      "Map of Eastern Reaches"
+    ]
+  },
+  {
+    "title": "The eastern dragonhold under construction",
+    "place": "Mount Arngor",
+    "region": "Eastern Reaches",
+    "era": "The Fork, the Witch, and the Worm",
+    "realm": "Elëa",
+    "kind": "source",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/works/fork-witch-worm/",
+    "inspection": "Page read",
+    "note": "The official synopsis places Eragon in the middle of building a large dragonhold for a new Rider generation, along with supplies, eggs and delegations.",
+    "design": "Depict a working construction phase with supply access and different construction stages. Exact footprint requires further primary evidence.",
+    "rights": "Paolini International, all rights reserved."
+  },
+  {
+    "title": "Mount Arngor painting provenance",
+    "place": "Mount Arngor",
+    "region": "Eastern Reaches",
+    "era": "Murtagh Deluxe",
+    "realm": "Elëa",
+    "kind": "art",
+    "creator": "Christopher Paolini",
+    "url": "https://www.reddit.com/r/Eragon/comments/1u3z9dm",
+    "inspection": "Author comment read",
+    "note": "Paolini identifies the painting in this thread as work for Murtagh Deluxe, correcting the thread title. The official deluxe listing independently mentions a full-color Mount Arngor painting.",
+    "design": "Prefer the full-color plate as the shape reference for the mountain. Track it separately from the earlier eastern map and the dragonhold’s working-phase logistics.",
+    "rights": "No open reuse grant identified."
+  },
+  {
+    "title": "Explore Ellesméra, the heart of Du Weldenvarden",
+    "place": "Ellesméra",
+    "region": "Du Weldenvarden",
+    "era": "Eldest",
+    "realm": "Elëa",
+    "kind": "art",
+    "creator": "Christopher Paolini, with article by Mike Macauley",
+    "url": "https://www.paolini.net/2015/07/28/explore-ellesmera/",
+    "inspection": "Article and artwork captions read",
+    "note": "Paolini sketched the woodland dwellings while planning the first visit, and his drawings informed the Guide artists. Buildings are formed from plants directed through song.",
+    "design": "Use continuous living trunks and boughs as part of the structure. Compare sketches to the Guide before proposing a city plan.",
+    "rights": "Paolini International, all rights reserved.",
+    "aliases": [
+      "Ellesmera",
+      "Du Weldenvarden"
+    ]
+  },
+  {
+    "title": "Submitted Glaedr, Angela’s shop and Ellesméra images",
+    "place": "Ellesméra",
+    "region": "Du Weldenvarden and Teirm",
+    "era": "Eragon and Eldest",
+    "realm": "Elëa",
+    "kind": "art",
+    "creator": "u/elias-shadeslayer",
+    "url": "https://www.reddit.com/r/Eragon/comments/x3i924/glaedr_and_saphira_angelas_shop_and_ellesmera/",
+    "inspection": "Page and creator statement read; remote previews unavailable",
+    "note": "The three labeled images were made with DALL-E 2 and Midjourney, according to their poster. Exact visual features need the copies supplied by the reader.",
+    "design": "Compare the reader’s files with Paolini’s design notes. Use qualities the reader likes as mood cues and avoid relying on this set for canon-specific details.",
+    "rights": "No reuse license established for these outputs.",
+    "aliases": [
+      "Angela’s shop",
+      "Glaedr",
+      "Saphira",
+      "Ellesmera"
+    ]
+  },
+  {
+    "title": "Independent environment illustrations",
+    "place": "Ellesméra",
+    "region": "Du Weldenvarden, Palancar Valley, Beors and west coast",
+    "era": "Eragon and Eldest",
+    "realm": "Elëa",
+    "kind": "art",
+    "creator": "Attila Gerényi",
+    "url": "https://alenthar.artstation.com/projects/4bgQx4",
+    "inspection": "Portfolio and captions read",
+    "note": "Gerényi’s practice series puts civic-scale Ellesméra and Tronjheim beside a Carvahall room, Eragon’s elven house, and the port at Teirm.",
+    "design": "Compare the artist’s port, settlement and inhabited-forest scales. The interior and city pairs suggest useful transitions for evaluating atlas scenes.",
+    "rights": "Artist page states all rights reserved.",
+    "aliases": [
+      "Teirm",
+      "Tronjheim",
+      "Carvahall"
+    ]
+  },
+  {
+    "title": "Journey Through the Beor Mountains",
+    "place": "Farthen Dûr",
+    "region": "Beor Mountains",
+    "era": "Eragon and Eldest",
+    "realm": "Elëa",
+    "kind": "art",
+    "creator": "Christopher Paolini, with article by Mike Macauley",
+    "url": "https://www.paolini.net/2015/05/19/journey-beor-mountains/",
+    "inspection": "Article and artwork captions read",
+    "note": "Paolini sketched Tarnag, a hidden entry, mountain scale, and a Tronjheim schematic and interior. His colored capital rendering informed the Guide depiction.",
+    "design": "Check the distinct scales of mountain, interior city and access passage against the schematic. Keep Tarnag’s design study separate from the capital.",
+    "rights": "Paolini International, all rights reserved.",
+    "aliases": [
+      "Tarnag",
+      "Farthen Dur",
+      "Tronjheim",
+      "Beor Mountains"
+    ]
+  },
+  {
+    "title": "Orthíad underground reconstruction",
+    "place": "Orthíad",
+    "region": "Beor Mountains",
+    "era": "Eragon",
+    "realm": "Elëa",
+    "kind": "model",
+    "creator": "Hellomynameis99 and the MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/the-dwarven-city-of-orth-ad/",
+    "inspection": "Project page read",
+    "note": "The builders present the historic city as an underground structure and distinguish its older dwarven identity from Ithrö Zhâda, its name in the Urgal muster episode. The page marks the build 90% complete.",
+    "design": "Provide a historic identity and a separate Eragon-era occupation layer. Use the 3D reference for navigable volume at the team's scale.",
+    "rights": "Public server access is described. No reuse license verified.",
+    "aliases": [
+      "Orthiad",
+      "Ithrö Zhâda",
+      "Ithro Zhada"
+    ]
+  },
+  {
+    "title": "Carvahall land-structure build",
+    "place": "Carvahall",
+    "region": "Palancar Valley",
+    "era": "Eragon and Eldest",
+    "realm": "Elëa",
+    "kind": "model",
+    "creator": "MCAlagaesia Team, Morryatay and Hotline_101",
+    "url": "https://www.planetminecraft.com/project/mcalagaesia-town-of-carvahall/",
+    "inspection": "Project page read",
+    "note": "The build team credits distinct designers for the original version and revised layout. Its documented Minecraft height limit constrains vertical terrain at the project's scale.",
+    "design": "Evaluate clustered buildings and approach roads separately from the valley’s steepness. Treat settlement size as an interpretation.",
+    "rights": "No open reuse license verified."
+  },
+  {
+    "title": "Alagaësia Minecraft reference builds",
+    "place": "Aroughs",
+    "region": "Surda, Hadarac approaches and northern Alagaësia",
+    "era": "Inheritance Cycle and Murtagh",
+    "realm": "Elëa",
+    "kind": "model",
+    "creator": "MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/member/mcalagaesia/",
+    "inspection": "Gallery captions read",
+    "note": "This gallery indexes Aroughs, Aberon, Dauth-linked projects, the Burning Plains, Yazuac, the Dras-Leona cathedral, and smaller sites across the setting.",
+    "design": "Use the list to pick varied construction precedents, especially for Surda and the central transit corridor. Confirm story-era details independently of the server’s choices.",
+    "rights": "No open reuse license verified.",
+    "aliases": [
+      "Burning Plains",
+      "Aberon",
+      "Yazuac",
+      "Dras-Leona",
+      "Aroughs",
+      "Dauth"
+    ]
+  },
+  {
+    "title": "Shiprock photograph, the real Helgrind precedent",
+    "place": "Helgrind",
+    "region": "Leona Lake",
+    "era": "Eragon through Inheritance",
+    "realm": "Elëa",
+    "kind": "context",
+    "creator": "Bowie Snodgrass",
+    "url": "https://commons.wikimedia.org/wiki/File:Shiprock.snodgrass3.jpg",
+    "inspection": "Page and license verified",
+    "note": "Paolini names Shiprock in New Mexico as the inspiration for Helgrind in his Nods and Inspirations article. This is a 2006 image of the real landform.",
+    "design": "Use the rock's isolated prominence as a silhouette reference in an original landscape. The photograph represents Shiprock and carries its real place name.",
+    "rights": "CC BY 2.0 Generic, https://creativecommons.org/licenses/by/2.0/. Credit Bowie Snodgrass and source, include license link and describe modifications. No changes made in this study.",
+    "aliases": [
+      "Shiprock",
+      "Dras-Leona"
+    ]
+  },
+  {
+    "title": "Mysterious Creatures of Vroengard",
+    "place": "Doru Araeba",
+    "region": "Vroengard",
+    "era": "Inheritance",
+    "realm": "Elëa",
+    "kind": "source",
+    "creator": "Paolini.net, including Christopher Paolini artwork",
+    "url": "https://www.paolini.net/2017/10/25/mysterious-creatures-vroengard/",
+    "inspection": "Page read",
+    "note": "The account identifies an oceanic volcanic caldera sheltered by its mountainous rim, with native and altered fauna discussed separately.",
+    "design": "Use the encircling relief to establish a protected interior before placing Doru Araeba and selecting imagery for its ecology.",
+    "rights": "Paolini International, all rights reserved.",
+    "aliases": [
+      "Doru Araeba",
+      "Vroengard"
+    ]
+  },
+  {
+    "title": "Ilirea and Urû’baen through successive occupations",
+    "place": "Urû’baen",
+    "region": "Broddring Kingdom",
+    "era": "Dragon War through Inheritance",
+    "realm": "Elëa",
+    "kind": "source",
+    "creator": "Paolini.net Encyclopedia Alagaësia",
+    "url": "https://www.paolini.net/2016/09/07/encyclopedia-alagaesia-urubaen/",
+    "inspection": "Page read",
+    "note": "The former elven city became a human capital and later Galbatorix’s seat. The account associates it with a vast stone overhang and an ancient fissure or oracle chamber below.",
+    "design": "Use the overhang to anchor the skyline and support an optional subterranean layer. Resolve Ilirea and Urû’baen to an era-aware shared location.",
+    "rights": "Paolini International, all rights reserved.",
+    "aliases": [
+      "Ilirea",
+      "Urubaen",
+      "Uru'baen"
+    ]
+  },
+  {
+    "title": "Ceunon city map and the Nal Gorgoth route",
+    "place": "Ceunon",
+    "region": "Northern Alagaësia",
+    "era": "Murtagh",
+    "realm": "Elëa",
+    "kind": "source",
+    "creator": "Jou Montfort, discussing Christopher Paolini’s Murtagh",
+    "url": "https://www.joumontfort.com/recent-reads/murtagh-part-3",
+    "inspection": "Page read",
+    "note": "The secondary account points to a Ceunon map at the beginning of Part I and discusses Oth Orum as a cave system beneath Nal Gorgoth. The listed page number is specific to its ebook.",
+    "design": "Use Part I as a lookup for the city plan. Represent Nal Gorgoth and Oth Orum at different vertical levels pending exact descriptions in the novel.",
+    "rights": "Secondary commentary reference. Embedded or referenced maps require separate permission.",
+    "aliases": [
+      "Nal Gorgoth",
+      "Oth Orum"
+    ]
+  },
+  {
+    "title": "Ceunon cinematic reconstruction",
+    "place": "Ceunon",
+    "region": "Northern Alagaësia",
+    "era": "Inheritance Cycle",
+    "realm": "Elëa",
+    "kind": "model",
+    "creator": "Bacon_Nation and the MCAlagaesia Team",
+    "url": "https://www.planetminecraft.com/project/cinematic-ceunon-city/",
+    "inspection": "Project page read",
+    "note": "The older build credits Bacon_Nation and team. Its 2016 first release predates Murtagh’s published city map, making it a traceable pre-novel fan interpretation.",
+    "design": "Compare the earlier fan reconstruction to the Part I plan and resolve any differences in favor of book-era evidence.",
+    "rights": "No open reuse license verified."
+  },
+  {
+    "title": "Alagaësia field-guide illustration program",
+    "place": "Tronjheim",
+    "region": "Beor Mountains and Du Weldenvarden",
+    "era": "Eragon’s Guide to Alagaësia",
+    "realm": "Elëa",
+    "kind": "art",
+    "creator": "Fred Gambino, Larry McDougal, Ian Millar and David Wyatt",
+    "url": "https://www.eragoncollecting.com/ega",
+    "inspection": "Collector page read",
+    "note": "The edition lists four artists and presents architecture and the natural setting through drawings, diagrams and foldouts. The collector page does not establish which artist drew every plate.",
+    "design": "Use the Guide to locate architectural cross-sections and named compositions. Track specific plate credits wherever available.",
+    "rights": "Published book artwork, no open reuse license verified.",
+    "aliases": [
+      "Ellesméra",
+      "Farthen Dûr",
+      "Beor Mountains"
+    ]
+  }
+]

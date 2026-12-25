@@ -1,0 +1,273 @@
+[
+  {
+    "title": "Stormcloud Isle",
+    "place": "Stormcloud Isle",
+    "region": "Bay of Fundor",
+    "realm": "Alagaësia",
+    "era": "Murtagh",
+    "kind": "study",
+    "creator": "Christopher Paolini (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The named island is a small detached shape northeast of Ceunon’s piers on the north-up inset.",
+    "design": "Add an offshore feature on the Ceunon inset. The map gives no distance for a continental pin.",
+    "source": "Ceunon inset, Murtagh p. 7",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/companion-0"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Bay of Fundor",
+    "place": "Bay of Fundor",
+    "region": "Ceunon and the northern Spine",
+    "realm": "Alagaësia",
+    "era": "Inheritance; Murtagh",
+    "kind": "study",
+    "creator": "Christopher Paolini (book)",
+    "inspection": "Reader’s edition plate and prose checked.",
+    "note": "The bay opens westward from Ceunon toward the northern Spine. The Ceunon inset identifies its local waters and the western plate supplies the surrounding coastline.",
+    "design": "Add a water label across the existing inlet. Leave the outer limit of the bay open.",
+    "source": "Inheritance split 080 ¶14–15 and split 084 ¶40; Murtagh p. 7",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/companion-0",
+      "inheritance/plate-print-4-west"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "West-bank islands of Leona Lake",
+    "place": "West-bank islands of Leona Lake",
+    "region": "Leona Lake",
+    "realm": "Alagaësia",
+    "era": "Murtagh",
+    "kind": "study",
+    "creator": "Christopher Paolini (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The later runic chart shows two detached, unlabelled outlines inside the upper lake near the west bank. The opening cartographic family does not resolve them.",
+    "design": "Record both as tentative islands in a later-period detail. Keep names, precise outlines, and agreement with the earlier map unresolved.",
+    "source": "Murtagh p. iii, later regional survey; Inheritance west reprint compared",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/companion-5",
+      "inheritance/plate-print-4-west"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Tower of Flint",
+    "place": "Tower of Flint",
+    "region": "Nal Gorgoth",
+    "realm": "Alagaësia",
+    "era": "Murtagh",
+    "kind": "study",
+    "creator": "Christopher Paolini (book)",
+    "inspection": "Reader’s edition prose checked.",
+    "note": "A narrow rough-stone tower stands near the temple with its own low enclosure and gate.",
+    "design": "Add a local landmark and a separate yard. The prose gives no footprint or compass bearing.",
+    "source": "Murtagh c24 ¶157 and c25 ¶12, 64, 71",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Fulsome Feast",
+    "place": "Fulsome Feast",
+    "region": "Ceunon",
+    "realm": "Alagaësia",
+    "era": "Murtagh",
+    "kind": "study",
+    "creator": "Christopher Paolini (book)",
+    "inspection": "Reader’s edition plate and prose checked.",
+    "note": "The named common house sits by the waterfront near the shipyard. The front has dark beams and crystal windows.",
+    "design": "Add a small waterfront landmark in the later city model. Treat the exact plot boundary as illustrative.",
+    "source": "Ceunon inset, Murtagh p. 7; c01 ¶113–114",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/companion-0"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Mount Erolas",
+    "place": "Mount Erolas",
+    "region": "Vroengard",
+    "realm": "Alagaësia",
+    "era": "Inheritance",
+    "kind": "study",
+    "creator": "Christopher Paolini (book)",
+    "inspection": "Reader’s edition plate and prose checked.",
+    "note": "The prose names the peak above the deep cavern. The west plate shows several ridges on the island without identifying a specific summit as Erolas.",
+    "design": "Record an island-level association and the above–below relation. Leave the peak’s exact position unresolved.",
+    "source": "Inheritance split 063 ¶29 and split 084 ¶36; west plate for Vroengard context",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/plate-print-4-west"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Crags of Tel’naeír",
+    "place": "Crags of Tel’naeír",
+    "region": "Ellesméra vicinity",
+    "realm": "Alagaësia",
+    "era": "Eldest",
+    "kind": "study",
+    "creator": "Christopher Paolini (book)",
+    "inspection": "Reader’s edition plate and prose checked.",
+    "note": "A high escarpment near Ellesméra carries an open brink and a dwelling. The site is also approached from the air.",
+    "design": "Make a local cliff-edge clearing with a small setback dwelling. The prose supports no precise alignment within the forest.",
+    "source": "Eldest split 033 ¶230, 350 and split 034 ¶84; Eragon east plate for forest context",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/plate-east"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Stone of Broken Eggs",
+    "place": "Stone of Broken Eggs",
+    "region": "Crags of Tel’naeír",
+    "realm": "Alagaësia",
+    "era": "Eldest",
+    "kind": "study",
+    "creator": "Christopher Paolini (book)",
+    "inspection": "Reader’s edition prose checked.",
+    "note": "The named stone provides a distinct elevated landmark in the crags’ training area. Its name does not appear on the continent plate.",
+    "design": "Use a locally searchable landmark and preserve its separation from the dwelling. Keep its exact profile and placement interpretive.",
+    "source": "Eldest split 047 ¶112, 192 and split 056 ¶200",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Menoa tree",
+    "place": "Menoa tree",
+    "region": "Ellesméra",
+    "realm": "Alagaësia",
+    "era": "Eldest",
+    "kind": "study",
+    "creator": "Christopher Paolini (book)",
+    "inspection": "Reader’s edition plate and prose checked.",
+    "note": "The named tree is an exceptional living landmark reached on foot within Ellesméra’s forest setting.",
+    "design": "Place the tree in a close view with a distinct approach. Leave its position relative to the street network approximate.",
+    "source": "Eldest split 035 ¶240–264 and 308; Eragon east plate for Ellesméra context",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/plate-east"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Moldûn the Proud",
+    "place": "Moldûn the Proud",
+    "region": "Northern Beors",
+    "realm": "Alagaësia",
+    "era": "Eldest; Brisingr",
+    "kind": "study",
+    "creator": "Christopher Paolini (book)",
+    "inspection": "Reader’s edition plate and prose checked.",
+    "note": "The peak sits at the north edge of the Beors. The later account places an Az Ragni confluence by its flanks.",
+    "design": "Use the northern mountain edge and the named river as constraints. Leave the exact summit and tributary centreline open.",
+    "source": "Eldest split 020 ¶240; Brisingr split 047 ¶4, eastern sheet for the ranges",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/plate-print-3-east"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Mount Thardûr",
+    "place": "Mount Thardûr",
+    "region": "Beor Mountains",
+    "realm": "Alagaësia",
+    "era": "Brisingr",
+    "kind": "study",
+    "creator": "Christopher Paolini (book)",
+    "inspection": "Reader’s edition plate and prose checked.",
+    "note": "Thardûr supports Bregan Hold on a rounded high shoulder above the valley floor. A departure turns east toward the valley head.",
+    "design": "Keep the mountain, valley and built shoulder distinct in a local view. The eastern sheet does not fix a summit position.",
+    "source": "Brisingr split 029 ¶38 and split 033 ¶4, 42; east plate for range context",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/plate-print-3-east"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Bregan Hold",
+    "place": "Bregan Hold",
+    "region": "Mount Thardûr",
+    "realm": "Alagaësia",
+    "era": "Brisingr",
+    "kind": "study",
+    "creator": "Christopher Paolini (book)",
+    "inspection": "Reader’s edition plate and prose checked.",
+    "note": "A fortified settlement stands on Thardûr’s shoulder, approached through dwarf country. Ramparts, courtyard and main gates establish its broad structure.",
+    "design": "Add a high-shoulder hold and an exit toward the upper valley. Leave the fortress footprint and its distance from Farthen Dûr unresolved.",
+    "source": "Brisingr split 029 ¶38, split 031 ¶109–112 and split 033 ¶4–5, 42",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/plate-print-3-east"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Standing approach road to Dras-Leona",
+    "place": "Standing approach road to Dras-Leona",
+    "region": "Leona Lake and central plain",
+    "realm": "Alagaësia",
+    "era": "Eragon",
+    "kind": "study",
+    "creator": "Christopher Paolini (book)",
+    "inspection": "Reader’s edition plate and prose checked.",
+    "note": "Prose describes a heavily used road into Dras-Leona and later identifies it as a corridor that can be skirted on the way north. Current standing roads omit this approach.",
+    "design": "Add a short schematic city approach. The exact bearing, junction with the Teirm road and continuation to Gil’ead are unresolved.",
+    "source": "Eragon split 029 ¶234–242 and split 034 ¶142; west plate for destination",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/plate-west"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  }
+]

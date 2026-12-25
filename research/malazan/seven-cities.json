@@ -1,0 +1,857 @@
+[
+  {
+    "title": "The narrow coast between Kokakal and Maadil",
+    "place": "Kokakal Sea",
+    "region": "Northern Seven Cities",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "Lothal is near the base of the narrow northward arm. Ashok, Taxila and Rang follow in that order to the north. Kaliban is on a small island just east of the bend beyond Rang. Kokakal lies west of the arm and Maadil on its inner side.",
+    "design": "Keep the arm continuous and its opposing inlets distinct. Leave narrow water gaps around the islands near Kaliban.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Lothal",
+      "Ashok",
+      "Taxila",
+      "Rang",
+      "Kaliban",
+      "Maadil Sea"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-44-ashok",
+      "malazan/2.1-58-kaliban",
+      "malazan/2.1-63-lothal",
+      "malazan/2.1-68-rang",
+      "malazan/2.1-75-taxila",
+      "malazan/6.2-45-ashok",
+      "malazan/6.2-58-kaliban",
+      "malazan/6.2-63-lothal",
+      "malazan/6.2-68-rang",
+      "malazan/6.2-75-taxila"
+    ]
+  },
+  {
+    "title": "Sheltered Maadil coves south of the island chain",
+    "place": "Maadil Sea",
+    "region": "Northern Seven Cities",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "Hatra is near the innermost southwestern cove, immediately above the Thalas Mountains. Kot Ghul is northeast of it on the next shore tongue. Noh marks a higher headland east of that cluster. Longshan sits below Noh on a nearly enclosed, rounded coastal lobe.",
+    "design": "Preserve the facing shores and the inlet around the Longshan lobe. The Maadil lettering spans an open basin with offshore islands.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Hatra",
+      "Kot Ghul",
+      "Noh",
+      "Longshan"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-56-hatra",
+      "malazan/2.1-60-kot-ghul",
+      "malazan/2.1-62-longshan",
+      "malazan/2.1-64-noh",
+      "malazan/6.2-56-hatra",
+      "malazan/6.2-60-kot-ghul",
+      "malazan/6.2-62-longshan",
+      "malazan/6.2-64-noh"
+    ]
+  },
+  {
+    "title": "The foothill belt below Maadil",
+    "place": "Thalas Mountains",
+    "region": "Northern Seven Cities",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "Erjo and the nearby Estarh lettering occupy the inland margin below Maadil and west of the Longshan lobe. Tilil is on the Thalas-facing side of that margin, farther west near Y’Ghatan. Lato Revae is printed below the foothill belt, southwest of Raraku.",
+    "design": "Retain this sequence of foothill areas. Crowded lettering and adjacent small symbols limit identification of a separate pin for each name.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Erjo",
+      "Tilil",
+      "Lato Revae",
+      "Estarh"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-52-erjo",
+      "malazan/2.1-61-lato-revae",
+      "malazan/2.1-77-tilil",
+      "malazan/6.2-52-erjo",
+      "malazan/6.2-61-lato-revae",
+      "malazan/6.2-77-tilil"
+    ]
+  },
+  {
+    "title": "Olen Brae and Skara Brae",
+    "place": "Olen Brae",
+    "region": "Approaches to the Otataral Sea",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "Olen Brae is the northern elongated island below the mainland bend at Bandiko and Talgai. Skara Brae is the smaller island to its southeast. A third Brae group is farther southwest, directly off the Kansu coast. The supplied image improves the lettering there without resolving the full name.",
+    "design": "Keep water between the northern pair, the third group and the mainland. Treat the uncertain third name as a separate reading.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Skara Brae"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-65-olen-brae",
+      "malazan/2.1-73-skara-brae",
+      "malazan/6.2-65-olen-brae",
+      "malazan/6.2-73-skara-brae"
+    ]
+  },
+  {
+    "title": "Bandiko desert coast and Gallada waters",
+    "place": "Bandiko Desert",
+    "region": "Northern Otataral approaches",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "Bandiko Desert sits on the long protruding mainland west of the Talgai Sea. Rutu Jelba is southeast across the gap, at the Talgai opening below Karakarang. Gallada is farther east on the shore across its named inlet. Its tiny label can also be read as Galladi in the supplied image.",
+    "design": "Keep Bandiko Desert on the projecting land and keep the corners of the Talgai and Gallada inlets readable. Use the settlement symbol and the name of the water as separate evidence.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Rutu Jelba",
+      "Gallada",
+      "Talgai Sea",
+      "Sea of Gallada"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-47-bandiko-desert",
+      "malazan/2.1-53-gallada",
+      "malazan/2.1-69-rutu-jelba",
+      "malazan/6.2-48-bandiko-desert",
+      "malazan/6.2-53-gallada",
+      "malazan/6.2-69-rutu-jelba"
+    ]
+  },
+  {
+    "title": "Kansu, Ehrlitan and the far lip of the gulf",
+    "place": "Ehrlitan Sea",
+    "region": "Ehrlitan coast",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "Kansu is on the neck beside the northwestern entrance to the small Ehrlitan Sea. Ehrlitan occupies the eastern shore with A’rath Forest immediately behind it. Pan’potsun sits south of both on the farther shore near the inland side of the gulf.",
+    "design": "Leave a water opening by the Kansu neck. Keep Pan’potsun the place distinct from the much broader Pan’potsun Odhan of 2.2.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Kansu",
+      "Pan’potsun"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-59-kansu",
+      "malazan/2.1-66-panpotsun",
+      "malazan/6.2-59-kansu",
+      "malazan/6.2-66-panpotsun"
+    ]
+  },
+  {
+    "title": "Path’apur uplands and the western lip of the Otataral narrows",
+    "place": "Path’apur Mountains",
+    "region": "Eastern Seven Cities",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "The Path’apur hill belt runs east of Pan’potsun beneath the mainland shore. Ahel Tapur is at the bend north of Sialk Odhan, on the mainland side of the northern approach to the Hissar and Dosin Pali narrows. The supplied image lettering also admits Ahol.",
+    "design": "Keep the highland belt behind the shore and northwest of Hissar. Preserve the water gap between Hissar and the island.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Ahel Tapur",
+      "Hissar",
+      "Dosin Pali",
+      "Otataral Sea"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-43-ahel-tapur",
+      "malazan/2.1-67-pathapur-mountains",
+      "malazan/6.2-44-ahel-tapur",
+      "malazan/6.2-67-pathapur-mountains"
+    ]
+  },
+  {
+    "title": "Dhan lettering at the Mersin foothills",
+    "place": "Dhan",
+    "region": "Ubaryd Odhan and Raraku",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "Dhan is clearly lettered on 2.1 beside a line junction west of the Mersin label and north of Ubaryd Odhan. In the compact printing and its supplied counterpart, Mersin is prominent beside the same foothill district and a separate Dhan label cannot be confirmed.",
+    "design": "Keep the 2.1 reading with that sheet. The shared foothill pattern gives an area reference and leaves any equivalence between the names unresolved.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Mersin"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-50-dhan"
+    ]
+  },
+  {
+    "title": "Sarpachiya and T’sarech above the Clatar shore",
+    "place": "Sarpachiya",
+    "region": "North shore of the Clatar Sea",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "The enlargement places Sarpachiya north of T’sarech, with Nahal farther south where the same inked line reaches the wooded Clatar rim. Jhena relief rises east of this corridor. The small-scale drawings keep Sarpachiya inland and Nahal at the shore.",
+    "design": "Use the wooded rim as the southern control point. The sheets establish the order of the marks and leave the character of every intervening line uncertain.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 2.3 (OPS/rmap4.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "T’sarech",
+      "Nahal",
+      "Jhena Mountains"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-2.3",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-70-sarpachiya",
+      "malazan/2.3-40-sarpachiya",
+      "malazan/2.3-43-tsarech",
+      "malazan/6.2-70-sarpachiya"
+    ]
+  },
+  {
+    "title": "Denard, Dobre and the Hurl shore turn",
+    "place": "Dobre",
+    "region": "Northeastern Clatar Sea",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "East of Nahal the wooded arc ends by Denard. Dobre stands farther southeast at the pinched corner where branching lines from the Jhena side meet the shore. Hurl is printed on the small hook beyond Dobre and Nyshad.",
+    "design": "Keep the coastal order of Denard and Dobre and the smaller southern hook. Hurl has no clear independent settlement symbol in this enlargement.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 2.3 (OPS/rmap4.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Denard",
+      "Hurl",
+      "Nyshad"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-2.3",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-51-dobre",
+      "malazan/2.3-21-denard",
+      "malazan/2.3-23-dobre",
+      "malazan/2.3-29-hurl",
+      "malazan/6.2-51-dobre"
+    ]
+  },
+  {
+    "title": "Bylah Bay, Bylan and Tarxian",
+    "place": "Bylah Bay",
+    "region": "Dojal Hading coast",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "Nhelth stands inland at the upper end of the drawn branching lines behind Bylan. On the west side of Bylah Bay the coastal order is Bylan, Gresh, Rahl and Tarxian from north to south. Tarxian sits at the bend where the shore turns east.",
+    "design": "Retain the coastal arc and give Bylan’s surroundings room for inland branches. Keep Bylah Bay and the landward Bylan’sh Hills distinct.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 2.3 (OPS/rmap4.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Bylan",
+      "Nhelth",
+      "Gresh",
+      "Rahl",
+      "Tarxian",
+      "Bylan’sh Hills"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-2.3",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-48-bylan",
+      "malazan/2.1-74-tarxian",
+      "malazan/2.3-19-bylah-bay",
+      "malazan/2.3-20-bylan",
+      "malazan/2.3-27-gresh",
+      "malazan/2.3-33-nhelth",
+      "malazan/2.3-37-rahl",
+      "malazan/2.3-44-tarxian",
+      "malazan/6.2-49-bylan",
+      "malazan/6.2-74-tarxian"
+    ]
+  },
+  {
+    "title": "The dry belt south and east of Clatar",
+    "place": "South Jhag Odhan",
+    "region": "Southern Clatar and Sarsa",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "South Jhag Odhan spreads below the closed southern rim of Clatar. Haneb is small inland lettering east of the southeastern shore, northwest of the Kahr relief. Sarsa is farther southeast, near the point of the Clatar outline in the overview and west of Rhegh Forest on 2.3.",
+    "design": "Keep land continuous between Clatar and the outer coast. Use the overview for Sarsa’s general shore relationship and the enlargement for its position relative to Kahr and Rhegh.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 2.3 (OPS/rmap4.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Haneb",
+      "Sarsa"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-2.3",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-71-sarsa",
+      "malazan/2.3-28-haneb",
+      "malazan/2.3-41-sarsa",
+      "malazan/2.3-42-south-jhag-odhan",
+      "malazan/6.2-71-sarsa"
+    ]
+  },
+  {
+    "title": "River P’atha and the upland villages",
+    "place": "River P’atha",
+    "region": "Western Karas catchments",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked.",
+    "note": "On 2.2 the upper P’atha line descends from the northern hills past Lenoh to Halaf. Setren lies inland east of Lenoh and west of the lake head. Iara sits northwest of Karashimesh, inland from Vrek, whose mark is on the branching line north of the city.",
+    "design": "Keep Halaf on the P’atha side west of the Karas basin. The overview only locates the larger places here. The highland tributary junctions and small inland marks need the scale of 2.2.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 2.2 (OPS/rmap3.jpg), 6.2 (OPS/rmap10.jpg).",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Lenoh",
+      "Setren",
+      "Iara",
+      "Vrek",
+      "Halaf"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-2.2",
+      "malazan/plate-6.2",
+      "malazan/2.1-55-halaf",
+      "malazan/2.2-30-halaf",
+      "malazan/2.2-31-iara",
+      "malazan/2.2-36-lenoh",
+      "malazan/2.2-47-river-patha",
+      "malazan/2.2-49-setren",
+      "malazan/2.2-58-vrek",
+      "malazan/6.2-55-halaf"
+    ]
+  },
+  {
+    "title": "Gelor Ridge and Unet Monastery",
+    "place": "Gelor Ridge",
+    "region": "Halaf and lower P’atha",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked.",
+    "note": "Gelor Ridge is the narrow hill strip below Halaf. Melm is beside its southwestern end where the P’atha and the road strokes crowd together. Unet Monastery is called out by an arrow to a triangle southeast of that crossing. Old Halaf Road is lettered on the Ubaryd side of Melm.",
+    "design": "Keep the small ridge on the Halaf–Melm reach and use the separate triangle for the monastery. The overlapping road and water strokes give little control for the exact junction.",
+    "source": "Local omnibus sheets 2.2 (OPS/rmap3.jpg).",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Unet Monastery",
+      "Melm",
+      "Old Halaf Road"
+    ],
+    "links": [
+      "malazan/plate-2.2",
+      "malazan/2.2-27-gelor-ridge",
+      "malazan/2.2-39-melm",
+      "malazan/2.2-43-old-halaf-road",
+      "malazan/2.2-55-unet-monastery"
+    ]
+  },
+  {
+    "title": "The two river mouths on the Dojal Hading coast",
+    "place": "Asmar",
+    "region": "Ubaryd and Asmar",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "The Vathar meets the coast at Ubaryd on the forest edge. The P’atha reaches the neighbouring shore at Asmar. Devral is on the approach immediately north of Asmar and Nohl is beside the same crowded reach on the western side.",
+    "design": "Leave two separate outlets and the coastal bend between the towns. Keep the Devral and Nohl symbols close to their respective ink on 2.2.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 2.2 (OPS/rmap3.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Nohl",
+      "Devral",
+      "Ubaryd",
+      "Vathar River"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-2.2",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-45-asmar",
+      "malazan/2.2-17-asmar",
+      "malazan/2.2-24-devral",
+      "malazan/2.2-42-nohl",
+      "malazan/6.2-46-asmar"
+    ]
+  },
+  {
+    "title": "Teppes at the mouth of the Tep",
+    "place": "Teppes",
+    "region": "Caron Mountains and Dojal Hading Sea",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "Teppes is downcoast from Asmar at the Tep outlet. The stream reaches it from the northeast, with Rethar at the break between foothill channels and the lower valley. Bakun Road is lettered southeast of Teppes, landward of this section of coast.",
+    "design": "Give the Tep its own coastal outlet, separate from the P’atha. Maintain the local distinction between the river stroke and the road label.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 2.2 (OPS/rmap3.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Tep River",
+      "Rethar",
+      "Bakun Road"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-2.2",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-76-teppes",
+      "malazan/2.2-20-bakun-road",
+      "malazan/2.2-46-rethar",
+      "malazan/2.2-53-tep-river",
+      "malazan/2.2-54-teppes",
+      "malazan/6.2-76-teppes"
+    ]
+  },
+  {
+    "title": "Bakun drainage and the end of the Caron peninsula",
+    "place": "Bakun",
+    "region": "Caron Mountains and Sahul Sea",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "The overview puts Bakun at the coastal outlet below branching Caron drainage, with Jamdat farther south on the same projecting land. The enlargement shows Bakun River gaining branches on the southern side of the Caron Mountains and Bakutan Forest, then running off the lower margin before the mouth.",
+    "design": "Use the detail for headwaters and the overview for the coastal order. The middle stretch and channel lengths remain schematic.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 2.2 (OPS/rmap3.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Jamdat",
+      "Bakun River",
+      "Bakutan Forest"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-2.2",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-46-bakun",
+      "malazan/2.1-57-jamdat",
+      "malazan/2.2-19-bakun-river",
+      "malazan/6.2-47-bakun",
+      "malazan/6.2-57-jamdat"
+    ]
+  },
+  {
+    "title": "The lower Karas shore and Qual Monastery",
+    "place": "Karas Sea",
+    "region": "Karas Sea and Sekala outlet",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked against the supplied image.",
+    "note": "Karashimesh stands at the north end of the enclosed water. Qual Monastery is a triangle on the western edge in the Karas Hills. Guran appears near the southwestern corner and Sekal at the southern inlet from the Sekala. Caron Tepasi is on the opposite shore at the eastern waist.",
+    "design": "Preserve the western relief, the neck on the east, and the south inlet. The coast of the Sahul Sea is farther east. Keep Caron Tepasi on the enclosed water when fitting the small overview.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 2.2 (OPS/rmap3.jpg), 6.2 (OPS/rmap10.jpg). Reader-supplied Seven Cities image, of unconfirmed credit, has the 6.2 layout.",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Guran",
+      "Sekal",
+      "Qual Monastery",
+      "Caron Tepasi",
+      "Karashimesh",
+      "Karas Hills",
+      "Sekala River"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-2.2",
+      "malazan/plate-6.2",
+      "malazan/supplied-2",
+      "malazan/2.1-49-caron-tepasi",
+      "malazan/2.1-54-guran",
+      "malazan/2.2-23-caron-tepasi",
+      "malazan/2.2-29-guran",
+      "malazan/2.2-45-qual-monastery",
+      "malazan/2.2-48-sekal",
+      "malazan/6.2-50-caron-tepasi",
+      "malazan/6.2-54-guran"
+    ]
+  },
+  {
+    "title": "Bakra, Manot and Irishmon east of the Karas Sea",
+    "place": "Irishmon",
+    "region": "Interior east of the Karas Sea",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked.",
+    "note": "Bakra stands inland east of Caron Tepasi. Manot is south of Bakra and east of the lake’s lower shore. Irishmon is shown as a separate shaded height just below Manot and east of the Sekala valley.",
+    "design": "Keep the height on the east side of the river approach. Give the two settlements space between the inland hill and the lake.",
+    "source": "Local omnibus sheets 2.2 (OPS/rmap3.jpg).",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Bakra",
+      "Manot"
+    ],
+    "links": [
+      "malazan/plate-2.2",
+      "malazan/2.2-18-bakra",
+      "malazan/2.2-32-irishmon",
+      "malazan/2.2-38-manot"
+    ]
+  },
+  {
+    "title": "Somo and the settlements above the Caron relief",
+    "place": "Somo",
+    "region": "Northern Caron Mountains",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked.",
+    "note": "Somo is marked as a seasonal river on the western approach to the Sekala, with a shaded rise under the lettering. Keff lies farther west above the Tep valley. Pit is east of the Sekala by the northern Caron foothills. Lod is farther east and south of Ladoron.",
+    "design": "Leave the pale country between the foothill blocks open. The crop gives a local reference for Somo’s intermittent channel and hill stroke, without a continuous mapped course.",
+    "source": "Local omnibus sheets 2.2 (OPS/rmap3.jpg).",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Keff",
+      "Pit",
+      "Lod"
+    ],
+    "links": [
+      "malazan/plate-2.2",
+      "malazan/2.2-33-keff",
+      "malazan/2.2-37-lod",
+      "malazan/2.2-44-pit",
+      "malazan/2.2-51-somo"
+    ]
+  },
+  {
+    "title": "Small marks between Hissar and Sialk",
+    "place": "Sialk",
+    "region": "Sahul Sea coast",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates and The Bonehunters",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked.",
+    "note": "On the enlargement Sialk occupies the coastal turn south of Hissar. Narthi is near the intermediate shore. Ebi is inland from it and Uthor farther north and inland from Hissar where Tapur Road is lettered. The overview preserves the greater Hissar–Sialk order.",
+    "design": "Keep the sea-facing bend and the inland sites on their own side of the coastal edge. The road text gives a local orientation at Uthor.",
+    "source": "Local omnibus sheets 2.1 (OPS/rmap2.jpg), 2.2 (OPS/rmap3.jpg), 6.2 (OPS/rmap10.jpg).",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Ebi",
+      "Uthor",
+      "Narthi",
+      "Tapur Road"
+    ],
+    "links": [
+      "malazan/plate-2.1",
+      "malazan/plate-2.2",
+      "malazan/plate-6.2",
+      "malazan/2.1-72-sialk",
+      "malazan/2.2-26-ebi",
+      "malazan/2.2-40-narthi",
+      "malazan/2.2-50-sialk",
+      "malazan/2.2-52-tapur-road",
+      "malazan/2.2-56-uthor",
+      "malazan/6.2-72-sialk"
+    ]
+  },
+  {
+    "title": "Ca’mon, Gilar Oasis and the Bat’rol area",
+    "place": "Gilar Oasis",
+    "region": "Sialk Odhan",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked.",
+    "note": "Ca’mon is a shaded hill immediately west of Gilar Oasis. The oasis is close to the southern edge of the Kundesh relief, west of Sialk. Bat’rol appears below and to its east, west of the Sialk coast.",
+    "design": "Use the hill and oasis as individual landmarks and the Bat’rol vicinity as a wider area. The overlay obscures the village’s exact position.",
+    "source": "Local omnibus sheets 2.2 (OPS/rmap3.jpg).",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Ca’mon",
+      "Bat’rol"
+    ],
+    "links": [
+      "malazan/plate-2.2",
+      "malazan/2.2-21-batrol",
+      "malazan/2.2-22-camon",
+      "malazan/2.2-28-gilar-oasis"
+    ]
+  },
+  {
+    "title": "Neth Oasis, Vin’til Basin and Dryj Spring",
+    "place": "Vin’til Basin",
+    "region": "Southwestern Sialk plain",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked.",
+    "note": "Vin’til is the southwestern oval and Neth the smaller northeastern oval in the cluster inland and south of Sialk. Dryj Spring is lettered southwest of the pair near the Lador approach. Its lettering runs into the crowded town and line marks.",
+    "design": "Keep the two closed features individually legible and reserve the spring’s immediate vicinity without treating the shared strokes as separate surveyed points.",
+    "source": "Local omnibus sheets 2.2 (OPS/rmap3.jpg).",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Neth Oasis",
+      "Dryj Spring"
+    ],
+    "links": [
+      "malazan/plate-2.2",
+      "malazan/2.2-25-dryj-spring",
+      "malazan/2.2-41-neth-oasis",
+      "malazan/2.2-57-vintil-basin"
+    ]
+  },
+  {
+    "title": "Lador and the hill belt to its south",
+    "place": "Lador",
+    "region": "Southwestern Sialk plain",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked.",
+    "note": "Lador is at the southern edge of the Neth and Vin’til cluster and inland southwest of Sialk. Ladoron is the distinct shaded height below the town lettering beside Lador Hills. Lod is farther south on the open plain.",
+    "design": "Make Lador the small settlement above the hills. Use the single shaded group as relief for Ladoron. The small type leaves its precise spelling and bounds open.",
+    "source": "Local omnibus sheets 2.2 (OPS/rmap3.jpg).",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Ladoron",
+      "Lador Hills"
+    ],
+    "links": [
+      "malazan/plate-2.2",
+      "malazan/2.2-34-lador",
+      "malazan/2.2-35-ladoron"
+    ]
+  },
+  {
+    "title": "Tenumb, Penalth, Ehnal and Dhurnal",
+    "place": "Dhurnal",
+    "region": "Jhena foothills and Geleen",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked.",
+    "note": "Tenumb is the northernmost name, east of the Jhena drainages and below the broad Khundryl lettering. Penalth is below it on the western margin of the hill group, with Ehnal farther south. Dhurnal has a clearer independent symbol east of Dobre and just west of Painemon.",
+    "design": "Keep the first three as label areas until their symbols can be isolated. The relief lies between their margins and the Geleen interior.",
+    "source": "Local omnibus sheets 2.3 (OPS/rmap4.jpg).",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Tenumb",
+      "Penalth",
+      "Ehnal"
+    ],
+    "links": [
+      "malazan/plate-2.3",
+      "malazan/2.3-22-dhurnal",
+      "malazan/2.3-25-ehnal",
+      "malazan/2.3-35-penalth",
+      "malazan/2.3-46-tenumb"
+    ]
+  },
+  {
+    "title": "Low summits around the Geleen Plain",
+    "place": "Geleen Plain",
+    "region": "Central Geleen",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked.",
+    "note": "Painemon is drawn as a shaded hill near the northwestern side of the plain, below Dhurnal. Jhemon is on the western flank farther south, with Jh’ankh lettered just southeast of it. Sanimon lies at the northeastern end between the Saniphir and Bylan’sh bands. Tathimon is the shaded rise south of Sanimon on the plain’s eastern side.",
+    "design": "Use the independent hill strokes to fit the sides of the plain. Keep Jh’ankh a named area while its symbol remains uncertain. Leave the centre of the plain lower than its flanks.",
+    "source": "Local omnibus sheets 2.3 (OPS/rmap4.jpg).",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Painemon",
+      "Jhemon",
+      "Jh’ankh",
+      "Sanimon",
+      "Tathimon",
+      "Saniphir Hills",
+      "Bylan’sh Hills"
+    ],
+    "links": [
+      "malazan/plate-2.3",
+      "malazan/2.3-30-jhankh",
+      "malazan/2.3-31-jhemon",
+      "malazan/2.3-34-painemon",
+      "malazan/2.3-39-sanimon",
+      "malazan/2.3-45-tathimon"
+    ]
+  },
+  {
+    "title": "Tholemon beyond the Bylan’sh Hills",
+    "place": "Tholemon",
+    "region": "Northern Dojal Hading coast",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked.",
+    "note": "Tholemon is the shaded rise inland from the eastern forest margin, north of Nhelth and northeast of Benich Hill. Another belt of small hill symbols rises beyond it toward the sheet’s upper right.",
+    "design": "Leave space between this stand-alone rise and the Bylan’sh belt below it. The engraving establishes adjacency at the enlarged scale.",
+    "source": "Local omnibus sheets 2.3 (OPS/rmap4.jpg).",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [],
+    "links": [
+      "malazan/plate-2.3",
+      "malazan/2.3-47-tholemon"
+    ]
+  },
+  {
+    "title": "Dojal Odhan, Pult and Balahn",
+    "place": "Dojal Odhan",
+    "region": "Inland approaches to Aren",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked.",
+    "note": "Dojal Odhan occupies open country south of the Geleen Plain and west of Pult. Pult is inland below the turn of the bay at Tarxian. Balahn is marked farther southwest, just north of the Merykh valley and inland from Aren.",
+    "design": "Use the ordinary settlement mark for Balahn. Fit the open ground between Kahr relief and the coastal foothills before placing the two settlements.",
+    "source": "Local omnibus sheets 2.3 (OPS/rmap4.jpg).",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Pult",
+      "Balahn"
+    ],
+    "links": [
+      "malazan/plate-2.3",
+      "malazan/2.3-18-balahn",
+      "malazan/2.3-24-dojal-odhan",
+      "malazan/2.3-36-pult"
+    ]
+  },
+  {
+    "title": "Rhegh Forest and the Merykh valley",
+    "place": "Merykh River",
+    "region": "Western approaches to Aren",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked.",
+    "note": "The enlargement singles out the Merykh River with an arrow below Balahn. Rhegh stands west of the valley in the Rhegh Forest belt. Wyrub lies farther northeast beside the indentation at the forest’s inland end and below the Kahr flank.",
+    "design": "Keep Rhegh and Wyrub distinct and allow the wooded belt to reach into the lower valley. A detailed channel mouth or a full set of upstream branches would exceed the plate.",
+    "source": "Local omnibus sheets 2.3 (OPS/rmap4.jpg).",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Rhegh",
+      "Wyrub",
+      "Rhegh Forest",
+      "Kahr Hills"
+    ],
+    "links": [
+      "malazan/plate-2.3",
+      "malazan/2.3-32-merykh-river",
+      "malazan/2.3-38-rhegh",
+      "malazan/2.3-49-wyrub"
+    ]
+  },
+  {
+    "title": "Two basin marks near Aren",
+    "place": "U’thol Basin",
+    "region": "Aren and its northern hills",
+    "realm": "Malazan world",
+    "era": "Deadhouse Gates",
+    "kind": "study",
+    "creator": "Atlas research notes",
+    "inspection": "Local plates enlarged and checked.",
+    "note": "An arrow identifies the small U’thol Basin just west of Aren near the lower Merykh. Erougimon is the separate shaded height farther north and east. Eroug Basin sits next to that height.",
+    "design": "Keep the two hollows separate. Their sizes, precise shapes and hydrological connection to the valley are unconfirmed.",
+    "source": "Local omnibus sheets 2.3 (OPS/rmap4.jpg).",
+    "rights": "Private reference notes. No source artwork reproduced.",
+    "aliases": [
+      "Erougimon",
+      "Eroug Basin",
+      "Aren"
+    ],
+    "links": [
+      "malazan/plate-2.3",
+      "malazan/2.3-26-erougimon",
+      "malazan/2.3-48-uthol-basin"
+    ]
+  }
+]

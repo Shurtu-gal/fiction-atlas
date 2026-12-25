@@ -1,0 +1,38 @@
+[
+  {
+    "kind": "study",
+    "title": "Palancar Valley · the river before the village",
+    "place": "Palancar Valley",
+    "region": "Palancar Valley",
+    "links": [
+      "inheritance/terrain-notes-3",
+      "inheritance/terrain-notes-4",
+      "inheritance/roads-carvahall-therinsford-road"
+    ],
+    "source": "Earlier road register, its linked passages or plates, and adjoining terrain studies",
+    "inspection": "Route comparison from existing records. See each road for its original source and limits.",
+    "precision": "Approximate public way. No journey asserted.",
+    "era": "Local reading editions",
+    "note": "The approach follows the valley and crosses the Anora before Therinsford. A road threading the Spine crest would miss that crossing.",
+    "design": "Use the chapter reference on the road card to constrain the bank change. Keep the lane on lower open ground with room between the river and wooded slopes. Bridge construction and exact bends remain open."
+  },
+  {
+    "kind": "study",
+    "title": "Teirm · two roads at different elevations",
+    "place": "Teirm",
+    "region": "Teirm",
+    "links": [
+      "inheritance/terrain-notes-0",
+      "inheritance/terrain-notes-4",
+      "inheritance/terrain-notes-6",
+      "inheritance/roads-uru-baen-teirm-road",
+      "inheritance/roads-narda-teirm-road"
+    ],
+    "source": "Earlier road register, its linked passages or plates, and adjoining terrain studies",
+    "inspection": "Route comparison from existing records. See each road for its original source and limits.",
+    "precision": "Approximate public way. No journey asserted.",
+    "era": "Local reading editions",
+    "note": "The route from the interior reaches the Toark at a pass. The Narda route stays in the coastal strip and passes properties outside Teirm. Shore and pass are different controls.",
+    "design": "Keep the coastal approach west of the ridge and the eastern river crossing inland. Use the citations to constrain the relationship. No exact city-gate junction can be taken from the continental plate."
+  }
+]

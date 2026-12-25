@@ -1,0 +1,103 @@
+[
+  {
+    "kind": "study",
+    "title": "Kingsroad · follow the three sections",
+    "place": "Kingsroad",
+    "region": "Kingsroad",
+    "links": [
+      "asoiaf/terrain-notes-2",
+      "asoiaf/terrain-notes-5",
+      "asoiaf/terrain-notes-8",
+      "asoiaf/terrain-notes-9",
+      "asoiaf/terrain-notes-10",
+      "asoiaf/roads-kingsroad-north",
+      "asoiaf/roads-kingsroad-riverlands",
+      "asoiaf/roads-kingsroad-stormlands"
+    ],
+    "source": "Earlier road register, its linked passages or plates, and adjoining terrain studies",
+    "inspection": "Route comparison from existing records. See each road for its original source and limits.",
+    "precision": "Approximate public way. No journey asserted.",
+    "era": "Local reading editions",
+    "note": "The northern corridor crosses the Neck past Moat Cailin. The Riverlands section continues along the eastern side of the Green Fork. The approach from Storm’s End ends at the south side of the Blackwater in this register.",
+    "design": "Follow the causeway through wet ground. Fit both sections across the overlap before smoothing. Preserve the river interruption at the capital unless a separate era-specific source identifies the crossing."
+  },
+  {
+    "kind": "study",
+    "title": "The Vale and western hills · passes of different kinds",
+    "place": "The Vale and western hills",
+    "region": "The Vale and western hills",
+    "links": [
+      "asoiaf/terrain-notes-6",
+      "asoiaf/terrain-notes-7",
+      "asoiaf/terrain-notes-8",
+      "asoiaf/roads-high-road",
+      "asoiaf/roads-river-road",
+      "asoiaf/roads-goldroad"
+    ],
+    "source": "Earlier road register, its linked passages or plates, and adjoining terrain studies",
+    "inspection": "Route comparison from existing records. See each road for its original source and limits.",
+    "precision": "Approximate public way. No journey asserted.",
+    "era": "Local reading editions",
+    "note": "The High Road reaches the Bloody Gate. The ascent to the Eyrie is a separate problem. On the other side of the continent the River Road goes by the Golden Tooth and Riverrun. The Goldroad from Lannisport takes a different approach to the capital.",
+    "design": "Constrain the mountain roads to gaps and river access. Leave the disputed Red Fork section approximate. Keep the upper ascent narrower and visually distinct from an interregional road."
+  },
+  {
+    "kind": "study",
+    "title": "The Reach · coast and river approaches",
+    "place": "The Reach",
+    "region": "The Reach",
+    "links": [
+      "asoiaf/terrain-notes-9",
+      "asoiaf/terrain-notes-11",
+      "asoiaf/roads-searoad",
+      "asoiaf/roads-roseroad"
+    ],
+    "source": "Earlier road register, its linked passages or plates, and adjoining terrain studies",
+    "inspection": "Route comparison from existing records. See each road for its original source and limits.",
+    "precision": "Approximate public way. No journey asserted.",
+    "era": "Local reading editions",
+    "note": "The coast road turns inland near the Shield Islands. The Roseroad approaches the Mander by Bitterbridge and reaches Highgarden. Both need dry approaches on the correct side of the coastal plain.",
+    "design": "Leave room between the sea margin and the road. Keep the Mander crossing legible even if a distant view simplifies the bends. Verify the separate Roseroad and Kingsroad approach south of the Blackwater."
+  },
+  {
+    "kind": "study",
+    "title": "The Rhoyne · inland spurs and a lower reach",
+    "place": "The Rhoyne",
+    "region": "The Rhoyne",
+    "links": [
+      "asoiaf/terrain-notes-13",
+      "asoiaf/terrain-notes-15",
+      "asoiaf/terrain-notes-16",
+      "asoiaf/roads-valyrian-road-pentos-qohor",
+      "asoiaf/roads-ar-noy-road",
+      "asoiaf/roads-volantis-sar-mell-road"
+    ],
+    "source": "Earlier road register, its linked passages or plates, and adjoining terrain studies",
+    "inspection": "Route comparison from existing records. See each road for its original source and limits.",
+    "precision": "Approximate public way. No journey asserted.",
+    "era": "Local reading editions",
+    "note": "The stone highway links Pentos with the Norvos and Qohor corridor. The spur toward Ar Noy follows a different approach to the Qhoyne from the lower Rhoyne road between Volantis and Sar Mell.",
+    "design": "Keep the highland approaches, forest edge and lowland delta distinct. The roads to ruins give relative orientation. They cannot establish an unbroken, usable road along the whole river."
+  },
+  {
+    "kind": "study",
+    "title": "Valyria · where two surveys stop",
+    "place": "Valyria",
+    "region": "Valyria",
+    "links": [
+      "asoiaf/terrain-notes-13",
+      "asoiaf/terrain-notes-17",
+      "asoiaf/terrain-notes-18",
+      "asoiaf/roads-demon-road-volantis",
+      "asoiaf/roads-black-cliffs-road",
+      "asoiaf/roads-tolos-road",
+      "asoiaf/roads-oros-road"
+    ],
+    "source": "Earlier road register, its linked passages or plates, and adjoining terrain studies",
+    "inspection": "Route comparison from existing records. See each road for its original source and limits.",
+    "precision": "Approximate public way. No journey asserted.",
+    "era": "Local reading editions",
+    "note": "The printed reach from Volantis ends at the margin of the Free Cities plate. The eastern road from Mantarys passes above the Black Cliffs. The branches toward Tolos and Oros head for different lowlands.",
+    "design": "Keep the survey ends open until independently aligned. Follow the ridge above the cliffs before descending to the bay, and check the Oros approach against the correct coastline for the period."
+  }
+]

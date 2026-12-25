@@ -1,0 +1,199 @@
+[
+  {
+    "kind": "context",
+    "title": "Lorath · harbor below the maze cliffs",
+    "place": "Lorath",
+    "region": "Shivering Sea",
+    "realm": "Essos",
+    "era": "Unseen Westeros exhibition",
+    "creator": "Sven Sauer and Kirill Barybin",
+    "sourceDate": "2019",
+    "url": "https://lossietereinos.com/artistas-hielo-fuego-ix-entrevista-sven-sauer-ilustrador-organizador-unseen-westeros/",
+    "download": "https://lossietereinos.com/wp-content/uploads/2019/01/IMG_20190123_171739.jpg",
+    "image": "asoiaf/analogues/lorath.jpg",
+    "dimensions": "4032 × 3024",
+    "accessed": "2026-12-25",
+    "rights": "Unchanged copy of a public editorial preview. Reuse license unconfirmed. Private study only. Exclude from redistribution and runtime assets.",
+    "license": "Reuse license unconfirmed",
+    "attribution": "Lorath, artwork by Sven Sauer and Kirill Barybin for Unseen Westeros. Exhibition photograph published by Los Siete Reinos.",
+    "changes": "None by Fiction Atlas.",
+    "inspection": "Visually inspected the published preview. The depicted design is an exhibition interpretation.",
+    "note": "The exhibition photo shows a recessed bay ringed by tall cliff faces. Built frontage follows the foot of the cliffs, with rectangular maze channels above.",
+    "design": "Use the contrast between harbor level and the maze plateau to test sightlines. Keep the city at its mapped island setting and the principal Lorassyon maze on a different island.",
+    "links": [
+      "asoiaf/places-lorath-town",
+      "asoiaf/settlements-32",
+      "asoiaf/plate-free"
+    ],
+    "category": "Artwork",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Acre · dense walled frontage and a sheltered harbor",
+    "place": "Myr",
+    "region": "Sea of Myrth",
+    "realm": "Essos",
+    "era": "Modern photograph · real-world comparison",
+    "creator": "אסף.צ (Hebrew Wikipedia)",
+    "sourceDate": "Summer 2005",
+    "url": "https://commons.wikimedia.org/wiki/File:City_of_Acre,_Israel_(aerial_view,_2005).jpg",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/d/d4/City_of_Acre%2C_Israel_%28aerial_view%2C_2005%29.jpg",
+    "image": "asoiaf/analogues/myr.jpg",
+    "dimensions": "719 × 685",
+    "accessed": "2026-12-25",
+    "rights": "Public domain dedication by the author. Original Commons photo saved unchanged.",
+    "license": "Public domain dedication by the author",
+    "attribution": "City of Acre, Israel (aerial view, 2005).jpg by אסף.צ, via Wikimedia Commons.",
+    "changes": "None by Fiction Atlas.",
+    "inspection": "Visually inspected the photograph. Original Commons photo saved unchanged.",
+    "note": "Light-colored blocks fill the shore inside a hard seaward edge. Breakwaters shelter a marina on the opposite side from the exposed outer frontage.",
+    "design": "Compare sheltered docking and exposed walls at the end of a mainland trade route. Check Myr’s shore geometry and distinguish the real marina from a possible historic quay.",
+    "links": [
+      "asoiaf/places-myr",
+      "asoiaf/settlements-34",
+      "asoiaf/plate-free"
+    ],
+    "category": "Site analogue",
+    "tags": [
+      "Goal 1B",
+      "Context only"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Sighișoara · settlement below an unbroken wooded ridge",
+    "place": "Qohor",
+    "region": "Forest of Qohor",
+    "realm": "Essos",
+    "era": "Modern photograph · real-world comparison",
+    "creator": "Krzysztof Dudzik-Górnicki (ToSter)",
+    "sourceDate": "2009-08-29",
+    "url": "https://commons.wikimedia.org/wiki/File:Sighisoara,_panorama.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Sighisoara%2C_panorama.jpg/1280px-Sighisoara%2C_panorama.jpg",
+    "image": "asoiaf/analogues/qohor.jpg",
+    "dimensions": "1280 × 960",
+    "accessed": "2026-12-25",
+    "rights": "CC BY-SA 3.0. Wikimedia’s display-size preview saved unchanged. Credit the source and license if shared, indicate changes, and release adaptations under the same or a compatible license.",
+    "license": "CC BY-SA 3.0",
+    "attribution": "Sighisoara, panorama.jpg by Krzysztof Dudzik-Górnicki, via Wikimedia Commons.",
+    "changes": "None by Fiction Atlas.",
+    "inspection": "Visually inspected the photograph. Wikimedia’s display-size preview saved unchanged.",
+    "note": "A broken line of roofs and open ground sits below a long wooded ridge. A small concentration of larger buildings appears near the higher right-hand edge.",
+    "design": "Use the layered roof, field, and forest silhouettes to block out the transition into the Forest of Qohor. Use the published map and site study for the Qhoyne and its landing.",
+    "links": [
+      "asoiaf/places-qohor",
+      "asoiaf/settlements-37",
+      "asoiaf/plate-free"
+    ],
+    "category": "Site analogue",
+    "tags": [
+      "Goal 1B",
+      "Context only"
+    ],
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "kind": "context",
+    "title": "Norvos · lower waterfront and upper stronghold",
+    "place": "Norvos",
+    "region": "Hills of Norvos",
+    "realm": "Essos",
+    "era": "Unseen Westeros exhibition",
+    "creator": "Philipp Scherer",
+    "sourceDate": "2019",
+    "url": "https://www.iheartberlin.de/berlin-artist-philipp-scherer-talks-game-of-thrones-unseen-westeros/",
+    "download": "https://www.iheartberlin.de/wp-content/uploads/2019/01/Cover-picture.jpg",
+    "image": "asoiaf/analogues/norvos.jpg",
+    "dimensions": "4000 × 2251",
+    "accessed": "2026-12-25",
+    "rights": "Unchanged copy of a public editorial preview. Reuse license unconfirmed. Private study only. Exclude from redistribution and runtime assets.",
+    "license": "Reuse license unconfirmed",
+    "attribution": "Norvos by Philipp Scherer for Unseen Westeros. Preview published by iHeartBerlin.",
+    "changes": "None by Fiction Atlas.",
+    "inspection": "Visually inspected the published preview. The depicted design is an exhibition interpretation.",
+    "note": "A low town runs along a broad waterline, with a denser rise of buildings leading to a large upper stone enclosure. Wooded mountain slopes frame the view.",
+    "design": "Compare the circulation between riverbank and upper walls to the settlement study. Leave the crossing and wharf locations provisional.",
+    "links": [
+      "asoiaf/places-norvos",
+      "asoiaf/settlements-38",
+      "asoiaf/plate-free"
+    ],
+    "category": "Artwork",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Lake Van · sloping inland basin viewed from Nemrut",
+    "place": "Mantarys",
+    "region": "Northern Valyrian marches",
+    "realm": "Essos",
+    "era": "Modern photograph · real-world comparison",
+    "creator": "liakada-web",
+    "sourceDate": "2007-05-22",
+    "url": "https://commons.wikimedia.org/wiki/File:Vulkan_Berg_Nemrut_(3050_m),_Blick_auf_Tatvan_am_Vansee_(40378054892).jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Vulkan_Berg_Nemrut_%283050_m%29%2C_Blick_auf_Tatvan_am_Vansee_%2840378054892%29.jpg/1280px-Vulkan_Berg_Nemrut_%283050_m%29%2C_Blick_auf_Tatvan_am_Vansee_%2840378054892%29.jpg",
+    "image": "asoiaf/analogues/mantarys.jpg",
+    "dimensions": "1280 × 960",
+    "accessed": "2026-12-25",
+    "rights": "CC BY 2.0. Wikimedia’s display-size preview saved unchanged. Credit the source and license if shared and indicate changes.",
+    "license": "CC BY 2.0",
+    "attribution": "Vulkan Berg Nemrut (3050 m), Blick auf Tatvan am Vansee (40378054892).jpg by liakada-web, via Flickr and Wikimedia Commons.",
+    "changes": "None by Fiction Atlas.",
+    "inspection": "Visually inspected the photograph. Wikimedia’s display-size preview saved unchanged.",
+    "note": "Grassy relief descends from the camera toward a broad blue inland water surface. Irregular high ground closes in at both sides of the visible basin.",
+    "design": "Test the descent from a high road toward the inland Sea of Sighs. Use book geography to set the river mouth, road junction, and settlement position.",
+    "links": [
+      "asoiaf/places-mantarys",
+      "asoiaf/settlements-40",
+      "asoiaf/plate-valyria",
+      "asoiaf/plate-valyria-5"
+    ],
+    "category": "Site analogue",
+    "tags": [
+      "Goal 1B",
+      "Context only"
+    ],
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  {
+    "kind": "context",
+    "title": "Phaselis · sheltered water against a stony shore",
+    "place": "Tolos",
+    "region": "Black Cliffs coast",
+    "realm": "Essos",
+    "era": "Modern photograph · real-world comparison",
+    "creator": "Dosseman (Dick Osseman)",
+    "sourceDate": "2013-12-19",
+    "url": "https://commons.wikimedia.org/wiki/File:Phaselis_City_Harbour_in_2013_4763.jpg",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Phaselis_City_Harbour_in_2013_4763.jpg/1280px-Phaselis_City_Harbour_in_2013_4763.jpg",
+    "image": "asoiaf/analogues/tolos.jpg",
+    "dimensions": "1280 × 852",
+    "accessed": "2026-12-25",
+    "rights": "CC BY-SA 4.0. Wikimedia’s display-size preview saved unchanged. Credit the source and license if shared, indicate changes, and release adaptations under the same or a compatible license.",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Phaselis City Harbour in 2013 4763.jpg by Dosseman, via Wikimedia Commons.",
+    "changes": "None by Fiction Atlas.",
+    "inspection": "Visually inspected the photograph. Wikimedia’s display-size preview saved unchanged.",
+    "note": "A low stony rim encloses a quiet inlet below a wooded headland. The camera sits on an opposite shore with a short rocky foreground.",
+    "design": "Use the protected pocket of water as context for landing opportunities. Establish the Black Cliffs and inland approach from the map and settlement notes.",
+    "links": [
+      "asoiaf/places-tolos",
+      "asoiaf/settlements-41",
+      "asoiaf/plate-valyria",
+      "asoiaf/plate-valyria-5"
+    ],
+    "category": "Site analogue",
+    "tags": [
+      "Goal 1B",
+      "Context only"
+    ],
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+]

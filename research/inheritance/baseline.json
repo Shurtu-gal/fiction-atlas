@@ -1,0 +1,59 @@
+[
+  {
+    "title": "Alagaësia · earlier atlas",
+    "place": "Alagaësia",
+    "region": "Alagaësia",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Earlier local survey · jointfinal/1280-inheritance-overview.png",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "inheritance/references/atlas-overview.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "inheritance/supplied-1",
+      "inheritance/supplied-2",
+      "inheritance/plate-print-4-both",
+      "inheritance/priorities-1"
+    ],
+    "note": "The north and east stop at the viewport. The green belt has an almost uniform edge, the desert is an isolated orange patch and the ridge beside Tüdosten is on the right.",
+    "design": "Compare the world context and regional relief separately. Check the ridge side on the book plate. The screenshot alone cannot distinguish camera limits from missing geometry.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "inheritance/baseline-0",
+      "inheritance/supplied-1"
+    ]
+  },
+  {
+    "title": "Ellesméra · earlier forest settlement",
+    "place": "Ellesméra",
+    "region": "Ellesméra",
+    "kind": "baseline",
+    "era": "Earlier atlas capture · see controls where shown",
+    "source": "Earlier local survey · joint-final/inheritance/1280-ellesmera.png",
+    "inspection": "Inspected previous capture. Build and camera may differ from today.",
+    "creator": "Fiction Atlas · historical screen capture",
+    "rights": "Private project comparison only",
+    "image": "inheritance/references/atlas-forest.png",
+    "precision": "Historical appearance only. No geographic authority.",
+    "links": [
+      "inheritance/supplied-0",
+      "inheritance/studies-9",
+      "inheritance/priorities-3"
+    ],
+    "note": "Thin tall trees surround an open clearing. A stack of round decks and an isolated hall dominate it. The little dwellings and the horizontal deck edges have relatively few connections.",
+    "design": "Compare the inhabited canopy and the scale of a person against the trunks in the artist interpretation. Keep the specifically described eyrie distinct from general design.",
+    "tags": [
+      "Atlas comparison",
+      "Prior screen"
+    ],
+    "pair": [
+      "inheritance/baseline-1",
+      "inheritance/supplied-0"
+    ]
+  }
+]

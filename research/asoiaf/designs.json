@@ -1,0 +1,143 @@
+[
+  {
+    "kind": "context",
+    "title": "Winterfell · enclosure and open ground",
+    "place": "Winterfell",
+    "region": "The North",
+    "realm": "Known World",
+    "era": "Community reconstruction",
+    "creator": "WesterosCraft contributors",
+    "url": "https://westeroscraft.com/projects/winterfell",
+    "download": "https://imagedelivery.net/3B8d6L_v8ebhen8XR8HKmQ/winterfell/winterfell-1/w=1920,h=1080,fit=cover,format=auto",
+    "image": "asoiaf/designs/mwinter.jpg",
+    "dimensions": "1920 × 1080",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Local public preview inspected in the comparison grid. No game assets or world data included. The page may represent a different revision of the model.",
+    "note": "Two wall lines surround buildings of markedly different mass. A dense stand of trees occupies a large part of the enclosure.",
+    "design": "Compare with the aerial interpretation. Look at the ground consumed by yards and the wooded garden. Verify all gate positions independently.",
+    "links": [
+      "asoiaf/boards-2",
+      "asoiaf/art-review-1",
+      "asoiaf/places-winterfell",
+      "asoiaf/plate-north"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Community build",
+      "Drawing study"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "King’s Landing · capital from above",
+    "place": "King’s Landing",
+    "region": "Crownlands",
+    "realm": "Known World",
+    "era": "Community reconstruction",
+    "creator": "WesterosCraft contributors",
+    "url": "https://westeroscraft.com/projects/kings-landing",
+    "download": "https://imagedelivery.net/3B8d6L_v8ebhen8XR8HKmQ/kings-landing/kings-landing-1/w=1920,h=1080,fit=cover,format=auto",
+    "image": "asoiaf/designs/mkl.jpg",
+    "dimensions": "1920 × 1080",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Local public preview inspected in the comparison grid. No game assets or world data included. The page may represent a different revision of the model.",
+    "note": "A packed roof field separates a pale precinct and a red promontory above a port. Small projecting jetties make the waterline legible.",
+    "design": "Compare against the capital plate and the aerial study. Resolve the three high points before sketching a street grid.",
+    "links": [
+      "asoiaf/plate-capital",
+      "asoiaf/boards-3",
+      "asoiaf/art-review-5",
+      "asoiaf/places-kings-landing"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Community build",
+      "Drawing study"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Riverrun · from the bridge",
+    "place": "Riverrun",
+    "region": "Riverlands",
+    "realm": "Known World",
+    "era": "Community reconstruction",
+    "creator": "WesterosCraft contributors",
+    "url": "https://westeroscraft.com/projects/riverrun",
+    "download": "https://imagedelivery.net/3B8d6L_v8ebhen8XR8HKmQ/riverrun-version-1/riverrun_1_1759718977326/w=1920,h=1080,fit=cover,format=auto",
+    "image": "asoiaf/designs/mriver.png",
+    "dimensions": "1920 × 1080",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Local public preview inspected in the comparison grid. No game assets or world data included. The page may represent a different revision of the model.",
+    "note": "An open approach leads to a gate between long walls. The visible water and tree cover obscure the near bank.",
+    "design": "Compare with the aerial view to examine the bridge approach. The third defensive side must be checked against the books.",
+    "links": [
+      "asoiaf/boards-11",
+      "asoiaf/studies-7",
+      "asoiaf/places-riverrun"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Community build",
+      "Drawing study"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Maidenpool · wall and outer ground",
+    "place": "Maidenpool",
+    "region": "Riverlands",
+    "realm": "Known World",
+    "era": "Community reconstruction",
+    "creator": "WesterosCraft contributors",
+    "url": "https://westeroscraft.com/projects/maidenpool",
+    "download": "https://imagedelivery.net/3B8d6L_v8ebhen8XR8HKmQ/maidenpool/2025_10_05_14.47.32_1759700884910/w=1920,h=1080,fit=cover,format=auto",
+    "image": "asoiaf/designs/mmaiden.png",
+    "dimensions": "1920 × 1080",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Local public preview inspected in the comparison grid. No game assets or world data included. The page may represent a different revision of the model.",
+    "note": "One heavy tower breaks the repeated rhythm of the wall. The open foreground contrasts with the roof cluster to the left.",
+    "design": "Compare the approach with the regional plate. Render gaps in the image are unrelated to the geography.",
+    "links": [
+      "asoiaf/plate-south",
+      "asoiaf/studies-8",
+      "asoiaf/places-maidenpool"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Community build",
+      "Drawing study"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "The Wall · from the forest",
+    "place": "The Wall",
+    "region": "The North",
+    "realm": "Known World",
+    "era": "Community reconstruction",
+    "creator": "WesterosCraft contributors",
+    "url": "https://westeroscraft.com/",
+    "download": "https://westeroscraft.com/images/hero/the-wall-large.webp",
+    "image": "asoiaf/designs/mwall.webp",
+    "dimensions": "3440 × 1369",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Local public preview inspected in the comparison grid. No game assets or world data included. The page may represent a different revision of the model.",
+    "note": "The ice face recedes beyond a dark tree line into distant haze.",
+    "design": "Compare its profile with the oblique view of the station. The terrain provides a scale cue only.",
+    "links": [
+      "asoiaf/boards-0",
+      "asoiaf/plate-beyond"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Community build",
+      "Drawing study"
+    ]
+  }
+]

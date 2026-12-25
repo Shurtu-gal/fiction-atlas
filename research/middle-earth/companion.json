@@ -1,0 +1,866 @@
+[
+  {
+    "title": "Woodland corridor",
+    "place": "Woodland corridor",
+    "seriesTitle": "Beren and Lúthien",
+    "era": "Beren and Lúthien",
+    "kind": "art",
+    "note": "Pale atmospheric depth separates a path through dense, high trunks. Use as a forest sightline study only.",
+    "creator": "Alan Lee",
+    "source": "Beren and Lúthien · OPS/images/plate1.jpg",
+    "image": "middle-earth/references/48.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Fortress above a narrow crossing",
+    "place": "Fortress above a narrow crossing",
+    "seriesTitle": "Beren and Lúthien",
+    "era": "Beren and Lúthien",
+    "kind": "art",
+    "note": "A long bridge meets a steep rock base. Separate the bridge span from the sheer vertical city. Check the Thû passage for historical naming.",
+    "creator": "Alan Lee",
+    "source": "Beren and Lúthien · OPS/images/plate6.jpg",
+    "image": "middle-earth/references/53.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Headland in twilight",
+    "place": "Headland in twilight",
+    "seriesTitle": "Beren and Lúthien",
+    "era": "Beren and Lúthien",
+    "kind": "art",
+    "note": "The water and opposing heights show distance through contrast. Keep the view illustrative.",
+    "creator": "Alan Lee",
+    "source": "Beren and Lúthien · OPS/images/plate9.jpg",
+    "image": "middle-earth/references/56.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Brethil · crossings and roads",
+    "place": "Brethil",
+    "seriesTitle": "The Children of Húrin",
+    "era": "The Children of Húrin",
+    "kind": "map",
+    "note": "Road junctions by Teiglin and the path toward Amon Obel constrain topology. Verify direction from the arrow.",
+    "creator": "Plate artist not confirmed",
+    "source": "The Children of Húrin · OEBPS/Images/Art_p291.jpg",
+    "image": "middle-earth/references/108.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Beleriand · first panel",
+    "place": "Beleriand",
+    "seriesTitle": "The Children of Húrin",
+    "era": "The Children of Húrin",
+    "kind": "map",
+    "note": "Keep this local edition paired with the second panel. Use river forks, labels and scale for alignment.",
+    "creator": "Plate artist not confirmed",
+    "source": "The Children of Húrin · OEBPS/Images/HURIN_MAP01-00.jpg",
+    "image": "middle-earth/references/109.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Beleriand · second panel",
+    "place": "Beleriand",
+    "seriesTitle": "The Children of Húrin",
+    "era": "The Children of Húrin",
+    "kind": "map",
+    "note": "Check continuations along the shared edge. Also compare the later map in The Silmarillion.",
+    "creator": "Plate artist not confirmed",
+    "source": "The Children of Húrin · OEBPS/Images/HURIN_MAP02-00.jpg",
+    "image": "middle-earth/references/110.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "The approach to the King’s house",
+    "place": "The approach to the King’s house",
+    "seriesTitle": "The Fall of Gondolin",
+    "era": "The Fall of Gondolin",
+    "kind": "art",
+    "note": "Needle towers step along an uphill approach in the mountain setting. Keep the spacing interpretive.",
+    "creator": "Alan Lee",
+    "source": "The Fall of Gondolin · OPS/images/img_0012.jpg",
+    "image": "middle-earth/references/124.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Gondolin · hillside silhouette",
+    "place": "Gondolin",
+    "seriesTitle": "The Fall of Gondolin",
+    "era": "The Fall of Gondolin",
+    "kind": "art",
+    "note": "Towers are subordinated to the mountain wall. Compare with the colour plates and avoid transferring a skyline to another era.",
+    "creator": "Alan Lee",
+    "source": "The Fall of Gondolin · OPS/images/img_0013.jpg",
+    "image": "middle-earth/references/125.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Beleriand · Gondolin context",
+    "place": "Beleriand",
+    "seriesTitle": "The Fall of Gondolin",
+    "era": "The Fall of Gondolin",
+    "kind": "map",
+    "note": "Use the ridge and river relationships to locate the hidden valley in its own period.",
+    "creator": "Plate artist not confirmed",
+    "source": "The Fall of Gondolin · OPS/images/map100.jpg",
+    "image": "middle-earth/references/130.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Haven beneath high ground",
+    "place": "Haven beneath high ground",
+    "seriesTitle": "The Fall of Gondolin",
+    "era": "The Fall of Gondolin",
+    "kind": "art",
+    "note": "A steep coast shelters a luminous cluster of buildings. This is an artist’s reading of the early shore narrative.",
+    "creator": "Alan Lee",
+    "source": "The Fall of Gondolin · OPS/images/plate1.jpg",
+    "image": "middle-earth/references/131.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Gondolin · city terraces",
+    "place": "Gondolin",
+    "seriesTitle": "The Fall of Gondolin",
+    "era": "The Fall of Gondolin",
+    "kind": "art",
+    "note": "Steps and overhead crossings connect tall blocks. The figures give a visual scale for a processional street.",
+    "creator": "Alan Lee",
+    "source": "The Fall of Gondolin · OPS/images/plate2.jpg",
+    "image": "middle-earth/references/132.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Gondolin · a changed skyline",
+    "place": "Gondolin",
+    "seriesTitle": "The Fall of Gondolin",
+    "era": "The Fall of Gondolin",
+    "kind": "art",
+    "note": "The upper towers remain visible behind foreground walls. Keep the condition of the city tied to this period.",
+    "creator": "Alan Lee",
+    "source": "The Fall of Gondolin · OPS/images/plate3.jpg",
+    "image": "middle-earth/references/133.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Cristhorn · exposed pass",
+    "place": "Cristhorn",
+    "seriesTitle": "The Fall of Gondolin",
+    "era": "The Fall of Gondolin",
+    "kind": "art",
+    "note": "Read the high ravine as a severe constraint on the pass and its approaches.",
+    "creator": "Alan Lee",
+    "source": "The Fall of Gondolin · OPS/images/plate4.jpg",
+    "image": "middle-earth/references/134.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Water between rock faces",
+    "place": "Water between rock faces",
+    "seriesTitle": "The Fall of Gondolin",
+    "era": "The Fall of Gondolin",
+    "kind": "art",
+    "note": "A narrow ravine opens into light. Treat as a section study of falls, banks and vertical scale.",
+    "creator": "Alan Lee",
+    "source": "The Fall of Gondolin · OPS/images/plate5.jpg",
+    "image": "middle-earth/references/135.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Clifftop on the western coast",
+    "place": "Clifftop on the western coast",
+    "seriesTitle": "The Fall of Gondolin",
+    "era": "The Fall of Gondolin",
+    "kind": "art",
+    "note": "Buildings are set back on a high bench above the strand. Check period before placing Vinyamar.",
+    "creator": "Alan Lee",
+    "source": "The Fall of Gondolin · OPS/images/plate6.jpg",
+    "image": "middle-earth/references/136.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Exposed sea",
+    "place": "Exposed sea",
+    "seriesTitle": "The Fall of Gondolin",
+    "era": "The Fall of Gondolin",
+    "kind": "art",
+    "note": "Strong breaking waves against hard coastal rock. Use for lighting and scale, with no inferred new headlands.",
+    "creator": "Alan Lee",
+    "source": "The Fall of Gondolin · OPS/images/plate7.jpg",
+    "image": "middle-earth/references/137.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Hidden approach · inner gate",
+    "place": "Hidden approach",
+    "seriesTitle": "The Fall of Gondolin",
+    "era": "The Fall of Gondolin",
+    "kind": "art",
+    "note": "A gate spans the narrowed floor of a gorge. Compare passage width and tower spacing with the written gate sequence.",
+    "creator": "Alan Lee",
+    "source": "The Fall of Gondolin · OPS/images/plate8.jpg",
+    "image": "middle-earth/references/138.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Wilderland",
+    "place": "Wilderland",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "map",
+    "note": "Check the fold of the river beside the forest and the tracks across the mountains against the wider Third Age survey.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/Art_P352.jpg",
+    "image": "middle-earth/references/146.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Thror’s map",
+    "place": "Thror’s map",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "map",
+    "note": "A diagram of the mountain, gate and river. Confirm compass direction before matching it to a north-up map.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/Art_Pviii00.jpg",
+    "image": "middle-earth/references/147.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Hobbiton · the Hill",
+    "place": "Hobbiton",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Round openings, tracks and field boundaries make settlement legible through the slope.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img002.jpg",
+    "image": "middle-earth/references/154.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Lonely Mountain · diagram",
+    "place": "Lonely Mountain",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "map",
+    "note": "Compare this version of the mountain and its water with the printed opening map. Do not count a repeated plan as independent evidence.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img011.jpg",
+    "image": "middle-earth/references/163.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Troll country",
+    "place": "Troll country",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Inspect the rocky opening and tree cover as an approach cue, without assigning a precise road.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img020a.jpg",
+    "image": "middle-earth/references/173.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Elrond’s house",
+    "place": "Elrond’s house",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Sheltered roofs sit in the folds of a valley. Check the house against the wider Rivendell views.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img022.jpg",
+    "image": "middle-earth/references/175.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Descent to Rivendell",
+    "place": "Descent to Rivendell",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "The direction and grade of the descent matter more than a reconstructed footprint.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img023.jpg",
+    "image": "middle-earth/references/176.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Rivendell",
+    "place": "Rivendell",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Study the building group against the valley sides and the river. Compare both eastward and westward sketches.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img024.jpg",
+    "image": "middle-earth/references/177.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Rivendell looking east",
+    "place": "Rivendell looking east",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Use stream, cliff and roof positions together when comparing the valley profile.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img025.jpg",
+    "image": "middle-earth/references/178.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Rivendell · second colour view",
+    "place": "Rivendell",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Check the relationship of the wooded floor to the higher rocks. Do not treat views from the same artist as separate surveys.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img025a.jpg",
+    "image": "middle-earth/references/179.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Mountain path",
+    "place": "Mountain path",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "A sloping ledge reads against the tall rock face. Check the illustrated path against pass descriptions.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img026.jpg",
+    "image": "middle-earth/references/180.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Misty Mountains",
+    "place": "Misty Mountains",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "The layered slopes show how a single range occupies several depth planes.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img027.jpg",
+    "image": "middle-earth/references/181.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Misty Mountains · view toward Goblin Gate",
+    "place": "Misty Mountains",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Use the westward sightline from the eyrie to orient the ridges. Exact heights remain open.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img028.jpg",
+    "image": "middle-earth/references/182.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Beorn’s hall",
+    "place": "Beorn’s hall",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "The posts and open centre suggest a hall footprint. Do not infer the road alignment from an interior.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img031.jpg",
+    "image": "middle-earth/references/185.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Mirkwood",
+    "place": "Mirkwood",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Layer dense foreground trunks around a narrowing path. The image does not establish forest boundaries.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img032.jpg",
+    "image": "middle-earth/references/187.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Wilderland · working map",
+    "place": "Wilderland",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "map",
+    "note": "Compare the mountain corridor and forest edge with the other printing in this book.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img033.jpg",
+    "image": "middle-earth/references/188.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Elvenking’s Gate · river approach",
+    "place": "Elvenking’s Gate",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Trace the narrow crossing toward the rock entrance. Compare with the view in the following chapter.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img034.jpg",
+    "image": "middle-earth/references/189.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Elvenking’s Gate · closer study",
+    "place": "Elvenking’s Gate",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Use the framing rock and gate opening for scale. Keep the cave network separate.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img035.jpg",
+    "image": "middle-earth/references/190.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Forest River",
+    "place": "Forest River",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Follow the line of the bank toward the open water and test it against the regional river course.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img036.jpg",
+    "image": "middle-earth/references/191.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Raft passage",
+    "place": "Raft passage",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Compare vessel width and bank cover with the Forest River drawing. Channel depth is unmeasured.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img037.jpg",
+    "image": "middle-earth/references/192.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Lake-town",
+    "place": "Lake-town",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "The houses and elevated walkways read as one group above water. Separate the approach from the connected platforms.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img039.jpg",
+    "image": "middle-earth/references/194.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Erebor · front gate",
+    "place": "Erebor",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Compare entrance size with the rock benches and the River Running.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img042.jpg",
+    "image": "middle-earth/references/197.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Lonely Mountain · front door",
+    "place": "Lonely Mountain",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Use for the face of the entrance alongside the mountain plan. Check period before transferring construction detail.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img046.jpg",
+    "image": "middle-earth/references/202.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Lake-town · changed condition",
+    "place": "Lake-town",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Read the repeated settlement forms above the lake. The skyline in this event is specific to its time.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img047.jpg",
+    "image": "middle-earth/references/203.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Lonely Mountain · plan",
+    "place": "Lonely Mountain",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "map",
+    "note": "Match the entrance and surrounding spurs to the orientation of the other mountain diagrams.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img048.jpg",
+    "image": "middle-earth/references/204.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Mountain ridges and eagles",
+    "place": "Mountain ridges and eagles",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Use the layered ridges as a distance cue. Preserve uncertainty about heights.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img049.jpg",
+    "image": "middle-earth/references/205.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Rivendell looking west",
+    "place": "Rivendell looking west",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Pair with the eastward study to compare how the valley opens.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img050.jpg",
+    "image": "middle-earth/references/206.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Bag End · hall",
+    "place": "Bag End",
+    "seriesTitle": "The Hobbit",
+    "era": "The Hobbit",
+    "kind": "art",
+    "note": "Curved passages and openings give an interior scale reference. Do not infer the exterior plan.",
+    "creator": "J. R. R. Tolkien",
+    "source": "The Hobbit · OEBPS/Images/img051.jpg",
+    "image": "middle-earth/references/207.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Beleriand · division of territories",
+    "place": "Beleriand",
+    "seriesTitle": "The Silmarillion",
+    "era": "The Silmarillion",
+    "kind": "map",
+    "note": "The simplified river and borders concern a historical division. Compare with the fuller survey before tracing coast.",
+    "creator": "Plate artist not confirmed",
+    "source": "The Silmarillion · images/00004.jpg",
+    "image": "middle-earth/references/214.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Beleriand · Falas and western rivers",
+    "place": "Beleriand",
+    "seriesTitle": "The Silmarillion",
+    "era": "The Silmarillion",
+    "kind": "map",
+    "note": "Register the western shore against the overview and the neighbouring panels.",
+    "creator": "Plate artist not confirmed",
+    "source": "The Silmarillion · images/00010.jpg",
+    "image": "middle-earth/references/216.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Beleriand · southern coast",
+    "place": "Beleriand",
+    "seriesTitle": "The Silmarillion",
+    "era": "The Silmarillion",
+    "kind": "map",
+    "note": "Trace the lower basin into the coast. The printed panel edge is artificial.",
+    "creator": "Plate artist not confirmed",
+    "source": "The Silmarillion · images/00011.jpg",
+    "image": "middle-earth/references/217.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Beleriand · northern heights",
+    "place": "Beleriand",
+    "seriesTitle": "The Silmarillion",
+    "era": "The Silmarillion",
+    "kind": "map",
+    "note": "Use the compass and the highland outlines at Lothlann and Thangorodrim. The page is rotated.",
+    "creator": "Plate artist not confirmed",
+    "source": "The Silmarillion · images/00012.jpg",
+    "image": "middle-earth/references/218.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Beleriand · Ossiriand",
+    "place": "Beleriand",
+    "seriesTitle": "The Silmarillion",
+    "era": "The Silmarillion",
+    "kind": "map",
+    "note": "Follow the separate tributaries. Check the compass on the adjacent panel.",
+    "creator": "Plate artist not confirmed",
+    "source": "The Silmarillion · images/00013.jpg",
+    "image": "middle-earth/references/219.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Beleriand · composite survey",
+    "place": "Beleriand",
+    "seriesTitle": "The Silmarillion",
+    "era": "The Silmarillion",
+    "kind": "map",
+    "note": "Use this key to reassemble the rotated details. Keep First Age and later coastlines separate.",
+    "creator": "Plate artist not confirmed",
+    "source": "The Silmarillion · images/00014.jpg",
+    "image": "middle-earth/references/220.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Númenor",
+    "place": "Númenor",
+    "seriesTitle": "Unfinished Tales of Númenor and Middle-earth",
+    "era": "Unfinished Tales of Númenor and Middle-earth",
+    "kind": "map",
+    "note": "Keep the peninsulas and connected waters in a separate period. The axis of the plate is rotated.",
+    "creator": "Plate artist not confirmed",
+    "source": "Unfinished Tales of Númenor and Middle-earth · images/00006.jpg",
+    "image": "middle-earth/references/221.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Middle-earth · western sheet",
+    "place": "Middle-earth",
+    "seriesTitle": "Unfinished Tales of Númenor and Middle-earth",
+    "era": "Unfinished Tales of Númenor and Middle-earth",
+    "kind": "map",
+    "note": "Follow coast, mountain and river continuations into the facing panel.",
+    "creator": "Plate artist not confirmed",
+    "source": "Unfinished Tales of Númenor and Middle-earth · images/00009.jpg",
+    "image": "middle-earth/references/223.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  },
+  {
+    "title": "Middle-earth · eastern sheet",
+    "place": "Middle-earth",
+    "seriesTitle": "Unfinished Tales of Númenor and Middle-earth",
+    "era": "Unfinished Tales of Númenor and Middle-earth",
+    "kind": "map",
+    "note": "Respect the compass. Avoid converting the edge of the mapped East into a coast.",
+    "creator": "Plate artist not confirmed",
+    "source": "Unfinished Tales of Númenor and Middle-earth · images/00010.jpg",
+    "image": "middle-earth/references/224.jpg",
+    "inspection": "Local illustration reviewed in contact sheet • original bytes verified",
+    "rights": "Private study of reader’s edition only. Keep private and outside reader assets.",
+    "tags": [
+      "Companion reference"
+    ]
+  }
+]

@@ -1,0 +1,127 @@
+[
+  {
+    "kind": "study",
+    "title": "The Shire · bridge, lane and ferry",
+    "place": "The Shire",
+    "region": "The Shire",
+    "links": [
+      "middle-earth/terrain-notes-1",
+      "middle-earth/terrain-notes-2",
+      "middle-earth/terrain-notes-3",
+      "middle-earth/roads-great-east-road-shire",
+      "middle-earth/roads-bywater-road",
+      "middle-earth/roads-hobbiton-hill-lane",
+      "middle-earth/roads-stock-road-east",
+      "middle-earth/roads-shire-causeway",
+      "middle-earth/roads-budgeford-lane",
+      "middle-earth/roads-ferry-lane"
+    ],
+    "source": "Earlier road register, its linked passages or plates, and adjoining terrain studies",
+    "inspection": "Route comparison from existing records. See each road for its original source and limits.",
+    "precision": "Approximate public way. No journey asserted.",
+    "era": "Local reading editions",
+    "note": "Three crossing scales matter. The great road has a bridge over the Brandywine. Small lanes cross the Water. The Causeway and its Ferry Lane spur serve the western landing at a different point from the main bridge.",
+    "design": "Check the local sheet enlarged. Preserve the bank change at Stock-brook and the ferry gap across the Brandywine. Use descriptions for unnamed lanes and avoid merging the main bridge into the ferry."
+  },
+  {
+    "kind": "study",
+    "title": "Eriador · two roads at Bree",
+    "place": "Eriador",
+    "region": "Eriador",
+    "links": [
+      "middle-earth/terrain-notes-5",
+      "middle-earth/terrain-notes-6",
+      "middle-earth/terrain-notes-11",
+      "middle-earth/roads-great-east-road-eriador",
+      "middle-earth/roads-greenway",
+      "middle-earth/roads-north-south-road-enedwaith"
+    ],
+    "source": "Earlier road register, its linked passages or plates, and adjoining terrain studies",
+    "inspection": "Route comparison from existing records. See each road for its original source and limits.",
+    "precision": "Approximate public way. No journey asserted.",
+    "era": "Local reading editions",
+    "note": "The long north–south route meets the East Road near Bree, then runs to Tharbad. The road south through Enedwaith reaches the Fords of Isen. The eastward route approaches the Last Bridge and Bruinen separately.",
+    "design": "Match the Tharbad crossing on both sides of the sheet join. Carry way continuity through the ford separately from the condition of the crossing. Do not promote descriptive routes to named roads."
+  },
+  {
+    "kind": "study",
+    "title": "Wilderland · pass, ford and forest",
+    "place": "Wilderland",
+    "region": "Wilderland",
+    "links": [
+      "middle-earth/terrain-notes-7",
+      "middle-earth/terrain-notes-9",
+      "middle-earth/terrain-notes-10",
+      "middle-earth/roads-old-forest-road",
+      "middle-earth/roads-high-pass-road"
+    ],
+    "source": "Earlier road register, its linked passages or plates, and adjoining terrain studies",
+    "inspection": "Route comparison from existing records. See each road for its original source and limits.",
+    "precision": "Approximate public way. No journey asserted.",
+    "era": "Local reading editions",
+    "note": "The descent from the High Pass reaches the Old Ford. The mapped forest road continues toward the River Running. The mountains, Anduin and forest are three separate control points.",
+    "design": "Follow the descending corridor to the crossing. Indicate an old road through woodland without assuming that every stretch is currently passable or that it coincides with a later path."
+  },
+  {
+    "kind": "study",
+    "title": "Rohan · the west approach and the forks",
+    "place": "Rohan",
+    "region": "Rohan",
+    "links": [
+      "middle-earth/terrain-notes-11",
+      "middle-earth/terrain-notes-12",
+      "middle-earth/terrain-notes-15",
+      "middle-earth/roads-west-road-gap-of-rohan",
+      "middle-earth/roads-deeping-road",
+      "middle-earth/roads-isengard-approach-road",
+      "middle-earth/roads-great-west-road-anorien"
+    ],
+    "source": "Earlier road register, its linked passages or plates, and adjoining terrain studies",
+    "inspection": "Route comparison from existing records. See each road for its original source and limits.",
+    "precision": "Approximate public way. No journey asserted.",
+    "era": "Local reading editions",
+    "note": "The Fords constrain the approach to the gap. The route toward Isengard heads up the valley, while the branch into Deeping-coomb leaves the road serving Edoras. Farther east the main line runs below the northern foothills.",
+    "design": "Retain the gap as open country between mountain ends. Keep the branch roads separate and preserve the transition from plain to the coomb. Do not place the great road on the beacon summits."
+  },
+  {
+    "kind": "study",
+    "title": "Ithilien and Mordor · a corridor is not a direct road",
+    "place": "Ithilien and Mordor",
+    "region": "Ithilien and Mordor",
+    "links": [
+      "middle-earth/terrain-notes-13",
+      "middle-earth/terrain-notes-18",
+      "middle-earth/terrain-notes-19",
+      "middle-earth/roads-osgiliath-road",
+      "middle-earth/roads-morgul-vale-road",
+      "middle-earth/roads-durthang-isenmouthe-road",
+      "middle-earth/roads-harad-road"
+    ],
+    "source": "Earlier road register, its linked passages or plates, and adjoining terrain studies",
+    "inspection": "Route comparison from existing records. See each road for its original source and limits.",
+    "precision": "Approximate public way. No journey asserted.",
+    "era": "Local reading editions",
+    "note": "The Osgiliath crossing leads east to the junction with the north–south road. A spur enters Morgul Vale. The Durthang descent follows a separate interior shelf. Harad Road continues to the Poros.",
+    "design": "Use the Anduin and Poros as separate checks. Leave room between spur and wall in the vale. Keep the inner shelf tied to its passage. The sheet gives no continuous shortcut between those uplands."
+  },
+  {
+    "kind": "study",
+    "title": "Gondor · low roads and river crossings",
+    "place": "Gondor",
+    "region": "Gondor",
+    "links": [
+      "middle-earth/terrain-notes-16",
+      "middle-earth/terrain-notes-17",
+      "middle-earth/terrain-notes-18",
+      "middle-earth/roads-south-road-pelargir",
+      "middle-earth/roads-lamedon-road",
+      "middle-earth/roads-poros-pelargir-road"
+    ],
+    "source": "Earlier road register, its linked passages or plates, and adjoining terrain studies",
+    "inspection": "Route comparison from existing records. See each road for its original source and limits.",
+    "precision": "Approximate public way. No journey asserted.",
+    "era": "Local reading editions",
+    "note": "The southern road meets the Erui. Farther west the Ciril and Ringló are separate obstacles. A charted link from the Pelargir side reaches toward the Poros crossing.",
+    "design": "Match crossings against the contour sheet before simplifying river bends. Preserve the uncertain lower Anduin crossing as a connection without assuming a bridge or a particular landing."
+  }
+]

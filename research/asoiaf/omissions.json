@@ -1,0 +1,383 @@
+[
+  {
+    "title": "Sea Dragon Point",
+    "place": "Sea Dragon Point",
+    "region": "Wolfswood coast",
+    "realm": "The North",
+    "era": "A Game of Thrones",
+    "kind": "study",
+    "creator": "George R. R. Martin (book); James Sinclair (map)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The name identifies the large coastal projection south of Bear Island, at the northwest edge of the Wolfswood.",
+    "design": "Add a headland label within the existing coastal shape, with no town marker.",
+    "source": "A Game of Thrones, The North",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-north"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Queenscrown",
+    "place": "Queenscrown",
+    "region": "The Gift",
+    "realm": "The North",
+    "era": "A Game of Thrones",
+    "kind": "study",
+    "creator": "George R. R. Martin (book); James Sinclair (map)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "An open ruin symbol sits south of the Wall and west of Castle Black’s southbound road within the Gift.",
+    "design": "Show the mapped ruin at regional scale. The plate supplies neither buildings nor its immediate causeway layout.",
+    "source": "A Game of Thrones, The North",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-north"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "The Paps",
+    "place": "The Paps",
+    "region": "Waters off the Fingers",
+    "realm": "The Vale",
+    "era": "A Game of Thrones",
+    "kind": "study",
+    "creator": "George R. R. Martin (book); James Sinclair (map)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "Both charts identify a small island off the Fingers, east of Pebble and the Three Sisters.",
+    "design": "Add a distinct island and approximate shore anchor. Keep the outline small and leave settlement detail unresolved.",
+    "source": "A Game of Thrones, The North and The South overlap",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-north",
+      "asoiaf/plate-south"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Oldstones",
+    "place": "Oldstones",
+    "region": "Between Seagard and the Blue Fork",
+    "realm": "Riverlands",
+    "era": "A Game of Thrones",
+    "kind": "study",
+    "creator": "George R. R. Martin (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The opening maps show a ruin inland from Seagard. The Iron Islands inset confirms its position north of the Blue Fork.",
+    "design": "Add an inland ruin anchor. The sheets provide no reconstruction of its walls.",
+    "source": "A Game of Thrones, The North and The South; A Feast for Crows, Iron Islands inset",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-north",
+      "asoiaf/plate-south",
+      "asoiaf/plate-iron"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Saltpans",
+    "place": "Saltpans",
+    "region": "Lower Trident",
+    "realm": "Riverlands",
+    "era": "A Game of Thrones",
+    "kind": "study",
+    "creator": "George R. R. Martin (book); James Sinclair (map)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The named site lies along the lower Trident at the southern edge of the Vale uplands, west of Maidenpool.",
+    "design": "Add a riverside site at its regional position. The plate leaves shore works and the path to the river unspecified.",
+    "source": "A Game of Thrones, The South",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-south"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Claw Isle",
+    "place": "Claw Isle",
+    "region": "Off Crackclaw Point",
+    "realm": "Crownlands",
+    "era": "A Game of Thrones",
+    "kind": "study",
+    "creator": "George R. R. Martin (book); James Sinclair (map)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The named island is immediately offshore from Crackclaw Point, northeast of Dragonstone.",
+    "design": "Give the island its own detached shore and leave its local settlement and landing geometry open.",
+    "source": "A Game of Thrones, The South",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-south"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "The Prince’s Pass",
+    "place": "The Prince’s Pass",
+    "region": "Western crossing of the Red Mountains",
+    "realm": "Dornish Marches and Dorne",
+    "era": "A Game of Thrones",
+    "kind": "study",
+    "creator": "George R. R. Martin (book); James Sinclair (map)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The label runs through the western uplands below Nightsong, on a separate corridor from the eastern Boneway.",
+    "design": "Reserve a mountain passage through the western barrier. The map gives a regional corridor with few road details.",
+    "source": "A Game of Thrones, The South",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-south"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "The Boneway",
+    "place": "The Boneway",
+    "region": "Eastern crossing of the Red Mountains",
+    "realm": "Dornish Marches and Dorne",
+    "era": "A Game of Thrones",
+    "kind": "study",
+    "creator": "George R. R. Martin (book); James Sinclair (map)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The named corridor threads the eastern Red Mountains from the Blackhaven side toward Yronwood.",
+    "design": "Add a distinct mountain passage reaching the Yronwood approach. Keep its turns and any bridge placements approximate.",
+    "source": "A Game of Thrones, The South",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-south"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Blacktyde",
+    "place": "Blacktyde",
+    "region": "Outer Iron Islands",
+    "realm": "Iron Islands",
+    "era": "A Feast for Crows",
+    "kind": "study",
+    "creator": "George R. R. Martin (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The name points to the small detached island north of Orkmont, east of the Old Wyk group.",
+    "design": "Use the inset to separate the island from neighbouring shores. Keep any castle or port geometry unset.",
+    "source": "A Feast for Crows, Iron Islands inset",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-iron"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Saltcliffe",
+    "place": "Saltcliffe",
+    "region": "Southern Iron Islands",
+    "realm": "Iron Islands",
+    "era": "A Feast for Crows",
+    "kind": "study",
+    "creator": "George R. R. Martin (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The inset labels a separate small island southwest of Pyke and south of Great Wyk.",
+    "design": "Add a distinct small shore. The symbol supports island placement without resolving a landing.",
+    "source": "A Feast for Crows, Iron Islands inset",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-iron"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Deep Den",
+    "place": "Deep Den",
+    "region": "Goldroad crossing of the west uplands",
+    "realm": "Westerlands",
+    "era": "A Feast for Crows",
+    "kind": "study",
+    "creator": "George R. R. Martin (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The dot is on the Goldroad inland from Casterly Rock where the road bends among the western heights.",
+    "design": "Add a road-side site at the bend, with the uplands shaping the approach. The inset gives no defensive layout.",
+    "source": "A Feast for Crows, Iron Islands inset",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-iron"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Fairmarket",
+    "place": "Fairmarket",
+    "region": "Blue Fork",
+    "realm": "Riverlands",
+    "era": "A Feast for Crows",
+    "kind": "study",
+    "creator": "George R. R. Martin (book)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "A named dot sits on the Blue Fork downstream of Oldstones and west of the Green Fork valley.",
+    "design": "Use a riverside settlement on the existing course. A bridge or ferry requires additional evidence.",
+    "source": "A Feast for Crows, Iron Islands inset",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-iron"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Evenfall Hall",
+    "place": "Evenfall Hall",
+    "region": "Tarth",
+    "realm": "Stormlands",
+    "era": "A Game of Thrones",
+    "kind": "study",
+    "creator": "George R. R. Martin (book); James Sinclair (map)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The island’s named hall is marked near its southern side on the opening chart.",
+    "design": "Add a local stronghold marker inside Tarth. The small plate does not settle the elevation or footprint.",
+    "source": "A Game of Thrones, The South",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-south"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Ny Sar",
+    "place": "Ny Sar",
+    "region": "Middle Rhoyne",
+    "realm": "Essos",
+    "era": "A Dance with Dragons",
+    "kind": "study",
+    "creator": "George R. R. Martin (book); Jeffrey L. Ward (map)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "A ruin symbol marks the site on the main Rhoyne upstream of the Qhoyne confluence and west of Ar Noy.",
+    "design": "Add a dated riverside ruin marker on the main river. The plate supplies no extent for the abandoned city.",
+    "source": "A Dance with Dragons, The Free Cities",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-free"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Sea of Myrth",
+    "place": "Sea of Myrth",
+    "region": "Myr’s coast",
+    "realm": "Essos",
+    "era": "A Dance with Dragons",
+    "kind": "study",
+    "creator": "George R. R. Martin (book); Jeffrey L. Ward (map)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The sea name lies in the deeply indented gulf west of Myr and north of the coast approaching Tyrosh.",
+    "design": "Add the name across the existing indentation. Leave its seaward limit and any navigation lanes open.",
+    "source": "A Dance with Dragons, The Free Cities",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-free"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Elyria",
+    "place": "Elyria",
+    "region": "Northwestern edge of the Gulf of Grief",
+    "realm": "Essos",
+    "era": "A Dance with Dragons",
+    "kind": "study",
+    "creator": "George R. R. Martin (book); Jeffrey L. Ward (map)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The labelled city is on a small coastal island west of Tolos, separate from both the mainland and the Isle of Cedars.",
+    "design": "Draw the detached shore and then the city marker. Hold local port and street detail for a higher-resolution source.",
+    "source": "A Dance with Dragons, Valyria",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-valyria-5"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Yaros",
+    "place": "Yaros",
+    "region": "Slaver’s Bay",
+    "realm": "Essos",
+    "era": "A Dance with Dragons",
+    "kind": "study",
+    "creator": "George R. R. Martin (book); Jeffrey L. Ward (map)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "A small named island sits offshore from the eastern side of Slaver’s Bay, below Yunkai and north of the Worm estuary.",
+    "design": "Add a little open-water island at the mapped bearing. The name and silhouette do not establish an urban site.",
+    "source": "A Dance with Dragons, Valyria",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-valyria-5"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  },
+  {
+    "title": "Old Ghis",
+    "place": "Old Ghis",
+    "region": "Ghiscari coast",
+    "realm": "Essos",
+    "era": "A Dance with Dragons",
+    "kind": "study",
+    "creator": "George R. R. Martin (book); Jeffrey L. Ward (map)",
+    "inspection": "Reader’s edition plates checked.",
+    "note": "The ruin symbol lies on the mainland on the southbound coast beyond Astapor, northwest of the Ghiscari Strait and separate from New Ghis.",
+    "design": "Add a mainland ruin anchor by the existing shore. Keep its historic extent and vanished structures unresolved.",
+    "source": "A Dance with Dragons, Valyria",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "asoiaf/plate-valyria-5"
+    ],
+    "aliases": [],
+    "tags": [
+      "Omission"
+    ]
+  }
+]

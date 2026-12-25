@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malazan atlas reader comparison</title>
+<style>
+:root { color-scheme: light; font: 15px/1.5 system-ui, sans-serif; color: #26383a; background: #ede7d9; }
+body { margin: 0; }
+main { display: flex; flex-direction: column; min-height: 100svh; }
+h1,h2 { font: 500 clamp(1.35rem, 2.3vw, 2rem)/1.2 Georgia, serif; }
+h1,h2,p { margin: 0; }
+section { padding: 1rem 1.25rem; }
+#setup,#done { max-width: 36rem; margin: 8vh auto; padding: 2rem; background: #faf4e6; border: 1px solid #c7b48e; border-radius: 8px; }
+#setup p,#done p { margin: .8rem 0; }
+#task { background: #faf4e6; border-bottom: 1px solid #c7b48e; }
+.round-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .55rem 1.1rem; }
+.round-text { display: grid; gap: .15rem; }
+button { font: 650 .92rem/1.25 system-ui,sans-serif; color: #fff5df; background: #24434a; border: 0; border-radius: .3rem; padding: .6rem .9rem; cursor: pointer; }
+button:disabled { cursor: wait; opacity: .5; }
+:focus-visible { outline: 3px solid #ab6e40; outline-offset: 2px; }
+iframe { display: block; width: 100%; min-height: 31rem; flex: 1; border: 0; background: #102027; }
+iframe[data-covered="true"] { visibility: hidden; }
+#answer-form { position: absolute; top: 50%; left: 50%; z-index: 1; transform: translate(-50%,-50%); background: #faf4e6; padding: 1rem; width: min(calc(100vw - 5rem), 35rem); border: 1px solid #c7b48e; border-radius: 8px; }
+#answer-form label { display: block; font-weight: 650; }
+textarea { display: block; box-sizing: border-box; resize: vertical; width: 100%; min-height: 5rem; margin: .55rem 0 .7rem; padding: .6rem; font: inherit; border: 1px solid #bba57f; border-radius: 3px; background: #fffbee; }
+#error { margin-top: .5rem; color: #762d18; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <section id="setup">
+    <h1>Compare the two atlases</h1>
+    <p>Both maps are set to <strong>Before Chapter 2</strong>. You’ll do four short lookups and one untimed terrain exercise. Two questions repeat so each map gets the same tasks.</p>
+    <p>Use the map for each lookup, even if you remember the answer. Click <strong>Found it</strong> once you have it. You’ll write your answer after the timer stops.</p>
+    <button id="begin" type="button">Begin the comparison</button>
+  </section>
+  <section id="task" hidden>
+    <div class="round-bar">
+      <div class="round-text">
+        <h2 id="heading"></h2>
+        <p id="status" role="status"></p>
+        <p id="question" hidden></p>
+      </div>
+      <button id="reveal" type="button" disabled>Show question and start timer</button>
+      <button id="stop" type="button" hidden>Found it</button>
+    </div>
+  </section>
+  <iframe id="map-frame" title="Atlas for this lookup" data-covered="true" hidden></iframe>
+  <form id="answer-form" hidden>
+    <label for="answer">Your answer</label>
+    <p id="answer-question"></p>
+    <textarea id="answer" required maxlength="1500" aria-describedby="answer-question"></textarea>
+    <button id="submit-answer" type="submit">Record answer</button>
+    <p id="error" role="alert" hidden></p>
+  </form>
+  <section id="done" hidden>
+    <h2>Comparison saved</h2>
+    <p>Your answers and lookup times are saved on this Mac. You can return to the chat.</p>
+  </section>
+</main>
+<script>
+const origins = [] /* MAP_ORIGINS */;
+const questions = {
+  gerrom: 'Where is Gerrom relative to the coast, and which road leads there?',
+  'mouse-quarter': 'Where is the Mouse Quarter relative to the harbour, and what connects them?',
+  'coast-terrain': 'Find the coast-road crest and follow the road in the tilted terrain view. What does the terrain tell you about the road? When you’re done, get back to the whole world map, then write what you saw.',
+};
+const rounds = [
+  { task: 'gerrom', map: 'A' }, { task: 'mouse-quarter', map: 'B' },
+  { task: 'gerrom', map: 'B' }, { task: 'mouse-quarter', map: 'A' },
+  { task: 'coast-terrain', map: 'B' },
+];
+const byId = (id) => document.getElementById(id);
+const frame = byId('map-frame');
+const reveal = byId('reveal');
+const stop = byId('stop');
+const form = byId('answer-form');
+const answer = byId('answer');
+const results = [];
+const timedRounds = rounds.length - 1;
+let started;
+let elapsed;
+let reachedTerrain;
+let returnedToWorld;
+let loadWarning;
+
+const current = () => rounds[results.length];
+const currentOrigin = () => origins[current()?.map === 'A' ? 0 : 1];
+const timed = () => results.length < timedRounds;
+
+function prepareRound() {
+  started = undefined;
+  elapsed = null;
+  reachedTerrain = false;
+  returnedToWorld = false;
+  byId('heading').textContent = timed() ? 'Lookup ' + (results.length + 1) + ' of ' + timedRounds + ' · Map ' + current().map : 'Terrain exercise';
+  byId('status').textContent = 'Getting the map ready…';
+  byId('question').hidden = true;
+  reveal.disabled = true;
+  reveal.textContent = timed() ? 'Show question and start timer' : 'Show the exercise';
+  reveal.hidden = false;
+  stop.hidden = true;
+  form.hidden = true;
+  answer.value = '';
+  frame.dataset.covered = 'true';
+  frame.hidden = false;
+  frame.src = currentOrigin() + '/?round=' + results.length;
+  loadWarning = setTimeout(() => {
+    byId('status').textContent = 'The map is taking longer than expected. Click Reload map to try again.';
+    reveal.textContent = 'Reload map';
+    reveal.disabled = false;
+  }, 12000);
+}
+
+window.addEventListener('message', (event) => {
+  if (event.source !== frame.contentWindow || event.origin !== currentOrigin()
+    || event.data?.trial !== 'malazan-map' || event.data.round !== String(results.length)) return;
+  const { view } = event.data;
+  if (started === undefined && view === 'world') {
+    clearTimeout(loadWarning);
+    reveal.textContent = timed() ? 'Show question and start timer' : 'Show the exercise';
+    reveal.disabled = false;
+    byId('status').textContent = 'Ready when you are.';
+  }
+  if (started === undefined || timed()) return;
+  if (view === 'terrain') {
+    reachedTerrain = true;
+    returnedToWorld = false;
+  }
+  if (reachedTerrain && view === 'world') returnedToWorld = true;
+});
+
+byId('begin').addEventListener('click', () => {
+  byId('setup').hidden = true;
+  byId('task').hidden = false;
+  prepareRound();
+});
+
+reveal.addEventListener('click', () => {
+  if (reveal.textContent === 'Reload map') {
+    prepareRound();
+    return;
+  }
+  const question = questions[current().task];
+  byId('question').textContent = question;
+  byId('question').hidden = false;
+  byId('answer-question').textContent = question;
+  byId('status').textContent = '';
+  reveal.hidden = true;
+  stop.textContent = timed() ? 'Found it' : 'Write my observation';
+  stop.hidden = false;
+  frame.dataset.covered = 'false';
+  started = performance.now();
+  frame.focus();
+});
+
+stop.addEventListener('click', () => {
+  if (timed()) elapsed = Math.round(performance.now() - started) / 1000;
+  stop.hidden = true;
+  frame.dataset.covered = 'true';
+  form.hidden = false;
+  answer.focus();
+});
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!answer.value.trim()) return;
+  const result = { ...current(), seconds: elapsed, answer: answer.value.trim() };
+  if (timed()) {
+    results.push(result);
+    prepareRound();
+    return;
+  }
+  const submit = byId('submit-answer');
+  const error = byId('error');
+  submit.disabled = true;
+  error.hidden = true;
+  try {
+    const saved = await fetch('/trial-result', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify([...results, { ...result, reachedTerrain, returnedToWorld }]),
+    });
+    if (saved.status === 409) throw new Error(await saved.text());
+    if (!saved.ok) throw new Error('Saving failed. Try recording this answer again.');
+    form.hidden = true;
+    frame.hidden = true;
+    byId('task').hidden = true;
+    byId('done').hidden = false;
+  } catch (failure) {
+    error.textContent = failure.message;
+    error.hidden = false;
+    submit.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

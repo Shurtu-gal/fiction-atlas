@@ -1,0 +1,157 @@
+[
+  {
+    "kind": "map",
+    "title": "The Known World",
+    "place": "Known World",
+    "region": "Known World",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire · publisher artwork",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/official-world-map-of-a-song-of-ice-and-fire/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/World_Of_Ice_And_Fire.jpg?ssl=1",
+    "image": "asoiaf/surveys/fa.jpg",
+    "dimensions": "1080 × 720",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "The published frame includes western lands, most of Essos and the northern edge of Sothoryos. A straight frame cannot establish the southern coastline.",
+    "design": "Check coast continuations against surveyed landmarks. Keep projection, speculation and changes of edition distinct. The four speculative variants are one source.",
+    "links": [
+      "asoiaf/surveys-3",
+      "asoiaf/studies-1"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Further east · detail",
+    "place": "Eastern Essos",
+    "region": "Eastern Essos",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire · publisher artwork",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/official-world-map-of-a-song-of-ice-and-fire/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/FarEast.jpg?ssl=1",
+    "image": "asoiaf/surveys/fe.jpg",
+    "dimensions": "910 × 611",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "Study the transition from mountains to open plains around the Five Forts. A detail of the Known World sheet, not a separate survey.",
+    "design": "Check coast continuations against surveyed landmarks. Keep projection, speculation and changes of edition distinct. The four speculative variants are one source.",
+    "links": [
+      "asoiaf/surveys-0",
+      "asoiaf/plate-free"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Asshai and the straits",
+    "place": "Shadow Lands",
+    "region": "Shadow Lands",
+    "realm": "Known World",
+    "era": "The Lands of Ice and Fire · publisher artwork",
+    "creator": "Jonathan Roberts",
+    "url": "https://www.fantasticmaps.com/2013/03/official-world-map-of-a-song-of-ice-and-fire/",
+    "download": "https://i0.wp.com/www.fantasticmaps.com/wp-content/uploads/2013/03/Asshai.jpg?ssl=1",
+    "image": "asoiaf/surveys/as.jpg",
+    "dimensions": "965 × 450",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "Compare the tip of the Shadow Lands with the land across the water. Use this enlarged detail for the strait, not to bound Ulthos.",
+    "design": "Check coast continuations against surveyed landmarks. Keep projection, speculation and changes of edition distinct. The four speculative variants are one source.",
+    "links": [
+      "asoiaf/surveys-0",
+      "asoiaf/gallery-11"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Speculative world · full",
+    "place": "Known World",
+    "region": "Known World",
+    "realm": "Known World",
+    "era": "Fan reconstruction · Quartermaester cartography source",
+    "creator": "Ser Mountain Goat",
+    "url": "https://www.sermountaingoat.co.uk/map/",
+    "download": "https://www.sermountaingoat.co.uk/map/versions/speculative_map.jpg",
+    "image": "asoiaf/surveys/smw2.jpg",
+    "dimensions": "4642 × 4642",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "Fan reconstruction linked by Quartermaester. Compare its full label set against the creator’s reduced selection.",
+    "design": "Check coast continuations against surveyed landmarks. Keep projection, speculation and changes of edition distinct. The four speculative variants are one source.",
+    "links": [
+      "asoiaf/surveys-4",
+      "asoiaf/studies-0",
+      "asoiaf/surveys-0"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Speculative world · restricted labels",
+    "place": "Known World",
+    "region": "Known World",
+    "realm": "Known World",
+    "era": "Fan reconstruction · Quartermaester cartography source",
+    "creator": "Ser Mountain Goat",
+    "url": "https://www.sermountaingoat.co.uk/map/",
+    "download": "https://www.sermountaingoat.co.uk/map/versions/map_canon_only.jpg",
+    "image": "asoiaf/surveys/canon2.jpg",
+    "dimensions": "4642 × 4642",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "The creator calls this the canon-only variant. Compare with the publisher before accepting a location. The base geometry remains a reconstruction.",
+    "design": "Check coast continuations against surveyed landmarks. Keep projection, speculation and changes of edition distinct. The four speculative variants are one source.",
+    "links": [
+      "asoiaf/surveys-3",
+      "asoiaf/studies-0"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Speculative world · terrain",
+    "place": "Known World",
+    "region": "Known World",
+    "realm": "Known World",
+    "era": "Fan reconstruction · Quartermaester cartography source",
+    "creator": "Ser Mountain Goat",
+    "url": "https://www.sermountaingoat.co.uk/map/",
+    "download": "https://www.sermountaingoat.co.uk/map/versions/map_natural.jpg",
+    "image": "asoiaf/surveys/clean2.jpg",
+    "dimensions": "4642 × 4642",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "No labels or markers. Compare the broad land edge and mountain chains with the illustrated publication.",
+    "design": "Check coast continuations against surveyed landmarks. Keep projection, speculation and changes of edition distinct. The four speculative variants are one source.",
+    "links": [
+      "asoiaf/surveys-0",
+      "asoiaf/studies-0"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Speculative world · locations",
+    "place": "Known World",
+    "region": "Known World",
+    "realm": "Known World",
+    "era": "Fan reconstruction · Quartermaester cartography source",
+    "creator": "Ser Mountain Goat",
+    "url": "https://www.sermountaingoat.co.uk/map/",
+    "download": "https://www.sermountaingoat.co.uk/map/versions/map_no_labels.jpg",
+    "image": "asoiaf/surveys/field2.jpg",
+    "dimensions": "4642 × 4642",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected local overview. Check individual labels against the source before use.",
+    "note": "Removing names reveals the distribution of markers. Check apparent gaps against the print frame.",
+    "design": "Check coast continuations against surveyed landmarks. Keep projection, speculation and changes of edition distinct. The four speculative variants are one source.",
+    "links": [
+      "asoiaf/surveys-5",
+      "asoiaf/studies-0"
+    ]
+  }
+]

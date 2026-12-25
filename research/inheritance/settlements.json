@@ -1,0 +1,775 @@
+[
+  {
+    "title": "Carvahall · Below Igualda Falls",
+    "place": "Carvahall",
+    "region": "Palancar Valley",
+    "realm": "Broddring Empire",
+    "era": "Eragon",
+    "kind": "study",
+    "creator": "Christopher Paolini; Sidharth Chaturvedi (illustration lead)",
+    "url": "https://www.sidharthchaturvedi.com/eragon",
+    "inspection": "Plate and opening scene checked. Illustrated-edition gallery is an uninspected supplementary lead.",
+    "note": "A cluster of brown log buildings with low thatched or shingled roofs stands near the foot of Igualda Falls. The trail descends alongside the Anora. The farm lies on a separate turnoff south.",
+    "design": "Frame the descent with the falls behind the village. Vary shingle and thatch over low houses with broad porches. Exact banks, footprints and field boundaries are illustrative.",
+    "source": "Eragon opening west plate; Eragon, Palancar Valley, split 6 ¶18–24, 134–146",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-carvahall"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Therinsford · Farm approach and Anora bridge",
+    "place": "Therinsford",
+    "region": "Palancar Valley",
+    "realm": "Broddring Empire",
+    "era": "Eragon",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf",
+    "inspection": "Plate and narrated crossing checked.",
+    "note": "Farms precede the approach to scattered houses downstream of Carvahall. Coming down the valley, the travelers cross the Anora before reaching the barn.",
+    "design": "Use a bridge between usable banks and leave gaps between riverside houses. The bridge construction, lane geometry and position of the mill remain unresolved.",
+    "source": "Eragon opening west plate; Eragon, chapter 16, split 19 ¶92–120",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-therinsford"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Narda · Foothill road to fishing piers",
+    "place": "Narda",
+    "region": "Northwest coast",
+    "realm": "Broddring Empire",
+    "era": "Eldest",
+    "kind": "study",
+    "creator": "Christopher Paolini / Paolini International",
+    "url": "https://www.paolini.net/2016/05/03/encyclopedia-alagaesia-horst/",
+    "inspection": "Plate and arrival checked. Author's encyclopedia records the overland crossing.",
+    "note": "A small fishing settlement occupies the strip between the foothills and the coast. The guarded land approach gives way to sloping streets, a pile-supported boardwalk and two piers beside floating boatsheds.",
+    "design": "Keep the hill behind the roofs and the boardwalk over the beach. The timber shore structures set the scale. Road bearing, pier length and house footprints are illustrative.",
+    "source": "Eragon opening west plate; Eldest, Narda, split 44 ¶8–20, 60–64, 208–236, 264; split 45 ¶276",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-narda"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Ceunon · Bayfront walled city and shipyard",
+    "place": "Ceunon",
+    "region": "Bay of Fundor",
+    "realm": "Broddring Empire / Broddring Kingdom",
+    "era": "Eragon and Murtagh",
+    "kind": "study",
+    "creator": "Christopher Paolini (text and interior map art)",
+    "url": "https://www.paolini.net/works/murtagh/",
+    "inspection": "Continental anchor, early route and Part I frontispiece inspected in the owned EPUB.",
+    "note": "Eragon reports a major northern city reached by the northward fork on the plains. Murtagh’s north-up plan shows a dense town on the Bay of Fundor with a towered land wall, two gated approaches, shipyard, piers and Stormcloud Isle offshore.",
+    "design": "Use the waterfront strip as the shared frontage and leave open ground beyond the walls. Scale buildings against streets and piers. Tie this layout to the Murtagh edition and infer elevations individually.",
+    "source": "Eragon opening west plate; Eragon, split 20 ¶22 and split 27 ¶122; Murtagh, Part I frontispiece, 9780593650882_Page_007_Image_0001.jpg",
+    "rights": "Map art copyright © 2006, 2023 Christopher Paolini per the EPUB. Reference only.",
+    "links": [
+      "inheritance/places-ceunon"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Doru Araeba · Riders’ ruins around a mountain lake",
+    "place": "Doru Araeba",
+    "region": "Vroengard",
+    "realm": "Former Dragon Riders’ seat",
+    "era": "Eragon and Inheritance",
+    "kind": "study",
+    "creator": "Christopher Paolini / Paolini International",
+    "url": "https://www.paolini.net/2017/10/25/mysterious-creatures-vroengard/",
+    "inspection": "Plate and aerial descent checked. Author’s Vroengard article is ecology context.",
+    "note": "The ruined city surrounds a still inland lake in a wooded mountain bowl. Aerial descent reveals enormous halls, cavernous doorways, tributaries and a crater toward the south edge.",
+    "design": "Let a few moss-covered halls dwarf roads and human buildings. Keep the crater out of the lake and slope ruins above the city. Street plan and vault offsets remain unresolved.",
+    "source": "Eragon opening west plate; Eragon, split 27 ¶110; Inheritance, Amid the Ruins, split 056 ¶1–9, 54–61",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-doru-araeba"
+    ],
+    "aliases": [
+      "Dorú Areaba",
+      "Doru Areaba"
+    ]
+  },
+  {
+    "title": "Eoam · Small Beirland port",
+    "place": "Eoam",
+    "region": "Beirland and the Southern Isles",
+    "realm": "Beirland / Surda territorial settlement",
+    "era": "Eragon and Inheritance",
+    "kind": "study",
+    "creator": "Christopher Paolini; Historic Environment Scotland (analogue)",
+    "url": "https://www.historicenvironment.scot/protect-and-care/protected-historic-places/world-heritage-sites/st-kilda/",
+    "inspection": "West plates and late port identification checked. Historic Environment Scotland’s island settlement overview is a contextual analogue.",
+    "note": "A dot sits on Beirland’s western arm. Early prose only mentions a small town on the island. Nasuada explicitly names Eoam as a port in the late territorial negotiations.",
+    "design": "Keep the opening anchor uncertain. For the late view, a small cluster set back from a usable landing is an illustrative island pattern. Shore access, quay, sea lane and building materials remain unresolved.",
+    "source": "Eragon opening west plate; Eragon, split 27 ¶110; Inheritance, Heir to the Empire, split 078 ¶88, 113",
+    "rights": "Primary material copyrighted. External heritage text is an analogue. No images or source text included.",
+    "links": [
+      "inheritance/places-eoam"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Lithgow · Inland plain near the border bend",
+    "place": "Lithgow",
+    "region": "Eastern Surdan plain",
+    "realm": "Surda vicinity on the printed plate",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini; Michael Macauley (almanac lead)",
+    "url": "https://www.penguinrandomhouse.com/books/200541/the-inheritance-almanac-by-michael-macauley-edited-by-mark-vaz/",
+    "inspection": "West plates checked. Almanac entries uninspected.",
+    "note": "The diamond lies northwest of Aberon, southwest of Petrovya and west of the bend in the dotted line. Its political jurisdiction requires separate evidence.",
+    "design": "Use a modest cluster surrounded by open dry ground with a short local path as illustration. Keep the line visible at regional scale. Size, route and jurisdiction beyond the printed context are unresolved.",
+    "source": "Eragon, west plate; Inheritance, Map west detail 00008",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-lithgow"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Teirm · White wall above the Toark estuary",
+    "place": "Teirm",
+    "region": "Western coast and Toark",
+    "realm": "Broddring Empire / independent city-state",
+    "era": "Eragon and Inheritance",
+    "kind": "study",
+    "creator": "Christopher Paolini / Paolini International",
+    "url": "https://www.paolini.net/2017/10/04/jeod/",
+    "inspection": "Plate, entry and author’s Jeod account checked.",
+    "note": "The harbor fronts a west sea gate, and the land road reaches a south gate. Flat slate roofs rise in steps toward the northeast citadel and its high lantern tower. The western Toark reaches the coast south of Teirm.",
+    "design": "Use fog only for the cited arrival. Keep the lowest roofs by the pale wall and a compact high block against the northeast corner. Piers, street widths and harbor cut are illustrative.",
+    "source": "Eragon opening west plate; Eragon, A Taste of Teirm, split 24 ¶6–10, 42–58; Inheritance, split 080 ¶32–33",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-teirm"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Kuasta · A narrow coast between bay and mountains",
+    "place": "Kuasta",
+    "region": "Western Spine coast",
+    "realm": "Broddring Empire / Broddring Kingdom",
+    "era": "Eragon to Inheritance",
+    "kind": "study",
+    "creator": "Christopher Paolini / Paolini International",
+    "url": "https://www.paolini.net/2014/12/03/eldest-deluxe-domia-abr-wyrda/",
+    "inspection": "Plate, later shoreline approach and official Eldest Deluxe history checked.",
+    "note": "The city occupies the head of a western bay cut off from the interior by the Spine. The later party reaches it south from Teirm along the narrow coast. The deluxe history links its beginning to Palancar’s sea journey.",
+    "design": "Let sea and ridges compress the city into the bayhead. A few low shore-facing blocks illustrate the constraint. Keep the intercity route schematic and leave harbor works and street structure unspecified.",
+    "source": "Eragon opening west plate; Eragon, split 25 ¶292 and split 27 ¶132; Eldest Deluxe, Domia Abr Wyrda; Inheritance, Pieces on a Board, split 080 ¶34",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-kuasta"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Yazuac · Low village against the flat Ninor plain",
+    "place": "Yazuac",
+    "region": "Upper Ninor",
+    "realm": "Broddring Empire",
+    "era": "Eragon",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf",
+    "inspection": "West plate and approach checked.",
+    "note": "The village first registers as a low dark shape on a level horizon beside the twisting Ninor. The riders identify the usual entrance and circle to approach from elsewhere.",
+    "design": "Preserve distance and expose the upstream bend before revealing the village center. The alternate entry and local houses are illustrative. Release the town-center aftermath at the visit.",
+    "source": "Eragon opening west plate; Eragon, split 21 ¶14–20, 48–58",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-yazuac"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Daret · Quiet houses on the Ninor bend",
+    "place": "Daret",
+    "region": "Ninor plain",
+    "realm": "Broddring Empire",
+    "era": "Eragon",
+    "kind": "study",
+    "creator": "Christopher Paolini; MCAlagaesia (fan lead)",
+    "url": "https://www.planetminecraft.com/project/cinematic-the-medieval-town-of-daret/",
+    "inspection": "Plate and village arrival checked. Fan build page is an uninspected secondary visual lead.",
+    "note": "A small, rough village sits directly on the Ninor bank. The travel scene goes between quiet houses to an apparently empty center, then back out.",
+    "design": "Use a sparse riverside cluster and one passable lane with open space at its center. Keep the river close enough to explain the site. A ferry, bridge and permanent market lack evidence.",
+    "source": "Eragon opening west plate; Eragon, split 23 ¶6–12",
+    "rights": "Primary material copyrighted. Fan project supplied as a link for reference only. No reuse license verified.",
+    "links": [
+      "inheritance/places-daret"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Gil’ead · Garrison and low city south of Isenstar",
+    "place": "Gil’ead",
+    "region": "Isenstar and upper Ramr",
+    "realm": "Broddring Empire / Broddring Kingdom",
+    "era": "Eragon and Murtagh",
+    "kind": "study",
+    "creator": "Christopher Paolini (text and interior map art)",
+    "url": "https://www.paolini.net/works/murtagh/",
+    "inspection": "Early visit and Part II oblique city plate inspected in the owned EPUB.",
+    "note": "The early approach sees log buildings and a large interior stone fortress, with Isenstar beyond. Murtagh identifies barracks. The later view shows a broad low city set back from the shore, with fields around it and a water cut leading toward town.",
+    "design": "Keep the garrison dominant without extending roofs to the full lake edge. Give the Murtagh approach the later plate’s broad street grain. Exact alignment and the water cut’s engineering remain open.",
+    "source": "Eragon opening west plate; Eragon, split 34 ¶196–204; Murtagh, Part II frontispiece, 9780593650882_Page_082_Image_0001.jpg",
+    "rights": "Map art copyright © 2006, 2023 Christopher Paolini per the EPUB. Reference only.",
+    "links": [
+      "inheritance/places-gil-ead"
+    ],
+    "aliases": [
+      "Gil'ead",
+      "Gilead"
+    ]
+  },
+  {
+    "title": "Bullridge · Distant lights below a Ramr fork",
+    "place": "Bullridge",
+    "region": "Ramr plain",
+    "realm": "Broddring Empire",
+    "era": "Eragon",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf",
+    "inspection": "West detail and narrated night bypass checked.",
+    "note": "The reprint shows the town mark just west of the descending Ramr reach below the fork. The travelers see lanterns and surrounding watch fires during a bypass and later mention using the Ramr to lose pursuit.",
+    "design": "Let the river junction and a low, dim cluster read first. Use fire points only for that scene. The characters’ bypass has no surveyed line and houses, bridge and defenses are unresolved.",
+    "source": "Eragon, split 37 ¶30–36 and split 38 ¶34; Inheritance, Map west detail 00008",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-bullridge"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Urû’baen · Citadel beneath the stone shelf",
+    "place": "Urû’baen",
+    "region": "Ramr interior plain",
+    "realm": "Broddring Empire / Broddring Kingdom",
+    "era": "Eragon and Inheritance",
+    "kind": "study",
+    "creator": "Christopher Paolini / Paolini International",
+    "url": "https://www.paolini.net/2016/09/07/encyclopedia-alagaesia-urubaen/",
+    "inspection": "Plate and late approach checked. Author’s encyclopedia covers period names.",
+    "note": "On the cultivated plain south of the Ramr bends, a continuous city wall and green towers frame the enormous shelf of stone. The citadel sits under it toward the back.",
+    "design": "Stage the main approach from open farmland so the shelf clears the rooftops and reads as connected rock. Treat streets and wall segments as illustrative. Reveal Ilirea and each emblem with its period evidence.",
+    "source": "Eragon opening west plate; Inheritance, The City of Sorrows, split 065 ¶1–14, and Pieces on a Board, split 080 ¶35",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-uru-baen"
+    ],
+    "aliases": [
+      "Urû'baen",
+      "Urubaen",
+      "Ilirea"
+    ]
+  },
+  {
+    "title": "Dras-Leona · Cathedral over dense lake-edge town",
+    "place": "Dras-Leona",
+    "region": "Eastern Leona Lake shore",
+    "realm": "Broddring Empire",
+    "era": "Eragon and Inheritance",
+    "kind": "study",
+    "creator": "Christopher Paolini; John Jude Palencar (illustration lead)",
+    "url": "https://www.paolini.net/2015/04/30/john-jude-palencar-illustrations/",
+    "inspection": "Plates and two arrival chapters checked. Palencar’s gallery is a secondary illustration lead, uninspected here.",
+    "note": "Sprawling timber outskirts surround a walled, tight core on Leona Lake’s east side. The spired cathedral dominates the roofline and the granite palace occupies a separate rise. Helgrind stands farther south.",
+    "design": "Set the first view along the shore road and let the cathedral rise above low roofs. Place the palace as a separate, later reveal. Wall circuit, gate bearing and the precise palace offset are illustrative.",
+    "source": "Eragon opening west plate; Eragon, The Mire of Dras-Leona, split 29 ¶214–216, 234–252, and Trail of Oil, split 30 ¶20–26; Inheritance, split 024 ¶1–3",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-dras-leona"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Belatona · Lakefront warehouses and upland keep",
+    "place": "Belatona",
+    "region": "Southern Leona Lake",
+    "realm": "Broddring Empire / Varden-held",
+    "era": "Inheritance",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf",
+    "inspection": "West plate, breach scene and keep prospect checked.",
+    "note": "Docks and warehouses lie on the lake side north of the city. From the upper keep, blocks extend west and south. Timber and plaster houses give way to larger pitched-roof stone houses near the stronghold.",
+    "design": "Use the north-facing waterfront and a gradual change in building mass to orient the view. Keep the breach and southwest camp separate scene details. Block and quay geometry are illustrative.",
+    "source": "Eragon opening west plate; Inheritance, Into the Breach, split 008 ¶4–6, and Shadows on the Horizon, split 010 ¶35–45",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-belatona"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Feinster · Gated coastal core with crowded outskirts",
+    "place": "Feinster",
+    "region": "Southwestern coast and lower Jiet",
+    "realm": "Broddring Empire / Surda after the war",
+    "era": "Brisingr and Inheritance",
+    "kind": "study",
+    "creator": "Christopher Paolini / Paolini International",
+    "url": "https://www.paolini.net/2017/12/20/orrin/",
+    "inspection": "Plate and two arrival/fighting chapters checked. The author’s Orrin entry gives later context.",
+    "note": "The fortified port lies near a coastal bend west of the Jiet. The flight shows closely packed buildings outside the walls, and the gate opens toward a main street leading to the keep.",
+    "design": "Use the compact core against wider suburbs and keep the coastline and Jiet legible as separate bearings. The wall circuit and individual streets or docks lack a plan.",
+    "source": "Eragon opening west plate; Brisingr, Flight, split 059 ¶26–31, and Brisingr!, split 060 ¶5–6, 28–32; Inheritance, split 078 ¶88, 113",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-feinster"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Melian · Plain settlement beside isolated woodland",
+    "place": "Melian",
+    "region": "Plain northeast of the lower Jiet",
+    "realm": "Broddring Empire / Surda after the war",
+    "era": "Brisingr and Inheritance",
+    "kind": "study",
+    "creator": "Christopher Paolini / Paolini International",
+    "url": "https://www.paolini.net/2017/12/20/orrin/",
+    "inspection": "West plate and both later mentions checked.",
+    "note": "The small mark stands north of a detached wood. Eastcroft is reported twenty miles north of Melian in a region crossed by wartime travelers. Melian is named in the postwar territorial offer.",
+    "design": "Use a small low silhouette with open plain on the approach and the wood separated behind it. Eastcroft’s documented palisade belongs to Eastcroft. The inter-village route and Melian’s plan are unresolved.",
+    "source": "Inheritance, Map west detail 00008 and Heir to the Empire, split 078 ¶88; Brisingr, split 013 ¶81–83",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-melian"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Furnost · Small mark at the head of Tüdosten",
+    "place": "Furnost",
+    "region": "Northern Lake Tüdosten",
+    "realm": "Broddring Empire / Surda after the war",
+    "era": "Brisingr and Inheritance",
+    "kind": "study",
+    "creator": "Christopher Paolini / Paolini International",
+    "url": "https://www.paolini.net/2017/12/20/orrin/",
+    "inspection": "West plate and named mentions checked.",
+    "note": "The dot lies near the north end of Lake Tüdosten outside the earlier Surdan boundary. Hefring’s place of origin establishes its name in the narrative. The later offer of Furnost would give Surda the whole lake.",
+    "design": "Illustrate a restrained cluster on land above the north shore with lake-facing open ground and a short footpath. Leave harbor type, route and waterfront buildings unresolved.",
+    "source": "Brisingr, split 050 ¶44; Inheritance, Map west detail 00008 and Heir to the Empire, split 078 ¶113",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-furnost"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Petrovya · Town at the southeast bend of Tüdosten",
+    "place": "Petrovya",
+    "region": "Southeastern Lake Tüdosten",
+    "realm": "Surdan border vicinity",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini; MCAlagaesia (fan lead)",
+    "url": "https://www.planetminecraft.com/project/cinematic-town-of-petrovya/",
+    "inspection": "West plate checked. Fan reconstruction page opened, imagery uninspected.",
+    "note": "The printed mark is by the lower end of Tüdosten where the dotted boundary turns southeast. The eastern relief approaches the lake here. No town plan was located.",
+    "design": "Use a low cluster between the lake end and rising inland ground. A short dry-ground approach may suggest access without implying a border gate, bridge, ferry or water connection.",
+    "source": "Eragon, west plate; Inheritance, Map west detail 00008",
+    "rights": "Primary material copyrighted. Fan project supplied as a link for reference only. No reuse license verified.",
+    "links": [
+      "inheritance/places-petrovya"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Cithrí · Supply stop between Jiet and Tüdosten",
+    "place": "Cithrí",
+    "region": "Northern Surdan plain",
+    "realm": "Surda",
+    "era": "Eldest and Inheritance",
+    "kind": "study",
+    "creator": "Christopher Paolini / Paolini International",
+    "url": "https://www.paolini.net/2017/12/20/orrin/",
+    "inspection": "West plate and military route report checked.",
+    "note": "The mark stands west of Tüdosten near a bend in the early Surdan line. Dahwar reports the Varden stopped here for supplies after traveling northwest from Aberon. Orrin connects it to Surda’s founding battle.",
+    "design": "Use a compact town with a modest open area for circulation as an illustration. Set approach orientation from the southeast, without tracing a surveyed road, battlefield or wall.",
+    "source": "Eragon opening west plate; Eldest, split 60 ¶266; Inheritance, Heir to the Empire, split 078 ¶93",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-cithri"
+    ],
+    "aliases": [
+      "Cithri"
+    ]
+  },
+  {
+    "title": "Dauth · Inland port reached from the Jiet",
+    "place": "Dauth",
+    "region": "Western Surda",
+    "realm": "Surda",
+    "era": "Eldest and Inheritance",
+    "kind": "study",
+    "creator": "Christopher Paolini / Paolini International",
+    "url": "https://www.paolini.net/2017/10/04/jeod/",
+    "inspection": "Plate, arrival recollection and later access discussion checked.",
+    "note": "Roran recalls sailing into the Jiet mouth to reach Surda’s port city of Dauth. It lies inland east of Aroughs on the map. Nasuada confirms access toward Leona Lake via the Jiet.",
+    "design": "Use a small illustrative sheltered landing on the inland water approach. The river junction, navigable reach widths and dock location are unresolved.",
+    "source": "Eragon opening west plate; Eldest, split 65 ¶12–20; Inheritance, Heir to the Empire, split 078 ¶115",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-dauth"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Aroughs · Two walled tiers above canals",
+    "place": "Aroughs",
+    "region": "Southwestern coast west of Dauth",
+    "realm": "Broddring Empire / Surda after the war",
+    "era": "Inheritance",
+    "kind": "study",
+    "creator": "Christopher Paolini; MCAlagaesia (fan lead)",
+    "url": "https://www.planetminecraft.com/project/the-southern-city-of-aroughs-world-of-eragon/",
+    "inspection": "Plate and approach checked. Fan project is an uninspected lead for proportions.",
+    "note": "Pale walls and square towers surround a broad lower city and smaller upper tier. Three mill canals from northern marshes enter the wall individually and leave through one water gate by the sea docks.",
+    "design": "Keep the lower shore, gradual rise and both wall tiers visible from the north approach. Fix the direction and count of the canal inlets from the reconnaissance. Exact widths and block footprints remain illustrative.",
+    "source": "Eragon opening west plate; Inheritance, Aroughs, split 023 ¶1, 39–42, 56–59, 78–81 and split 078 ¶88",
+    "rights": "Primary material copyrighted. Fan project supplied as a link for reference only. No reuse license verified.",
+    "links": [
+      "inheritance/places-aroughs"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Aberon · Low city around Borromeo’s bluff",
+    "place": "Aberon",
+    "region": "Southern Surdan plain",
+    "realm": "Surda",
+    "era": "Eldest",
+    "kind": "study",
+    "creator": "Christopher Paolini; Michael Macauley (almanac)",
+    "url": "https://randomhousekids.com/books/200541/the-inheritance-almanac-by-michael-macauley-edited-by-mark-vaz/",
+    "inspection": "Capital mark and firsthand aerial view checked. The Almanac’s publisher excerpt describes the fortifications.",
+    "note": "The low walled capital spreads around a bluff set in flat country. Borromeo Castle occupies the top with three layers of defense and towers. The arriving party sees activity at the western gate before descending toward the inner ward.",
+    "design": "Put the nested walls on the rise and keep city roofs below it. Give the west approach room for the dust and queue. Individual towers and castle ring geometry lack a measured plan.",
+    "source": "Eragon opening west plate; Eldest, split 12 ¶232 and split 60 ¶186–198, 266",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-aberon"
+    ],
+    "aliases": [
+      "Borromeo Castle"
+    ]
+  },
+  {
+    "title": "Reavstone · Coastal destination beyond the Jiet voyage",
+    "place": "Reavstone",
+    "region": "Southern coast of Surda",
+    "realm": "Surda vicinity",
+    "era": "Eldest",
+    "kind": "study",
+    "creator": "Christopher Paolini; UNESCO World Heritage Centre (analogue)",
+    "url": "https://whc.unesco.org/en/list/826",
+    "inspection": "West plate and voyage-planning dialogue checked. UNESCO’s compact shore towns provide scale context only.",
+    "note": "The marker sits southwest of Aberon by the coast. Reavstone is the farther destination that the crew cannot reach with available supplies, and they choose the Jiet mouth instead.",
+    "design": "Keep a low illustrative cluster behind the shore. Suggest sea approach from open water without putting the party ashore here or drawing an exact open-sea route. Harbor construction remains unknown.",
+    "source": "Eragon, west plate; Eldest, split 59 ¶48",
+    "rights": "Primary material copyrighted. External heritage text is an analogue. No images or source text included.",
+    "links": [
+      "inheritance/places-reavstone"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Osilon · Woodland destination west of Ellesméra",
+    "place": "Osilon",
+    "region": "Western Du Weldenvarden",
+    "realm": "Elven realm",
+    "era": "Eragon",
+    "kind": "study",
+    "creator": "Christopher Paolini / Paolini International",
+    "url": "https://www.paolini.net/2015/07/30/encyclopedia-alagaesia-ellesmera/",
+    "inspection": "West plate and Ajihad’s route account checked. Official Ellesméra entry supplies comparative forest context.",
+    "note": "Osilon is an elven city in the western forest, given as the destination of Arya’s return from Tronjheim. The story leaves the ambush without an established coordinate.",
+    "design": "Keep a restrained group of canopy-hidden shapes. A short local woodland path and modest grown forms can suggest regional practice. The city’s extent, route and ambush site remain unfixed.",
+    "source": "Eragon, west plate and split 42 ¶114–124",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-osilon"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Ellesméra · Pinewood glade and living city",
+    "place": "Ellesméra",
+    "region": "Western Du Weldenvarden",
+    "realm": "Elven realm",
+    "era": "Eldest",
+    "kind": "study",
+    "creator": "Christopher Paolini / Paolini International",
+    "url": "https://www.paolini.net/2015/07/30/encyclopedia-alagaesia-ellesmera/",
+    "inspection": "East plate, arrival and upper lodging checked. Official encyclopedia gives a second description.",
+    "note": "At approach the forest opens between leaning trunks. Broad branches and immense pines hide a city with grown houses at ground and canopy levels. The eyrie overlook shows occupied forest extending west and north.",
+    "design": "Stage the glade before the room-bearing trunks and branch-supported upper levels. Keep the independent Menoa clearing and eyrie releases. Their alignment and the exact urban boundary remain approximate.",
+    "source": "Eragon opening east plate; Eldest, The Pinewood City and Queen Islanzadí, split 29 ¶8–24, 64–84, 558–586; Under the Menoa Tree, split 30 ¶84–124",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-ellesmera"
+    ],
+    "aliases": [
+      "Ellesmera"
+    ]
+  },
+  {
+    "title": "Kirtan · At the forest’s abrupt southern edge",
+    "place": "Kirtan",
+    "region": "Southern Du Weldenvarden",
+    "realm": "Elven realm vicinity",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini / Paolini International",
+    "url": "https://www.paolini.net/2015/07/30/encyclopedia-alagaesia-ellesmera/",
+    "inspection": "East plate checked. Official Ellesméra entry supplies comparative forest context.",
+    "note": "Kirtan’s diamond sits southeast of Ellesméra where the southwest forest edge approaches the open Hadarac. It gives no local footprint or approach route.",
+    "design": "Use small low canopy openings within the forest lip and show the treeless plain outside. Short interior paths and planted structures are illustrative regional choices. Do not align a route across the desert from the symbol alone.",
+    "source": "Eragon, east plate; Inheritance, Map east detail 00009",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-kirtan"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Nädindel · Deep-forest city southwest of Röna",
+    "place": "Nädindel",
+    "region": "Eastern Du Weldenvarden",
+    "realm": "Elven realm",
+    "era": "Brisingr",
+    "kind": "study",
+    "creator": "Christopher Paolini / Paolini International",
+    "url": "https://www.paolini.net/2015/07/30/encyclopedia-alagaesia-ellesmera/",
+    "inspection": "East plate and sword discussion checked. Ellesméra supplies comparative forest context.",
+    "note": "The marker lies in the eastern woodland southwest of Röna and north of Sílthrim. Oromis names it as the city holding Arvindr and rules out a visit on the available schedule.",
+    "design": "Use a restrained patch of subtle forms within a continuous canopy. Perspective from the forest interior is illustrative. Arvindr’s location is given at city scale. Its hall and approach remain unresolved.",
+    "source": "Brisingr, split 053 ¶17; Inheritance, Map east detail 00009",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-niadindel"
+    ],
+    "aliases": [
+      "Nadindel",
+      "Niadindel"
+    ]
+  },
+  {
+    "title": "Sílthrim · Dusk lights on Ardwen’s west bank",
+    "place": "Sílthrim",
+    "region": "Ardwen, Du Weldenvarden",
+    "realm": "Elven realm",
+    "era": "Eldest",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf",
+    "inspection": "East plate and lake approach checked.",
+    "note": "Travelers see pale lights at different canopy heights about a mile ahead on Ardwen’s west shore. They halt outside town, then escorts enter to obtain horses the next morning.",
+    "design": "Preserve the long view from the water and avoid detailing the interior from points of light. The count, heights and trail beyond the landing remain schematic.",
+    "source": "Eragon opening east plate; Eldest, The Dagshelgr Invocation, split 28 ¶104, 168–196, 302–314",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-silthrim"
+    ],
+    "aliases": [
+      "Silthrim"
+    ]
+  },
+  {
+    "title": "Ceris · Three huts and a watching oak",
+    "place": "Ceris",
+    "region": "Edda near Eldor",
+    "realm": "Elven realm",
+    "era": "Eldest",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf",
+    "inspection": "East plate and river-side approach checked.",
+    "note": "Travelers follow the Edda near the forest edge, pause in an intervening meadow and enter trees to find three huts near a large oak. Its roofed platform overlooks river and forest.",
+    "design": "Use meadow and trail as transitions into the compact clearing. Keep the platform visibly attached to the oak. Hut construction and dimensions are illustrative.",
+    "source": "Eragon opening east plate; Eldest, Ceris, split 22 ¶28, 44–52, 72–80",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-ceris"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Ília Fëon · Enclosed by the forest’s southeastern lobe",
+    "place": "Ília Fëon",
+    "region": "Southeastern Du Weldenvarden",
+    "realm": "Elven realm vicinity",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini; MCAlagaesia (fan lead)",
+    "url": "https://www.planetminecraft.com/project/ilia-feon---elven-city/",
+    "inspection": "East plate checked. Fan reconstruction page opened, images and video uninspected.",
+    "note": "The mark is west of Ceris, inside the same southeastern lobe of Du Weldenvarden and away from the mapped river. The plate gives an inland woodland anchor and no local watercourse.",
+    "design": "Keep the dense forest between this marker and the Edda. Use only subtle local canopy openings and understated illustrative dwellings. The connection to Ceris and settlement size are unresolved.",
+    "source": "Eragon, east plate; Inheritance, Map east detail 00009",
+    "rights": "Primary material copyrighted. Fan project supplied as a link for reference only. No reuse license verified.",
+    "links": [
+      "inheritance/places-ilia-feon"
+    ],
+    "aliases": [
+      "Ilia Feon",
+      "Ilia Fëon"
+    ]
+  },
+  {
+    "title": "Hedarth · Raft-to-trail trading outpost",
+    "place": "Hedarth",
+    "region": "Az Ragni–Edda confluence",
+    "realm": "Dwarven trading outpost",
+    "era": "Eldest",
+    "kind": "study",
+    "creator": "Christopher Paolini; MCAlagaesia (fan lead)",
+    "url": "https://www.planetminecraft.com/project/cinematic-hedarth/",
+    "inspection": "East plate and raft-to-donkey transfer checked. Fan project images uninspected.",
+    "note": "The small trading outpost is reached by raft from Tarnag at the meeting of the Az Ragni and Edda. The group trades its rafts for donkeys and continues upstream toward Eldor.",
+    "design": "Show a short illustrative landing leading to compact structures and a trail along the Edda. Keep both rivers in frame. Mooring construction, building materials and survey distances remain unknown.",
+    "source": "Eragon opening east plate; Eldest, split 12 ¶498 and split 21 ¶8–28",
+    "rights": "Primary material copyrighted. Fan project supplied as a link for reference only. No reuse license verified.",
+    "links": [
+      "inheritance/places-hedarth"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Orthíad · Former underground city among western peaks",
+    "place": "Orthíad",
+    "region": "Western Beor Mountains",
+    "realm": "Dwarven realm",
+    "era": "Eragon and Eldest",
+    "kind": "study",
+    "creator": "Christopher Paolini; UNESCO World Heritage Centre (analogue)",
+    "url": "https://whc.unesco.org/en/list/357",
+    "inspection": "East plate, historical report and Eldest tunnel-security account checked. UNESCO’s rock-cut settlements are contextual analogues.",
+    "note": "Orik describes a former major dwarf city abandoned after Tronjheim. Ajihad suspects collapsed tunnels allowed access and reports an Urgal name; a later dispatch reports retaking it and sealing tunnels.",
+    "design": "Use the mountain flank as the visible anchor and a restrained inset for the reported underground scale. The tunnel mouth, surface architecture, and route connecting it to other cities remain unlocated.",
+    "source": "Eragon, split 43 ¶810–812; Eldest, split 12 ¶236; Inheritance, Map east detail 00009",
+    "rights": "Primary material copyrighted. External heritage text is an analogue. No images or source text included.",
+    "links": [
+      "inheritance/places-orthiad"
+    ],
+    "aliases": [
+      "Orthiad",
+      "Ithrö Zhâda"
+    ]
+  },
+  {
+    "title": "Buragh · Northern mountain-rim settlement",
+    "place": "Buragh",
+    "region": "Northern Beor Mountains",
+    "realm": "Dwarven realm",
+    "era": "Eldest",
+    "kind": "study",
+    "creator": "Christopher Paolini; MCAlagaesia (fan lead)",
+    "url": "https://www.planetminecraft.com/project/buragh-dwarven-city-world-of-eragon/",
+    "inspection": "East plate and Orik’s strategic account checked. Fan project page opened, imagery uninspected.",
+    "note": "The mark sits in the northern Beor relief northwest of Tarnag. Orik names Buragh as an obstacle for an attacking army attempting to reach Tarnag. He gives no local street or entrance description.",
+    "design": "Frame a broad mountain approach and set modest illustrative stonework back from the plain. Keep the exact grade and access unknown. An open ravine-town layout is fan interpretation.",
+    "source": "Eldest, split 14 ¶314; Inheritance, Map east detail 00009",
+    "rights": "Primary material copyrighted. Fan project supplied as a link for reference only. No reuse license verified.",
+    "links": [
+      "inheritance/places-buragh"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Tarnag · Terraced stone city with a temple cupola",
+    "place": "Tarnag",
+    "region": "Northern Beor Mountains",
+    "realm": "Dwarven realm",
+    "era": "Eldest",
+    "kind": "study",
+    "creator": "Christopher Paolini (sketches); Mike Macauley (article)",
+    "url": "https://www.paolini.net/2015/05/19/journey-beor-mountains/",
+    "inspection": "Plate, open-air approach and quay checked. The author’s art-desk article identifies an earlier sketch.",
+    "note": "Past the woodland path, farm belts and gates climb in stone terraces toward pale-domed Celbedeil. Carved and colored stone lines the streets. The departure takes the travelers down to a stone quay.",
+    "design": "Use stepped wall bands and a high pale cupola to read the city in relief. Keep the quay below the farm belts and align departure toward the Az Ragni outlet. Water reach geometry and building footprints remain illustrative.",
+    "source": "Eragon opening east plate; Eldest, split 14 ¶298–314, 378–402; Celbedeil, split 15 ¶48–56, 440–460",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-tarnag"
+    ],
+    "aliases": [
+      "Celbedeil"
+    ]
+  },
+  {
+    "title": "Dalgon · Interior Beor anchor south of the Beartooth",
+    "place": "Dalgon",
+    "region": "Western Beor Mountains",
+    "realm": "Dwarven realm",
+    "era": "Brisingr",
+    "kind": "study",
+    "creator": "Christopher Paolini (sketches); Mike Macauley (article)",
+    "url": "https://www.paolini.net/2015/05/19/journey-beor-mountains/",
+    "inspection": "East plate and Orik’s armorer report checked. The author’s sketches give mountain-scale context only.",
+    "note": "Dalgon lies among peaks south of the Beartooth and east of Orthíad. Orik’s account places an armorer and several residents here without describing the route or urban form.",
+    "design": "Keep the local rock relief dominant and suggest occupied scale with a compact illustrative cluster. The armorer indicates activity. Any workshop, road layout or entrance is conjectural.",
+    "source": "Brisingr, split 039 ¶13–17, 85; Inheritance, Map east detail 00009",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-dalgon"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Galfni · Southeastern Beor anchor deep among peaks",
+    "place": "Galfni",
+    "region": "Southeastern Beor Mountains",
+    "realm": "Dwarven realm vicinity",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini (sketches); Mike Macauley (article)",
+    "url": "https://www.paolini.net/2015/05/19/journey-beor-mountains/",
+    "inspection": "East plate checked. Author’s mountain studies give regional context only.",
+    "note": "Galfni is marked southeast of Farthen Dûr between clustered high ridges, away from the labeled through-rivers. A local route, building material and settlement size remain undocumented.",
+    "design": "Use a wide high-relief inset with a small, clearly illustrative occupied pocket where the terrain allows. Leave riverfront, gate and tunnel entry absent until separately supported.",
+    "source": "Eragon, east plate; Inheritance, Map east detail 00009",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-galfni"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Tronjheim · City-mountain within Farthen Dûr",
+    "place": "Tronjheim",
+    "region": "Farthen Dûr, Beor Mountains",
+    "realm": "Dwarven realm and Varden refuge",
+    "era": "Eragon and Eldest",
+    "kind": "study",
+    "creator": "Christopher Paolini / Paolini International",
+    "url": "https://www.paolini.net/2017/03/15/encyclopedia-alagaesia-tronjheim/",
+    "inspection": "Narrated approach and author’s encyclopedia checked. Local anchor is the host mountain.",
+    "note": "A cone of white marble rises inside the hollow mountain. A recessed gate opens at its base. Four halls meet at a circular central chamber that rises through the interior.",
+    "design": "Hold the mountain rim and city cone apart in a cutaway. Tie the first interior view to Eragon’s arrival and the western gate identification to Eldest. The exterior tunnel network remains schematic.",
+    "source": "Eragon, split 41 ¶336, 364–380; Eldest, A Twin Disaster, split 4 ¶12–24, 40–52; Paolini’s Tronjheim encyclopedia",
+    "rights": "Copyrighted reference. No image or source text included.",
+    "links": [
+      "inheritance/places-farthen-dur"
+    ],
+    "aliases": [
+      "City of Eternal Twilight",
+      "Farthen Dûr"
+    ]
+  }
+]

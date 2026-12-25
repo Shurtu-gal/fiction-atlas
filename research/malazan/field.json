@@ -1,0 +1,232 @@
+[
+  {
+    "kind": "context",
+    "title": "Moon’s Spawn · supplied golden city",
+    "place": "Moon’s Spawn",
+    "region": "Mobile landmark",
+    "realm": "Malazan world",
+    "era": "Interpretation · date unresolved",
+    "creator": "Original artist unverified",
+    "image": "malazan/field/moon.png",
+    "dimensions": "736 × 1074",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected the supplied image and local comparison.",
+    "note": "A wide tiered silhouette, central slit of light, shadowed underside and band of sky separate the airborne site from the towers below. A matching Pinterest posting is the same composition.",
+    "design": "Keep the broad shoulder and open air below. Use dark broken basalt as the main body. Recess the lit openings and architecture into it. The regular terraces, axial light and gold palette are artistic choices.",
+    "links": [
+      "malazan/gallery-1",
+      "malazan/guild-4",
+      "malazan/gallery-6",
+      "malazan/studies-20",
+      "malazan/studies-24",
+      "malazan/field-5",
+      "malazan/field-6"
+    ],
+    "category": "Mobile landmark",
+    "tags": [
+      "Goal 1B",
+      "Mobile landmark"
+    ],
+    "further": [
+      [
+        "Matching Pinterest post",
+        "https://www.pinterest.com/pin/41236152813364572/"
+      ]
+    ],
+    "locator": "Gardens of the Moon · Chapter 2, Pale, 020.html ¶89, 209, 236. Chapter 6 opening, 025_chapter03.html ¶3.",
+    "source": "User-supplied reference · December 2026",
+    "pair": [
+      "malazan/field-0",
+      "malazan/gallery-1"
+    ],
+    "designOrder": -2
+  },
+  {
+    "kind": "art",
+    "title": "Moon’s Spawn · dark vertical face",
+    "place": "Moon’s Spawn",
+    "region": "Mobile landmark",
+    "realm": "Malazan world",
+    "era": "Interpretation · date unresolved",
+    "creator": "Jeff Brown",
+    "url": "https://www.jeffbrowngraphics.com/prints",
+    "download": "https://images.squarespace-cdn.com/content/v1/64b0cf5d09a7db5a37783cf5/43acb536-1c76-4ffa-aa74-e33b0a3992f5/moonspawn_final_web.jpg",
+    "image": "malazan/field/mref1.webp",
+    "dimensions": "2500 × 1566",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "A nearly vertical skirt turns the upper skyline into a thick curtain of shadow. Ground architecture throws the airborne mass into relief.",
+    "design": "Test the dark underside against the supplied warm image. Keep an unbroken strip of sky at map scale. The luminous downward streaks have no assigned physical meaning.",
+    "links": [
+      "malazan/field-0",
+      "malazan/gallery-1",
+      "malazan/studies-20"
+    ],
+    "category": "Mobile landmark",
+    "tags": [
+      "Goal 1B",
+      "Mobile landmark",
+      "External artwork"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Moon’s Spawn · study against open sky",
+    "place": "Moon’s Spawn",
+    "region": "Mobile landmark",
+    "realm": "Malazan world",
+    "era": "Interpretation · date unresolved",
+    "creator": "Fiction Visionary",
+    "url": "https://fictionvisionary.artstation.com/projects/28AeXB",
+    "download": "https://i.ytimg.com/vi/6HcD1MBo8yw/hqdefault.jpg",
+    "image": "malazan/field/mvid.jpg",
+    "dimensions": "480 × 360",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "The creator’s public video cover includes a low pointed underside with an open strip over a dark ridge. Only the thumbnail was inspected.",
+    "design": "Compare readability at small scale. Do not infer 3D topology, motion or a specific heading from a thumbnail.",
+    "links": [
+      "malazan/field-0",
+      "malazan/studies-23",
+      "malazan/studies-24"
+    ],
+    "category": "Artist preview",
+    "tags": [
+      "Goal 1B",
+      "Artist preview"
+    ],
+    "further": [
+      [
+        "Creator video",
+        "https://www.youtube.com/watch?v=6HcD1MBo8yw"
+      ]
+    ]
+  },
+  {
+    "kind": "model",
+    "title": "Floating city · silhouette test",
+    "place": "Moon’s Spawn",
+    "region": "Unrelated geometry comparison",
+    "realm": "Malazan world",
+    "era": "Interpretation · date unresolved",
+    "creator": "vanredravend",
+    "url": "https://sketchfab.com/3d-models/floating-city-concept-813880f988c54b13a64a432b82af15e4",
+    "download": "https://media.sketchfab.com/models/813880f988c54b13a64a432b82af15e4/thumbnails/67c8b930991f49068524f9147c28a314/blob.jpeg",
+    "image": "malazan/field/sf0.jpg",
+    "dimensions": "1920 × 1080",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "A low circular rim, upward accents and several bright suspended pieces demonstrate how a simple model separates its upper and lower silhouettes. This is an unrelated floating city model.",
+    "design": "Test readability when the rim is nearly edge-on. Discard the luminous coloured elements and circular symmetry. No evidence for the location or architecture of Moon’s Spawn.",
+    "links": [
+      "malazan/field-0",
+      "malazan/studies-24"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ],
+    "precision": "Unrelated design analogue only"
+  },
+  {
+    "kind": "model",
+    "title": "Floating settlement · mass distribution",
+    "place": "Moon’s Spawn",
+    "region": "Unrelated geometry comparison",
+    "realm": "Malazan world",
+    "era": "Interpretation · date unresolved",
+    "creator": "m3org",
+    "url": "https://sketchfab.com/3d-models/nexus-city-7-12-5bb21808d1824db4b3dbc32f03b2691b",
+    "download": "https://media.sketchfab.com/models/5bb21808d1824db4b3dbc32f03b2691b/thumbnails/a6d38c78be0e4e119549a571e748f2ac/blob.jpeg",
+    "image": "malazan/field/ns0.jpg",
+    "dimensions": "1920 × 1080",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "Nexus City 7-12 uses separate projections around a central body. The broad top has multiple competing peaks. This is an independent, unrelated model.",
+    "design": "Compare density against an almost solid basalt silhouette. Avoid spreading small towers evenly around a disk. No implied fit to Malazan.",
+    "links": [
+      "malazan/field-1",
+      "malazan/field-0"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ],
+    "precision": "Unrelated design analogue only"
+  },
+  {
+    "kind": "study",
+    "place": "Moon’s Spawn",
+    "title": "Moon’s Spawn · location, motion and certainty",
+    "region": "Genabackis",
+    "realm": "Malazan world",
+    "era": "Gardens of the Moon · observations in reading order",
+    "source": "Local standalone Gardens of the Moon EPUB · OEBPS/Text/Gardens_of_the_Moon_",
+    "locator": "Chapter 2 · 020.html ¶89, 209 and 236. Chapter 6 · 025_chapter03.html ¶3. Chapter 23 · 047_chapter20.html ¶133. Epilogue · 049_Epilogue.html ¶9. Paragraphs count p elements from one in each file.",
+    "inspection": "Checked the headings and paragraphs in the local edition. These are selected observations, not the first appearance of every fact.",
+    "note": "At Pale the witness gives an approximate clearance and observes rotation, a stop, and a subsequent departure with a list. The later close view supports cavities and ledges. Kalam sees an overhead presence in Darujhistan. At the epilogue a lake observer sees a distant silhouette and a direction. These are different observations, with different precision.",
+    "design": "Use one mobile entity. Keep observation time, story time, first safe chapter, bearing, anchor area, altitude range, damage and rotation state separate. A heading supports a cue, not an invented flight track. At chapter end retain the latest supported observation. For a departure show a last-known area or bearing instead of a stationary current pin. Avoid a permanent shadow on the map. Cast a soft local shadow only for a placed overhead view. On rewind clear the entity and rebuild from the selected evidence. Reduced motion shows a static pose. No route or reader animation was built here.",
+    "links": [
+      "malazan/field-0",
+      "malazan/field-1",
+      "malazan/field-6",
+      "malazan/gallery-1",
+      "malazan/studies-20",
+      "malazan/studies-24",
+      "malazan/guild-3",
+      "malazan/gazetteer-pale",
+      "malazan/gazetteer-darujhistan"
+    ],
+    "tags": [
+      "Goal 1B",
+      "Mobile landmark"
+    ],
+    "pair": [
+      "malazan/field-0",
+      "malazan/field-1"
+    ]
+  },
+  {
+    "kind": "model",
+    "place": "Moon’s Spawn",
+    "title": "Moon’s Spawn · v1.0 model render",
+    "region": "Mobile landmark",
+    "realm": "Malazan world",
+    "era": "Fan interpretation",
+    "creator": "Artist unconfirmed · deleted account",
+    "url": "https://www.reddit.com/r/Malazan/comments/h7l8vn/",
+    "download": "https://cf.preview.redd.it/animating-malazan-part-2-moons-spawn-v1-0-v0-71v1cqo8kh451.png?auto=webp&s=39180f64e7c59aab83c218092f8b2f2378c1c8f0",
+    "image": "malazan/field/spawn-v1.png",
+    "dimensions": "994 × 1417",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed. Public render only. No model file or licence obtained.",
+    "inspection": "Inspected the original Reddit post in Chrome and its saved still. The post identifies Moon’s Spawn and the version. The author field now reads [deleted].",
+    "note": "A single very tall off-centre structure interrupts the outline. A dark band separates stacked pale facets from a broken point beneath. Against black the rim is easier to distinguish than the lower edge.",
+    "design": "Test this near-vertical silhouette against the supplied painting’s wide shoulder. Keep one or two unequal upper accents and let the lower rock dominate. At distance check the negative space between the underside and the skyline over both water and land. The colour, taper and spire are hypotheses.",
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction",
+      "Mobile landmark"
+    ],
+    "links": [
+      "malazan/studies-24",
+      "malazan/field-0",
+      "malazan/field-5",
+      "malazan/gallery-1"
+    ],
+    "pair": [
+      "malazan/field-6",
+      "malazan/field-0"
+    ],
+    "designOrder": -1,
+    "precision": "Single render. No canonical dimensions, position or heading."
+  }
+]

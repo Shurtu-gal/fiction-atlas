@@ -1,0 +1,88 @@
+[
+  {
+    "title": "Darujhistan · city and approaches",
+    "place": "Darujhistan",
+    "region": "Darujhistan",
+    "kind": "map",
+    "note": "Daru Bay indents the waterfront between two arms. The mole and lighthouse project into the bay. The Maiten approaches the western wall. The road along the southern side changes its name at junctions.",
+    "design": "Trace Foss, Ridge and Hinter roads as connected pieces. Compare the island lettering and Foss course with the printed edition before extending a river beyond the frame.",
+    "image": "malazan/references/darujhistan.png",
+    "inspection": "Supplied image inspected",
+    "source": "Reader collection · darujhistan",
+    "creator": "Attribution unconfirmed",
+    "rights": "Private study only. Image supplied by reader.",
+    "aliases": [
+      "Tendyr Island",
+      "Tener Island",
+      "Foss River",
+      "River Foss",
+      "Maiten River",
+      "Two Ox Gate",
+      "Ridge Road",
+      "Daru Bay"
+    ]
+  },
+  {
+    "title": "Genabackis · campaign geography",
+    "place": "Genabackis",
+    "region": "Genabackis",
+    "kind": "map",
+    "note": "The north has an intricate pattern of inland seas and rivers. Lake Azur and the Gadrobi Hills are legible south of the Tahl­yn range. The coastal campaign symbols overlay the underlying geography.",
+    "design": "Check lake outlets, the short coastal catchments and the Blackdog corridor. Separate battle marks from relief.",
+    "image": "malazan/references/genabackis.png",
+    "inspection": "Supplied image inspected",
+    "source": "Reader collection · genabackis",
+    "creator": "Attribution unconfirmed",
+    "rights": "Private study only. Image supplied by reader.",
+    "aliases": [
+      "Lead Sea",
+      "Maiten",
+      "River Catlin",
+      "Lake Azur",
+      "Darujhistan",
+      "Blackdog Forest",
+      "Genabaris"
+    ]
+  },
+  {
+    "title": "Seven Cities · dry country and narrow seas",
+    "place": "Seven Cities",
+    "region": "Seven Cities",
+    "kind": "map",
+    "note": "A broken coast curls around Kokakal and Maadil. Numerous small islands crowd the northern seaways. The Clatar basin is enclosed inland.",
+    "design": "Compare every channel, coastal town and scale break with the two later detail sheets. Keep the edges of the Jhag Odhan open to the wider mainland.",
+    "image": "malazan/references/seven-cities.png",
+    "inspection": "Supplied image inspected",
+    "source": "Reader collection · seven-cities",
+    "creator": "Attribution unconfirmed",
+    "rights": "Private study only. Image supplied by reader.",
+    "aliases": [
+      "Sepik",
+      "Maadil Sea",
+      "Kokakal Sea",
+      "Clatar Sea",
+      "Aren",
+      "Raraku",
+      "Otataral Island"
+    ]
+  },
+  {
+    "title": "Darujhistan · three art directions",
+    "place": "Darujhistan",
+    "region": "Darujhistan",
+    "kind": "context",
+    "note": "The three panels share the same composition. The first uses strong graphic massing. The second emphasises ink. The third shows richer contact shadows and vegetation.",
+    "design": "Use the first as the regional style, the second for distant linework, and the third for selected material detail. The layout does not establish geography.",
+    "image": "malazan/references/darujhistan-directions.png",
+    "inspection": "Supplied image inspected",
+    "source": "Reader collection · darujhistan-directions",
+    "creator": "Attribution unconfirmed",
+    "rights": "Private study only. Image supplied by reader.",
+    "aliases": [
+      "Architecture",
+      "Foliage",
+      "Shadows",
+      "Illustrative"
+    ]
+  }
+]

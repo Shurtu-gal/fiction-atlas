@@ -1,0 +1,620 @@
+[
+  {
+    "kind": "context",
+    "title": "Urû’baen · under the stone shelf",
+    "place": "Urû’baen",
+    "region": "Broddring Empire",
+    "realm": "Elëa",
+    "era": "Inheritance · before the assault",
+    "creator": "Artist unconfirmed · supplied reference",
+    "image": "inheritance/field/uru.png",
+    "dimensions": "1000 × 1314",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Inspected the supplied image and local comparison.",
+    "note": "This approach shows a lower curtain wall and deep gate, a separate defence on the projecting lip, and towers filling only part of the recess. The local novel connects that lip to a long hill extending northeast.",
+    "design": "Build a continuous mass with a real underside and open air above the roofs. Preserve the shadow on the older quarter and let the high citadel nearly reach the rock at the rear. The narrator estimates thickness separately from clearance. Do not infer headroom by scaling the gate in the sketch.",
+    "links": [
+      "inheritance/companion-4",
+      "inheritance/places-uru-baen",
+      "inheritance/settlements-13",
+      "inheritance/plate-west"
+    ],
+    "category": "Art study",
+    "tags": [
+      "Goal 1B",
+      "Art study"
+    ],
+    "aliases": [
+      "Ilirea",
+      "Urubaen"
+    ],
+    "locator": "Inheritance · approach over the ridge · split_065.html ¶2–8. Compare the opening in the shelf in split_069.html ¶50 with the later surface view in Murtagh.",
+    "source": "User-supplied reference · December 2026",
+    "pair": [
+      "inheritance/field-0",
+      "inheritance/companion-4"
+    ],
+    "precision": "Illustrative approach and independently supported relief. Individual gate ornament, tower spacing and angle of the road are provisional."
+  },
+  {
+    "kind": "context",
+    "title": "Urû’baen · reverse approach study",
+    "place": "Urû’baen",
+    "region": "Broddring Empire",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Original artist unverified",
+    "url": "https://tr.pinterest.com/pin/445012006903881130/",
+    "download": "https://i.pinimg.com/736x/0a/60/c6/0a60c654525f5ef9c5ff719e853a5830.jpg",
+    "image": "inheritance/field/up0.jpg",
+    "dimensions": "576 × 416",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "The high view brings the wall base, projecting towers and narrow approach into one frame. A dragon crossing the wall helps convey depth. Two pins circulate this same composition.",
+    "design": "Use as a second viewing angle only. The pin caption supplies the association. Keep it separate from the book illustration.",
+    "links": [
+      "inheritance/field-0",
+      "inheritance/companion-4",
+      "inheritance/settlements-13"
+    ],
+    "category": "Pin study",
+    "tags": [
+      "Goal 1B",
+      "Pin study"
+    ],
+    "further": [
+      [
+        "Alternate posting",
+        "https://www.pinterest.com/pin/jimmie-kim-jimmiekim3ar--181058847507204260/"
+      ]
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Urû’baen · two readings of a profile",
+    "place": "Urû’baen",
+    "region": "Broddring Empire",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Science Fiction & Fantasy Stack Exchange · diagram contributor unverified",
+    "url": "https://scifi.stackexchange.com/questions/263692/in-the-books-it-is-said-that-ur%C3%BBbaen-ilirea-is-placed-under-a-slab-of-rock-how",
+    "download": "https://i.sstatic.net/8DmKI.png",
+    "image": "inheritance/field/usci.png",
+    "dimensions": "540 × 402",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "A reader tests two very different vertical sections for the same passage. The sketches expose how a projecting shelf can be misread as a succession of platforms.",
+    "design": "Reject a simple stepped cone. Compare with the hill and continuous lip behind the wall in the supplied drawing. Use the plate only for regional location.",
+    "links": [
+      "inheritance/field-0",
+      "inheritance/settlements-13"
+    ],
+    "category": "Section comparison",
+    "tags": [
+      "Goal 1B",
+      "Section comparison"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Garrow’s farmhouse · rooms and hearth",
+    "place": "Garrow’s farm",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Leah Stansbury",
+    "url": "https://leahstansbury.myportfolio.com/",
+    "download": "https://cdn.myportfolio.com/593af675-ee8c-4743-8a33-270bc68b89cc/86d3270a-1100-41ab-801b-f4d56d4b17b0_rw_3840.jpg?h=37fd930beec6710342edcbee27e0ccb8",
+    "image": "inheritance/field/ls1.jpg",
+    "dimensions": "3840 × 2160",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "Cutaway of a log structure. The tall cooking volume, a partition and a large chimney divide a single footprint.",
+    "design": "Check the high roof line from outside. Keep the room divisions illustrative.",
+    "links": [
+      "inheritance/field-4",
+      "inheritance/places-garrows-farm",
+      "inheritance/gallery-8"
+    ],
+    "category": "Design sheet",
+    "tags": [
+      "Goal 1B",
+      "Design sheet"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Garrow’s farmhouse · alternate cutaway",
+    "place": "Garrow’s farm",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Leah Stansbury",
+    "url": "https://leahstansbury.myportfolio.com/",
+    "download": "https://cdn.myportfolio.com/593af675-ee8c-4743-8a33-270bc68b89cc/ba0a737a-4589-4c62-a049-a7ca841be20f_rw_3840.jpg?h=4d8b7953ce9a1f457c543676bca67f2d",
+    "image": "inheritance/field/ls2.jpg",
+    "dimensions": "3840 × 2160",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "This angle exposes the rear spaces and parts of the roof frame unseen in the companion drawing.",
+    "design": "Use this to check the same building from the back. Two drawings by one designer give one interpretation.",
+    "links": [
+      "inheritance/field-3",
+      "inheritance/places-garrows-farm"
+    ],
+    "category": "Design sheet",
+    "tags": [
+      "Goal 1B",
+      "Design sheet"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Teirm · street fronts and trade",
+    "place": "Teirm",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Leah Stansbury",
+    "url": "https://leahstansbury.myportfolio.com/",
+    "download": "https://cdn.myportfolio.com/593af675-ee8c-4743-8a33-270bc68b89cc/4aefe2b0-5d6c-46c4-8b05-4014abfc2580_rw_3840.jpg?h=b634f4cd578689ee2e5b696cd5c2f97c",
+    "image": "inheritance/field/ls3.jpg",
+    "dimensions": "3840 × 2160",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "An irregular multistorey timber frontage contrasts with a low counter. Projecting upper floors and the hanging sign work at street scale.",
+    "design": "Fit these into narrow plots. The book’s climbing roof line toward the citadel should still dominate from the water. Storefront colours are optional.",
+    "links": [
+      "inheritance/recon-2",
+      "inheritance/places-teirm",
+      "inheritance/settlements-7",
+      "inheritance/gallery-10"
+    ],
+    "category": "Design sheet",
+    "tags": [
+      "Goal 1B",
+      "Design sheet"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Tronjheim · arch bay variations",
+    "place": "Tronjheim",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Leah Stansbury",
+    "url": "https://leahstansbury.myportfolio.com/",
+    "download": "https://cdn.myportfolio.com/593af675-ee8c-4743-8a33-270bc68b89cc/64ed2400-3350-4544-bbf4-3b9fed4378a1_rw_3840.jpg?h=f87de5eac785f88b6291d77148a24d14",
+    "image": "inheritance/field/ls4.jpg",
+    "dimensions": "3840 × 2160",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "The studies vary columns, cap profiles, voussoirs and spandrels within a common arch span.",
+    "design": "Keep one repeatable bay to convey scale inside the cone. Vary details by building function.",
+    "links": [
+      "inheritance/designs-14",
+      "inheritance/designs-16",
+      "inheritance/recon-23"
+    ],
+    "category": "Design sheet",
+    "tags": [
+      "Goal 1B",
+      "Design sheet"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Menoa Tree · silhouette at ground level",
+    "place": "Menoa Tree",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Leah Stansbury",
+    "url": "https://leahstansbury.myportfolio.com/",
+    "download": "https://cdn.myportfolio.com/593af675-ee8c-4743-8a33-270bc68b89cc/3252d455-8ff3-430d-833b-bda6be8393a4_rw_3840.jpg?h=d055de79d827ac74e52c56b69482115c",
+    "image": "inheritance/field/ls5.jpg",
+    "dimensions": "3840 × 2160",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "Wide low-reaching branches and buttressed roots carry most of the silhouette. The trunks behind are unusually thin by comparison.",
+    "design": "Use this for the clearing at ground level. Keep the town and this particular tree distinct.",
+    "links": [
+      "inheritance/designs-10",
+      "inheritance/field-8",
+      "inheritance/designs-0"
+    ],
+    "category": "Design sheet",
+    "tags": [
+      "Goal 1B",
+      "Design sheet"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Menoa Tree · physical maquette",
+    "place": "Menoa Tree",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Leah Stansbury",
+    "url": "https://leahstansbury.myportfolio.com/",
+    "download": "https://cdn.myportfolio.com/593af675-ee8c-4743-8a33-270bc68b89cc/8f51a91f-cb40-46a2-8697-fc23e1f19633_rw_3840.jpg?h=fcc896e6d1ab0df94003e0e5b3d985c9",
+    "image": "inheritance/field/ls6.jpg",
+    "dimensions": "3840 × 2160",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "The miniature shows canopy, roots and perimeter planting from multiple sides. Fine foliage is concentrated at the outer edge.",
+    "design": "Use the physical study to test the footprint against the drawn view. Treat branch counts and exact spread as design choices.",
+    "links": [
+      "inheritance/field-7",
+      "inheritance/designs-10"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Oromis’s hut · entrances and plan",
+    "place": "Oromis’s hut",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Leah Stansbury",
+    "url": "https://leahstansbury.myportfolio.com/",
+    "download": "https://cdn.myportfolio.com/593af675-ee8c-4743-8a33-270bc68b89cc/827f16f9-e180-46e0-8e58-e6519802ce9b_rw_3840.jpg?h=e9374b6656463c64ce0b872cff7b72e3",
+    "image": "inheritance/field/ls7.jpg",
+    "dimensions": "3840 × 2160",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "Round rooms and openings, a structural tree and several doorway options show how the enclosure can grow around the trunk.",
+    "design": "Verify the separate dwelling on the author sketch before choosing its orientation. Keep the opening large enough to read beneath the canopy.",
+    "links": [
+      "inheritance/designs-0",
+      "inheritance/field-10",
+      "inheritance/studies-9"
+    ],
+    "category": "Design sheet",
+    "tags": [
+      "Goal 1B",
+      "Design sheet"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Oromis’s hut · physical maquette",
+    "place": "Oromis’s hut",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Leah Stansbury",
+    "url": "https://leahstansbury.myportfolio.com/",
+    "download": "https://cdn.myportfolio.com/593af675-ee8c-4743-8a33-270bc68b89cc/3e578520-8250-4d28-b078-0f7d45ca1368_rw_3840.jpg?h=aee28707bf1e9fc3e87b0a5947682a13",
+    "image": "inheritance/field/ls8.jpg",
+    "dimensions": "3840 × 2160",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "The model shows interior platforms, curved walls, openings and the connection of a trunk to the roof.",
+    "design": "Compare the floor and roof with the earlier plans before designing the exterior. Treat all furniture and layout as interpretive.",
+    "links": [
+      "inheritance/field-9",
+      "inheritance/designs-0"
+    ],
+    "category": "Reconstruction",
+    "tags": [
+      "Goal 1B",
+      "Reconstruction"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Dras-Leona · cathedral profile",
+    "place": "Dras-Leona",
+    "region": "Leona Lake",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "The Inheritance Project · artist to confirm",
+    "url": "https://www.malte-wegmann.com/the-art",
+    "download": "https://static.wixstatic.com/media/d51677_cb4af150c5924d1c9bc2ffd56ffd1534~mv2.png/v1/fit/w_480,h_1371,q_90,enc_avif,quality_auto/d51677_cb4af150c5924d1c9bc2ffd56ffd1534~mv2.png",
+    "image": "inheritance/field/w109.png",
+    "dimensions": "480 × 752",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "Steep spires cluster on one side of a dark mass with low adjoining roofs. The digital drawing is titled Cathedral.",
+    "design": "Keep the skyline distinct from the paired interior. Use the novel for material and relative city height. Avoid inferring the precise footprint from the perspective.",
+    "links": [
+      "inheritance/gallery-5",
+      "inheritance/recon-7",
+      "inheritance/settlements-14"
+    ],
+    "category": "Art study",
+    "tags": [
+      "Goal 1B",
+      "Art study"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Distant city under a high ridge",
+    "place": "Alagaësia",
+    "region": "Setting unresolved",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "The Inheritance Project · collective artwork",
+    "url": "https://www.paolini.net/2021/03/08/wegmanns-inheritance-project/",
+    "download": "https://www.paolini.net/wp-content/uploads/2021/03/Wallpaper-1_wide.jpg",
+    "image": "inheritance/field/w1.jpg",
+    "dimensions": "1920 × 1080",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "A luminous group of buildings sits in a much darker basin among slab-like heights. Distant airborne silhouettes help suggest the scale.",
+    "design": "Use the height and value contrast as a lighting reference only. The wallpaper does not establish a site.",
+    "links": [
+      "inheritance/surveys-2"
+    ],
+    "category": "Landscape comparison",
+    "tags": [
+      "Goal 1B",
+      "Landscape comparison"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Valley houses · uneven roofs",
+    "place": "Alagaësia",
+    "region": "Setting unresolved",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "The Inheritance Project · collective artwork",
+    "url": "https://www.paolini.net/2021/03/08/wegmanns-inheritance-project/",
+    "download": "https://www.paolini.net/wp-content/uploads/2021/03/Wallpaper-3_wide.jpg",
+    "image": "inheritance/field/w3.jpg",
+    "dimensions": "1920 × 1080",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "A loose lane runs between different roof heights. A receding hillside remains visible above the buildings.",
+    "design": "Compare with Carvahall as an analogue for village scale. Identification of this wallpaper as that settlement is unverified.",
+    "links": [
+      "inheritance/gallery-6",
+      "inheritance/gallery-0"
+    ],
+    "category": "Landscape comparison",
+    "tags": [
+      "Goal 1B",
+      "Landscape comparison"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Palancar Valley · early valley plan",
+    "place": "Palancar Valley",
+    "region": "The Spine",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/scan-130701-0011_eldestdrawingpalancarvalleysideone-pnet/",
+    "download": "https://www.paolini.net/wp-content/uploads/2014/12/Scan-130701-0011_EldestDrawingPalancarValleySideOne-pnet-232x300.jpg",
+    "image": "inheritance/field/pal.jpg",
+    "dimensions": "232 × 300",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "A line of steep enclosed ground separates a narrow upstream pocket from a wider valley with a marked settlement.",
+    "design": "Compare the widening floor and river winding through the open land. The small hosted image cannot supply a surveyed road alignment.",
+    "links": [
+      "inheritance/gallery-8",
+      "inheritance/plate-west",
+      "inheritance/places-palancar-valley"
+    ],
+    "category": "Author sketch",
+    "tags": [
+      "Goal 1B",
+      "Author sketch"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Alagaësia · early pencil outline",
+    "place": "Alagaësia",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/2015/01/19/map-of-alagaesia/",
+    "download": "https://www.paolini.net/wp-content/uploads/2015/01/Colored-Pencil-Map-1-pnet.jpg",
+    "image": "inheritance/field/pp1.jpg",
+    "dimensions": "698 × 900",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "The early pencil study shows successive coastline decisions and broad coloured drainage lines.",
+    "design": "Record the sequence of design changes. Defer to the final print when it conflicts.",
+    "links": [
+      "inheritance/surveys-1",
+      "inheritance/surveys-0"
+    ],
+    "category": "Draft study",
+    "tags": [
+      "Goal 1B",
+      "Draft study"
+    ]
+  },
+  {
+    "kind": "map",
+    "title": "Alagaësia · landform study",
+    "place": "Alagaësia",
+    "region": "Alagaësia",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Christopher Paolini",
+    "url": "https://www.paolini.net/2015/01/19/map-of-alagaesia/",
+    "download": "https://www.paolini.net/wp-content/uploads/2015/01/Colored-Pencil-Map-2-pic-2-pnet.jpg",
+    "image": "inheritance/field/pp2.jpg",
+    "dimensions": "1200 × 866",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "The western mountains form a narrow but long barrier. A broad open interior separates the chains.",
+    "design": "Use for mountain rhythm only. Confirm shoreline and names against the published sheet.",
+    "links": [
+      "inheritance/surveys-2",
+      "inheritance/field-15"
+    ],
+    "category": "Draft study",
+    "tags": [
+      "Goal 1B",
+      "Draft study"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Forest scale · an approach between trunks",
+    "place": "Du Weldenvarden",
+    "region": "Woodland context",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "BrandonHarrisArt · hosted by Paolini.net",
+    "url": "https://www.paolini.net/art/wyrda/",
+    "download": "https://www.paolini.net/wp-content/uploads/2021/04/harrisL_Eragon-and-Saphira.jpg",
+    "image": "inheritance/field/pa45.jpg",
+    "dimensions": "1280 × 772",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "A very small human figure and low undergrowth leave a long clear band before the canopy.",
+    "design": "Compare the trunk spacing with the dense residential study. The source picture supplies atmosphere only and establishes no settlement.",
+    "links": [
+      "inheritance/designs-7",
+      "inheritance/plate-east"
+    ],
+    "category": "Landscape comparison",
+    "tags": [
+      "Goal 1B",
+      "Landscape comparison"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Spired skyline · flight silhouette",
+    "place": "Alagaësia",
+    "region": "Setting to verify",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Ticcy · hosted by Paolini.net",
+    "url": "https://www.paolini.net/art/wyrda/",
+    "download": "https://www.paolini.net/wp-content/uploads/2021/03/comm-4-WEBREDUCED.jpg",
+    "image": "inheritance/field/pa5.jpg",
+    "dimensions": "1500 × 2121",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "The lower band of small repeated spires permits large flying forms to remain separate from the roof line.",
+    "design": "Compare the rhythm with the cathedral exterior. The exact city is unverified.",
+    "links": [
+      "inheritance/field-11"
+    ],
+    "category": "Landscape comparison",
+    "tags": [
+      "Goal 1B",
+      "Landscape comparison"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Coronation court · ring and stair",
+    "place": "Dwarven ceremonial court",
+    "region": "Beor Mountains",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Ciruelo Cabral",
+    "url": "https://www.paolini.net/art/illustrations-by-ciruelo-cabral/",
+    "download": "https://www.paolini.net/wp-content/uploads/2017/11/CoronationOfKingOrik.jpg",
+    "image": "inheritance/field/cir9.jpg",
+    "dimensions": "1700 × 2179",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "A round focal space is incised into a squared floor with the edge of a stair dropping away from it.",
+    "design": "Test axis and scale inside a dwarf hall. Do not locate this floor within a particular tower from this crop.",
+    "links": [
+      "inheritance/field-6",
+      "inheritance/designs-16"
+    ],
+    "category": "Architectural detail",
+    "tags": [
+      "Goal 1B",
+      "Architectural detail"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Star sapphire · space above the gallery",
+    "place": "Tronjheim",
+    "region": "Beor Mountains",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Ticcy · hosted by Paolini.net",
+    "url": "https://www.paolini.net/art/wyrda/",
+    "download": "https://www.paolini.net/wp-content/uploads/2021/03/eragoin-durza-comm-WEBREDUCED.jpg",
+    "image": "inheritance/field/pa7.jpg",
+    "dimensions": "1200 × 1697",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "A ring of small arches below the vault scales the open air over the interior.",
+    "design": "Compare the chamber with the dimensioned section. The event belongs in a separate, time-dependent state.",
+    "links": [
+      "inheritance/designs-14",
+      "inheritance/gallery-1"
+    ],
+    "category": "Architectural detail",
+    "tags": [
+      "Goal 1B",
+      "Architectural detail"
+    ]
+  },
+  {
+    "kind": "context",
+    "title": "Elven hall · shaped openings",
+    "place": "Elven dwelling",
+    "region": "Woodland context",
+    "realm": "Elëa",
+    "era": "Interpretation · date unresolved",
+    "creator": "Ticcy · hosted by Paolini.net",
+    "url": "https://www.paolini.net/art/wyrda/",
+    "download": "https://www.paolini.net/wp-content/uploads/2021/03/arya-contest-2-WEBREDUCED.jpg",
+    "image": "inheritance/field/pa15.jpg",
+    "dimensions": "1413 × 1200",
+    "accessed": "2026-12-25",
+    "rights": "Copyright retained by original rights holders. Unchanged private study copy. Reuse and distribution rights unconfirmed.",
+    "inspection": "Public reference image inspected locally. Private study only.",
+    "note": "Window divisions fork toward the ceiling and frame views out through green light.",
+    "design": "Use branch-to-opening transitions sparingly. This image provides no address or city plan.",
+    "links": [
+      "inheritance/field-9",
+      "inheritance/designs-7"
+    ],
+    "category": "Architectural detail",
+    "tags": [
+      "Goal 1B",
+      "Architectural detail"
+    ]
+  }
+]

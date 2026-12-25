@@ -1,0 +1,508 @@
+[
+  {
+    "title": "Western coast · Bays and northern skerries",
+    "place": "Western coast",
+    "region": "Western Alagaësia",
+    "realm": "Alagaësia",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "The Spine backs a narrow, irregular shore. The Bay of Fundor indents the northeast side of its headland near Ceunon, Narda fronts the ocean, and Teirm faces a small indentation above the Toark mouth. Three small skerries run northeast off the northern headland.",
+    "design": "Keep distinct channels between the three skerries and preserve open water to Teirm’s quay. Carry the coast around the Kuasta inlet, the long south-pointing headland and the Aroughs–Reavstone shore. Mask the fill ring’s frame edges. More crowded north-headland fragments and the shore past the frame need independent registration.",
+    "source": "Eragon west, Brisingr west, Inheritance west, Inheritance overview · NETWORK-CHECK.md · supplied alagesia-illustrated.png and alagesia-relief.png",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/water-western-coast",
+      "inheritance/water-northern-skerry-west",
+      "inheritance/water-northern-skerry-middle",
+      "inheritance/water-northern-skerry-east",
+      "inheritance/plate-west",
+      "inheritance/plate-print-3-west",
+      "inheritance/plate-print-4-west",
+      "inheritance/plate-print-4-both"
+    ],
+    "aliases": [
+      "Bay of Fundor",
+      "Northern skerries"
+    ]
+  },
+  {
+    "title": "Vroengard and Sharktooth · Offshore silhouettes",
+    "place": "Vroengard",
+    "region": "Western sea",
+    "realm": "Alagaësia",
+    "era": "Opening map and Inheritance",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "Vroengard is the large offshore island northwest of Narda, with deeply divided southern arms. Much smaller Sharktooth lies west and a little south of Teirm. Its narrow northern tip broadens into an angled southeast shoulder.",
+    "design": "Retain the channels around both islands at overview scale. Use the relief reference for Vroengard’s mountain mass. At the later descent, put Doru Araeba’s wooded bowl and inland lake inside the island with streams feeding it. Exact channels, small offshore rocks and the elevation profile remain open.",
+    "source": "Eragon west, Brisingr west, Inheritance west · Inheritance, Amid the Ruins, split 056 · supplied alagesia-relief.png",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/water-vroengard-coast",
+      "inheritance/water-sharktooth-coast",
+      "inheritance/plate-west",
+      "inheritance/plate-print-3-west",
+      "inheritance/plate-print-4-west"
+    ],
+    "aliases": [
+      "Doru Araeba",
+      "Sharktooth"
+    ]
+  },
+  {
+    "title": "Southern Isles · Five separate shores",
+    "place": "Southern Isles",
+    "region": "Southwestern offshore",
+    "realm": "Alagaësia",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "Beirland is the largest of the five, with Eoam on its western arm. Nía is a small rock immediately east across a strait. Illium runs roughly north–south on the west of the lower group, Uden sits between the lower islands, and Parlim lies to the southeast.",
+    "design": "Retain the small Beirland–Nía gap in both overview sizes. Use a modest outline for Nía and keep Eoam on continuous land. The supplied maps support the island order but vary in shore detail. The opening ink supplies no soundings or shoreline heights.",
+    "source": "Eragon west, Brisingr west, Inheritance west · Eragon, split 27 · NETWORK-CHECK.md · supplied alagesia-illustrated.png and alagesia-relief.png",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/water-beirland-coast",
+      "inheritance/water-nia-coast",
+      "inheritance/water-illium-coast",
+      "inheritance/water-uden-coast",
+      "inheritance/water-parlim-coast",
+      "inheritance/plate-west",
+      "inheritance/plate-print-3-west",
+      "inheritance/plate-print-4-west"
+    ],
+    "aliases": [
+      "Beirland",
+      "Nía",
+      "Illium",
+      "Uden",
+      "Parlim",
+      "Eoam"
+    ]
+  },
+  {
+    "title": "Anora and Utgard · Open valley floor and southern cleft",
+    "place": "Palancar Valley",
+    "region": "Northern Spine",
+    "realm": "Alagaësia",
+    "era": "Opening map and Eragon",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "The falls mark the north end of the valley. Carvahall lies below them, the route crosses the river at Therinsford, and the Anora curves around Utgard before reaching coastal water. Utgard’s steep, dark mass commands the southern cleft.",
+    "design": "Keep a distinct upper ravine, falls break, usable valley floor and narrow outlet beside Utgard. Leave room for the bridge and a riparian tree strip. The printed line controls the lower bend. Prose supplies the order of the upper features and leaves the farm bank, ravine length and exact falls footprint open.",
+    "source": "Eragon west, Inheritance west · Eragon, Palancar Valley, split 6 and chapter 16, split 19",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/water-anora-river",
+      "inheritance/ridges-utgard-relief",
+      "inheritance/plate-west",
+      "inheritance/plate-print-4-west"
+    ],
+    "aliases": [
+      "Anora River",
+      "Igualda Falls",
+      "Utgard",
+      "Ristvak’baen"
+    ]
+  },
+  {
+    "title": "The Spine · Coastal crest, branches and Flâm",
+    "place": "The Spine",
+    "region": "Western Alagaësia",
+    "realm": "Alagaësia",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "A narrow, long main range follows the coast. Northern relief meets the frame, a parallel lower front backs Narda and the Teirm approach, and a southern branch runs down the long promontory west of Kuasta. Flâm is a tiny lake close to the east foot, southwest of Daret.",
+    "design": "Build the crest above its shorter flanks, preserve the Toark passage and avoid a single uniform wall across valleys. Keep Flâm much smaller than Isenstar. Let the range narrow toward Feinster. Use the fan relief’s narrow-versus-broad contrast with the Beors. Snowline, grade, spur endpoints and Flâm’s depth remain illustrative.",
+    "source": "Eragon west, Brisingr west, Inheritance west · Eragon, split 27 · supplied alagesia-relief.png",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/ridges-spine-crest",
+      "inheritance/ridges-southern-spine",
+      "inheritance/ridges-north-spur",
+      "inheritance/ridges-western-flank",
+      "inheritance/water-flam-shore",
+      "inheritance/plate-west",
+      "inheritance/plate-print-3-west",
+      "inheritance/plate-print-4-west"
+    ],
+    "aliases": [
+      "Flâm"
+    ]
+  },
+  {
+    "title": "Isenstar · Ninor, Ramr and the unnamed western feeder",
+    "place": "Isenstar",
+    "region": "Central western lowlands",
+    "realm": "Alagaësia",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "Isenstar’s angular western arm takes the Ninor reach near Yazuac and Daret. Gil’ead anchors the lake’s southern tip. The Ramr continues past Bullridge into a conspicuous loop northeast of Urû’baen. A short unlabeled western stroke meets the Ramr just north of Bullridge.",
+    "design": "Keep the west and south lake contacts distinct and the two Ninor settlements visibly on dry banks. Seat Bullridge beside the junction. Stop the feeder at its visible end. The fan relief sends the Ramr closer to Urû’baen. Follow the printed loop and leave the outlying termini and feeder name unresolved.",
+    "source": "Eragon west, Brisingr west, Inheritance west · Eragon, splits 20–23 · NETWORK-CHECK.md · supplied alagesia-relief.png",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/water-isenstar-shore",
+      "inheritance/water-ninor-river",
+      "inheritance/water-ramr-river",
+      "inheritance/water-west-fork-river",
+      "inheritance/plate-west",
+      "inheritance/plate-print-3-west",
+      "inheritance/plate-print-4-west"
+    ],
+    "aliases": [
+      "Ninor River",
+      "Ramr River",
+      "Gil’ead"
+    ]
+  },
+  {
+    "title": "Toark · Two reaches at Woadark Lake",
+    "place": "Woadark Lake",
+    "region": "Central Spine crossing",
+    "realm": "Alagaësia",
+    "era": "Opening map, Eragon and Murtagh",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "The opening plates put a small Woadark basin in the mountain passage. The western Toark reaches the sea near Teirm and the eastern ink fades after a short reach. Brom describes separate outflows from each end and identifies Leona Lake as the eastern destination.",
+    "design": "Preserve both lake contacts and make a distinct passage through the ridge. Keep the opening trace to the printed extent. If drawing the later eastward connection, register the Murtagh map as its own layer. The supplied relief ends the bright eastern stroke close to Woadark and leaves the intermediate course unresolved.",
+    "source": "Eragon west, Brisingr west, Inheritance west · Eragon, split 23 · Murtagh frontispiece, references/12.jpg · supplied alagesia-relief.png",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/water-toark-river",
+      "inheritance/water-woadark-shore",
+      "inheritance/plate-west",
+      "inheritance/plate-print-3-west",
+      "inheritance/plate-print-4-west"
+    ],
+    "aliases": [
+      "Toark River"
+    ]
+  },
+  {
+    "title": "Leona Lake · Belatona outlet and Helgrind",
+    "place": "Leona Lake",
+    "region": "Leona and lower Jiet",
+    "realm": "Alagaësia",
+    "era": "Opening map and later books",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "Long, irregular Leona Lake has Dras-Leona on its east bank and Belatona by its southern outflow. The Jiet runs south into the coastal inlet west of Dauth, passing east of Feinster. Helgrind rises separately inland, south of Dras-Leona.",
+    "design": "Keep the Jiet mouth open to the sea and the outlet adjacent to Belatona. At regional scale make Helgrind an abrupt dark mass with broken spires and scree, keeping minor neighboring peak marks subordinate. The later Murtagh map adds lake islands and explicit Toark inflow. Gate those shapes to that map. Lower bank shapes and summit contours remain uncertain.",
+    "source": "Eragon west, Brisingr west, Inheritance west · Brisingr opening chapter · Eldest, split 53 · Murtagh frontispiece, references/12.jpg · MAP-CHECKS.md",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/water-leona-shore",
+      "inheritance/water-jiet-river",
+      "inheritance/ridges-helgrind",
+      "inheritance/plate-west",
+      "inheritance/plate-print-3-west",
+      "inheritance/plate-print-4-west"
+    ],
+    "aliases": [
+      "Jiet River",
+      "Helgrind"
+    ]
+  },
+  {
+    "title": "Tüdosten · Narrow basin, west-bank ridge and two woods",
+    "place": "Tüdosten",
+    "region": "Northern edge of Surda",
+    "realm": "Alagaësia",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "Furnost anchors the north end of the elongated lake and Petrovya its southeast end. The plate shows a narrow low ridge on the west bank and two stands on the east, a taller irregular one above a smaller detached patch.",
+    "design": "Leave open water between opposite banks and dry ground between the two eastern stands. The current southeast-rim curve sits east of the lake. Register the narrow ridge on the west bank and keep any east-side grade subtle beneath the trees. Leave the supplied relief’s apparent river to the coast outside the opening trace pending corroboration.",
+    "source": "Eragon west, Brisingr west, Inheritance west · NETWORK-CHECK.md · Murtagh frontispiece, references/12.jpg · supplied alagesia-relief.png",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/water-tudosten-shore",
+      "inheritance/ridges-southeast-rim",
+      "inheritance/cover-forest-east-of-tudosten-upper",
+      "inheritance/cover-forest-east-of-tudosten-lower",
+      "inheritance/plate-west",
+      "inheritance/plate-print-3-west",
+      "inheritance/plate-print-4-west"
+    ],
+    "aliases": [
+      "Furnost",
+      "Petrovya"
+    ]
+  },
+  {
+    "title": "Western open ground · Surdan steppe and detached woods",
+    "place": "Surda and western plains",
+    "region": "Southwestern and central plains",
+    "realm": "Alagaësia",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "The southwest reads as open low country south of the Spine and west of the first Beor ridges. The plates mark distinct small stands northeast of Marna, just south of Melian and north of Aroughs on the west side of Dauth.",
+    "design": "Keep all three groves local, with open land between them and the large named forests. Let grass and scrub grade across the atlas steppe bounds. Trace the printed political boundary around Cithrí and Tüdosten toward the Beors. The illustrated reference also overlays red journey marks of unconfirmed attribution. Use its dry colors as palette guidance while leaving biome limits open.",
+    "source": "Eragon west, Brisingr west, Inheritance west · FOREST-CHECK.md · supplied alagesia-illustrated.png and alagesia-relief.png",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/cover-surdan-steppe",
+      "inheritance/cover-forest-near-marna",
+      "inheritance/cover-forest-south-of-melian",
+      "inheritance/cover-forest-north-of-aroughs",
+      "inheritance/plate-west",
+      "inheritance/plate-print-3-west",
+      "inheritance/plate-print-4-west"
+    ],
+    "aliases": [
+      "Surda",
+      "Marna",
+      "Melian",
+      "Aroughs"
+    ]
+  },
+  {
+    "title": "Du Weldenvarden · Continuous northern belt and foothills",
+    "place": "Du Weldenvarden",
+    "region": "Northern Alagaësia",
+    "realm": "Alagaësia",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "The forest arches around Ceunon and sends a western tongue along low foothills north of Isenstar. Continuous cover crosses the panel join and reaches the Ília Fëon lobe. Ceris is at the edge and Hedarth outside. The interior clearing west of Ardwen leaves canopy connected on both sides.",
+    "design": "Keep the west-side foothills wooded and at a lower visual rank than the Spine or Beors. Register the joined frame before sampling canopy, keeping the print gutter and terrain patch boundaries invisible in continuous woodland. The relief fan map smooths much of the southern fringe. Use the printed bites and clearings. Canopy variety and extent beyond the northern frame remain unknown.",
+    "source": "Eragon west, Eragon east, Inheritance overview, Inheritance east · FOREST-CHECK.md · supplied alagesia-illustrated.png and alagesia-relief.png",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/cover-forest-north",
+      "inheritance/ridges-northern-rim",
+      "inheritance/plate-west",
+      "inheritance/plate-east",
+      "inheritance/plate-print-4-both",
+      "inheritance/plate-print-4-east"
+    ],
+    "aliases": [
+      "Ília Fëon",
+      "Osilon",
+      "Ellesméra"
+    ]
+  },
+  {
+    "title": "Ardwen fringe · Four detached stands",
+    "place": "Ardwen forest fringe",
+    "region": "Eastern Du Weldenvarden",
+    "realm": "Alagaësia",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "Two woods lie beyond the Ardwen–Gaena southern edge, the broader northwest of the compact one. The large open pocket northeast of Ardwen contains two smaller stands, one to the west and one farther east.",
+    "design": "Preserve open gaps around all four and between each pair at regional scale. Keep the small eastern marks in the pocket without growing a new canopy lobe. The illustrated map preserves the broad pattern more clearly than the relief map. The smallest tree marks and their density remain approximate.",
+    "source": "Eragon east, Brisingr east, Inheritance east · FOREST-CHECK.md · supplied alagesia-illustrated.png and alagesia-relief.png",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/cover-forest-south-of-ardwen-large",
+      "inheritance/cover-forest-south-of-ardwen-small",
+      "inheritance/cover-forest-northeast-pocket-west",
+      "inheritance/cover-forest-northeast-pocket-east",
+      "inheritance/plate-east",
+      "inheritance/plate-print-3-east",
+      "inheritance/plate-print-4-east"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Kirtan and Nädindel · Wooded ridges and an isolated summit",
+    "place": "Kirtan and Nädindel",
+    "region": "Du Weldenvarden interior",
+    "realm": "Alagaësia",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "A short row of peaks occupies the canopy west and northwest of Kirtan. A separate, small peak mark lies west of Nädindel, north of the opening west of Ardwen.",
+    "design": "Set the Kirtan uplands just above surrounding treetops and keep the Nädindel accent compact. Maintain continuous lower canopy and avoid joining the two relief groups. Peak heights and any connection to named mountains in the prose remain unconfirmed.",
+    "source": "Eragon east, Brisingr east, Inheritance east · FOREST-CHECK.md · supplied alagesia-illustrated.png",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/ridges-kirtan-wooded-uplands",
+      "inheritance/ridges-peak-west-of-niadindel",
+      "inheritance/plate-east",
+      "inheritance/plate-print-3-east",
+      "inheritance/plate-print-4-east"
+    ],
+    "aliases": [
+      "Nädindel",
+      "Kirtan"
+    ]
+  },
+  {
+    "title": "Weldenvarden waters · Röna, Ardwen, Gaena and Eldor",
+    "place": "Ardwen to Eldor",
+    "region": "Eastern Du Weldenvarden",
+    "realm": "Alagaësia",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "Röna is a small separate northern lake. Ardwen lies southwest of it with Sílthrim on Ardwen’s west bank. The Gaena winds out of Ardwen’s southeast and into larger, north–south Eldor. Ceris is by Eldor’s southern outlet.",
+    "design": "Keep the Gaena connected to both banks through its close bends and preserve the release from Eldor into the Edda near Ceris. The relief fan map leaves the Gaena’s entry into Eldor visually disconnected. The three book panels show a continuous link. Shore detail, depths and channel widths remain approximate.",
+    "source": "Eragon east, Brisingr east, Inheritance east · SOURCES.md · Eldest, splits 21–22 · supplied alagesia-relief.png",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/water-ardwen-shore",
+      "inheritance/water-rona-shore",
+      "inheritance/water-eldor-shore",
+      "inheritance/water-gaena-river",
+      "inheritance/plate-east",
+      "inheritance/plate-print-3-east",
+      "inheritance/plate-print-4-east"
+    ],
+    "aliases": [
+      "Röna",
+      "Sílthrim",
+      "Gaena River",
+      "Ceris"
+    ]
+  },
+  {
+    "title": "Hedarth · Two approaches and an eastward confluence",
+    "place": "Hedarth",
+    "region": "Edda and Az Ragni",
+    "realm": "Alagaësia",
+    "era": "Opening map and later books",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "The Edda runs from Eldor toward Hedarth from the north. The Az Ragni comes north from the Beors, turns east along the town’s south side and meets the upper Edda just east of the marker. The Edda continues east past that junction.",
+    "design": "Keep both strokes legible around the town and both open to the common downstream channel. Gate Tarnag’s lake-to-river connection to the narrated approach where ridge ink obscures its shape. The Eastern Reaches map confirms that the Edda extends farther east. The distance and intervening bends between the sheets are unresolved.",
+    "source": "Eragon east, Brisingr east, Inheritance east · Eldest, splits 14 and 21 · The Fork, the Witch, and the Worm, references/16.jpg · MAP-CHECKS.md",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/water-az-ragni-river",
+      "inheritance/water-edda-river",
+      "inheritance/plate-east",
+      "inheritance/plate-print-3-east",
+      "inheritance/plate-print-4-east"
+    ],
+    "aliases": [
+      "Edda River",
+      "Az Ragni River",
+      "Eastern Reaches"
+    ]
+  },
+  {
+    "title": "Beartooth · Small source pool and downstream valley reach",
+    "place": "Beartooth River",
+    "region": "Western and central Beors",
+    "realm": "Alagaësia",
+    "era": "Opening map and Eragon",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "A small closed pool feeds the pictured river east toward the interior Beors. The print loses the line in ridge ink. Eragon’s later view locates the source pool, then a much larger destination lake, Kóstha-mérna, at the end of the traveled valley reach.",
+    "design": "Keep the pool small and the printed river between ridges. The supplied relief and illustrated maps extend the channel farther. Use the passage for the downstream lake and falls at scene scale. Leave the exact bridge between mapped reach and lake, and any onward connection to the Az Ragni, unresolved.",
+    "source": "Eragon east, Brisingr east, Inheritance east · Eragon, splits 39–40 · supplied alagesia-relief.png and alagesia-illustrated.png",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/water-beartooth-pool",
+      "inheritance/water-beartooth-river",
+      "inheritance/plate-east",
+      "inheritance/plate-print-3-east",
+      "inheritance/plate-print-4-east"
+    ],
+    "aliases": [
+      "Kóstha-mérna"
+    ]
+  },
+  {
+    "title": "Hadarac · Open basin and outlying dry hills",
+    "place": "Hadarac Desert",
+    "region": "Central Alagaësia",
+    "realm": "Alagaësia",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "Hadarac spans the wide space south of the forest and north of the Beors. The east plate gives two close hills below the label and the west plate gives isolated marks near the western transition. The prose establishes sand, dry exposure and a hard edge of high mountains to the south.",
+    "design": "Blend pale dry ground toward steppe and foothills without outlining an arbitrary polygon. Keep the central hills low, separate and much smaller than the Beors. Both supplied maps make the basin legible but disagree in climate edges and emphasize different hill marks. Unlabeled peaks, dune orientation and the full desert perimeter remain uncertain.",
+    "source": "Eragon west, Eragon east, Inheritance overview · Eragon, splits 37–39 · supplied alagesia-illustrated.png and alagesia-relief.png",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/cover-hadarac",
+      "inheritance/ridges-desert-hills",
+      "inheritance/plate-west",
+      "inheritance/plate-east",
+      "inheritance/plate-print-4-both"
+    ],
+    "aliases": []
+  },
+  {
+    "title": "Beor Mountains · Six ridge groups across the lower sheet",
+    "place": "Beor Mountains",
+    "region": "Southeastern Alagaësia",
+    "realm": "Alagaësia",
+    "era": "Opening map",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "Western ramps rise beyond Surda toward Orthíad. A wide southern band runs by Dalgon. The north and inner groups surround Buragh and Tarnag. East and far southeastern groups flank the Az Ragni gorge and enclose Galfni among peaks.",
+    "design": "Carry the western Beor rise across the sheet join. Use multiple high ridges and deep, readable passes around the Beartooth and Az Ragni, wider overall than the coastal Spine. The supplied relief shows strong valley contrast, with snow caps also supported by Eragon’s approach. Their boundaries, individual summit heights and range continuation south or east remain open.",
+    "source": "Eragon west, Eragon east, Brisingr east, Inheritance overview, Inheritance east · Eragon, splits 38–41 · supplied alagesia-relief.png and alagesia-illustrated.png",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/ridges-beor-west",
+      "inheritance/ridges-beor-south",
+      "inheritance/ridges-beor-north",
+      "inheritance/ridges-beor-inner",
+      "inheritance/ridges-beor-east",
+      "inheritance/ridges-beor-far",
+      "inheritance/plate-west",
+      "inheritance/plate-east",
+      "inheritance/plate-print-3-east",
+      "inheritance/plate-print-4-both",
+      "inheritance/plate-print-4-east"
+    ],
+    "aliases": [
+      "Orthíad",
+      "Dalgon",
+      "Buragh",
+      "Tarnag",
+      "Galfni"
+    ]
+  },
+  {
+    "title": "Farthen Dûr · Hollow mountain within the Beors",
+    "place": "Farthen Dûr",
+    "region": "Interior Beors",
+    "realm": "Alagaësia",
+    "era": "Opening map, Eragon and Eldest",
+    "kind": "study",
+    "creator": "Christopher Paolini",
+    "inspection": "Listed local plates and any cited local comparison materials inspected.",
+    "note": "The print anchors Farthen Dûr southeast of Tarnag and northwest of Galfni amid overlapping peaks. The prose reveals a high hollow mountain, an opening to the sky and Tronjheim rising from a broad intervening floor.",
+    "design": "Show the shoulder mass on the world chart. At the narrated approach reveal the enclosed bowl with the city cone freestanding well inside the mountain rim. The exact rim profile, entrances and floor-to-rim scale relative to neighboring peaks remain unregistered.",
+    "source": "Eragon east, Brisingr east, Inheritance east · Eragon, split 41 · Eldest, A Twin Disaster, split 4 · MAP-CHECKS.md",
+    "rights": "Copyrighted references for private study. No source images reproduced.",
+    "links": [
+      "inheritance/ridges-farthen-shoulders",
+      "inheritance/plate-east",
+      "inheritance/plate-print-3-east",
+      "inheritance/plate-print-4-east"
+    ],
+    "aliases": [
+      "Tronjheim"
+    ]
+  }
+]

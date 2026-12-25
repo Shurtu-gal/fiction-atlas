@@ -1,0 +1,630 @@
+[
+  {
+    "title": "Northern shores and islands terrain study",
+    "place": "Northern shores and islands",
+    "region": "The North and Beyond the Wall",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "The mainland ring spans all Westeros, with opening North and South runs and a provisional polar closure. Bear Island sits well within the Bay of Ice. Skagos, the largest island at the Bay of Seals, lies southeast of Eastwatch on the off-axis check in Beyond the Wall. The North shows detached smaller shapes around it.",
+    "design": "Set the Frozen Shore above the Bay of Ice, then Sea Dragon Point, Stony Shore and Cape Kraken farther south. Preserve northern and eastern bay mouths as wide water. Give Bear Island an indented outline and Skagos more mass and upland silhouette, with a smaller Skane and separate rock. Keep the rock an internal label. Confirm small-island identities before naming them. Follow the eastern coast into the northern survey fade and suppress the inferred cap and shelf. Treat the upper western key and frame as gaps in shoreline evidence.",
+    "source": "A Game of Thrones, The North (00001.jpg). A Storm of Swords, The North (front matter, image 002). A Storm of Swords, Beyond the Wall (front matter, image 004). A Game of Thrones, The South (00002.jpg). MAP-CHECKS.md and review.json northernEdge",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/water-northern-mainland",
+      "asoiaf/water-bear-island-shore",
+      "asoiaf/water-skagos-shore",
+      "asoiaf/water-skane-shore",
+      "asoiaf/water-skagos-rock-shore",
+      "asoiaf/plate-north",
+      "asoiaf/plate-north-3",
+      "asoiaf/plate-beyond",
+      "asoiaf/plate-south"
+    ],
+    "aliases": [
+      "Bay of Ice",
+      "Bay of Seals",
+      "Frozen Shore",
+      "Sea Dragon Point",
+      "Bear Island",
+      "Skagos",
+      "Skane"
+    ]
+  },
+  {
+    "title": "Frostfangs, Milkwater and northern cover terrain study",
+    "place": "Frostfangs, Milkwater and northern cover",
+    "region": "Beyond the Wall",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "The North labels the southeast end of the Frostfangs. Beyond the Wall spreads the range west and north of the Fist and west of the forest. The Milkwater corridor passes the Fist on its west. The southern mountain approach meets the coast near the Gorge. The blank above the known ranges is expressly unmapped.",
+    "design": "Use several high parallel spurs, a lower river valley, and a patchy belt of conifers east of the uplands and north of the Wall. Tie the relief at the western Watch posts and check the fit against Skagos or the Hardhome coast. Separate the actual Milkwater channel from the upper valley, neighboring watercourses and dotted routes when refining the trace. Keep its remote head and receiving reach approximate. Treat the tundra fill as a modeled transition into the survey fade, with indefinite extent and no polar coastline.",
+    "source": "A Game of Thrones, The North (00001.jpg). A Storm of Swords, Beyond the Wall (front matter, image 004). MAP-CHECKS.md",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/ridges-frostfangs",
+      "asoiaf/ridges-frostfangs-high",
+      "asoiaf/water-milkwater",
+      "asoiaf/cover-haunted",
+      "asoiaf/cover-always-winter",
+      "asoiaf/plate-north",
+      "asoiaf/plate-beyond"
+    ],
+    "aliases": [
+      "Fist of the First Men",
+      "Haunted Forest",
+      "Land of Always Winter",
+      "The Gorge",
+      "Thenn"
+    ]
+  },
+  {
+    "title": "Wolfswood and northern uplands terrain study",
+    "place": "Wolfswood and northern uplands",
+    "region": "The North",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "The North puts the broad Wolfswood predominantly west and northwest of Winterfell and around Deepwood Motte. The western uplands sit below the Gift, with a nearer spur in the woodland and a separate ridge east of the slender inland lake. The existing Last Hearth cover ID chiefly spans the wooded eastern promontory around Karhold. Last Hearth sits inland and west of that patch.",
+    "design": "Build the western highlands as successive hill groups stepping down into the Wolfswood and Winterfell approaches. Leave a saddle or shallow lake corridor between the farther uplands. Give Karhold broken coastal woodland and use the separate printed tree marks nearer Last Hearth as a second, smaller cluster. Interpret hachures and tree marks as texture and relative relief. Their spacing supplies little support for heights, species or exact polygon edges.",
+    "source": "A Game of Thrones, The North (00001.jpg). A Storm of Swords, The North (front matter, image 002).",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/ridges-western-uplands",
+      "asoiaf/ridges-wolfswood-uplands",
+      "asoiaf/ridges-lake-east-uplands",
+      "asoiaf/cover-wolfswood-cover",
+      "asoiaf/cover-last-hearth-woods",
+      "asoiaf/plate-north",
+      "asoiaf/plate-north-3"
+    ],
+    "aliases": [
+      "Deepwood Motte",
+      "Karhold",
+      "Last Hearth",
+      "The Gift",
+      "Winterfell"
+    ]
+  },
+  {
+    "title": "Rills, Barrowlands and inland lakes terrain study",
+    "place": "Rills, Barrowlands and inland lakes",
+    "region": "The North",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "Two close basins lie near Torrhen’s Square, with a third farther southwest amid the Rills. The east basin of the pair is broader than its western neighbor. The much more northeasterly slender lake is a separate feature beyond Winterfell. The North places the Kingsroad northwest of that lake.",
+    "design": "Keep three distinct western water shapes with dry dividing ground, low ridged country around them and broad open terrain east toward the Kingsroad. Reserve the separate slender lake and road clearance at all zooms. The lake marks support outlines at plate scale. Their internal IDs and the grouped Rills hills supply no individual lake names, drainage links or shoreline elevations.",
+    "source": "A Game of Thrones, The North (00001.jpg). A Storm of Swords, The North (front matter, image 002). MAP-CHECKS.md, 25 December North update",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/water-rills-north",
+      "asoiaf/water-barrowlands-lake",
+      "asoiaf/water-rills-south",
+      "asoiaf/water-inland-lake",
+      "asoiaf/ridges-north-hills",
+      "asoiaf/plate-north",
+      "asoiaf/plate-north-3"
+    ],
+    "aliases": [
+      "Torrhen’s Square",
+      "The Rills",
+      "Barrowlands"
+    ]
+  },
+  {
+    "title": "White Knife, Last River and eastern drainage terrain study",
+    "place": "White Knife, Last River and eastern drainage",
+    "region": "The North",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "Winterfell is west of the White Knife. White Harbor sits at its tidal approach. The Last River drains from near Last Hearth across the north side of the Dreadfort toward the east coast south of Karhold. The lower forked network toward the Widow’s Watch headland is printed without the register’s Kings River name.",
+    "design": "Give the White Knife a broad lower channel and a wet approach below the harbor while keeping the port and Winterfell dry. Trace the Last River independently from the lower eastern system. Preserve the visible branching and distinct mouth toward Widow’s Watch. Keep channel widths and headwater detail schematic, and retain Kings River as a working ID pending independent naming evidence.",
+    "source": "A Game of Thrones, The North (00001.jpg). A Storm of Swords, The North (front matter, image 002). SOURCES.md and MAP-CHECKS.md",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/water-white-knife",
+      "asoiaf/water-last-river",
+      "asoiaf/water-kings-river",
+      "asoiaf/plate-north",
+      "asoiaf/plate-north-3"
+    ],
+    "aliases": [
+      "White Harbor",
+      "Widow’s Watch",
+      "The Dreadfort",
+      "Last Hearth"
+    ]
+  },
+  {
+    "title": "The Neck, the Bite and the Three Sisters terrain study",
+    "place": "The Neck, the Bite and the Three Sisters",
+    "region": "North–South overlap",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "Moat Cailin guards the northern approach to the Neck. The marsh symbols straddle the Kingsroad with Greywater Watch off to its west. Three small detached islands occupy the Bite opposite the Fingers. The middle Sister reads at about (368,573) in the book 1 North and (344,36) in the South. Pebble is a separate smaller mark farther east.",
+    "design": "Keep the Neck low and broken by channels and firmer strips, with the main overland corridor legible. Preserve individual gaps between the Sisters and check the North–South seam using the Sisters, the Fingers and Seagard off to the west. The old y-only translation leaves about 25 source pixels of east–west error at the middle Sister. Keep one shoreline per island, treat the Pupps as separate unresolved detail and avoid transferring island names from text position alone.",
+    "source": "A Game of Thrones, The North (00001.jpg). A Game of Thrones, The South (00002.jpg). A Storm of Swords, The North (front matter, image 002). A Storm of Swords, The South (front matter, image 003). MAP-CHECKS.md, Westeros overlap",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/cover-neck-bog",
+      "asoiaf/water-sister-west-shore",
+      "asoiaf/water-sister-centre-shore",
+      "asoiaf/water-sister-east-shore",
+      "asoiaf/water-pebble-shore",
+      "asoiaf/plate-north",
+      "asoiaf/plate-south",
+      "asoiaf/plate-north-3",
+      "asoiaf/plate-south-3"
+    ],
+    "aliases": [
+      "The Three Sisters",
+      "The Fingers",
+      "Greywater Watch",
+      "Moat Cailin",
+      "Pebble"
+    ]
+  },
+  {
+    "title": "Iron Islands, Fair Isle and western hill country terrain study",
+    "place": "Iron Islands, Fair Isle and western hill country",
+    "region": "Ironman’s Bay and the Westerlands",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "Great Wyk is the large western island, Pyke the smaller southerly island, Harlaw the large eastern one and Orkmont between the large islands. Fair Isle is separate to the south opposite Faircastle and the Crag. The current Old Wyk ring falls near the inset’s Blacktyde. The inset’s Old Wyk leader points to a small island east of Great Wyk, west of Orkmont. Saltcliffe also lacks an independent ring.",
+    "design": "Fit the inset locally with the Cape of Eagles and Seagard coast, then check islands independently. Keep the Great Wyk bays and the Pyke, Harlaw and Orkmont channels open. Trace and identify the two distinct Old Wyk and Blacktyde shapes before naming them. Keep the steep broken mainland ridges inland behind the Crag and Casterly Rock and toward the Golden Tooth. The measured bay fit supports the local coast, with the wider inset and actual elevations still schematic.",
+    "source": "A Game of Thrones, The South (00002.jpg). A Game of Thrones, The North (00001.jpg). A Feast for Crows, Iron Islands (00003.jpg). MAP-CHECKS.md, Seagard fit",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/water-fair-shore",
+      "asoiaf/water-pyke-shore",
+      "asoiaf/water-harlaw-shore",
+      "asoiaf/water-orkmont-shore",
+      "asoiaf/water-great-wyk-shore",
+      "asoiaf/water-old-wyk-shore",
+      "asoiaf/ridges-westerlands",
+      "asoiaf/plate-south",
+      "asoiaf/plate-north",
+      "asoiaf/plate-iron"
+    ],
+    "aliases": [
+      "Blacktyde",
+      "Saltcliffe",
+      "Cape of Eagles",
+      "Seagard",
+      "Golden Tooth"
+    ]
+  },
+  {
+    "title": "Mountains of the Moon and Vale spurs terrain study",
+    "place": "Mountains of the Moon and Vale spurs",
+    "region": "The Vale",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "The Eyrie sits among the mountains north and east of the Bloody Gate, inland of Gulltown. Multiple mountain bands stand between the Riverlands and the Vale. Lower northeastern spurs extend toward the Fingers. Valley and stream gaps between these bands are still discernible on the smaller South sheet.",
+    "design": "Render the main mountain wall taller and broader than the northeastern spurs. Keep the Bloody Gate approach a confined western opening and the Vale floor and low eastern coastal pockets open. Check the northeast crest and coastline against the Fingers after fixing the overlap. Distinct ridge symbols support broad hills and passes, with exact crests or elevations unresolved.",
+    "source": "A Game of Thrones, The South (00002.jpg). A Game of Thrones, The North (00001.jpg). A Storm of Swords, The South (front matter, image 003).",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/ridges-mountains-moon",
+      "asoiaf/ridges-vale-spur",
+      "asoiaf/plate-south",
+      "asoiaf/plate-north",
+      "asoiaf/plate-south-3"
+    ],
+    "aliases": [
+      "Bloody Gate",
+      "The Eyrie",
+      "Gulltown",
+      "The Fingers"
+    ]
+  },
+  {
+    "title": "Trident forks and Riverrun terrain study",
+    "place": "Trident forks and Riverrun",
+    "region": "The Riverlands",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "The Green Fork passes the Twins, the Blue Fork starts inland of Seagard and Oldstones, and the Tumblestone meets the Red Fork at Riverrun. The atlas collapses the lower forks to a single junction. Printed turns and labels near that meeting are crowded. The trunk then runs past Lord Harroway’s Town and out by Saltpans into the Bay of Crabs.",
+    "design": "Draw the Tumblestone as the narrower west branch and keep the Riverrun wedge dry. Retain inland Blue Fork headwaters separate from Ironman’s Bay. Carry the Green Fork across the North–South seam and check the lower fork junctions under the lettering before assigning exact joins or the Ruby Ford crossing. Let the receiving Trident broaden toward its open estuary past Saltpans.",
+    "source": "A Game of Thrones, The North (00001.jpg). A Game of Thrones, The South (00002.jpg). A Feast for Crows, Iron Islands (00003.jpg). MAP-CHECKS.md, Seagard and Ironman’s Bay",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/water-the-green-fork",
+      "asoiaf/water-red-fork",
+      "asoiaf/water-blue-fork",
+      "asoiaf/water-tumblestone",
+      "asoiaf/water-trident",
+      "asoiaf/plate-north",
+      "asoiaf/plate-south",
+      "asoiaf/plate-iron"
+    ],
+    "aliases": [
+      "The Twins",
+      "Riverrun",
+      "Ruby Ford",
+      "Saltpans",
+      "Bay of Crabs"
+    ]
+  },
+  {
+    "title": "Gods Eye and Blackwater Rush terrain study",
+    "place": "Gods Eye and Blackwater Rush",
+    "region": "The Riverlands and Crownlands",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "Harrenhal is above Gods Eye. Both prints show a distinct Isle of Faces inside the lake, and the South shows the outlet leaving the southern end and joining the Blackwater. The current basin includes a dry inner ring. King’s Landing sits above the river mouth at the head of Blackwater Bay.",
+    "design": "Keep the wet basin in a complete circuit around the small dry island. Show the lake outlet as a minor feeder and the Rush broadening at the capital. Leave a clear river and bay transition at regional scale. Use the city plan separately for local bank geometry. Check dry and wet samples on the island, at the outlet and on either side of the lower channel.",
+    "source": "A Game of Thrones, The South (00002.jpg). A Storm of Swords, The South (front matter, image 003). MAP-CHECKS.md, 25 December South update",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/water-gods-eye-basin",
+      "asoiaf/water-gods-eye-run",
+      "asoiaf/water-blackwater",
+      "asoiaf/plate-south",
+      "asoiaf/plate-south-3"
+    ],
+    "aliases": [
+      "Isle of Faces",
+      "Harrenhal",
+      "King’s Landing",
+      "Blackwater Bay"
+    ]
+  },
+  {
+    "title": "The Gullet and Stormlands coast terrain study",
+    "place": "The Gullet and Stormlands coast",
+    "region": "Blackwater Bay to the Sea of Dorne",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair and Jeffrey L. Ward",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "Driftmark lies southwest of Dragonstone in the entrance to Blackwater Bay. The book 1 marks are small. Tarth stands offshore near Storm’s End, with an indented shore and smaller neighboring islets. Rainwood is on Cape Wrath south of Shipbreaker Bay, near offshore Greenstone. Kingswood is a separate inland mass south of King’s Landing.",
+    "design": "Keep the two Gullet islands detached with a wet approach from the Narrow Sea. Use Tarth’s north and south lobes and its gap to the mainland as independent controls on the Free Cities comparison. Keep the smaller Estermont detached southeast of Cape Wrath. Set Kingswood back from the Blackwater and run the denser Rainwood toward the cape. Shelter and exposure follow the headlands. Forest boundaries and local cliff heights are schematic.",
+    "source": "A Game of Thrones, The South (00002.jpg). A Storm of Swords, The South (front matter, image 003). A Dance with Dragons, The Free Cities (images/000004.jpg). FIRST-PASS.md geographic joins",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/water-dragonstone-shore",
+      "asoiaf/water-driftmark-shore",
+      "asoiaf/water-tarth-shore",
+      "asoiaf/water-estermont-shore",
+      "asoiaf/cover-kingswood",
+      "asoiaf/cover-rainwood",
+      "asoiaf/plate-south",
+      "asoiaf/plate-south-3",
+      "asoiaf/plate-free"
+    ],
+    "aliases": [
+      "Blackwater Bay",
+      "Shipbreaker Bay",
+      "Cape Wrath",
+      "Greenstone",
+      "Storm’s End"
+    ]
+  },
+  {
+    "title": "Mander, Shields and Oldtown approaches terrain study",
+    "place": "Mander, Shields and Oldtown approaches",
+    "region": "The Reach",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "The Mander runs through the Reach past Highgarden to a broad western mouth beside several small Shield islands. The current two rings simplify a group of four printed marks. The Honeywine reaches the sea at Oldtown, well southwest of the Mander. The Arbor is a larger detached island farther southwest, close to the corner of the South sheet.",
+    "design": "Carry a wide gentle Mander below Highgarden with narrow feeders where the sheet shows them. Keep the Shields low and individually separated, using Ester as a working ID until an island-by-island tie supports it. Build Oldtown on its own tidal river and preserve open water to the Arbor. Treat the partly framed Arbor silhouette and its outlying detail as approximate.",
+    "source": "A Game of Thrones, The South (00002.jpg). A Storm of Swords, The South (front matter, image 003). A Feast for Crows, Iron Islands (00003.jpg).",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/water-mander",
+      "asoiaf/water-honeywine",
+      "asoiaf/water-arbor-shore",
+      "asoiaf/water-ester-shore",
+      "asoiaf/water-shield-shore",
+      "asoiaf/plate-south",
+      "asoiaf/plate-south-3",
+      "asoiaf/plate-iron"
+    ],
+    "aliases": [
+      "Highgarden",
+      "Shield Islands",
+      "The Arbor",
+      "Oldtown",
+      "Whispering Sound"
+    ]
+  },
+  {
+    "title": "Red Mountains and Dornish river country terrain study",
+    "place": "Red Mountains and Dornish river country",
+    "region": "Dorne and the Dornish Marches",
+    "realm": "Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "Repeated mountain groups flank the Prince’s Pass and Boneway, then step down south into Dorne and east toward the Sea of Dorne. Starfall and Yronwood anchor different approaches. The South shows the Scourge meeting the Vaith system above the lower Greenblood, with the Brimstone draining separately to the south. The broad interior field has no mapped sand boundary.",
+    "design": "Model two irregular mountain belts with readable passes and lower broken ridges toward the Broken Arm. Preserve the Greenblood corridor toward Sunspear and trace the Vaith and Scourge forks before naming their common lower reach. Leave room for the independent southern drainage. Blend dry hills, plains and localized sands across the interior. Treat the existing desert fill as illustrative and preserve riverbank vegetation.",
+    "source": "A Game of Thrones, The South (00002.jpg). A Storm of Swords, The South (front matter, image 003).",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/ridges-red-mountains",
+      "asoiaf/ridges-red-mountains-south",
+      "asoiaf/cover-dornish-sands",
+      "asoiaf/water-greenblood",
+      "asoiaf/water-scourge",
+      "asoiaf/plate-south",
+      "asoiaf/plate-south-3"
+    ],
+    "aliases": [
+      "Prince’s Pass",
+      "Boneway",
+      "Vaith",
+      "Brimstone",
+      "Yronwood",
+      "Starfall",
+      "Sunspear"
+    ]
+  },
+  {
+    "title": "Western Essos and eastern survey limits terrain study",
+    "place": "Western Essos and eastern survey limits",
+    "region": "Free Cities to Ghiscar",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair and Jeffrey L. Ward",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "The Free Cities sheet maps the coast from the Braavos lagoon past Lorath Bay and the Axe, with the north coast leaving the right frame. Both Valyria prints also end across the south shore of Ghiscar. The current trace inherits book 5 pixel coordinates. Its Volantis–western Valyria join is provisional.",
+    "design": "Preserve Braavos’ lagoon, Lorath’s detached main island and smaller cluster, Lorath Bay, and the coast south past Pentos and Myr. In the 88-point eastern ring the synthetic edges between p15 and p18 are survey closure. Keep shelf and surf only on the observed runs and fade inland beyond Qohor and east of Ghiscar. Verify p54→55 near Volantis using the shared coastal evidence and keep the wider interior open wherever the plates lack control. The arrow for Qarth and the Jade Sea gives a direction.",
+    "source": "A Dance with Dragons, The Free Cities (images/000004.jpg). A Storm of Swords, Valyria (front matter, image 005). A Dance with Dragons, Valyria (images/000005.jpg). EASTERN-EDGE.md and MAP-CHECKS.md",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/water-eastern-shore",
+      "asoiaf/water-lorath-shore",
+      "asoiaf/plate-free",
+      "asoiaf/plate-valyria",
+      "asoiaf/plate-valyria-5"
+    ],
+    "aliases": [
+      "Braavos",
+      "Lorath Bay",
+      "The Axe",
+      "Shivering Sea",
+      "Volantis",
+      "Qarth",
+      "Jade Sea"
+    ]
+  },
+  {
+    "title": "Stepstones, Tyrosh and Lys terrain study",
+    "place": "Stepstones, Tyrosh and Lys",
+    "region": "Southern Narrow Sea",
+    "realm": "Essos and Westeros",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair and Jeffrey L. Ward",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "The Free Cities sheet shows a ragged archipelago between Dorne’s Broken Arm and the Disputed Lands. Tyrosh occupies a small island off the north of the group. Lys sits well south across open water. Bloodstone and Grey Gallows give additional positional checks within the chain. The atlas’s two Stepstones rings omit many of the actual channels.",
+    "design": "Keep the archipelago porous, with differently sized low islands and several distinct passages. Keep Tyrosh detached from the mainland and keep the hooked Lys shape and nearby scraps isolated farther south. Check the western plate join at the Fingers and Tarth with the Broken Arm withheld. Source labels support island identity where their leaders or clear adjacency resolve the target.",
+    "source": "A Dance with Dragons, The Free Cities (images/000004.jpg). A Game of Thrones, The South (00002.jpg). FIRST-PASS.md geographic joins",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/water-stepstones-shore",
+      "asoiaf/water-stepstones-east-shore",
+      "asoiaf/water-tyrosh-shore",
+      "asoiaf/water-lys-shore",
+      "asoiaf/plate-free",
+      "asoiaf/plate-south"
+    ],
+    "aliases": [
+      "Bloodstone",
+      "Grey Gallows",
+      "Broken Arm of Dorne",
+      "Disputed Lands"
+    ]
+  },
+  {
+    "title": "Rhoyne basin and Volantis delta terrain study",
+    "place": "Rhoyne basin and Volantis delta",
+    "region": "Western Essos",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "Jeffrey L. Ward",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "The Upper Rhoyne joins the Little Rhoyne near Ghoyan Drohe. The Noyne runs through Norvos and joins near Ny Sar. The Qhoyne, with Qohor and Ar Noy on its network, meets the trunk just above Dagger Lake. The Selhoru feeds in from the east near Selhorys. The lower trunk divides into multiple outlets by Volantis.",
+    "design": "Make the trunk substantially wider than the feeder courses. Restore the simplified Qohor reach and its tributary junctions, Dagger Lake, and the lower delta branches. Check the unmodeled Little Rhoyne, Darkwash, Lhorulu and Volaena against thin ink, keeping thicker overland routes out of the drainage model. Resolve the lake as a narrow in-channel water body, with lengths and seasonal widths approximate.",
+    "source": "A Dance with Dragons, The Free Cities (images/000004.jpg). MAP-CHECKS.md",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/water-upper-rhoyne",
+      "asoiaf/water-rhoyne",
+      "asoiaf/water-noyne",
+      "asoiaf/water-qho",
+      "asoiaf/water-selhoru",
+      "asoiaf/plate-free"
+    ],
+    "aliases": [
+      "Dagger Lake",
+      "Norvos",
+      "Qohor",
+      "Ny Sar",
+      "Ar Noy",
+      "Selhorys",
+      "Volantis"
+    ]
+  },
+  {
+    "title": "Norvos hills, Flatlands and Qohor forest terrain study",
+    "place": "Norvos hills, Flatlands and Qohor forest",
+    "region": "Western Essos interior",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "Jeffrey L. Ward",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "The Hills of Norvos form a broad broken band above and around Norvos. The smaller Velvet Hills lie farther southwest around the Little Rhoyne, west of Ghoyan Drohe. The Flatlands open south and east of Pentos. Qohor sits on the west side of the patch of forest symbols, which continues beyond the eastern frame.",
+    "design": "Grade the hills lower toward the rolling Velvet Hills and the open Flatlands. Leave the Rhoyne valleys and major approaches legible. Give the Forest of Qohor a dense core and a feathered western edge around the river. Fade its extent at the survey margin. Grassland palette, canopy density and ridge heights are illustrative at this resolution.",
+    "source": "A Dance with Dragons, The Free Cities (images/000004.jpg).",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/ridges-hills-norvos",
+      "asoiaf/ridges-velvet-hills",
+      "asoiaf/cover-qohor-wood",
+      "asoiaf/cover-flatlands",
+      "asoiaf/plate-free"
+    ],
+    "aliases": [
+      "Andalos",
+      "Little Rhoyne",
+      "Ghoyan Drohe",
+      "Pentos",
+      "Forest of Qohor"
+    ]
+  },
+  {
+    "title": "Smoking Sea and Valyrian uplands terrain study",
+    "place": "Smoking Sea and Valyrian uplands",
+    "region": "Valyrian peninsula",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair and Jeffrey L. Ward",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "The Smoking Sea separates a heavily fractured peninsula from the Valyria island and neighboring remnants. The larger print carries many more channels and scraps than the three traced islands. Upland symbols extend broadly north and west of Mantarys. The ridge record’s Painted Mountains label is absent at that spot on the two inspected sheets.",
+    "design": "Separate the main Valyria-bearing remnant from the smaller western and eastern land with continuous wet channels. Open the passages to the Summer Sea at regional scale and keep minor rocks subordinate. Use low irregular ridges on remnants and a broader upland mass northwest of Mantarys. Keep the present shoreline and the inferred pre-Doom geography distinct. Treat the ridge identity and any precise elevations as unresolved.",
+    "source": "A Storm of Swords, Valyria (front matter, image 005). A Dance with Dragons, Valyria (images/000005.jpg). MAP-CHECKS.md, Valyria sheet registration",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/water-valyrian-isles-shore",
+      "asoiaf/water-valyria-remnant-shore",
+      "asoiaf/water-eastern-remnant-shore",
+      "asoiaf/ridges-painted-mountains",
+      "asoiaf/plate-valyria",
+      "asoiaf/plate-valyria-5"
+    ],
+    "aliases": [
+      "Valyria",
+      "Smoking Sea",
+      "Mantarys",
+      "Tyria",
+      "Lands of the Long Summer"
+    ]
+  },
+  {
+    "title": "Slaver’s Bay and Ghiscar terrain study",
+    "place": "Slaver’s Bay and Ghiscar",
+    "region": "Eastern Valyria coverage",
+    "realm": "Essos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair and Jeffrey L. Ward",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "The Skahazadhan enters the bay at Meereen, with Yunkai south along the same shore and Astapor farther southwest at the Worm. The Isle of Cedars is west of Ghiscar near its own peninsula. New Ghis sits separately across the Ghiscari Strait south of Old Ghis. The larger plate shows broken relief and rivers across Ghiscar. Its ink does not define desert boundaries.",
+    "design": "Put Meereen on the dry south bank and keep the Skahazadhan and Worm mouths distinct. The Worm opens into the coastal bend at Astapor’s symbol. Check bank placement at approach scale. Keep the elongated Cedars and broader New Ghis island clear of the mainland, with Ghaen and New Ghis as two same-island controls. Use an arid regional palette blended into riparian ground and broken inland hills. Fit the two prints independently and reserve New Ghis or Naath as an off-axis check.",
+    "source": "A Storm of Swords, Valyria (front matter, image 005). A Dance with Dragons, Valyria (images/000005.jpg). MEEREEN-CHECK.md and MAP-CHECKS.md",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/water-cedars-shore",
+      "asoiaf/water-new-ghis-shore",
+      "asoiaf/water-skahazadhan",
+      "asoiaf/water-worm",
+      "asoiaf/ridges-ghiscar-hills",
+      "asoiaf/cover-dry-ghis",
+      "asoiaf/plate-valyria",
+      "asoiaf/plate-valyria-5"
+    ],
+    "aliases": [
+      "Meereen",
+      "Yunkai",
+      "Astapor",
+      "Tolos",
+      "Ghaen",
+      "Ghiscari Strait",
+      "Gulf of Grief"
+    ]
+  },
+  {
+    "title": "Naath and the Basilisk Isles terrain study",
+    "place": "Naath and the Basilisk Isles",
+    "region": "Summer Sea off northern Sothoryos",
+    "realm": "Summer Sea",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair and Jeffrey L. Ward",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "Naath’s wide northern lobe curls around an inlet and narrows into a southwest tail, detached well west of the Basilisk Isles. The current `tears-shore` samples a neighboring island to the northwest. On the book 5 plate the Isle of Tears leader points to the larger separate island carrying the Gogossos symbol. The small Isle of Toads lies east of Basilisk Point and closer to the mainland shore.",
+    "design": "Restore Naath’s clipped hook and preserve the wide westward separation. Retie Tears to the Gogossos island using the leader rather than the label position. Draw the nearby outliers as subordinate offshore pieces and keep Toads individually surrounded by water. Use the two editions for group ordering and separate transforms for detail. Preserve each narrow passage at regional scale.",
+    "source": "A Storm of Swords, Valyria (front matter, image 005). A Dance with Dragons, Valyria (images/000005.jpg). EASTERN-EDGE.md and MAP-CHECKS.md",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/water-naath-shore",
+      "asoiaf/water-tears-shore",
+      "asoiaf/water-toads-shore",
+      "asoiaf/plate-valyria",
+      "asoiaf/plate-valyria-5"
+    ],
+    "aliases": [
+      "Naath",
+      "Basilisk Isles",
+      "Gogossos",
+      "Isle of Tears",
+      "Isle of Toads"
+    ]
+  },
+  {
+    "title": "Sothoryos coastal fragment terrain study",
+    "place": "Sothoryos coastal fragment",
+    "region": "Northern Sothoryos",
+    "realm": "Sothoryos",
+    "era": "The five numbered novels",
+    "kind": "study",
+    "creator": "James Sinclair and Jeffrey L. Ward",
+    "inspection": "Visual comparison of the linked local plates with the atlas review geometry. Positions and dimensions are approximate.",
+    "note": "The plates show Basilisk Point on a west-facing shore, a deep coastal bay around the Gogossos island, and a river outlet at Zamettar with Yeen inland. The book 5 key hides the east shore. The atlas clamps nine of the 15 mainland points to z=600, equivalent to about source y=839. The known western shore continues to the decorative frame near y=980. Naath and the forest polygon share the clamp.",
+    "design": "Keep the real west coast, Basilisk Point, embayment and delta distinct from the bottom fill closure. Recover printed coast below the clamp in a larger chart or separate local sheet, with a fade where the edge or key halts evidence. Leave the continental interior open. Use any green cover as an illustrative coastal forest transition on evidenced dry land. The blank paper gives no measurable canopy boundary.",
+    "source": "A Storm of Swords, Valyria (front matter, image 005). A Dance with Dragons, Valyria (images/000005.jpg). EASTERN-EDGE.md and MAP-CHECKS.md",
+    "rights": "Private edition plates, reference only. No asset reuse grant verified.",
+    "links": [
+      "asoiaf/water-sothoryos-shore",
+      "asoiaf/cover-basilisk",
+      "asoiaf/plate-valyria",
+      "asoiaf/plate-valyria-5"
+    ],
+    "aliases": [
+      "Basilisk Point",
+      "Zamettar",
+      "Yeen",
+      "Zamoyos",
+      "Gogossos"
+    ]
+  }
+]
