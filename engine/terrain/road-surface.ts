@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import type { Point } from '../series/atlas-types.ts';
 import type { SitePlan } from '../series/site-plan.ts';
 import { waterLineDistance } from './water.ts';
 

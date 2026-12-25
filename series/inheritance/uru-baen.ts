@@ -1,4 +1,4 @@
-import { portal, shade, type Masonry, type SiteArchitecture } from '../../assets/architecture/structure.ts';
+import { portal, type Masonry, type SiteArchitecture } from '../../assets/architecture/structure.ts';
 import { turret } from '../../assets/architecture/turret.ts';
 import type { Vertex } from '../../assets/architecture/facades.ts';
 import type { Point } from '../../engine/series/atlas-types.ts';

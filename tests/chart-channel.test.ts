@@ -179,7 +179,7 @@ test('a local river widens from the chart stroke and leaves dry islands intact',
   for (let i = 0; i <= 23; i++) if (i !== 10) assert(trace(i, 40) + apronWeight(i, 40, 120, 90) > 0.93);
 
   const chartBank = (x: number, z: number) => -network.shoreDistance(6 + x * 0.1, 6 + z * 0.1) / 0.1;
-  const shaped = siteChannelBank(network, [6, 6], 0.1, chartBank, (x, z) => Math.abs(z - 37) - 1, 120, 90);
+  const shaped = siteChannelBank(network, [6, 6], 0.1, chartBank, (_x, z) => Math.abs(z - 37) - 1, 120, 90);
   assert.ok(shaped(0, 40) < 0, 'the course stays wet');
   assert.ok(shaped(0, 43) > 0, 'the shoulder narrows at the seam');
   assert.ok(shaped(0, 37) < 0, 'intersecting basin water stays wet');
