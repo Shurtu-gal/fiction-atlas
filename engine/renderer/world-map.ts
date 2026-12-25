@@ -1268,9 +1268,9 @@ export class WorldMap {
     }
     const update = (patch: RegionalTerrain) => {
       patch.pigment.value = blend;
-      updateDetail(patch);
       if (patch.surface.morphTargetInfluences) patch.surface.morphTargetInfluences[0] = blend;
       patch.details.visible = this.openCenter || patch.isBasin ? blend > .985 : inset || this.pose.distance < distance * 1.37;
+      updateDetail(patch);
     };
     update(scene);
     if (scene.lake) update(scene.lake);

@@ -14,7 +14,7 @@ import { buildChartWoods } from './chart-woods.ts';
 import { chartStand, riversideGrove } from './stand.ts';
 import { compileCover, type LandCover } from './cover.ts';
 import { registerShelf,shelfField,shorelineCoverage,withSeaContours } from './coastal-ink.ts';
-import { strokePlate,rampart,nearbyRamparts,fadeRampartShadow,type PlateLine } from './plate-lines.ts';
+import { strokePlate,rampart,nearbyRamparts,fadeRampartShadow,iceInk,type PlateLine } from './plate-lines.ts';
 import { buildSettlement } from './settlement.ts';
 import { bindPaperDetail,paintChartPaper,paperNoise,type Bedrock,type District } from './chart-art.ts';
 import * as THREE from 'three';
@@ -99,6 +99,8 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   }
   const mountain=recipe.mountain;
   const strokes=recipe.strokes?.map(line=>({...line,points:line.points.map(toChart)}));
+  const iceBuilt={value:0};
+  const barriers=new WeakSet<THREE.Group>();
   const undressed=new WeakMap<RegionalTerrain,()=>void>();
   const groundLayers=new WeakMap<RegionalTerrain,{ground:GroundDetail; bounds:THREE.Box3}>();
   const openWoods=new WeakMap<RegionalTerrain,(places: readonly MapPanel[], roads: readonly (readonly Point[])[])=>THREE.Group>();
@@ -425,6 +427,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         (x,z)=>x<0||z<0||x>w||z>d ? chartHeight(x,z) : localHeight(x,z));
       if(wall){
         details.add(wall);
+        barriers.add(details);
         if(mountain)fadeRampartShadow(material);
       }
     }
@@ -452,6 +455,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     if(form==='glade'||form==='loft'){
       lightGlade(details,material,new THREE.Vector3(center[0],height(...center),center[1]),pigment);
     }
+    if(spans && spans.length)iceInk(material,spans,iceBuilt,origin,scale);
     return patch;
   }
   return {
@@ -459,8 +463,12 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     id:pack.id,bounds:pack.bounds,assets:pack.requires,sheetSize:[w,d],framing:recipe.framing??{},
     cityContext:[112,88],
     cityFrame:(radius=10)=>({fit:.7,streets:true,scale:Math.min(.16,radius*.027)}),
-    principal:new Set(recipe.highlights),worldMaterial,
+    principal:new Set(recipe.highlights),worldMaterial(texture,cut){
+      const map=worldMaterial(texture,cut);
+      return strokes?.length?iceInk(map,strokes,iceBuilt):map;
+    },
     updateDetail(patch,camera,cssHeight,filter,enabled){
+      iceBuilt.value=cssHeight && patch.details.visible && barriers.has(patch.details) ? 1 : 0;
       if(enabled && cssHeight && patch.pigment.value>.98 && undressed.has(patch)){
         undressed.get(patch)!();
         undressed.delete(patch);

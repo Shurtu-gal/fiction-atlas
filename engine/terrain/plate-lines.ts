@@ -14,16 +14,16 @@ export function strokePlate(ctx:CanvasRenderingContext2D,lines:PlateLine[]){
   ctx.save();
   ctx.lineJoin='round';
   for(const {points,kind} of lines){
-    const wall=kind==='rampart';
-    ctx.setLineDash(wall?[]:[3.25,2.2]);
+    if(kind==='rampart')continue;
+    ctx.setLineDash([3.25,2.2]);
     ctx.beginPath();
     ctx.moveTo(...points[0]);
     for(const p of points.slice(1))ctx.lineTo(...p);
-    ctx.strokeStyle=wall?'#243640':'#f8e3abbb';
-    ctx.lineWidth=wall?2.05:1.65;
+    ctx.strokeStyle='#f8e3abbb';
+    ctx.lineWidth=1.65;
     ctx.stroke();
-    ctx.strokeStyle=wall?'#e4f1eb':'#654327';
-    ctx.lineWidth=wall?1.1:.88;
+    ctx.strokeStyle='#654327';
+    ctx.lineWidth=.88;
     ctx.stroke();
   }
   ctx.restore();
@@ -55,75 +55,139 @@ export function fadeRampartShadow(material:THREE.MeshStandardMaterial){
   };
 }
 
-// Sample in the same chart frame as the ink. March along the line in
-// short spans so a crossing or cliff does not bury the whole parapet.
-export function rampart(lines:PlateLine[],origin:Point,scale:number,dry:Elevation,height:Elevation){
-  const pos:number[]=[],colors:number[]=[];
-  const face=(a:number[],b:number[],c:number[],d:number[],color:string)=>{
-    const ink=new THREE.Color(color);
-    for(const point of [a,b,c,c,d,a]){
-      pos.push(...point);
-      colors.push(ink.r,ink.g,ink.b);
-    }
+// A screen-filtered crest preserves the bend even when the entire
+// width of the crown is less than a pixel on the overview.
+export function iceInk(material:THREE.MeshStandardMaterial,lines:PlateLine[],active:{value:number},origin:Point=[0,0],scale=1){
+  const segments:THREE.Vector4[]=[];
+  for(const line of lines)if(line.kind==='rampart')line.points.slice(1).forEach((p,i)=>{
+    const [x,z]=line.points[i];
+    segments.push(new THREE.Vector4(x,z,p[0]-x,p[1]-z));
+  });
+  if(!segments.length)return material;
+  const key=material.customProgramCacheKey(),prior=material.onBeforeCompile;
+  material.customProgramCacheKey=()=>key+'/ice-'+segments.length;
+  material.onBeforeCompile=(s,r)=>{
+    prior.call(material,s,r);
+    s.uniforms.icePath={value:segments};
+    s.uniforms.iceSheet={value:new THREE.Vector3(...origin,scale)};
+    s.uniforms.iceBuilt=active;
+    const flat=s.uniforms.cut?'(cut.z>cut.x ? 1.-iceBuilt : 1.)':'(1.-iceBuilt)';
+    const varying='varying vec2 frostAt;\n';
+    s.vertexShader=varying+'uniform vec3 iceSheet;\n'+s.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nfrostAt=iceSheet.xy+position.xz*iceSheet.z;');
+    s.fragmentShader=varying+`
+      uniform float iceBuilt;
+      uniform vec4 icePath[${segments.length}];
+    `+s.fragmentShader.replace('#include <opaque_fragment>',`
+      float px=max(.001,length(fwidth(frostAt))*.67);
+      vec2 gap=vec2(1000.);
+      for(int i=0;i<${segments.length};i++){
+        vec4 line=icePath[i];
+        vec2 v=frostAt-line.xy;
+        vec2 off=v-line.zw*clamp(dot(v,line.zw)/max(.00001,dot(line.zw,line.zw)),0.,1.);
+        if(dot(off,off)<dot(gap,gap)) gap=off;
+      }
+      float d=length(gap);
+      float rime=sin(9.*frostAt.x+2.*sin(3.7*frostAt.x))*.5+.5*sin(22.*frostAt.x);
+      float width=max(.216+.023*rime,.84*px);
+      float visible=${flat}*(1.-smoothstep(.55,1.5,px));
+      float band=1.-smoothstep(width-.52*px,width+.52*px,d);
+      float lip=smoothstep(-.28,.48,-gap.y/width);
+      vec3 ice=mix(vec3(.085,.265,.42),vec3(.86,.965,1.),lip)+.05*rime;
+      outgoingLight*=1.-visible*.49*(1.-smoothstep(width,width*2.6+px,length(gap-vec2(.025,.068))));
+      outgoingLight=mix(outgoingLight,ice,visible*band);
+      #include <opaque_fragment>
+    `);
   };
-  const half=.225/scale,h=1.94/scale;
+  return material;
+}
+
+// Shared vertices along the parapet prevent cracks at changes of bearing.
+// Keep the crown narrow and let the foot spread into wind-scoured ice.
+export function rampart(lines:PlateLine[],origin:Point,scale:number,dry:Elevation,height:Elevation){
+  const pos:number[]=[],uv:number[]=[],indices:number[]=[];
+  const profile=[[1.7,0],[1.06,.09],[.89,.28],[.76,.62],[.71,.92],[.61,.99],[.47,1]];
   for(const line of lines){
     if(line.kind!=='rampart')continue;
+    const path:Point[]=[];
     for(let i=1;i<line.points.length;i++){
       const [x,z]=line.points[i-1],[u,v]=line.points[i];
-      const dx=u-x,dz=v-z,len=Math.hypot(dx,dz);
-      if(!len)continue;
-      const n=Math.ceil(len/.16);
-      const a=dz*half/len,b=-dx*half/len;
-      let last:number[][]|undefined;
-      for(let j=0;j<=n;j++){
-        const east=(x-origin[0]+dx*j/n)/scale,south=(z-origin[1]+dz*j/n)/scale;
-        if(dry(east,south)<half){last=undefined;continue}
-        // Vary the face in chart space so adjoining sheets agree. The
-        // top remains level enough to read as a built barrier at a distance.
-        const t=x+dx*j/n;
-        const grain=.5+.5*Math.sin(t*21+Math.sin(t*3.3));
-        const apex=height(east,south)+h*(.997+.006*grain);
-        const top=(s:number)=>[east+a*s,apex,south+b*s];
-        const foot=(s:number)=>[east+a*s,height(east+a*s,south+b*s)-.4,south+b*s];
-        const flank=(s:number,r:number,depth:number)=>{
-          const reach=s*(r+.044*Math.sin(65*t+3*depth)+.05*Math.cos(t*13+depth*9));
-          return [east+a*reach,apex-h*(depth+.049*(grain-.5)+.028*Math.cos(19*t+depth)),south+b*reach];
-        };
-        const current=[foot(-1),flank(-1,.89,.86),flank(-1,.79,.59),flank(-1,.71,.14),flank(-1,.69,.039),
-          top(-.66),top(.66),flank(1,.69,.039),flank(1,.71,.14),flank(1,.79,.59),flank(1,.89,.86),foot(1)];
-        if(last){
-          const clear=grain>.9?'#cce7f0':grain>.13?'#c5e3f1':'#bcd9e9';
-          const facets=['#6b8ba5','#82abc5','#a1c8da',clear,'#d9f2f7','#f1fbfb','#d9f2f7',clear,'#9ac7e4','#7aa0bf','#587f9c'];
-          for(let k=0;k<facets.length;k++)face(last[k],last[k+1],current[k+1],current[k],facets[k]);
-        }
-        last=current;
+      const n=Math.ceil(Math.hypot(u-x,v-z)/.045);
+      for(let j=path.length?1:0;j<=n;j++)path.push([x+(u-x)*j/n,z+(v-z)*j/n]);
+    }
+    let last=-1;
+    function cap(start:number,west:boolean){
+      if(start<0)return;
+      for(let j=0;j<profile.length-1;j++){
+        const a=start+j,b=start+2*profile.length-1-j;
+        if(west)indices.push(a,b,a+1,b,b-1,a+1);
+        else indices.push(a,a+1,b,b,a+1,b-1);
       }
     }
+    path.forEach(([t,v],i)=>{
+      const x=(t-origin[0])/scale,z=(v-origin[1])/scale;
+      const bank=dry(x,z);
+      if(bank<.12/scale){cap(last,false);last=-1;return}
+      const a=path[Math.max(0,i-5)],b=path[Math.min(path.length-1,i+5)];
+      const angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
+      const base=height(x,z),start=pos.length/3;
+      const drift=Math.sin(3*t+1.3*Math.cos(2.1*t));
+      const fold=Math.sin(11*t+2*Math.sin(4*t));
+      const crown=base+(2.48+.047*drift+.021*fold+.009*Math.cos(37*t))/scale;
+      for(const sign of [-1,1])for(let j=0;j<profile.length;j++){
+        const [radius,h]=profile[sign<0?j:profile.length-j-1];
+        const rib=.48*Math.sin(24*t+2*Math.sin(8*t)+h)+.31*Math.sin(49*t-2*h)+.21*fold;
+        const flare=(1-h)**4*(.14*drift+.1*fold);
+        const r=sign*Math.min(bank*.95,.245*radius*(1+flare+rib*(.09+.16*Math.sin(Math.PI*h)))/scale);
+        const u=x-Math.sin(angle)*r,w=z+Math.cos(angle)*r;
+        const y=h===0?height(u,w)-.1/scale:base+(crown-base)*h+.057*rib*(1-h)/scale;
+        const k=pos.length/3;
+        pos.push(u,y,w);uv.push(t,h);
+        if(last>=0&&k>start){
+          const prev=last+k-start;
+          indices.push(prev-1,k,k-1,prev-1,prev,k);
+        }
+      }
+      if(last<0)cap(start,true);
+      last=start;
+    });
+    cap(last,false);
   }
   if(!pos.length)return;
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
-  geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  geo.setIndex(indices);
   geo.computeVertexNormals();
-  const ice=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.69,emissive:0x253d52});
-  ice.onBeforeCompile=shader=>{
-    // Keep crevices stationary in chart space on adjacent terrain sheets.
-    shader.uniforms.iceFrame={value:new THREE.Vector3(origin[0],origin[1],scale)};
-    const varying='varying vec3 vIce;\n';
-    shader.vertexShader=varying+'uniform vec3 iceFrame;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
-      #include <begin_vertex>
-      vIce=position*iceFrame.z+vec3(iceFrame.x,0.,iceFrame.y);
-    `);
-    shader.fragmentShader=varying+shader.fragmentShader.replace('#include <color_fragment>',`
-      #include <color_fragment>
-      float x=vIce.x+.18*vIce.z+.022*sin(3.3*vIce.y+vIce.x*4.)+.007*sin(vIce.y*12.+vIce.x*22.);
-      float strut=sin(x*34.)*.31+sin(x*87.)*.22+.22*cos(119.*x+3.8*vIce.y);
-      float vein=abs(fract(x*4.2+.23*sin(21.*x))-0.5);
-      float line=1.-smoothstep(.014,.04+fwidth(x)*4.2,vein);
-      float strength=1.-smoothstep(.013,.061,fwidth(x));
-      diffuseColor.rgb*=1.+strength*(.41*strut-.31*line);
-      diffuseColor.rgb+=vec3(.08,.16,.22)*smoothstep(.14,.72,strut)*strength;
+  const ice=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.63,emissive:0x182d42});
+  ice.onBeforeCompile=s=>{
+    s.vertexShader='varying vec2 iceUV;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\niceUV=uv;');
+    s.fragmentShader=`
+      varying vec2 iceUV;
+      float grainAt(vec2 p){
+        vec3 q=fract(p.xyx*vec3(.1031,.103,.0973));
+        q+=dot(q,q.yzx+33.33);
+        return fract((q.x+q.y)*q.z);
+      }
+      float frost(vec2 p){
+        vec2 i=floor(p),u=fract(p);
+        u=u*u*(3.-2.*u);
+        return mix(mix(grainAt(i),grainAt(i+vec2(1,0)),u.x),
+                   mix(grainAt(i+vec2(0,1)),grainAt(i+1.),u.x),u.y);
+      }
+    `+s.fragmentShader.replace('#include <color_fragment>',`
+      vec2 p=iceUV;
+      float h=p.y;
+      p.x+=.092*frost(p*vec2(3.,4.))+.024*frost(p*vec2(16.,10.));
+      float f=frost(p*vec2(9.,3.));
+      float fine=1.-smoothstep(.005,.04,fwidth(p.x));
+      float crack=abs(frost(p*vec2(23.,5.))-.5)*2.;
+      float striae=frost(p*vec2(88.,32.));
+      float cut=1.-smoothstep(.015,.12+fwidth(crack),crack);
+      float face=h*.68+.6*(f-.38)+fine*(.34*(striae-.48)-.24*cut);
+      vec3 blue=mix(vec3(.042,.14,.22),vec3(.42,.71,.84),smoothstep(-.19,.74,face));
+      float snow=smoothstep(.79,1.,h+.16*(f-.5))+.75*(1.-smoothstep(.0,.17,h+.16*(f-.5)));
+      diffuseColor.rgb=mix(blue,vec3(.87,.97,1.),clamp(snow+.29*smoothstep(.61,.87,face),0.,1.));
     `);
   };
   const barrier=new THREE.Mesh(geo,ice);
