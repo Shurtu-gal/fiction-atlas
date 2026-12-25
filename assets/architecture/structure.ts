@@ -1,10 +1,12 @@
 import * as THREE from 'three';
 import type {Point} from '../../engine/series/atlas-types.ts';
 import type {SitePlan} from '../../engine/series/site-plan.ts';
+import type {Facades} from './facades.ts';
 
 type Sample=(x:number,z:number)=>number;
 export type Dye=string|THREE.Color;
 export interface Masonry {
+  stone:Facades;
   height:Sample;
   dry:Sample;
   add:(shape:'block'|'round'|'peak'|'dome'|'gable'|'plaster'|'joinery'|'crown'|'vault'|'hip',

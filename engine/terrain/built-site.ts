@@ -1,5 +1,6 @@
 import {appendCascade} from './cascade.ts';
 import {vault,type SiteArchitecture} from '../../assets/architecture/structure.ts';
+import {Facades} from '../../assets/architecture/facades.ts';
 import {plantFootprint} from './ground-cover.ts';
 import {boardwalks} from './boardwalk.ts';
 import * as THREE from 'three';
@@ -351,7 +352,24 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
     }
   }
 
-  if(architecture)plan=architecture.build(plan,{add,height,dry});
+  if(architecture){
+    const stone=new Facades('Limestone');
+    const original=plan;
+    plan=architecture.build(plan,{add,height,dry,stone});
+    for(const piece of original.pieces){
+      if(plan.pieces.includes(piece)||piece[0]==='rock')continue;
+      const [kind,x,z,w,d,,turn=0]=piece;
+      plantFootprint(group,{x,z,w,d,yaw:-turn*Math.PI/180,
+        shape:kind==='tree'?'tree':kind==='tower'?'round':'block'});
+    }
+    const geometry=stone.geometry();
+    if(geometry.getAttribute('position').count){
+      const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide}));
+      mesh.name='Cut stone';
+      mesh.castShadow=mesh.receiveShadow=true;
+      group.add(mesh);
+    }
+  }
   const decks=boardwalks(plan.paths,height);
   for(const run of plan.paths)for(let k=1;k<run[1].length;k++){
     if(run[0]==='road')continue;
@@ -525,10 +543,23 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
   const finishes=new THREE.Group();
   finishes.name='Dwelling finishes';
   for(const [key,items] of parts){
+    const geometry=shapes[key]();
+    // For the modelled fortresses, grade each masonry course from a
+    // sheltered footing to a lighter coping. Keep this in the same batch
+    // with and without scans. The neutral pass removes the pigment.
+    if(architecture&&['block','round','vault','peak','hip'].includes(key)){
+      const p=geometry.getAttribute('position');
+      const colour=new Float32Array(p.count*3);
+      for(let i=0;i<p.count;i++){
+        const light=lerp(.61,1.29,p.getY(i)+.5);
+        colour.set([light,light,light*(1.06-.09*p.getY(i))],3*i);
+      }
+      geometry.setAttribute('color',new THREE.BufferAttribute(colour,3));
+    }
     const surface=key==='light'?new THREE.MeshBasicMaterial({toneMapped:false}):
-      new THREE.MeshStandardMaterial({roughness:.89,vertexColors:key==='gable'});
-    const mesh=new THREE.InstancedMesh(shapes[key](),surface,items.length);
-    mesh.name=key;
+      new THREE.MeshStandardMaterial({roughness:.89,vertexColors:geometry.hasAttribute('color')});
+    const mesh=new THREE.InstancedMesh(geometry,surface,items.length);
+    mesh.name=architecture&&key==='peak'?'pitched turret':key;
     for(const [index,item] of items.entries()){
       mesh.setMatrixAt(index,item.matrix);
       mesh.setColorAt(index,item.color);
