@@ -50,6 +50,45 @@ test('a region prepares terrain shaders without downloading detail or exposing i
   expect(errors).toEqual([]);
 });
 
+test('a chapter rewind closes late ground bitmaps and keeps the later bridge hidden',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const errors:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/');
+  await page.locator('#checkpoint').selectOption('chapter-5');
+  // Resolve the actual decode after the patch has lost its final owner.
+  // Aborting fetch alone cannot cancel an in-flight createImageBitmap.
+  await page.evaluate(()=>{
+    const wait=new Promise<void>(resolve=>window.addEventListener('resume-decode',()=>resolve(),{once:true}));
+    const data=document.documentElement.dataset;
+    const pending=new Set<ImageBitmap>();
+    window.createImageBitmap=new Proxy(window.createImageBitmap,{
+      async apply(decode,context,args){
+        const image:ImageBitmap=await Reflect.apply(decode,context,args);
+        if(args[1]?.imageOrientation!=='flipY')return image;
+        pending.add(image);
+        data.pending=String(pending.size);
+        const close=image.close.bind(image);
+        image.close=()=>{close(); pending.delete(image); data.pending=String(pending.size)};
+        await wait;
+        return image;
+      }
+    });
+  });
+  await page.fill('#search','Maiten River bridge');
+  await page.locator('#entries').getByText('Maiten River bridge',{exact:true}).first().click();
+  const marker=page.locator('[data-map-marker="maiten-bridge"]');
+  await expect(marker).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-pending','4');
+  await page.selectOption('#checkpoint','start');
+  await expect(marker).toHaveCount(0);
+  await page.evaluate(()=>window.dispatchEvent(new Event('resume-decode')));
+  await expect(page.locator('html')).toHaveAttribute('data-pending','0');
+  await expect(marker).toHaveCount(0);
+  await expect(page.locator('#details')).toBeEmpty();
+  expect(errors).toEqual([]);
+});
+
 test('neutral ground textures remain local and follow the close view',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   const maps=new Set<string>();
