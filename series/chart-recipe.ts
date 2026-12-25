@@ -32,7 +32,7 @@ const castles={winterfell:north(winterfell),'the-eyrie':{...eyrie,finishes:{roof
 // Bind optional terrain to the current edition's public geography. A series
 // can supply relief and stone without putting place IDs into the renderer.
 export type Geology=(ridges:Elevation,places:readonly Geography[])=>
-  {relief:Elevation} & Pick<ChartRecipe,'bedrock'|'confinement'>;
+  {relief:Elevation} & Pick<ChartRecipe,'bedrock'|'confinement'|'winterStand'>;
 const geology = new Map<string,Geology>([
   ['middle-earth',westlandsTerrain],
   ['inheritance',alagaesiaTerrain],

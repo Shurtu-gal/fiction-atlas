@@ -4,7 +4,7 @@ import { waterSegmentDistanceSq,waterBounds,waterPolygonSampler,type WaterPoint,
 import {inciseSlopes} from './drainage.ts';
 import {registerRelief} from './coastal-ink.ts';
 import {chartStand,riversideGrove} from './stand.ts';
-import type { CoverField } from './cover.ts';
+import type { CoverField,WinterStand } from './cover.ts';
 import * as THREE from 'three';
 import { chartDepth, chartWidth } from '../camera/frame.ts';
 import type { Elevation } from '../series/scene.ts';
@@ -59,7 +59,7 @@ function regionalColour(districts:readonly District[]){
 // pigments. Colours are expressed in the same sRGB bytes as the canvas.
 export type Bedrock=(x:number,z:number)=>{weight:number;colour:[number,number,number]}|undefined;
 
-export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:string; sea:string; mountain:string;districts?:readonly District[];bedrock?:Bedrock},relief:Elevation,cover?:CoverField,water:readonly WaterGeometry[]=[],shelf?:Uint8Array,pad=0) {
+export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:string; sea:string; mountain:string;districts?:readonly District[];bedrock?:Bedrock;winterStand?:WinterStand},relief:Elevation,cover?:CoverField,water:readonly WaterGeometry[]=[],shelf?:Uint8Array,pad=0) {
   const step = 1, columns = (chartWidth+2*pad)/step+1, rows = (chartDepth+2*pad)/step+1;
   const elevations = new Float32Array(columns*rows);
   const courses=pad ? water.map(g=>g.type==='polygon'?g:
@@ -107,7 +107,13 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       const turn=paperNoise(z*.026+7,x*.018)*15;
       const {kind,weight=0}=cover?.(x+bend+paperNoise(x*.071,z*.059)*14+paperNoise(x*.29,z*.24)*7,
         z+turn+paperNoise(x*.08,z*.08)*13+paperNoise(x*.22,z*.27)*7)??{};
-      if(kind){
+      const winter=palette.winterStand?.(x,z);
+      if(winter!==undefined){
+        // The authored tree line already includes clumps and wind breaks.
+        // A second distortion would move the trees onto the cleared strip.
+        canopy[k]=winter*(1-.37*hill)*(1-.32*floodplain[k]);
+        for(let c=0;c<3;c++)pigments[c][k]=inks.forest[c]*canopy[k];
+      }else if(kind){
         if(kind==='forest'){
           // Stand-scale clearings and thinner trees around exposed summits.
           // They change the visual density without inventing named meadows.
@@ -124,7 +130,7 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
         const blend=smoothstep(weight,.035,.985)*(1+flecks-.46*hill)*coverLimit;
         for(let c=0;c<3;c++)pigments[c][k]=inks[kind][c]*blend;
       }
-      if(floodplain[k]>0 && !kind && !cover?.(x,z).kind){
+      if(winter===undefined && floodplain[k]>0 && !kind && !cover?.(x,z).kind){
         const flood=riversideGrove(x,z,7*(1-Math.sqrt(floodplain[k])));
         canopy[k]=chartStand(x,z,flood)*(1-hill);
         for(let c=0;c<3;c++)pigments[c][k]+=.73*inks.forest[c]*canopy[k];

@@ -109,3 +109,30 @@ test('the surface field controls open meadow, marsh and dry grass without a tree
     }
   }
 });
+
+test('the winter tree line leaves the patrol strip open and frosts every stand on approach',async()=>{
+  const {hauntedForest}=await import('../series/asoiaf/haunted-forest.ts');
+  const {compileCover}=await import('../engine/terrain/cover.ts');
+  const {PerspectiveCamera}=await import('three');
+  const {updateForestView}=await import('../engine/renderer/vegetation.ts');
+  const zone=compileCover([],hauntedForest);
+  for(let x=171;x<=199;x++)assert.equal(zone(x,80).winter,0);
+  assert.ok(zone(181,65).winter!>.65);
+  assert.equal(zone(181,114).winter,undefined);
+  assert.equal(zone(183,88).winter,0);
+  const woods=buildChartWoods([175,60],.1,zone,()=>1,()=>Infinity,undefined,undefined,0,hauntedForest);
+  const stand=woods.children[0];
+  assert.equal(stand.children.length,1);
+  const fromAbove=stand.children[0] as InstancedMesh;
+  assert.ok(fromAbove.count>60);
+  const camera=new PerspectiveCamera(48,1.6,.1,1000);
+  camera.position.set(60,56,94);
+  camera.lookAt(60,3,43);
+  camera.updateMatrixWorld();
+  updateForestView(woods,camera,900);
+  assert.ok(stand.children.some(child=>child.name.startsWith('Branching ')));
+  for(const batch of stand.children){
+    assert.ok(batch instanceof InstancedMesh);
+    assert.match(batch.material.customProgramCacheKey(),/snow-tips/);
+  }
+});

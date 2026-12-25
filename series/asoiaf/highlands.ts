@@ -3,6 +3,7 @@ import {paperNoise as noise} from '../../engine/terrain/engraving.ts';
 import {divide,dunes} from '../../engine/terrain/landforms.ts';
 import type {Bedrock} from '../../engine/terrain/chart-art.ts';
 import type {Geology} from '../chart-recipe.ts';
+import {hauntedForest} from './haunted-forest.ts';
 
 const {smoothstep,lerp}=MathUtils;
 
@@ -100,5 +101,5 @@ export const iceAndFireTerrain:Geology=(base)=>{
   };
   const confinement=(x:number,z:number)=>x<200 ?
     .64*(1-smoothstep(Math.hypot(x-150,z-40),15,32)) : .92*remnants(x,z);
-  return {relief,bedrock,confinement};
+  return {relief,bedrock,confinement,winterStand:hauntedForest};
 };

@@ -12,7 +12,7 @@ import { surfaceControls } from './surface-field.ts';
 import { updateForestView } from '../renderer/vegetation.ts';
 import { buildChartWoods } from './chart-woods.ts';
 import { chartStand, riversideGrove } from './stand.ts';
-import { compileCover, type LandCover } from './cover.ts';
+import { compileCover, type LandCover, type WinterStand } from './cover.ts';
 import { registerShelf,shelfField,shorelineCoverage,withSeaContours } from './coastal-ink.ts';
 import { strokePlate,rampart,nearbyRamparts,fadeRampartShadow,iceInk,type PlateLine } from './plate-lines.ts';
 import { buildSettlement } from './settlement.ts';
@@ -40,6 +40,7 @@ export interface ChartRecipe {
   // are drawing units, independent of distortion in a source plate.
   water: readonly WaterFeature[];
   cover?: readonly LandCover[];
+  winterStand?: WinterStand;
   forestClimate?:(east:number,south:number)=>number;
   districts?:readonly District[];
   bedrock?:Bedrock;
@@ -82,10 +83,10 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const basins=compileWater(water.features.filter(feature=>feature.geometry.type==='polygon'));
   const basinShore=shoreBand(basins,band);
   const riverBank=shoreBand({...water,features:water.features.filter(f=>f.kind==='river')},26);
-  const cover=recipe.cover?.length?compileCover(recipe.cover.map(area=>({...area,points:area.points.map(toChart),holes:area.holes?.map(ring=>ring.map(toChart))}))):undefined;
-  const localCover=cover && ((x:number,z:number)=>{
+  const cover=recipe.cover?.length?compileCover(recipe.cover.map(area=>({...area,points:area.points.map(toChart),holes:area.holes?.map(ring=>ring.map(toChart))})),recipe.winterStand):undefined;
+  const localCover:typeof cover=cover && ((x:number,z:number)=>{
     const zone=cover(x,z);
-    if(zone.kind)return zone;
+    if(zone.kind || zone.winter!==undefined)return zone;
     const weight=riversideGrove(x,z,-riverBank(x,z));
     return weight>0 ? {kind:'forest' as const,weight}:zone;
   });
@@ -320,8 +321,8 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         for(let i=0;i<p.count;i++)groundMask[i*4+1]=THREE.MathUtils.smoothstep(1-detailNormals.getY(i),.065,.45);
         const paths=roads?.length ? pathMargins(roads.map(points=>({points,halfWidth:.26})),1) : undefined;
         controls=surfaceControls(mesh,groundMask,new THREE.Vector2(chartWidth,chartDepth),scale,(east,south)=>{
-          const {kind,weight}=localCover?.(east,south)??{weight:0};
-          const canopy=kind==='forest' ? chartStand(east,south,weight) : 0;
+          const {kind,weight,winter}=localCover?.(east,south)??{weight:0};
+          const canopy=winter??(kind==='forest' ? chartStand(east,south,weight) : 0);
           return {kind,weight,canopy,bedrock:recipe.bedrock?.(east,south)?.weight};
         },paths);
         mesh.setAttribute('terrainGround',new THREE.BufferAttribute(groundMask,4));
@@ -374,7 +375,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       // The parent terrain supports crowns that straddle a small sheet.
       // Only actual water, roads and settlements should cut this stand.
       return buildChartWoods(origin,scale,localCover,floor,(x,z)=>Math.min(clear(x,z),
-        canopyPad ? chartBank(x,z) : dry(x,z,terrainShore)),growth,recipe.forestClimate,canopyPad);
+        canopyPad ? chartBank(x,z) : dry(x,z,terrainShore)),growth,recipe.forestClimate,canopyPad,recipe.winterStand);
     });
     // The ice and everything fastened to it use the same sampled surface.
     const spans=strokes && !printed && nearbyRamparts(strokes,origin,scale,w,d);
@@ -459,7 +460,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     if(form==='glade'||form==='loft'){
       lightGlade(details,material,new THREE.Vector3(center[0],height(...center),center[1]),pigment);
     }
-    if(spans && spans.length)iceInk(material,spans,iceBuilt,origin,scale);
+    if(strokes?.length)iceInk(material,strokes,iceBuilt,origin,scale);
     return patch;
   }
   return {
@@ -549,7 +550,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         shelf=shelfField(raster.data,mask.width,mask.height,2);
         shore=shorelineCoverage(raster.data,mask.width,mask.height);
       }
-      const forest=mountain ? paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain,districts:recipe.districts,bedrock:recipe.bedrock},recipe.relief??(()=>0),cover,water.features.map(f=>f.geometry),shelf,pad) : undefined;
+      const forest=mountain ? paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain,districts:recipe.districts,bedrock:recipe.bedrock,winterStand:recipe.winterStand},recipe.relief??(()=>0),cover,water.features.map(f=>f.geometry),shelf,pad) : undefined;
       if(strokes)strokePlate(ctx,strokes);
       if(shelf) registerShelf(canvas,shelf,shore,undefined,forest,pad);
       const grid={columns:321,rows:193,heights:Array.from({length:321*193},(_,i)=>heightAt((i%321)*chartWidth/320,Math.floor(i/321)*chartDepth/192))};

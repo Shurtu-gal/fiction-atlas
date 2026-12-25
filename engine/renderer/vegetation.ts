@@ -434,7 +434,7 @@ function instances(geometry: THREE.BufferGeometry, material: THREE.Material, pla
   }
   mesh.computeBoundingSphere();
   mesh.receiveShadow = true;
-  registerView(mesh,form,woodland?.spread);
+  registerView(mesh,form,woodland?.spread,woodland?.frost);
   return mesh;
 }
 
@@ -491,8 +491,36 @@ export interface VegetationDetail {
 
 export interface WoodlandCrowns {
   spread: number;
+  frost?: boolean;
   distance?(x: number, z: number): number;
   cold?(x: number, z: number): number;
+}
+
+// Stable in tree space through rotation and view compaction. The upper
+// whorls retain more snow, with streaks on the spines of lower branches.
+function snowTips(material:THREE.MeshStandardMaterial,branches:boolean){
+  const prior=material.onBeforeCompile,key=material.customProgramCacheKey();
+  material.customProgramCacheKey=()=>key+'/snow-tips-'+branches;
+  material.onBeforeCompile=(shader,r)=>{
+    prior.call(material,shader,r);
+    const varying='varying vec3 firPoint; varying float firLoad;\n';
+    shader.vertexShader=varying+shader.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      firPoint=position;
+      firLoad=.5+.5*instanceMatrix[0].x/max(.001,length(instanceMatrix[0].xyz));
+    `);
+    shader.fragmentShader=varying+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`
+      #include <roughnessmap_fragment>
+      float heightOnTree=firPoint.y;
+      vec3 needles=firPoint*vec3(122.,181.,146.);
+      float tuft=sin(needles.x+sin(needles.z))*cos(needles.y-needles.z*.56);
+      tuft*=1.-smoothstep(.74,3.,length(fwidth(needles)));
+      float shelf=${branches?'smoothstep(.07,.24,vMapUv.y)*(1.-smoothstep(.0,.25,abs(vMapUv.x-.50)))':'smoothstep(.2,.86,heightOnTree)*.44'};
+      float powder=smoothstep(.78,1.03,heightOnTree+.087*tuft+.081*firLoad);
+      powder=max(powder,smoothstep(.52,1.14,shelf+.20*tuft+.23*heightOnTree)*(.13+.21*firLoad));
+      diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.86,1.08,.94),vec3(.60,.73,.81),powder);
+    `);
+  };
 }
 
 function crownPigment(material: THREE.MeshStandardMaterial) {
@@ -531,6 +559,7 @@ export function buildVegetation(
     if (!foliage) {
       foliage = new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96,side:THREE.DoubleSide});
       if (woodland) crownPigment(foliage);
+      if (woodland?.frost) snowTips(foliage,false);
     }
     canopy.add(instances(treeGeometry(form,false,woodland),foliage,plants,woodland,form));
     if (hasClose) rooted.add(instances(treeGeometry(form,true,woodland),foliage,plants,woodland,form));
@@ -571,7 +600,7 @@ export function buildVegetation(
 // instances into one draw per visible form and tier, reusing each mesh during a flight.
 type ViewBatch = (camera: THREE.PerspectiveCamera, height: number) => void;
 const forestViews = new WeakMap<THREE.InstancedMesh,ViewBatch>();
-function registerView(mesh: THREE.InstancedMesh, form?: TreeForm, spread = 0) {
+function registerView(mesh: THREE.InstancedMesh, form?: TreeForm, spread = 0, frost = false) {
   const matrices=mesh.instanceMatrix.array.slice(), colors=mesh.instanceColor!.array.slice();
   const clip=new THREE.Matrix4(), view=new THREE.Matrix4(), frustum=new THREE.Frustum(), sphere=new THREE.Sphere();
   const previous=new THREE.Matrix4();
@@ -581,7 +610,9 @@ function registerView(mesh: THREE.InstancedMesh, form?: TreeForm, spread = 0) {
   function branches(level: number, form: TreeForm) {
     const key=level-1;
     if(batches[key])return batches[key];
-    const material=batches.find(Boolean)?.material ?? sprayMaterial('tiers' in form);
+    const existing=batches.find(Boolean)?.material;
+    const material=existing ?? sprayMaterial('tiers' in form);
+    if(frost && !existing && material instanceof THREE.MeshStandardMaterial)snowTips(material,true);
     const model=branchingTree(form,spread,level===2);
     const trees=new THREE.InstancedMesh(model,material,close.length);
     trees.name=(level===2?'Branching ':'Regional ')+form.id;

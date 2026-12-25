@@ -9,7 +9,8 @@ export interface LandCover {
 
 // Positive inside. A narrow transition lets each map soften the uncertain
 // edges of a biome without changing the shoreline or the ridge heights.
-export function compileCover(areas:readonly LandCover[]){
+export type WinterStand=(east:number,south:number)=>number|undefined;
+export function compileCover(areas:readonly LandCover[],winterStand?:WinterStand){
   // A dry basin has a gradual transition through scrub. Keep an abrupt
   // forest opening on the same map by varying the blend per feature.
   const layers=areas.map(({kind,points,holes=[]})=>{
@@ -18,7 +19,9 @@ export function compileCover(areas:readonly LandCover[]){
     const fringe=kind==='desert'? Math.max(8,Math.min(54,(right-left)*.24,(bottom-top)*.24)):8;
     return {kind,bounds,fringe,distance:waterPolygonSampler([points,...holes],fringe+1)};
   });
-  return (x:number,z:number)=>{
+  return (x:number,z:number):{kind?:LandCover['kind'];weight:number;winter?:number}=>{
+    const winter=winterStand?.(x,z);
+    if(winter!==undefined)return {kind:winter?'forest':undefined,weight:winter,winter};
     let closest=0,kind:LandCover['kind']|undefined;
     for(const layer of layers){
       const {left,right,top,bottom}=layer.bounds;

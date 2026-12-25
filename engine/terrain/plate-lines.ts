@@ -71,7 +71,12 @@ export function iceInk(material:THREE.MeshStandardMaterial,lines:PlateLine[],act
     bounds.expandByPoint(new THREE.Vector2(p.x,p.y));
     bounds.expandByPoint(new THREE.Vector2(p.x+p.z,p.y+p.w));
   }
-  bounds.expandByScalar(16);
+  // Keep the regional winter wash continuous across adjoining terrain
+  // patches, including patches that do not contain the ice itself.
+  bounds.min.add(new THREE.Vector2(-68,-86));
+  bounds.max.add(new THREE.Vector2(22,21));
+  if((origin[0]!==0||origin[1]!==0) && (origin[0]>bounds.max.x || origin[1]>bounds.max.y ||
+    origin[0]+120*scale<bounds.min.x || origin[1]+90*scale<bounds.min.y))return material;
   const key=material.customProgramCacheKey(),prior=material.onBeforeCompile;
   material.customProgramCacheKey=()=>key+'/ice-'+segments.length;
   material.onBeforeCompile=(s,r)=>{
@@ -105,19 +110,35 @@ export function iceInk(material:THREE.MeshStandardMaterial,lines:PlateLine[],act
       float icePixel=max(.001,length(fwidth(frostAt))*.67);
       // The same drifting snowfield covers the world sheet, the hillshade
       // apron and the close terrain. Leave the sea and the tree ink clear.
-      if(iceDistance<16. && inks.g>.42){
+      if(iceDistance<92. && inks.g>.42){
         float dune=waterWash(frostAt*vec2(.72,1.1));
         float scour=waterWash(frostAt*vec2(3.2,5.7)+dune);
         float flake=(waterWash(frostAt*vec2(24.,49.)+scour)-.5)*(1.-smoothstep(.006,.044,icePixel));
-        float drift=iceDistance+3.6*(dune-.5)+1.96*(scour-.5)+.66*flake;
-        float pack=1.-smoothstep(5.8,13.4,drift+min(0.,frostGap.y*.07));
-        float forest=smoothstep(.04,.83,inks.a);
-        float powder=pack*smoothstep(.48,.88,inks.g);
+        float drift=iceDistance+2.3*(dune-.5)+1.2*(scour-.5)+.66*flake;
+        float north=1.-smoothstep(-3.,3.,frostGap.y);
+        float approach=${s.uniforms.cut?'iceBuilt':'detailBlend'};
+        float nearSnow=approach*(1.-smoothstep(.011,.063,icePixel));
+        float forest=smoothstep(.045,.68,inks.a+.19*(dune-.5)+.11*(scour-.5));
+        float apron=1.-smoothstep(.36+nearSnow*6.,2.15+nearSnow*9.,drift);
+        float gift=1.-smoothstep(4.,17.,drift);
+        float winter=max(gift,north*(1.-smoothstep(49.,81.,iceDistance)));
+        winter*=smoothstep(.47,.90,inks.g)*smoothstep(0.,9.,frostAt.x-iceRegion.x)
+          *smoothstep(0.,8.,iceRegion.z-frostAt.x);
         vec3 baseSnow=mix(vec3(.43,.56,.72),vec3(.84,.91,.97),.54*dune+.46*scour+.27*flake);
-        vec3 spruce=diffuseColor.rgb*vec3(.47,.76,.98)+vec3(.018,.036,.078);
-        baseSnow=mix(baseSnow,spruce,forest*.89);
         float shade=dot(diffuseColor.rgb,vec3(.23,.67,.10));
-        diffuseColor.rgb=mix(diffuseColor.rgb,baseSnow*(.78+.29*smoothstep(.03,.55,shade)),powder);
+        vec3 meadow=diffuseColor.rgb*vec3(.73,.97,1.13)+vec3(.035,.065,.067);
+        float snow=max(apron,north*(.45+.26*smoothstep(6.,38.,drift)+.32*(dune-.5)));
+        // The crags keep their deep occluded faces beneath a thin mantle.
+        float light=mix(.16+1.01*smoothstep(.015,.47,shade),.81+.24*shade,apron);
+        vec3 clearing=mix(meadow,baseSnow*light,snow);
+        // Rime catches the upper brush strokes. Keep the valleys between
+        // crowns dark and let real snow-covered boughs take over on tilt.
+        float fleck=texture2D(blockPrint,frostAt*.061).g;
+        float tuft=smoothstep(.52,.88,fleck+.17*(scour-.5));
+        vec3 spruce=diffuseColor.rgb*vec3(.46,.72,.88)+vec3(.002,.014,.021);
+        spruce=mix(spruce,baseSnow,(.027+.29*tuft)*(.6+.4*dune));
+        float printed=1.-.90*approach;
+        diffuseColor.rgb=mix(diffuseColor.rgb,mix(clearing,spruce,forest*printed),winter);
       }
       #include <color_fragment>
     `).replace('#include <opaque_fragment>',`

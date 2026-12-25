@@ -3,7 +3,7 @@ import { buildVegetation, reedForm, scatterVegetation, strawForm, understory } f
 import type { Point } from '../series/atlas-types.ts';
 import { paperNoise } from './engraving.ts';
 import { chartStand } from './stand.ts';
-import type { CoverField } from './cover.ts';
+import type { CoverField,WinterStand } from './cover.ts';
 import { woodlandFloor } from './woodland-floor.ts';
 
 const width = 120, depth = 90;
@@ -11,7 +11,8 @@ const { smoothstep } = THREE.MathUtils;
 type TerrainSample = (x: number, z: number) => number;
 
 export function buildChartWoods(origin: Point, scale: number, cover: CoverField,
-  height: TerrainSample, dry: TerrainSample, growth?: TerrainSample, climate?:TerrainSample, padding=0): THREE.Group {
+  height: TerrainSample, dry: TerrainSample, growth?: TerrainSample, climate?:TerrainSample, padding=0,
+  winterStand?:WinterStand): THREE.Group {
   const woods = new THREE.Group();
   woods.name = 'Chart woodland';
   if (!Number.isFinite(scale) || scale <= 0) return woods;
@@ -20,11 +21,12 @@ export function buildChartWoods(origin: Point, scale: number, cover: CoverField,
   // Sample and size the forest in chart coordinates so overlapping terrain patches
   // share the same stand edges, clearings and trees at every regional scale.
   const bounds={left, top, right: left + width * scale, bottom: top + depth * scale};
-  const trees = scatterVegetation({left:left-padding,top:top-padding,right:bounds.right+padding,bottom:bounds.bottom+padding}, 1709, {
+  const area={left:left-padding,top:top-padding,right:bounds.right+padding,bottom:bounds.bottom+padding};
+  const trees = scatterVegetation(area, 1709, {
     spacing: 2,
     density(east,south) {
-      const {kind,weight} = cover(east,south);
-      if (kind !== 'forest') return 0;
+      const {kind,weight,winter} = cover(east,south);
+      if (winter!==undefined || kind !== 'forest') return 0;
       return chartStand(east,south,weight);
     },
     elevation: (east,south) => height((east-left)/scale,(south-top)/scale),
@@ -46,6 +48,23 @@ export function buildChartWoods(origin: Point, scale: number, cover: CoverField,
     },
   }).map(tree => ({ ...tree, x: (tree.x-left)/scale, z: (tree.z-top)/scale, height: tree.height/scale }));
 
+  // Short, closely spaced firs get a separate batch. This keeps their snow
+  // treatment through view culling and both branch levels, even in a
+  // terrain patch shared with ordinary deciduous woodland.
+  if(winterStand){
+    const pines=scatterVegetation(area,1061,{
+      spacing:.87,
+      density:(x,z)=>winterStand(x,z)??0,
+      elevation:(x,z)=>height((x-left)/scale,(z-top)/scale),
+      excludes:(x,z,r)=>clearance((x-left)/scale,(z-top)/scale)<r*1.25/scale,
+      height:(x,z,t)=>(1.18+t**.73*1.56+.7*paperNoise(x*.33,z*.21))*(.65+.35*(winterStand(x,z)??0)),
+      form:()=>1,
+    }).map(t=>({...t,x:(t.x-left)/scale,z:(t.z-top)/scale,height:t.height/scale}));
+    if(pines.length){
+      const pinewood=buildVegetation(pines,[],height,false,{spread:.83,cold:()=>.85,frost:true});
+      woods.add(pinewood.object.children[0],woodlandFloor(pines,height,clearance,t=>Math.max(.004,t.height*.005)));
+    }
+  }
   const grass = understory(trees,height,(x,z,r)=>clearance(x,z)<=r || (growth?.(x,z)??1)<.018,12);
   // A separate lattice for sunlit gaps. A patch of meadow can continue
   // past its nearest grove, or across a tile with no canopy at all.

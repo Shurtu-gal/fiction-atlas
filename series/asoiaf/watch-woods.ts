@@ -4,7 +4,7 @@ import {fleck,paperNoise} from '../../engine/terrain/engraving.ts';
 
 const tau=Math.PI*2;
 type Point3=[number,number,number];
-const grey=new THREE.Color('#d5e4ee'),green=new THREE.Color('#213a41'),bark=new THREE.Color('#413437');
+const grey=new THREE.Color('#d5e4ee'),green=new THREE.Color('#214d35'),bark=new THREE.Color('#413437');
 
 // Each whorl is made of drooping boughs. Snow sits on the ridge of each
 // bough, breaking up towards the dark, low tips. Different levels overlap.
@@ -31,9 +31,10 @@ function spruce(detail:boolean){
       const tip=at(a,low,r);
       const left=at(a-w,low+.037,r*.6),right=at(a+w,low+.024,r*.64);
       const ridge=at(a,low+.099-.055*k,r*.77);
-      const half=green.clone().lerp(grey,.11+.22*fleck(i+5,j));
-      const cap=green.clone().lerp(grey,.3+.58*fleck(i,j+11));
-      const base=green.clone().multiplyScalar(.51+.8*k);
+      const high=THREE.MathUtils.smoothstep(k,.62,.94);
+      const half=green.clone().lerp(grey,.012+.76*high);
+      const cap=green.clone().lerp(grey,.03+.31*fleck(i,j+11)**3+.46*high);
+      const base=green.clone().multiplyScalar(.49+1.02*k);
       triangle(head,left,ridge,half,base,cap);
       triangle(head,ridge,right,half,cap,base);
       if(detail){
@@ -83,19 +84,19 @@ export function watchWoods({height,dry,crest}:Pick<Masonry,'height'|'dry'|'crest
   }
   // Keep the northern clearing open. Densities fall away through a broken
   // woodland edge and small isolated trees on the two shoulders of the Gift.
-  for(let i=0;i<6600;i++){
-    const x=rand()*272-78,z=rand()*204-107;
+  for(let i=0;i<11200;i++){
+    const x=rand()*314-97,z=rand()*235-122;
     const treeLine=paperNoise(x*.029,z*.036);
-    const north=z<0;
-    const limit=north ? -z-10 : Math.hypot(x-60,(z-43)*1.26)-51;
-    if(limit+treeLine*23<0 || !north && (z<25||Math.abs(x-59)<10))continue;
-    const density=north?.68+.68*treeLine:.39+.98*treeLine;
+    const north=z<7;
+    const limit=north ? -z-1.2 : Math.hypot(x-60,(z-43)*1.26)-51;
+    if(limit+treeLine*20<0 || !north && (z<25||Math.abs(x-59)<8))continue;
+    const density=north?.87+.47*treeLine:.44+.98*treeLine;
     if(rand()>density || dry(x,z)<2)continue;
     const y=height(x,z);
     const h=(2.15+rand()**.7*4.87)*THREE.MathUtils.lerp(.49,1,THREE.MathUtils.smoothstep(limit,0,19));
-    const w=h*(1.04+rand()*.73);
+    const w=h*((north?1.49:1.17)+rand()*.68);
     const detailed=z>-12&&Math.abs(x-60)<78;
-    plant(detailed?near:far,x,y-.12,z,w,h,w,new THREE.Color(0xc0ced9).multiplyScalar(.56+rand()*.69));
+    plant(detailed?near:far,x,y-.12,z,w,h,w,new THREE.Color(0xcededc).multiplyScalar(.56+rand()*.63));
   }
   group.add(scatter('Winter firs',spruce(true),near),scatter('Forest beyond the ice',spruce(false),far,false));
   // Glacial debris forms fans around the foot, with wind-packed drifts
@@ -111,7 +112,7 @@ export function watchWoods({height,dry,crest}:Pick<Masonry,'height'|'dry'|'crest
       const r=breadth*(.13+rand()*.64);
       plant(stones,u,y-.17*r,v,r,rand()*r+.36*r,r*.87,
         new THREE.Color(rand()<.6?'#516073':'#889aaf').multiplyScalar(.48+.67*rand()));
-      if(j<3)plant(drifts,u,y+.13*r,v,r*1.15,r*.69,r*1.12,grey);
+      if(j<3)plant(drifts,u,y+.045*r,v,r*1.47,r*.53,r*1.02,grey);
     }
   }
   group.add(scatter('Talus',new THREE.DodecahedronGeometry(.64),stones),
