@@ -24,8 +24,9 @@
 <header><div><div class="mark">✧ &nbsp; FICTION ATLAS &nbsp; / &nbsp; PRIVATE COLLECTION</div><h1>Reference library</h1></div>
 <div class="row"><button id="baselines">Atlas comparisons</button><button id="coverage">Coverage</button><button id="compare" disabled>Compare (0/2)</button><button id="lock">Hide</button></div></header>
 <nav id="modes" aria-label="Collection">
-<button id="art">Finished art</button><button id="pins">Boards &amp; albums</button><button id="designs">Design pairs</button><button id="maps">Maps</button><button id="context">Context</button><button id="all">All references</button><button id="online">Online leads &amp; gaps</button>
+<button id="art">Finished art</button><button id="latest">New studies</button><button id="places">Place index</button><button id="models">3D &amp; builds</button><button id="designs">Design pairs</button><button id="maps">Maps</button><button id="pins">Boards &amp; albums</button><button id="context">Context</button><button id="all">All references</button><button id="online">Online leads &amp; gaps</button>
 </nav>
+<p id="hint" hidden></p>
 <div id="collections" class="row" hidden aria-label="Collections">
  <button data-set="">All boards</button>
  <button data-set="Aerial series">Westeros aerial views</button>
@@ -37,6 +38,8 @@
 <section class="controls">
 <label id="query">Search<input id="q" type="search" placeholder="Place, alias, artist or book…" autocomplete="off"></label>
 <label>Series<select id="series"></select></label>
+<label hidden>Place type<select id="placeType"></select></label>
+<label hidden>Best image evidence<select id="pictureType"></select></label>
 <label>Material<select id="kind"></select></label>
 <label>Evidence<select id="status"></select></label>
 <button id="reset">Reset</button>

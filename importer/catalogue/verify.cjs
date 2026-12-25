@@ -15,6 +15,33 @@ async function verify(){
     });
     const {records}=JSON.parse(await fs.readFile(join(copy,'inventory.json'),'utf8'));
     const ids=new Set(records.map(r=>r.id));
+    const index=new Map(records.map(r=>[r.id,r]));
+    const additions=records.filter(r=>r.tags?.includes('Goal 1B')&&r.image);
+    const cities=records.filter(r=>r.placeType==='city');
+    assert(cities.length>=164);
+    for(const r of records.filter(r=>r.placeType)){
+      assert.equal(r.coverage,Object.keys(r.pictures)[0]||'No dedicated image');
+      for(const [group,refs] of Object.entries(r.pictures)){
+        for(const ref of refs){
+          const related=index.get(ref);
+          assert(related.image&&related.series===r.series,ref);
+          if(group==='Depiction')assert(!['Site analogue','Landscape comparison'].includes(related.category)&&related.kind!=='map',ref);
+          if(group==='Map detail')assert.equal(related.kind,'map');
+        }
+      }
+    }
+    for(const r of additions){
+      assert(r.accessed&&r.design&&r.note&&r.pair?.length===2&&!r.duplicates,r.id);
+      if(r.download)assert(r.download.startsWith('https://')&&r.url,r.id);
+    }
+    for(const [place,study] of [['aroughs',22],['daret',10]]){
+      const entry=index.get('inheritance/places-'+place);
+      assert.equal(entry.studies[0],'inheritance/settlements-'+study);
+      assert.equal(entry.design,index.get(entry.studies[0]).design);
+    }
+    assert(index.get('asoiaf/relief-13').pair.includes('asoiaf/recon-20'));
+    assert(index.get('malazan/field-6').pair.includes('malazan/field-0'));
+    assert(index.get('inheritance/field-0').pair.includes('inheritance/companion-4'));
     assert.equal(ids.size,records.length);
     const photos=new Set();
     const artists=records.filter(r=>r.status==='Saved artwork');
@@ -94,13 +121,59 @@ async function verify(){
     for(const id of series){
       await p.click('#art');
       await p.selectOption('#series',id);
-      assert.equal(await p.locator('.card img').count(),artists.filter(r=>r.series===id).length);
+      assert.equal(await p.locator('.card img').count(),Math.min(30,artists.filter(r=>r.series===id).length));
       await p.locator('.card > button').first().click();
       await p.getByRole('button',{name:'Compare these images'}).click();
       assert.equal(await p.locator('.duo .inspect img').count(),2);
       assert(await p.locator('.duo article').first().getByText('Image online ↗').isVisible());
       await p.keyboard.press('Escape');
     }
+    await p.click('#latest');
+    await p.check('#images');
+    assert.equal(await p.locator('#count').innerText(),additions.length+' references');
+    await p.click('#models');
+    const builds=records.filter(r=>r.image&&(r.category==='Reconstruction'||r.kind==='model'));
+    assert.equal(await p.locator('#count').innerText(),builds.length+' references');
+    for(const id of series){
+      await p.selectOption('#series',id);
+      assert.equal(await p.locator('#count').innerText(),builds.filter(r=>r.series===id).length+' references');
+    }
+    await p.selectOption('#series','malazan');
+    await p.fill('#q','spawn v1');
+    await p.locator('.card > button').first().click();
+    assert.equal(await p.locator('.inspect img').getAttribute('src'),index.get('malazan/field-6').image);
+    await p.keyboard.press('Escape');
+    await p.click('#places');
+    assert.equal(await p.locator('#count').innerText(),cities.length+' places');
+    for(const id of series){
+      await p.selectOption('#series',id);
+      assert.equal(await p.locator('#count').innerText(),cities.filter(r=>r.series===id).length+' places');
+    }
+    await p.selectOption('#series','inheritance');
+    await p.selectOption('#pictureType','Analogue');
+    assert.equal(await p.locator('#count').innerText(),cities.filter(r=>r.series==='inheritance'&&r.coverage==='Analogue').length+' places');
+    await p.selectOption('#pictureType','Depiction');
+    await p.fill('#q','Ilirea');
+    for(const width of [1280,680,380]){
+      await p.setViewportSize({width,height:850});
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await p.locator('.card > button').first().click();
+      assert.equal(await p.locator('#content h3').innerText(),'Urû’baen');
+      assert(await p.locator('#viewer').evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+      const target=p.locator('.pictures button').filter({hasText:'under the stone shelf'});
+      await target.click();
+      await p.getByRole('button',{name:'Compare these images'}).click();
+      assert.deepEqual(await p.locator('.duo .inspect img').evaluateAll(imgs=>imgs.map(im=>im.getAttribute('src'))),index.get('inheritance/field-0').pair.map(k=>index.get(k).image));
+      await p.click('#previous');
+      await p.click('#previous');
+      assert.equal(await p.locator('#content h3').innerText(),'Urû’baen');
+      await p.keyboard.press('Escape');
+    }
+    await p.setViewportSize({width:1280,height:850});
+    await p.click('#reset');
+    await p.selectOption('#series','inheritance');
+    if(process.env.CAPTURE)await p.screenshot({path:join(process.env.CAPTURE,'place-index.png')});
+    console.log(additions.length+' new images, '+builds.length+' builds, '+cities.length+' city records checked.');
     await p.click('#designs');
     const designs=records.filter(r=>Number.isInteger(r.designOrder));
     assert.equal(await p.locator('.card').count(),designs.length);

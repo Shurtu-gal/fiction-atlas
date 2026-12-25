@@ -13,9 +13,17 @@ const node=(tag,text,cn)=>{
 const btn=(text,click)=>{const n=node('button',text); n.onclick=click;return n};
 const norm=s=>String(s).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/['’‘]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const kinds={baseline:'Earlier atlas',art:'Artwork', map:'Map', place:'Place', terrain:'Terrain', model:'Model', source:'Source',context:'Context',study:'Study',lead:'Lead'};
-const keys=['series','kind','status','region','realm','era','creator','category'];
+const keys=['series','kind','status','region','realm','era','creator','category','placeType','pictureType'];
+const hints={
+  latest:'The four-world follow-up. Open a study to inspect the source, compare images and check what the reference can support.',
+  models:'Saved views of 3D models, physical relief and fan builds. These are reference stills. The source links lead to the original projects.',
+  places:'Start with the city register or change Place type to see other entries. Depictions include individual buildings and fan interpretations. An analogue shows another site with useful similarities.',
+};
 const modes={
   art:r=>r.status==='Saved artwork',
+  latest:r=>r.tags?.includes('Goal 1B'),
+  models:r=>r.image&&(r.category==='Reconstruction'||r.kind==='model'),
+  places:r=>Boolean(r.placeType),
   designs:r=>Number.isInteger(r.designOrder)&&r.pair?.length===2,
   pins:r=>r.status==='Board or album',
   maps:r=>r.kind==='map' && r.image,
@@ -29,6 +37,8 @@ function switchMode(id){
   for(const k of Object.keys(modes))$(k).setAttribute('aria-pressed',String(k===id));
   $('cards').className='mode-'+id;
   $('collections').hidden=id!=='pins';
+  $('hint').textContent=hints[id]||'';
+  $('hint').hidden=!hints[id];
   reset();
 }
 for(const id of Object.keys(modes))$(id).onclick=()=>switchMode(id);
@@ -40,6 +50,7 @@ const highlights=['inheritance/supplied-0','asoiaf/companion-6','middle-earth/co
 const score=r=>r.kind==='baseline'?16:highlights.includes(r.id)?highlights.indexOf(r.id):r.image?(r.kind==='art'?10:11):r.kind==='study'?12:r.url?13:r.kind==='place'?14:15;
 let trail=[];
 for(const r of records){
+  if(r.coverage)r.pictureType=r.coverage;
   words.set(r,norm([worlds[r.series],r.title,r.place,r.region,r.realm,r.era,r.aliases,r.tags,r.category,r.creator,r.uploader,r.note,r.context,r.design,r.source,r.locator,r.id,r.witnesses,r.further,r.inspection,r.precision].filter(Boolean).join(' ')));
 }
 // Deal cards in turns across the four worlds, including the first screen.
@@ -51,10 +62,15 @@ for(const id of series){
 records.sort((a,b)=>(order.get(a)??1000+score(a))-(order.get(b)??1000+score(b)));
 function options(){
   for(const k of keys){
+    if(['placeType','pictureType'].includes(k)&&mode!=='places'){
+      $(k).parentElement.hidden=true;
+      $(k).value='';
+      continue;
+    }
     const old=$(k).value;
     const rows=records.filter(r=>modes[mode](r)&&(k==='series'||!$('series').value||r.series===$('series').value));
     const values=[...new Set(rows.map(r=>r[k]).filter(Boolean))].sort();
-    $(k).replaceChildren(new Option('All',''),...values.map(v=>new Option(k==='series'?worlds[v]:k==='kind'?kinds[v]||v:v,v)));
+    $(k).replaceChildren(new Option('All',''),...values.map(v=>new Option(k==='series'?worlds[v]:k==='kind'?kinds[v]||v:k==='placeType'?v[0].toUpperCase()+v.slice(1):v,v)));
     if(values.includes(old))$(k).value=old;
     $(k).parentElement.hidden=values.length<2;
   }
@@ -103,19 +119,20 @@ function card(r){
     return n;
   }
   const open=btn('',()=>show([r]));
-  const plate=mode==='online'?null:r.links?.map(k=>byId.get(k)).find(p=>p.image);
+  const cover=byId.get(Object.values(r.pictures||{}).flat()[0]);
+  const plate=mode==='places'?cover:mode==='online'?null:r.links?.map(k=>byId.get(k)).find(p=>p.image);
   const preview=r.image?image(r):plate?image(plate):node('span',kinds[r.kind]||r.kind);
   if(!r.image&&plate){
-    const cap=node('span',(plate.kind==='map'?'Related sheet · ':'Related image · ')+plate.title,'credit');
+    const cap=node('span',(mode==='places'?r.coverage+' · ':plate.kind==='map'?'Related sheet · ':'Related image · ')+plate.title,'credit');
     open.append(preview,cap);
   }else open.append(preview);
   preview.className='art';
   const info=node('span',null,'info');
-  info.append(node('span',worlds[r.series]+' · '+(r.category||kinds[r.kind]||r.kind),'tag'),node('strong',r.title));
+  info.append(node('span',worlds[r.series]+' · '+(r.placeType||r.category||kinds[r.kind]||r.kind),'tag'),node('strong',r.title));
   info.append(
     node('span',(r.note||r.source||r.region||'').slice(0,135)+((r.note||'').length>135?'…':'')));
   open.append(info);
-  const footer=node('footer');footer.append(node('span',r.dimensions||r.status),pick(r));
+  const footer=node('footer');footer.append(node('span',mode==='places'?r.coverage:r.dimensions||r.status),pick(r));
   n.append(open,footer);return n;
 }
 function detail(r){
@@ -155,11 +172,26 @@ function detail(r){
   }
   const actions=node('div',null,'row');
   if(r.url&&/^https?:\/\//i.test(r.url))actions.append(link(r.url,'Source online ↗'));
+  if(/^https:\/\//i.test(r.preview||'')&&r.preview!==r.url)actions.append(link(r.preview,'Creator preview ↗'));
   if(r.download&&!r.temporaryLink)actions.append(link(r.download,'Image online ↗'));
   if(r.image)actions.append(link(r.image,'Original size ↗'));
   for(const [title,url] of r.further||[])if(/^https?:/.test(url))actions.append(link(url,title+' online ↗'));
   if(r.pair&&trail.at(-1).length===1)actions.append(btn('Compare these images',()=>show(r.pair.map(id=>byId.get(id)),true)));
   actions.append(pick(r));n.append(actions);
+  const linked=new Set();
+  for(const [type,ids] of Object.entries(r.pictures||{})){
+    n.append(node('h4',type+' · '+ids.length,'tag'));
+    const strip=node('div',null,'pictures');
+    for(const id of ids){
+      const ref=byId.get(id);
+      linked.add(id);
+      const b=btn('',()=>show([ref],true));
+      b.append(image(ref),node('span',ref.title));
+      strip.append(b);
+    }
+    n.append(strip);
+  }
+  if(r.coverage==='No dedicated image')n.append(node('p','No dedicated image is indexed. Check the regional notes and related records below.'));
   for(const [heading,value] of [['File',[r.dimensions,r.accessed].filter(Boolean).join(' · ')],['Orientation',r.orientation],['Observation',r.note],['Regional evidence',r.context],['Drawing guidance',r.design],['Evidence',[r.source===r.url?'':r.source,r.locator,!r.download&&r.creator,r.inspection,r.precision].filter(Boolean).join(' · ')],['Other names and subjects',r.aliases?.join(' · ')],['Use',r.download?'Private reference only. See the offline inventory for provenance and restrictions.':r.rights],['Record',r.id]]){
     if(value)n.append(node('h4',heading,'tag'),node('p',value));
   }
@@ -170,9 +202,10 @@ function detail(r){
     n.append(d);
   }
   for(const [name,keys] of [['Saved visual references',r.visuals],['Research notes',r.studies],['Related records',r.links],['Regional comparisons',r.regional],['Identical image files',r.duplicates]]){
-    if(!keys?.length)continue;
+    const remaining=keys?.filter(id=>!linked.has(id));
+    if(!remaining?.length)continue;
     n.append(node('h4',name,'tag'));
-    for(const id of keys){
+    for(const id of remaining){
       const related=byId.get(id);
       n.append(btn(related.title+(related.image?' · '+related.era:''),()=>show([related],true)));
     }
@@ -222,7 +255,7 @@ function report(){
       n.append(btn(status+' · '+count,()=>{modal.close();switchMode('all');$('series').value=id;options();$('status').value=status;render()}));
     }
     n.append(node('h4','Comparisons to review','tag'));
-    const sections=rows.filter(r=>r.kind==='study'&&r.tags?.includes('Review priority'));
+    const sections=rows.filter(r=>r.kind==='study'&&r.pair);
     for(const s of sections){
       const b=btn(s.title,()=>show([s]));b.className='study';n.append(b);
     }
@@ -234,9 +267,11 @@ function render(){
   for(const button of collections)button.setAttribute('aria-pressed',String($('category').value===button.dataset.set));
   const terms=norm($('q').value).split(' ').filter(Boolean);
   const filters=keys.filter(k=>$(k).value);
-  const matches=records.filter(r=>modes[mode](r)&&(!$('images').checked||r.image)&&filters.every(k=>r[k]===$(k).value)&&terms.every(t=>words.get(r).includes(t)||
+  const matches=records.filter(r=>modes[mode](r)&&(!$('images').checked||r.image||(mode==='places'&&Object.keys(r.pictures).length))&&filters.every(k=>r[k]===$(k).value)&&terms.every(t=>words.get(r).includes(t)||
     (mode==='designs'&&words.get(byId.get(r.pair[1])).includes(t))));
   if(mode==='designs')matches.sort((a,b)=>a.designOrder-b.designOrder||series.indexOf(a.series)-series.indexOf(b.series));
+  if(mode==='places')matches.sort((a,b)=>Number(b.coverage==='Depiction')-Number(a.coverage==='Depiction')||a.title.localeCompare(b.title));
+  if(mode==='latest'||mode==='models')matches.sort((a,b)=>(a.designOrder??99)-(b.designOrder??99)||Number(!a.image)-Number(!b.image));
   if(terms[0]){
     const rank=r=>{
       const title=norm(r.title),place=norm(r.place),query=terms.join(' ');
@@ -250,7 +285,7 @@ function render(){
   if(!matches.length&&mode!=='all'&&terms[0]){
     const q=$('q').value;
     $('count').replaceChildren(btn('Search all references for “'+q+'”',()=>{switchMode('all');$('q').value=q;render()}));
-  }else $('count').textContent=matches.length.toLocaleString('en-US')+(mode==='designs'?' pairs':' references');
+  }else $('count').textContent=matches.length.toLocaleString('en-US')+(mode==='designs'?' pairs':mode==='places'?' places':' references');
   $('compare').disabled=picks.size!==2;
   $('compare').textContent='Compare ('+picks.size+'/2)';
   $('tray').replaceChildren(...[...picks].map(r=>btn('× '+r.title,()=>toggle(r))));
@@ -260,12 +295,14 @@ function render(){
 }
 function reset(){
   $('q').value='';for(const k of keys)$(k).value='';
-  $('images').checked=false;limit=30;options();render();
+  $('images').checked=false;limit=30;options();
+  if(mode==='places')$('placeType').value='city';
+  render();
 }
 $('ready').textContent=records.length.toLocaleString('en-US')+' entries · 4 worlds · Offline collection';
 $('enter').onclick=()=>{$('welcome').hidden=true;main.hidden=false;const subject={'#aerial':'Aerial series','#winterfell':'Winterfell layouts','#montages':'Place montages','#boards':''}[location.hash];
   if(subject!==undefined)openCollection(subject);
-  else switchMode(['#maps','#context','#all','#designs'].includes(location.hash)?location.hash.slice(1):'art');
+  else switchMode(Object.hasOwn(modes,location.hash.slice(1))?location.hash.slice(1):'art');
   $('q').focus({preventScroll:true})};
 $('lock').onclick=()=>{main.hidden=true;$('welcome').hidden=false;picks.clear();$('q').value='';$('enter').focus()};
 $('compare').onclick=()=>show([...picks]);

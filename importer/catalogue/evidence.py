@@ -2,6 +2,7 @@
 from collections import defaultdict
 import json
 import re
+import unicodedata
 
 WORLDS = {'malazan': 'Malazan world', 'inheritance': 'Elëa',
           'middle-earth': 'Middle-earth', 'asoiaf': 'Known World'}
@@ -38,6 +39,36 @@ def status(row):
     if row['kind'] == 'study':
         return 'Place or area study'
     return 'Online reference' if row.get('url') else 'Prior inventory'
+
+
+def name_key(name):
+    return ''.join(c for c in unicodedata.normalize('NFD', name.casefold()) if c.isalnum())
+
+
+def place_index(records):
+    """Separate views of a subject from maps and comparators. Regional links alone never qualify."""
+    pictures = defaultdict(list)
+    for row in records:
+        if not row.get('image') or row['kind'] not in ('art', 'map', 'model', 'context'):
+            continue
+        for subject in row.get('subjects', [row['place']]):
+            pictures[row['series'], name_key(subject)].append(row)
+    for place in records:
+        if place['kind'] != 'place' or not place['id'].split('/')[1].startswith(('places-', 'gazetteer-')):
+            continue
+        place['placeType'] = place['tags'][-1]
+        photos = {'Depiction': [], 'Map detail': [], 'Analogue': []}
+        for pic in pictures[place['series'], name_key(place['place'])]:
+            if (pic.get('category') in ('Site analogue', 'Landscape comparison')
+                    or {'Context only', 'Contextual comparison'}.intersection(pic.get('tags', []))):
+                group = 'Analogue'
+            elif pic['kind'] == 'map':
+                group = 'Map detail'
+            else:
+                group = 'Depiction'
+            photos[group].append(pic['id'])
+        place['pictures'] = {k:v for k,v in photos.items() if v}
+        place['coverage'] = next(iter(place['pictures']), 'No dedicated image')
 
 
 def annotate(records, folder):
@@ -127,7 +158,10 @@ def annotate(records, folder):
                 if key.startswith('malazan/gazetteer-'):
                     r.setdefault('studies', []).extend(parent.get('studies', []))
             if r.get('studies'):
-                r['studies']=list(dict.fromkeys(r['studies']))
+                # A regional study may link several places. Prefer the place's own brief.
+                r['studies']=sorted(dict.fromkeys(r['studies']), key=lambda k: (
+                    name_key(lookup[k]['place']) != name_key(r['place']),
+                    not k.startswith(r['series'] + '/settlements-')))
                 if not r.get('design'):
                     r['design']=lookup[r['studies'][0]].get('design','')
         if r.get('studies') and r['kind']=='terrain' and not r.get('design'):
@@ -137,3 +171,4 @@ def annotate(records, folder):
             r.update(note=study['note'],design=study['design'],
                      inspection='Linked regional study · '+study['title'],
                      precision='Regional comparison • the working label may be descriptive')
+    place_index(records)

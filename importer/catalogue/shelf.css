@@ -42,3 +42,9 @@ dialog{width:min(96vw,1400px);max-width:96vw;background:var(--paper);color:inher
 
 .mode-designs .art{height:clamp(150px,12vw,235px);background:#122528}
 .mode-designs .art+.art{border-top:2px solid var(--paper)}
+#hint{max-width:90ch;color:var(--muted);font-size:.95rem}
+.mode-models .art,.mode-latest .art,.mode-places img.art{height:clamp(200px,16vw,300px);background:#122528}
+.pictures{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,175px),1fr));gap:.7rem}
+.pictures button{text-align:left;overflow:hidden;overflow-wrap:anywhere;padding:0;font-size:.85rem;align-self:stretch}
+.pictures span{display:block;padding:.55rem .7rem}
+#content .pictures img{display:block;object-fit:contain;background:#122528;height:134px}
