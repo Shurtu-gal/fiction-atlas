@@ -13,6 +13,10 @@ def status(row):
         return 'Earlier atlas'
     if 'Review priority' in row.get('tags', []):
         return 'Review priority'
+    if row.get('image') and 'External artwork' in row.get('tags', []):
+        return 'Saved artwork'
+    if row.get('image') and 'Board reference' in row.get('tags', []):
+        return 'Board or album'
     if row.get('image'):
         return 'Local image'
     if row.get('precision') == 'Sheet only':
@@ -96,6 +100,20 @@ def annotate(records, folder):
                 'art':'Artist interpretation',
                 'model':'Interpretive model',
             }.get('image' if r.get('image') else r['kind'],'Reference • verify against edition')
+    # Link art to the most specific available comparison and expose the reverse link.
+    # A curator can explicitly choose a comparator where a regional sheet would mislead.
+    for r in records:
+        if not r.get('download'):
+            continue
+        if not r.get('image') or not r['download'].startswith('https://'):
+            raise ValueError('Invalid download record '+r['id'])
+        linked = [lookup[k] for k in r.get('links', [])]
+        for target in linked:
+            target.setdefault('visuals', []).append(r['id'])
+        candidates = linked + [lookup[k] for row in linked for k in row.get('links', [])]
+        other = next((a for a in candidates if a.get('image') and a['sha256'] != r['sha256']), None)
+        if not r.get('pair') and other:
+            r['pair'] = [r['id'], other['id']]
     for r in records:
         if r['kind'] in ('place', 'map'):
             for key in [r['id'], *r.get('links', [])]:

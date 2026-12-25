@@ -17,8 +17,25 @@ async function verify(){
     const ids=new Set(records.map(r=>r.id));
     assert.equal(ids.size,records.length);
     const photos=new Set();
+    const artists=records.filter(r=>r.status==='Saved artwork');
+    const boards=records.filter(r=>r.status==='Board or album');
+    assert.equal(new Set(artists.map(r=>r.sha256)).size,artists.length);
+    const series=[...new Set(records.map(r=>r.series))];
+    assert.equal(series.length,4);
+    for(const id of series){
+      const group=artists.filter(r=>r.series===id);
+      assert(group.length>=8,id+' has fewer than eight art references');
+      assert(new Set(group.map(r=>r.creator)).size>=3,id+' has fewer than three creators');
+      for(const r of group){
+        assert(!r.duplicates&&r.pair?.length===2&&r.image&&r.download&&r.accessed&&r.design&&r.note,r.id);
+        assert.equal(r.pair[0],r.id);
+        assert(r.links.some(k=>records.find(i=>i.id===k).visuals?.includes(r.id)),r.id);
+      }
+    }
+    assert(boards.some(r=>r.url.includes('438186238761903978')));
+    assert(boards.filter(r=>r.category==='Aerial series').length>=16);
     for(const r of records){
-      for(const key of ['links','studies','regional','pair','duplicates']){
+      for(const key of ['links','studies','regional','pair','duplicates','visuals']){
         for(const ref of r[key]||[])assert(ids.has(ref),r.id+' has a broken '+key+' reference');
       }
       for(const key of ['creator','source','place','realm','region','era','rights','inspection','precision','note']){
@@ -49,11 +66,52 @@ async function verify(){
       for(const r of images){
         let im=new Image(); im.src=r.image;
         try{await im.decode()}catch{throw Error(r.image)}
+        if(r.download&&r.dimensions!==im.naturalWidth+' × '+im.naturalHeight)throw Error('Wrong dimensions '+r.image+' '+im.naturalWidth+'x'+im.naturalHeight+' vs '+r.dimensions);
       }
       const ids=new Set(window.ARCHIVE.records.map(r=>r.id));
       for(const r of window.ARCHIVE.records)for(const k of r.links||[])if(!ids.has(k))throw Error(k);
       return images.length;
     });
+    assert.equal(await p.locator('#art').getAttribute('aria-pressed'),'true');
+    const first=await p.locator('.card img').evaluateAll(imgs=>imgs.slice(0,4).map(i=>i.getAttribute('src').split('/')[0]));
+    assert.equal(new Set(first).size,4);
+    for(const width of [1280,680,380]){
+      await p.setViewportSize({width,height:850});
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      if(process.env.CAPTURE)await p.screenshot({path:join(process.env.CAPTURE,'art-'+width+'.png')});
+    }
+    await p.setViewportSize({width:1280,height:850});
+    await p.click('#filters summary');
+    await p.selectOption('#creator',artists[0].creator);
+    assert.equal(await p.locator('.card').count(),artists.filter(r=>r.creator===artists[0].creator).length);
+    await p.click('#filters summary');
+    for(const id of series){
+      await p.click('#art');
+      await p.selectOption('#series',id);
+      assert.equal(await p.locator('.card img').count(),artists.filter(r=>r.series===id).length);
+      await p.locator('.card > button').first().click();
+      await p.getByRole('button',{name:'Compare these images'}).click();
+      assert.equal(await p.locator('.duo .inspect img').count(),2);
+      assert(await p.locator('.duo article').first().getByText('Image online ↗').isVisible());
+      await p.keyboard.press('Escape');
+    }
+    await p.click('#pins');
+    for(const set of ['Aerial series','Winterfell layouts','Place montages','Imgur albums','Regional comparisons']){
+      await p.locator('#collections [data-set="'+set+'"]').click();
+      assert.equal(await p.locator('.card img').count(),boards.filter(b=>b.category===set).length);
+    }
+    await p.locator('#collections [data-set=""]').click();
+    await p.fill('#q','Winterfell');
+    assert(await p.locator('.card').count()>=8);
+    await p.click('#context');
+    assert(await p.locator('.card img').count()>5);
+    await p.click('#maps');
+    await p.fill('#q','Seven Cities');
+    assert(await p.locator('.card img').count()>=2);
+    await p.click('#online');
+    assert.equal(await p.locator('.card img').count(),0);
+    await p.click('#all');
+    console.log(artists.length+' finished artworks, '+boards.length+' board/album references and all downloaded dimensions checked.');
     for (const width of [1280,680,380]){
       await p.setViewportSize({width,height:850});
       await p.click('#reset');

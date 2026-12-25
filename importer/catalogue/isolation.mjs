@@ -13,6 +13,9 @@ const scratch='.review/goal1/'+key;
 const inventory=JSON.parse(await readFile('research/inventory.json','utf8'));
 const probes=[probe,probe+'?raw','research/index.html','research/archive.js','research/inventory.json',
   'research/'+inventory.records.find(r=>r.image).image,
+  'research/'+inventory.records.find(r=>r.status==='Saved artwork').image,
+  'research/'+inventory.records.find(r=>r.status==='Board or album').image,
+  'research/portable/Fiction-Atlas-Research.zip',
   '@fs/'+resolve(probe),scratch,scratch+'?raw'];
 const marker='archive-only-'+randomUUID();
 const privateImages=new Set(inventory.records.filter(r=>r.image).map(r=>r.sha256));

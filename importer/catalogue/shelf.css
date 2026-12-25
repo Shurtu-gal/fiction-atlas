@@ -29,3 +29,13 @@ dialog{width:min(96vw,1400px);max-width:96vw;background:var(--paper);color:inher
 @media(max-width:650px){#content .duo .inspect,.duo .inspect{height:31vh}dialog form h2{font-size:1.1rem}dialog form button{padding:.5rem}.duo .image-tools input{width:100%;flex-basis:78%}.duo .image-tools{gap:.2rem}}
 
 #content article p{white-space:pre-line}#content .study{display:block;text-align:left;width:100%;margin:.5rem auto;background:transparent;border-color:var(--rule)}#content .study:hover{background:#174e4a}
+
+#modes{display:flex;flex-wrap:wrap;gap:.38rem;margin:1.1rem auto}#modes button{border-radius:2em;padding:.55rem 1rem}
+#cards.mode-art,#cards.mode-pins{height:auto;background:none;display:grid;font:inherit;justify-content:normal;align-items:stretch;color:inherit}
+#cards.mode-art .art,#cards.mode-pins .art{height:clamp(210px,18vw,320px);background:#122528}
+@media(max-width:650px){#modes button{font-size:.84rem;padding:.5rem .72rem}#cards.mode-art .art,#cards.mode-pins .art{height:250px}}
+
+#collections{justify-content:flex-start;gap:.4rem;padding:.5rem 0;border-block:1px solid var(--rule)}
+#collections button{background:transparent;font-size:.85rem;padding:.48rem .65rem;border-color:transparent}
+#collections button[aria-pressed=true],#collections button:hover{background:#ebdec1;color:#193a38}
+#cards.mode-pins .art{height:clamp(290px,29vw,430px)}

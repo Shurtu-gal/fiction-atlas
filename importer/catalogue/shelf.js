@@ -13,7 +13,24 @@ const node=(tag,text,cn)=>{
 const btn=(text,click)=>{const n=node('button',text); n.onclick=click;return n};
 const norm=s=>String(s).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/['’‘]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const kinds={baseline:'Earlier atlas',art:'Artwork', map:'Map', place:'Place', terrain:'Terrain', model:'Model', source:'Source',context:'Context',study:'Study',lead:'Lead'};
-const keys=['series','kind','status','region','realm','era'];
+const keys=['series','kind','status','region','realm','era','creator','category'];
+const modes={
+  art:r=>r.status==='Saved artwork',
+  pins:r=>r.status==='Board or album',
+  maps:r=>r.kind==='map' && r.image,
+  context:r=>r.image && (r.kind==='context'||r.tags?.includes('Artist preview')) && !modes.pins(r),
+  all:()=>true,
+  online:r=>!r.image && (r.url || ['Sheet only','Access gap','Partial view','Lead only'].includes(r.status)),
+};
+let mode='art';
+function switchMode(id){
+  mode=id;
+  for(const k of Object.keys(modes))$(k).setAttribute('aria-pressed',String(k===id));
+  $('cards').className='mode-'+id;
+  $('collections').hidden=id!=='pins';
+  reset();
+}
+for(const id of Object.keys(modes))$(id).onclick=()=>switchMode(id);
 const words=new Map();
 const picks=new Set();
 let limit=30;
@@ -22,18 +39,32 @@ const highlights=['inheritance/supplied-0','asoiaf/companion-6','middle-earth/co
 const score=r=>r.kind==='baseline'?16:highlights.includes(r.id)?highlights.indexOf(r.id):r.image?(r.kind==='art'?10:11):r.kind==='study'?12:r.url?13:r.kind==='place'?14:15;
 let trail=[];
 for(const r of records){
-  words.set(r,norm([worlds[r.series],r.title,r.place,r.region,r.realm,r.era,r.aliases,r.tags,r.creator,r.note,r.context,r.design,r.source,r.locator,r.id,r.witnesses,r.further,r.inspection,r.precision].filter(Boolean).join(' ')));
+  words.set(r,norm([worlds[r.series],r.title,r.place,r.region,r.realm,r.era,r.aliases,r.tags,r.category,r.creator,r.uploader,r.note,r.context,r.design,r.source,r.locator,r.id,r.witnesses,r.further,r.inspection,r.precision].filter(Boolean).join(' ')));
 }
-records.sort((a,b)=>score(a)-score(b));
+// Deal cards in turns across the four worlds, including the first screen.
+const order=new Map();
+const series=Object.keys(worlds);
+for(const id of series){
+  records.filter(r=>r.series===id&&modes.art(r)).forEach((r,i)=>order.set(r,i*series.length+series.indexOf(id)));
+}
+records.sort((a,b)=>(order.get(a)??1000+score(a))-(order.get(b)??1000+score(b)));
 function options(){
   for(const k of keys){
     const old=$(k).value;
-    const rows=k==='series'||!$('series').value?records:records.filter(r=>r.series===$('series').value);
+    const rows=records.filter(r=>modes[mode](r)&&(k==='series'||!$('series').value||r.series===$('series').value));
     const values=[...new Set(rows.map(r=>r[k]).filter(Boolean))].sort();
     $(k).replaceChildren(new Option('All',''),...values.map(v=>new Option(k==='series'?worlds[v]:k==='kind'?kinds[v]||v:v,v)));
     if(values.includes(old))$(k).value=old;
+    $(k).parentElement.hidden=values.length<2;
   }
 }
+function openCollection(subject){
+  switchMode('pins');
+  $('category').value=subject;
+  render();
+}
+const collections=[...document.querySelectorAll('#collections button')];
+for(const button of collections)button.onclick=()=>openCollection(button.dataset.set);
 function toggle(r){
   if(picks.has(r)) picks.delete(r);
   else if(picks.size<2) picks.add(r);
@@ -56,7 +87,7 @@ function link(url,text){
 function card(r){
   const n=node('article',null,'card');
   const open=btn('',()=>show([r]));
-  const plate=r.links?.map(k=>byId.get(k)).find(p=>p.image);
+  const plate=mode==='online'?null:r.links?.map(k=>byId.get(k)).find(p=>p.image);
   const preview=r.image?image(r):plate?image(plate):node('span',kinds[r.kind]||r.kind);
   if(!r.image&&plate){
     const cap=node('span',(plate.kind==='map'?'Related sheet · ':'Related image · ')+plate.title,'credit');
@@ -64,10 +95,11 @@ function card(r){
   }else open.append(preview);
   preview.className='art';
   const info=node('span',null,'info');
-  info.append(node('span',worlds[r.series]+' · '+(kinds[r.kind]||r.kind),'tag'),node('strong',r.title),
+  info.append(node('span',worlds[r.series]+' · '+(r.category||kinds[r.kind]||r.kind),'tag'),node('strong',r.title));
+  info.append(
     node('span',(r.note||r.source||r.region||'').slice(0,135)+((r.note||'').length>135?'…':'')));
   open.append(info);
-  const footer=node('footer');footer.append(node('span',r.status),pick(r));
+  const footer=node('footer');footer.append(node('span',r.dimensions||r.status),pick(r));
   n.append(open,footer);return n;
 }
 function detail(r){
@@ -107,11 +139,12 @@ function detail(r){
   }
   const actions=node('div',null,'row');
   if(r.url&&/^https?:\/\//i.test(r.url))actions.append(link(r.url,'Source online ↗'));
+  if(r.download)actions.append(link(r.download,'Image online ↗'));
   if(r.image)actions.append(link(r.image,'Original size ↗'));
   for(const [title,url] of r.further||[])if(/^https?:/.test(url))actions.append(link(url,title+' online ↗'));
-  if(r.pair&&!(r.kind==='baseline'&&trail.at(-1).length===2))actions.append(btn('Compare these images',()=>show(r.pair.map(id=>byId.get(id)),true)));
+  if(r.pair&&trail.at(-1).length===1)actions.append(btn('Compare these images',()=>show(r.pair.map(id=>byId.get(id)),true)));
   actions.append(pick(r));n.append(actions);
-  for(const [heading,value] of [['Orientation',r.orientation],['Observation',r.note],['Regional evidence',r.context],['Drawing guidance',r.design],['Evidence',[r.source,r.locator,r.creator,r.inspection,r.precision].filter(Boolean).join(' · ')],['Other names and subjects',r.aliases?.join(' · ')],['Use',r.rights],['Record',r.id]]){
+  for(const [heading,value] of [['File',[r.dimensions,r.accessed].filter(Boolean).join(' · ')],['Orientation',r.orientation],['Observation',r.note],['Regional evidence',r.context],['Drawing guidance',r.design],['Evidence',[r.source===r.url?'':r.source,r.locator,!r.download&&r.creator,r.inspection,r.precision].filter(Boolean).join(' · ')],['Other names and subjects',r.aliases?.join(' · ')],['Use',r.download?'Private reference only. See the offline inventory for provenance and restrictions.':r.rights],['Record',r.id]]){
     if(value)n.append(node('h4',heading,'tag'),node('p',value));
   }
   if(r.witnesses?.length){
@@ -120,7 +153,7 @@ function detail(r){
     for(const s of r.witnesses)d.append(node('p',s));
     n.append(d);
   }
-  for(const [name,keys] of [['Research notes',r.studies],['Related records',r.links],['Regional comparisons',r.regional],['Identical image files',r.duplicates]]){
+  for(const [name,keys] of [['Saved visual references',r.visuals],['Research notes',r.studies],['Related records',r.links],['Regional comparisons',r.regional],['Identical image files',r.duplicates]]){
     if(!keys?.length)continue;
     n.append(node('h4',name,'tag'));
     for(const id of keys){
@@ -170,7 +203,7 @@ function report(){
     const n=node('article');n.append(node('h3',title),node('p',rows.length+' entries · '+rows.filter(r=>r.image).length+' local images'));
     const tally={}; for(const r of rows)tally[r.status]=(tally[r.status]||0)+1;
     for(const [status,count] of Object.entries(tally)){
-      n.append(btn(status+' · '+count,()=>{modal.close();reset();$('series').value=id;options();$('status').value=status;render()}));
+      n.append(btn(status+' · '+count,()=>{modal.close();switchMode('all');$('series').value=id;options();$('status').value=status;render()}));
     }
     n.append(node('h4','Comparisons to review','tag'));
     const sections=rows.filter(r=>r.kind==='study'&&r.tags?.includes('Review priority'));
@@ -182,9 +215,10 @@ function report(){
   display('Coverage & gaps',items);
 }
 function render(){
+  for(const button of collections)button.setAttribute('aria-pressed',String($('category').value===button.dataset.set));
   const terms=norm($('q').value).split(' ').filter(Boolean);
   const filters=keys.filter(k=>$(k).value);
-  const matches=records.filter(r=>(!$('images').checked||r.image)&&filters.every(k=>r[k]===$(k).value)&&terms.every(t=>words.get(r).includes(t)));
+  const matches=records.filter(r=>modes[mode](r)&&(!$('images').checked||r.image)&&filters.every(k=>r[k]===$(k).value)&&terms.every(t=>words.get(r).includes(t)));
   if(terms[0]){
     const rank=r=>{
       const title=norm(r.title),place=norm(r.place),query=terms.join(' ');
@@ -195,7 +229,10 @@ function render(){
     };
     matches.sort((a,b)=>rank(a)-rank(b));
   }
-  $('count').textContent=matches.length.toLocaleString('en-US')+' references';
+  if(!matches.length&&mode!=='all'&&terms[0]){
+    const q=$('q').value;
+    $('count').replaceChildren(btn('Search all references for “'+q+'”',()=>{switchMode('all');$('q').value=q;render()}));
+  }else $('count').textContent=matches.length.toLocaleString('en-US')+' references';
   $('compare').disabled=picks.size!==2;
   $('compare').textContent='Compare ('+picks.size+'/2)';
   $('tray').replaceChildren(...[...picks].map(r=>btn('× '+r.title,()=>toggle(r))));
@@ -208,7 +245,10 @@ function reset(){
   $('images').checked=false;limit=30;options();render();
 }
 $('ready').textContent=records.length.toLocaleString('en-US')+' entries · 4 worlds · Offline collection';
-$('enter').onclick=()=>{$('welcome').hidden=true;main.hidden=false;reset();$('q').focus()};
+$('enter').onclick=()=>{$('welcome').hidden=true;main.hidden=false;const subject={'#aerial':'Aerial series','#winterfell':'Winterfell layouts','#montages':'Place montages','#boards':''}[location.hash];
+  if(subject!==undefined)openCollection(subject);
+  else switchMode(['#maps','#context','#all'].includes(location.hash)?location.hash.slice(1):'art');
+  $('q').focus({preventScroll:true})};
 $('lock').onclick=()=>{main.hidden=true;$('welcome').hidden=false;picks.clear();$('q').value='';$('enter').focus()};
 $('compare').onclick=()=>show([...picks]);
 $('reset').onclick=reset;
