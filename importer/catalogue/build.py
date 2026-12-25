@@ -7,6 +7,7 @@ import argparse
 import json
 import re
 import shutil
+import subprocess
 import unicodedata
 
 HERE = Path(__file__).resolve().parent
@@ -96,6 +97,13 @@ def malazan(books):
     root = LIB / 'malazan' / 'research'
     inv = (root/'book-plates.md').read_text()
     net = (root/'plate-register.md').read_text()
+    info = json.loads(subprocess.check_output(['node', HERE/'malazan.mjs'],cwd=ROOT))
+    guides = {(ref,slug(item['name'])):item for item in info['guides'] for ref in item['sheets']}
+    gazetteer = {(ref,slug(item['name'])):item for item in info['places'] for ref in item['sheets']}
+    mentions = {}
+    for volume, entries in json.loads((root/'mentions.json').read_text()).items():
+        for item in entries:
+            mentions.setdefault(item['place'], f"Name witness only · {volume} · {item['section']} ¶{item['paragraph']}")
     forms = {}
     for i,m in enumerate(re.finditer(r'^\| ([^|]+) \| 1 · (.+?) \|$', inv, re.M),1):
         for j,file in enumerate(re.findall(r'\x60([^\x60]+)\x60',m[2]),1):
@@ -124,10 +132,31 @@ def malazan(books):
                         'Local plan':'Use the city’s internal frame. Confirm the approach on the regional sheet.',
                         'Regional guides':'Compare the labelled feature with the neighbouring region before drawing its extent.',
                         'World destinations':'Check the connection to its host landscape against this plate.'}.get(heading,'')
-                add('malazan',f'{key}-{j}-{slug(name)}',title=name,place=name,kind='place',region=region,
+                lookup=(key,slug(name))
+                match=(gazetteer if heading=='World destinations' else guides).get(lookup,{})
+                row=add('malazan',f'{key}-{j}-{slug(name)}',title=name,place=name,kind='place',region=region,
                     era=book,realm='Malazan world',inspection=BASIS,tags=[heading],aliases=aliases[name],
                     source=f'{book} · sheet {key} · {member}',note=heading+' · '+region,design=design,
                     links=[s['id']],precision='Sheet only' if heading=='On the sheet only' else '')
+                if match:
+                    row['note']=match['note']
+                    row['tags'].append(match['kind'])
+                    if heading=='World destinations':
+                        row['links'].append('malazan/gazetteer-'+match['id'])
+                    if match['kind']=='town':
+                        row['design']='Keep the settlement near the printed symbol. Street geometry, population and fortifications require separate evidence.'
+    for item in info['places']:
+        refs=item['sheets']
+        source=item['source']
+        local=[('malazan/plate-'+r) for r in refs]
+        add('malazan','gazetteer-'+item['id'],title=item['name'],place=item['name'],kind='place',
+            region=' · '.join(refs) or 'Beyond opening sheets',realm='Malazan world',era='Physical gazetteer',
+            inspection=BASIS,tags=['Gazetteer',item['kind']],aliases=item.get('aliases',[]),
+            source='Physical gazetteer · '+item['id'] if source.startswith('http') else source,
+            url=source if source.startswith('http') else '', locator=mentions.get(item['id'],''),
+            note=item['note'],links=local,precision='Regional marker' if item.get('approximate') else 'Atlas anchor',
+            design='Confirm scale from the regional plate before assigning local geometry. The earliest name witness alone does not establish a site.')
+    malazan_context(root)
     for line in (root/'map-catalogue.md').read_text().splitlines():
         parts = [x.strip() for x in line.strip('|').split('|')]
         if len(parts)<5 or not parts[0].isdigit():
@@ -136,6 +165,26 @@ def malazan(books):
         add('malazan','catalogue-'+parts[0],title=name,place=name,kind='map',url=url,
             inspection='Previously catalogued • page description',source='Malazan Maps · '+parts[2],
             note=clean(parts[4]),region=parts[3],rights='Reference link only.')
+
+
+def malazan_context(root):
+    # Preserve existing researcher notes and their separate source links when moving the archive.
+    for source in ['world-geography','city-sites']:
+        for i,line in enumerate((root/(source+'.md')).read_text().splitlines()):
+            if not line.startswith('| '):
+                continue
+            values=[x.strip() for x in line.strip('|').split('|')]
+            if values[0] in ('City','Site','Town','Region','Published plate','---'):
+                continue
+            urls=re.findall(r'\[([^\]]+)\]\((https?://[^)]+)\)',line)
+            values=[re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',v).replace('*','').replace(chr(96),'') for v in values]
+            site=values[0]
+            add('malazan',source+'-'+str(i),title=site+' · '+('site study' if source=='city-sites' else 'regional comparison'),
+                kind='study',region=site,place=site,realm='Malazan world',era='Multiple editions',
+                creator='Earlier atlas review',source=source+'.md · row at line '+str(i+1),
+                url=urls[0][1] if urls else '',further=urls[1:],inspection='Prior review • citations carried forward',
+                note=values[1],design=values[2] if len(values)>2 else 'Use the regional sheet for local geometry. Preserve disagreements about continental extent.',
+                aliases=[title for title,_ in urls])
 
 
 def import_research():
