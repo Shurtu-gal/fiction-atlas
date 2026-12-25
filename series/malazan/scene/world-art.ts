@@ -1,4 +1,4 @@
-import { registerShelf, shelfField, shorelineCoverage } from '../../../engine/terrain/coastal-ink.ts';
+import { registerRelief, registerShelf, shelfField, shorelineCoverage } from '../../../engine/terrain/coastal-ink.ts';
 import { valleyWash } from '../../../engine/terrain/chart-art.ts';
 import { inciseSlopes } from '../../../engine/terrain/drainage.ts';
 export { lakeOutline } from './lake-azur.ts';
@@ -578,6 +578,7 @@ export function createWorldArt(adaptiveWater = true) {
   const landContext = landPaint.getContext('2d')!;
   landContext.scale(ratio, ratio);
   const { shade, peaks, canopy } = paintedRelief(heights,valley);
+  registerRelief(canvas,peaks,shade.width,shade.height);
   landContext.drawImage(shade, 0, 0, width, height);
   drawContours(landContext, heights);
   engraveSlopes(landContext, peaks);

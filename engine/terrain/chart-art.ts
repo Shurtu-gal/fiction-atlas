@@ -2,6 +2,7 @@ import {fleck,paperNoise,engraveRelief} from './engraving.ts';
 export {paperNoise} from './engraving.ts';
 import { waterSegmentDistanceSq,waterBounds,waterPolygonSampler,type WaterPoint,type WaterGeometry } from './water.ts';
 import {inciseSlopes} from './drainage.ts';
+import {registerRelief} from './coastal-ink.ts';
 import {chartStand,riversideGrove} from './stand.ts';
 import type { CoverField } from './cover.ts';
 import * as THREE from 'three';
@@ -152,7 +153,9 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
 
   const { width, height } = ctx.canvas;
   const forest=new Uint8Array(width*height);
-  const engraving=engraveRelief(elevations,columns,rows,width,height);
+  const surface=new Float32Array(width*height);
+  const engraving=engraveRelief(elevations,columns,rows,width,height,0,surface);
+  registerRelief(ctx.canvas,surface,width,height);
   const picture = ctx.getImageData(0,0,width,height);
   const px = picture.data;
   for (let y=0; y<height; y++) {

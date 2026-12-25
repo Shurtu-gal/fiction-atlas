@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { chartGrain,cutBlock } from '../../assets/shaders/chart-grain.ts';
+import { reliefLight } from '../../assets/shaders/relief-light.ts';
 import { horizonInk } from '../../assets/shaders/horizon.ts';
 import { seaContours } from '../../assets/shaders/sea-contours.ts';
 
@@ -68,6 +69,21 @@ export function registerOutside(texture:THREE.Texture,field:{data:Uint8Array;col
 
 const blocks=new WeakMap<THREE.Texture,THREE.DataTexture>();
 const leases=new WeakMap<THREE.Texture,THREE.DataTexture>();
+const elevations=new WeakMap<HTMLCanvasElement,THREE.DataTexture>();
+
+// Keep the height samples used to light the paper. A single channel at
+// two samples per chart unit is enough to recover the direction of fall.
+// Both the chart and its moving insert borrow this field from the atlas.
+export function registerRelief(canvas:HTMLCanvasElement,surface:Float32Array,width:number,height:number){
+  if(surface.length!==width*height)throw Error('Invalid relief field');
+  const bytes=new Uint8Array(surface.length);
+  for(let i=0;i<surface.length;i++)bytes[i]=Math.min(255,Math.max(0,Math.round(surface[i]*12)));
+  const heightMap=new THREE.DataTexture(bytes,width,height,THREE.RedFormat);
+  heightMap.flipY=true;
+  heightMap.magFilter=heightMap.minFilter=THREE.LinearFilter;
+  heightMap.needsUpdate=true;
+  elevations.set(canvas,heightMap);
+}
 
 // A smoothed coverage field preserves the subpixel position of the inked
 // edge. Its half-coverage contour can be resampled at the current zoom.
@@ -107,6 +123,7 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
   if(!field)return material;
   const pad=margins.get(image)??0;
   const stride=field.length/(image.width*image.height);
+  const relief=elevations.get(image);
   let map=leases.get(chart);
   if(!map){
     const format=stride===4?THREE.RGBAFormat:stride===2?THREE.RGFormat:THREE.RedFormat;
@@ -127,6 +144,8 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
       blocks.set(chart,block);
     }
     const dispose=()=>{
+      relief?.dispose();
+      elevations.delete(image);
       blocks.get(chart)?.dispose();
       blocks.delete(chart);
       map!.dispose();
@@ -138,7 +157,7 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
   const compile=material.onBeforeCompile, key=material.customProgramCacheKey();
   const ratio={value:1};
   material.onBeforeRender=renderer=>{ratio.value=renderer.getPixelRatio();};
-  material.customProgramCacheKey=()=>key+'/shelf-'+stride+'-'+local;
+  material.customProgramCacheKey=()=>key+'/shelf-'+stride+'-'+local+'-'+Boolean(relief);
   material.onBeforeCompile=(shader,renderer)=>{
     compile.call(material,shader,renderer);
     shader.uniforms.sheetPad={value:pad};
@@ -153,9 +172,10 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
     const block=blocks.get(chart);
     const weight=local==='regional'?'detailBlend * vPigment.a':local?'detailBlend * paperCoverage':'0.';
     if(block)shader.uniforms.blockPrint={value:block};
+    if(relief)shader.uniforms.reliefHeight={value:relief};
     // Keep the last known woodcut density and the colour wash in register
     // over the open end of the sheet, before stamping individual crowns.
-    shader.fragmentShader=horizonInk+seaContours+(block?chartGrain:'')+
+    shader.fragmentShader=horizonInk+seaContours+(relief?reliefLight:'')+(block?chartGrain:'')+
       shader.fragmentShader.replace('#include <color_fragment>',[
         'vec4 inks=texture2D(coastField,sheetUV(vMapUv));',
         'diffuseColor.rgb=engraveCoast(diffuseColor.rgb,sheetUV(vMapUv));',

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {cutBlock} from '../assets/shaders/chart-grain.ts';
-import {registerShelf,withSeaContours} from '../engine/terrain/coastal-ink.ts';
+import {registerRelief,registerShelf,withSeaContours} from '../engine/terrain/coastal-ink.ts';
 
 test('the engraved surface is deterministic and keeps paper, trees, waves and tooth independent',()=>{
   const a=cutBlock(128);
@@ -32,6 +32,32 @@ test('a single woodcut texture serves both levels, released only with the world'
   sheet.addEventListener('dispose',()=>{releases++});
   texture.dispose();
   assert.equal(releases,1);
+});
+
+test('the chart and close material sample one north-up height field and release it on world switch',()=>{
+  const sheet={width:2,height:2} as HTMLCanvasElement;
+  const dry=new Uint8Array(4).fill(255);
+  const relief=new Float32Array([-1,4,12.5,27]);
+  assert.throws(()=>registerRelief(sheet,relief,3,2));
+  registerRelief(sheet,relief,2,2);
+  registerShelf(sheet,dry,dry,undefined,dry);
+  const texture=new THREE.CanvasTexture(sheet);
+  const read=(local:boolean|'regional')=>{
+    const material=withSeaContours(new THREE.MeshStandardMaterial(),texture,local);
+    const shader={...THREE.ShaderLib.standard,uniforms:{}} as THREE.WebGLProgramParametersWithUniforms;
+    material.onBeforeCompile(shader,{} as THREE.WebGLRenderer);
+    assert.match(shader.fragmentShader,/#define RELIEF_LIGHT/);
+    return shader.uniforms.reliefHeight.value as THREE.DataTexture;
+  };
+  const field=read(false);
+  assert.equal(field,read(true));
+  assert.equal(field,read('regional'));
+  assert.equal(field.flipY,true);
+  assert.deepEqual(field.image.data,new Uint8Array([0,48,150,255]));
+  let released=0;
+  field.addEventListener('dispose',()=>released++);
+  texture.dispose();
+  assert.equal(released,1);
 });
 
 import {valleyWash} from '../engine/terrain/chart-art.ts';

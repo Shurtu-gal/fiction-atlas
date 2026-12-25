@@ -239,7 +239,7 @@ export const groundColor = /* glsl */`
     // Fracture the large faces with intersecting, uneven planes. Use the
     // height of the same bed as the scans, including on sheer slopes.
     float exposed=rock+.45*cover.y*smoothstep(.05,.46,rock);
-    float cutWeight=exposed*(1.-smoothstep(.055,.23,rockFootprint));
+    float cutWeight=exposed*(1.-smoothstep(.097,.34,rockFootprint));
     if(cutWeight>.01){
       vec3 planeU=vec3(.76,.21,.52), planeV=vec3(-.21,1.32,.63);
       vec2 foldUV=vec2(dot(rockPoint,planeU),dot(rockPoint,planeV))+.58*wash.x;
@@ -250,9 +250,19 @@ export const groundColor = /* glsl */`
       float fault=rib.x-.5+.26*(split.x-.5);
       float gully=1.-smoothstep(.0,.13+rockFootprint,abs(fault));
       float facet=smoothstep(-.04,.04,fault);
-      washColor*=1.+cutWeight*(.21*facet-.05-.29*gully+.38*(split.x-.5));
+      washColor*=1.+cutWeight*(.30*facet-.058-.39*gully+.49*(split.x-.5));
       vec2 bevel=(rib.yz+.46*split.yz)*(2.*facet-1.);
       groundBump+=vec2(dot(foldX,bevel),dot(foldY,bevel))*(.49*cutWeight);
+      // Subdivide the face itself. A top-down projection smears into long
+      // vertical pixels when the camera approaches an escarpment.
+      vec2 bedding=vec2(dot(rockPoint,vec3(1.83,-.46,.86)),dot(rockPoint,vec3(.43,3.26,-.66)));
+      vec3 strata=groundMottle(bedding+vec2(rib.x,split.x)*.94);
+      vec3 chips=groundMottle(bedding*2.84+strata.x);
+      float ledge=strata.x+.32*(chips.x-.5);
+      float cleft=1.-smoothstep(.012,.142+rockFootprint,abs(ledge-.38));
+      float ledgeWeight=cutWeight*(1.-smoothstep(.029,.153,rockFootprint));
+      washColor*=1.+ledgeWeight*(.35*smoothstep(.37,.50,ledge)-.36*cleft-.12+.47*(chips.x-.5));
+      groundBump+=vec2(dot(foldX,strata.yz),dot(foldY,strata.yz))*.26*ledgeWeight;
     }
     // Keep reflected sky light in the hollows and fade to the chart at the apron.
     washColor*=1.-vCavity*vec3(.51,.43,.32);

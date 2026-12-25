@@ -117,7 +117,15 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         if(Math.abs(terrainShore(origin[0]+i,origin[1]+j))<9){bankNearby=true;break}
       }
     }
-    const columns=bankNearby?360:close?288:180;
+    // Resolve small summits on a third-unit grid even when the sheet has
+    // no river. Keep settlements and the low plains on their usual lattice.
+    let highland=false;
+    if(!panel && mountain && !bankNearby && recipe.relief){
+      for(let j=6;j<d&&!highland;j+=8)for(let i=6;i<w;i+=8){
+        if(recipe.relief(origin[0]+i,origin[1]+j)>4){highland=true;break;}
+      }
+    }
+    const columns=bankNearby||highland?360:close?288:180;
     const mesh=new THREE.PlaneGeometry(w,d,columns,columns*.75).rotateX(-Math.PI/2).translate(w/2,0,d/2);
     const p=mesh.getAttribute('position'), target=p.clone();
     const attributes=new Float32Array(p.count*4), uv=mesh.getAttribute('uv');

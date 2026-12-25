@@ -16,9 +16,10 @@ export function paperNoise(x:number,z:number) {
 // Shade a fine field of crags on the slopes of the registered height field.
 // The chart mesh remains the source of the silhouettes and the relief under
 // a road or a river. At a distance the finer cuts merge into a single face.
-export function engraveRelief(base: Float32Array,cols:number,rows:number,width:number,height:number,foot=0) {
+export function engraveRelief(base: Float32Array,cols:number,rows:number,width:number,height:number,foot=0,
+  surface=new Float32Array(width*height)) {
   if(base.length!==cols*rows || cols<2 || rows<2)throw Error('Invalid relief grid');
-  const surface=new Float32Array(width*height);
+  if(surface.length!==width*height)throw Error('Invalid engraving size');
   const light=new Int8Array(width*height);
   const sx=(cols-1)/width,sz=(rows-1)/height;
   for(let y=0;y<height;y++){

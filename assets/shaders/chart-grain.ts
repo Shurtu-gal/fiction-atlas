@@ -143,6 +143,9 @@ export const chartGrain=/* glsl */`
     // A few high lit lips separate exposed ridges from the darker
     // interlocking spurs. High snow and grass do not take up the ink.
     land+=vec3(.093,.064,.033)*dry*stone*cut*max(0.,crag)*(1.-light);
+    #ifdef RELIEF_LIGHT
+      land=resolveRidges(land,p,uv,footprint,local,keys,vec2(scrub.x,seam.x),split.x);
+    #endif
     // Read a shadow on the field side of the canopy edge. Only stamp
     // individual crowns when a branch spans enough pixels to be legible.
     float stand=keys.a;
