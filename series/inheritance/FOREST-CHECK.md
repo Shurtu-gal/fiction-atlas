@@ -23,3 +23,9 @@ Paolini's art desk documents changes between map drafts and the final printing. 
 ## Browser follow-up
 
 The new canopy samples the surrounding land cover beyond the local tile. Compare the original square cutoff above with `.review/regional1/{1280,680}-inheritance-region.png`. A tapered stand extends around the built area. The ring at this distance denotes location uncertainty. The ring does not mark the forest edge.
+
+## Second physical review
+
+The private Alagaësia print and colour sheet agree on the space between the Weldenvarden fringe and the southern outliers of the Hadarac. The revised wash has a narrow tail towards the southern foothills, an uneven shoulder east of the isolated desert hills and a wider transition on its open sides. The margin between scrub and sand is illustrative. The four outcrop groups, named positions and water controls stay registered. Low openings in the canopy and the colder flanks on the Spine and the Beors are artistic treatments of the existing terrain. They introduce no new clearing or pass into the reading data.
+
+The Eastern Reaches sheet indicates the direction of distant Alagaësia without a common scale and position. That evidence cannot establish a continuous join here.

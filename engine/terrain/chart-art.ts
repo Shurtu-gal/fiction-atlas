@@ -56,7 +56,7 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
   const canopy=new Float32Array(wash.length);
   const sand=new Float32Array(wash.length);
   const pigments=cover ? [0,1,2].map(()=>new Float32Array(wash.length)) : undefined;
-  const inks = {forest:[-105,-95,-58],desert:[43,0,-27],steppe:[15,8,1],tundra:[50,56,93],marsh:[-57,-27,-7]};
+  const inks = {forest:[-105,-95,-58],desert:[46,2,-15],steppe:[15,8,1],tundra:[50,56,93],marsh:[-57,-27,-7]};
   for (let j=0; j<rows; j++) for (let i=0; i<columns; i++) {
     const k = j*columns+i, x = i*step, z = j*step, h = elevations[k];
     const dx = (elevations[k+Number(i<columns-1)]-elevations[k-Number(i>0)])/(2*step);
@@ -76,10 +76,17 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       const {kind,weight}=cover(clamp(x+paperNoise(x*.055,z*.055)*14+paperNoise(x*.29,z*.24)*6,7,chartWidth-7),
         clamp(z+paperNoise(x*.08,z*.08)*11+paperNoise(x*.22,z*.27)*7,7,chartDepth-7));
       if(kind){
-        if(kind==='forest')canopy[k]=smoothstep(weight,.14,.65)*(1-.51*hill);
+        if(kind==='forest'){
+          // Stand-scale clearings and thinner trees around exposed summits.
+          // They change the visual density without inventing named meadows.
+          const grove=paperNoise(.038*x,.045*z)+.58*paperNoise(.115*x,.093*z);
+          const openness=smoothstep(grove,.22,.61);
+          canopy[k]=smoothstep(weight,.12,.75)*(1-.81*hill)*(1-.76*openness);
+        }
         if(kind==='desert')sand[k]=smoothstep(weight,.06,.96)*(1-hill);
         const flecks=kind==='forest'?paperNoise(x*.24,z*.24)*.36+paperNoise(x*.065,z*.09)*.32:0;
-        const blend=smoothstep(weight,.05,.91)*(1+flecks-.46*hill);
+        const coverLimit=kind==='forest'? .39+.61*canopy[k]:1.;
+        const blend=smoothstep(weight,.035,.985)*(1+flecks-.46*hill)*coverLimit;
         for(let c=0;c<3;c++)pigments[c][k]=inks[kind][c]*blend;
       }
     }
@@ -97,7 +104,7 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
     // between them so the desert never reads as an evenly ruled polygon.
     const drift=sand[k]?paperNoise(x*.018,z*.024):0;
     const swale=sand[k]?sand[k]*smoothstep(drift,-.2,.27)*(
-      9*Math.sin(.75*z+.38*x+18*drift+3*paperNoise(x*.084,z*.036))+
+      6*Math.sin(.72*z+.38*x+26*drift+5*paperNoise(x*.084,z*.036))+
       13*paperNoise(x*.055+drift,z*.23+drift)):0;
     wash[k] = lowland + swale - 9*stroke*smoothstep(slope,.09,.4)*hill;
   }
@@ -138,7 +145,7 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
         const shadedStone=(cliff-land[c])*stone+light*(light>0?68-c*3:64-c*10)+summit*(77+c*17)
           +cut*(cut>0?.90-c*.05:.85-c*.13)+crag*chip*38;
         const greens=c===0?-50+climate*77:c===1?-32+climate*41:-12+climate*9;
-        const dryEarth=scrub*((c===0?58:c===1?24:-11)*soil+(c===0?-11:c===1?-19:-7)*thirst);
+        const dryEarth=scrub*((c===0?56:c===1?36:31)*soil+(c===0?-9:c===1?-13:-4)*thirst);
         const river=c===0?-50:c===1?-18:0;
         const lagoon=shoal*(c===0?2:c===1?43:44)+foam*(c===0?44:35)+seaTone*32-9;
         const paper=(shadedStone+dryEarth+stain*(1-.46*stone)+pasture*greens+bank*river)*dry+lagoon*(1-dry);

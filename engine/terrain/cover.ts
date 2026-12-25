@@ -10,13 +10,21 @@ export interface LandCover {
 // Positive inside. A narrow transition lets each map soften the uncertain
 // edges of a biome without changing the shoreline or the ridge heights.
 export function compileCover(areas:readonly LandCover[]){
-  const layers=areas.map(({kind,points,holes=[]})=>({kind,bounds:waterBounds(points),distance:waterPolygonSampler([points,...holes],9)}));
+  // A dry basin has a gradual transition through scrub. Keep an abrupt
+  // forest opening on the same map by varying the blend per feature.
+  const layers=areas.map(({kind,points,holes=[]})=>{
+    const bounds=waterBounds(points);
+    const {right,left,bottom,top}=bounds;
+    const fringe=kind==='desert'? Math.max(8,Math.min(54,(right-left)*.24,(bottom-top)*.24)):8;
+    return {kind,bounds,fringe,distance:waterPolygonSampler([points,...holes],fringe+1)};
+  });
   return (x:number,z:number)=>{
     let closest=0,kind:LandCover['kind']|undefined;
     for(const layer of layers){
       const {left,right,top,bottom}=layer.bounds;
-      if(x<left-8 || x>right+8 || z<top-8 || z>bottom+8)continue;
-      const blend=Math.min(1,.5+layer.distance(x,z)/16);
+      const f=layer.fringe;
+      if(x<left-f || x>right+f || z<top-f || z>bottom+f)continue;
+      const blend=Math.min(1,.5+layer.distance(x,z)/(2*f));
       if(blend>closest){closest=blend;kind=layer.kind;}
     }
     return {kind,weight:closest};
