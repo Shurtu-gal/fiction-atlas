@@ -1,6 +1,6 @@
 # Fiction Atlas
 
-[Current handoff](HANDOFF.md) · [Supplied references](references/references.md) · [Shared engine](docs/shared-engine.md) · [Earlier plans](docs/archive/GOAL.md)
+[Original brief](INITIAL-PROMPT.md) · [Redesign phases](docs/redesign.md) · [Current handoff](HANDOFF.md) · [Supplied references](references/references.md) · [Shared engine](docs/shared-engine.md) · [Earlier plans](docs/archive/GOAL.md)
 
 The four map packs are Malazan, Inheritance, Middle-earth and A Song of Ice and Fire. The reader guide below covers Malazan.
 
