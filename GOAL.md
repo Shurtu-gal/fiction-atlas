@@ -4,9 +4,9 @@
 
 ## Current review
 
-**Goal 1B · Place coverage and 3D reference studies.** [How to open and verify the archive](importer/catalogue/README.md) · [Four separate goals](ROADMAP.md#four-separate-goals) · [Approved plan](https://chatgpt.com/space/page_8c6ed9e6e8d48191b047394b7d29bfa5)
+**[Goal 2 · Base maps, first review](BASE-MAPS.md)** · [How to open and verify the archive](importer/catalogue/README.md) · [Four separate goals](ROADMAP.md#four-separate-goals) · [Approved plan](https://chatgpt.com/space/page_8c6ed9e6e8d48191b047394b7d29bfa5)
 
-Only the research goal has approval. The first review is in `research/REVIEW.md`. The follow-up is in `research/VISUAL-REVIEW.md`. Keep the archive private and stop for reader review before any change to the maps. No goal starts automatically.
+Work on all four physical maps together. Pause around 600 credits into the 2,000-credit map budget. Keep the private research reviews in `research/REVIEW.md` and `research/VISUAL-REVIEW.md`. No goal starts automatically.
 
 ## Earlier planning history
 

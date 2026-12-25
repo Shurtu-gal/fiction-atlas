@@ -4,7 +4,7 @@
 
 ## Four separate goals
 
-The [approved plan](https://chatgpt.com/space/page_8c6ed9e6e8d48191b047394b7d29bfa5) replaces the older sequence below. Only the research round has approval. Each step ends with a review. No overarching goal is running.
+The [approved plan](https://chatgpt.com/space/page_8c6ed9e6e8d48191b047394b7d29bfa5) replaces the older sequence below. [Goal 2](BASE-MAPS.md) has approval through its first review at about 600 credits. Each step ends with a review. No overarching goal is running.
 
 | Goal | Scope across all four series | Planning limit including review |
 | --- | --- | ---: |
