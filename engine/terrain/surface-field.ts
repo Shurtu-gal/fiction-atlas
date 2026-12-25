@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { LandCover } from './cover.ts';
 import { paperNoise } from './engraving.ts';
+import { terrainShade } from './terrain-shade.ts';
 
 const { clamp, smoothstep } = THREE.MathUtils;
 const unit = (v:number) => clamp(v,0,1);
@@ -61,6 +62,7 @@ type Habitat = (east:number,south:number) => Pick<SurfaceInput,'kind'|'weight'|'
 export function surfaceControls(mesh:THREE.PlaneGeometry, masks:Float32Array, chartSize:THREE.Vector2,
   scale:number, habitat:Habitat, path?:(east:number,south:number)=>number) {
   const {widthSegments:nx,heightSegments:nz,width,height}=mesh.parameters;
+  mesh.setAttribute('terrainShade',terrainShade(mesh));
   const uv=mesh.getAttribute('uv'), positions=mesh.getAttribute('position'), normals=mesh.getAttribute('normal');
   const x0=uv.getX(0)*chartSize.x, z0=(1-uv.getY(0))*chartSize.y;
   // Named plates resolve four samples to every open-country interval.

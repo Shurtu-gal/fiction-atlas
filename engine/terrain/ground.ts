@@ -153,8 +153,8 @@ export function bindGroundMaterial(
   material.onBeforeCompile = (shader, renderer) => {
     compile.call(material, shader, renderer);
     Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = 'attribute vec4 terrainGround;\n' + groundVaryings + shader.vertexShader
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGroundMask = terrainGround;');
+    shader.vertexShader = 'attribute vec4 terrainGround; attribute float terrainShade;\n' + groundVaryings + shader.vertexShader
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGroundMask = terrainGround; vCavity = terrainShade;');
     shader.fragmentShader = groundFragment + shader.fragmentShader
       .replace('#include <color_fragment>', groundColor + '\n#include <color_fragment>')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, groundRoughness, paintWeight);')

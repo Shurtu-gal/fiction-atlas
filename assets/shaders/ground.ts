@@ -1,6 +1,7 @@
 // The scans and painted marks share chart coordinates across nested sheets.
 export const groundVaryings = /* glsl */`
   varying vec4 vGroundMask;
+  varying float vCavity;
 `;
 
 export const groundFragment = /* glsl */`
@@ -217,6 +218,25 @@ export const groundColor = /* glsl */`
       groundBump+=3.3*stoneBump*stoneWeight;
       groundRoughness=mix(groundRoughness,rough,stoneWeight);
     }
+    // Fracture the large faces with intersecting, uneven planes. Use the
+    // height of the same bed as the scans, including on sheer slopes.
+    float cutWeight=(rock+.45*cover.y)*(1.-smoothstep(.055,.23,rockFootprint));
+    if(cutWeight>.01){
+      vec3 planeU=vec3(.76,.21,.52), planeV=vec3(-.21,1.32,.63);
+      vec2 foldUV=vec2(dot(rockPoint,planeU),dot(rockPoint,planeV))+.58*wash.x;
+      vec2 foldX=vec2(dot(rockX,planeU),dot(rockX,planeV))+.58*washD.x;
+      vec2 foldY=vec2(dot(rockY,planeU),dot(rockY,planeV))+.58*washD.y;
+      vec3 rib=groundMottle(foldUV);
+      vec3 split=groundMottle(foldUV*2.9+rib.x*1.67);
+      float fault=rib.x-.5+.26*(split.x-.5);
+      float gully=1.-smoothstep(.0,.13+rockFootprint,abs(fault));
+      float facet=smoothstep(-.04,.04,fault);
+      washColor*=1.+cutWeight*(.21*facet-.05-.29*gully+.38*(split.x-.5));
+      vec2 bevel=(rib.yz+.46*split.yz)*(2.*facet-1.);
+      groundBump+=vec2(dot(foldX,bevel),dot(foldY,bevel))*(.49*cutWeight);
+    }
+    // Keep reflected sky light in the hollows and fade to the chart at the apron.
+    washColor*=1.-vCavity*vec3(.51,.43,.32);
     diffuseColor.rgb=mix(diffuseColor.rgb,washColor,paintWeight);
     groundRoughness=mix(groundRoughness,.96,smoothstep(.035,.23,rockFootprint));
   }
