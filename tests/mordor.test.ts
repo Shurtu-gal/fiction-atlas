@@ -1,15 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mordorRelief,mordorStone} from '../series/middle-earth/mordor.ts';
+import {mordorTerrain} from '../series/middle-earth/mordor.ts';
 import {sampleSurface} from '../engine/terrain/surface-field.ts';
 import {read} from '../importer/files.ts';
-import type {Review} from '../importer/model.ts';
+import type {ChartData,Review} from '../importer/model.ts';
+import {chartRecipe} from '../series/chart-recipe.ts';
 import {chartRelief} from '../engine/terrain/chart-relief.ts';
 
 const review=read<Review>('series/middle-earth/review.json');
 const [x,z]=review.places.find(place=>place.id==='orodruin')!.at;
 const original=chartRelief(review.ridges);
-const terrain=mordorRelief(original);
+const {relief:terrain,bedrock}=mordorTerrain(original,review.places);
+assert.ok(bedrock);
+const mordorStone=bedrock;
 
 test('Orodruin has a recessed crater at the mapped summit and independent flanks',()=>{
   const floor=terrain(x,z);
@@ -31,4 +34,24 @@ test('the summit resolves as bare volcanic rock without snow or pasture at close
     slope:0,exposure:0,canopy:0,bank:14,moisture:0,weight:1,kind:'steppe',pathClearance:Infinity});
   assert.equal(surface.stone,1);
   assert.equal(surface.grass+surface.snow+surface.plantDensity,0);
+});
+
+test('the cone follows the edition point and remains local to that edition',()=>{
+  const moved=mordorTerrain(original,[{id:'orodruin',at:[x+6,z-4]}]);
+  assert.ok(moved.relief(x+8,z-4)>moved.relief(x+6,z-4)+1.6);
+  assert.equal(moved.bedrock?.(x+6,z-4)?.weight,1);
+  assert.notDeepEqual(moved.bedrock?.(x,z),mordorStone(x,z));
+  assert.equal(terrain(x,z),mordorTerrain(original,review.places).relief(x,z));
+  assert.deepEqual(mordorTerrain(original,[]),{relief:original});
+});
+
+test('only the Middle-earth chart registers the volcanic province',()=>{
+  const chart=read<ChartData>('public/worlds/middle-earth.json');
+  const base=chartRecipe(chart);
+  assert.equal(base.bedrock?.(x,z)?.weight,1);
+  const other=chartRecipe({...chart,source:{...chart.source,id:'inheritance'}});
+  assert.equal(other.bedrock,undefined);
+  const empty=chartRecipe({...chart,source:{...chart.source,geography:[]}});
+  assert.equal(empty.bedrock,undefined);
+  assert.equal(empty.relief?.(x,z),original(x,z));
 });

@@ -6,7 +6,7 @@ import { frameFor } from '../engine/camera/frame.ts';
 test('the shared engine has no source dependency on a world, app shell or test pack',()=>{
   for(const path of readdirSync('engine',{recursive:true,encoding:'utf8'}).filter(p=>p.endsWith('.ts'))) {
     const code=readFileSync('engine/'+path,'utf8');
-    assert.doesNotMatch(code,/malazan|darujhistan|itko-kan|lake-azur|letheras|estuary|[.][.](?:\/[.][.])+\/(?:series|src|tests)\//i,path);
+    assert.doesNotMatch(code,/malazan|darujhistan|itko-kan|lake-azur|letheras|estuary|middle-earth|mordor|orodruin|brandywine|asoiaf|white-knife|inheritance|[.][.](?:\/[.][.])+\/(?:series|src|tests)\//i,path);
   }
 });
 

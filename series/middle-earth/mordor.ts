@@ -2,10 +2,10 @@ import {MathUtils} from 'three';
 import {paperNoise} from '../../engine/terrain/engraving.ts';
 import {waterPolygonSampler} from '../../engine/terrain/water.ts';
 import type {Bedrock} from '../../engine/terrain/chart-art.ts';
+import type {Geography,Point} from '../../engine/series/atlas-types.ts';
 import type {Elevation} from '../../engine/series/scene.ts';
 
 const {smoothstep,lerp}=MathUtils;
-const east=707.292, south=405.33;
 // An illustrative geological province bounded by the inner faces of
 // Ephel Dúath and Ered Lithui. Keep the pass and the farms of Nurn clear.
 const ashEdge=waterPolygonSampler([[
@@ -22,7 +22,7 @@ function ashCover(x:number,z:number){
 
 // Radial gullies cut across an older, broader foot. Perturb the radius
 // less at the summit, leaving a broken ring high above the crater floor.
-function cone(x:number,z:number){
+function cone(x:number,z:number,[east,south]:Point){
   const dx=x-east,dz=z-south;
   const radius=Math.hypot(dx,dz*1.08);
   const a=Math.atan2(dz,dx), warp=paperNoise(x*.37,z*.31);
@@ -41,7 +41,7 @@ function cone(x:number,z:number){
 
 // Broad rafts of old basalt broken by clinker ridges and lighter ash.
 // No eruption, fires, army positions or other chapter-dependent signals.
-function lavaField(x:number,z:number){
+function lavaField(x:number,z:number,[east,south]:Point){
   const warp=paperNoise(x*.071+2.4,z*.081);
   const fan=paperNoise(.12*x+.068*z+warp,.225*z-.068*x+1.67*warp);
   const crease=paperNoise(.42*x-.14*z+fan,.23*z+.14*x+warp);
@@ -56,35 +56,40 @@ function lavaField(x:number,z:number){
   return {warp,fan,crease,seam,flow};
 }
 
-export function mordorRelief(parent:Elevation):Elevation {
-  return (x,z)=>{
+// Take the summit from the released edition, after the sheet fit. If the
+// plate lacks this anchor, its original ridges and materials remain intact.
+export function mordorTerrain(parent:Elevation,places:readonly Pick<Geography,'id'|'at'>[]){
+  const summit=places.find(p=>p.id==='orodruin')?.at;
+  if(!summit)return {relief:parent};
+  const [east,south]=summit;
+  const relief:Elevation=(x,z)=>{
     const h=parent(x,z);
     const cover=ashCover(x,z);
     if(!cover)return h;
-    const field=lavaField(x,z);
+    const field=lavaField(x,z,summit);
     const foundation=.93+.71*field.warp+.50*field.fan+.42*field.crease+.51*field.seam-.37*field.flow;
     const d=Math.hypot(x-east,z-south);
-    const slopes=d<23 ? cone(x,z).height : 0;
+    const slopes=d<23 ? cone(x,z,summit).height : 0;
     // Fold out the old short ridge at Orodruin only. Leave Udûn, the
     // spur beneath Barad-dûr and the surrounding watersheds in register.
     return h*smoothstep(d,7,15)+cover*(foundation+slopes);
   };
+  const bedrock:Bedrock=(x,z)=>{
+    const weight=ashCover(x,z);
+    if(!weight)return;
+    const {warp,fan,seam,crease,flow}=lavaField(x,z,summit);
+    const ash=72+21*warp+25*fan+34*crease-15*seam-28*flow;
+    const rust=smoothstep(fan+.29*warp+.63*crease,-.14,.49);
+    let red=ash+29*rust+25*flow,green=ash-4+6*rust,blue=ash-1-14*rust;
+    if(Math.hypot(x-east,z-south)<23){
+      const {face,crown,r,cleft}=cone(x,z,summit);
+      const scoria=(1-smoothstep(Math.abs(r),0,2.6))+.46*cleft;
+      const cinder=73+18*crease-23*cleft-45*crown;
+      red=lerp(red,cinder+83*scoria+24,face);
+      green=lerp(green,cinder+12*scoria-9,face);
+      blue=lerp(blue,cinder-14*scoria-7,face);
+    }
+    return {weight,colour:[red,green,blue]};
+  };
+  return {relief,bedrock};
 }
-
-export const mordorStone:Bedrock=(x,z)=>{
-  const weight=ashCover(x,z);
-  if(!weight)return;
-  const {warp,fan,seam,crease,flow}=lavaField(x,z);
-  const ash=72+21*warp+25*fan+34*crease-15*seam-28*flow;
-  const rust=smoothstep(fan+.29*warp+.63*crease,-.14,.49);
-  let red=ash+29*rust+25*flow,green=ash-4+6*rust,blue=ash-1-14*rust;
-  if(Math.hypot(x-east,z-south)<23){
-    const {face,crown,r,cleft}=cone(x,z);
-    const scoria=(1-smoothstep(Math.abs(r),0,2.6))+.46*cleft;
-    const cinder=73+18*crease-23*cleft-45*crown;
-    red=lerp(red,cinder+83*scoria+24,face);
-    green=lerp(green,cinder+12*scoria-9,face);
-    blue=lerp(blue,cinder-14*scoria-7,face);
-  }
-  return {weight,colour:[red,green,blue]};
-};

@@ -1,12 +1,9 @@
-import {districts,forestClimates} from '../series/land-colour.ts';
-import {mordorRelief,mordorStone} from '../series/middle-earth/mordor.ts';
-import {openCoast,outerCover,outerRanges} from '../series/outer-shores.ts';
+import { chartRecipe } from '../series/chart-recipe.ts';
 import catalog from '../series/library.json' with { type:'json' };
 import { activeSeries } from './series-registry.ts';
 import { profile } from '../series/malazan/scene/profile.ts';
 import { defineSeries, type SeriesPack } from '../engine/series/pack.ts';
 import { chartScene } from '../engine/terrain/chart.ts';
-import {chartRelief} from '../engine/terrain/chart-relief.ts';
 import type { SceneProfile } from '../engine/series/scene.ts';
 import type { ChartData } from '../importer/model.ts';
 
@@ -63,18 +60,7 @@ async function switchTo(id:string,launch:Launch){
       if(signal.aborted)return;
       if(chart.source.id!==choice.id || chart.source.landscapeUrl!=='landscapes/'+id+'.json')throw new Error('Different world');
       const pack=defineSeries(chart.source);
-      const palette=chart.palette;
-      const ridges=chartRelief([...chart.ridges,...(outerRanges[id]??[])]);
-      const recipe={
-        ...palette,water:chart.water.map(openCoast),
-        cover:[...(chart.cover??[]),...(outerCover[id]??[])],districts:districts[id],forestClimate:forestClimates[id],
-        survey:chart.survey,strokes:chart.strokes,northernEdge:chart.northernEdge,
-        southernEdges:chart.southernEdges,
-        highlights:chart.overview??pack.geography.map(p=>p.id),
-        relief:id==='middle-earth' ? mordorRelief(ridges) : ridges,
-        bedrock:id==='middle-earth' ? mordorStone : undefined,
-      };
-      launch(pack,chartScene(pack,recipe));
+      launch(pack,chartScene(pack,chartRecipe(chart)));
     }
     persist();
   } catch(e) {
