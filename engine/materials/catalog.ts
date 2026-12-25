@@ -1,6 +1,29 @@
 import * as THREE from 'three';
 
 const surfaces = {
+  'shared:material/lawn': {
+    repeat: 4.3,
+    diffuse: new URL('../../assets/materials/grass001_diff.jpg', import.meta.url).href,
+    normal: new URL('../../assets/materials/grass001_nor_gl.jpg', import.meta.url).href,
+  },
+  'shared:material/castle-stone': {
+    repeat: 3.1,
+    diffuse: new URL('../../assets/materials/castle_brick_07_diff.jpg', import.meta.url).href,
+    normal: new URL('../../assets/materials/castle_brick_07_nor_gl.jpg', import.meta.url).href,
+    packed: new URL('../../assets/materials/castle_brick_07_arm.jpg', import.meta.url).href,
+  },
+  'shared:material/roof-slate': {
+    repeat: 2.65,
+    diffuse: new URL('../../assets/materials/roof_slates_02_diff.jpg', import.meta.url).href,
+    normal: new URL('../../assets/materials/roof_slates_02_nor_gl.jpg', import.meta.url).href,
+    packed: new URL('../../assets/materials/roof_slates_02_arm.jpg', import.meta.url).href,
+  },
+  'shared:material/thatch': {
+    repeat: 1.55,
+    diffuse: new URL('../../assets/materials/thatch_roof_angled_diff.jpg', import.meta.url).href,
+    normal: new URL('../../assets/materials/thatch_roof_angled_nor_gl.jpg', import.meta.url).href,
+    packed: new URL('../../assets/materials/thatch_roof_angled_arm.jpg', import.meta.url).href,
+  },
   'shared:material/rock-face': {
     repeat: 1.48,
     diffuse: new URL('../../assets/materials/rock_face_03_diff.jpg', import.meta.url).href,

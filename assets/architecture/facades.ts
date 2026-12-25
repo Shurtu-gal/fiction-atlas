@@ -100,7 +100,8 @@ export class Facades {
       const u=((x-a[0])*dx+(y-a[1])*dy+(z-a[2])*dz)/length;
       const v=Math.sqrt(Math.max(0,(x-a[0])**2+(y-a[1])**2+(z-a[2])**2-u*u));
       this.points.push(x,y,z);
-      this.coords.push(u/this.repeat,v/this.repeat);
+      if(this.surfaceId==='shared:material/lawn')this.coords.push(x/this.repeat,-z/this.repeat);
+      else this.coords.push(u/this.repeat,v/this.repeat);
       if (shades) this.tint.setHex(shades[i]);
       this.colours.push(this.tint.r,this.tint.g,this.tint.b);
       if (i>=2) this.index.push(offset,offset+i-1,offset+i);

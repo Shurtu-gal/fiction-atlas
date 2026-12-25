@@ -292,7 +292,12 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
 
 export function buildSettlement(...args:Parameters<typeof sketchSettlement>){
   const plan=sketchSettlement(...args);
-  const group=buildSite(plan,args[3],args[4]);
+  const district=args[8];
+  const group=buildSite(plan,args[3],args[4],undefined,
+    district==='slate'?{roof:'roof-slate',wall:'castle-stone'}
+      :district==='pasture'||district==='woodland'?{roof:'thatch'}
+      :district==='highland'?{roof:'roof-slate',hip:'thatch'}
+      :args[5]==='castle'?{wall:'castle-stone'}:undefined);
   group.name='Illustrated settlement';
   return group;
 }

@@ -48,14 +48,14 @@ const shapes={
   block:()=>new THREE.BoxGeometry(),round:()=>new THREE.CylinderGeometry(.5,.5,1,12),
   peak:()=>new THREE.ConeGeometry(.5,1,10),gable,
   crown:()=>new THREE.IcosahedronGeometry(.53,0),
-  plaster,joinery:()=>new THREE.BoxGeometry(),
+  plaster,joinery:()=>new THREE.BoxGeometry(),shingle:()=>new THREE.BoxGeometry(),
 
   light:()=>new THREE.SphereGeometry(.5,8,6),
   dome:()=>new THREE.SphereGeometry(.5,14,8),
 };
 type Shape=keyof typeof shapes;
 
-export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:SiteArchitecture) {
+export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:SiteArchitecture,scans=architecture?.finishes) {
   const c=plan.colors,shadow='#302c27';
   const group=new THREE.Group();
   group.name='Chapter approach';
@@ -353,19 +353,25 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
   }
 
   if(architecture){
-    const stone=new Facades('Limestone');
+    const wall=scans?.wall && 'shared:material/'+scans.wall;
+    const stone=new Facades('Limestone',wall);
+    const floor=scans?.ground && 'shared:material/'+scans.ground;
+    const ground=new Facades('Gardens',floor);
     const original=plan;
-    plan=architecture.build(plan,{add,height,dry,stone});
+    plan=architecture.build(plan,{add,height,dry,stone,ground});
     for(const piece of original.pieces){
       if(plan.pieces.includes(piece)||piece[0]==='rock')continue;
       const [kind,x,z,w,d,,turn=0]=piece;
       plantFootprint(group,{x,z,w,d,yaw:-turn*Math.PI/180,
         shape:kind==='tree'?'tree':kind==='tower'?'round':'block'});
     }
-    const geometry=stone.geometry();
-    if(geometry.getAttribute('position').count){
+    for(const batch of [stone,ground]){
+      const geometry=batch.geometry();
+      if(!geometry.getAttribute('position').count){geometry.dispose();continue;}
       const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide}));
-      mesh.name='Cut stone';
+      mesh.name=batch===stone?'Cut stone':'Ground inlays';
+      if(batch===stone && wall)mesh.userData.surfaceId=wall;
+      if(batch===ground && floor)mesh.userData.surfaceId=floor;
       mesh.castShadow=mesh.receiveShadow=true;
       group.add(mesh);
     }
@@ -560,6 +566,10 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
       new THREE.MeshStandardMaterial({roughness:.89,vertexColors:geometry.hasAttribute('color')});
     const mesh=new THREE.InstancedMesh(geometry,surface,items.length);
     mesh.name=architecture&&key==='peak'?'pitched turret':key;
+    const scan=key==='hip' ? scans?.hip??scans?.roof
+      : ['gable','shingle','peak'].includes(key) ? scans?.roof
+      : ['block','round','vault'].includes(key) ? scans?.wall : undefined;
+    if(scan)mesh.userData.surfaceId='shared:material/'+scan;
     for(const [index,item] of items.entries()){
       mesh.setMatrixAt(index,item.matrix);
       mesh.setColorAt(index,item.color);

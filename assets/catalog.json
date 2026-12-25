@@ -182,6 +182,133 @@
       ]
     },
     {
+      "id": "shared:material/lawn",
+      "source": "https://ambientcg.com/view?id=Grass001",
+      "author": "ambientCG",
+      "licence": "CC0-1.0",
+      "widthMeters": 1.4,
+      "repeatDrawingUnits": 4.3,
+      "tier": "close",
+      "processing": "512 px JPEGs with sips at quality 87. Only the source Color and NormalGL maps are used.",
+      "files": [
+        {
+          "path": "assets/materials/grass001_diff.jpg",
+          "sha256": "edc12cc32d229cdf254366847bbe1107fef0d67cdeffbfb08f5638b03670fbd9",
+          "space": "sRGB",
+          "original": "https://ambientcg.com/get?file=Grass001_1K-JPG.zip",
+          "member": "Grass001_1K-JPG_Color.jpg",
+          "originalSha256": "b9b6d61bc3b6137b868a3447eef18737896acd26d58fe2f4b83ce8c0e9d3f8ad"
+        },
+        {
+          "path": "assets/materials/grass001_nor_gl.jpg",
+          "sha256": "ea1d6f7b91e9f12a1b2e0ae46d3a299ddb082fed6beefea45eed3e3af0b9645a",
+          "space": "linear",
+          "original": "https://ambientcg.com/get?file=Grass001_1K-JPG.zip",
+          "member": "Grass001_1K-JPG_NormalGL.jpg",
+          "originalSha256": "eef0b56db5f00a6fcb3d0e0f8463e4e141e88aa85b26527a04d617b75a4ab5d2"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/castle-stone",
+      "source": "https://polyhaven.com/a/castle_brick_07",
+      "author": "Rob Tuytel",
+      "licence": "CC0-1.0",
+      "widthMeters": 2.5,
+      "repeatDrawingUnits": 3.1,
+      "tier": "close",
+      "processing": "1K source to 512 px with sips, JPEG quality 87. ARM packs ambient occlusion, roughness and metalness.",
+      "files": [
+        {
+          "path": "assets/materials/castle_brick_07_diff.jpg",
+          "sha256": "8f73a5b99885d1289711c19273b1239a517bde6db5ea896b716548e7832f9eb8",
+          "space": "sRGB",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/castle_brick_07/castle_brick_07_diff_1k.jpg",
+          "originalSha256": "86c90b92c19922e8f051f1130e45dbf1adc72aa0f51d7cb8aafa275dbec63937"
+        },
+        {
+          "path": "assets/materials/castle_brick_07_nor_gl.jpg",
+          "sha256": "8f9f5139810ecdebcb299cbab6a31a9a39e897a9df9cdab15289a28b9fda908c",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/castle_brick_07/castle_brick_07_nor_gl_1k.jpg",
+          "originalSha256": "bf602e16fdedae9eea5933748e48b94cb3cc0b250fda3a0089f57125b781de46"
+        },
+        {
+          "path": "assets/materials/castle_brick_07_arm.jpg",
+          "sha256": "817f7a0ddd3d5b4a60dd6bfdf36fa505a5bec25e6bee4fd349b51895666ca6f1",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/castle_brick_07/castle_brick_07_arm_1k.jpg",
+          "originalSha256": "05c38daf0634378a5b7a9ed83e5a912ea1c1c074ee09c73ff36818e84a2dfa7a"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/roof-slate",
+      "source": "https://polyhaven.com/a/roof_slates_02",
+      "author": "Rob Tuytel",
+      "licence": "CC0-1.0",
+      "widthMeters": 3,
+      "repeatDrawingUnits": 2.65,
+      "tier": "close",
+      "processing": "1K source to 512 px with sips, JPEG quality 87. ARM packs ambient occlusion, roughness and metalness.",
+      "files": [
+        {
+          "path": "assets/materials/roof_slates_02_diff.jpg",
+          "sha256": "7f0b30eafa3625e96a606a43ba8fa0bbb1352a394d75101857195f5b0e8405a0",
+          "space": "sRGB",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_02/roof_slates_02_diff_1k.jpg",
+          "originalSha256": "de3d2729ab385c5f7dd7106d3b435c737f6d2c3ea8883cea37de53cec2a34867"
+        },
+        {
+          "path": "assets/materials/roof_slates_02_nor_gl.jpg",
+          "sha256": "439f64540bb1abb41e844c539288929b4f01b171f5404c5e40804f4e16220a8e",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_02/roof_slates_02_nor_gl_1k.jpg",
+          "originalSha256": "32be0c0ba1565856156a315dc98a773d72f1a03415930657b8a8ad62bf60c1bf"
+        },
+        {
+          "path": "assets/materials/roof_slates_02_arm.jpg",
+          "sha256": "530fbc09fd2d92fc52ed5d9365cb3e25795122f4e921c3fd1b703b1bb996d7c5",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_02/roof_slates_02_arm_1k.jpg",
+          "originalSha256": "a43d670bb04a70d32502e8b976b0cb97dd975ccab04b8a612ac6543f2b89ad2a"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/thatch",
+      "source": "https://polyhaven.com/a/thatch_roof_angled",
+      "author": "Rob Tuytel and Dimitrios Savva",
+      "licence": "CC0-1.0",
+      "widthMeters": 0.54,
+      "repeatDrawingUnits": 1.55,
+      "tier": "close",
+      "processing": "1K source to 512 px with sips, JPEG quality 87. ARM packs ambient occlusion, roughness and metalness.",
+      "files": [
+        {
+          "path": "assets/materials/thatch_roof_angled_diff.jpg",
+          "sha256": "ae02002eb5cf09675bc830ed6310450f8f94e6961977ba9f0e23065fbd516886",
+          "space": "sRGB",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/thatch_roof_angled/thatch_roof_angled_diff_1k.jpg",
+          "originalSha256": "ad84b9bf0a826c6e573f4bac09a0b96f33aec673a7e31cdd360667dc355f3599"
+        },
+        {
+          "path": "assets/materials/thatch_roof_angled_nor_gl.jpg",
+          "sha256": "4e41524a0b736d2775226a911c7c91ff205bb380128f1066233883f244244bbb",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/thatch_roof_angled/thatch_roof_angled_nor_gl_1k.jpg",
+          "originalSha256": "073e2b374f2477605e23a1054e605de5268a012d2701865040d4551816b70d06"
+        },
+        {
+          "path": "assets/materials/thatch_roof_angled_arm.jpg",
+          "sha256": "f57f404ea0597e5e0d4bd9a5a246e4dc8268eb8219f630a8e4798ea8ed3f9dd7",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/thatch_roof_angled/thatch_roof_angled_arm_1k.jpg",
+          "originalSha256": "c953702de5afbae44cc975bd9867d0e4bbd4a33718b6789d8ecb692734999bc3"
+        }
+      ]
+    },
+    {
       "id": "shared:material/timber",
       "source": "https://polyhaven.com/a/wood_planks_dirt",
       "author": "Rob Tuytel",

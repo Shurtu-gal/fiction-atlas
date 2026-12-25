@@ -7,12 +7,14 @@ type Sample=(x:number,z:number)=>number;
 export type Dye=string|THREE.Color;
 export interface Masonry {
   stone:Facades;
+  ground:Facades;
   height:Sample;
   dry:Sample;
-  add:(shape:'block'|'round'|'peak'|'dome'|'gable'|'plaster'|'joinery'|'crown'|'vault'|'hip',
+  add:(shape:'block'|'round'|'peak'|'dome'|'gable'|'plaster'|'joinery'|'crown'|'vault'|'hip'|'shingle',
     x:number,y:number,z:number,w:number,h:number,d:number,tint:Dye,yaw?:number,tilt?:number)=>void;
 }
 export interface SiteArchitecture {
+  finishes?:{wall?:'castle-stone';roof?:'roof-slate'|'thatch';hip?:'thatch';ground?:'rock-face'|'lawn'};
   // Only a released site plan can supply the terrain and the building anchors.
   grade?:(plan:SitePlan)=>SitePlan;
   build:(plan:SitePlan,kit:Masonry)=>SitePlan;

@@ -29,7 +29,7 @@ import { buildPrintedTown } from './printed-town.ts';
 import { signedDistance,worldGeometry } from './geometry.ts';
 import { drawWater } from '../renderer/water-surface.ts';
 import type { MapPanel, Point, ReliefGrid } from '../series/atlas-types.ts';
-import type { SceneProfile, RegionalTerrain } from '../series/scene.ts';
+import type { Elevation, SceneProfile, RegionalTerrain } from '../series/scene.ts';
 import type { SeriesPack } from '../series/pack.ts';
 
 // This is the data-driven scene adapter for packs without bespoke terrain.
@@ -57,6 +57,8 @@ export interface ChartRecipe {
   relief?: (x:number,z:number)=>number;
   builders?: Record<string,(panel:MapPanel,redraw?:()=>void)=>THREE.Object3D>;
   architecture?:Record<string,SiteArchitecture>;
+  // Physical landmarks at existing atlas markers. Never replace a released plan.
+  standing?:Record<string,SiteArchitecture>;
 }
 
 function worldMaterial(texture:THREE.Texture,cut:THREE.Vector4) {
@@ -87,6 +89,13 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     return weight>0 ? {kind:'forest' as const,weight}:zone;
   });
   const [w,d]=[120,90];
+  function standingModel(architecture:SiteArchitecture,dry:Elevation,height:Elevation){
+    const colors={stone:'#b9ab8b',wood:'#593b24',green:'#466433',
+      light:'#f8dfa1',soil:'#a58359',roof:recipe.roof??'#634231'};
+    const model=buildSite({colors,pieces:[],paths:[]},dry,height,architecture);
+    model.name='Illustrated settlement';
+    return model;
+  }
   const mountain=recipe.mountain;
   const strokes=recipe.strokes?.map(line=>({...line,points:line.points.map(toChart)}));
   const undressed=new WeakMap<RegionalTerrain,()=>void>();
@@ -393,6 +402,9 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       }));
     }
     else if(form==='meadow'){ /* Site on the early chart, before the inhabited bank is described. */ }
+    else if(panel?.geography && !panel.approach && !printed && recipe.standing?.[panel.id]){
+      details.add(standingModel(recipe.standing[panel.id],dry,sampledHeight()));
+    }
     else if(plantWoods && panel?.geography?.mark==='site' && panel.geography.approximate && setting && setting.kind==='forest') {
       // A printed woodland marker does not imply a town or a clearing.
       details.add(plantWoods([panel],roads??[],6));
@@ -536,6 +548,24 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         openWoods.delete(terrain);
       }
       for(const obj of [terrain.surface,terrain.water]) obj.position.set(left,0,top);
+      // A small island opens on the continuous landscape sheet. Its marker
+      // and shoreline stay in chart coordinates as the sheet recentres.
+      const islands:THREE.Group[]=[];
+      for(const panel of places){
+        const arch=recipe.standing?.[panel.id];
+        if(!arch||panel.geography?.kind!=='island'||!panel.anchor||panel.approach||panel.town)continue;
+        const [x,z]=panel.anchor.at;
+        if(x<left+4||x>right-4||z<top+4||z>bottom-4)continue;
+        const scale=.52,u=x-w/2*scale,v=z-d/2*scale;
+        const model=standingModel(arch,
+          (a,b)=>-water.shoreDistance(u+a*scale,v+b*scale)/scale,
+          (a,b)=>terrain.height(u+a*scale-left,v+b*scale-top)/scale);
+        model.position.set(u-left,0,v-top);
+        model.scale.setScalar(scale);
+        islands.push(model);
+        terrain.details.add(model);
+      }
+      if(islands.length)undressed.set(terrain,()=>islands.forEach(model=>dressInstances(model,redraw)));
       // Routes and waypoints arrive in chart coordinates after this call.
       for(const obj of terrain.details.children) {
         obj.position.x+=left;

@@ -24,7 +24,7 @@ const folder=fileURLToPath(new URL('dist/',root));
 const files=readdirSync(folder,{recursive:true,withFileTypes:true})
   .filter(item=>item.isFile()).map(item=>relative(folder,join(item.parentPath,item.name))).sort();
 for(const file of files) if(/^assets\/index-[\w-]+\.(css|js)$/.test(file)) expectedFiles.add(file);
-// Keep the source register offline. Only the ten explicitly approved maps
+// Keep the source register offline. Only explicitly approved maps
 // may pass into production, each with its exact reviewed content digest.
 const catalog=JSON.parse(get('assets/catalog.json'));
 assert.equal(catalog.version,1);
@@ -41,13 +41,15 @@ for(const entry of catalog.assets) {
     continue;
   }
   assert.equal(entry.licence,'CC0-1.0');
-  const packed=['plaster','timber','rock-face'].includes(entry.id.split('/').at(-1));
+  const packed=['plaster','timber','rock-face','castle-stone','roof-slate','thatch'].includes(entry.id.split('/').at(-1));
   const roles=packed?['diff','nor_gl','arm']:['diff','nor_gl'];
   assert.equal(entry.files.length,roles.length);
   for(const role of roles) assert.equal(entry.files.filter(f=>f.path.endsWith('_'+role+'.jpg')).length,1);
-  assert.ok(entry.widthMeters>0 && entry.source.startsWith('https://polyhaven.com/a/'));
+  assert.ok(entry.widthMeters>0);
+  if(entry.id==='shared:material/lawn') assert.equal(entry.source,'https://ambientcg.com/view?id=Grass001');
+  else assert.ok(entry.source.startsWith('https://polyhaven.com/a/'));
   for(const file of entry.files) {
-    assert.match(file.path,/^assets\/materials\/(nature\/)?(medieval_blocks_02|clay_roof_tiles_02|cobblestone_color|aerial_grass_rock|forest_ground_04|wood_planks_dirt|rough_plaster_broken|rock_face_03)_(diff|nor_gl|arm)\.jpg$/);
+    assert.match(file.path,/^assets\/materials\/(nature\/)?(medieval_blocks_02|clay_roof_tiles_02|cobblestone_color|aerial_grass_rock|forest_ground_04|wood_planks_dirt|rough_plaster_broken|rock_face_03|castle_brick_07|roof_slates_02|thatch_roof_angled|grass001)_(diff|nor_gl|arm)\.jpg$/);
     assert.equal(file.space,file.path.endsWith('_diff.jpg')?'sRGB':'linear');
     const name=file.path.split('/').at(-1).slice(0,-4);
     assert.ok(!channels.has(name));
@@ -59,7 +61,7 @@ for(const entry of catalog.assets) {
     expectedFiles.add(assets[0]);
   }
 }
-assert.equal(channels.size,19);
+assert.equal(channels.size,30);
 for(const [n,volume] of library.entries()){
   const raw=JSON.parse(get('series/malazan/story/'+String(n+1).padStart(2,'0')+'.json'));
   const eligible=new Set();

@@ -21,3 +21,15 @@ The timber, plaster and rock sets include a third linear map packing ambient occ
 | [Rock Face 03](https://polyhaven.com/a/rock_face_03) | Dario Barresi and Rico Cilliers | 2.7 m | Exposed uplands and ledges |
 
 The [register](../catalog.json) includes each original 1K JPEG URL and digest, derivative digest, colour space and drawing scale. All nine 512 px derivatives together take 943,968 bytes. They are prepared with macOS sips at quality 87. Scan measurements describe the photographs. The atlas uses illustrated proportions.
+
+## Castle stone, slate and thatch
+
+These CC0 sets use local 512 px diffuse, OpenGL normal and packed AO/roughness maps. The register includes the original and shipped file hashes. The terrain view loads the appropriate finish on demand.
+
+| Material | Author | Source width | Use |
+| --- | --- | ---: | --- |
+| [Castle Brick 07](https://polyhaven.com/a/castle_brick_07) | Rob Tuytel | 2.5 m | Rough courses on northern and river fortifications |
+| [Roof Slates 02](https://polyhaven.com/a/roof_slates_02) | Rob Tuytel | 3 m | Slates on towers, highland roofs and sloping galleries |
+| [Thatch Roof Angled](https://polyhaven.com/a/thatch_roof_angled) | Rob Tuytel and Dimitrios Savva | 0.54 m | Pasture dwellings and Carvahall's hipped roofs |
+
+The planted walk uses [Grass 001](https://ambientcg.com/view?id=Grass001) by ambientCG under [CC0](https://docs.ambientcg.com/license/). The diffuse and OpenGL normal maps share a continuous projection across the terrace triangles.
