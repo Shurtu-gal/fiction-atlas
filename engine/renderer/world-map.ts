@@ -950,6 +950,7 @@ export class WorldMap {
     button.className = 'map-anchor' + (anchor.certainty === 'approximate' ? ' approximate' : '');
     button.dataset.geographic = panel.geography?.kind ?? 'city';
     if(panel.geography?.mark)button.dataset.mark=panel.geography.mark;
+    if (kind==='region' && !pin && !panel.hasStory)button.classList.add('area-name');
     if (panel.hasStory) button.classList.add('active-story');
     if (panel.charted) button.classList.add('charted');
     if (principal) button.classList.add('principal');
@@ -1436,7 +1437,7 @@ export class WorldMap {
       occupied.push(placement);
       label.element.style.left = placement.left + 'px';
       label.element.style.top = placement.top + 'px';
-      if (label.dot) label.dot.style.transform = '';
+      if (label.dot) label.dot.style.translate = '';
       if (!pin) ink.push(placement);
       else if (!label.element.classList.contains('dot-only')) {
         ink.push(label.element.querySelector('.anchor-text')!.getBoundingClientRect());
@@ -1448,8 +1449,9 @@ export class WorldMap {
       if (pin && label.dot && length > 0) {
         occupied.push(...pinLeader(x, y, placement));
         const dot = label.dot.getBoundingClientRect();
-        label.dot.style.transform = 'translate(' + (x - dot.left - dot.width / 2)
-          + 'px,' + (y - dot.top - dot.height / 2) + 'px)';
+        // Keep the offset in screen coordinates even for a rotated castle.
+        label.dot.style.translate = (x - dot.left - dot.width / 2)
+          + 'px ' + (y - dot.top - dot.height / 2) + 'px';
       }
       if (length < 9) continue;
       label.stem.hidden = false;
@@ -1530,19 +1532,36 @@ export class WorldMap {
       : [0, 17, -17, 37, -37, 58, -58, 84, -84, 108, -108, -itemWidth - 16, -itemWidth - 42];
     const crossing=this.crossingSelected() && !label.anchor;
     const rows = shore ? [0,-28,28,-72,72,-105,105] : crossing ? [-74,-103,-54,79,-123,-32,0] : street ? [-100,-83,-67,-39,0,itemHeight+110] : continent ? [0, -18, 18, -31, 31, -46, 46, -64, 64] : [0, -18, itemHeight + 29, -35, 35, -57, 57, -79, 79];
+    // Moving a name a few pixels off the row is better than running a
+    // leader across a second city. Search by distance to the ink edge,
+    // retaining the usual horizontal preference for equally short stems.
+    const nearby=label.anchor && !continent && !shore && label.panel!==this.activePanel?.id;
+    let best:Rect|undefined,score=Infinity;
     for (const dy of rows) {
+      if(nearby && Math.abs(dy)-itemHeight/2>score)continue;
       for (const dx of offsets) {
         const left = THREE.MathUtils.clamp(preferredLeft + dx, 7, Math.max(7, width - itemWidth - 7));
         const top = THREE.MathUtils.clamp(preferredTop + dy, 8, Math.max(8, height - itemHeight - 8));
         const placement = { left, top, right: left + itemWidth, bottom: top + itemHeight };
-        if (occupied.some(other => collides(other, placement))) continue;
-        if (pin && label.panel !== this.activePanel?.id) {
+        const length=Math.hypot(Math.max(0,left-x,x-placement.right),Math.max(0,top-y,y-placement.bottom));
+        const cost=length+.16*Math.abs(dy)+.085*Math.abs(left+itemWidth/2-x);
+        if ((nearby && cost>=score) || occupied.some(other => collides(other, placement))) continue;
+        // The two flush positions above are the only ones where a city's
+        // dot is already aligned. Never put the true point under its name.
+        if (pin && nearby && length===0)continue;
+        // A displaced regional name can point across a different region
+        // on a narrow overview. Defer it until there is room or it is selected.
+        if (nearby && length>56 && label.element.classList.contains('area-name'))continue;
+        if (nearby && (pin || length>=9)) {
           const leader = pinLeader(x, y, placement);
-          if (leader.some(mark => ink.some(other => collides(other, mark)))) continue;
+          if (leader.some((mark,i) => (pin || i>0) && ink.some(other => collides(other, mark)))) continue;
         }
-        return placement;
+        if(!nearby || cost===0)return placement;
+        score=cost;
+        best=placement;
       }
     }
+    return best;
   }
 
   private ground(point: ScreenPoint, y: number) {

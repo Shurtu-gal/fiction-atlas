@@ -75,3 +75,23 @@ for (const width of [680, 1280]) {
     }
   });
 }
+
+test('Oldtown and Highgarden stay on their map points when their captions move',async({page})=>{
+  const width=680,height=800;
+  await page.setViewportSize({width,height});
+  const response=page.waitForResponse(r=>r.url().endsWith('/worlds/asoiaf.json'));
+  await page.goto('/?world=asoiaf');
+  const {source}=await (await response).json();
+  await expect(page.locator('#search')).toBeEnabled();
+  const distance=Number(await page.locator('#map').getAttribute('data-distance'));
+  const scale=height/(2*Math.tan(Math.PI/10)*distance);
+  for(const id of ['oldtown','highgarden']){
+    const [x,z]=source.geography.find((p:{id:string})=>p.id===id).at;
+    const label=page.locator('[data-map-panel="'+id+'"]');
+    await expect(label.locator('.anchor-text')).toBeVisible();
+    const dot=(await label.locator('.anchor-dot').boundingBox())!;
+    // The top-down projection can shift a couple of pixels with relief.
+    expect(Math.abs(dot.x+dot.width/2-width/2-(x-500)*scale),id).toBeLessThan(3);
+    expect(Math.abs(dot.y+dot.height/2-height/2-(z-300)*scale),id).toBeLessThan(3);
+  }
+});

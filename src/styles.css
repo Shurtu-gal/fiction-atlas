@@ -334,6 +334,13 @@ h1 {
 .map-anchor:not(.focused):is([data-geographic="continent"], [data-geographic="sea"], [data-geographic="island"], [data-geographic="lake"], [data-geographic="channel"]) .anchor-dot {
   display: none;
 }
+/* A region spans the landscape. Keep the point symbol for actual stops. */
+.map-anchor.area-name:not(.focused,.dot-only) {
+  font-variant: small-caps;
+  letter-spacing: .075em;
+  color: #fff0c6;
+}
+.map-anchor.area-name:not(.focused,.dot-only) .anchor-dot { display: none; }
 .map-anchor:not(.focused)[data-geographic="continent"] {
   color: #fff0c6; font: bold clamp(11px, 1.36vw, 22px)/1.2 Palatino, Georgia, serif;
   text-transform: uppercase; letter-spacing: .14em;
