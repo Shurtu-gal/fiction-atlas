@@ -577,6 +577,12 @@ export class WorldMap {
     this.selectPanel(panel, false);
     this.mode = 'region';
     this.state();
+    // Issue the link requests while the camera is still above the chart.
+    // This uses the current patch only, starts no scan requests and leaves
+    // no readiness callback that could outlive a chapter or series change.
+    if(this.regional && this.renderer?.extensions.has('KHR_parallel_shader_compile')){
+      this.renderer.compile(this.stage,this.camera,this.scene);
+    }
     const [x, z] = panel.anchor.at;
     const kind = panel.geography?.kind;
     const distance = kind === 'continent' || kind === 'sea'

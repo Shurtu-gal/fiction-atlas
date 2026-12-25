@@ -1,4 +1,53 @@
 import {test,expect} from '@playwright/test';
+
+test('a region prepares terrain shaders without downloading detail or exposing it after a switch',async({page})=>{
+  test.setTimeout(60_000);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.addInitScript(()=>{
+    const compile=WebGL2RenderingContext.prototype.shaderSource;
+    WebGL2RenderingContext.prototype.shaderSource=function(shader,source){
+      if(source.includes('groundPatternWeight'))document.documentElement.dataset.groundCompiled='true';
+      return compile.call(this,shader,source);
+    };
+  });
+  let release!:()=>void;
+  const gate=new Promise<void>(resolve=>{release=resolve});
+  let started=0,settled=0;
+  const errors:string[]=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.route(/(aerial_grass_rock|forest_ground_04)_.*jpg$/,async route=>{
+    started++;
+    const response=await route.fetch();
+    await gate;
+    await route.fulfill({response}).catch(()=>{});
+    settled++;
+  });
+  await page.goto('/?world=inheritance');
+  const map=page.locator('#map');
+  await expect(page.locator('#search')).toBeEnabled();
+  expect(started).toBe(0);
+  const approach=async()=>{
+    await page.fill('#search','Kirtan');
+    await page.locator('#entries').getByText('Kirtan',{exact:true}).first().click();
+  };
+  try{
+    await approach();
+    await expect(map).toHaveAttribute('data-view','region');
+    await expect(page.locator('html')).toHaveAttribute('data-ground-compiled','true');
+    expect(started).toBe(0);
+    await approach();
+    await expect.poll(()=>started).toBe(4);
+    await page.selectOption('#library','middle-earth');
+    await expect(page.locator('#search')).toBeEnabled();
+  }finally{release()}
+  await expect.poll(()=>settled).toBe(4);
+  await expect(page.locator('#library')).toHaveValue('middle-earth');
+  await expect(map).toHaveAttribute('data-view','world');
+  await expect(map.locator('canvas')).toHaveCount(1);
+  await expect(page.locator('#labels')).not.toContainText('Kirtan');
+  expect(errors).toEqual([]);
+});
+
 test('neutral ground textures remain local and follow the close view',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   const maps=new Set<string>();
