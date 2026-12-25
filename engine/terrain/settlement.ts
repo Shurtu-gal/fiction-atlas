@@ -283,7 +283,7 @@ export function sketchSettlement(id:string,center:Point,roof:string,dry:Elevatio
       const a=roll()*tau,r=roll()*15;
       const size=wood?5+roll()*6:wet?1.7+roll()*2.7:3+roll()*3;
       const pt:Point=[x+r*Math.cos(a),z+r*Math.sin(a)];
-      if(wood && Math.hypot(pt[0]-cx,pt[1]-cz)<13)continue;
+      if(wood && mark!=='site' && Math.hypot(pt[0]-cx,pt[1]-cz)<13)continue;
       place(roll()<(wood?.48:.19)?'pine':'tree',pt,size*.6,size*.6,size,roll()*360);
     }
   }

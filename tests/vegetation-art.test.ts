@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { InstancedMesh, Matrix4, Mesh, Raycaster, Vector3 } from 'three';
-import { buildVegetation } from '../engine/renderer/vegetation.ts';
+import { Group, InstancedMesh, Matrix4, Mesh, PerspectiveCamera, Raycaster, Vector3 } from 'three';
+import { buildVegetation, updateForestView, branchingTree } from '../engine/renderer/vegetation.ts';
+import { treeForms } from '../assets/vegetation/forms.ts';
 import { blackdogTrees } from '../series/malazan/scene/terrain-scene.ts';
 import { blackdogBounds, blackdogCanopyAt } from '../series/malazan/scene/world-art.ts';
 
@@ -116,4 +117,60 @@ test('Blackdog crown and understory positions are stable across moving terrain a
   assert.ok(all.filter(({height})=>height<.62).length > 500);
   assert.ok(all.filter(({height})=>height>1.12).length > 500);
   assert.ok(all.length < 3200);
+});
+
+test('pierced boughs keep a supported crown and fit the original tree footprint',()=>{
+  for(const form of treeForms)for(const near of [false,true]){
+    const geometry=branchingTree(form,0,near);
+    const n=geometry.index!.count/3;
+    assert.ok(near ? n>1000 && n<2300 : n>300 && n<550);
+    const positions=geometry.getAttribute('position'), uv=geometry.getAttribute('uv');
+    geometry.computeBoundingBox();
+    assert.ok(geometry.boundingBox!.min.y<-.06);
+    assert.ok(Math.abs(geometry.boundingBox!.max.y-1)<.055);
+    let wood=0,leaves=0;
+    for(let i=0;i<positions.count;i++){
+      assert.ok(Math.hypot(positions.getX(i),positions.getZ(i))*1.09<.39);
+      if(uv.getX(i)<.06)wood++;
+      else leaves++;
+    }
+    assert.ok(wood>30 && leaves>wood);
+  }
+});
+
+test('viewer promotes only visible trees and keeps one draw per root through a return',()=>{
+  const specimens=[0,1,2,3].map((i)=>({...trees[0],x:i===3?1000:0,z:-[7,31,110,1][i],shade:.55}));
+  const {object}=buildVegetation(specimens,[],()=>0,false,{spread:.8});
+  const root=new Group();
+  root.add(object);
+  const camera=new PerspectiveCamera(45,1,.01,1000);
+  const visible=()=>{
+    updateForestView(root,camera,800);
+    const seen:number[]=[];
+    object.traverseVisible(batch=>{
+      if(!(batch instanceof InstancedMesh))return;
+      if(batch.name==='Branching broadleaf'){
+        assert.ok(batch.material.map && batch.material.alphaTest>0 && batch.castShadow);
+        const pixels=batch.material.map.image.data as Uint8Array;
+        const solid=pixels.filter((v,i)=>i%4===3 && v>0).length;
+        assert.ok(solid>pixels.length*.04 && solid<pixels.length*.14);
+      }
+      for(let i=0;i<batch.count;i++)seen.push(batch.instanceMatrix.array[i*16+14]);
+    });
+    return seen.sort((a,b)=>a-b);
+  };
+  assert.deepEqual(visible(),[-110,-31,-7]);
+  const near=root.getObjectByName('Branching broadleaf');
+  const region=root.getObjectByName('Regional broadleaf');
+  assert.ok(near instanceof InstancedMesh && region instanceof InstancedMesh);
+  assert.equal(near.count,1);
+  assert.equal(region.count,1);
+  camera.position.z=150;
+  assert.deepEqual(visible(),[-110,-31,-7]);
+  assert.equal(near.count+region.count,0);
+  camera.position.z=0;
+  assert.deepEqual(visible(),[-110,-31,-7]);
+  assert.equal(near.count,1);
+  camera.rotation.y=Math.PI;
+  assert.deepEqual(visible(),[]);
 });

@@ -3,7 +3,7 @@ import {plantFootprint} from './ground-cover.ts';
 import {boardwalks} from './boardwalk.ts';
 import * as THREE from 'three';
 import { buildLedge } from './ledge.ts';
-import { buildVegetation,type PlantInstance } from '../renderer/vegetation.ts';
+import { buildVegetation,understory,type PlantInstance } from '../renderer/vegetation.ts';
 import type { SitePlan } from '../series/site-plan.ts';
 import type { Point } from '../series/atlas-types.ts';
 import { signedDistance } from './geometry.ts';
@@ -540,9 +540,15 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample) {
     if(deck)group.add(buildSite({pieces:deck.pieces,paths:deck.paths,colors:c},()=>1,()=>bottom+thickness));
   }
   if(trees.length){
-    const forest=buildVegetation(trees,[],height);
-    forest.update(14,0);
-    forest.object.traverse(o=>{if(o instanceof THREE.InstancedMesh)o.castShadow=true});
+    const grass=understory(trees,height,(x,z,r)=>dry(x,z)<r || height(x,z)<.05 ||
+      reserved.some(([u,v,radius])=>(x-u)**2+(z-v)**2<(r+radius)**2) ||
+      plan.paths.some(([,points,width])=>waterLineDistance(points,x,z)<width*.5+r),6);
+    const forest=buildVegetation(trees,grass,height);
+    // The camera controller selects the visible instances in each batch.
+    const [aerial,rooted,tufts]=forest.object.children;
+    aerial.visible=false;
+    rooted.visible=tufts.visible=true;
+    rooted.traverse(o=>{if(o instanceof THREE.InstancedMesh)o.castShadow=true});
     group.add(forest.object);
   }
   return group;

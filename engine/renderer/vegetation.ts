@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { sprayMaterial } from '../../assets/vegetation/sprays.ts';
 import { type BroadleafForm, type ConiferForm, treeForms } from '../../assets/vegetation/forms.ts';
 
 export interface TileBounds { left: number; top: number; right: number; bottom: number }
@@ -57,7 +58,11 @@ class PlantGeometry {
   private colors: number[] = [];
   private triangles: number[] = [];
 
-  vertex(point: Vec, color: THREE.Color) {
+  private uv: number[] = [];
+  textured = false;
+
+  vertex(point: Vec, color: THREE.Color, u = .03, v = .03) {
+    if(this.textured)this.uv.push(u,v);
     const index = this.positions.length / 3;
     this.positions.push(...point);
     this.colors.push(color.r, color.g, color.b);
@@ -72,6 +77,7 @@ class PlantGeometry {
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.Float32BufferAttribute(this.positions, 3));
     geometry.setAttribute('color', new THREE.Float32BufferAttribute(this.colors, 3));
+    if(this.textured)geometry.setAttribute('uv',new THREE.Float32BufferAttribute(this.uv,2));
     geometry.setIndex(this.triangles);
     geometry.computeVertexNormals();
     return geometry;
@@ -249,6 +255,100 @@ function conifer(mesh: PlantGeometry, form: ConiferForm, detailed: boolean) {
   }
 }
 
+// A shallow arched spray with a rolled cross section. Paired boughs turn in
+// opposite directions so neither a grazing view nor a high view loses the tree.
+function spray(mesh: PlantGeometry, root: Vec, tip: Vec, width: number, roll: number,
+  paint: ReturnType<typeof pigment>, light: number) {
+  const dx=tip[0]-root[0], dy=tip[1]-root[1], dz=tip[2]-root[2];
+  const span=Math.max(.0001,Math.hypot(dx,dz)), across=Math.cos(roll)/span;
+  const ox=-dz*across, oz=dx*across, oy=Math.sin(roll);
+  for(let j=0;j<=2;j++)for(let i=0;i<=2;i++){
+    const t=j*.5, side=(i-1)*width;
+    const camber=width*((i===1?.26:0)+(j===1?.20:0));
+    const n=mesh.vertex([root[0]+t*dx+side*ox,root[1]+t*dy+side*oy+camber,root[2]+t*dz+side*oz],
+      paint(light+.32*t+(i===1?.07:0)),.07+i*.43,t);
+    if(i&&j){
+      mesh.face(n-4,n-3,n);
+      mesh.face(n-4,n,n-1);
+    }
+  }
+}
+
+export function branchingTree(form: TreeForm, spread = 0, near = true) {
+  const geometry=new PlantGeometry();
+  geometry.textured=true;
+  const paint=pigment(form.foliage), grain=pigment(form.bark);
+  const [radius,fork,tip,lx,lz]=form.trunk;
+  const stem=(y:number):Vec=>[lx*y*y,y,lz*y*y];
+  const wood=radius*.70;
+  bark(geometry,[stem(-.09),stem(.045),stem(fork),stem(.6),stem(tip*.94)],wood,near?8:5,grain,form.seed);
+  if(near)for(let i=0;i<5;i++){
+    const a=i*2.40, x=Math.cos(a)*wood, z=Math.sin(a)*wood;
+    bark(geometry,[[0,.114,0],[x,.02,z],[x*2.6,-.024,z*2.6]],wood*.51,4,grain,form.seed+i);
+  }
+  if('tiers' in form){
+    const count=near?49:26;
+    for(let i=0;i<count;i++){
+      const t=i/(count-1), tier=Math.min(4,Math.floor(t*5));
+      const [level,width,rise,bearing]=form.tiers[tier];
+      const r=(channel:number)=>signed(form.seed,i,channel);
+      const y=level+.125*(t*5-tier-.52)+.02*r(1);
+      const angle=i*2.39996+bearing+.25*r(2);
+      const length=width*(.88+.20*r(3))*(1-.54*t**7);
+      const drop=rise*(.35+.31*r(4))-.052*t;
+      const start=stem(y);
+      const at=(u:number,side:number,lift:number):Vec=>[
+        start[0]+length*(Math.cos(angle)*u-Math.sin(angle)*side),
+        y-u*drop+lift,
+        start[2]+length*(Math.sin(angle)*u+Math.cos(angle)*side)];
+      const joint=at(.51,.06,-.01);
+      if(near || i<2)bark(geometry,[start,joint,at(.89,0,.01)],wood*(.3-.14*t),3,grain,i);
+      const tone=.33+.31*t+.14*r(7);
+      spray(geometry,start,at(1.15,0,.034),length*(near?.48:.68),.55*r(5),paint,tone);
+      for(const sign of near?[-1,1]:[i%2?1:-1]){
+        spray(geometry,at(.22,.02,0),at(.88,.43*sign,.015+.034*r(8+sign)),
+          length*(near?.31:.51),sign*(.84+.32*r(9+sign)),paint,tone-.03);
+      }
+    }
+    for(let i=0;i<7;i++){
+      const a=i*2.4;
+      const tip=stem(.95);
+      spray(geometry,stem(.81+i*.009),[tip[0]+.029*Math.cos(a),.99+.013*Math.sin(i),tip[2]+.029*Math.sin(a)],
+        .033,i*.83,paint,.61);
+    }
+  }else{
+    for(const [i,[x,y,z,w,d,h,bearing]] of form.crown.entries()){
+      const start=stem(fork+i*.025);
+      const joint:Vec=[x*.58-z*.19,(start[1]+y)*.49,z*.53+x*.21];
+      const centre:Vec=[x,y,z];
+      bark(geometry,[start,joint,centre],wood*.61,near?5:3,grain,i);
+      const count=near?11:6;
+      for(let j=0;j<count;j++){
+        const r=(channel:number)=>signed(form.seed+i,j,channel);
+        const angle=j*2.4+bearing;
+        const lift=2*j/(count-1)-1;
+        const reach=(.98+.19*r(2))*Math.sqrt(1-.74*lift*lift);
+        const end:Vec=[x+w*Math.cos(angle)*reach,y+h*lift*.88,z+d*Math.sin(angle)*reach];
+        const root:Vec=[x*.76,y-.48*h+.033*r(8),z*.76];
+        if(near && j%2===0)bark(geometry,[centre,end],wood*.19,3,grain,i*13+j);
+        const tone=.43+.14*lift+.19*r(4)+(y-.68)*.77;
+        spray(geometry,root,end,w*(near?.56:.73),1.16*r(3),paint,tone);
+        if(near)spray(geometry,centre,[end[0]+.051*r(5),end[1]+.026*r(8),end[2]+.057*r(6)],
+          w*.48,1.62+.88*r(7),paint,tone+.08);
+      }
+    }
+  }
+  const model=geometry.finish();
+  const pos=model.getAttribute('position');
+  for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i), z=pos.getZ(i), y=pos.getY(i);
+    const flare=(1+spread*THREE.MathUtils.smoothstep(y,.14,.51))*Math.min(1,.345/Math.max(.001,Math.hypot(x,z)));
+    pos.setXYZ(i,x*flare,Math.min(1.01,y),z*flare);
+  }
+  model.computeVertexNormals();
+  return model;
+}
+
 function treeGeometry(form: TreeForm, detailed: boolean, woodland?: WoodlandCrowns) {
   const geometry = new PlantGeometry();
   if ('tiers' in form) conifer(geometry, form, detailed);
@@ -269,11 +369,11 @@ function treeGeometry(form: TreeForm, detailed: boolean, woodland?: WoodlandCrow
 function understoryGeometry(herbs: boolean) {
   const geometry = new PlantGeometry();
   const paint = pigment(herbs ? [0x394c2a, 0x687c42, 0x9caa5f] : [0x4a582c, 0x78864b, 0xadb36e]);
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < (herbs ? 9 : 15); i++) {
     const angle = i * 2.399963 + .21 * signed(12, i, 0);
     const x = Math.cos(angle), z = Math.sin(angle);
     const h = .66 + .28 * signed(12, i, 1), curve = .15 + .045 * signed(12, i, 2);
-    const reach = .10 + .055 * signed(12, i, 4), width = .024 + .01 * signed(12, i, 3);
+    const reach = .14 + .085 * signed(12, i, 4), width = .031 + .014 * signed(12, i, 3);
     const tone = .55 + .19 * signed(12, i, 5);
     const blade = (t: number, side: number, light: number) => {
       const spread = reach + curve * t ** 2;
@@ -294,7 +394,8 @@ function understoryGeometry(herbs: boolean) {
   return geometry.finish();
 }
 
-function instances(geometry: THREE.BufferGeometry, material: THREE.Material, plants: readonly PlantInstance[], woodland?: WoodlandCrowns) {
+function instances(geometry: THREE.BufferGeometry, material: THREE.Material, plants: readonly PlantInstance[],
+  woodland?: WoodlandCrowns, form?: TreeForm) {
   const mesh = new THREE.InstancedMesh(geometry, material, plants.length);
   const matrix = new THREE.Matrix4();
   const scale = new THREE.Vector3();
@@ -321,6 +422,7 @@ function instances(geometry: THREE.BufferGeometry, material: THREE.Material, pla
   }
   mesh.computeBoundingSphere();
   mesh.receiveShadow = true;
+  registerView(mesh,form,woodland?.spread);
   return mesh;
 }
 
@@ -417,8 +519,8 @@ export function buildVegetation(
       foliage = new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96,side:THREE.DoubleSide});
       if (woodland) crownPigment(foliage);
     }
-    canopy.add(instances(treeGeometry(form,false,woodland),foliage,plants,woodland));
-    if (hasClose) rooted.add(instances(treeGeometry(form,true,woodland),foliage,plants,woodland));
+    canopy.add(instances(treeGeometry(form,false,woodland),foliage,plants,woodland,form));
+    if (hasClose) rooted.add(instances(treeGeometry(form,true,woodland),foliage,plants,woodland,form));
   }
   if (trees.length && hasClose) rooted.add(contactShadows(trees,elevation));
   if (grass.length) {
@@ -440,4 +542,110 @@ export function buildVegetation(
       tufts.visible = grassPixels >= (tufts.visible ? 1.8 : 2.3);
     },
   };
+}
+
+// Keep the authored matrix and pigment for each tree. Compact just the visible
+// instances into one draw per visible form and tier, reusing each mesh during a flight.
+type ViewBatch = (camera: THREE.PerspectiveCamera, height: number) => void;
+const forestViews = new WeakMap<THREE.InstancedMesh,ViewBatch>();
+function registerView(mesh: THREE.InstancedMesh, form?: TreeForm, spread = 0) {
+  const matrices=mesh.instanceMatrix.array.slice(), colors=mesh.instanceColor!.array.slice();
+  const clip=new THREE.Matrix4(), view=new THREE.Matrix4(), frustum=new THREE.Frustum(), sphere=new THREE.Sphere();
+  const previous=new THREE.Matrix4();
+  let previousHeight=0;
+  const close=new Uint8Array(mesh.count);
+  const batches: THREE.InstancedMesh[]=[];
+  function branches(level: number, form: TreeForm) {
+    const key=level-1;
+    if(batches[key])return batches[key];
+    const material=batches.find(Boolean)?.material ?? sprayMaterial('tiers' in form);
+    const model=branchingTree(form,spread,level===2);
+    const trees=new THREE.InstancedMesh(model,material,close.length);
+    trees.name=(level===2?'Branching ':'Regional ')+form.id;
+    trees.setColorAt(0,new THREE.Color());
+    trees.boundingSphere=mesh.boundingSphere;
+    trees.castShadow=trees.receiveShadow=true;
+    trees.count=0;
+    mesh.parent!.add(trees);
+    batches[key]=trees;
+    return trees;
+  }
+  function write(batch: THREE.InstancedMesh, i: number) {
+    const k=batch.count++;
+    for(let j=0;j<16;j++)batch.instanceMatrix.array[k*16+j]=matrices[i*16+j];
+    for(let j=0;j<3;j++)batch.instanceColor!.array[k*3+j]=colors[i*3+j];
+  }
+  function upload(batch: THREE.InstancedMesh) {
+    if(!batch.count)return;
+    for(const attribute of [batch.instanceMatrix,batch.instanceColor!]){
+      attribute.clearUpdateRanges();
+      attribute.addUpdateRange(0,batch.count*attribute.itemSize);
+      attribute.needsUpdate=true;
+    }
+  }
+  forestViews.set(mesh,(camera,height)=>{
+    mesh.updateWorldMatrix(true,false);
+    view.multiplyMatrices(camera.matrixWorldInverse,mesh.matrixWorld);
+    clip.multiplyMatrices(camera.projectionMatrix,view);
+    if(height===previousHeight && clip.equals(previous))return;
+    previous.copy(clip);
+    previousHeight=height;
+    frustum.setFromProjectionMatrix(clip);
+    const focal=height*camera.projectionMatrix.elements[5]*.5*view.getMaxScaleOnAxis();
+    mesh.count=0;
+    batches.forEach(batch=>batch.count=0);
+    if(mesh.boundingSphere && !frustum.intersectsSphere(mesh.boundingSphere))return;
+    const m=view.elements;
+    for(let i=0;i<close.length;i++){
+      const k=i*16, h=matrices[k+5];
+      const x=matrices[k+12], y=matrices[k+13]+h*.5, z=matrices[k+14];
+      sphere.center.set(x,y,z);
+      sphere.radius=h*(form ? .78 : .65);
+      if(!frustum.intersectsSphere(sphere))continue;
+      const pixels=focal*h/Math.max(camera.near,-(m[2]*x+m[6]*y+m[10]*z+m[14]));
+      const jitter=colors[i*3+1];
+      if(!form){
+        if(pixels>1.8*jitter)write(mesh,i);
+        continue;
+      }
+      // Stagger changes among neighbours. Keep one representation per root.
+      const near = pixels>(close[i]===2?51:61)*jitter;
+      close[i]=near ? 2 : Number(pixels>(close[i]?14:17)*jitter);
+      write(close[i] ? branches(close[i],form) : mesh,i);
+    }
+    upload(mesh);
+    batches.forEach(upload);
+  });
+}
+
+export function updateForestView(root: THREE.Object3D, camera: THREE.PerspectiveCamera, cssHeight: number) {
+  if(cssHeight<=0)return;
+  camera.updateMatrixWorld();
+  // A hidden terrain patch can be re-enabled immediately after updateDetail.
+  // Only its descendants' visibility determines the active tree batches.
+  for(const group of root.children)group.traverseVisible(object=>{
+    if(object instanceof THREE.InstancedMesh)forestViews.get(object)?.(camera,cssHeight);
+  });
+}
+
+// Tufts grow in uneven drifts outward from the bases, where more light
+// reaches the floor. Their roots are sampled independently on the terrain.
+export function understory(trees: readonly PlantInstance[], elevation: GroundMask['elevation'],
+  clear: GroundMask['excludes'], density=18) {
+  const plants:PlantInstance[]=[];
+  for(const tree of trees){
+    const seed=Math.floor(tree.bearing*100000);
+    for(let i=0;i<density;i++){
+      const rand=(channel:number)=>plantSample(i,seed,711,channel);
+      const angle=tree.bearing+2.4*i+.8*rand(0);
+      const reach=tree.height*(.13+.71*rand(1));
+      const x=tree.x+Math.cos(angle)*reach,z=tree.z+Math.sin(angle)*reach;
+      const h=tree.height*(.063+.135*rand(2));
+      if(clear(x,z,h*.58))continue;
+      const y=elevation(x,z);
+      if(!Number.isFinite(y)||Math.abs(tree.y-y)>reach*.71)continue;
+      plants.push({x,z,y,height:h,bearing:rand(4)*tau,shade:rand(3),form:0});
+    }
+  }
+  return plants;
 }
