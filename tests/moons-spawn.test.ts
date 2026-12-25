@@ -67,10 +67,11 @@ test('the citadel stays on the crag while the shadow follows the terrain below i
   const shadow=landmark.object.getObjectByName('soft ground shadow')!;
   assert.ok(shadow instanceof Mesh && shadow.material instanceof THREE.ShaderMaterial);
   landmark.object.updateMatrixWorld(true);
-  const crag=new Box3().setFromObject(stone), towers=new Box3().setFromObject(castle);
-  assert.ok(crag.max.x-crag.min.x>6 && crag.max.y-crag.min.y>3);
-  assert.ok(crag.min.y>ground(0,0)+1.3);
-  assert.ok(towers.min.y<crag.max.y && towers.max.y>crag.max.y+2);
+  const crag=new Box3().setFromObject(stone,true), towers=new Box3().setFromObject(castle,true);
+  const width=crag.max.x-crag.min.x;
+  assert.ok(width>1.9 && width<2.6 && crag.max.y-crag.min.y>1);
+  assert.ok(crag.min.y>ground(0,0)+.9);
+  assert.ok(towers.min.y<crag.max.y && towers.max.y>crag.max.y+.68);
   const positions=shadow.geometry.getAttribute('position');
   for(let i=0;i<positions.count;i++){
     assert.ok(Math.abs(positions.getY(i)-ground(positions.getX(i),positions.getZ(i))-.045)<1e-5);

@@ -3,11 +3,14 @@ import type { Point } from '../../../engine/series/atlas-types.ts';
 import type { SceneLandmark } from '../../../engine/series/scene.ts';
 
 const tau = 2 * Math.PI;
+// A local landmark, small enough for the ground plan and its approaches
+// to remain usable in the same frame when the camera pitches down.
+const scale = .315;
 
 function basalt() {
   const vertices: number[] = [], colors: number[] = [];
   const palette = ['#242d39','#343945','#424652','#303542','#526073','#2a303c','#3e4655'].map(c=>new THREE.Color(c));
-  const sectors = 24;
+  const sectors = 43;
   const ledges = [
     [3.25,2.35,.11,0,0], [3.48,2.48,-.33,.01,0], [2.89,2.19,-.96,-.07,.09],
     [2.29,1.73,-1.74,-.18,.25], [1.14,.85,-2.52,-.42,.22], [.42,.35,-2.96,-.59,.11],
@@ -65,7 +68,7 @@ function buildPieces(name:string,pieces:Piece[],geometry:THREE.BufferGeometry,ma
 }
 
 function citadel() {
-  const stone = '#bdc2c3', coping = '#d6d9d6', granite = '#8e979e', slate = '#45566a', lantern = '#ffd59c';
+  const stone = '#cbc6ac', coping = '#e5d7b8', granite = '#797575', slate = '#394755', lantern = '#ffd59c';
   const walls:Piece[]=[], towers:Piece[]=[], roofs:Piece[]=[], windows:Piece[]=[];
   const outline: readonly Point[] = [[-2.35,.12],[-1.75,-1.3],[-.42,-1.56],[1.33,-1.09],[2.32,-.49],
     [2.12,.61],[1.12,1.39],[-.39,1.52],[-1.74,1.06]];
@@ -104,6 +107,17 @@ function citadel() {
     windows.push([x,top-.26,z+radius*.94,.064,.19,.045,0,lantern],
       [x-radius*.94,top-.23,z,.047,.16,.054,0,lantern]);
   }
+  // Lower galleries hug the cliff. Pair deep slots with stepped stone ribs
+  // to give the inhabited crown a legible underside at oblique angles.
+  for(let i=0;i<41;i++){
+    const angle=i*tau/41;
+    const x=3.05*Math.sin(angle), z=2.26*Math.cos(angle);
+    const depth=.45+.36*Math.sin(7*angle)**2+(i%4===0?.6:0);
+    walls.push([x,.17-depth/2,z,.16,depth,.22,angle,granite],
+      [x,.18,z,.21,.075,.25,angle,coping]);
+    if(i%3)windows.push([x*1.045,-.12,z*1.065,.062,.23,.047,angle,lantern]);
+    if(i%4===0)towers.push([x*.95,.27,z*.95,.33,.52,.33,angle,stone]);
+  }
   // Warm slits in the rock articulate the inhabited shoulder at oblique angles.
   for(const [x,y,z,w,h,d,angle] of [
     [1.30,-.22,2.02,.12,.34,.045,-.26],[.89,-.27,2.25,.09,.32,.048,-.14],
@@ -122,7 +136,7 @@ function citadel() {
 }
 
 function shadow() {
-  const geometry = new THREE.PlaneGeometry(9.8,7.5,10,8).rotateX(-Math.PI/2).translate(1,0,.62);
+  const geometry = new THREE.PlaneGeometry(9.8,7.5,10,8).rotateX(-Math.PI/2).translate(1,0,.62).scale(scale,1,scale);
   const material = new THREE.ShaderMaterial({
     transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2,
     vertexShader:`
@@ -135,7 +149,7 @@ function shadow() {
       varying vec2 ellipse;
       void main() {
         float shade = 1.0 - smoothstep(0.15, 1.0, length(ellipse));
-        gl_FragColor = vec4(0.028, 0.035, 0.047, shade * 0.31);
+        gl_FragColor = vec4(0.016, 0.023, 0.041, shade * 0.49);
         #include <colorspace_fragment>
       }`,
   });
@@ -148,9 +162,10 @@ function shadow() {
 
 export function buildMoonsSpawn(): SceneLandmark {
   const object = new THREE.Group(), mountain = new THREE.Group(), shade = shadow();
-  object.name = 'Moon’s Spawn';
+  object.name = 'mobile landmark';
   mountain.name = 'airborne fortress';
   mountain.add(basalt(),citadel());
+  mountain.scale.setScalar(scale);
   mountain.rotation.y = -.22;
   object.add(mountain,shade);
   const surface = shade.geometry.getAttribute('position');
@@ -161,10 +176,10 @@ export function buildMoonsSpawn(): SceneLandmark {
       for(let i=0;i<surface.count;i++){
         const x=surface.getX(i), z=surface.getZ(i), grade=ground(x,z);
         surface.setY(i,grade+.045);
-        if(x*x+z*z<8)crest=Math.max(crest,grade);
+        if(x*x+z*z<8*scale*scale)crest=Math.max(crest,grade);
       }
       surface.needsUpdate = true;
-      mountain.position.y = crest+4.65;
+      mountain.position.y = crest+6.4*scale;
     },
   };
 }

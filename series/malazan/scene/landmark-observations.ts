@@ -15,7 +15,7 @@ interface Observation {
 const observations: readonly Observation[] = [
   // The observed departure passes Pale southbound. The rest of the course is unknown.
   {volume:'gardens-of-the-moon',chapter:'chapter-2',scene:3,paragraph:236,
-    witness:'moons-spawn-departure',area:'pale',offset:[0,2.7]},
+    witness:'moons-spawn-departure',area:'pale',offset:[2.3,2.7]},
   // The city is the extent of the first placement, even though the witness names a street.
   {volume:'gardens-of-the-moon',chapter:'chapter-23',scene:2,paragraph:59,
     witness:'crokus',area:'darujhistan',offset:[1.2,2]},

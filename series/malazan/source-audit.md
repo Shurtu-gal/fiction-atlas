@@ -30,7 +30,7 @@ The map shows a static view of the fortress at a directly observed point in a ch
 
 | Volume and checkpoint | Observation | Chart placement |
 | --- | --- | --- |
-| *Gardens of the Moon*, chapter 2 | Scene 3 ¶236. Tattersail sees it pass Pale heading south towards the Tahlyn Mountains. | [700, 213.7], immediately south of Pale. |
+| *Gardens of the Moon*, chapter 2 | Scene 3 ¶236. Tattersail sees it pass Pale heading south towards the Tahlyn Mountains. | [702.3, 213.7], south of Pale. The slight eastward offset gives the ground markers space. The text establishes a direction only. |
 | *Gardens of the Moon*, chapter 23 | Scene 2 ¶59–63. The fortress hangs over Crokus’s street. | [709.2, 234], over Darujhistan at city precision. |
 | *Gardens of the Moon*, chapter 24 | Scene 6 ¶160–165. The fortress lies west of the city walls. | [703.3, 234], west of the city. |
 | *Memories of Ice*, chapter 25 | Scene 25 ¶542–558. Paran and Quick Ben watch it rise over Coral’s harbour. | [742.73, 250.15], aligned to the existing harbour sheet. |
