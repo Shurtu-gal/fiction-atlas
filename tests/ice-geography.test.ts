@@ -248,3 +248,21 @@ test('the opening South plate places a dry island inside Gods Eye, clear of its 
   assert.ok(network.shoreDistance(251.24,300.86)>0);
   assert.ok(network.shoreDistance(...chart.source.geography.find(p=>p.id==='gods-eye')!.at)>0);
 });
+
+test('the fitted White Knife and King’s River drain separate valleys',()=>{
+  const sheet=compileEdition(review).get('worlds/asoiaf.json') as ChartData;
+  const byId=new Map(compileWater(sheet.water).features.map(f=>[f.id,f]));
+  // Both catchments drain to separate mouths. A connected tip alone
+  // would also pass if the tributary crossed the neighbouring watershed.
+  const branch=byId.get('white-knife-east-branch')!.geometry;
+  assert.ok(branch.type==='line');
+  for(const id of ['kings-river','kings-river-west-fork']){
+    const river=byId.get(id)!;
+    for(let j=1;j<branch.points.length;j++){
+      const [x,z]=branch.points[j-1], [u,v]=branch.points[j];
+      const steps=Math.ceil(Math.hypot(u-x,v-z)/.1);
+      for(let k=0;k<=steps;k++)
+        assert.ok(river.distance(x+(u-x)*k/steps,z+(v-z)*k/steps)<-branch.width/2,id);
+    }
+  }
+});

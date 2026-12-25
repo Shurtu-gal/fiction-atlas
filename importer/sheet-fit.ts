@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import type {Review} from './model.ts';
 import type {Point} from '../engine/series/atlas-types.ts';
 import {compileReview} from './compile.ts';
+import {riverControls} from './water-controls.ts';
 
 // Use piecewise linear interpolation between registered meridians. A single
 // monotone fit keeps both sides of shared shores on the same side of a river.
@@ -47,4 +48,4 @@ export function fitSheet(review:Review):Review{
   return s;
 }
 
-export const compileEdition=(review:Review)=>compileReview(fitSheet(review));
+export const compileEdition=(review:Review)=>compileReview(fitSheet(riverControls(review)));
