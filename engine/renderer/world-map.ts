@@ -110,6 +110,22 @@ function collides(a: Rect, b: Rect) {
   return a.left < b.right + gap && a.right + gap > b.left && a.top < b.bottom + gap && a.bottom + gap > b.top;
 }
 
+// A fixed story dot can be the only indication of an unlocked site.
+// Search one dot-width at a time near the region's centre, keeping the
+// original caption if no free spot exists within two rows of its anchor.
+function regionGap(x: number, y: number, box: Rect, width: number, height: number, obstacles: readonly Rect[]) {
+  const w = box.right - box.left, h = box.bottom - box.top;
+  for (const dy of [0, 18, -18, 35, -35]) {
+    for (const dx of [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 72, -72]) {
+      const left = x - w / 2 + dx, top = y - h / 2 + dy;
+      const candidate = { left, top, right: left + w, bottom: top + h };
+      if (left < 7 || candidate.right > width - 7 || top < 8 || candidate.bottom > height - 8) continue;
+      if (!obstacles.some(r => collides(r, candidate))) return candidate;
+    }
+  }
+  return box;
+}
+
 // Reserve the actual ink of a displaced pin and its leader. Its button's
 // layout box stays at the name and does not contain the translated dot.
 function pinLeader(x: number, y: number, box: Rect): Rect[] {
@@ -1314,6 +1330,7 @@ export class WorldMap {
     const ink = occupied.slice();
     const visible: {label: Label; x: number; y: number; active: boolean; broad: boolean; pin: boolean}[] = [];
     const pins = new Map<Label, Rect>();
+    const storyDots: Rect[] = [];
     for (const label of ranked) {
       const kind = label.sheet?.geography?.kind;
       const active = label.anchor && label.panel === this.activePanel?.id;
@@ -1388,6 +1405,8 @@ export class WorldMap {
       visible.push({ label, x, y, active, broad, pin });
       if (pin && detailed && !label.secondary && !label.element.classList.contains('dot-only')) {
         pins.set(label, { left: x - 6, top: y - 6, right: x + 6, bottom: y + 6 });
+      } else if (pin && label.secondary && label.element.classList.contains('dot-only')) {
+        storyDots.push({ left: x - 6, top: y - 6, right: x + 6, bottom: y + 6 });
       }
     }
 
@@ -1403,11 +1422,13 @@ export class WorldMap {
       pins.delete(label);
       const obstacles = pins.size && !active ? [...occupied, ...pins.values()] : occupied;
       const size = label.element.getBoundingClientRect();
-      const placement = this.labelBox(label, x, y, size.width, size.height, width, height, obstacles, ink);
-      if (!placement) {
+      const box = this.labelBox(label, x, y, size.width, size.height, width, height, obstacles, ink);
+      if (!box) {
         label.element.hidden = true;
         continue;
       }
+      const placement = label.anchor && !pin && !active && !broad && storyDots.some(dot => collides(dot, box))
+        ? regionGap(x, y, box, width, height, [...obstacles, ...storyDots]) : box;
       occupied.push(placement);
       label.element.style.left = placement.left + 'px';
       label.element.style.top = placement.top + 'px';
