@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import {read} from '../importer/files.ts';
 import type {Review} from '../importer/model.ts';
 import {eyrie,pyke,riverrun,twins} from '../series/asoiaf/river-keeps.ts';
+import {braavos} from '../series/asoiaf/braavos.ts';
 import {siteRelief} from '../engine/terrain/site-relief.ts';
 import {buildSite} from '../engine/terrain/built-site.ts';
 import type {SiteArchitecture} from '../assets/architecture/structure.ts';
@@ -26,6 +27,13 @@ function scene(place:string,architecture:SiteArchitecture,chapter:number){
   }
   return {mesh,level,top,plan,passage};
 }
+
+test('the Titan spans two islets and a mast can pass through the centre of the strait',()=>{
+  const {top,level,passage}=scene('braavos',braavos,6);
+  for(const x of [40.66,54.34])assert(top(x,19)>level(x,19)+2);
+  assert(top(47.5,19)>level(40.66,19)+22);
+  for(const x of [46,47.5,49])for(const y of [.5,6,12])passage(x,12,y,0,14);
+});
 
 test('seven separate lanterns stand above the connecting galleries',()=>{
   const {top,plan,level}=scene('the-eyrie',eyrie,34);

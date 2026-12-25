@@ -9,6 +9,7 @@ import { alagaesiaTerrain } from './inheritance/highlands.ts';
 import { iceAndFireTerrain } from './asoiaf/highlands.ts';
 import { winterfell } from './asoiaf/winterfell.ts';
 import { castleBlack } from './asoiaf/night-watch.ts';
+import { braavos } from './asoiaf/braavos.ts';
 import { teirm } from './inheritance/teirm.ts';
 import { highgarden } from './asoiaf/garden-courts.ts';
 import { kingsLanding, sunspear } from './asoiaf/court-cities.ts';
@@ -25,7 +26,7 @@ import type {SiteArchitecture} from '../assets/architecture/structure.ts';
 const north=(plan:SiteArchitecture):SiteArchitecture=>({...plan,finishes:{wall:'castle-stone',roof:'roof-slate'}});
 const castles={winterfell:north(winterfell),'the-eyrie':{...eyrie,finishes:{roof:'roof-slate'}},
   'the-twins':north(twins),riverrun:north(riverrun),pyke:north(pyke),
-  'castle-black':castleBlack} satisfies Record<string,SiteArchitecture>;
+  'castle-black':castleBlack,braavos} satisfies Record<string,SiteArchitecture>;
 
 // Bind optional terrain to the current edition's public geography. A series
 // can supply relief and stone without putting place IDs into the renderer.
