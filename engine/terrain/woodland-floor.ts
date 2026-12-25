@@ -13,7 +13,7 @@ export function woodlandFloor(
   const sides = 6;
   for (const tree of trees) {
     const { x, z, bearing, shade: sun } = tree;
-    const radius = Math.min(clearance(x,z)*.96,tree.height*(tree.form === 1 ? .65 : .77));
+    const radius = Math.min(clearance(x,z)*.96,tree.height*(tree.form === 1 ? .40 : .48));
     if (radius <= 0) continue;
     const opacity = amount(x,z) * (.51 - sun*.15);
     const offset = lift(tree);
@@ -30,9 +30,9 @@ export function woodlandFloor(
       const angle = bearing + i * Math.PI * 2 / sides;
       const a = radius * (Math.cos(angle)*.89 + .10);
       const b = radius * (Math.sin(angle)*.79 + .12);
-      const u=x+a*.52, v=z+b*.52;
+      const u=x+a*.33, v=z+b*.33;
       if (clearance(x+a,z+b) <= .001 || clearance(u,v) <= .001) continue;
-      shoulder[i] = vertex(u,v,opacity*.53);
+      shoulder[i] = vertex(u,v,opacity*.39);
       rim[i] = vertex(x+a,z+b,0);
     }
     for (let i = 0; i < sides; i++) {

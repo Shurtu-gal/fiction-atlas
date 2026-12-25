@@ -312,9 +312,10 @@ export function branchingTree(form: TreeForm, spread = 0, near = true) {
     }
     for(let i=0;i<7;i++){
       const a=i*2.4;
-      const tip=stem(.95);
-      spray(geometry,stem(.81+i*.009),[tip[0]+.029*Math.cos(a),.99+.013*Math.sin(i),tip[2]+.029*Math.sin(a)],
-        .033,i*.83,paint,.61);
+      const tip=stem(.93);
+      const width=.058-i*.005;
+      spray(geometry,stem(.80+i*.014),[tip[0]+width*Math.cos(a),.932+.011*i,tip[2]+width*Math.sin(a)],
+        width,i*.83,paint,.60+.06*Math.cos(i));
     }
   }else{
     for(const [i,[x,y,z,w,d,h,bearing]] of form.crown.entries()){
@@ -332,7 +333,7 @@ export function branchingTree(form: TreeForm, spread = 0, near = true) {
         const root:Vec=[x*.76,y-.48*h+.033*r(8),z*.76];
         if(near && j%2===0)bark(geometry,[centre,end],wood*.19,3,grain,i*13+j);
         const tone=.43+.14*lift+.19*r(4)+(y-.68)*.77;
-        spray(geometry,root,end,w*(near?.56:.73),1.16*r(3),paint,tone);
+        spray(geometry,root,end,w*(near ? .51 : .73),1.16*r(3),paint,tone);
         if(near)spray(geometry,centre,[end[0]+.051*r(5),end[1]+.026*r(8),end[2]+.057*r(6)],
           w*.48,1.62+.88*r(7),paint,tone+.08);
       }
@@ -366,13 +367,18 @@ function treeGeometry(form: TreeForm, detailed: boolean, woodland?: WoodlandCrow
   return model;
 }
 
-function understoryGeometry(herbs: boolean) {
+export const reedForm=3, strawForm=4;
+
+function understoryGeometry(habit: 'herb' | 'grass' | 'reed' | 'straw') {
+  const herbs=habit==='herb', reeds=habit==='reed', straw=habit==='straw';
   const geometry = new PlantGeometry();
-  const paint = pigment(herbs ? [0x394c2a, 0x687c42, 0x9caa5f] : [0x4a582c, 0x78864b, 0xadb36e]);
+  const paint = pigment(reeds ? [0x3b512a,0x7a923a,0xbab471] : straw ? [0x776438,0xb49755,0xd2bb7b] :
+    herbs ? [0x394c2a, 0x687c42, 0x9caa5f] : [0x4a582c, 0x78864b, 0xadb36e]);
   for (let i = 0; i < (herbs ? 9 : 15); i++) {
     const angle = i * 2.399963 + .21 * signed(12, i, 0);
     const x = Math.cos(angle), z = Math.sin(angle);
-    const h = .66 + .28 * signed(12, i, 1), curve = .15 + .045 * signed(12, i, 2);
+    const h = (reeds ? 1.28 : straw ? .47 : .66) + .28 * signed(12, i, 1);
+    const curve = (reeds ? .07 : straw ? .24 : .15) + .045 * signed(12, i, 2);
     const reach = .14 + .085 * signed(12, i, 4), width = .031 + .014 * signed(12, i, 3);
     const tone = .55 + .19 * signed(12, i, 5);
     const blade = (t: number, side: number, light: number) => {
@@ -386,7 +392,7 @@ function understoryGeometry(herbs: boolean) {
     geometry.face(c, b, d);
     geometry.face(c, d, tip);
     if (herbs) {
-      const base: Vec = [x * reach, .34 + i * .037, z * reach];
+      const base: Vec = [x * (reach+curve*.36), -.14 + h*.6, z * (reach+curve*.36)];
       leafSpray(geometry, base, [x * (reach + .20), base[1] + .10, z * (reach + .20)],
         .061, paint, tone + .14);
     }
@@ -527,10 +533,14 @@ export function buildVegetation(
     const blades = new THREE.MeshStandardMaterial({
       vertexColors: true, roughness: .99, side: THREE.DoubleSide,
     });
-    const sward = grass.filter(plant => plant.shade <= .78);
-    const herbs = grass.filter(plant => plant.shade > .78);
-    if (sward.length) tufts.add(instances(understoryGeometry(false),blades,sward));
-    if (herbs.length) tufts.add(instances(understoryGeometry(true),blades,herbs));
+    const sward = grass.filter(plant => plant.form<reedForm && plant.shade <= .78);
+    const herbs = grass.filter(plant => plant.form<reedForm && plant.shade > .78);
+    const reeds = grass.filter(plant => plant.form===reedForm);
+    const straw = grass.filter(plant => plant.form===strawForm);
+    if (sward.length) tufts.add(instances(understoryGeometry('grass'),blades,sward));
+    if (herbs.length) tufts.add(instances(understoryGeometry('herb'),blades,herbs));
+    if (reeds.length) tufts.add(instances(understoryGeometry('reed'),blades,reeds));
+    if (straw.length) tufts.add(instances(understoryGeometry('straw'),blades,straw));
   }
   object.add(canopy,rooted,tufts);
   rooted.visible = tufts.visible = false;

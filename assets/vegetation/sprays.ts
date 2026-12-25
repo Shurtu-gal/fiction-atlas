@@ -25,17 +25,31 @@ function paintSpray(needles: boolean) {
     }
   }
   stroke(64,-3,64,124,2,105);
-  for(let i=0;i<16;i++){
+  if(!needles){
+    // Off-centre groups of short leaves break up the outline of the spray.
+    for(let i=0;i<12;i++){
+      const base=7+i*7.6, angle=i*2.4;
+      const x=64+Math.cos(angle)*(.44+.56*random())*42;
+      const y=base+12+random()*8;
+      stroke(64,base,x,y,1.7,92);
+      for(let j=0;j<23;j++){
+        const a=random()*Math.PI*2, reach=random()*19;
+        const u=x+Math.cos(a)*reach, v=y+Math.sin(a)*reach;
+        const turn=a+random()-.5;
+        stroke(u,v,u+Math.cos(turn)*10,v+Math.sin(turn)*9,2.5+random()*1.9,110+random()*121+y*.19);
+      }
+    }
+  }else for(let i=0;i<16;i++){
     const side=i%2?1:-1, y=7+i*6.4;
     const span=side*(.56+.44*random())*50*Math.sin(.73+i*.132);
     const rise=8+random()*16;
     stroke(64,y,64+span,y+rise,1.6,113);
-    for(let j=0;j<(needles?26:15);j++){
+    for(let j=0;j<26;j++){
       const t=random(), x=64+span*t, z=y+rise*t;
       const angle=Math.atan2(rise,Math.abs(span))+(j%2?1:-1)*(.3+random());
-      const reach=(needles?11:15)*(.65+random()*.6);
+      const reach=11*(.65+random()*.6);
       stroke(x,z,x+side*Math.cos(angle)*reach,z+Math.sin(angle)*reach,
-        needles?.8+random()*.94:2.15+random()*1.97,103+random()*137+y*.21+t*24);
+         .8+random()*.94,103+random()*137+y*.21+t*24);
     }
   }
   // Constant UV for the woody part of the same mesh.

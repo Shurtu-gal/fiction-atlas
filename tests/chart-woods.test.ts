@@ -76,3 +76,23 @@ test('overlapping charts keep tree positions, forms and size across scales', () 
     assert.equal(tree.form,b[i].form);
   }
 });
+
+test('the surface field controls open meadow, marsh and dry grass without a tree layer',()=>{
+  const cover: CoverField=(x)=>({kind:x<60?'marsh':'steppe',weight:1});
+  const patch=buildChartWoods([0,0],1,cover,()=>1,(x)=>Math.abs(x-60)-4,(_x,z)=>z<35?1:0);
+  const tufts=patch.getObjectByName('Grass tufts');
+  assert.ok(tufts && !patch.getObjectByName('Aerial crowns'));
+  assert.equal(tufts.children.length,2);
+  const matrix=new Matrix4();
+  for(const batch of tufts.children){
+    assert.ok(batch instanceof InstancedMesh && batch.count>100);
+    batch.geometry.computeBoundingBox();
+    const reeds=batch.geometry.boundingBox!.max.y>1;
+    for(let i=0;i<batch.count;i++){
+      batch.getMatrixAt(i,matrix);
+      const {x,y,z}=new Vector3().setFromMatrixPosition(matrix);
+      assert.ok(y===1 && z<35);
+      assert.ok(reeds ? x<56 : x>64);
+    }
+  }
+});
