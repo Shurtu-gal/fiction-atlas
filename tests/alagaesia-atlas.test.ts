@@ -54,6 +54,19 @@ test('the Beartooth and Az Ragni valleys stay below the wider mountain shoulders
   assert.ok(foothill < relief(721, 405));
 });
 
+test('the Beor lakes meet both branches above Hedarth and leave the settlements dry',()=>{
+  const lake=feature('tarnag-lake'),pool=feature('farthen-pool');
+  const outlet=feature('tarnag-outlet').geometry,main=feature('az-ragni-river');
+  assert(outlet.type==='line' && main.geometry.type==='line');
+  assert(lake.distance(...outlet.points[0])>0);
+  assert(main.distance(...outlet.points.at(-1)!)>0);
+  assert(pool.distance(...main.geometry.points[0])>0);
+  const town=chart.source.geography.find(p=>p.id==='tarnag')!;
+  const [x,z]=town.at;
+  assert(lake.distance(x,z)<-1 && lake.distance(x+5,z)>0);
+  for(const id of ['farthen-dur','tarnag'])assert(water.shoreDistance(...chart.source.geography.find(p=>p.id===id)!.at)<0);
+});
+
 test('the Gaena links both lakes and the Toark stops beside its tidal mouth', () => {
   const gaena = feature('gaena-river').geometry;
   assert.ok(gaena.type === 'line');
