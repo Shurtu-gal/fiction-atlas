@@ -65,8 +65,9 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const water=compileWater(recipe.water.map(f=>({...f, anchor:f.anchor && toChart(f.anchor),
     geometry:f.geometry.type==='polygon' ? {type:'polygon',rings:f.geometry.rings.map(r=>r.map(toChart))} :
       {...f.geometry,points:f.geometry.points.map(toChart)}})));
-  const terrainShore=shoreBand(water,12);
+  const band=12,terrainShore=shoreBand(water,band);
   const basins=compileWater(water.features.filter(feature=>feature.geometry.type==='polygon'));
+  const basinShore=shoreBand(basins,band);
   const cover=recipe.cover?.length?compileCover(recipe.cover.map(area=>({...area,points:area.points.map(toChart),holes:area.holes?.map(ring=>ring.map(toChart))}))):undefined;
   const [w,d]=[120,90];
   const mountain=recipe.mountain;
@@ -112,9 +113,15 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     const summits=printed?.sites.filter(s=>s.kind!=='gate');
     const chartHeight=(x:number,z:number)=>
       sampleElevation(grid,(origin[0]+x*scale)/chartWidth,(origin[1]+z*scale)/chartDepth)/scale;
-    const chartBank=(x:number,z:number)=>-water.shoreDistance(origin[0]+x*scale,origin[1]+z*scale)/scale;
+    // A site mesh can have 62,713 vertices. Its beach and channel ramps
+    // saturate within eight local units. Sample only that band for relief,
+    // retaining exact, unrestricted distances for settlement placement.
+    const bounded=8*scale<=band;
+    const shore=bounded?terrainShore:water.shoreDistance;
+    const basin=bounded?basinShore:basins.shoreDistance;
+    const chartBank=(x:number,z:number)=>-shore(origin[0]+x*scale,origin[1]+z*scale)/scale;
     const relief=site && siteRelief(site,siteChannelBank(water,origin,scale,chartBank,
-      (x,z)=>-basins.shoreDistance(origin[0]+x*scale,origin[1]+z*scale)/scale,w,d),siteLevel,recipe.sea);
+      (x,z)=>-basin(origin[0]+x*scale,origin[1]+z*scale)/scale,w,d),siteLevel,recipe.sea);
     const channels=mountain && !printed && !port && siteChannels(water,origin,scale,relief?.bank || chartBank,w,d);
     const channelInk=channels && new Float32Array(p.count);
     const apronLevel=(x:number,z:number,local:number)=>{
@@ -136,7 +143,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       let local=bank ? THREE.MathUtils.lerp(parent,Math.max(-1.5,Math.min(1,bank(x,z)*.45)),
         THREE.MathUtils.smoothstep(edge,0,12)) : parent;
       if(port){
-        const coast=-water.shoreDistance(east,south)/scale;
+        const coast=-shore(east,south)/scale;
         const rise=THREE.MathUtils.smoothstep(coast,0,8);
         const level=THREE.MathUtils.clamp(.32*coast,-1.8,.72)+rise*(
           Math.max(.2,siteLevel-.85)+
@@ -171,7 +178,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
           local=THREE.MathUtils.lerp(local,siteLevel,grade*.84);
         }
         if(form==='hill-village'||form==='meadow') {
-          const bankDistance=-water.shoreDistance(east,south)/scale;
+          const bankDistance=-shore(east,south)/scale;
           local+=hillVillageRise(x-center[0],z-center[1])*THREE.MathUtils.smoothstep(bankDistance,0,7);
         }
         return apronLevel(x,z,local);
@@ -185,7 +192,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       attributes[i*4+3]=printed ? THREE.MathUtils.smoothstep(Math.min(x,w-x,z,d-z),0,11)
         : mountain ? apronWeight(x,z,w,d) : 1;
       if(port){
-        const bank=-water.shoreDistance(origin[0]+x*scale,origin[1]+z*scale)/scale;
+        const bank=chartBank(x,z);
         // Shore sand belongs on land only. Leave the chart sea intact
         // under the lip where the modeled water fades back to paper.
         const sand=new THREE.Color('#c99d70').lerp(new THREE.Color('#eecb8f'),1-THREE.MathUtils.smoothstep(bank,.2,3));
