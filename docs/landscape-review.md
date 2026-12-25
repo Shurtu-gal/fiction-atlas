@@ -1,5 +1,43 @@
 # Phase 2 · Landscape review
 
+## Distinct landscapes and progressive relief
+
+[Compare 54 views](../.review/summits/index.html#near) · [Four worlds, before and after](../.review/summits/four-worlds.jpg) · [Reader openings and approaches](../.review/p2-summits/index.html) · [Full-size ridge detail](../.review/summits/detail.png)
+
+The first four views approximate the submitted Essos screenshots. Within each pair the two sides have identical poses, windows, crops and reading checkpoints. These landscape captures hide the reader overlays. For the actual interface, see the [opening views at 1280 and 680 pixels](../.review/summits/reader.jpg).
+
+| World and flight | What to look for | Basis in the saved work |
+| --- | --- | --- |
+| [Ice & Fire](../.review/summits/zooms/asoiaf.mp4) | Follow the divide separating warmer, cut clay shelves from the eastern grassland. Then compare the [volcanic islands](../.review/summits/index.html#valyria) and [Frostfangs](../.review/summits/index.html#ice). | The [eastern survey](../series/asoiaf/EASTERN-EDGE.md), Known World ridge axes and northern terrain notes establish the major relationships. The exact saddles, fans and surviving volcanic rim are interpretations. |
+| [Alagaësia](../.review/summits/zooms/inheritance.mp4) | Look across Farthen Dûr’s southern shoulder to the low interior and the northern river outlet. Compare [Helgrind](../.review/summits/index.html#peaks), the [northern Beors](../.review/summits/index.html#glacier) and [Hadarac](../.review/summits/index.html#dunes). | The saved relief map and terrain studies distinguish the hollow crown, four exposed fins and low desert floor. The rim heights and dune spacing are illustrative. |
+| [Middle-earth](../.review/summits/zooms/middle-earth.mp4) | Follow the River Running from [Erebor](../.review/summits/index.html#erebor) toward Long Lake. The [High Pass](../.review/summits/index.html#highpass) separates higher groups of summits. | The Westlands plate, public summit, headwaters and terrain notes constrain the profile. [Orodruin](../.review/summits/index.html#doom) retains its previous volcanic profile. |
+| [Malazan](../.review/summits/zooms/malazan.mp4) | Trace Otataral’s Talgai ridges inland from the ports. Check the [Thalas and Raraku](../.review/summits/index.html#raraku) and the two [Laederon shelves](../.review/summits/index.html#table) above Silver Lake. | The Seven Cities sheets, northern and basin notes, and registered plate labels establish relative positions. The mineral colours and erosion are illustrative. Raraku stays dry in the permanent layer. |
+
+### How to check zoom
+
+Start at [375](../.review/summits/index.html#bones-375) and step down through the twelve distances. Use the lake to keep the same ridge in view. At [176](../.review/summits/index.html#bones-176) the dark flanks should resolve into smaller spurs. At [94](../.review/summits/index.html#bones-94) compare their silhouettes in 3D. At [32](../.review/summits/index.html#bones-32) the fixed target height places the camera very close to the rock. The [reader sequence](../.review/summits/ride.jpg) and [continuous zoom and rotation](../.review/summits/zooms/asoiaf.mp4) show how the camera actually rises with the ground, reaching the current minimum distance of 23.
+
+The shared shader follows the local slope and progressively resolves up to five scales of finer relief. Near the ground, finer geometry, rock scans and small fractures take over. The [lighting comparison](../.review/summits/joins.png) shows the removal of triangular seams at the same position. The [series inputs](shared-engine.md#regional-terrain-and-zoom) determine major landforms. Fine erosion adds illustrative detail within a finite mesh. Lake outlines remain simplified and some exceptionally steep faces still fill the frame.
+
+An independent visual review of the first comparisons prompted broader foothills at Erebor and Helgrind, a lower foreground wall at Farthen Dûr and a less circular edge to Raraku. The [saved plates beside the new maps](../.review/summits/sources.jpg) show regional relationships. Their extents differ. In particular, the natural terrain study ends in Essos. The eastern sheet controls supply the geography beyond it.
+
+### Motion and checks
+
+Two different journeys expose different costs. The [landscape flights](../.review/summits/approaches.jpg) use the reader’s continuous zoom, orbit and tilt with the overlays hidden. All four [recordings](../.review/summits/zooms/frames.json) show a 216–248 ms pause on first entry into open terrain at a distance of about 153. The frame before and the frame after that transition are retained. The next improvement should move terrain preparation off the input path. The change to nearby bank lookup and normal calculation preserved [all 54 rendered PNGs byte for byte](../.review/summits/final/identity.log).
+
+The usual [settlement flights](../.review/summits/cities.jpg) include the interface, search, manual camera control and return to the same chapter. [Chrome 159 on an Apple M4 Pro](../.review/maps-3e/motion-final/summary.json) recorded these at 1280 × 800. The 95th percentile active frame interval was 33.3 ms in every world. The table reports active rendering rates against the [previous run](../.review/maps-3d/motion-final/summary.json). The videos play at 30 fps. Peak JS heap includes uncollected objects and excludes GPU memory.
+
+| Reader flight | Mean fps, previous → current | Longest interval | Peak JS heap | Open terrain entry on the separate landscape flight |
+| --- | ---: | ---: | ---: | ---: |
+| [Winterfell](../.review/maps-3e/motion-final/asoiaf.mp4) | 54.8 → 55.1 | 83.3 ms | 236 MiB | 233 ms |
+| [Carvahall](../.review/maps-3e/motion-final/inheritance.mp4) | 54.8 → 55.1 | 83.3 ms | 210 MiB | 238 ms |
+| [Rivendell](../.review/maps-3e/motion-final/middle-earth.mp4) | 55.1 → 55.4 | 83.3 ms | 236 MiB | 248 ms |
+| [Darujhistan](../.review/maps-3e/motion-final/malazan.mp4) | 53.6 → 54.5 | 99.9 ms | 182 MiB | 216 ms |
+
+The [387 unit tests](../.review/summits/final/units.log), [44 Chrome tests](../.review/summits/final/reader.log), [build](../.review/summits/final/build.log), [release checks](../.review/summits/final/release.log) and [water audit](../.review/summits/final/audit.log) passed. The reader checks include Halifirien at 680 px, navigation, chapter changes and rewind. A [separate probe at Gods Walk](../.review/summits/final/gorge.log) verified a wet channel at (714.3, 250.8) between dry banks on both grids. The main script still triggers the existing Vite size warning at 1,176 kB before gzip. The [gallery check](../.review/summits/final/gallery.log) decoded all 108 landscape images, tested the divider and narrow layout, and played all eight films.
+
+The local [capture script](../.review/summits/capture.mjs) saves a new run with `node .review/summits/capture.mjs <new-name>` against port 4263. The [baseline](../.review/summits/start/frames.json) is the build at `4dd0ba9`. The [revised frames](../.review/summits/verified/frames.json) use `1ffa59f`. The [34 reader views](../.review/p2-summits/frames.json) were captured before the final performance change and matched the earlier reader poses, including the natural camera heights.
+
 ## Follow-up to the ten screenshots
 
 [Compare the 40 landscape views](../.review/earth/index.html) · [34 reader comparisons](../.review/p2-earth-fixed/index.html) · [Four-world preview](../.review/earth/four-worlds.jpg) · [Desktop](../.review/earth/openings.jpg) · [Narrow](../.review/earth/narrow.jpg)

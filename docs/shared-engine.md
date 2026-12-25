@@ -16,6 +16,16 @@ For example, [Orodruin](../series/middle-earth/mordor.ts) uses the summit point 
 
 Most terrain only needs ridges, water, cover and palette data. Reserve procedural code in the owning series for shapes or materials those inputs cannot describe. Keep new reusable rendering techniques in the shared engine and shaders.
 
+### Regional terrain and zoom
+
+The chart recipe looks up a geology function by series ID. It receives the edition’s fitted ridges and public geography. It returns elevation and can also supply exposed rock colour and a measure of how tightly steep banks enclose a channel. This last value narrows the shelf beside the water. The existing water geometry still defines the bed.
+
+- [Middle-earth](../series/middle-earth/highlands.ts) combines the Mordor profile with Erebor and the Misty Mountains. [Alagaësia](../series/inheritance/highlands.ts) ties the isolated peaks, basin and dunes to public place coordinates.
+- [Ice & Fire](../series/asoiaf/highlands.ts) uses the fitted physical sheet for the Bones, Red Waste, Frostfangs and Valyrian remnants. The renderer needs no later chapter names to show these landforms.
+- [Malazan](../series/malazan/highlands.ts) works in the same units on its own map. Its adapter samples the coarse grid and finer painted grid separately, then the local mesh samples that finer elevation. The mineral mask also feeds the ground material.
+
+[Shared landforms](../engine/terrain/landforms.ts) join uneven ridge stations and shape asymmetric dunes. At runtime, [relief light](../assets/shaders/relief-light.ts) follows the elevation gradient and fades in progressively smaller ridges as they become resolvable. A single height texture belongs to the chart and is shared with its terrain patches. The [near material](../assets/shaders/ground.ts) uses three projections and height-dependent fractures on cliff faces. These marks affect light and texture. Only the elevation profile changes the silhouette, and only a released snapshot can change the story.
+
 ## What belongs in a pack
 
 1. Define the versioned manifest, coordinate limits, approved assets, book order, chapter IDs and a public gazetteer. Use stable IDs for the lifetime of a bookmark. Coordinates run east and south. A book-specific physical plate or a confirmed scene can clear a cloud. A mention alone does not establish a visit.
