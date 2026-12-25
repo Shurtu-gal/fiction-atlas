@@ -376,12 +376,19 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       return buildChartWoods(origin,scale,localCover,floor,(x,z)=>Math.min(clear(x,z),
         canopyPad ? chartBank(x,z) : dry(x,z,terrainShore)),growth,recipe.forestClimate,canopyPad);
     });
+    // The ice and everything fastened to it use the same sampled surface.
+    const spans=strokes && !printed && nearbyRamparts(strokes,origin,scale,w,d);
+    const localHeight=site || (spans && spans.length) ? sampledHeight() : height;
+    const floor=(x:number,z:number)=>x<0||z<0||x>w||z>d ? chartHeight(x,z) : localHeight(x,z);
+    const bankAt=(x:number,z:number)=>-water.shoreDistance(origin[0]+x*scale,origin[1]+z*scale)/scale;
+    const wall=spans && spans.length ? rampart(spans,origin,scale,bankAt,floor) : undefined;
     if(printed && recipe.roof)details.add(buildPrintedTown(printed,recipe.roof,height));
     else if(landmark)details.add(landmark);
     else if(site && relief){
       // Sample the same triangle heights the GPU sees. Thin raised paths can
       // otherwise sink behind an interpolated shoulder on a steep slope.
-      details.add(buildSite(site,relief.bank,sampledHeight(),architecture));
+      details.add(buildSite(site,relief.bank,localHeight,architecture,{crest:wall?.crest}));
+      if(architecture?.surroundings)details.add(architecture.surroundings({height:floor,dry:bankAt,crest:wall?.crest}));
     }
     else if(port)details.add(buildTerracedPort(center,dry,height,form));
     else if(form==='wood'||form==='glade'||form==='loft'){
@@ -419,20 +426,17 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       const woods=plantWoods([panel],roads??[]);
       if(woods.children.length)details.add(woods);
     }
-    const spans=strokes && !printed && nearbyRamparts(strokes,origin,scale,w,d);
-    if(spans && spans.length){
-      const localHeight=sampledHeight();
-      const wall=rampart(spans,origin,scale,
-        (x,z)=>-water.shoreDistance(origin[0]+x*scale,origin[1]+z*scale)/scale,
-        (x,z)=>x<0||z<0||x>w||z>d ? chartHeight(x,z) : localHeight(x,z));
-      if(wall){
-        details.add(wall);
-        barriers.add(details);
-        if(mountain)fadeRampartShadow(material);
-      }
+    if(wall){
+      details.add(wall);
+      barriers.add(details);
+      if(mountain)fadeRampartShadow(material);
     }
     const cut=new THREE.Vector4(...origin,origin[0]+w*scale,origin[1]+d*scale);
-    const patch={surface,water:drawWater(mesh,pigment,{origin,scale,network:water,channelInk:channelInk || undefined,substrate:recipe.land}),details,cut,pigment,height};
+    const crestRise=architecture?.crestRise;
+    const crest=wall?.crest(center[0]);
+    const skyline=crest && crestRise ? {x:center[0],y:crest.y+crestRise,z:crest.z} : undefined;
+    const patch={surface,water:drawWater(mesh,pigment,{origin,scale,network:water,channelInk:channelInk || undefined,substrate:recipe.land}),
+      details,cut,pigment,height,skyline};
     if(!panel && plantWoods)openWoods.set(patch,plantWoods);
     if((site || details.children[0]?.name==='Illustrated settlement') && details.children[0] instanceof THREE.Group){
       const model=details.children[0];

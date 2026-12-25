@@ -1,3 +1,4 @@
+import {snowOnStructure} from './snow.ts';
 import * as THREE from 'three';
 import {facadeMaterial,opaqueShadow,type Surface} from './facades.ts';
 import {surfaceRepeat} from '../../engine/materials/catalog.ts';
@@ -64,6 +65,7 @@ export function dressInstances(object:THREE.Group,redraw?:()=>void){
         #endif
       `);
     };
+    if(mesh.userData.snow)snowOnStructure(material,mesh.userData.snow==='roof');
     mesh.material.dispose();
     mesh.material=material;
     mesh.onBeforeShadow=opaqueShadow;

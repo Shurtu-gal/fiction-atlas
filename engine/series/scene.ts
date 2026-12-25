@@ -10,6 +10,7 @@ export interface RegionalTerrain {
   cut: THREE.Vector4;
   lake?: RegionalTerrain;
   isBasin?: boolean;
+  skyline?: {x:number;y:number;z:number};
   pigment: { value: number };
   height: Elevation;
 }

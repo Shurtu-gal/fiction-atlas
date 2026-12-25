@@ -55,6 +55,8 @@ function lineBatch(size: number, color: number, linewidth: number, worldUnits: b
   parameters.setUsage(THREE.DynamicDrawUsage);
   geometry.setAttribute('waterParameters', parameters);
   const material = new LineMaterial({ color, linewidth, worldUnits, transparent: true, depthWrite: false, depthTest: false });
+  // Distant channels recede into the same haze as the terrain behind a site.
+  material.fog=true;
   // Chart ink is a continuous overlay. The sampled relief may rise above a
   // chord between samples. The cut mask hands off to the depth-tested bed.
   const useChannelWidth = (shader: string) => worldUnits

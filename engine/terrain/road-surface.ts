@@ -130,9 +130,9 @@ export function appendRoads(plan:SitePlan,height:(x:number,z:number)=>number,
 }
 
 /** World-space wear and grit stay continuous at joins and recede as the view pulls back. */
-export function finishRoads(material:THREE.MeshStandardMaterial) {
+export function finishRoads(material:THREE.MeshStandardMaterial,snow=false) {
   material.alphaToCoverage=true;
-  material.customProgramCacheKey=()=> 'road-surface';
+  material.customProgramCacheKey=()=>snow?'road-snow':'road-surface';
   material.onBeforeCompile=shader=>{
     const varyings='varying vec3 vRoadProfile;\nvarying vec2 vRoadPoint;\n';
     shader.vertexShader='attribute vec3 roadProfile;\n'+varyings+shader.vertexShader
@@ -163,6 +163,15 @@ export function finishRoads(material:THREE.MeshStandardMaterial) {
         if (diffuseColor.a <= 0.0) discard;
         float shoulder = smoothstep(.018, .27, edge);
         float wear = vRoadProfile.z * (.45 + .55 * patches);
+        ${snow?`
+        // Compacted tracks cut through ridges of powder. The outer
+        // edge blows across the road, thinning into the ground below.
+        float gust=roadNoise(vec2(vRoadPoint.x*1.25,vRoadPoint.y*.53));
+        float slush=.48*patches+.36*gust+.32*grit-.6*wear;
+        float exposed=smoothstep(-.22,.40,slush+.39*(1.-shoulder));
+        diffuseColor.rgb=mix(diffuseColor.rgb*.75,vec3(.59,.68,.81),exposed);
+        diffuseColor.a*=smoothstep(-.12,.34,edge+.37*grit+.47*(gust-.5));
+        `:''}
         diffuseColor.rgb *= mix(vec3(.78, .71, .61), vec3(.97, .92, .84), shoulder)
           * (.93 + .24 * wear + .24 * patches + .33 * grit);
       }`);

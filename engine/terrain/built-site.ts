@@ -1,5 +1,6 @@
+import {snowOnStructure} from '../../assets/architecture/snow.ts';
 import {appendCascade} from './cascade.ts';
-import {vault,type SiteArchitecture} from '../../assets/architecture/structure.ts';
+import {vault,type SiteArchitecture,type Masonry} from '../../assets/architecture/structure.ts';
 import {Facades} from '../../assets/architecture/facades.ts';
 import {plantFootprint} from './ground-cover.ts';
 import {boardwalks} from './boardwalk.ts';
@@ -72,7 +73,8 @@ const shapes={
 };
 type Shape=keyof typeof shapes;
 
-export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:SiteArchitecture,scans=architecture?.finishes) {
+export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:SiteArchitecture,
+    {scans=architecture?.finishes,crest}:{scans?:SiteArchitecture['finishes'];crest?:Masonry['crest']}={}) {
   const shadow='#302c27';
   const group=new THREE.Group();
   group.name='Chapter approach';
@@ -447,7 +449,7 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
     const floor=scans?.ground && 'shared:material/'+scans.ground;
     const ground=new Facades('Gardens',floor);
     const original=plan;
-    plan=architecture.build(plan,{add,height,dry,stone,ground});
+    plan=architecture.build(plan,{add,height,dry,stone,ground,crest});
     for(const piece of original.pieces){
       if(plan.pieces.includes(piece)||piece[0]==='rock')continue;
       const [kind,x,z,w,d,,turn=0]=piece;
@@ -629,7 +631,7 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
       polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,side:THREE.DoubleSide});
     if(roadProfile){
       ground.setAttribute('roadProfile',new THREE.Float32BufferAttribute(roadProfile,3));
-      finishRoads(material);
+      finishRoads(material,scans?.snow);
     }
     const strokes=new THREE.Mesh(ground,material);
     strokes.name='Ground paths';
@@ -675,6 +677,10 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
     const scan=key==='hip' ? scans?.hip??scans?.roof
       : ['gable','shingle','peak'].includes(key) ? scans?.roof
       : ['block','round','vault'].includes(key) ? scans?.wall : undefined;
+    if(scans?.snow && surface instanceof THREE.MeshStandardMaterial && key!=='foliage'){
+      mesh.userData.snow=scan===scans.roof?'roof':'ledge';
+      snowOnStructure(surface,mesh.userData.snow==='roof');
+    }
     if(scan)mesh.userData.surfaceId='shared:material/'+scan;
     for(const [index,item] of items.entries()){
       mesh.setMatrixAt(index,item.matrix);

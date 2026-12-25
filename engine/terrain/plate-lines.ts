@@ -1,6 +1,8 @@
+import {iceField,iceColour,iceNormal} from '../../assets/shaders/rampart.ts';
 import * as THREE from 'three';
 import type {Point} from '../series/atlas-types.ts';
 import type {Elevation} from '../series/scene.ts';
+import {paperNoise} from './engraving.ts';
 
 export interface PlateLine {
   kind:'boundary'|'rampart';
@@ -64,6 +66,12 @@ export function iceInk(material:THREE.MeshStandardMaterial,lines:PlateLine[],act
     segments.push(new THREE.Vector4(x,z,p[0]-x,p[1]-z));
   });
   if(!segments.length)return material;
+  const bounds=new THREE.Box2();
+  for(const p of segments){
+    bounds.expandByPoint(new THREE.Vector2(p.x,p.y));
+    bounds.expandByPoint(new THREE.Vector2(p.x+p.z,p.y+p.w));
+  }
+  bounds.expandByScalar(16);
   const key=material.customProgramCacheKey(),prior=material.onBeforeCompile;
   material.customProgramCacheKey=()=>key+'/ice-'+segments.length;
   material.onBeforeCompile=(s,r)=>{
@@ -71,24 +79,52 @@ export function iceInk(material:THREE.MeshStandardMaterial,lines:PlateLine[],act
     s.uniforms.icePath={value:segments};
     s.uniforms.iceSheet={value:new THREE.Vector3(...origin,scale)};
     s.uniforms.iceBuilt=active;
+    s.uniforms.iceRegion={value:new THREE.Vector4(bounds.min.x,bounds.min.y,bounds.max.x,bounds.max.y)};
     const flat=s.uniforms.cut?'(cut.z>cut.x ? 1.-iceBuilt : 1.)':'(1.-iceBuilt)';
     const varying='varying vec2 frostAt;\n';
     s.vertexShader=varying+'uniform vec3 iceSheet;\n'+s.vertexShader.replace('#include <begin_vertex>',
       '#include <begin_vertex>\nfrostAt=iceSheet.xy+position.xz*iceSheet.z;');
     s.fragmentShader=varying+`
       uniform float iceBuilt;
+      uniform vec4 iceRegion;
       uniform vec4 icePath[${segments.length}];
-    `+s.fragmentShader.replace('#include <opaque_fragment>',`
-      float px=max(.001,length(fwidth(frostAt))*.67);
-      vec2 gap=vec2(1000.);
-      for(int i=0;i<${segments.length};i++){
-        vec4 line=icePath[i];
-        vec2 v=frostAt-line.xy;
-        vec2 off=v-line.zw*clamp(dot(v,line.zw)/max(.00001,dot(line.zw,line.zw)),0.,1.);
-        if(dot(off,off)<dot(gap,gap)) gap=off;
+      vec2 nearestIce(vec2 at){
+        vec2 closest=vec2(1000.);
+        if(any(lessThan(at,iceRegion.xy)) || any(greaterThan(at,iceRegion.zw)))return closest;
+        for(int i=0;i<${segments.length};i++){
+          vec4 line=icePath[i];
+          vec2 v=at-line.xy;
+          vec2 off=v-line.zw*clamp(dot(v,line.zw)/max(.00001,dot(line.zw,line.zw)),0.,1.);
+          if(dot(off,off)<dot(closest,closest)) closest=off;
+        }
+        return closest;
       }
-      float d=length(gap);
-      float rime=sin(9.*frostAt.x+2.*sin(3.7*frostAt.x))*.5+.5*sin(22.*frostAt.x);
+    `+s.fragmentShader.replace('#include <color_fragment>',`
+      vec2 frostGap=nearestIce(frostAt);
+      float iceDistance=length(frostGap);
+      float icePixel=max(.001,length(fwidth(frostAt))*.67);
+      // The same drifting snowfield covers the world sheet, the hillshade
+      // apron and the close terrain. Leave the sea and the tree ink clear.
+      if(iceDistance<16. && inks.g>.42){
+        float dune=waterWash(frostAt*vec2(.72,1.1));
+        float scour=waterWash(frostAt*vec2(3.2,5.7)+dune);
+        float flake=(waterWash(frostAt*vec2(24.,49.)+scour)-.5)*(1.-smoothstep(.006,.044,icePixel));
+        float drift=iceDistance+3.6*(dune-.5)+1.96*(scour-.5)+.66*flake;
+        float pack=1.-smoothstep(5.8,13.4,drift+min(0.,frostGap.y*.07));
+        float forest=smoothstep(.04,.83,inks.a);
+        float powder=pack*smoothstep(.48,.88,inks.g);
+        vec3 baseSnow=mix(vec3(.43,.56,.72),vec3(.84,.91,.97),.54*dune+.46*scour+.27*flake);
+        vec3 spruce=diffuseColor.rgb*vec3(.47,.76,.98)+vec3(.018,.036,.078);
+        baseSnow=mix(baseSnow,spruce,forest*.89);
+        float shade=dot(diffuseColor.rgb,vec3(.23,.67,.10));
+        diffuseColor.rgb=mix(diffuseColor.rgb,baseSnow*(.78+.29*smoothstep(.03,.55,shade)),powder);
+      }
+      #include <color_fragment>
+    `).replace('#include <opaque_fragment>',`
+      float px=icePixel;
+      vec2 gap=frostGap;
+      float d=iceDistance;
+      float rime=(sin(9.*frostAt.x+2.*sin(3.7*frostAt.x))*.5+.5*sin(22.*frostAt.x))*(1.-smoothstep(.06,.29,px));
       float width=max(.216+.023*rime,.84*px);
       float visible=${flat}*(1.-smoothstep(.55,1.5,px));
       float band=1.-smoothstep(width-.52*px,width+.52*px,d);
@@ -102,17 +138,34 @@ export function iceInk(material:THREE.MeshStandardMaterial,lines:PlateLine[],act
   return material;
 }
 
+// The centre of the walk is sampled between actual sections, including
+// their small changes of grade. Never interpolate across a gap at water.
+type Station={x:number;y:number;z:number;start:boolean};
+function crestSampler(stations:Station[]){
+  return (x:number)=>{
+    for(let i=1;i<stations.length;i++){
+      const a=stations[i-1],b=stations[i];
+      if(b.start || x<Math.min(a.x,b.x) || x>Math.max(a.x,b.x) || a.x===b.x)continue;
+      const t=(x-a.x)/(b.x-a.x);
+      return {y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t};
+    }
+  };
+}
+
 // Shared vertices along the parapet prevent cracks at changes of bearing.
 // Keep the crown narrow and let the foot spread into wind-scoured ice.
 export function rampart(lines:PlateLine[],origin:Point,scale:number,dry:Elevation,height:Elevation){
   const pos:number[]=[],uv:number[]=[],indices:number[]=[];
-  const profile=[[1.7,0],[1.06,.09],[.89,.28],[.76,.62],[.71,.92],[.61,.99],[.47,1]];
+  const stations:Station[]=[];
+  const profile=[[.64,0],[.52,.023],[.46,.047],[.385,.083],[.35,.13],[.329,.184],[.316,.24],
+    [.309,.3],[.296,.36],[.298,.43],[.286,.5],[.282,.56],[.28,.63],[.267,.7],[.273,.76],[.269,.82],
+    [.265,.87],[.266,.91],[.251,.953],[.243,.973],[.216,.99],[.154,1]];
   for(const line of lines){
     if(line.kind!=='rampart')continue;
     const path:Point[]=[];
     for(let i=1;i<line.points.length;i++){
       const [x,z]=line.points[i-1],[u,v]=line.points[i];
-      const n=Math.ceil(Math.hypot(u-x,v-z)/.045);
+      const n=Math.ceil(Math.hypot(u-x,v-z)/.028);
       for(let j=path.length?1:0;j<=n;j++)path.push([x+(u-x)*j/n,z+(v-z)*j/n]);
     }
     let last=-1;
@@ -131,16 +184,21 @@ export function rampart(lines:PlateLine[],origin:Point,scale:number,dry:Elevatio
       const a=path[Math.max(0,i-5)],b=path[Math.min(path.length-1,i+5)];
       const angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
       const base=height(x,z),start=pos.length/3;
-      const drift=Math.sin(3*t+1.3*Math.cos(2.1*t));
-      const fold=Math.sin(11*t+2*Math.sin(4*t));
-      const crown=base+(2.48+.047*drift+.021*fold+.009*Math.cos(37*t))/scale;
+      const drift=paperNoise(t*2,7);
+      const crown=base+(5.15+.095*drift+.044*paperNoise(t*6,31))/scale;
+      stations.push({x,y:crown,z,start:last<0});
       for(const sign of [-1,1])for(let j=0;j<profile.length;j++){
         const [radius,h]=profile[sign<0?j:profile.length-j-1];
-        const rib=.48*Math.sin(24*t+2*Math.sin(8*t)+h)+.31*Math.sin(49*t-2*h)+.21*fold;
-        const flare=(1-h)**4*(.14*drift+.1*fold);
-        const r=sign*Math.min(bank*.95,.245*radius*(1+flare+rib*(.09+.16*Math.sin(Math.PI*h)))/scale);
+        // Wide buttresses split into narrower spurs. The inner walk stays
+        // level, with chipped edges projecting on either side of its lip.
+        const u0=t+.083*paperNoise(t*3,sign+3*h);
+        const fissure=paperNoise(5*u0,2.6*h+sign);
+        const rib=.42*Math.abs(2*fissure)+fissure+.56*paperNoise(13*u0,9*h+sign)+.18*paperNoise(23*t,13*h);
+        const wear=.86-THREE.MathUtils.smoothstep(h,.945,1)*.7;
+        const flare=(1-h)**6*(.4*drift+.3*paperNoise(t*3,37));
+        const r=sign*Math.min(bank*.95,radius*(1+flare+rib*wear*.54)/scale);
         const u=x-Math.sin(angle)*r,w=z+Math.cos(angle)*r;
-        const y=h===0?height(u,w)-.1/scale:base+(crown-base)*h+.057*rib*(1-h)/scale;
+        const y=h===0?height(u,w)-.12/scale:base+(crown-base)*h+.22*rib*Math.sin(Math.PI*h)/scale;
         const k=pos.length/3;
         pos.push(u,y,w);uv.push(t,h);
         if(last>=0&&k>start){
@@ -159,39 +217,15 @@ export function rampart(lines:PlateLine[],origin:Point,scale:number,dry:Elevatio
   geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
   geo.setIndex(indices);
   geo.computeVertexNormals();
-  const ice=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.63,emissive:0x182d42});
+  const ice=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.63,emissive:0x091932});
   ice.onBeforeCompile=s=>{
     s.vertexShader='varying vec2 iceUV;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\niceUV=uv;');
-    s.fragmentShader=`
-      varying vec2 iceUV;
-      float grainAt(vec2 p){
-        vec3 q=fract(p.xyx*vec3(.1031,.103,.0973));
-        q+=dot(q,q.yzx+33.33);
-        return fract((q.x+q.y)*q.z);
-      }
-      float frost(vec2 p){
-        vec2 i=floor(p),u=fract(p);
-        u=u*u*(3.-2.*u);
-        return mix(mix(grainAt(i),grainAt(i+vec2(1,0)),u.x),
-                   mix(grainAt(i+vec2(0,1)),grainAt(i+1.),u.x),u.y);
-      }
-    `+s.fragmentShader.replace('#include <color_fragment>',`
-      vec2 p=iceUV;
-      float h=p.y;
-      p.x+=.092*frost(p*vec2(3.,4.))+.024*frost(p*vec2(16.,10.));
-      float f=frost(p*vec2(9.,3.));
-      float fine=1.-smoothstep(.005,.04,fwidth(p.x));
-      float crack=abs(frost(p*vec2(23.,5.))-.5)*2.;
-      float striae=frost(p*vec2(88.,32.));
-      float cut=1.-smoothstep(.015,.12+fwidth(crack),crack);
-      float face=h*.68+.6*(f-.38)+fine*(.34*(striae-.48)-.24*cut);
-      vec3 blue=mix(vec3(.042,.14,.22),vec3(.42,.71,.84),smoothstep(-.19,.74,face));
-      float snow=smoothstep(.79,1.,h+.16*(f-.5))+.75*(1.-smoothstep(.0,.17,h+.16*(f-.5)));
-      diffuseColor.rgb=mix(blue,vec3(.87,.97,1.),clamp(snow+.29*smoothstep(.61,.87,face),0.,1.));
-    `);
+    s.fragmentShader=iceField+s.fragmentShader
+      .replace('#include <color_fragment>',iceColour)
+      .replace('#include <normal_fragment_maps>',iceNormal);
   };
   const barrier=new THREE.Mesh(geo,ice);
   barrier.name='Printed barrier';
   barrier.castShadow=barrier.receiveShadow=true;
-  return barrier;
+  return Object.assign(barrier,{crest:crestSampler(stations)});
 }

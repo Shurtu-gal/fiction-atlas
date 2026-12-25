@@ -10,13 +10,19 @@ export interface Masonry {
   ground:Facades;
   height:Sample;
   dry:Sample;
+  /** Centre of a surveyed crest in the same local coordinates as the site. */
+  crest?:(x:number)=>{y:number;z:number}|undefined;
   add:(shape:'block'|'round'|'peak'|'dome'|'gable'|'plaster'|'joinery'|'crown'|'vault'|'hip'|'shingle'|'foliage',
     x:number,y:number,z:number,w:number,h:number,d:number,tint:Dye,yaw?:number,tilt?:number)=>void;
 }
 export interface SiteArchitecture {
-  finishes?:{wall?:'castle-stone';roof?:'roof-slate'|'thatch';hip?:'thatch';ground?:'rock-face'|'lawn'};
+  /** Additional height above the surveyed crest, in local units. */
+  crestRise?:number;
+  finishes?:{snow?:boolean;wall?:'castle-stone';roof?:'roof-slate'|'thatch';hip?:'thatch';ground?:'rock-face'|'lawn'};
   // Only a released site plan can supply the terrain and the building anchors.
   grade?:(plan:SitePlan)=>SitePlan;
+  /** Surrounding relief continues past the building sheet into the atlas. */
+  surroundings?:(land:Pick<Masonry,'height'|'dry'|'crest'>)=>THREE.Group;
   build:(plan:SitePlan,kit:Masonry)=>SitePlan;
 }
 export const shade=(dye:Dye,amount:number)=>new THREE.Color(dye).multiplyScalar(amount);

@@ -17,6 +17,7 @@ import { horizonGeometry } from '../terrain/horizon.ts';
 import { landscapeLight, shadowAnchor } from './landscape-light.ts';
 
 const landscapeScale = 0.52;
+const winterAir=new THREE.Color(0xa8bed9);
 const insetCenter: Point = [1500, 300];
 const terrainThreshold = 155;
 type Pose = { x: number; y: number; z: number; distance: number; yaw: number; pitch?: number };
@@ -632,9 +633,11 @@ export class WorldMap {
     }
     if(panel.profile==='headland' && !point) local=[55,44];
     if(panel.profile==='headland' && point && point[0]<50) local=[55,local[1]];
-    const y = panel.approach?.site && !point ? (this.placementHeight(local)+4)*sceneScale : panel.profile==='headland' ? 8.5*sceneScale : point ? this.placementHeight(local) * sceneScale * .63
+    const skyline=this.regional?.skyline;
+    let y = panel.approach?.site && !point ? (this.placementHeight(local)+4)*sceneScale : panel.profile==='headland' ? 8.5*sceneScale : point ? this.placementHeight(local) * sceneScale * .63
       : panel.schematicTown ? this.placementHeight(local) * sceneScale : 0;
     if(panel.approach?.site && !point){
+      if(skyline)y=THREE.MathUtils.lerp(this.placementHeight(local),skyline.y,.44)*sceneScale;
       distance=Math.max(distance,this.fitApproach(panel.approach.site,local,y/sceneScale)*sceneScale);
     }
     const target: Pose = {
@@ -652,6 +655,13 @@ export class WorldMap {
     const yaw=this.pose.yaw,cy=Math.cos(yaw),sy=Math.sin(yaw);
     const slope=Math.tan(THREE.MathUtils.degToRad(this.camera.fov/2));
     let reach=0;
+    // A tall backdrop can extend well beyond the last building in plan.
+    // Reserve headroom for the top of it under the reader controls.
+    const top=this.regional?.skyline;
+    if(top){
+      const dy=top.y-level,ahead=(top.z-focus[1])*cy+(top.x-focus[0])*sy;
+      reach=c*dy+s*ahead+Math.max(0,s*dy-c*ahead)/(.765*slope);
+    }
     for(const [kind,x,z,w,d,h] of site.pieces){
       if(['tree','pine','orchard','rock','field','pool'].includes(kind))continue;
       const lateral=(x-focus[0])*cy-(z-focus[1])*sy;
@@ -1186,12 +1196,23 @@ export class WorldMap {
     const nearby = this.pose.distance < this.detailDistance();
     this.updateSurface();
     const daylight=landscapeLight(THREE.MathUtils.radToDeg(pitch),this.stage.visible ? this.surfaceBlend(this.pose.distance) : 0);
-    this.light.intensity=daylight.direct;
-    this.sky.intensity=daylight.sky;
+    const ice=this.regional?.skyline && this.stage.visible ?
+      1-THREE.MathUtils.smoothstep(this.pose.distance,this.detailDistance()*.8,this.detailDistance()*1.42) : 0;
+    if(this.regional?.skyline){
+      // Raking light picks out the relief and casts the stair and hoist
+      // across the face. Ease back to the chart's azimuth on departure.
+      this.light.position.fromArray(daylight.sun);
+      this.light.position.z+=ice*.95;
+      this.light.position.y-=ice*.145;
+      this.light.position.setLength(this.sceneScale*80+44).add(this.light.target.position);
+    }
+    this.light.intensity=daylight.direct*(1-.17*ice);
+    this.sky.intensity=daylight.sky*(1+.08*ice);
     // The focus and foreground stay clear. Air separates the receding
     // slopes only when looking obliquely across the landscape.
-    this.air.near=this.pose.distance*.94;
-    this.air.far=this.air.near+this.pose.distance*3.45/Math.max(.001,daylight.haze);
+    this.air.color.set(0xb3cad0).lerp(winterAir,ice);
+    this.air.near=this.pose.distance*(.94-.24*ice);
+    this.air.far=this.air.near+this.pose.distance*(3.45-1.74*ice)/Math.max(.001,daylight.haze);
     if (this.journeyInk) {
       // On a flat, distant chart the ink must survive very small depth
       // differences. Restore occlusion by hills and buildings during descent.
