@@ -17,6 +17,7 @@ import { dressCity } from '../../../assets/architecture/city-surfaces.ts';
 import { buildCityArt, hasIllustratedFootprint } from './city-art.ts';
 import { apronWeight, sampleElevation } from '../../../engine/terrain/relief-grid.ts';
 import { surfaceControls, joinSurfaceRim } from '../../../engine/terrain/surface-field.ts';
+import { mineral } from '../highlands.ts';
 import { canopyAt, sevenCitiesBlend, blackdogBounds, blackdogCanopyAt, lakeOutline, woodlandBeltAt, woodlandStandAt } from './world-art.ts';
 import { coralHeight } from './coral-art.ts';
 import { gateTownHeight } from './gate-towns.ts';
@@ -60,7 +61,7 @@ function malazanHabitat(east:number,south:number) {
   const canopy=canopyAt(east,south);
   if(south>=509 || (east>810 && south>481)) return {kind:'tundra' as const,weight:1,canopy};
   const sand=sevenCitiesBlend(east,south)*(1-canopy);
-  return {kind:'desert' as const,weight:sand,canopy};
+  return {kind:'desert' as const,weight:sand,canopy,bedrock:mineral(east,south)?.weight};
 }
 
 function broadGround(x:number,z:number) {

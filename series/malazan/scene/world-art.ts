@@ -3,6 +3,7 @@ import { valleyWash } from '../../../engine/terrain/chart-art.ts';
 import { inciseSlopes } from '../../../engine/terrain/drainage.ts';
 export { lakeOutline } from './lake-azur.ts';
 import { hillSpines } from '../hill-relief.ts';
+import { highlands, mineral } from '../highlands.ts';
 import { campaignNames } from '../campaign-names.ts';
 import { chartWater, legacyRiverIds } from '../water-world.ts';
 import { landforms, worldWaterNoise as noise } from '../water-world-controls.ts';
@@ -360,7 +361,8 @@ function paintedRelief(elevations: readonly number[], valley: Valley) {
         const detail=northernRanges(x/resolution,z/resolution);
         coarse+=survey*(detail+1.1-coarse)*smooth(.18,1,coarse)*.79;
       }
-      coarse *= 1-.42*valley(east,southward);
+      const channel=valley(east,southward);
+      coarse = highlands(east,southward,coarse,channel)*(1-.42*channel);
       coarse += peaks[pixel] * smooth(.1,.85,coarse);
       if (coarse <= 1) {
         peaks[pixel] = coarse;
@@ -410,6 +412,7 @@ function paintedRelief(elevations: readonly number[], valley: Valley) {
       const floodplain = valley(wx,wz)*(.55+.6*patch);
       const arid=sevenCitiesBlend(wx,wz)*(.54+.54*broad);
       const ground = regionalGround(wx,wz,brush);
+      const outcrop=mineral(wx,wz);
       const low = smooth(.75,5.9,e+(brush-.48)*2.9);
       const high = smooth(ice ? 4.3 : 5.9, ice ? 9.4 : 11.5, e + (patch-.5)*2.2+(broad-.5)*2.5);
       const leaf = jacuruku ? leaves.jungle : cool || wz>429 ? leaves.coastal : leaves.forest;
@@ -425,7 +428,8 @@ function paintedRelief(elevations: readonly number[], valley: Valley) {
         const facet = Math.max(high,rock*.39);
         const wash = (brush-.5)*(channel===0 ? 86 : channel===1 ? 49 : 23) * (1-facet*.65);
         const bank = floodplain * (channel===0 ? -51 : channel===1 ? -19 : -7);
-        const paint = surface * (1 - facet) + palette[2][channel] * facet + wash + bank;
+        const base = surface * (1 - facet) + palette[2][channel] * facet + wash + bank;
+        const paint = outcrop ? base+(outcrop.colour[channel]-base)*outcrop.weight : base;
         const sky = (channel === 2 ? 43 : channel === 1 ? 28 : 15) * Math.max(0, 1 - light);
         const foliage = leaf[0][channel] + (leaf[1][channel]-leaf[0][channel]) * stand;
         image.data[4 * i + channel] = (paint + (foliage - paint) * forest) * light + sky;
@@ -578,6 +582,12 @@ export function createWorldArt(adaptiveWater = true) {
   const landContext = landPaint.getContext('2d')!;
   landContext.scale(ratio, ratio);
   const { shade, peaks, canopy } = paintedRelief(heights,valley);
+  // The paint sampled the unmodified grid. Shape the mesh separately so
+  // the same regional adjustment is never folded into the pigment twice.
+  for(let i=0;i<heights.length;i++){
+    const x=(i%columns)*3.125,z=Math.floor(i/columns)*3.125;
+    if(heights[i]>0)heights[i]=highlands(x,z,heights[i],valley(x,z));
+  }
   registerRelief(canvas,peaks,shade.width,shade.height);
   landContext.drawImage(shade, 0, 0, width, height);
   drawContours(landContext, heights);
