@@ -14,6 +14,7 @@ import { signedDistance, buildingTop } from '../terrain/geometry.ts';
 import { outsideSurvey } from '../terrain/outside.ts';
 import { registerOutside } from '../terrain/coastal-ink.ts';
 import { horizonGeometry } from '../terrain/horizon.ts';
+import { landscapeLight, shadowAnchor } from './landscape-light.ts';
 
 const landscapeScale = 0.52;
 const insetCenter: Point = [1500, 300];
@@ -170,7 +171,9 @@ export class WorldMap {
       ? this.profile.cityFrame?.(panel.geography.radius) : undefined);
   }
   private streetPlan(panel?:Panel){return !!panel && !!this.panelFrame(panel)?.streets;}
-  private readonly light = new THREE.DirectionalLight(0xffeed1, 2.65);
+  private readonly light = new THREE.DirectionalLight(0xffebc9);
+  private readonly sky = new THREE.HemisphereLight(0xdce9ff, 0x786555);
+  private readonly air = new THREE.Fog(0xb3cad0, 1, 1e6);
   private readonly renderer: THREE.WebGLRenderer | undefined;
   private readonly motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   private readonly ray = new THREE.Raycaster();
@@ -231,12 +234,13 @@ export class WorldMap {
     this.waterInk = new WaterInk(atlas.water, (x,z)=>this.worldHeight(x,z), profile.channelCoverage);
     this.world.add(this.waterInk.object);
     this.scene.background = new THREE.Color(0x0b2232);
+    this.scene.fog = this.air;
     this.camera.up.set(0, 0, -1);
     this.light.castShadow = true;
     this.light.shadow.mapSize.set(2048, 2048);
     this.lightOverview();
     this.scene.add(
-      new THREE.HemisphereLight(0xf3eccf, 0x41626a, 1.45),
+      this.sky,
       this.light, this.light.target, this.world, this.stage, this.journeyLayer, this.anchorShapes, this.mobileLayer, this.clouds.mesh,
     );
     this.pose = this.fitWorld();
@@ -743,18 +747,7 @@ export class WorldMap {
     this.origin = [center[0] - localAnchor[0] * sceneScale, center[1] - localAnchor[1] * sceneScale];
     this.stage.position.set(this.origin[0], 0, this.origin[1]);
     this.stage.scale.setScalar(sceneScale);
-    this.light.position.set(center[0] - 53, 69, center[1] + (panel.approach?.site ? 54 : -72));
-    const shadow = this.light.shadow.camera;
-    const extent = sceneScale * 80;
-    shadow.left = shadow.bottom = -extent;
-    shadow.right = shadow.top = extent;
-    shadow.near = 108 - extent;
-    shadow.far = 118 + extent;
-    shadow.updateProjectionMatrix();
-    this.light.shadow.normalBias = .048 * sceneScale;
-    this.light.shadow.bias = -.00007;
-    this.light.target.position.set(center[0], 1, center[1]);
-    this.light.target.updateMatrixWorld();
+    this.lightSheet(center[0], center[1], sceneScale * 80);
     const coast = panel.schematicTown || panel.profile==='headland' ? this.cityCoast(this.origin, sceneScale) : undefined;
     // Only the selected snapshot may supply approaches to a town.
     const roads = this.snapshot?.names?.filter(f=>this.profile.cityFrame
@@ -821,17 +814,7 @@ export class WorldMap {
   private exploreGround(x: number, z: number, panel?: Panel) {
     this.rememberWorld();
     this.clearDetail();
-    this.light.position.set(x - 53, 69, z - 72);
-    this.light.target.position.set(x, 0, z);
-    const shadow = this.light.shadow.camera;
-    shadow.left = shadow.bottom = -68;
-    shadow.right = shadow.top = 68;
-    shadow.near = 32;
-    shadow.far = 200;
-    shadow.updateProjectionMatrix();
-    this.light.shadow.normalBias = .03;
-    this.light.shadow.bias = -.0001;
-    this.light.target.updateMatrixWorld();
+    this.lightSheet(x, z, 68);
     this.stage.position.set(0, 0, 0);
     this.stage.scale.setScalar(1);
     this.activePanel = panel;
@@ -851,15 +834,22 @@ export class WorldMap {
   }
 
   private lightOverview() {
-    this.light.position.set(433, 78, 250);
-    this.light.target.position.set(500, 0, 300);
-    this.light.shadow.normalBias = .055;
-    this.light.shadow.bias = -.00015;
+    this.lightSheet(500,300,49);
+  }
+
+  private lightSheet(x:number,z:number,extent:number) {
+    const target=shadowAnchor(new THREE.Vector3(x,0,z),extent,this.light.shadow.mapSize.x);
+    const reach=extent+44;
+    this.light.target.position.copy(target);
+    this.light.position.fromArray(landscapeLight(0,0).sun).multiplyScalar(reach).add(target);
+    this.light.shadow.normalBias = .55 * (extent*2 / this.light.shadow.mapSize.x);
+    this.light.shadow.bias = -.000045;
+    this.light.shadow.radius = 1.65;
     const shadow = this.light.shadow.camera;
-    shadow.left = shadow.bottom = -49;
-    shadow.right = shadow.top = 49;
-    shadow.near = 1;
-    shadow.far = 230;
+    shadow.left = shadow.bottom = -extent;
+    shadow.right = shadow.top = extent;
+    shadow.near = reach - extent - 24;
+    shadow.far = reach + extent + 12;
     shadow.updateProjectionMatrix();
     this.light.target.updateMatrixWorld();
   }
@@ -1189,6 +1179,13 @@ export class WorldMap {
     this.autoTilt?.setAttribute('aria-pressed', String(this.pose.pitch === undefined));
     const nearby = this.pose.distance < this.detailDistance();
     this.updateSurface();
+    const daylight=landscapeLight(THREE.MathUtils.radToDeg(pitch),this.stage.visible ? this.surfaceBlend(this.pose.distance) : 0);
+    this.light.intensity=daylight.direct;
+    this.sky.intensity=daylight.sky;
+    // The focus and foreground stay clear. Air separates the receding
+    // slopes only when looking obliquely across the landscape.
+    this.air.near=this.pose.distance*.94;
+    this.air.far=this.air.near+this.pose.distance*3.45/Math.max(.001,daylight.haze);
     if (this.journeyInk) {
       // On a flat, distant chart the ink must survive very small depth
       // differences. Restore occlusion by hills and buildings during descent.
