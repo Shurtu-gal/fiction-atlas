@@ -10,7 +10,7 @@ const campaign = { ...permanent, source: campaignSource };
 const riverIds = ['idryn-river', 'idryn-north-fork', 'lether-river', 'lether-north-watercourse',
   'lether-white-point-west', 'lether-white-point-east', 'seven-cities-west-river', 'fist-west-river',
   'fist-south-river', 'lake-blessing-outlet', 'assail-south-river', 'sekala-river', 'culvern-river',
-  'maly-river', 'fools-river', 'lether-south-watercourse'] as const;
+  'maly-river', 'fools-river', 'lether-south-watercourse', 'patha-river', 'tep-river', 'bakun-river', 'lower-merykh'] as const;
 const cutIds = ['crest-bay', 'silver-lake', 'owndos-sea', 'malyn-sea', 'otataral-sea', 'clatar-sea',
   'karas-sea', 'kokakal-sea', 'white-point-inlet', 'ero-lake', 'lake-seti', 'walk-sea', 'fist-sea',
   'black-water-strait', 'sea-of-gold', 'lake-blessing', 'black-sea', 'ouster-sea', 'dracons-sea',
@@ -33,7 +33,7 @@ const regionalRivers = waterways.map((path, i): WaterFeature => {
   const id = riverIds[i];
   const connection = id === 'culvern-river' || id === 'maly-river'
     ? [{ id: 'culvern-fork', vertex: points.findIndex(([x, z]) => x === 741.6 && z === 164.45) }] : undefined;
-  return { ...permanent, id, kind: 'river', importance: id === 'idryn-north-fork' || id === 'lether-south-watercourse'
+  return { ...permanent, id, kind: 'river', importance: ['idryn-north-fork','lether-south-watercourse','tep-river','bakun-river','lower-merykh'].includes(id)
     ? 'ordinary' : 'major', geometry: { type: 'line', points, width: .68 }, connections: connection };
 });
 
@@ -81,8 +81,10 @@ const coralBay: WaterFeature = {
 
 const oceanCuts = cuts.map((path, i): WaterFeature => {
   const id = cutIds[i];
+  const rings = traceWaterPath(path);
   return { ...permanent, id, kind: closedBasins.has(id) ? 'lake' : 'inlet',
-    importance: closedBasins.has(id) ? 'ordinary' : 'major', geometry: { type: 'polygon', rings: traceWaterPath(path) } };
+    importance: closedBasins.has(id) ? 'ordinary' : 'major', geometry: { type: 'polygon',
+      rings:id==='clatar-sea'||id==='karas-sea'?rings.map(ring=>roundWaterRing(ring,5)):rings } };
 });
 
 const islands = additions.flatMap((path, index) => traceWaterPath(path).map((ring, part): WaterFeature => ({

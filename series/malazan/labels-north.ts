@@ -106,7 +106,7 @@ export const northNames: readonly ChartName[] = [
     path: [[537,122],[542,123],[547,125],[552,127]], sheets: ['2.1', '2.2', '6.2'],
     note: 'A southeast-trending ridge south of the Karas basin, in the land between the Dojal Hading and Sahul seas.' },
   { id: 'bakutan-forest', name: 'Bakutan Forest', kind: 'wood',
-    path: [[545,127.5],[549,129],[552,130]], sheets: ['2.2'],
+    path: [[546.9,127.5],[549,129],[552,130]], sheets: ['2.2'],
     note: 'The woodland along the southeastern flank of the Caron Mountains.' },
   { id: 'karas-hills', name: 'Karas Hills', kind: 'hill',
     path: [[529, 113.5], [530.4, 111.5], [534, 109.5]], sheets: ['2.2'],

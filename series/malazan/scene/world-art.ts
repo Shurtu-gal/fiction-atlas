@@ -1,9 +1,11 @@
 import { registerShelf, shelfField } from '../../../engine/terrain/coastal-ink.ts';
+import { chartRelief } from '../../../engine/terrain/chart-relief.ts';
+import { inciseSlopes } from '../../../engine/terrain/drainage.ts';
 export { lakeOutline } from './lake-azur.ts';
 import { hillSpines } from '../hill-relief.ts';
 import { campaignNames } from '../campaign-names.ts';
 import { chartWater, legacyRiverIds } from '../water-world.ts';
-import { landforms, worldWaterNoise as noise } from '../water-world-controls.ts';
+import { landforms, sevenCitiesRanges, worldWaterNoise as noise } from '../water-world-controls.ts';
 
 type ArtPoint = readonly [x: number, y: number];
 
@@ -91,10 +93,19 @@ export function woodlandBeltAt(x: number, z: number) {
   let radius = 2;
   if (x > 443 && x < 480 && z > 351 && z < 426) {
     radius = Math.hypot((x - 463 - (z - 388) * .11) / 18, (z - 390) / 36);
-  } else if (x > 462 && x < 514 && z > 118 && z < 144) {
-    radius = Math.hypot((x - 490) / 22, (z - 132 - (x - 490) * .24) / 5.9);
-  } else if (x > 391 && x < 449 && z > 113 && z < 142) {
-    radius = Math.hypot((x - 420) / 24, (z - 129 + (x - 420) * .22) / 7);
+  } else if (x>382 && x<562 && z>79 && z<161) {
+    // Shared stand field for the woods on the two general sheets and the
+    // cover along Vathar, Clatar and the foot of the Caron range.
+    radius = Math.min(
+      Math.hypot((x-490)/14,(z-130.6-(x-490)*.12)/4.2),
+      Math.hypot((x-502)/10.4,(z-134.7-(x-502)*.34)/3.2),
+      Math.hypot((x-419)/25,(z-129+(x-419)*.22)/6.6),
+      Math.hypot((x-401)/13,(z-136+(x-401)*.52)/7.3),
+      Math.hypot((x-445)/11,(z-136.7+(x-445)*.21)/2.2),
+      Math.hypot((x-453)/4.8,(z-136.5-(x-453)*.26)/1.9),
+      Math.hypot((x-533)/11,(z-91.3-(x-533)*.14)/4.4),
+      Math.hypot((x-540)/6,(z-94.1-(x-540)*.29)/2.2),
+    );
   } else if (x>666 && x<695 && z>=202 && z<218) {
     // The narrow Moranth belt runs up the western shore of Greenwater.
     const moranth=Math.hypot((x-678.4-(z-208)*.56)/5.1,(z-208)/4.8);
@@ -219,6 +230,11 @@ function ridgeSignal(x: number, z: number, ranges: readonly (readonly ArtPoint[]
   return result;
 }
 
+const northernRanges=chartRelief(sevenCitiesRanges);
+function sevenCitiesBlend(x:number,z:number){
+  return smooth(384,400,x)*(1-smooth(596,614,x))*smooth(51,66,z)*(1-smooth(165,181,z));
+}
+
 function worldHeights(land: Uint8Array) {
   const shore = coastalDistances(land);
   return Array.from(land, (island, i) => {
@@ -238,6 +254,8 @@ function worldHeights(land: Uint8Array) {
       area(546,248,14,9),area(319,380,11,7),area(508,104,12,8));
     landHeight *= 1 - floor * .73;
     landHeight += area(715,232,9,6) * (1.1+1.5*crags);
+    const survey=sevenCitiesBlend(x,z);
+    if(survey)landHeight+=(.6+low*1.4+.48*crags+northernRanges(x,z)-landHeight)*survey;
     return 0.28 + inland * landHeight;
   });
 }
@@ -296,6 +314,11 @@ function paintedRelief(elevations: readonly number[]) {
         coarse += 4.5 * (1 - smooth(.04,.4,rim)) * opening * bank * (b < 0 ? 1 : .74);
       }
       const pixel = z * shade.width + x;
+      const survey=sevenCitiesBlend(x/resolution,z/resolution);
+      if(survey>0){
+        const detail=northernRanges(x/resolution,z/resolution);
+        coarse+=survey*(detail+1.1-coarse)*smooth(.18,1,coarse)*.79;
+      }
       coarse += peaks[pixel] * smooth(.1,.85,coarse);
       if (coarse <= 1) {
         peaks[pixel] = coarse;
@@ -307,6 +330,7 @@ function paintedRelief(elevations: readonly number[]) {
       peaks[pixel] = coarse + smooth(.9, 7, coarse) * (2.4 * flank * flank + .88 * ribs - .97);
     }
   }
+  inciseSlopes(peaks,shade.width,shade.height);
   for (let z = 0; z < shade.height; z++) {
     for (let x = 0; x < shade.width; x++) {
       const i = z * shade.width + x;
@@ -314,7 +338,7 @@ function paintedRelief(elevations: readonly number[]) {
       const dx = x && x < shade.width - 1 ? peaks[i + 1] - peaks[i - 1] : 0;
       const dz = z && z < shade.height - 1 ? peaks[i + shade.width] - peaks[i - shade.width] : 0;
       const sun = (.58 * dx + .47 * dz + .69) / Math.sqrt(dx * dx + dz * dz + 1);
-      const light = .5 + sun * .79;
+      const light = .51 + sun * .76;
       const wx = x / resolution, wz = z / resolution;
       // Palette transitions lie entirely in the ocean. Sampling coarse
       // island ids at an indented shore would leave coloured squares.
@@ -327,11 +351,14 @@ function paintedRelief(elevations: readonly number[]) {
       const forest = Math.max(woodlandBeltAt(wx,wz),blackdog);
       const stand = forest > 0 ? woodlandStandAt(wx,wz) : 0;
       const brush = noise(wx*.52,wz*.54,71)*.46+noise(wx*.147,wz*.17,49)*.54;
-      const low = smooth(.65, 5.7, e+(brush-.48)*2.65);
+      const arid=sevenCitiesBlend(wx,wz);
+      const low = smooth(.65,5.7,e+(brush-.48)*2.65);
       const high = smooth(5.7, 10.5, e);
       for (let channel = 0; channel < 3; channel++) {
         const middle = palette[0][channel] * (1 - low) + palette[1][channel] * low;
-        const paint = middle * (1 - high) + palette[2][channel] * high;
+        const dry = (channel===0?202:channel===1?164:101)+(brush-.5)*28;
+        const sandstone = middle+(dry-middle)*arid*(1-low)*.81;
+        const paint = sandstone * (1 - high) + palette[2][channel] * high;
         const sky = (channel === 2 ? 42 : channel === 1 ? 17 : 0) * Math.max(0, 1 - light);
         const leaves = blackdog > 0
           ? (channel === 0 ? 59+25*stand : channel === 1 ? 106+29*stand : 66+17*stand)

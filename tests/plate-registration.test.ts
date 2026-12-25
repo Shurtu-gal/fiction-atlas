@@ -18,6 +18,17 @@ function shape(id: string) {
   return entry;
 }
 
+test('the five Seven Cities drainages cross the coast only at their outlets', () => {
+  const mainland=shape('shore-2');
+  for (const id of ['seven-cities-west-river','patha-river','tep-river','bakun-river','lower-merykh']) {
+    const g=shape(id).geometry;
+    assert.ok(g.type==='line');
+    assert.ok(g.points.slice(0,-1).every(([x,z])=>mainland.distance(x,z)>0),id);
+    const [x,z]=g.points.at(-1)!;
+    assert.ok(mainland.distance(x,z)<0,id);
+  }
+});
+
 test('all regional guides centre on their stated surface', () => {
   for (const name of [...eastNames, ...northNames, ...westNames]) {
     if (name.city) continue;
