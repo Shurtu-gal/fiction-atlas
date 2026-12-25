@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 // @ts-expect-error Plain JS review tool, outside the reader bundle.
-import { cities, compareFrames, pilots, selectStudies } from '../scripts/architecture-study.mjs';
+import { cities, compareFrames, pilots, selectStudies } from '../scripts/review/study.mjs';
 
 test('the extended review separates four supported sightings and covers every world beyond the pilots', () => {
   assert.equal(new Set(cities.map((r: string[]) => r[4])).size, cities.length);

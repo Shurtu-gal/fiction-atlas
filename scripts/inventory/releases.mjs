@@ -1,17 +1,18 @@
 // Offline Phase 3 inventory. Run npm run atlas:build to refresh the reader snapshots first.
+import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { checkpointsFor } from '../engine/reading/reading.ts';
-import { composeMap } from '../engine/reading/geographic-atlas.ts';
-import { defineSeries } from '../engine/series/pack.ts';
-import { citySites } from '../series/malazan/city-sites.ts';
-import { daruRoads } from '../series/malazan/daru-roads.ts';
-import { preparePlans } from '../series/malazan/scene/city-plans.ts';
-import { profile as malazanScene } from '../series/malazan/scene/profile.ts';
-import { malazan } from '../series/malazan/series.ts';
+import { checkpointsFor } from '../../engine/reading/reading.ts';
+import { composeMap } from '../../engine/reading/geographic-atlas.ts';
+import { defineSeries } from '../../engine/series/pack.ts';
+import { citySites } from '../../series/malazan/city-sites.ts';
+import { daruRoads } from '../../series/malazan/daru-roads.ts';
+import { preparePlans } from '../../series/malazan/scene/city-plans.ts';
+import { profile as malazanScene } from '../../series/malazan/scene/profile.ts';
+import { malazan } from '../../series/malazan/series.ts';
 
-const root = new URL('../', import.meta.url);
+const root = new URL('../../', import.meta.url);
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
 const unique = (values) => [...new Set(values.filter(Boolean))];
 const nameKey = (name) =>
@@ -342,17 +343,25 @@ async function attachReferences(worlds) {
   return path;
 }
 
-const output = process.argv[2];
-if (!output) throw new Error('Usage: node scripts/architecture-inventory.mjs .review/<run>/sites.json');
-const worlds = { malazan: await worldInventory(malazan, malazan.geography, 'Malazan world') };
-const library = await readJson('series/library.json');
-for (const { id } of library) {
-  const review = await readJson('series/' + id + '/review.json');
-  const { source } = await readJson('public/worlds/' + id + '.json');
-  worlds[id] = await worldInventory(defineSeries(source), review.places, review.era);
+export async function releases({ includeReferences = false } = {}) {
+  const worlds = { malazan: await worldInventory(malazan, malazan.geography, 'Malazan world') };
+  const library = await readJson('series/library.json');
+  for (const { id } of library) {
+    const review = await readJson('series/' + id + '/review.json');
+    const { source } = await readJson('public/worlds/' + id + '.json');
+    worlds[id] = await worldInventory(defineSeries(source), review.places, review.era);
+  }
+
+  const referenceInventory = includeReferences ? await attachReferences(worlds) : 'disabled';
+  return { schemaVersion: 1, referenceInventory, worlds };
 }
-const referenceInventory = await attachReferences(worlds);
-const target = resolve(output);
-await mkdir(dirname(target), { recursive: true });
-await writeFile(target, JSON.stringify({ schemaVersion: 1, referenceInventory, worlds }, null, 2) + '\n');
-console.log(target);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const output = process.argv[2];
+  if (!output) throw new Error('Usage: node scripts/inventory/releases.mjs .review/<run>/sites.json');
+  const target = resolve(output);
+  await mkdir(dirname(target), { recursive: true });
+  await writeFile(target, JSON.stringify(await releases({ includeReferences: true }), null, 2) + '\n', {
+    flag: 'wx',
+  });
+  console.log(target);
+}

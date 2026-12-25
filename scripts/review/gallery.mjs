@@ -1,9 +1,9 @@
-// node scripts/architecture-gallery.mjs p3-base p3-final .review/p3-work/index.html
+// node scripts/review/gallery.mjs p3-base p3-final .review/p3-work/index.html
 import assert from 'node:assert/strict';
-import { wallViews } from './review-presets.mjs';
+import { wallViews } from './presets.mjs';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
-import { cities, compareFrames, pilots } from './architecture-study.mjs';
+import { cities, compareFrames, pilots } from './study.mjs';
 
 const worlds = {
   inheritance: 'The Inheritance Cycle',
@@ -145,7 +145,7 @@ const views = {
 const [before, after, target, extra] = process.argv.slice(2);
 assert.ok(
   before && after && target && !extra,
-  'Usage: node scripts/architecture-gallery.mjs <before run> <after run> <output HTML>',
+  'Usage: node scripts/review/gallery.mjs <before run> <after run> <output HTML>',
 );
 for (const run of [before, after]) {
   assert.match(run, /^[a-z0-9-]+$/, 'Run names must refer to a folder under .review');

@@ -14,12 +14,12 @@
 The counts include regional panels and terrain insets. The 164 catalogue cities include shared settlements and symbolic marks. Moon’s Spawn is reported separately. Get all 438 place records or select one by its atlas ID. The command uses existing compiled data. On a fresh checkout, run `npm run atlas:build` to generate those inputs.
 
 ```sh
-node scripts/landmark-catalogue.mjs > /tmp/atlas-landmarks.json
-node scripts/landmark-catalogue.mjs middle-earth/rivendell
-node scripts/landmark-catalogue.mjs --private malazan/moons-spawn
+node scripts/inventory/landmarks.mjs > /tmp/atlas-landmarks.json
+node scripts/inventory/landmarks.mjs middle-earth/rivendell
+node scripts/inventory/landmarks.mjs --private malazan/moons-spawn
 ```
 
-The [catalogue script](../scripts/landmark-catalogue.mjs) expands the [architecture inventory](../scripts/architecture-inventory.mjs) with the live chart builder bindings, chapter observations and printed city sub-sites. Each place reports its source geography, design notes, editions, changed release states and known periods, documented and illustrative relationships, approaches, camera settings and implementation files. Use the generated checkpoint paths to inspect intermediate states. Releases record the first changed state **within each volume**, with availability gaps recorded separately. Reader discovery clouds can still hide charted geography. An artwork or mention in the research archive establishes neither an in-app model nor a release. The snapshot also tracks story overlays independently. [Reader loading and release validation](../engine/renderer/atlas.ts) · [Shared chart renderer](../engine/terrain/chart.ts)
+The [catalogue script](../scripts/inventory/landmarks.mjs) expands the [architecture inventory](../scripts/inventory/releases.mjs) with the live chart builder bindings, chapter observations and printed city sub-sites. Each place reports its source geography, design notes, editions, changed release states and known periods, documented and illustrative relationships, approaches, camera settings and implementation files. Use the generated checkpoint paths to inspect intermediate states. Releases record the first changed state **within each volume**, with availability gaps recorded separately. Reader discovery clouds can still hide charted geography. An artwork or mention in the research archive establishes neither an in-app model nor a release. The snapshot also tracks story overlays independently. [Reader loading and release validation](../engine/renderer/atlas.ts) · [Shared chart renderer](../engine/terrain/chart.ts)
 
 With `--private`, the script adds available research record IDs, local image paths, attribution and rights notes, plus matched historical capture examples from the courts comparison. Direct links use place names after case, accent and punctuation normalization. The linked context can cover an entire plate or a different location. Unmatched art, maps, models and studies are listed as research leads and can include composite names or spelling variants of atlas places. Check the catalogue manually when a relevant image is missing from the join. Keep private JSON exports outside Git. [Private research shelf](../research/index.html) · [Archive guide](../research/README.md) · [Geographical and art reference register](../references/references.md)
 

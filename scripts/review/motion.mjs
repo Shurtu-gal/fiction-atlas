@@ -1,10 +1,10 @@
-import { cities } from './architecture-study.mjs';
+import { cities } from './study.mjs';
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-// node scripts/architecture-motion.mjs <new-run> 4263 flights|returns [study ...]
+// node scripts/review/motion.mjs <new-run> 4263 flights|returns [study ...]
 const [, , run, port, action, ...wants] = process.argv;
 assert(/^[a-z0-9-]+$/.test(run) && /^\d+$/.test(port) && ['flights', 'returns'].includes(action));
 const root = '.review/' + run + '/' + action;

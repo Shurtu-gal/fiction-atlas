@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync 
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createServer } from 'vite';
-import { capture, selectStudies } from './architecture-study.mjs';
+import { capture, selectStudies } from './study.mjs';
 
 const [name, from, to, scope = 'draft', ...selected] = process.argv.slice(2);
 assert(
@@ -57,7 +57,7 @@ for (const { side, run, commit } of sides) {
 }
 execFileSync(
   process.execPath,
-  ['scripts/architecture-gallery.mjs', ...sides.map((s) => s.run), join(folder, 'index.html')],
+  ['scripts/review/gallery.mjs', ...sides.map((s) => s.run), join(folder, 'index.html')],
   { stdio: 'inherit' },
 );
-execFileSync(process.execPath, ['scripts/check-review.mjs', name], { stdio: 'inherit' });
+execFileSync(process.execPath, ['scripts/review/check.mjs', name], { stdio: 'inherit' });

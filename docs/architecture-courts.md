@@ -47,9 +47,9 @@ Draw calls include the landscape. The [exit measurements](../.review/p3-courts/r
 Use fresh names for both sides. Capture `old-run` on the earlier revision and `new-run` with the same server settings on the new one. The script uses an isolated Chrome profile. The recordings require ffmpeg.
 
 ```sh
-node scripts/architecture-study.mjs new-run 4263 cities
-node scripts/architecture-study.mjs compare old-run new-run
-node scripts/architecture-motion.mjs new-review 4263 flights loft teirm city malaz-city white rivendell winter highgarden
-node scripts/architecture-motion.mjs new-review 4263 returns loft teirm city malaz-city white rivendell winter highgarden
-node scripts/architecture-gallery.mjs old-run new-run .review/new-review/index.html
+node scripts/review/study.mjs new-run 4263 cities
+node scripts/review/study.mjs compare old-run new-run
+node scripts/review/motion.mjs new-review 4263 flights loft teirm city malaz-city white rivendell winter highgarden
+node scripts/review/motion.mjs new-review 4263 returns loft teirm city malaz-city white rivendell winter highgarden
+node scripts/review/gallery.mjs old-run new-run .review/new-review/index.html
 ```

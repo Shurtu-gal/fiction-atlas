@@ -1,14 +1,12 @@
 // Read the existing reader build. JSON goes to stdout; no captures or archives are changed.
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { checkpointsFor } from '../engine/reading/reading.ts';
-import { chartRecipe } from '../series/chart-recipe.ts';
-import { profile as malazanScene } from '../series/malazan/scene/profile.ts';
-import { malazan } from '../series/malazan/series.ts';
+import { existsSync, readFileSync } from 'node:fs';
+import { releases as inventoryReleases } from './releases.mjs';
+import { checkpointsFor } from '../../engine/reading/reading.ts';
+import { chartRecipe } from '../../series/chart-recipe.ts';
+import { profile as malazanScene } from '../../series/malazan/scene/profile.ts';
+import { malazan } from '../../series/malazan/series.ts';
 
-const root = new URL('../', import.meta.url);
+const root = new URL('../../', import.meta.url);
 const read = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
 const optional = (path) => (existsSync(new URL(path, root)) ? read(path) : undefined);
 const count = (rows, key) => Object.groupBy(rows, key);
@@ -216,20 +214,11 @@ const flags = process.argv.slice(2);
 const privateEvidence = flags.includes('--private');
 const selectors = flags.filter((flag) => flag !== '--private');
 if (selectors.length > 1 || selectors.some((selector) => !/^[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(selector))) {
-  throw new Error('Usage: node scripts/landmark-catalogue.mjs [--private] [world[/place]]');
+  throw new Error('Usage: node scripts/inventory/landmarks.mjs [--private] [world[/place]]');
 }
 const [worldFilter, placeFilter] = selectors[0]?.split('/') ?? [];
 
-const scratch = mkdtempSync(join(tmpdir(), 'atlas-landmark-'));
-let inventory;
-try {
-  const output = join(scratch, 'base.json');
-  execFileSync(process.execPath, ['scripts/architecture-inventory.mjs', output], { cwd: root });
-  inventory = JSON.parse(readFileSync(output, 'utf8'));
-} finally {
-  rmSync(scratch, { recursive: true, force: true });
-}
-
+const inventory = await inventoryReleases({ includeReferences: privateEvidence });
 const archive = privateEvidence ? referenceCatalogue() : undefined;
 const worlds = {};
 for (const [world, data] of Object.entries(inventory.worlds)) {

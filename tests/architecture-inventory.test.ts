@@ -42,7 +42,7 @@ interface World {
 let worlds: Record<string, World> | undefined;
 function inventory(): Record<string, World> {
   if (worlds) return worlds;
-  execFileSync(process.execPath, ['scripts/architecture-inventory.mjs', output], { cwd: root });
+  execFileSync(process.execPath, ['scripts/inventory/releases.mjs', output], { cwd: root });
   return (worlds = JSON.parse(readFileSync(output, 'utf8')).worlds);
 }
 

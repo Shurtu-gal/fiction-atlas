@@ -1,7 +1,7 @@
 // Capture the reader's actual models in a fresh private directory.
-// node scripts/architecture-study.mjs p3-start 4263 pilots [world ...]
+// node scripts/review/study.mjs p3-start 4263 pilots [world ...]
 import assert from 'node:assert/strict';
-import { wallViews } from './review-presets.mjs';
+import { wallViews } from './presets.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
