@@ -9,6 +9,7 @@
   "palette": {"land": "#b7bc80", "sea": "#214d60", "mountain": "#a27c53", "roof": "#985436"},
   "physicalSources": [{"id": "east-survey-limit", "title": "Christopher Paolini · Alagaësia eastern opening sheet, surveyed bounds", "bounds": [500.65, 0, 1000, 600]}],
   "easternSurvey": [{"plate": "east-survey-limit", "extendNorth": true}],
+  "northernEdge": {"plate": "print-4-both", "points": [[212, 0], [233, 10], [254, 13], [280, 11], [331, 0], [354, 2], [381, 15], [454, 19], [562, 14], [703, 22], [837, 16], [929, 19], [1000, 18]], "fade": 18},
   "southernEdges": [{"plate": "east", "points": [[531, 600], [552, 592], [590, 586], [720, 586], [875, 585], [1000, 582]], "fade": 16}],
   "plates": [
     {"id": "west", "title": "Alagaësia · West", "file": "content/resources/image001_3_3.jpg"},

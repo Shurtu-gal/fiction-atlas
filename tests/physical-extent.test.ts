@@ -26,6 +26,16 @@ test('refined shores never cut across themselves or nearby island rings',()=>{
   }
 });
 
+test('the northern edge of Alagaësia softens on both land arms and leaves the skerries clear',()=>{
+  const chart=read<ChartData>('public/worlds/inheritance.json');
+  const mask=surveyMargin(chart.survey,chart.northernEdge,chart.southernEdges)!;
+  assert.ok(mask(255,0)>.75);
+  assert.ok(mask(711,1)>.95);
+  assert.equal(mask(331,0),0);
+  assert.equal(mask(200,29),0);
+  assert.equal(mask(968,340),0);
+});
+
 test('independent southern limits preserve the channel and compose with the northern one',()=>{
   const left={points:[[0,480],[200,520]] as const,fade:40};
   const right={points:[[410,560],[600,560]] as const,fade:20};

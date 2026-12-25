@@ -199,7 +199,10 @@ export function paintSurveyMargin(ctx:CanvasRenderingContext2D,unknown:Elevation
     mask[k]=Math.round(255*value);
     const broad=paperNoise(x*.024,z*.024);
     const grain=paperNoise(x*.12,z*.12);
-    const fade=smoothstep(value,.002,.8+.32*broad+.06*grain);
+    // The east sheet can end at the very last texel. Let the wash reach
+    // the frame colour there too, without extending over a mapped river.
+    const atEdge=smoothstep(x,chartWidth-18,chartWidth);
+    const fade=smoothstep(value,.002,lerp(.8+.32*broad+.06*grain,.50,atEdge));
     const hatch=Math.max(0,Math.cos((x+z*.68)*.76))**10;
     const stain=7*broad+4*grain+5*(fleck(i,j)-.5)+7*hatch;
     for(let c=0;c<3;c++)px[4*k+c]=lerp(px[4*k+c],graphite[c]+stain,fade);
