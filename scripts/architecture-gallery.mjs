@@ -1,6 +1,6 @@
 // node scripts/architecture-gallery.mjs p3-base p3-final .review/p3-work/index.html
 import assert from 'node:assert/strict';
-import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { compareFrames, pilots } from './architecture-study.mjs';
 
@@ -75,7 +75,9 @@ const sites = places.map(({ id, title, world, notes }) => {
     const [label, note] = notes[key];
     return { key, label, note };
   });
-  return { id, title, world, releases };
+  const series = pilots.find(([,place])=>place===id)[0];
+  const flight = 'flights/' + series + '.mp4';
+  return { id, title, world, releases, flight: existsSync(join(dirname(output),flight)) ? flight : null };
 });
 
 const data = JSON.stringify({ sites, frames, views }).replaceAll('<', '\\u003c');
@@ -202,7 +204,7 @@ const page = `<!doctype html>
   #split::-webkit-slider-thumb { appearance: none; width: 1px; height: 1px; }
   #split::-moz-range-thumb { border: 0; width: 1px; height: 1px; }
   figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: .7rem; }
-  .links { display: flex; gap: 1rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .65rem 1rem; }
   a { color: var(--accent); text-underline-offset: .2em; }
   #note { margin-top: .65rem; max-width: 72ch; }
   @media (max-width: 640px) {
@@ -240,6 +242,7 @@ const page = `<!doctype html>
     <figcaption>
       <span id="caption" aria-live="polite"></span>
       <span class="links">
+        <a id="flight" target="_blank" rel="noopener" hidden>Watch approach</a>
         <a id="before-link" target="_blank" rel="noopener">Before PNG</a>
         <a id="after-link" target="_blank" rel="noopener">After PNG</a>
       </span>
@@ -260,7 +263,7 @@ const page = `<!doctype html>
   const angle = byId('angle');
   const divider = byId('split');
   const modeButtons = [...document.querySelectorAll('.mode button')];
-  let site = sites[0];
+  let site = sites.find(s=>s.id===location.hash.slice(1)) ?? sites[0];
 
   for (const entry of sites) {
     const button = document.createElement('button');
@@ -275,6 +278,7 @@ const page = `<!doctype html>
     button.addEventListener('click', () => {
       if (site !== entry) {
         site = entry;
+        location.hash = site.id;
         selectSite();
       }
     });
@@ -303,6 +307,10 @@ const page = `<!doctype html>
     angle.disabled = angle.options.length === 1;
     const frame = available.find(frame => frame.angle === angle.value);
     const state = site.releases.find(({ key }) => key === release.value);
+    const video = byId('flight');
+    video.hidden = !site.flight || state !== site.releases[0];
+    if (video.hidden) video.removeAttribute('href');
+    else video.href = site.flight;
     const shot = views.angle[frame.angle] + ' · ' + views.layer[frame.layer];
     stage.style.setProperty('--ratio', frame.width / frame.height);
     stage.style.setProperty('--capture-width', frame.width + 'px');
@@ -329,6 +337,10 @@ const page = `<!doctype html>
   divider.addEventListener('input', () => {
     stage.style.setProperty('--split', divider.value + '%');
     divider.setAttribute('aria-valuetext', divider.value + '% before, ' + (100 - divider.value) + '% after');
+  });
+  window.addEventListener('hashchange',()=>{
+    const next=sites.find(s=>s.id===location.hash.slice(1)) ?? sites[0];
+    if (next!==site) { site=next; selectSite(); }
   });
   selectSite();
 </script>

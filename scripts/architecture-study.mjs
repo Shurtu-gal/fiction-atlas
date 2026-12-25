@@ -23,7 +23,7 @@ export function compareFrames(a,b){
   for(const x of b){
     const y=lookup.get(x.name);
     assert.ok(y,x.name);
-    for(const k of ['place','world','book','section','pose','width','height','scale','layer','mode','form','dpr']){
+    for(const k of ['place','world','book','section','pose','width','height','scale','layer','angle','mode','form','dpr']){
       assert.notEqual(x[k],undefined,k);
       assert.deepEqual(x[k],y[k],x.name+' '+k);
     }
@@ -37,6 +37,7 @@ async function capture(run,port,scope,...selected){
   assert(['pilots','quick','releases'].includes(scope));
   const dir='.review/'+run;
   mkdirSync(dir,{recursive:true});
+  assert(!existsSync(dir+'/frames.json'),'Choose a fresh run name to preserve the existing manifest');
   const frames=[];
   const browser=await chromium.launch({channel:'chrome',args:['--enable-precise-memory-info']});
   const rows=pilots.slice(0,scope==='releases'?pilots.length:4).filter(([world])=>!selected.length||selected.includes(world));

@@ -13,7 +13,7 @@ test('pilot review covers all worlds and includes the preceding release states',
 
 test('a comparison fails on checkpoint, framing or render-layer drift, not changed triangle count',()=>{
   const shot={world:'example',place:'quay',book:'one',section:'start',form:'site',scale:.12,
-    width:680,height:800,dpr:1,name:'a',layer:'plain',mode:'terrain',pose:{yaw:0,pitch:.8}};
+    width:680,height:800,dpr:1,name:'a',layer:'plain',angle:'approach',mode:'terrain',pose:{yaw:0,pitch:.8}};
   const other={...shot,name:'b'};
   compareFrames([shot,other],[other,{...shot,triangles:42}]);
   for(const k of Object.keys(shot))assert.throws(()=>compareFrames([shot],[{...shot,[k]:false}]));
