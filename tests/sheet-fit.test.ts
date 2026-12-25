@@ -19,6 +19,10 @@ test('the eastern sheet regains width while sites, road ends and chapter evidenc
   assert.deepEqual(drawn.towns,source.towns);
   assert.deepEqual(drawn.approaches,source.approaches);
   assert.ok(locations.get('meereen')![0]<610);
+  const span=(west:string,east:string)=>locations.get(east)![0]-locations.get(west)![0];
+  assert.ok(span('volantis','meereen')>165,'room along the southern Essos coast');
+  assert.ok(span('braavos','meereen')>290,'Free Cities to Slaver’s Bay');
+  assert.ok(span('oldtown','sunspear')<150,'southern Westeros keeps its narrower proportions');
   const jade=chart.water.find(f=>f.id==='jade-west-main-island')!.geometry;
   assert.ok(jade.type==='polygon');
   const xs=jade.rings[0].map(p=>p[0]);
@@ -49,7 +53,9 @@ test('reject a folded sheet before generating any snapshot',()=>{
 test('the registered north continues through the survey and the southern islands remain separate',()=>{
   const published=fitSheet(source);
   const water=compileWater((compileEdition(source).get('worlds/asoiaf.json') as ChartData).water);
-  for(const x of [96,126,165,194,231])assert.ok(water.shoreDistance(x,1)<0,'Northern land at '+x);
+  // The last station on the eastern ice cap is at source easting 307.
+  for(const x of [96,126,165,194,212])assert.ok(water.shoreDistance(x,1)<0,'Northern land at '+x);
+  assert.ok(water.shoreDistance(231,1)>0,'water east of the reprojected ice cap');
   const shards=published.water.filter(w=>w.id.startsWith('smoking-')||w.id==='grief-middle-isle');
   assert.equal(shards.length,10);
   for(const isle of shards){
@@ -65,7 +71,9 @@ test('woodland, marshes and separate mountain spurs survive the projection',asyn
   const {chartRelief}=await import('../engine/terrain/chart-relief.ts');
   const published=fitSheet(source);
   const cover=compileCover(published.cover!),height=chartRelief(published.ridges);
-  for(const [x,z] of [[112,136],[183,57],[472,277],[809,498],[863,468]])assert.equal(cover(x,z).kind,'forest');
+  // The forest above the Rhoyne follows source easting 584 westwards.
+  for(const [x,z] of [[112,136],[183,57],[445,277],[809,498],[863,468]])assert.equal(cover(x,z).kind,'forest');
+  assert.equal(cover(472,277).kind,'steppe');
   assert.equal(cover(145,220).kind,'marsh');
   assert.equal(cover(812,300).kind,'steppe');
   for(const [x,z] of [[180,248],[137,322],[477,388],[699,348],[970,434]])assert.ok(height(x,z)>1.8);
