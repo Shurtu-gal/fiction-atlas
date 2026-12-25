@@ -5,12 +5,24 @@ import type { AtlasEntry } from '../src/atlas-types.ts';
 import { drawRoute } from '../src/route-ink.ts';
 
 const entry: AtlasEntry = {
-  id: 'walk', name: 'Walk', kind: 'route', aliases: [], references: [],
-  route: { points: [[0, 0], [2, 0], [2, 0], [2, 1]], certainty: 'approximate' },
+  id: 'walk',
+  name: 'Walk',
+  kind: 'route',
+  aliases: [],
+  references: [],
+  route: {
+    points: [
+      [0, 0],
+      [2, 0],
+      [2, 0],
+      [2, 1],
+    ],
+    certainty: 'approximate',
+  },
 };
 
 test('street strokes share a narrow, depth-tested dashed line following the paving', () => {
-  const paving = (x: number, z: number) => 1 + Math.sin(x * 2) * .4 + z;
+  const paving = (x: number, z: number) => 1 + Math.sin(x * 2) * 0.4 + z;
   const { children } = drawRoute(entry, paving, true);
   assert.equal(children.length, 2);
   const [edge, ink] = children;
@@ -25,23 +37,31 @@ test('street strokes share a narrow, depth-tested dashed line following the pavi
   const { instanceStart: from, instanceEnd: to, instanceDistanceEnd: distance } = ink.geometry.attributes;
   assert.equal(distance.count, from.count);
   for (let i = 0; i < from.count; i++) {
-    const x = to.getX(i), z = to.getZ(i);
+    const x = to.getX(i),
+      z = to.getZ(i);
     const step = Math.hypot(x - from.getX(i), z - from.getZ(i));
-    assert.ok(step > 0 && step <= .15);
+    assert.ok(step > 0 && step <= 0.15);
     assert.ok(x === 2 || z === 0, 'retain the right-angle turn');
-    assert.ok(to.getY(i) > paving(x, z) && to.getY(i) < paving(x, z) + .10);
+    assert.ok(to.getY(i) > paving(x, z) && to.getY(i) < paving(x, z) + 0.1);
   }
   assert.equal(to.getZ(to.count - 1), 1);
 });
 
 test('a stated regional course stays solid and follows the water surface across a basin', () => {
-  const regional = { path: [[5, 4], [6, 4]] as [number, number][], stops: [], note: '' };
+  const regional = {
+    path: [
+      [5, 4],
+      [6, 4],
+    ] as [number, number][],
+    stops: [],
+    note: '',
+  };
   const { children } = drawRoute({ ...entry, route: { regional, certainty: 'stated' } }, () => -2);
   assert.equal(children.length, 2);
   for (const line of children) {
     assert.ok(line instanceof Line2 && !line.material.dashed);
     const start = line.geometry.getAttribute('instanceStart');
     assert.equal(start.getX(0), 5);
-    assert.ok(start.getY(0) > 0 && start.getY(0) < .1);
+    assert.ok(start.getY(0) > 0 && start.getY(0) < 0.1);
   }
 });

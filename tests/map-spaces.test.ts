@@ -14,54 +14,147 @@ const tale = {
   defaultSpace: 'banks',
   spaces: [
     {
-      id: 'banks', name: 'Banks', bounds: [-40, -40, 40, 40],
-      after: opening, source: 'Opening chart',
+      id: 'banks',
+      name: 'Banks',
+      bounds: [-40, -40, 40, 40],
+      after: opening,
+      source: 'Opening chart',
       periods: [
         {
-          id: 'dry', label: 'Before the flood', order: 20, surface: 'dry-banks', after: opening, source: 'Opening chart',
-          features: [{ id: 'span', name: 'Alder Bridge', at: [4, 5], access: 'open',
-            terrain: { tone: 'road', shape: [[3, 5], [4, 5], [5, 5]] } }],
+          id: 'dry',
+          label: 'Before the flood',
+          order: 20,
+          surface: 'dry-banks',
+          after: opening,
+          source: 'Opening chart',
+          features: [
+            {
+              id: 'span',
+              name: 'Alder Bridge',
+              at: [4, 5],
+              access: 'open',
+              terrain: {
+                tone: 'road',
+                shape: [
+                  [3, 5],
+                  [4, 5],
+                  [5, 5],
+                ],
+              },
+            },
+          ],
         },
         {
-          id: 'flood', label: 'Flood season', order: 30, surface: 'flood-banks', after: second,
+          id: 'flood',
+          label: 'Flood season',
+          order: 30,
+          surface: 'flood-banks',
+          after: second,
           source: { volume: 'tides', section: 'Chapter 2', scene: 1, paragraph: 5 },
-          features: [{ id: 'span', name: 'Washout', at: [4, 5], access: 'closed',
-            terrain: { tone: 'river', shape: [[4, 4], [4, 5], [4, 6]] } }],
+          features: [
+            {
+              id: 'span',
+              name: 'Washout',
+              at: [4, 5],
+              access: 'closed',
+              terrain: {
+                tone: 'river',
+                shape: [
+                  [4, 4],
+                  [4, 5],
+                  [4, 6],
+                ],
+              },
+            },
+          ],
         },
         {
-          id: 'ferry', label: 'Ferry days', order: 10, surface: 'ferry-banks', after: account,
+          id: 'ferry',
+          label: 'Ferry days',
+          order: 10,
+          surface: 'ferry-banks',
+          after: account,
           source: { volume: 'storms', section: 'Chapter 1', scene: 2, paragraph: 3 },
           features: [{ id: 'ferry-landing', name: 'Ferry Landing', at: [3, 5] }],
         },
       ],
-      surveys: [{ period: 'dry', surface: 'surveyed-banks', after: newSurvey, source: 'Later survey of the dry banks' }],
+      surveys: [
+        {
+          period: 'dry',
+          surface: 'surveyed-banks',
+          after: newSurvey,
+          source: 'Later survey of the dry banks',
+        },
+      ],
     },
     {
-      id: 'hollows', name: 'Chalk Hollows', bounds: [0, 0, 12, 20],
-      after: second, source: 'Chalk Hollows sheet',
+      id: 'hollows',
+      name: 'Chalk Hollows',
+      bounds: [0, 0, 12, 20],
+      after: second,
+      source: 'Chalk Hollows sheet',
       periods: [
         {
-          id: 'dry', label: 'Chalk Hollows sheet', order: 1, surface: 'chalk-hollows', after: second,
-          source: 'Chalk Hollows sheet', features: [{ id: 'span', name: 'White Shelf', at: [4, 5] }],
+          id: 'dry',
+          label: 'Chalk Hollows sheet',
+          order: 1,
+          surface: 'chalk-hollows',
+          after: second,
+          source: 'Chalk Hollows sheet',
+          features: [{ id: 'span', name: 'White Shelf', at: [4, 5] }],
         },
       ],
     },
   ],
   passages: [
     {
-      id: 'crack', name: 'Crack in the chalk', certainty: 'stated', after: second,
+      id: 'crack',
+      name: 'Crack in the chalk',
+      certainty: 'stated',
+      after: second,
       source: { volume: 'tides', section: 'Chapter 2', scene: 2, paragraph: 2 },
       legs: [
-        { space: 'banks', period: 'flood', points: [[2, 5], [4, 5]] },
-        { space: 'hollows', period: 'dry', points: [[4, 5], [7, 5]] },
+        {
+          space: 'banks',
+          period: 'flood',
+          points: [
+            [2, 5],
+            [4, 5],
+          ],
+        },
+        {
+          space: 'hollows',
+          period: 'dry',
+          points: [
+            [4, 5],
+            [7, 5],
+          ],
+        },
       ],
     },
     {
-      id: 'rumour', name: 'Rumoured passage', certainty: 'reported', after: first,
+      id: 'rumour',
+      name: 'Rumoured passage',
+      certainty: 'reported',
+      after: first,
       source: { volume: 'tides', section: 'Chapter 1', scene: 1, paragraph: 3 },
       legs: [
-        { space: 'banks', period: 'dry', points: [[2, 6], [4, 6]] },
-        { space: 'hollows', period: 'dry', points: [[4, 6], [7, 6]] },
+        {
+          space: 'banks',
+          period: 'dry',
+          points: [
+            [2, 6],
+            [4, 6],
+          ],
+        },
+        {
+          space: 'hollows',
+          period: 'dry',
+          points: [
+            [4, 6],
+            [7, 6],
+          ],
+        },
       ],
     },
   ],
@@ -73,10 +166,19 @@ const hollows = { series: estuary.id, space: 'hollows', period: 'dry' };
 
 test('compile strips undisclosed sheets, periods, features and passages before view selection', () => {
   const early = snapshotAt(first);
-  assert.deepEqual(early.spaces.map(space => space.id), ['banks']);
-  assert.deepEqual(early.spaces[0].periods.map(period => period.id), ['dry']);
+  assert.deepEqual(
+    early.spaces.map((space) => space.id),
+    ['banks'],
+  );
+  assert.deepEqual(
+    early.spaces[0].periods.map((period) => period.id),
+    ['dry'],
+  );
   assert.deepEqual(early.passages, []);
-  assert.doesNotMatch(JSON.stringify(early), /Chalk|Washout|flood-banks|Ferry|Crack|surveyed-banks|Rumoured|"order"/);
+  assert.doesNotMatch(
+    JSON.stringify(early),
+    /Chalk|Washout|flood-banks|Ferry|Crack|surveyed-banks|Rumoured|"order"/,
+  );
   for (const choice of [hollows, banks('flood')]) {
     const view = resolveMapSpace(early, choice)!;
     assert.equal(view.space.id, 'banks');
@@ -105,9 +207,15 @@ test('a known passage connects two local legs and keeps equal coordinates scoped
 test('a later account inserts an earlier view without replacing the latest known state', () => {
   const early = snapshotAt(first);
   const before = snapshotAt(storms);
-  assert.deepEqual(resolveMapSpace(before)!.space.periods.map(period => period.id), ['dry', 'flood']);
+  assert.deepEqual(
+    resolveMapSpace(before)!.space.periods.map((period) => period.id),
+    ['dry', 'flood'],
+  );
   const after = snapshotAt(account);
-  assert.deepEqual(resolveMapSpace(after)!.space.periods.map(period => period.id), ['ferry', 'dry', 'flood']);
+  assert.deepEqual(
+    resolveMapSpace(after)!.space.periods.map((period) => period.id),
+    ['ferry', 'dry', 'flood'],
+  );
   assert.equal(resolveMapSpace(after)!.view.id, 'flood');
   assert.equal(resolveMapSpace(after)!.view.features[0].terrain?.tone, 'river');
   assert.equal(resolveMapSpace(after, banks('dry'))!.view.features[0].terrain?.tone, 'road');
@@ -126,17 +234,38 @@ test('a better survey changes surface and records its own source without adding 
   assert.deepEqual(after.view.survey, { after: newSurvey, source: 'Later survey of the dry banks' });
   assert.equal(after.view.source, before.view.source);
   assert.deepEqual(after.view.features, before.view.features);
-  assert.deepEqual(after.space.periods.map(period => period.id), before.space.periods.map(period => period.id));
+  assert.deepEqual(
+    after.space.periods.map((period) => period.id),
+    before.space.periods.map((period) => period.id),
+  );
 });
 
 test('a later release or out-of-bounds endpoint cannot register a crossing', () => {
   const witnessed = tale.passages[0];
   const missingEndpoint: MapSpaceReview = {
     ...tale,
-    passages: [{ ...witnessed, after: first }, { ...witnessed, id: 'outside',
-      legs: [witnessed.legs[0], { ...witnessed.legs[1], points: [[4, 5], [20, 5]] }] }],
+    passages: [
+      { ...witnessed, after: first },
+      {
+        ...witnessed,
+        id: 'outside',
+        legs: [
+          witnessed.legs[0],
+          {
+            ...witnessed.legs[1],
+            points: [
+              [4, 5],
+              [20, 5],
+            ],
+          },
+        ],
+      },
+    ],
   };
   assert.deepEqual(compileMapSpaces(estuary, missingEndpoint, first).passages, []);
-  assert.deepEqual(compileMapSpaces(estuary, missingEndpoint, second).passages.map(passage => passage.id), ['crack']);
+  assert.deepEqual(
+    compileMapSpaces(estuary, missingEndpoint, second).passages.map((passage) => passage.id),
+    ['crack'],
+  );
   assert.throws(() => snapshotAt({ ...first, checkpoint: 'chapter-404' }), /Unknown reading position/);
 });

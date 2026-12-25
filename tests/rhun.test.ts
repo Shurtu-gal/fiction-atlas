@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import {compileWater} from '../engine/terrain/water.ts';
-import {compileReview} from '../importer/compile.ts';
-import type {ChartData, Review} from '../importer/model.ts';
+import { compileWater } from '../engine/terrain/water.ts';
+import { compileReview } from '../importer/compile.ts';
+import type { ChartData, Review } from '../importer/model.ts';
 
 const review: Review = JSON.parse(readFileSync('series/middle-earth/review.json', 'utf8'));
 const chart = compileReview(review).get('worlds/middle-earth.json') as ChartData;
 const water = compileWater(chart.water);
-const feature = (id: string) => water.features.find(row => row.id === id)!;
+const feature = (id: string) => water.features.find((row) => row.id === id)!;
 
 test('the Sea of Rhûn preserves both southern points, the bay between them, and its island', () => {
   const lake = feature('rhun-basin');
@@ -19,7 +19,7 @@ test('the Sea of Rhûn preserves both southern points, the bay between them, and
   assert(lake.distance(895, 286) < 0, 'land between the points');
   assert(water.shoreDistance(920, 266) < 0, 'island');
   assert(lake.distance(930, 267) > 0, 'water east of the island');
-  const anchor = review.places.find(place => place.id === 'sea-of-rhun')!.at;
+  const anchor = review.places.find((place) => place.id === 'sea-of-rhun')!.at;
   assert(lake.distance(...anchor) > 0, 'lake label anchor');
 });
 

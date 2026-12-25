@@ -24,8 +24,12 @@ export function physicalSheets(data: AtlasData) {
 
 // Only chapter-dependent features travel with the reading checkpoint.
 export function storyLayers(snapshot: Snapshot) {
-  return { ...snapshot, panels: snapshot.panels.map(({ relief: _relief, ...panel }) => ({
-    ...panel, terrain: panel.terrain.filter((item) => !item.permanent),
-    ...(!staticModels.has(panel.id) && _relief ? { relief: _relief } : {}),
-  })) };
+  return {
+    ...snapshot,
+    panels: snapshot.panels.map(({ relief: _relief, ...panel }) => ({
+      ...panel,
+      terrain: panel.terrain.filter((item) => !item.permanent),
+      ...(!staticModels.has(panel.id) && _relief ? { relief: _relief } : {}),
+    })),
+  };
 }

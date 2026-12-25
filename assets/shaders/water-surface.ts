@@ -1,6 +1,6 @@
 // Both the painted basin and the mesh surface use the same linear daylight
 // colours. Watermark grain is anchored in chart coordinates at every scale.
-export const waterPigment = /* glsl */`
+export const waterPigment = /* glsl */ `
   const vec3 basinDeep = vec3(.014,.070,.108);
   const vec3 basinShelf = vec3(.042,.176,.183);
   const vec3 seaDeep = vec3(.010,.081,.142);
@@ -19,7 +19,7 @@ export const waterPigment = /* glsl */`
   }
 `;
 
-export const waterSurfaceVertex = /* glsl */`
+export const waterSurfaceVertex = /* glsl */ `
   attribute vec4 bed;
   attribute vec4 terrainPigment;
   attribute vec3 waterBody;
@@ -41,7 +41,9 @@ export const waterSurfaceVertex = /* glsl */`
   }
 `;
 
-export const waterSurfaceFragment = waterPigment + /* glsl */`
+export const waterSurfaceFragment =
+  waterPigment +
+  /* glsl */ `
   vec2 waterGradient(vec2 p) {
     vec2 c = floor(p), t = fract(p), u = t*t*(3.-2.*t);
     float nw = waterFleck(c), ne = waterFleck(c+vec2(1.,0.));

@@ -1,77 +1,117 @@
 // A repeating sheet of original brush impressions. The same texture can
 // serve map, transition and close terrain without noise loops per pixel.
 // R is dry brush, G is forest light, B is brushed waves, A is short grass.
-export function cutBlock(size=512){
-  const data=new Uint8ClampedArray(size*size*4);
-  let state=17267;
-  const roll=()=>((state=Math.imul(1664525,state)+1013904223|0)>>>0)/4294967296;
-  for(let i=0;i<data.length;i+=4){
-    data[i]=127;data[i+1]=59;data[i+2]=112;data[i+3]=roll()*255;
+export function cutBlock(size = 512) {
+  const data = new Uint8ClampedArray(size * size * 4);
+  let state = 17267;
+  const roll = () => ((state = (Math.imul(1664525, state) + 1013904223) | 0) >>> 0) / 4294967296;
+  for (let i = 0; i < data.length; i += 4) {
+    data[i] = 127;
+    data[i + 1] = 59;
+    data[i + 2] = 112;
+    data[i + 3] = roll() * 255;
   }
-  const touch=(x:number,y:number,w:number,h:number,skew:number,ink:number,channel:number,load:number)=>{
-    const r=Math.ceil(w+h*Math.abs(skew));
-    for(let j=Math.floor(y-h);j<=y+h;j++){
-      const v=(j-y)/h;
-      for(let i=Math.floor(x-r);i<=x+r;i++){
-        const u=(i-x-skew*(j-y))/w,d=1-u*u-v*v;
-        if(d<=0)continue;
-        const k=4*(((j+size)%size)*size+(i+size)%size)+channel;
-        data[k]+=(ink-data[k])*load*Math.min(1,d*2.8);
+  const touch = (
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    skew: number,
+    ink: number,
+    channel: number,
+    load: number,
+  ) => {
+    const r = Math.ceil(w + h * Math.abs(skew));
+    for (let j = Math.floor(y - h); j <= y + h; j++) {
+      const v = (j - y) / h;
+      for (let i = Math.floor(x - r); i <= x + r; i++) {
+        const u = (i - x - skew * (j - y)) / w,
+          d = 1 - u * u - v * v;
+        if (d <= 0) continue;
+        const k = 4 * (((j + size) % size) * size + ((i + size) % size)) + channel;
+        data[k] += (ink - data[k]) * load * Math.min(1, d * 2.8);
       }
     }
   };
-  for(const span of [32,15,6,2]){
-    for(let i=0;i<2.7*size*size/(span*span);i++){
-      touch(roll()*size,roll()*size,span*(.4+roll()),span*.47,(roll()-.6)*1.6,
-        (roll()>.52?236:20)+15*roll(),0,.19+roll()*.36);
+  for (const span of [32, 15, 6, 2]) {
+    for (let i = 0; i < (2.7 * size * size) / (span * span); i++) {
+      touch(
+        roll() * size,
+        roll() * size,
+        span * (0.4 + roll()),
+        span * 0.47,
+        (roll() - 0.6) * 1.6,
+        (roll() > 0.52 ? 236 : 20) + 15 * roll(),
+        0,
+        0.19 + roll() * 0.36,
+      );
     }
   }
-  for(let i=0;i<size*size/63;i++){
-    const x=roll()*size,y=roll()*size,r=3.1+roll()*6.8;
-    touch(x,y,r,.4+roll()*1.1,-2,140+roll()*115,2,.7);
-    touch(x-1,y+1.8,r*.76,.84,-2,52,2,.42);
+  for (let i = 0; i < (size * size) / 63; i++) {
+    const x = roll() * size,
+      y = roll() * size,
+      r = 3.1 + roll() * 6.8;
+    touch(x, y, r, 0.4 + roll() * 1.1, -2, 140 + roll() * 115, 2, 0.7);
+    touch(x - 1, y + 1.8, r * 0.76, 0.84, -2, 52, 2, 0.42);
   }
   // Draw a tile of overlapping, irregular crowns in depth order. Their
   // shadows fall to the southeast. Stagger the stands to avoid orchard rows.
-  const trees=Array.from({length:Math.ceil(size*size/91)},()=>({
-    x:roll()*size,y:roll()*size,r:4+roll()*5.9, evergreen:roll()<.38,
-  })).sort((a,b)=>a.y-b.y);
-  for(const {x,y,r,evergreen} of trees) {
-    const deep=50+roll()*38,lit=148+roll()*87;
-    touch(x+r*.34,y+r*.61,r*1.31,r*1.12,.18,3,1,.97);
-    if(evergreen){
-      for(let t=0;t<3;t++){
-        const w=r*(.83-t*.19),v=y-r*(.12+t*.56);
-        touch(x,v,w,r*.8,0,deep*.6,1,1);
-        touch(x-.31*w,v-r*.19,w*.52,r*.52,-.23,lit*.87,1,.92);
+  const trees = Array.from({ length: Math.ceil((size * size) / 91) }, () => ({
+    x: roll() * size,
+    y: roll() * size,
+    r: 4 + roll() * 5.9,
+    evergreen: roll() < 0.38,
+  })).sort((a, b) => a.y - b.y);
+  for (const { x, y, r, evergreen } of trees) {
+    const deep = 50 + roll() * 38,
+      lit = 148 + roll() * 87;
+    touch(x + r * 0.34, y + r * 0.61, r * 1.31, r * 1.12, 0.18, 3, 1, 0.97);
+    if (evergreen) {
+      for (let t = 0; t < 3; t++) {
+        const w = r * (0.83 - t * 0.19),
+          v = y - r * (0.12 + t * 0.56);
+        touch(x, v, w, r * 0.8, 0, deep * 0.6, 1, 1);
+        touch(x - 0.31 * w, v - r * 0.19, w * 0.52, r * 0.52, -0.23, lit * 0.87, 1, 0.92);
       }
-      touch(x-.12*r,y-1.63*r,.19*r,.53*r,-.1,230,1,.88);
+      touch(x - 0.12 * r, y - 1.63 * r, 0.19 * r, 0.53 * r, -0.1, 230, 1, 0.88);
     } else {
-      for(let l=0;l<5;l++){
-        const u=x+Math.cos(l*2.4)*r*.48,v=y+Math.sin(l*2.4)*r*.41;
-        touch(u,v,.69*r,.76*r,.05,deep,1,.96);
-        touch(u-r*.2,v-r*.29,.45*r,.37*r,-.4,lit,1,.9);
+      for (let l = 0; l < 5; l++) {
+        const u = x + Math.cos(l * 2.4) * r * 0.48,
+          v = y + Math.sin(l * 2.4) * r * 0.41;
+        touch(u, v, 0.69 * r, 0.76 * r, 0.05, deep, 1, 0.96);
+        touch(u - r * 0.2, v - r * 0.29, 0.45 * r, 0.37 * r, -0.4, lit, 1, 0.9);
       }
-      touch(x-r*.41,y-r*.68,r*.27,r*.16,-.4,255,1,.87);
+      touch(x - r * 0.41, y - r * 0.68, r * 0.27, r * 0.16, -0.4, 255, 1, 0.87);
     }
   }
   // Engrave small fans of stems into the last channel. Lay down the
   // shadow first, so mip filtering integrates each tuft into a soft wash.
-  for(let i=3;i<data.length;i+=4)data[i]=119+.063*data[i];
-  for(let i=0;i<size*size/59;i++){
-    const x=roll()*size,y=roll()*size,lean=1.1*roll()-.9;
-    const h=1.9+roll()*3;
-    touch(x+.75,y+.75,h,1.5,.16,14,3,.84);
-    for(let j=-1;j<=1;j++){
-      const span=h*(.6+.4*roll()),skew=lean+j*.53;
-      touch(x-skew*span*.68,y-span*.68,.64+roll()*.53,span,skew,
-        j===1?174:216+roll()*39,3,.94);
+  for (let i = 3; i < data.length; i += 4) data[i] = 119 + 0.063 * data[i];
+  for (let i = 0; i < (size * size) / 59; i++) {
+    const x = roll() * size,
+      y = roll() * size,
+      lean = 1.1 * roll() - 0.9;
+    const h = 1.9 + roll() * 3;
+    touch(x + 0.75, y + 0.75, h, 1.5, 0.16, 14, 3, 0.84);
+    for (let j = -1; j <= 1; j++) {
+      const span = h * (0.6 + 0.4 * roll()),
+        skew = lean + j * 0.53;
+      touch(
+        x - skew * span * 0.68,
+        y - span * 0.68,
+        0.64 + roll() * 0.53,
+        span,
+        skew,
+        j === 1 ? 174 : 216 + roll() * 39,
+        3,
+        0.94,
+      );
     }
   }
   return new Uint8Array(data.buffer);
 }
 
-export const chartGrain=/* glsl */`
+export const chartGrain = /* glsl */ `
   uniform sampler2D blockPrint;
   // Return both elevation and the analytic slope along the atlas light.
   // Differentiating the folds in screen space instead gives neighbouring

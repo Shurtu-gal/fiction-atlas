@@ -12,10 +12,15 @@ function report() {
         },
         captures: {
           '1x': {
-            poses: [{
-              name: 'maiten-crossing', checkpoint: 'chapter-5',
-              position: [701, 27, 241], target: [701, 5, 233], frame: { draws: 18 },
-            }],
+            poses: [
+              {
+                name: 'maiten-crossing',
+                checkpoint: 'chapter-5',
+                position: [701, 27, 241],
+                target: [701, 5, 233],
+                frame: { draws: 18 },
+              },
+            ],
           },
         },
       },
@@ -24,8 +29,9 @@ function report() {
 }
 
 const captureScript = new URL('../scripts/goal2-capture.mjs', import.meta.url).href;
-const inspectEvidence: (after: ReturnType<typeof report>, before: ReturnType<typeof report>) => string[] =
-  (await import(captureScript)).inspectEvidence;
+const inspectEvidence: (after: ReturnType<typeof report>, before: ReturnType<typeof report>) => string[] = (
+  await import(captureScript)
+).inspectEvidence;
 
 test('Goal 2 accepts matching poses and stable live textures', () => {
   expect(inspectEvidence(report(), report())).toEqual([]);

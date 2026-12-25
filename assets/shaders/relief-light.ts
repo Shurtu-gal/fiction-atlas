@@ -1,7 +1,7 @@
 // Successively split long fall lines into smaller spurs. A cell contributes
 // a short ridge across the local contour. Blend the phases in Cartesian
 // coordinates so a branch can divide without a seam at a phase wrap.
-export const reliefLight=/* glsl */`
+export const reliefLight = /* glsl */ `
   #define RELIEF_LIGHT
   uniform sampler2D reliefHeight;
   vec3 flutes(vec2 p,vec2 slope) {

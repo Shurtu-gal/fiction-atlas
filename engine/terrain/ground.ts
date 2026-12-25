@@ -1,4 +1,4 @@
-import { acquireSurface,type SurfaceLease } from '../materials/catalog.ts';
+import { acquireSurface, type SurfaceLease } from '../materials/catalog.ts';
 import * as THREE from 'three';
 import { groundColor, groundFragment, groundNormal, groundVaryings } from '../../assets/shaders/ground.ts';
 
@@ -11,7 +11,12 @@ interface GroundTextureLease {
   release(): void;
 }
 
-type LoadTexture = (url: string, color: boolean, anisotropy: number, signal: AbortSignal) => Promise<THREE.Texture>;
+type LoadTexture = (
+  url: string,
+  color: boolean,
+  anisotropy: number,
+  signal: AbortSignal,
+) => Promise<THREE.Texture>;
 
 async function loadTexture(url: string, color: boolean, anisotropy: number, signal: AbortSignal) {
   const source = new URL(url, document.baseURI);
@@ -19,7 +24,8 @@ async function loadTexture(url: string, color: boolean, anisotropy: number, sign
   const response = await fetch(source, { signal });
   if (!response.ok) throw new Error('Ground scan unavailable');
   const image = await createImageBitmap(await response.blob(), {
-    imageOrientation: 'flipY', colorSpaceConversion: 'none',
+    imageOrientation: 'flipY',
+    colorSpaceConversion: 'none',
   });
   const texture = new THREE.Texture(image);
   texture.addEventListener('dispose', () => image.close());
@@ -34,11 +40,14 @@ async function loadTexture(url: string, color: boolean, anisotropy: number, sign
 }
 
 export function createGroundTextureCache(load: LoadTexture = loadTexture) {
-  const cache = new Map<string, {
-    owners: number;
-    controller: AbortController;
-    ready: GroundTextureLease['ready'];
-  }>();
+  const cache = new Map<
+    string,
+    {
+      owners: number;
+      controller: AbortController;
+      ready: GroundTextureLease['ready'];
+    }
+  >();
 
   return (scans: GroundScans, maxAnisotropy: number): GroundTextureLease => {
     const { meadow, earth } = scans;
@@ -50,18 +59,24 @@ export function createGroundTextureCache(load: LoadTexture = loadTexture) {
       const controller = new AbortController();
       const { signal } = controller;
       const textures: THREE.Texture[] = [];
-      const disposeTextures = () => textures.splice(0).forEach(texture => texture.dispose());
+      const disposeTextures = () => textures.splice(0).forEach((texture) => texture.dispose());
       signal.addEventListener('abort', disposeTextures, { once: true });
-      const ready = Promise.all(urls.map(async (url, index) => {
-        const texture = await load(url, index % 2 === 0, anisotropy, signal);
-        if (signal.aborted) texture.dispose();
-        else textures.push(texture);
-        return texture;
-      })).then(result => signal.aborted ? undefined : [result[0],result[1],result[2],result[3]] as const).catch(() => {
-        controller.abort();
-        if (cache.get(key)?.controller === controller) cache.delete(key);
-        return undefined;
-      });
+      const ready = Promise.all(
+        urls.map(async (url, index) => {
+          const texture = await load(url, index % 2 === 0, anisotropy, signal);
+          if (signal.aborted) texture.dispose();
+          else textures.push(texture);
+          return texture;
+        }),
+      )
+        .then((result) =>
+          signal.aborted ? undefined : ([result[0], result[1], result[2], result[3]] as const),
+        )
+        .catch(() => {
+          controller.abort();
+          if (cache.get(key)?.controller === controller) cache.delete(key);
+          return undefined;
+        });
       entry = { owners: 0, controller, ready };
       cache.set(key, entry);
     }
@@ -84,7 +99,7 @@ export function createGroundTextureCache(load: LoadTexture = loadTexture) {
 const acquire = createGroundTextureCache();
 
 export interface GroundDetail {
-  onReady(redraw:()=>void): void;
+  onReady(redraw: () => void): void;
   update(cssPixelsPerUnit: number, maxAnisotropy: number, enabled: boolean): void;
 }
 
@@ -97,13 +112,16 @@ export function bindGroundMaterial(
   unitScale = 1,
   controls?: THREE.DataTexture,
 ): GroundDetail {
-  const transform=new THREE.Vector4();
-  let organic=!controls || controls.userData.needsOrganic===true;
-  if(controls) {
+  const transform = new THREE.Vector4();
+  let organic = !controls || controls.userData.needsOrganic === true;
+  if (controls) {
     transform.set(controls.repeat.x, controls.repeat.y, controls.offset.x, controls.offset.y);
-    const rgba=controls.userData.needsOrganic===undefined ? controls.image.data??[] : [];
-    for(let i=0;i<rgba.length;i+=4){
-      if(rgba[i]+rgba[i+1]<190){organic=true;break;}
+    const rgba = controls.userData.needsOrganic === undefined ? (controls.image.data ?? []) : [];
+    for (let i = 0; i < rgba.length; i += 4) {
+      if (rgba[i] + rgba[i + 1] < 190) {
+        organic = true;
+        break;
+      }
     }
   }
   type TextureUniform = { value: THREE.Texture | null };
@@ -112,13 +130,13 @@ export function bindGroundMaterial(
     groundMeadowNormal: { value: null } as TextureUniform,
     groundEarthColor: { value: null } as TextureUniform,
     groundEarthNormal: { value: null } as TextureUniform,
-    rockScan: {value:null} as TextureUniform,
-    rockNormals: {value:null} as TextureUniform,
-    rockPacked: {value:null} as TextureUniform,
-    rockReady: {value:0},
-    groundControls: {value: controls??null},
-    groundTransform: {value:transform},
-    groundUnitScale:{value:unitScale},
+    rockScan: { value: null } as TextureUniform,
+    rockNormals: { value: null } as TextureUniform,
+    rockPacked: { value: null } as TextureUniform,
+    rockReady: { value: 0 },
+    groundControls: { value: controls ?? null },
+    groundTransform: { value: transform },
+    groundUnitScale: { value: unitScale },
     groundPatternWeight: { value: 0 },
     groundScanWeight: { value: 0 },
     groundChartSize: { value: chartSize },
@@ -131,9 +149,9 @@ export function bindGroundMaterial(
   let failures = 0;
   function release() {
     cliff?.release();
-    cliff=undefined;
-    uniforms.rockScan.value=uniforms.rockNormals.value=uniforms.rockPacked.value=null;
-    uniforms.rockReady.value=0;
+    cliff = undefined;
+    uniforms.rockScan.value = uniforms.rockNormals.value = uniforms.rockPacked.value = null;
+    uniforms.rockReady.value = 0;
     request?.release();
     request = undefined;
     ready = false;
@@ -149,26 +167,42 @@ export function bindGroundMaterial(
 
   const compile = material.onBeforeCompile;
   const key = material.customProgramCacheKey();
-  const bedrock=controls?.userData.bedrock===true;
-  material.customProgramCacheKey = () => key + (bedrock?'/bedrock':'/ground-scans');
+  const bedrock = controls?.userData.bedrock === true;
+  material.customProgramCacheKey = () => key + (bedrock ? '/bedrock' : '/ground-scans');
   material.onBeforeCompile = (shader, renderer) => {
     compile.call(material, shader, renderer);
     Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = 'attribute vec4 terrainGround; attribute float terrainShade;\n' + groundVaryings + shader.vertexShader
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGroundMask = terrainGround; vCavity = terrainShade;');
-    shader.fragmentShader = groundFragment + shader.fragmentShader
-      .replace('#include <color_fragment>', groundColor + '\n#include <color_fragment>')
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, groundRoughness, paintWeight);')
-      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + groundNormal);
-    if(bedrock){
-      shader.vertexShader='attribute float bedrockTint; varying float vBedrock;\n'+
-        shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvBedrock=bedrockTint;');
-      shader.fragmentShader='#define TINTED_ROCK\nvarying float vBedrock;\n'+shader.fragmentShader;
+    shader.vertexShader =
+      'attribute vec4 terrainGround; attribute float terrainShade;\n' +
+      groundVaryings +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvGroundMask = terrainGround; vCavity = terrainShade;',
+      );
+    shader.fragmentShader =
+      groundFragment +
+      shader.fragmentShader
+        .replace('#include <color_fragment>', groundColor + '\n#include <color_fragment>')
+        .replace(
+          '#include <roughnessmap_fragment>',
+          '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, groundRoughness, paintWeight);',
+        )
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + groundNormal);
+    if (bedrock) {
+      shader.vertexShader =
+        'attribute float bedrockTint; varying float vBedrock;\n' +
+        shader.vertexShader.replace(
+          '#include <begin_vertex>',
+          '#include <begin_vertex>\nvBedrock=bedrockTint;',
+        );
+      shader.fragmentShader = '#define TINTED_ROCK\nvarying float vBedrock;\n' + shader.fragmentShader;
     }
   };
 
   return {
-    onReady(callback){redraw=callback;},
+    onReady(callback) {
+      redraw = callback;
+    },
     update(pixels, anisotropy, enabled) {
       if (disposed) return;
       uniforms.groundPatternWeight.value = enabled ? THREE.MathUtils.smoothstep(pixels, 1.8, 10) : 0;
@@ -182,30 +216,34 @@ export function bindGroundMaterial(
         if (ready) uniforms.groundScanWeight.value = weight;
         return;
       }
-      if(scans.cliff && !cliff && controls?.userData.needsRock!==false) {
-        const stone=cliff=acquireSurface(scans.cliff,'close');
-        stone.subscribe(()=>{
-          if(!stone.map || !stone.normalMap || !stone.packed || cliff!==stone)return;
-          uniforms.rockScan.value=stone.map;
-          uniforms.rockNormals.value=stone.normalMap;
-          uniforms.rockPacked.value=stone.packed;
-          uniforms.rockReady.value=1;
+      if (scans.cliff && !cliff && controls?.userData.needsRock !== false) {
+        const stone = (cliff = acquireSurface(scans.cliff, 'close'));
+        stone.subscribe(() => {
+          if (!stone.map || !stone.normalMap || !stone.packed || cliff !== stone) return;
+          uniforms.rockScan.value = stone.map;
+          uniforms.rockNormals.value = stone.normalMap;
+          uniforms.rockPacked.value = stone.packed;
+          uniforms.rockReady.value = 1;
           redraw?.();
         });
       }
-      if(!organic)return;
+      if (!organic) return;
       const lease = acquireScans(scans, anisotropy);
       request = lease;
-      void lease.ready.then(maps => {
+      void lease.ready.then((maps) => {
         if (request !== lease) return;
         if (!maps) {
           failures++;
           release();
           return;
         }
-        failures=0;
-        [uniforms.groundMeadowColor.value, uniforms.groundMeadowNormal.value,
-          uniforms.groundEarthColor.value, uniforms.groundEarthNormal.value] = maps;
+        failures = 0;
+        [
+          uniforms.groundMeadowColor.value,
+          uniforms.groundMeadowNormal.value,
+          uniforms.groundEarthColor.value,
+          uniforms.groundEarthNormal.value,
+        ] = maps;
         ready = true;
         uniforms.groundScanWeight.value = weight;
         redraw?.();
@@ -215,21 +253,38 @@ export function bindGroundMaterial(
 }
 
 /** Distance from the edge of the closest strip, queried on a regular grid. */
-export function pathMargins(paths: readonly { points: readonly (readonly [number, number])[]; halfWidth: number }[], range: number) {
-  const cellSize = Math.max(range * 3, .5);
-  const cells = new Map<string, { x: number; z: number; dx: number; dz: number; length: number; halfWidth: number }[]>();
+export function pathMargins(
+  paths: readonly { points: readonly (readonly [number, number])[]; halfWidth: number }[],
+  range: number,
+) {
+  const cellSize = Math.max(range * 3, 0.5);
+  const cells = new Map<
+    string,
+    { x: number; z: number; dx: number; dz: number; length: number; halfWidth: number }[]
+  >();
   for (const { points, halfWidth } of paths) {
     const padding = halfWidth + range;
     for (let i = 1; i < points.length; i++) {
-      const [x, z] = points[i - 1], [u,v] = points[i];
-      const dx = u-x, dz = v-z, length = dx*dx+dz*dz;
+      const [x, z] = points[i - 1],
+        [u, v] = points[i];
+      const dx = u - x,
+        dz = v - z,
+        length = dx * dx + dz * dz;
       if (length === 0) continue;
       const segment = { x, z, dx, dz, length, halfWidth };
-      for (let a = Math.floor((Math.min(x,u)-padding)/cellSize); a <= Math.floor((Math.max(x,u)+padding)/cellSize); a++) {
-        for (let b = Math.floor((Math.min(z,v)-padding)/cellSize); b <= Math.floor((Math.max(z,v)+padding)/cellSize); b++) {
+      for (
+        let a = Math.floor((Math.min(x, u) - padding) / cellSize);
+        a <= Math.floor((Math.max(x, u) + padding) / cellSize);
+        a++
+      ) {
+        for (
+          let b = Math.floor((Math.min(z, v) - padding) / cellSize);
+          b <= Math.floor((Math.max(z, v) + padding) / cellSize);
+          b++
+        ) {
           const key = a + ',' + b;
           let cell = cells.get(key);
-          if (!cell) cells.set(key, cell = []);
+          if (!cell) cells.set(key, (cell = []));
           cell.push(segment);
         }
       }
@@ -237,11 +292,11 @@ export function pathMargins(paths: readonly { points: readonly (readonly [number
   }
   return (x: number, z: number) => {
     let nearest = Infinity;
-    const cell = cells.get(Math.floor(x/cellSize) + ',' + Math.floor(z/cellSize));
+    const cell = cells.get(Math.floor(x / cellSize) + ',' + Math.floor(z / cellSize));
     if (!cell) return nearest;
     for (const s of cell) {
-      const t = THREE.MathUtils.clamp(((x-s.x)*s.dx+(z-s.z)*s.dz)/s.length,0,1);
-      nearest = Math.min(nearest, Math.hypot(x-s.x-t*s.dx, z-s.z-t*s.dz)-s.halfWidth);
+      const t = THREE.MathUtils.clamp(((x - s.x) * s.dx + (z - s.z) * s.dz) / s.length, 0, 1);
+      nearest = Math.min(nearest, Math.hypot(x - s.x - t * s.dx, z - s.z - t * s.dz) - s.halfWidth);
     }
     return nearest;
   };

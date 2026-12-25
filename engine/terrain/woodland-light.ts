@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {landscapeLight} from '../renderer/landscape-light.ts';
+import { landscapeLight } from '../renderer/landscape-light.ts';
 
 // Integrate a smooth density (1 - r²) along just the visible part of a
 // sightline. An eye inside the foliage sees less haze than one looking
@@ -36,25 +36,40 @@ const gladeLight = `
   }
 `;
 
-export function lightGlade(details:THREE.Group,ground:THREE.Material,center:THREE.Vector3,weight:{value:number}){
-  const [x,y,z]=landscapeLight(0,1).sun;
-  const slope=new THREE.Vector2(x/y,z/y);
-  const targets=new Set([ground]);
-  details.traverse(node=>{
-    if(node instanceof THREE.Mesh && !Array.isArray(node.material) &&
-        (node.material instanceof THREE.MeshStandardMaterial || node.material instanceof THREE.MeshBasicMaterial))
+export function lightGlade(
+  details: THREE.Group,
+  ground: THREE.Material,
+  center: THREE.Vector3,
+  weight: { value: number },
+) {
+  const [x, y, z] = landscapeLight(0, 1).sun;
+  const slope = new THREE.Vector2(x / y, z / y);
+  const targets = new Set([ground]);
+  details.traverse((node) => {
+    if (
+      node instanceof THREE.Mesh &&
+      !Array.isArray(node.material) &&
+      (node.material instanceof THREE.MeshStandardMaterial ||
+        node.material instanceof THREE.MeshBasicMaterial)
+    )
       targets.add(node.material);
   });
-  for(const material of targets){
-    const prior=material.onBeforeCompile,key=material.customProgramCacheKey();
-    material.customProgramCacheKey=()=>key+'/glade-light';
-    material.onBeforeCompile=(shader,renderer)=>{
-      prior.call(material,shader,renderer);
-      shader.uniforms.canopySlope={value:slope};
-      shader.uniforms.canopyCenter={value:center};
-      shader.uniforms.canopyWeight=weight;
-      const vary='varying vec3 vGladePoint; varying vec3 vGladeView;\n';
-      shader.vertexShader=vary+'uniform vec3 canopyCenter;\n'+shader.vertexShader.replace('#include <project_vertex>',`
+  for (const material of targets) {
+    const prior = material.onBeforeCompile,
+      key = material.customProgramCacheKey();
+    material.customProgramCacheKey = () => key + '/glade-light';
+    material.onBeforeCompile = (shader, renderer) => {
+      prior.call(material, shader, renderer);
+      shader.uniforms.canopySlope = { value: slope };
+      shader.uniforms.canopyCenter = { value: center };
+      shader.uniforms.canopyWeight = weight;
+      const vary = 'varying vec3 vGladePoint; varying vec3 vGladeView;\n';
+      shader.vertexShader =
+        vary +
+        'uniform vec3 canopyCenter;\n' +
+        shader.vertexShader.replace(
+          '#include <project_vertex>',
+          `
         #include <project_vertex>
         // All the batches share one uniformly scaled regional sheet.
         // Undo its rotation and scale after instancing and terrain morphs.
@@ -62,12 +77,19 @@ export function lightGlade(details:THREE.Group,ground:THREE.Material,center:THRE
         mat3 toSheet = transpose(basis)/dot(basis[0],basis[0]);
         vGladePoint = toSheet*(mvPosition.xyz-modelViewMatrix[3].xyz)-canopyCenter;
         vGladeView = -toSheet * mvPosition.xyz;
-      `);
-      shader.fragmentShader=vary+'uniform vec2 canopySlope; uniform float canopyWeight;\n'+gladeLight+
-        shader.fragmentShader.replace('#include <opaque_fragment>',`
+      `,
+        );
+      shader.fragmentShader =
+        vary +
+        'uniform vec2 canopySlope; uniform float canopyWeight;\n' +
+        gladeLight +
+        shader.fragmentShader.replace(
+          '#include <opaque_fragment>',
+          `
           outgoingLight=mix(outgoingLight,lightUnderTrees(outgoingLight,vGladePoint,vGladeView),canopyWeight);
           #include <opaque_fragment>
-        `);
+        `,
+        );
     };
   }
 }

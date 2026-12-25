@@ -1,6 +1,8 @@
 import { waterPigment } from './water-surface.ts';
 
-export const seaContours = waterPigment + /* glsl */`
+export const seaContours =
+  waterPigment +
+  /* glsl */ `
   uniform sampler2D coastField;
   uniform float coastPixelRatio;
   float coastStroke(float d,float r,float px){

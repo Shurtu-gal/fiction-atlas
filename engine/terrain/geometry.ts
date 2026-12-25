@@ -13,7 +13,7 @@ export function signedDistance(shape: readonly Point[], x: number, z: number) {
     const length = dx * dx + dz * dz;
     const t = length ? THREE.MathUtils.clamp(((x - a) * dx + (z - b) * dz) / length, 0, 1) : 0;
     nearest = Math.min(nearest, (x - a - dx * t) ** 2 + (z - b - dz * t) ** 2);
-    if ((b > z) !== (d > z) && x < a + dx * (z - b) / dz) inside = !inside;
+    if (b > z !== d > z && x < a + (dx * (z - b)) / dz) inside = !inside;
   }
   return Math.sqrt(nearest) * (inside ? 1 : -1);
 }
@@ -28,5 +28,7 @@ export function worldGeometry(grid: ReliefGrid) {
 }
 
 export function buildingTop(terrain: Terrain, height: (x: number, z: number) => number) {
-  return Math.max(...terrain.shape.map(([x, z]) => height(x, z))) + Math.max(.8, (terrain.height ?? 0) * .63);
+  return (
+    Math.max(...terrain.shape.map(([x, z]) => height(x, z))) + Math.max(0.8, (terrain.height ?? 0) * 0.63)
+  );
 }

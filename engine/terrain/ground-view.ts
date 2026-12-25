@@ -19,14 +19,18 @@ export function landscapeScreenScale(camera: PerspectiveCamera, bounds: Box3, cs
   // can be behind the camera or far outside the frame on an oblique pan.
   bounds.getCenter(center);
   camera.getWorldDirection(view);
-  const focal = cssHeight * camera.projectionMatrix.elements[5] * .5;
+  const focal = cssHeight * camera.projectionMatrix.elements[5] * 0.5;
   let scale = 0;
   for (const x of [bounds.min.x, center.x, bounds.max.x]) {
     for (const z of [bounds.min.z, center.z, bounds.max.z]) {
       point.set(x, center.y, z);
       projected.set(x, center.y, z, 1).applyMatrix4(clip);
-      if (projected.w <= camera.near || Math.abs(projected.x) > projected.w * 1.4
-          || Math.abs(projected.y) > projected.w * 1.4) continue;
+      if (
+        projected.w <= camera.near ||
+        Math.abs(projected.x) > projected.w * 1.4 ||
+        Math.abs(projected.y) > projected.w * 1.4
+      )
+        continue;
       scale = Math.max(scale, focal / projected.w);
     }
   }

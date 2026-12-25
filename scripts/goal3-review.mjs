@@ -2,28 +2,44 @@
 import { existsSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const folder='.review/goal3';
-const captures=group=>readdirSync(join(folder,group)).filter(f=>f.endsWith('.png')).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
-const items=[];
-for(const [series,label] of [['water','Terrain'],['cities','Town detail']]){
-  for(const file of captures(series+'-before')){
-    const after=series+'-final/'+file;
-    if(!existsSync(join(folder,after)))throw Error(after);
-    const name=file.slice(0,-4).replace(/^(\d+)-/,(_,w)=> (series==='cities'?'1240':w)+' · ');
-    items.push([label+' · '+name,series+'-before/'+file,after]);
+const folder = '.review/goal3';
+const captures = (group) =>
+  readdirSync(join(folder, group))
+    .filter((f) => f.endsWith('.png'))
+    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+const items = [];
+for (const [series, label] of [
+  ['water', 'Terrain'],
+  ['cities', 'Town detail'],
+]) {
+  for (const file of captures(series + '-before')) {
+    const after = series + '-final/' + file;
+    if (!existsSync(join(folder, after))) throw Error(after);
+    const name = file.slice(0, -4).replace(/^(\d+)-/, (_, w) => (series === 'cities' ? '1240' : w) + ' · ');
+    items.push([label + ' · ' + name, series + '-before/' + file, after]);
   }
 }
-for(const width of [1280,680]){
-  for(const [name,stages] of [['Coral',['coral-early','coral-later']],['Unta',['unta-estates','unta-skyline']]]){
-    const files=stages.map(id=>'plans/'+width+'-'+id+'.png');
-    for(const f of files) if(!existsSync(join(folder,f)))throw Error(f);
-    items.push(['Reading progress · '+width+' · '+name,...files]);
+for (const width of [1280, 680]) {
+  for (const [name, stages] of [
+    ['Coral', ['coral-early', 'coral-later']],
+    ['Unta', ['unta-estates', 'unta-skyline']],
+  ]) {
+    const files = stages.map((id) => 'plans/' + width + '-' + id + '.png');
+    for (const f of files) if (!existsSync(join(folder, f))) throw Error(f);
+    items.push(['Reading progress · ' + width + ' · ' + name, ...files]);
   }
 }
-for(const [group,title] of [['catalogue','City'],['plans','Era'],['tour','Plate']]){
-  for(const file of captures(group))items.push([title+' · '+file.slice(0,-4),null,group+'/'+file]);
+for (const [group, title] of [
+  ['catalogue', 'City'],
+  ['plans', 'Era'],
+  ['tour', 'Plate'],
+]) {
+  for (const file of captures(group))
+    items.push([title + ' · ' + file.slice(0, -4), null, group + '/' + file]);
 }
-writeFileSync(join(folder,'compare.html'),`<!doctype html><html lang="en"><meta charset="utf-8">
+writeFileSync(
+  join(folder, 'compare.html'),
+  `<!doctype html><html lang="en"><meta charset="utf-8">
 <title>Malazan · Geographic review</title><meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body{background:#132327;color:#feedd0;font:16px system-ui;margin:0;text-align:center}
@@ -55,5 +71,6 @@ function show(){
 get('#prev').onclick=()=>{select.selectedIndex=(select.selectedIndex+rows.length-1)%rows.length;show()};
 get('#next').onclick=()=>{select.selectedIndex=(select.selectedIndex+1)%rows.length;show()};
 select.onchange=show;range.oninput=slide;show();
-</script></html>`);
-console.log(items.length,'views including',items.filter(row=>row[1]).length,'paired captures');
+</script></html>`,
+);
+console.log(items.length, 'views including', items.filter((row) => row[1]).length, 'paired captures');

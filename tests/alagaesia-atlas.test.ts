@@ -12,7 +12,7 @@ const files = compileReview(read<Review>('series/inheritance/review.json'));
 const chart = files.get('worlds/inheritance.json') as ChartData;
 const water = compileWater(chart.water);
 const feature = (id: string) => {
-  const match = water.features.find(row => row.id === id);
+  const match = water.features.find((row) => row.id === id);
   assert.ok(match, id);
   return match;
 };
@@ -24,14 +24,18 @@ test('the Iron Cliffs tarn is enclosed by dry land and the skerries keep open ch
   assert.ok(tarn.geometry.type === 'polygon');
   for (const point of tarn.geometry.rings[0]) assert.ok(mainland.distance(...point) > 2);
   assert.ok(tarn.distance(102, 317) > 1);
-  assert.ok(!chart.source.geography.some(place => tarn.distance(...place.at) > 0));
+  assert.ok(!chart.source.geography.some((place) => tarn.distance(...place.at) > 0));
 
   const skerries: [string, Point][] = [
     ['north-spine-skerry-western-tip', [184.6, 17.4]],
     ['north-spine-skerry-middle-tip', [197.7, 8.7]],
   ];
   for (const [id, point] of skerries) assert.ok(feature(id).distance(...point) > 0);
-  for (const [x, z] of [[191, 14], [199, 17], [186, 23]]) {
+  for (const [x, z] of [
+    [191, 14],
+    [199, 17],
+    [186, 23],
+  ]) {
     assert.ok(water.shoreDistance(x, z) > 1, `channel at ${x},${z}`);
   }
 });
@@ -39,8 +43,20 @@ test('the Iron Cliffs tarn is enclosed by dry land and the skerries keep open ch
 test('the Beartooth and Az Ragni valleys stay below the wider mountain shoulders', () => {
   const relief = chartRelief(chart.ridges);
   const transects: { channel: Point; shoulders: [Point, Point] }[] = [
-    { channel: [674.6, 513.5], shoulders: [[675, 487], [675, 541]] },
-    { channel: [878.6, 421.6], shoulders: [[853, 420], [909, 420]] },
+    {
+      channel: [674.6, 513.5],
+      shoulders: [
+        [675, 487],
+        [675, 541],
+      ],
+    },
+    {
+      channel: [878.6, 421.6],
+      shoulders: [
+        [853, 420],
+        [909, 420],
+      ],
+    },
   ];
   for (const { channel, shoulders } of transects) {
     assert.ok(water.shoreDistance(...channel) > 0);
@@ -54,17 +70,20 @@ test('the Beartooth and Az Ragni valleys stay below the wider mountain shoulders
   assert.ok(foothill < relief(721, 405));
 });
 
-test('the Beor lakes meet both branches above Hedarth and leave the settlements dry',()=>{
-  const lake=feature('tarnag-lake'),pool=feature('farthen-pool');
-  const outlet=feature('tarnag-outlet').geometry,main=feature('az-ragni-river');
-  assert(outlet.type==='line' && main.geometry.type==='line');
-  assert(lake.distance(...outlet.points[0])>0);
-  assert(main.distance(...outlet.points.at(-1)!)>0);
-  assert(pool.distance(...main.geometry.points[0])>0);
-  const town=chart.source.geography.find(p=>p.id==='tarnag')!;
-  const [x,z]=town.at;
-  assert(lake.distance(x,z)<-1 && lake.distance(x+5,z)>0);
-  for(const id of ['farthen-dur','tarnag'])assert(water.shoreDistance(...chart.source.geography.find(p=>p.id===id)!.at)<0);
+test('the Beor lakes meet both branches above Hedarth and leave the settlements dry', () => {
+  const lake = feature('tarnag-lake'),
+    pool = feature('farthen-pool');
+  const outlet = feature('tarnag-outlet').geometry,
+    main = feature('az-ragni-river');
+  assert(outlet.type === 'line' && main.geometry.type === 'line');
+  assert(lake.distance(...outlet.points[0]) > 0);
+  assert(main.distance(...outlet.points.at(-1)!) > 0);
+  assert(pool.distance(...main.geometry.points[0]) > 0);
+  const town = chart.source.geography.find((p) => p.id === 'tarnag')!;
+  const [x, z] = town.at;
+  assert(lake.distance(x, z) < -1 && lake.distance(x + 5, z) > 0);
+  for (const id of ['farthen-dur', 'tarnag'])
+    assert(water.shoreDistance(...chart.source.geography.find((p) => p.id === id)!.at) < 0);
 });
 
 test('the Gaena links both lakes and the Toark stops beside its tidal mouth', () => {
@@ -87,7 +106,7 @@ test('Weldenvarden crosses the plate join and leaves open ground south of its fr
   for (const x of [476, 490, 500, 512, 526]) {
     const woodland = cover(x, 102);
     assert.equal(woodland.kind, 'forest');
-    assert.ok(woodland.weight > .85);
+    assert.ok(woodland.weight > 0.85);
     assert.notEqual(cover(x, 151).kind, 'forest');
   }
   assert.equal(cover(650, 240).kind, 'desert');

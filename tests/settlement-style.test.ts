@@ -26,9 +26,9 @@ function roofMetrics(id: string, height: Height) {
     assert.ok(height(position.getX(i), position.getZ(i)) > 0, `${id} keeps its buildings on dry ground`);
     if (i % 3 !== 0) continue;
     const y = normal.getY(i);
-    if (y <= .001) continue;
+    if (y <= 0.001) continue;
     upward++;
-    if (y >= .999) continue;
+    if (y >= 0.999) continue;
     pitched++;
     slope += Math.acos(y);
     warmth += color.getX(i) - color.getZ(i);
@@ -38,22 +38,22 @@ function roofMetrics(id: string, height: Height) {
 }
 
 test('schematic ridge, river and coast towns have distinct roof profiles and palettes', () => {
-  const ridge = roofMetrics('one-eye-cat', (_, z) => .8 + Math.max(0, 1.3 - Math.abs(z - 44) * .09));
-  const river = roofMetrics('li-heng', (_, z) => Math.abs(z - 44) < 2 ? -.43 : .8);
-  const harbour = roofMetrics('banith', (_, z) => z < 40 ? -.43 : .8);
+  const ridge = roofMetrics('one-eye-cat', (_, z) => 0.8 + Math.max(0, 1.3 - Math.abs(z - 44) * 0.09));
+  const river = roofMetrics('li-heng', (_, z) => (Math.abs(z - 44) < 2 ? -0.43 : 0.8));
+  const harbour = roofMetrics('banith', (_, z) => (z < 40 ? -0.43 : 0.8));
 
-  assert.ok(ridge.meanPitch > harbour.meanPitch + .15);
-  assert.ok(harbour.meanPitch > river.meanPitch + .15);
-  assert.ok(harbour.meanWarmth < .03);
-  assert.ok(river.meanWarmth > .15);
+  assert.ok(ridge.meanPitch > harbour.meanPitch + 0.15);
+  assert.ok(harbour.meanPitch > river.meanPitch + 0.15);
+  assert.ok(harbour.meanWarmth < 0.03);
+  assert.ok(river.meanWarmth > 0.15);
 });
 
 test('dry-country roof decks dominate while ordinary inland towns retain pitched roofs', () => {
-  const plain = () => .8;
-  const river = (x: number) => Math.abs(x - 53) < 2 ? -.4 : .8;
-  assert.ok(roofMetrics('yghatan', plain).pitchedShare < .20);
-  assert.ok(roofMetrics('ugarat', river).pitchedShare < .20);
-  assert.ok(roofMetrics('mott', plain).pitchedShare > .30);
+  const plain = () => 0.8;
+  const river = (x: number) => (Math.abs(x - 53) < 2 ? -0.4 : 0.8);
+  assert.ok(roofMetrics('yghatan', plain).pitchedShare < 0.2);
+  assert.ok(roofMetrics('ugarat', river).pitchedShare < 0.2);
+  assert.ok(roofMetrics('mott', plain).pitchedShare > 0.3);
 
   const first = houseMesh('yghatan', plain);
   const second = houseMesh('yghatan', plain);

@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { Camera, Mesh, MeshDepthMaterial, Scene, WebGLRenderer, RepeatWrapping, SRGBColorSpace, Texture, Vector3 } from 'three';
+import {
+  Camera,
+  Mesh,
+  MeshDepthMaterial,
+  Scene,
+  WebGLRenderer,
+  RepeatWrapping,
+  SRGBColorSpace,
+  Texture,
+  Vector3,
+} from 'three';
 import { Facades } from '../assets/architecture/facades.ts';
 import { buildStoneArch, stoneArchId } from '../assets/architecture/stone-arch.ts';
 import { limestoneId, SurfaceCache, type LoadSurfaceTexture } from '../engine/materials/catalog.ts';
@@ -13,7 +23,7 @@ test('opaque architectural shadows cannot retain a released colour map', () => {
   const texture = new Texture();
   const depth = new MeshDepthMaterial();
   for (const mesh of [new Facades('Limestone').draw(), buildStoneArch({ textures: false })]) {
-    for (const cutoff of [0, .5]) {
+    for (const cutoff of [0, 0.5]) {
       depth.map = texture;
       depth.alphaTest = cutoff;
       mesh.onBeforeShadow({} as WebGLRenderer, scene, camera, camera, mesh.geometry, depth, null!);
@@ -48,9 +58,16 @@ function disposeChildren(mesh: ReturnType<Facades['draw']>) {
 
 test('the actual Maiten and Estuary crossings use one arch with different untextured silhouettes', () => {
   const masonry = new Facades('Limestone');
-  drawCrossing(masonry, new Facades('Paving'), () => .6, () => {});
+  drawCrossing(
+    masonry,
+    new Facades('Paving'),
+    () => 0.6,
+    () => {},
+  );
   const city = masonry.draw();
-  const maiten = city.children.find(mesh => mesh.name === stoneArchId && mesh.position.x === 22) as ReturnType<typeof buildStoneArch>;
+  const maiten = city.children.find(
+    (mesh) => mesh.name === stoneArchId && mesh.position.x === 22,
+  ) as ReturnType<typeof buildStoneArch>;
   const { requests, cache } = deferredScans();
   const estuary = buildFord(undefined, false, cache);
   assert.ok(maiten);
@@ -60,7 +77,7 @@ test('the actual Maiten and Estuary crossings use one arch with different untext
   assert.notDeepEqual(projectedSize(maiten), projectedSize(estuary));
   assert.notEqual(maiten.material.color.getHex(), estuary.material.color.getHex());
   estuary.position.x += 10;
-  estuary.scale.setScalar(.2);
+  estuary.scale.setScalar(0.2);
   estuary.visible = false;
   assert.equal(maiten.position.x, 22);
   assert.equal(maiten.scale.x, 1);
@@ -77,10 +94,12 @@ test('arch instances share scans and release geometry and texture ownership inde
   assert.notEqual(first.material, second.material);
   assert.equal(first.material.userData.leased, true);
   assert.equal(first.geometry.userData.leased, true);
-  assert.deepEqual(requests.map(({url}) => new URL(url).pathname.split('/').at(-1)), [
-    'medieval_blocks_02_diff.jpg', 'medieval_blocks_02_nor_gl.jpg',
-  ]);
-  const diffuse = new Texture(), normal = new Texture();
+  assert.deepEqual(
+    requests.map(({ url }) => new URL(url).pathname.split('/').at(-1)),
+    ['medieval_blocks_02_diff.jpg', 'medieval_blocks_02_nor_gl.jpg'],
+  );
+  const diffuse = new Texture(),
+    normal = new Texture();
   requests[0].deliver(diffuse);
   requests[1].deliver(normal);
   assert.equal(first.material.map, diffuse);
@@ -91,7 +110,8 @@ test('arch instances share scans and release geometry and texture ownership inde
   assert.equal(diffuse.wrapS, RepeatWrapping);
   assert.equal(normal.anisotropy, 4);
 
-  let disposedGeometry = 0, disposedTextures = 0;
+  let disposedGeometry = 0,
+    disposedTextures = 0;
   first.geometry.addEventListener('dispose', () => disposedGeometry++);
   diffuse.addEventListener('dispose', () => disposedTextures++);
   normal.addEventListener('dispose', () => disposedTextures++);

@@ -14,15 +14,26 @@ export const architectureSurface = {
 export function shadeArchitecture(material: MeshStandardMaterial) {
   material.customProgramCacheKey = () => 'architecture-micro-surfaces';
   material.onBeforeCompile = (shader) => {
-    shader.vertexShader = shader.vertexShader.replace('#include <common>', `
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        '#include <common>',
+        `
       #include <common>
       attribute vec4 architecture;
       varying vec4 vArchitecture;
-    `).replace('#include <begin_vertex>', `
+    `,
+      )
+      .replace(
+        '#include <begin_vertex>',
+        `
       #include <begin_vertex>
       vArchitecture = architecture;
-    `);
-    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `
+    `,
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        '#include <common>',
+        `
       #include <common>
       varying vec4 vArchitecture;
 
@@ -47,7 +58,11 @@ export function shadeArchitecture(material: MeshStandardMaterial) {
         float readable = 1. - smoothstep(.19, .85, max(footprint.x, footprint.y));
         return mix(1., mix(cobble ? .81 : .73, shade, body), readable);
       }
-    `).replace('#include <color_fragment>', `
+    `,
+      )
+      .replace(
+        '#include <color_fragment>',
+        `
       #include <color_fragment>
       vec2 coordinate = vArchitecture.xy;
       vec2 footprint = fwidth(coordinate);
@@ -76,6 +91,7 @@ export function shadeArchitecture(material: MeshStandardMaterial) {
       }
       diffuseColor.rgb *= pigment;
       diffuseColor.a *= vArchitecture.w;
-    `);
+    `,
+      );
   };
 }

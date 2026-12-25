@@ -22,22 +22,31 @@ function finishes(mesh: Mesh) {
 }
 
 function capustan() {
-  return buildCityArt('capustan', (x, z) => z < 43 + .28 * (x - 60) ? 1 : -1, [], true);
+  return buildCityArt('capustan', (x, z) => (z < 43 + 0.28 * (x - 60) ? 1 : -1), [], true);
 }
 
 test('Genabaris assigns roof, wall and timber detail to the existing scene batches', () => {
   const terrain = physicalSheets(data).genabaris.terrain;
   const land = terrain.find(({ tone }) => tone === 'land');
   assert.ok(land);
-  const city = buildCityArt('genabaris', (x, z) => Math.max(-2.5, Math.min(1.7, signedDistance(land.shape, x, z) * .25)), terrain);
+  const city = buildCityArt(
+    'genabaris',
+    (x, z) => Math.max(-2.5, Math.min(1.7, signedDistance(land.shape, x, z) * 0.25)),
+    terrain,
+  );
   const houses = cityPart(city, 'Walls and rooflines');
   const quays = cityPart(city, 'Harbour quays');
   const craft = cityPart(city, 'Moored craft');
-  for (const finish of [surface.tile, surface.plaster, surface.masonry]) assert.ok(finishes(houses).has(finish));
+  for (const finish of [surface.tile, surface.plaster, surface.masonry])
+    assert.ok(finishes(houses).has(finish));
   assert.ok(finishes(quays).has(surface.masonry));
   assert.ok(finishes(quays).has(surface.timber));
   assert.ok(finishes(craft).has(surface.timber));
-  assert.ok([houses, quays, craft].every((part) => part.castShadow && part.receiveShadow && part.material.map === null));
+  assert.ok(
+    [houses, quays, craft].every(
+      (part) => part.castShadow && part.receiveShadow && part.material.map === null,
+    ),
+  );
 });
 
 test('Capustan preserves physical openings and softens the ends of dry approach roads', () => {
@@ -51,7 +60,7 @@ test('Capustan preserves physical openings and softens the ends of dry approach 
   for (const [index, [x, z]] of gates.entries()) {
     const direction = index % 2 ? new Vector3(1, 0, 0) : new Vector3(0, 0, 1);
     const origin = new Vector3(x, 1.86, z).addScaledVector(direction, -2);
-    const ray = new Raycaster(origin, direction, .01, 4);
+    const ray = new Raycaster(origin, direction, 0.01, 4);
     assert.equal(ray.intersectObject(walls, false).length, 0);
   }
   const [x, z] = roads[1].at(-1)!;

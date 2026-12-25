@@ -28,11 +28,14 @@ interface Release {
 }
 
 interface World {
-  places: Record<string, {
-    kind: string;
-    inCatalogue: boolean;
-    editions: Record<string, { releases: Record<string, Release> }>;
-  }>;
+  places: Record<
+    string,
+    {
+      kind: string;
+      inCatalogue: boolean;
+      editions: Record<string, { releases: Record<string, Release> }>;
+    }
+  >;
   referenceOnly: { id: string; place: string; source: string }[];
 }
 
@@ -40,16 +43,20 @@ let worlds: Record<string, World> | undefined;
 function inventory(): Record<string, World> {
   if (worlds) return worlds;
   execFileSync(process.execPath, ['scripts/architecture-inventory.mjs', output], { cwd: root });
-  return worlds = JSON.parse(readFileSync(output, 'utf8')).worlds;
+  return (worlds = JSON.parse(readFileSync(output, 'utf8')).worlds);
 }
 
 test('inventories every catalogue city and every published approach', () => {
   const worlds = inventory();
   assert.deepEqual(Object.keys(worlds).sort(), ['asoiaf', 'inheritance', 'malazan', 'middle-earth']);
-  for (const [world, count] of [['inheritance', 38], ['middle-earth', 12], ['asoiaf', 45]] as const) {
+  for (const [world, count] of [
+    ['inheritance', 38],
+    ['middle-earth', 12],
+    ['asoiaf', 45],
+  ] as const) {
     const review: Review = JSON.parse(readFileSync(new URL(`series/${world}/review.json`, root), 'utf8'));
     const sites = worlds[world].places;
-    assert.equal(Object.values(sites).filter(p => p.inCatalogue && p.kind === 'city').length, count);
+    assert.equal(Object.values(sites).filter((p) => p.inCatalogue && p.kind === 'city').length, count);
     for (const place of review.places) assert.ok(sites[place.id], world + '/' + place.id);
     for (const approach of review.approaches ?? []) {
       if (!('volume' in approach)) continue;
@@ -62,11 +69,15 @@ test('inventories every catalogue city and every published approach', () => {
   }
   for (const place of geography) assert.ok(worlds.malazan.places[place.id], place.id);
   for (const id of Object.keys(citySites)) {
-    assert.equal(worlds.malazan.places[id].editions['gardens-of-the-moon'].releases.start.terrainSetting,
-      citySites[id], id);
+    assert.equal(
+      worlds.malazan.places[id].editions['gardens-of-the-moon'].releases.start.terrainSetting,
+      citySites[id],
+      id,
+    );
   }
   for (const world of Object.values(worlds)) {
-    for (const reference of world.referenceOnly) assert.ok(reference.id && reference.place && reference.source);
+    for (const reference of world.referenceOnly)
+      assert.ok(reference.id && reference.place && reference.source);
     if (existsSync(new URL('research/inventory.json', root))) assert.ok(world.referenceOnly.length > 0);
     for (const [id, place] of Object.entries(world.places)) {
       assert.ok(Object.keys(place.editions).length, id);
@@ -86,7 +97,8 @@ test('inventories every catalogue city and every published approach', () => {
 
 test('keeps physical views, chapter additions and printed editions distinct', () => {
   const worlds = inventory();
-  const releases = (world: string, place: string, edition: string) => worlds[world].places[place].editions[edition]?.releases;
+  const releases = (world: string, place: string, edition: string) =>
+    worlds[world].places[place].editions[edition]?.releases;
   assert.equal(releases('inheritance', 'ellesmera', 'eldest').start.form, 'wood');
   assert.equal(releases('inheritance', 'ellesmera', 'eldest')['chapter-26'].form, 'glade');
   assert.doesNotMatch(JSON.stringify(releases('inheritance', 'ellesmera', 'eldest')['chapter-26']), /eyrie/i);
@@ -97,10 +109,16 @@ test('keeps physical views, chapter additions and printed editions distinct', ()
   assert.match(JSON.stringify(winterfell['chapter-24']), /winter town/i);
   assert.equal(releases('asoiaf', 'kings-landing', 'a-game-of-thrones').start.form, 'schematic-town');
   assert.equal(releases('asoiaf', 'kings-landing', 'a-clash-of-kings').start.form, 'printed-town');
-  assert.equal(releases('middle-earth', 'minas-tirith', 'return-of-the-king')['book-5-chapter-1'].form, 'site');
-  const nested = winterfell['chapter-8'].approachPath.localPaths[0] as { geometry: string; points: number[][] };
+  assert.equal(
+    releases('middle-earth', 'minas-tirith', 'return-of-the-king')['book-5-chapter-1'].form,
+    'site',
+  );
+  const nested = winterfell['chapter-8'].approachPath.localPaths[0] as {
+    geometry: string;
+    points: number[][];
+  };
   assert.equal(nested.geometry, 'centreline');
-  assert.ok(nested.points.every(point => point.length === 2 && point.every(Number.isFinite)));
+  assert.ok(nested.points.every((point) => point.length === 2 && point.every(Number.isFinite)));
 
   const daru = releases('malazan', 'darujhistan', 'gardens-of-the-moon');
   assert.ok(daru.start.approachPath.localPaths.length);

@@ -15,7 +15,11 @@ interface WaterSurfaceOptions {
 
 const fields = new WeakMap<WaterNetwork, ReturnType<typeof waterSurfaceField>>();
 
-export function drawWater(surface: THREE.PlaneGeometry, blend: { value: number }, options: WaterSurfaceOptions = {}) {
+export function drawWater(
+  surface: THREE.PlaneGeometry,
+  blend: { value: number },
+  options: WaterSurfaceOptions = {},
+) {
   const { origin = [0, 0], scale = 1, network, sheltered, channelInk, substrate = '#ac9f79' } = options;
   const geometry = new THREE.BufferGeometry();
   const base = surface.getAttribute('position');
@@ -31,8 +35,12 @@ export function drawWater(surface: THREE.PlaneGeometry, blend: { value: number }
     fields.set(network, sample);
   }
   for (let i = 0; i < base.count; i++) {
-    const x = base.getX(i), z = base.getZ(i), chartY = base.getY(i), bedY = relief.getY(i);
-    const at = i * 3, index = i * stride;
+    const x = base.getX(i),
+      z = base.getZ(i),
+      chartY = base.getY(i),
+      bedY = relief.getY(i);
+    const at = i * 3,
+      index = i * stride;
     water[at] = x;
     water[at + 2] = z;
     bed[index] = chartY;
@@ -43,7 +51,7 @@ export function drawWater(surface: THREE.PlaneGeometry, blend: { value: number }
     if (channelInk) bed[index + 3] = 1 - channelInk[i];
     // Include the vertices of triangles straddling the wet edge so their
     // interpolated flow and shelter stay in place through a partial morph.
-    if (Math.min(chartY, bedY) > .8) continue;
+    if (Math.min(chartY, bedY) > 0.8) continue;
     const body = sample?.(origin[0] + x * scale, origin[1] + z * scale);
     bodies[at] = Math.round(127 * (body?.currentX ?? 0));
     bodies[at + 1] = Math.round(127 * (body?.currentZ ?? 0));
@@ -63,16 +71,19 @@ export function drawWater(surface: THREE.PlaneGeometry, blend: { value: number }
       detailBlend: blend,
       chartOrigin: { value: new THREE.Vector2(...origin) },
       chartScale: { value: scale },
-      sunDirection: { value: new THREE.Vector3(...landscapeLight(0,0).sun) },
+      sunDirection: { value: new THREE.Vector3(...landscapeLight(0, 0).sun) },
       substrate: { value: new THREE.Color(substrate) },
       waterPixelRatio: pixelRatio,
     },
-    transparent: true, depthWrite: false,
+    transparent: true,
+    depthWrite: false,
     vertexShader: waterSurfaceVertex,
     fragmentShader: waterSurfaceFragment,
   });
   const mesh = new THREE.Mesh(geometry, material);
   mesh.renderOrder = 1;
-  mesh.onBeforeRender = renderer => { pixelRatio.value = renderer.getPixelRatio(); };
+  mesh.onBeforeRender = (renderer) => {
+    pixelRatio.value = renderer.getPixelRatio();
+  };
   return mesh;
 }

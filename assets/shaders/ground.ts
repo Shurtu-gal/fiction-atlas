@@ -1,10 +1,10 @@
 // The scans and painted marks share chart coordinates across nested sheets.
-export const groundVaryings = /* glsl */`
+export const groundVaryings = /* glsl */ `
   varying vec4 vGroundMask;
   varying float vCavity;
 `;
 
-export const groundFragment = /* glsl */`
+export const groundFragment = /* glsl */ `
   uniform sampler2D groundControls;
   uniform vec4 groundTransform;
   uniform sampler2D rockScan;
@@ -83,7 +83,7 @@ export const groundFragment = /* glsl */`
   }
 `;
 
-export const groundColor = /* glsl */`
+export const groundColor = /* glsl */ `
   vec2 groundUV=vec2(vMapUv.x,1.-vMapUv.y)*groundChartSize;
   vec2 groundX=dFdx(groundUV), groundY=dFdy(groundUV);
   float groundFootprint=max(length(groundX),length(groundY));
@@ -289,7 +289,7 @@ export const groundColor = /* glsl */`
   }
 `;
 
-export const groundNormal = /* glsl */`
+export const groundNormal = /* glsl */ `
   // Project onto the smooth tangent plane. Reconstructing it from the
   // triangle's screen derivatives caused abrupt light changes on cliffs.
   if (dot(groundBump,groundBump)>1e-14) {

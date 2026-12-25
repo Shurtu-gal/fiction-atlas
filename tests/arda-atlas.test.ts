@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import {chartRelief} from '../engine/terrain/chart-relief.ts';
-import {compileCover} from '../engine/terrain/cover.ts';
-import {compileWater} from '../engine/terrain/water.ts';
-import {compileReview} from '../importer/compile.ts';
-import type {ChartData, Review} from '../importer/model.ts';
+import { chartRelief } from '../engine/terrain/chart-relief.ts';
+import { compileCover } from '../engine/terrain/cover.ts';
+import { compileWater } from '../engine/terrain/water.ts';
+import { compileReview } from '../importer/compile.ts';
+import type { ChartData, Review } from '../importer/model.ts';
 
-const review: Review = JSON.parse(readFileSync(new URL('../series/middle-earth/review.json', import.meta.url), 'utf8'));
+const review: Review = JSON.parse(
+  readFileSync(new URL('../series/middle-earth/review.json', import.meta.url), 'utf8'),
+);
 const output = compileReview(review);
 const chart = output.get('worlds/middle-earth.json') as ChartData;
 const relief = chartRelief(chart.ridges);
@@ -15,13 +17,13 @@ const cover = compileCover(chart.cover!);
 const water = compileWater(chart.water);
 
 function feature(id: string) {
-  const found = water.features.find(row => row.id === id);
+  const found = water.features.find((row) => row.id === id);
   assert.ok(found, id);
   return found;
 }
 
 function endpoints(id: string) {
-  const {geometry} = feature(id);
+  const { geometry } = feature(id);
   assert.equal(geometry.type, 'line', id);
   return [geometry.points[0], geometry.points.at(-1)!] as const;
 }
@@ -46,7 +48,11 @@ test('the small islands leave separate wet passages and preserve the downstream 
   assert.ok(lake.distance(588, 365) > 0, 'west branch above Rauros');
   assert.ok(lake.distance(593.4, 363.6) > 0, 'east branch above Rauros');
   assert.ok(lake.distance(591.2, 366.2) > 0, 'branches reconnect before the outlet');
-  for (const [x, z] of [[582.4, 365], [591.1, 363.9], [596.2, 364.5]] as const) {
+  for (const [x, z] of [
+    [582.4, 365],
+    [591.1, 363.9],
+    [596.2, 364.5],
+  ] as const) {
     assert.ok(relief(x, z) > 2.5, 'each summit rises above the outlet');
   }
 });

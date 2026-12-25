@@ -12,13 +12,31 @@ const worlds = {
 };
 
 const titles = {
-  ellesmera: 'Ellesméra', carvahall: 'Carvahall', ceris: 'Ceris', teirm: 'Teirm', 'uru-baen': 'Urû’baen',
-  darujhistan: 'Darujhistan', letheras: 'Letheras', 'malaz-city': 'Malaz City',
-  'minas-tirith': 'Minas Tirith', rivendell: 'Rivendell', edoras: 'Edoras', bree: 'Bree',
-  winterfell: 'Winterfell', highgarden: 'Highgarden', 'storms-end': 'Storm’s End',
-  'casterly-rock': 'Casterly Rock', dragonstone: 'Dragonstone', sunspear: 'Sunspear',
-  'kings-landing': 'King’s Landing', lannisport: 'Lannisport', 'the-eyrie': 'The Eyrie',
-  'the-twins': 'The Twins', riverrun: 'Riverrun', pyke: 'Pyke', 'castle-black': 'Castle Black',
+  ellesmera: 'Ellesméra',
+  carvahall: 'Carvahall',
+  ceris: 'Ceris',
+  teirm: 'Teirm',
+  'uru-baen': 'Urû’baen',
+  darujhistan: 'Darujhistan',
+  letheras: 'Letheras',
+  'malaz-city': 'Malaz City',
+  'minas-tirith': 'Minas Tirith',
+  rivendell: 'Rivendell',
+  edoras: 'Edoras',
+  bree: 'Bree',
+  winterfell: 'Winterfell',
+  highgarden: 'Highgarden',
+  'storms-end': 'Storm’s End',
+  'casterly-rock': 'Casterly Rock',
+  dragonstone: 'Dragonstone',
+  sunspear: 'Sunspear',
+  'kings-landing': 'King’s Landing',
+  lannisport: 'Lannisport',
+  'the-eyrie': 'The Eyrie',
+  'the-twins': 'The Twins',
+  riverrun: 'Riverrun',
+  pyke: 'Pyke',
+  'castle-black': 'Castle Black',
   braavos: 'Braavos',
   'moon-pale': 'Moon’s Spawn at Pale',
   'moon-east': 'Moon’s Spawn · first Darujhistan observation',
@@ -27,48 +45,76 @@ const titles = {
 };
 
 const books = {
-  eragon: 'Eragon', eldest: 'Eldest', inheritance: 'Inheritance',
-  'gardens-of-the-moon': 'Gardens of the Moon', 'memories-of-ice': 'Memories of Ice',
-  fellowship: 'The Fellowship of the Ring', 'two-towers': 'The Two Towers',
-  'return-of-the-king': 'The Return of the King', 'a-game-of-thrones': 'A Game of Thrones',
-  'a-clash-of-kings': 'A Clash of Kings', 'a-feast-for-crows': 'A Feast for Crows',
+  eragon: 'Eragon',
+  eldest: 'Eldest',
+  inheritance: 'Inheritance',
+  'gardens-of-the-moon': 'Gardens of the Moon',
+  'memories-of-ice': 'Memories of Ice',
+  fellowship: 'The Fellowship of the Ring',
+  'two-towers': 'The Two Towers',
+  'return-of-the-king': 'The Return of the King',
+  'a-game-of-thrones': 'A Game of Thrones',
+  'a-clash-of-kings': 'A Clash of Kings',
+  'a-feast-for-crows': 'A Feast for Crows',
 };
 
-const sighting = 'The study camera follows the released observation above the map. Compare the undersides, stairs and hanging galleries. The crag is an interpretation. The reader makes no journey between sightings.';
+const sighting =
+  'The study camera follows the released observation above the map. Compare the undersides, stairs and hanging galleries. The crag is an interpretation. The reader makes no journey between sightings.';
 const notes = {
   loft: 'Follow the walk to its supports and look for the loft seated in the fork. The shape of the supporting limbs, landings and walk is illustrative.',
-  glade: 'The forest opens into a glade at this checkpoint. The size of the opening and the tree spacing are illustrative.',
+  glade:
+    'The forest opens into a glade at this checkpoint. The size of the opening and the tree spacing are illustrative.',
   wood: 'The standing forest is the starting view. Look for a continuous canopy through the town marker.',
   city: 'Follow the waterfront into the streets and look for the belfry above the roofs. Pier dimensions, building footprints and roof profiles are illustrative.',
-  harbour: 'Lake Azur, the shore and the anonymous city blocks are visible at the opening. The block shapes are illustrative.',
-  white: 'Trace the climb from the Great Gate through the walled levels toward the Citadel. Terrace dimensions, grades and the detailed profile of the spur are illustrative.',
+  harbour:
+    'Lake Azur, the shore and the anonymous city blocks are visible at the opening. The block shapes are illustrative.',
+  white:
+    'Trace the climb from the Great Gate through the walled levels toward the Citadel. Terrace dimensions, grades and the detailed profile of the spur are illustrative.',
   hill: 'The hill and regional mountain setting precede the released city plan. The local slope is illustrative.',
-  winter: 'Compare how the outer gate connects to the roadside settlement. The settlement layout, individual footprints and roof heights are illustrative.',
-  walls: 'Look for the nested defences, the enclosed grove and the uneven yards. Wall traces, court dimensions and roof profiles are illustrative.',
+  winter:
+    'Compare how the outer gate connects to the roadside settlement. The settlement layout, individual footprints and roof heights are illustrative.',
+  walls:
+    'Look for the nested defences, the enclosed grove and the uneven yards. Wall traces, court dimensions and roof profiles are illustrative.',
   keep: 'The opening view shows the stronghold on the standing road. Compare it with the later inner and roadside studies at the same pose for each release.',
-  ceris: 'Check the platform against the oak, the opening to the river and the three low shelters below. The outpost appears at chapter completion.',
+  ceris:
+    'Check the platform against the oak, the opening to the river and the three low shelters below. The outpost appears at chapter completion.',
   carvahall: 'Follow the path down from the mill, between the porches and into the fields.',
-  teirm: 'The merchant terraces step up from the sea gate to the keep. Check the two working berths and the lantern above the roofs.',
-  'uru-baen': 'Look beneath the rock shelf for the covered citadel and follow the outer gate into the sheltered courts.',
-  rivendell: 'The river terrace links to the lower pavilion. Look through the arches below the gold-trimmed eaves.',
-  edoras: 'Follow the rise to the Golden Hall. The layered thatch, horse heads and timber galleries are an interpretation.',
+  teirm:
+    'The merchant terraces step up from the sea gate to the keep. Check the two working berths and the lantern above the roofs.',
+  'uru-baen':
+    'Look beneath the rock shelf for the covered citadel and follow the outer gate into the sheltered courts.',
+  rivendell:
+    'The river terrace links to the lower pavilion. Look through the arches below the gold-trimmed eaves.',
+  edoras:
+    'Follow the rise to the Golden Hall. The layered thatch, horse heads and timber galleries are an interpretation.',
   bree: 'Look for the inn on the bend. A three-storey front spans the passage to the yard between its rear wings.',
-  'malaz-city': 'Follow Rampart Way up the headland to Mock’s Hold. The new gate in the southern curtain lines up with the crossing.',
-  letheras: 'Follow the parallel canals and compare the narrow lots, raised galleries and varied roof pitches.',
-  highgarden: 'Three planted courts climb from the Mander to a domed palace. The exact garden layout and buildings are illustrative.',
-  'kings-landing': 'Look for the keep, the domed sanctuary and the way down to the waterfront. This is an illustrative opening view.',
-  sunspear: 'Trace the shaded approach through the successive walls to the paired towers and the waterfront landing.',
+  'malaz-city':
+    'Follow Rampart Way up the headland to Mock’s Hold. The new gate in the southern curtain lines up with the crossing.',
+  letheras:
+    'Follow the parallel canals and compare the narrow lots, raised galleries and varied roof pitches.',
+  highgarden:
+    'Three planted courts climb from the Mander to a domed palace. The exact garden layout and buildings are illustrative.',
+  'kings-landing':
+    'Look for the keep, the domed sanctuary and the way down to the waterfront. This is an illustrative opening view.',
+  sunspear:
+    'Trace the shaded approach through the successive walls to the paired towers and the waterfront landing.',
   'storms-end': 'Compare the mass of the single great drum with the lower curtain and the inner yard.',
   'casterly-rock': 'Look for the halls set into the ledges above the great arched entrance.',
-  dragonstone: 'The dark fortress sits on the existing island. Use Close to inspect the dragon silhouettes at the original island scale.',
-  'castle-black': 'Look across the open yard to the ice. The shadow fades where the local surface meets the wider map.',
+  dragonstone:
+    'The dark fortress sits on the existing island. Use Close to inspect the dragon silhouettes at the original island scale.',
+  'castle-black':
+    'Look across the open yard to the ice. The shadow fades where the local surface meets the wider map.',
   eyrie: 'Count the seven towers above the galleries and compare the approach against the surrounding rock.',
   twins: 'Two keeps face one another across the river. A clear route runs through the tower on the span.',
   riverrun: 'Trace the red curtain between two waterways and the mill at the river gate.',
   pyke: 'Follow the separate rock stacks from the shoreward fortifications to the Sea Tower.',
-  braavos: 'From Reverse, look back at the Titan’s shield. The canal ends, roof ornaments and islet foundations are illustrative.',
+  braavos:
+    'From Reverse, look back at the Titan’s shield. The canal ends, roof ornaments and islet foundations are illustrative.',
   lannisport: 'A comparison for the shared town buildings. The harbour still needs an individual design.',
-  'moon-pale': sighting, 'moon-east': sighting, 'moon-west': sighting, 'moon-coral': sighting,
+  'moon-pale': sighting,
+  'moon-east': sighting,
+  'moon-west': sighting,
+  'moon-coral': sighting,
 };
 
 function checkpointLabel(section) {
@@ -90,19 +136,21 @@ const views = {
 };
 
 const [before, after, target, extra] = process.argv.slice(2);
-assert.ok(before && after && target && !extra,
-  'Usage: node scripts/architecture-gallery.mjs <before run> <after run> <output HTML>');
+assert.ok(
+  before && after && target && !extra,
+  'Usage: node scripts/architecture-gallery.mjs <before run> <after run> <output HTML>',
+);
 for (const run of [before, after]) {
   assert.match(run, /^[a-z0-9-]+$/, 'Run names must refer to a folder under .review');
 }
 const output = resolve(target);
-const runs = [before, after].map(run => resolve('.review', run));
-const manifests = runs.map(run => JSON.parse(readFileSync(join(run, 'frames.json'), 'utf8')));
+const runs = [before, after].map((run) => resolve('.review', run));
+const manifests = runs.map((run) => JSON.parse(readFileSync(join(run, 'frames.json'), 'utf8')));
 compareFrames(...manifests);
 
-const rows = new Map([...pilots, ...cities].map(row => [row[4], row]));
-const relativeUrl = file => relative(dirname(output), file).split(sep).map(encodeURIComponent).join('/');
-const frames = manifests[0].map(frame => {
+const rows = new Map([...pilots, ...cities].map((row) => [row[4], row]));
+const relativeUrl = (file) => relative(dirname(output), file).split(sep).map(encodeURIComponent).join('/');
+const frames = manifests[0].map((frame) => {
   const { name, world, place, book, section, width, height, layer, angle } = frame;
   const suffix = '-' + [width, layer, angle].join('-');
   const key = name.slice(0, -suffix.length);
@@ -111,7 +159,7 @@ const frames = manifests[0].map(frame => {
   assert.deepEqual([world, place, book, section], row.slice(0, 4), name);
   assert.ok(Number.isInteger(width) && width > 0 && Number.isInteger(height) && height > 0, name);
   assert.ok(Object.hasOwn(views.layer, layer) && Object.hasOwn(views.angle, angle), name);
-  const images = runs.map(run => {
+  const images = runs.map((run) => {
     const file = join(run, name + '.png');
     assert.ok(statSync(file).isFile(), file);
     return relativeUrl(file);
@@ -119,8 +167,10 @@ const frames = manifests[0].map(frame => {
   return { release: key, width, height, layer, angle, images };
 });
 
-const frameReleases = new Set(frames.map(frame => frame.release));
-const expanded = cities.some(([, , , , key]) => frameReleases.has(key) && !pilots.some(row => row[4] === key));
+const frameReleases = new Set(frames.map((frame) => frame.release));
+const expanded = cities.some(
+  ([, , , , key]) => frameReleases.has(key) && !pilots.some((row) => row[4] === key),
+);
 const sites = new Map();
 for (const [world, place, book, section, key] of rows.values()) {
   if (!frameReleases.has(key)) continue;
@@ -130,17 +180,24 @@ for (const [world, place, book, section, key] of rows.values()) {
   if (!sites.has(id)) sites.set(id, { id, title: titles[id], world, observation, releases: [] });
   const { releases } = sites.get(id);
   const candidates = [];
-  candidates.push(join('flights',key+'.mp4'),key+'.mp4');
-  if (!expanded && !releases.length && pilots.some(row => row[4] === key)) candidates.push(join('flights', world + '.mp4'));
-  const film = candidates.map(path => join(dirname(output), path))
-    .find(path => existsSync(path) && statSync(path).isFile());
+  candidates.push(join('flights', key + '.mp4'), key + '.mp4');
+  if (!expanded && !releases.length && pilots.some((row) => row[4] === key))
+    candidates.push(join('flights', world + '.mp4'));
+  const film = candidates
+    .map((path) => join(dirname(output), path))
+    .find((path) => existsSync(path) && statSync(path).isFile());
   releases.push({
-    key, reading: books[book] + ' · ' + checkpointLabel(section),
-    note: notes[key] ?? '', film: film ? relativeUrl(film) : null,
+    key,
+    reading: books[book] + ' · ' + checkpointLabel(section),
+    note: notes[key] ?? '',
+    film: film ? relativeUrl(film) : null,
   });
 }
 
-const data = JSON.stringify({ sites: [...sites.values()], frames, views, worlds, expanded }).replaceAll('<', '\\u003c');
+const data = JSON.stringify({ sites: [...sites.values()], frames, views, worlds, expanded }).replaceAll(
+  '<',
+  '\\u003c',
+);
 const page = `<!doctype html>
 <html lang="en">
 <head>

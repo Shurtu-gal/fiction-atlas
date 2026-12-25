@@ -8,7 +8,7 @@ import type { ChartData, Review } from '../importer/model.ts';
 
 const output = compileReview(read<Review>('series/asoiaf/review.json'));
 const chart = output.get('worlds/asoiaf.json') as ChartData;
-const seagard = chart.source.geography.find(place => place.id === 'seagard')!;
+const seagard = chart.source.geography.find((place) => place.id === 'seagard')!;
 const water = compileWater(chart.water);
 
 function opening(volume: string) {
@@ -19,7 +19,7 @@ test('Seagard faces open bay water within its approach while the Cape shelters t
   const [east, south] = seagard.at;
   const bank = water.shoreDistance(east, south);
   assert.ok(bank < 0 && bank > -2, 'the castle belongs on the dry edge of the bay');
-  const halfTile = 60 * seagard.radius! * .027;
+  const halfTile = 60 * seagard.radius! * 0.027;
   for (const west of [3, halfTile, 12, 25]) {
     assert.ok(water.shoreDistance(east - west, south + 3) > 0, 'open bay west of the castle');
   }
@@ -28,8 +28,8 @@ test('Seagard faces open bay water within its approach while the Cape shelters t
 });
 
 test('the Blue Fork head is an inland source separate from the bay', () => {
-  const mainland = water.features.find(feature => feature.id === 'northern-mainland')!;
-  const fork = water.features.find(feature => feature.id === 'blue-fork')!;
+  const mainland = water.features.find((feature) => feature.id === 'northern-mainland')!;
+  const fork = water.features.find((feature) => feature.id === 'blue-fork')!;
   assert.equal(fork.geometry.type, 'line');
   const [source] = fork.geometry.points;
   assert.ok(source[0] > seagard.at[0] + 6 && source[1] > seagard.at[1] + 2);
@@ -43,8 +43,10 @@ test('the castle remains on the opening South plate and the Iron Islands inset a
   assert.equal(seagard.mark, 'castle');
   const first = opening('a-game-of-thrones');
   const fourth = opening('a-feast-for-crows');
-  assert.ok(first.plates.some(plate => plate.title === 'The South' && plate.places.includes(seagard.id)));
-  assert.ok(!first.plates.some(plate => plate.title === 'Iron Islands'));
-  assert.ok(fourth.plates.some(plate => plate.title === 'Iron Islands' && plate.places.includes(seagard.id)));
-  assert.ok(!fourth.approaches?.some(approach => approach.place === seagard.id));
+  assert.ok(first.plates.some((plate) => plate.title === 'The South' && plate.places.includes(seagard.id)));
+  assert.ok(!first.plates.some((plate) => plate.title === 'Iron Islands'));
+  assert.ok(
+    fourth.plates.some((plate) => plate.title === 'Iron Islands' && plate.places.includes(seagard.id)),
+  );
+  assert.ok(!fourth.approaches?.some((approach) => approach.place === seagard.id));
 });

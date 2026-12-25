@@ -14,7 +14,7 @@ async function cursorOnPin(page: Page, id: string) {
 
 async function quietAtlas(page: Page) {
   await page.goto('/');
-  await expect(page.getByRole('combobox', { name:'Completed through' })).toHaveValue('start');
+  await expect(page.getByRole('combobox', { name: 'Completed through' })).toHaveValue('start');
   await expect(pin(page, 'malaz-city')).toBeVisible();
 }
 
@@ -55,11 +55,15 @@ test('a wheel step into a compact city uses its zoom range immediately', async (
 
   await expect(atlas(page)).toHaveAttribute('data-panel', 'malaz-city');
   await expect(atlas(page)).toHaveAttribute('data-view', 'terrain');
-  await expect.poll(async () => Number(await atlas(page).getAttribute('data-distance'))).toBeCloseTo(42 * Math.exp(-.64), 2);
+  await expect
+    .poll(async () => Number(await atlas(page).getAttribute('data-distance')))
+    .toBeCloseTo(42 * Math.exp(-0.64), 2);
   await expect(atlas(page).locator('[data-map-marker], .active-story')).toHaveCount(0);
 });
 
-test('wheel zoom into unlabelled terrain in Lether tilts the physical world without opening a story location', async ({ page }) => {
+test('wheel zoom into unlabelled terrain in Lether tilts the physical world without opening a story location', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await quietAtlas(page);
   // Inland between the Letheras and Kolanse City labels at the common overview size.

@@ -20,11 +20,16 @@ const readingAt = (section: string) =>
 
 test('the western Ardwen clearing has wooded edges and the nearby peaks stay local', () => {
   const cover = compileCover(chart.cover!);
-  assert.ok(cover(755, 96).weight < .2);
-  const surroundingWoods: Point[] = [[732, 98], [757, 80], [779, 98], [755, 116]];
+  assert.ok(cover(755, 96).weight < 0.2);
+  const surroundingWoods: Point[] = [
+    [732, 98],
+    [757, 80],
+    [779, 98],
+    [755, 116],
+  ];
   for (const at of surroundingWoods) {
     assert.equal(cover(...at).kind, 'forest');
-    assert.ok(cover(...at).weight > .8);
+    assert.ok(cover(...at).weight > 0.8);
   }
 
   const relief = chartRelief(chart.ridges);
@@ -33,21 +38,24 @@ test('the western Ardwen clearing has wooded edges and the nearby peaks stay loc
 });
 
 test('Sharktooth keeps its southeast shoulder and the channel facing Teirm', () => {
-  const island = water.features.find(feature => feature.id === 'sharktooth-coast')!;
-  const marker = chart.source.geography.find(place => place.id === 'sharktooth')!;
+  const island = water.features.find((feature) => feature.id === 'sharktooth-coast')!;
+  const marker = chart.source.geography.find((place) => place.id === 'sharktooth')!;
   assert.ok(island.distance(...marker.at) > 0);
   assert.ok(island.distance(125, 248) > 0);
   assert.ok(water.shoreDistance(134, 246) > 4);
 });
 
 test('Ceris reveals three huts and an elevated roof with the supporting trunk in view', () => {
-  assert.equal(readingAt('chapter-19').approaches?.some(a => a.place === 'ceris'), false);
-  const approach = readingAt('chapter-20').approaches?.find(a => a.place === 'ceris')!;
+  assert.equal(
+    readingAt('chapter-19').approaches?.some((a) => a.place === 'ceris'),
+    false,
+  );
+  const approach = readingAt('chapter-20').approaches?.find((a) => a.place === 'ceris')!;
   const { anchor, focus, site } = approach;
   assert.ok(anchor && focus && site);
 
-  const [east, south] = chart.source.geography.find(p => p.id === 'ceris')!.at;
-  const scale = .16;
+  const [east, south] = chart.source.geography.find((p) => p.id === 'ceris')!.at;
+  const scale = 0.16;
   const dry = (x: number, z: number) =>
     -water.shoreDistance(east + (x - anchor[0]) * scale, south + (z - anchor[1]) * scale) / scale;
   const relief = siteRelief(site, dry, 5.5, chart.palette.sea);
@@ -61,10 +69,13 @@ test('Ceris reveals three huts and an elevated roof with the supporting trunk in
   assert.ok(trunk instanceof THREE.InstancedMesh && deck instanceof THREE.InstancedMesh);
 
   const matrix = new THREE.Matrix4();
-  const pitch = .66, distance = 90;
+  const pitch = 0.66,
+    distance = 90;
   const [x, z] = focus;
   const camera = new THREE.Vector3(
-    x, relief.level(x, z) + 4 + distance * Math.cos(pitch), z + distance * Math.sin(pitch)
+    x,
+    relief.level(x, z) + 4 + distance * Math.cos(pitch),
+    z + distance * Math.sin(pitch),
   );
   const firstHit = (mesh: THREE.InstancedMesh, point: THREE.Vector3) => {
     mesh.getMatrixAt(0, matrix);
@@ -73,8 +84,8 @@ test('Ceris reveals three huts and an elevated roof with the supporting trunk in
   };
   for (const [mesh, point] of [
     [roof, new THREE.Vector3()],
-    [deck, new THREE.Vector3(0, .1, .45)],
-    [trunk, new THREE.Vector3(0, -.15, .2)],
+    [deck, new THREE.Vector3(0, 0.1, 0.45)],
+    [trunk, new THREE.Vector3(0, -0.15, 0.2)],
   ] as const) {
     const hit = firstHit(mesh, point);
     assert.equal(hit?.object, mesh);

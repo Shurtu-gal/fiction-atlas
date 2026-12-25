@@ -5,8 +5,8 @@ export type SightingScope = 'members' | 'remnants';
 
 export interface RegionalJourney {
   path: Point[];
-  stops: {index:number;name:string}[];
-  note:string;
+  stops: { index: number; name: string }[];
+  note: string;
 }
 
 export interface SourceRef {
@@ -71,20 +71,36 @@ interface Claim {
   reported?: boolean;
 }
 
-export type Fact = Claim & (
-  | { kind: 'name'; name: string; aliases?: readonly string[] }
-  | { kind: 'mention' }
-  | { kind: 'affiliation'; label: string }
-  | { kind: 'placement'; panel: string; at: Point; radius?: number; evidence?:string }
-  | { kind: 'sighting'; event: number; when: string; place?: string; figures?: number; condition?: 'fallen'; scope?: SightingScope; certainty: 'stated' | 'reported' }
-  | { kind: 'route'; panel?: string; points?: readonly Point[]; regional?:RegionalJourney; certainty: Certainty }
-);
+export type Fact = Claim &
+  (
+    | { kind: 'name'; name: string; aliases?: readonly string[] }
+    | { kind: 'mention' }
+    | { kind: 'affiliation'; label: string }
+    | { kind: 'placement'; panel: string; at: Point; radius?: number; evidence?: string }
+    | {
+        kind: 'sighting';
+        event: number;
+        when: string;
+        place?: string;
+        figures?: number;
+        condition?: 'fallen';
+        scope?: SightingScope;
+        certainty: 'stated' | 'reported';
+      }
+    | {
+        kind: 'route';
+        panel?: string;
+        points?: readonly Point[];
+        regional?: RegionalJourney;
+        certainty: Certainty;
+      }
+  );
 
 export interface AtlasData {
   checkpointIds: readonly string[];
   /** Compiler-only replacements in disclosure order. Excluded from snapshots. */
   changes?: readonly Panel[];
-  identities?: readonly { after:string; source:SourceRef; from:string; into:string }[];
+  identities?: readonly { after: string; source: SourceRef; from: string; into: string }[];
   panels: readonly Panel[];
   subjects: readonly { id: string; kind: EntryKind }[];
   facts: readonly Fact[];
@@ -94,7 +110,7 @@ interface Plot {
   panel: string;
   at: Point;
   radius?: number;
-  evidence?:string;
+  evidence?: string;
 }
 
 export interface Reference {
@@ -119,7 +135,7 @@ export interface JourneyComparison {
 }
 
 export interface AtlasEntry {
-  control?:{holder:string;order:number};
+  control?: { holder: string; order: number };
   id: string;
   kind: EntryKind;
   name: string;
@@ -129,7 +145,7 @@ export interface AtlasEntry {
   condition?: 'fallen';
   area?: string;
   plot?: Plot;
-  route?: { panel?: string; points?: readonly Point[]; regional?:RegionalJourney; certainty: Certainty };
+  route?: { panel?: string; points?: readonly Point[]; regional?: RegionalJourney; certainty: Certainty };
   comparison?: JourneyComparison;
   lastSeen?: { place: string; when: string; scope?: SightingScope };
   references: Reference[];
@@ -150,8 +166,8 @@ export interface Snapshot {
 
 // Only features visible on the source sheet belong here. Narrative changes
 // and chapter-specific architecture live on a released Approach instead.
-export const settlementMarks=['town','castle','village','city','capital','site','tower'] as const;
-export type SettlementMark=typeof settlementMarks[number];
+export const settlementMarks = ['town', 'castle', 'village', 'city', 'capital', 'site', 'tower'] as const;
+export type SettlementMark = (typeof settlementMarks)[number];
 
 export interface Geography {
   id: string;
@@ -185,7 +201,7 @@ export interface MapPanel extends PhysicalSheet {
   hasStory?: boolean;
   charted?: boolean;
   schematicTown?: boolean;
-  junction?: {bridge:readonly Point[];southRoad:readonly Point[]};
+  junction?: { bridge: readonly Point[]; southRoad: readonly Point[] };
   approach?: import('./approach.ts').Approach;
   town?: import('../terrain/printed-town.ts').PrintedTown;
   plan?: { note: string; source: string; edition?: string };

@@ -56,19 +56,24 @@ function decode(bytes) {
 function error(src, dst, normals) {
   assert.equal(src.length, dst.length);
   const count = src.length / 4;
-  let squared = 0, radians = 0;
+  let squared = 0,
+    radians = 0;
   for (let i = 0; i < src.length; i += 4) {
-    const a = src[i]-127.5, b = src[i+1]-127.5, c = src[i+2]-127.5;
-    const x = dst[i]-127.5, y = dst[i+1]-127.5, z = dst[i+2]-127.5;
-    squared += (x-a)**2 + (y-b)**2 + (z-c)**2;
+    const a = src[i] - 127.5,
+      b = src[i + 1] - 127.5,
+      c = src[i + 2] - 127.5;
+    const x = dst[i] - 127.5,
+      y = dst[i + 1] - 127.5,
+      z = dst[i + 2] - 127.5;
+    squared += (x - a) ** 2 + (y - b) ** 2 + (z - c) ** 2;
     if (normals) {
-      const cosine = (a*x + b*y + c*z) / (Math.hypot(a,b,c) * Math.hypot(x,y,z));
+      const cosine = (a * x + b * y + c * z) / (Math.hypot(a, b, c) * Math.hypot(x, y, z));
       radians += Math.acos(Math.min(1, Math.max(-1, cosine)));
     }
   }
   return {
-    psnrDb: Number((10 * Math.log10(255**2 * count * 3 / squared)).toFixed(2)),
-    degrees: normals ? Number((radians * 180 / (Math.PI * count)).toFixed(2)) : undefined,
+    psnrDb: Number((10 * Math.log10((255 ** 2 * count * 3) / squared)).toFixed(2)),
+    degrees: normals ? Number(((radians * 180) / (Math.PI * count)).toFixed(2)) : undefined,
   };
 }
 
@@ -76,15 +81,24 @@ const rows = [];
 for (const family of ['wood_planks_dirt', 'rock_face_03', 'rough_plaster_broken']) {
   for (const kind of ['diff', 'nor_gl', 'arm']) {
     const path = 'assets/materials/' + family + '_' + kind + '.jpg';
-    const pixels = new Uint8Array(execFileSync('ffmpeg', [
-      '-loglevel', 'error', '-i', path, '-f', 'rawvideo', '-pix_fmt', 'rgba', '-',
-    ], {maxBuffer: 5e6}));
+    const pixels = new Uint8Array(
+      execFileSync('ffmpeg', ['-loglevel', 'error', '-i', path, '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'], {
+        maxBuffer: 5e6,
+      }),
+    );
     assert.equal(pixels.length, 512 * 512 * 4);
     const encoded = encode(pixels, kind);
     const start = performance.now();
     const result = decode(encoded);
     const ms = Number((performance.now() - start).toFixed(2));
-    rows.push({family, kind, jpeg: statSync(path).size, ktx2: encoded.length, ms, ...error(pixels, result, kind === 'nor_gl')});
+    rows.push({
+      family,
+      kind,
+      jpeg: statSync(path).size,
+      ktx2: encoded.length,
+      ms,
+      ...error(pixels, result, kind === 'nor_gl'),
+    });
   }
 }
 console.log(JSON.stringify(rows, null, 2));

@@ -14,7 +14,11 @@ function chapters(count: number) {
 }
 
 export const library: readonly AtlasBook[] = [
-  { id: 'gardens-of-the-moon', title: 'Gardens of the Moon', sections: [prologue, ...chapters(24), epilogue] },
+  {
+    id: 'gardens-of-the-moon',
+    title: 'Gardens of the Moon',
+    sections: [prologue, ...chapters(24), epilogue],
+  },
   { id: 'deadhouse-gates', title: 'Deadhouse Gates', sections: [prologue, ...chapters(24), epilogue] },
   { id: 'memories-of-ice', title: 'Memories of Ice', sections: [prologue, ...chapters(25), epilogue] },
   { id: 'house-of-chains', title: 'House of Chains', sections: [prologue, ...chapters(26), epilogue] },

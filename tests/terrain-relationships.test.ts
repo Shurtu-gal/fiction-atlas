@@ -10,7 +10,8 @@ import { buildRegionalTerrain, sceneDepth, sceneWidth } from '../src/terrain-sce
 function sampleLocalMesh(panel: Panel, scale: number) {
   assert.ok(panel.anchor && panel.relief);
   const [x, z] = panel.anchor.at;
-  const [localX, localZ] = panel.sightline?.from ?? (panel.profile === 'coast' ? [81, 45] : [sceneWidth / 2, sceneDepth / 2]);
+  const [localX, localZ] =
+    panel.sightline?.from ?? (panel.profile === 'coast' ? [81, 45] : [sceneWidth / 2, sceneDepth / 2]);
   const origin: Point = [x - localX * scale, z - localZ * scale];
   // A flat parent chart isolates the local relief from the overview illustration.
   const grid = { columns: 321, rows: 193, heights: new Array(321 * 193).fill(0) };
@@ -32,7 +33,7 @@ function sampleLocalMesh(panel: Panel, scale: number) {
 test('coastal trees are whole and stay on the local hillside above the bay', () => {
   const coast = data.panels.find((panel) => panel.profile === 'coast');
   assert.ok(coast?.relief?.details);
-  const canopy = coast.relief.details.filter((mesh) => ['567356','647650','6d815d'].includes(mesh.color));
+  const canopy = coast.relief.details.filter((mesh) => ['567356', '647650', '6d815d'].includes(mesh.color));
   assert.ok(canopy.length);
   for (const part of canopy) {
     // Each tree has two five-sided rings and a single tip. Beyond the
@@ -52,7 +53,7 @@ test('the Chapter 1 ride descends from the crest and rises to the bluff above th
   const panel = coast.panels.find((item) => item.id === 'itko-kan');
   assert.ok(panel);
   assert.equal(panel.anchor?.certainty, 'approximate');
-  const elevation = sampleLocalMesh(panel, .44);
+  const elevation = sampleLocalMesh(panel, 0.44);
   const entries = new Map(coast.entries.map((entry) => [entry.id, entry]));
   const route = entries.get('crest-walk')?.route;
   assert.equal(route?.certainty, 'approximate');
@@ -68,7 +69,10 @@ test('the Chapter 1 ride descends from the crest and rises to the bluff above th
 
   // Chapter 1, scene 2, paragraphs 110 and 168–170.
   const profile = points.map(elevation);
-  assert.ok(profile.every((height) => height > 0), 'The road must stay above the waterline');
+  assert.ok(
+    profile.every((height) => height > 0),
+    'The road must stay above the waterline',
+  );
   const bluff = profile[profile.length - 1];
   assert.ok(profile[0] > profile[dipIndex] && profile[dipIndex] < bluff);
   const huts = elevation(village);

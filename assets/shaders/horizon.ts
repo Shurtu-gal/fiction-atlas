@@ -1,8 +1,8 @@
-import {margin} from '../../engine/terrain/outside.ts';
+import { margin } from '../../engine/terrain/outside.ts';
 
 // Continue the same land polygons beyond the survey. At the limit of the
 // illustration both land and sea yield to neutral paper, never to open sea.
-export const horizonInk=/* glsl */`
+export const horizonInk = /* glsl */ `
   uniform sampler2D outerField;
   uniform float sheetPad;
   vec2 sheetUV(vec2 uv){

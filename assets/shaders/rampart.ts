@@ -1,6 +1,6 @@
 // UVs are anchored to the source chart. The same buttresses, embedded
 // fracture seams and frost veins stay in register on every intersecting tile.
-export const iceField=/* glsl */`
+export const iceField = /* glsl */ `
   varying vec2 iceUV;
   float iceHash(vec2 p){
     vec3 q=fract(p.xyx*vec3(.1031,.103,.0973));
@@ -30,7 +30,7 @@ export const iceField=/* glsl */`
   }
 `;
 
-export const iceColour=/* glsl */`
+export const iceColour = /* glsl */ `
   float h=iceUV.y;
   vec2 p=vec2(iceUV.x,h*5.15);
   float pixel=length(fwidth(p));
@@ -64,7 +64,7 @@ export const iceColour=/* glsl */`
 
 // The surface gradient is evaluated in view space. There is no UV tangent
 // singularity at the snowy crown or at the closed ends of the barrier.
-export const iceNormal=/* glsl */`
+export const iceNormal = /* glsl */ `
   vec3 dxIce=-dFdx(vViewPosition),dyIce=-dFdy(vViewPosition);
   vec3 aIce=cross(dyIce,normal),bIce=cross(normal,dxIce);
   float areaIce=dot(dxIce,aIce);

@@ -6,12 +6,12 @@ import { inkWash } from '../../assets/shaders/ink.ts';
 // Use a sea/land silhouette to suggest coastlines through the cloud cover.
 // This texture contains no contours, names, or details from the relief.
 function coastline(grid: ReliefGrid) {
-  const {columns,rows,heights} = grid;
-  const land = Uint8Array.from(heights, (_,i) => {
+  const { columns, rows, heights } = grid;
+  const land = Uint8Array.from(heights, (_, i) => {
     const row = rows - 1 - Math.floor(i / columns);
-    return heights[row * columns + i % columns] > 0 ? 255 : 0;
+    return heights[row * columns + (i % columns)] > 0 ? 255 : 0;
   });
-  const outline = new THREE.DataTexture(land,columns,rows,THREE.RedFormat);
+  const outline = new THREE.DataTexture(land, columns, rows, THREE.RedFormat);
   outline.minFilter = outline.magFilter = THREE.LinearFilter;
   outline.needsUpdate = true;
   return outline;
@@ -24,7 +24,9 @@ export function makeClouds(grid: ReliefGrid) {
   const ink = mask.getContext('2d')!;
   const texture = new THREE.CanvasTexture(mask);
   const material = new THREE.ShaderMaterial({
-    transparent: true, depthTest: false, depthWrite: false,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
     uniforms: { coverage: { value: texture }, coastline: { value: coastline(grid) }, strength: { value: 1 } },
     vertexShader: `
       varying vec2 chart;
@@ -78,20 +80,20 @@ export function makeClouds(grid: ReliefGrid) {
         #include <colorspace_fragment>
       }`,
   });
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1000,600), material);
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1000, 600), material);
   mesh.rotation.x = -Math.PI / 2;
   mesh.position.set(500, 0, 300);
   mesh.renderOrder = 20;
   mesh.visible = false;
   function clearAround(areas: readonly DiscoveryArea[]) {
     ink.fillStyle = 'white';
-    ink.fillRect(0,0,mask.width,mask.height);
-    for (const [x,z,radius] of areas) {
-      const hole = ink.createRadialGradient(x,z,radius * .35,x,z,radius);
-      hole.addColorStop(0,'black');
-      hole.addColorStop(1,'transparent');
+    ink.fillRect(0, 0, mask.width, mask.height);
+    for (const [x, z, radius] of areas) {
+      const hole = ink.createRadialGradient(x, z, radius * 0.35, x, z, radius);
+      hole.addColorStop(0, 'black');
+      hole.addColorStop(1, 'transparent');
       ink.fillStyle = hole;
-      ink.fillRect(x-radius,z-radius,radius*2,radius*2);
+      ink.fillRect(x - radius, z - radius, radius * 2, radius * 2);
     }
     texture.needsUpdate = true;
   }

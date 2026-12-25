@@ -60,13 +60,19 @@ const surfaces = {
 } as const;
 
 export const assetIds: ReadonlySet<string> = new Set([
-  ...Object.keys(surfaces), 'shared:architecture/stone-arch', 'shared:shader/water',
+  ...Object.keys(surfaces),
+  'shared:architecture/stone-arch',
+  'shared:shader/water',
 ]);
 
 export const limestoneId = 'shared:material/limestone';
 export type DetailTier = 'overview' | 'region' | 'close';
 type MapSlot = 'map' | 'normalMap' | 'packed';
-export type LoadSurfaceTexture = (url: string, loaded: (texture: THREE.Texture) => void, failed: () => void) => void;
+export type LoadSurfaceTexture = (
+  url: string,
+  loaded: (texture: THREE.Texture) => void,
+  failed: () => void,
+) => void;
 
 export interface SurfaceLease {
   readonly map: THREE.Texture | null;
@@ -93,7 +99,13 @@ export function surfaceRepeat(id: string): number {
   return definition(id).repeat;
 }
 
-const blankLease: SurfaceLease = Object.freeze({ map: null, normalMap: null, packed: null, subscribe() {}, release() {} });
+const blankLease: SurfaceLease = Object.freeze({
+  map: null,
+  normalMap: null,
+  packed: null,
+  subscribe() {},
+  release() {},
+});
 
 function loadInBrowser(url: string, loaded: (texture: THREE.Texture) => void, failed: () => void) {
   new THREE.TextureLoader().load(url, loaded, undefined, failed);
@@ -118,12 +130,16 @@ export class SurfaceCache {
     let entry = this.entries.get(id);
     if (!entry) {
       const fresh: SurfaceEntry = {
-        maps: { map: null, normalMap: null, packed: null }, owners: new Set(), pending: 'packed' in spec ? 3 : 2, failed: false, evicted: false,
+        maps: { map: null, normalMap: null, packed: null },
+        owners: new Set(),
+        pending: 'packed' in spec ? 3 : 2,
+        failed: false,
+        evicted: false,
       };
       this.entries.set(id, fresh);
       this.request(fresh, 'map', spec.diffuse, load);
       this.request(fresh, 'normalMap', spec.normal, load);
-      if ('packed' in spec) this.request(fresh,'packed',spec.packed,load);
+      if ('packed' in spec) this.request(fresh, 'packed', spec.packed, load);
       entry = fresh;
     }
     const active = entry;
@@ -132,9 +148,15 @@ export class SurfaceCache {
     const update = () => listener?.();
     active.owners.add(update);
     return {
-      get map() { return released ? null : active.maps.map; },
-      get packed() { return released ? null : active.maps.packed; },
-      get normalMap() { return released ? null : active.maps.normalMap; },
+      get map() {
+        return released ? null : active.maps.map;
+      },
+      get packed() {
+        return released ? null : active.maps.packed;
+      },
+      get normalMap() {
+        return released ? null : active.maps.normalMap;
+      },
       // Subscribers receive the current state even when a scan was already cached.
       subscribe(next) {
         if (released) return;
@@ -174,18 +196,22 @@ export class SurfaceCache {
       entry.pending--;
     };
     try {
-      load(url, texture => {
-        if (entry.evicted) {
-          texture.dispose();
-          return;
-        }
-        texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-        texture.anisotropy = 4;
-        if (slot === 'map') texture.colorSpace = THREE.SRGBColorSpace;
-        entry.maps[slot] = texture;
-        entry.pending--;
-        for (const owner of entry.owners) owner();
-      }, failed);
+      load(
+        url,
+        (texture) => {
+          if (entry.evicted) {
+            texture.dispose();
+            return;
+          }
+          texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+          texture.anisotropy = 4;
+          if (slot === 'map') texture.colorSpace = THREE.SRGBColorSpace;
+          entry.maps[slot] = texture;
+          entry.pending--;
+          for (const owner of entry.owners) owner();
+        },
+        failed,
+      );
     } catch {
       failed();
     }

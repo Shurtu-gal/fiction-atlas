@@ -23,7 +23,10 @@ export const waterInkVertex = `
   }
 `;
 
-export const waterInkFragment = cutTest + waterPigment + /* glsl */`
+export const waterInkFragment =
+  cutTest +
+  waterPigment +
+  /* glsl */ `
   uniform sampler2D lakeField;
   uniform float waterPixelRatio;
   varying vec3 lakeSample;
@@ -73,7 +76,9 @@ export const waterSymbolVertex = `
   }
 `;
 
-export const waterSymbolFragment = cutTest + `
+export const waterSymbolFragment =
+  cutTest +
+  `
   uniform vec3 waterColour;
   varying vec2 chartPoint;
   void main() {
