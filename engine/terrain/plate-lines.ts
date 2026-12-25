@@ -41,6 +41,20 @@ export function nearbyRamparts(strokes:PlateLine[],origin:Point,scale:number,wid
   }));
 }
 
+// A barrier can reach beyond the local terrain. Its shadow must fade
+// with the same apron as the receiving surface at the edge of the sheet.
+export function fadeRampartShadow(material:THREE.MeshStandardMaterial){
+  const key=material.customProgramCacheKey(),prior=material.onBeforeCompile;
+  material.customProgramCacheKey=()=>key+'/rampart-shadow';
+  material.onBeforeCompile=(shader,renderer)=>{
+    prior.call(material,shader,renderer);
+    const lights=THREE.ShaderChunk.lights_fragment_begin.replace(
+      'directionalLightShadow.shadowIntensity,',
+      'directionalLightShadow.shadowIntensity * smoothstep(0.,.72,paperCoverage),');
+    shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_begin>',lights);
+  };
+}
+
 // Sample in the same chart frame as the ink. March along the line in
 // short spans so a crossing or cliff does not bury the whole parapet.
 export function rampart(lines:PlateLine[],origin:Point,scale:number,dry:Elevation,height:Elevation){

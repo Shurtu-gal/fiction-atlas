@@ -14,7 +14,7 @@ import { buildChartWoods } from './chart-woods.ts';
 import { chartStand, riversideGrove } from './stand.ts';
 import { compileCover, type LandCover } from './cover.ts';
 import { registerShelf,shelfField,shorelineCoverage,withSeaContours } from './coastal-ink.ts';
-import { strokePlate,rampart,nearbyRamparts,type PlateLine } from './plate-lines.ts';
+import { strokePlate,rampart,nearbyRamparts,fadeRampartShadow,type PlateLine } from './plate-lines.ts';
 import { buildSettlement } from './settlement.ts';
 import { bindPaperDetail,paintChartPaper,paperNoise,type Bedrock,type District } from './chart-art.ts';
 import * as THREE from 'three';
@@ -423,7 +423,10 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       const wall=rampart(spans,origin,scale,
         (x,z)=>-water.shoreDistance(origin[0]+x*scale,origin[1]+z*scale)/scale,
         (x,z)=>x<0||z<0||x>w||z>d ? chartHeight(x,z) : localHeight(x,z));
-      if(wall)details.add(wall);
+      if(wall){
+        details.add(wall);
+        if(mountain)fadeRampartShadow(material);
+      }
     }
     const cut=new THREE.Vector4(...origin,origin[0]+w*scale,origin[1]+d*scale);
     const patch={surface,water:drawWater(mesh,pigment,{origin,scale,network:water,channelInk:channelInk || undefined,substrate:recipe.land}),details,cut,pigment,height};
