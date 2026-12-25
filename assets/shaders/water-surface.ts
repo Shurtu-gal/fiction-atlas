@@ -98,7 +98,16 @@ export const waterSurfaceFragment = waterPigment + /* glsl */`
       vec2 along = vec2(across.y,-across.x);
       vec2 wind = vec2(dot(chartPoint,along)*1.8,dot(chartPoint,across)*4.6);
       vec2 wave = waterGradient(wind+vec2(1.7*wash,.77*warp));
-      normalXZ = (wave.x*along*.036+wave.y*across*.082)*resolve*(.22+.78*open);
+      // A second, short capillary ripple breaks the long crest into dashes.
+      // Both follow the wind in chart space and fade before aliasing.
+      float fine=1.-smoothstep(.038,.102,footprint);
+      vec2 capillary=waterGradient(wind*2.15+vec2(.9*warp,wave.x*.44));
+      float crest=wave.y+.52*fine*capillary.y;
+      normalXZ = (wave.x*along*.057+crest*across*.117)*resolve*(.54+.46*open);
+      float ridge=smoothstep(.27,1.14,crest+warp*.24);
+      float brokenLight=(.24+.76*warp)*(.42+.58*drifts)*resolve;
+      water+=vec3(.045,.085,.087)*brokenLight*(ridge-.17)*(.68+.32*open);
+      water*=1.+(.18*wave.y+.15*fine*capillary.y)*resolve*(.70+.30*open);
     }
     vec3 normal = normalize(vec3(normalXZ.x,1.,normalXZ.y));
     float fresnel = pow(1.-clamp(dot(eye,normal),0.,1.),3.);
@@ -110,9 +119,9 @@ export const waterSurfaceFragment = waterPigment + /* glsl */`
       // Soft angular response for the sky's bright patch plus broken crests.
       // A lake keeps a broad reflection, a coast breaks it into shorter strokes.
       vec3 halfVector = normalize(eye+sunDirection);
-      float sunlight = pow(max(0.,dot(normal,halfVector)),mix(22.,43.,calm));
-      float sparkle = (.26+.38*warp)*(.43+.57*open);
-      water += vec3(.071,.091,.079)*sunlight*resolve*sparkle;
+      float sunlight = pow(max(0.,dot(normal,halfVector)),mix(23.,39.,calm));
+      float sparkle = smoothstep(.034,.134,length(normalXZ))*(.31+.69*warp);
+      water += vec3(.64,.62,.48)*sunlight*resolve*sparkle;
     }
     float currentDetail = resolve*(1.-smoothstep(.039,.145,footprint));
     if (flow*currentDetail > .006) {

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { landscapeLight } from './landscape-light.ts';
 import { waterSurfaceFragment, waterSurfaceVertex } from '../../assets/shaders/water-surface.ts';
 import { waterSurfaceField } from '../terrain/water-detail.ts';
 import type { WaterNetwork, WaterPoint } from '../terrain/water.ts';
@@ -62,7 +63,7 @@ export function drawWater(surface: THREE.PlaneGeometry, blend: { value: number }
       detailBlend: blend,
       chartOrigin: { value: new THREE.Vector2(...origin) },
       chartScale: { value: scale },
-      sunDirection: { value: new THREE.Vector3(-67, 78, -53).normalize() },
+      sunDirection: { value: new THREE.Vector3(...landscapeLight(0,0).sun) },
       substrate: { value: new THREE.Color(substrate) },
       waterPixelRatio: pixelRatio,
     },

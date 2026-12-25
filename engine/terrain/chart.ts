@@ -99,7 +99,17 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   }
   function build(panel:MapPanel|undefined,origin:Point,scale:number,grid:ReliefGrid,texture:THREE.Texture,redraw?:()=>void,roads?:readonly (readonly Point[])[]):RegionalTerrain {
     const close=Boolean(panel?.approach || panel?.town || panel?.geography?.kind==='city');
-    const mesh=new THREE.PlaneGeometry(w,d,close?288:180,close?216:135).rotateX(-Math.PI/2).translate(w/2,0,d/2);
+    // At the narrowest channels both columns of the coarse mesh can fall
+    // on dry ground. Resolve the original signed bed on a finer lattice
+    // near banks without increasing the cost of a city or an inland patch.
+    let bankNearby=false;
+    if(!panel && mountain){
+      for(let j=9;j<d && !bankNearby;j+=12)for(let i=6;i<w;i+=12){
+        if(Math.abs(terrainShore(origin[0]+i,origin[1]+j))<9){bankNearby=true;break}
+      }
+    }
+    const columns=bankNearby?360:close?288:180;
+    const mesh=new THREE.PlaneGeometry(w,d,columns,columns*.75).rotateX(-Math.PI/2).translate(w/2,0,d/2);
     const p=mesh.getAttribute('position'), target=p.clone();
     const attributes=new Float32Array(p.count*4), uv=mesh.getAttribute('uv');
     let controls:THREE.DataTexture|undefined;

@@ -17,6 +17,23 @@ const texture = new THREE.Texture();
 const grid = {columns:3,rows:2,heights:[-1.5,0,1,-1.5,0,1]};
 const town:MapPanel = { id:'quayside',name:'Quayside',terrain:[],schematicTown:true };
 
+test('an unmarked narrow stream has a continuous wet bed between the coarse chart columns',()=>{
+  const stream:Point[]=[[540+1/3,252],[540+1/3,348]];
+  const profile=chartScene(estuary,{...recipe,water:[...recipe.water,{
+    id:'brook',kind:'river',geometry:{type:'line',points:stream.map(frameFor(estuary.bounds).fromChart),width:.54},
+    release:'permanent',precision:'schematic',source:'Fixture',importance:'ordinary',
+  }]});
+  const patch=profile.buildOpenTerrain(540,300,grid,texture,()=>()=>0);
+  const {geometry}=patch.surface;
+  const p=geometry.morphAttributes.position![0];
+  const {widthSegments:nx,heightSegments:nz}=geometry.parameters;
+  for(let row=30;row<nz-30;row++){
+    const at=row*(nx+1)+nx/2;
+    assert.ok(p.getY(at+1)<0 || p.getY(at)<0,'no dry crossbars');
+    assert.ok(p.getY(at-2)>0 && p.getY(at+3)>0,'both banks stay dry');
+  }
+});
+
 function settlementTransforms(patch:ReturnType<ReturnType<typeof chartScene>['buildRegionalTerrain']>) {
   const boxes:THREE.Box3[]=[];
   patch.details.traverse(obj=>{
