@@ -5,6 +5,9 @@ import type { WaterPoint } from '../../engine/terrain/water.ts';
 // while leaving the regional projection and every existing place anchor in place.
 export const shoreArcs = new Map<number, readonly (readonly WaterPoint[])[]>([
   [1, [
+    // The Calach coast sits seaward of the broken northern ridge belts.
+    [[97,321],[101,319],[105,318.3],[107.6,319.2],[107.7,321.1],[110.2,321.6],
+      [111.2,318.8],[116,317]],
     [[273,328],[276,324],[275,318],[280,315],[281,310],[286,315],[285,320],[289,322]],
     [[323,337],[329,341],[328,348],[333,350],[336,356],[332,360],[331,364],[328,371]],
     [[343,406],[348,411],[347,416],[353,419],[357,426],[353,429],[349,431],[353,438],[350,446]],

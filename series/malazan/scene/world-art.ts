@@ -394,7 +394,8 @@ function paintedRelief(elevations: readonly number[]) {
       for (let channel = 0; channel < 3; channel++) {
         const middle = palette[0][channel] * (1 - low) + palette[1][channel] * low;
         const dry = (channel===0?202:channel===1?164:101)+(brush-.5)*28;
-        const meadow = middle+(ground.wetColor[channel]-middle)*ground.wet*(1-low*.68)*.82;
+        const scrub = middle+(ground.heathColor[channel]-middle)*ground.heath*(1-low*.8)*.71;
+        const meadow = scrub+(ground.wetColor[channel]-scrub)*ground.wet*(1-low*.68)*.82;
         const sandstone = meadow+(dry-meadow)*arid*(1-low)*.81;
         const clay = sandstone+(ground.dryColor[channel]-sandstone)*ground.dry*(1-low*.6)*(cool ? .58 : .94);
         const surface = clay+(ground.coldColor[channel]-clay)*ground.frost*.88;

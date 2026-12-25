@@ -26,6 +26,14 @@ test('the revised Fist and Falari cuts retain their dividing shores and islands'
   checkSurface([[562,392],[585,449],[533,247],[538.8,273.3],[562,266],[543,321]],false);
 });
 
+test('the Bluerose Sea has an open reach around islands and shoreline settlements', () => {
+  checkSurface([[149,358],[151.5,357.7],[156.7,358.9],[162.3,347.9],[166.5,359]],true);
+  checkSurface([[159,341],[154.5,348],[152,352],[167,354.5],[170,349],
+    [156.4,357.3],[161.7,351],[158.65,353.65]],false);
+  assert.ok(surveyedCrests(139,349)>surveyedCrests(145,354)+3);
+  assert.ok(surveyedCrests(115,325)>surveyedCrests(118,331)+2);
+});
+
 test('the unsurveyed polar land continues beyond the southern chart edge', () => {
   for (const z of [598,600,605]) {
     checkSurface(Array.from({length:11},(_,i)=>[i*100,z]),false);
