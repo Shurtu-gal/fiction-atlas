@@ -21,7 +21,7 @@ Build one reader and renderer that can open a folder for any series. The [target
 
 ## Current handoff
 
-The [engine](docs/goal2-verification.md), [art foundations](docs/goal2b-verification.md), [initial Malazan inventory](docs/goal3-verification.md) and [import trials](docs/goal4-verification.md) established the earlier baselines. [Inheritance](docs/goal5-verification.md) and [Middle-earth](docs/goal6-verification.md) passed the earlier technical checks. **Goals 5 and 6 are reopened. Goal 7 is unfinished.** The [partial handoff](docs/goal7-verification.md) records the previous build. The [latest settlement survey](docs/settlement-survey.md) covers all 95 settlement records and all 38 sheet appearances. The three verdicts list the remaining checks.
+The [engine](docs/goal2-verification.md), [art foundations](docs/goal2b-verification.md), [initial Malazan inventory](docs/goal3-verification.md) and [import trials](docs/goal4-verification.md) established the earlier baselines. [Inheritance](docs/goal5-verification.md) and [Middle-earth](docs/goal6-verification.md) passed the earlier technical checks. **Goals 5 and 6 are reopened. Goal 7 is unfinished.** The [partial handoff](docs/goal7-verification.md) records the previous build. The [baseline settlement survey](docs/settlement-survey.md) covers all 95 settlement records and all 38 sheet appearances. The three verdicts list the remaining checks.
 
 Treat 5–7 as one coordinated phase with three separate decisions. Apply the [new acceptance criteria](FIRST-PASS.md) to all three. Review the series in parallel and integrate small changes in turn. Use the [first matched comparison](docs/first-pass-comparison.md) and [fourteen further approaches](docs/settlement-comparison.md) to guide the checks of smaller settlements and regional connections. Compare each atlas to its original sheets before relying on counts. Continue across all regions, including modest towns and landmarks outside the city category. Finish in goal order. Check every mapped place against the same standard, including features absent from the starting inventory. Use region and feature records to direct artwork toward the weakest remaining areas. The original examples are regression tests. Do not begin Goal 8 until all three have passed.
 
@@ -33,23 +33,38 @@ Follow [the map-space rules](docs/map-spaces.md) in the importer, map views and 
 
 The approved sequence covers 2, 2B, 3, 4, the coordinated 5–7 reviews, 8, 8B, 9 and 9B. Preserve a separate working build and evidence per handoff. Resume only when the goal is active. A project file cannot restart a paused session.
 
-**Hard reserve.** Protect the greater of 3,000 credits and 10% of the full individual allowance, rounded up. Keep the starting allowance as the reference throughout the run. The available status check reads the member's remaining allowance across work. It does not expose an enforceable per-project credit cap. A token budget cannot guarantee a credit reserve. A check between batches cannot prevent an in-flight charge. If an absolute guarantee is required, begin unattended execution only once an enforceable limit protecting that reserve has been confirmed. Never change workspace billing controls automatically.
+### Approved budget · option 3
 
-### Revised plan for the remaining work
+**One cumulative ceiling of 7,000 credits** applies from the original revised offer, including planning, prior work under that offer, research, delegated work, verification and handoffs. The reader approved option 3 on 25 December 2026. It replaces the former 4,000 account stop and the earlier 3,000 or 10% reserve. The earlier 9,000 plan and any transfer from Goals 2–4 are historical. Never add them to this ceiling or restart the count on resumption.
 
-The reader offered **7,000 credits** and asked to protect the later stages. The approved ceiling covers the remaining sequence, starting at the offer. It replaces the unspent portion of the earlier allowance. Never add the two budgets. Include the agreed transfer of up to 500 unused credits from Goals 2–4 in the ceiling. Do not assume savings twice.
-
-| Stage | Maximum credits within 7,000 | What remains protected |
+| Stage | Allocation within 7,000 | Scope |
 | --- | ---: | --- |
-| 5–7 together | 3,100 | All regions, source comparisons, materials, models, verification and handoff |
+| 5–7 and shared corrections | 3,100 | Includes spend since the offer, the four-world scale review, outstanding first passes and sign-off |
 | 8 | 1,450 | Story, sightings, armies, routes and history |
-| 8B | 900 | Full independent geographic comparison |
+| 8B | 900 | Full independent geographic comparison beginning with Seven Cities |
 | 9 | 650 | Performance, accessibility and the reader study |
 | 9B | 900 | Final artwork, performance review and the last Stormlight trial |
+| **Total** | **7,000** | **3,900 remains protected for Goals 8–9B while 5–7 are open** |
 
-**The live limit takes precedence.** Before any batch, use the smaller of the remaining approved project allowance and the live balance above the greater of the 4,000 stop and the protected reserve. Subtract all unspent protected later allocations and headroom for work in flight, review and handoff. If nothing remains, save the outstanding checks and stop. Count observed decreases conservatively, including planning and other activity. Document the original and revised readings privately. Never assume a reset, refund or increase is available to spend.
+The credit meter covers the member’s other work too. In the ignored private handoff, carry forward the prior cumulative decrease and the last verified reading. Add each subsequent decrease once. On an unchanged allowance with no increases, this equals the original offer reading minus the current reading. Never credit a reset, refund or increase. Hold and reconcile an unexplained change before continuing. Never change billing controls.
 
-Share the usable 5–7 pool across all three worlds. Start with 30% each for Inheritance and Middle-earth and 40% for Ice and Fire as planning estimates, including common tools. Direct subsequent work by measured gaps, preserve verification for every series and make no transfer from the protected 3,900. At each handoff record how much work is still open.
+Before a batch, compute the lower of the remaining project ceiling and the live available balance. Deduct unspent protected later allocations and expected pending charges. Also limit spending to the current stage’s unspent allocation. While 5–7 are open, the ordinary calculation is 3,100 minus cumulative usage since the offer, subject to actual availability. Include review, verification and handoff in the forecast. Start only work that fits. Keep readings private and document the arithmetic. Release each later allocation only to its own stage.
+
+### Working distribution for the next pass
+
+Plan up to 1,800 credits of the remaining 5–7 allowance, subject to a fresh reading. These are adjustable estimates within the shared stage. They confer no additional credit. Keep any difference available for delayed charges, verification and handoff. If less is available, reduce or reorder the next batch and keep unfinished checks visible.
+
+| Work | Planning credits | What earns the next step |
+| --- | ---: | --- |
+| Shared scale, terrain and materials | 350 | Matched comparisons in all four worlds, a continuous descent and a working approach without labels |
+| Malazan | 200 | Apply shared fixes to existing city and town views, check water, districts, gates and street scale against plans |
+| Inheritance | 300 | Towns and ports, wooded settlements, mountain relief and outstanding river joins |
+| Middle-earth | 300 | Occupied terraces, hillside settlements, river crossings and survey margins |
+| Ice and Fire | 450 | Castle complexes, urban districts, ports, islands, map edges and chapter-specific changes |
+| Review and regression | 200 | Same-build comparisons at both widths, independent evidence, checkpoint tests and individual verdicts |
+| **Total** | **1,800** | **Forecast only. Stop at the actual remaining allowance.** |
+
+Rebalance within this pass by evidence after each small verified batch. Resolve issues shared by multiple worlds first. Preserve the review allocation until the costs of verification are known. If the stage runs short, report the unfinished places and estimates. Keep the 3,900 for later work intact.
 
 ### Original allocation for reconciliation
 
@@ -75,7 +90,7 @@ The original 900 for 8B came from Goals 2 (100), 2B (150), 3 (300) and 4 (350). 
 ### Handoff between goals
 
 1. Verify a fresh remaining amount before a goal, after each small batch, before extra agents or expensive work and at handoff. Include all observed decreases conservatively, even if another task contributed. Keep exact account readings in private session notes. Avoid a committed account ledger.
-2. Calibrate using the first small batch. Forecast the next batch plus verification and handoff. Do not begin if it could exceed the remaining stage allocation, total allocation or early stop threshold. Hold on missing or stale data, a reset, an unexplained balance increase or a changed limit. Preserve a handoff, retry readings for 5–10 minutes and reconcile the original spend before continuing. A reset does not grant a fresh budget.
+2. Calibrate using the first small batch. Forecast the next batch plus verification and handoff. Do not begin if it could exceed the remaining stage allocation, cumulative ceiling or live available balance. Hold on missing or stale data, a reset, an unexplained balance increase or a changed limit. Preserve a handoff, retry readings for 5–10 minutes and reconcile the original spend before continuing. A reset does not grant a fresh budget.
 3. Save the working build, verification results, remaining uncertainties and next action. If the goal passes, the budget check passes and the sequence has standing authorization, advance to the next goal without another routine approval. Keep the original acceptance criteria. When a goal needs more budget, leave it unfinished and report the gap. Never spend the reserve to force a pass.
 4. Stop for a required human action, an unavailable safeguard or evidence that cannot be obtained independently. For example, the final first-time reader study requires a real participant. Never infer a reader result from an automated test.
 
