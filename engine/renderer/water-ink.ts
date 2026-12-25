@@ -46,7 +46,7 @@ function fillGeometry(rings: readonly (readonly WaterPoint[])[], height: GroundH
   return geometry;
 }
 
-function lineBatch(size: number, color: number, linewidth: number, worldUnits: boolean, blendOnce: boolean) {
+function lineBatch(size: number, color: number, linewidth: number, worldUnits: boolean, projected: boolean) {
   const capacity = Math.max(1, size);
   const geometry = new LineSegmentsGeometry().setPositions(new Float32Array(capacity * 6));
   const buffer = (geometry.getAttribute('instanceStart') as THREE.InterleavedBufferAttribute).data;
@@ -54,7 +54,7 @@ function lineBatch(size: number, color: number, linewidth: number, worldUnits: b
   const parameters = new THREE.InstancedBufferAttribute(new Float32Array(capacity * 3), 3);
   parameters.setUsage(THREE.DynamicDrawUsage);
   geometry.setAttribute('waterParameters', parameters);
-  const material = new LineMaterial({ color, linewidth, worldUnits, transparent: true, depthWrite: false, depthTest: false, alphaToCoverage: !blendOnce });
+  const material = new LineMaterial({ color, linewidth, worldUnits, transparent: true, depthWrite: false, depthTest: false });
   // Chart ink is a continuous overlay. The sampled relief may rise above a
   // chord between samples. The cut mask hands off to the depth-tested bed.
   const useChannelWidth = (shader: string) => worldUnits
@@ -68,7 +68,7 @@ function lineBatch(size: number, color: number, linewidth: number, worldUnits: b
   material.fragmentShader = 'varying float vWaterWeight; varying float vWaterWidth;\n'
     + useChannelWidth(material.fragmentShader).replace('gl_FragColor = vec4( diffuseColor.rgb, alpha );',
       'gl_FragColor = vec4( diffuseColor.rgb, alpha * vWaterWeight );');
-  if (blendOnce) {
+  if (projected) {
     // Project a continuous pen at each shared vertex. A section-by-section
     // switch between a hairline and a world-space tube leaves holes at bends.
     if(!worldUnits) material.vertexShader=material.vertexShader.replace('offset *= linewidth;',`
@@ -78,11 +78,11 @@ function lineBatch(size: number, color: number, linewidth: number, worldUnits: b
       // river covering the terrain outside a close-up sheet.
       offset *= clamp(projectedWidth, linewidth, 6.0);
     `);
-    // Preserve the derivative-based soft edge without also sending the
-    // faded opacity to multisample coverage during normal alpha blending.
-    material.defines.WATER_SOFT_EDGE = '';
-    material.fragmentShader = material.fragmentShader.replace(/USE_ALPHA_TO_COVERAGE/g, 'WATER_SOFT_EDGE');
   }
+  // Keep derivative-based soft edges on both pens. Sending a partially
+  // faded river to multisample coverage as well stipples the channel.
+  material.defines.WATER_SOFT_EDGE = '';
+  material.fragmentShader = material.fragmentShader.replace(/USE_ALPHA_TO_COVERAGE/g, 'WATER_SOFT_EDGE');
   const mesh = new LineSegments2(geometry, material);
   mesh.frustumCulled = false;
   mesh.renderOrder = 2;

@@ -58,9 +58,15 @@ export const seaContours = waterPigment + /* glsl */`
     float ahead = 12.*textureGrad(coastField,uv+stepUV*min(6.,2.6/max(.01,length(derivative))),uvX,uvY).r;
     float space = smoothstep(.20,1.60,ahead-d);
     float detail = smoothstep(.046,.19,scale)*(1.-smoothstep(2.1,5.,scale));
-    float fracture = .26+.74*smoothstep(.29,.83,seams);
-    float ink = coastStroke(d,2.24,css)*(.34+.43*space)*(.51+.49*shelfWash)
-      + coastStroke(d,5.8,css)*space*fracture*(1.-smoothstep(.38,1.37,scale))*.42;
-    return mix(coast,vec3(.25,.53,.52),ink*wet*detail*.12);
+    // Let the offset follow broad sandbanks rather than tracing another
+    // exact copy of every inlet. The deeper stroke breaks into short runs.
+    float swell = waterWash(p*.063+1.4*shelfWash);
+    float inner = 2.34+.87*(swell-.5)+.44*(shelfWash-.5);
+    float outer = 5.36+1.68*(swell-.5)+.7*(shelfWash-.5);
+    float fade = .23+.77*smoothstep(.17,.66,seams*.48+shelfWash*.52);
+    float ink = coastStroke(d,inner,css)*(.25+.75*space)*fade
+      + coastStroke(d,outer,css)*space*.78*smoothstep(.17,.62,shelfWash)
+      + coastStroke(d,8.1+1.5*(swell-.5),css)*space*.44*smoothstep(.44,.8,swell);
+    return mix(coast,vec3(.33,.58,.51),ink*wet*detail*.29);
   }
 `;

@@ -239,7 +239,10 @@ function nearMaterial(texture: THREE.Texture, blend: { value: number }, datum: n
         float line = 1.0 - smoothstep(pixel * .26, pixel * 1.12, bandEdge);
         float slopeInk = line * smoothstep(1.35, 2.2, reliefPoint.y - localDatum) * (1.0 - smoothstep(.08, .52, pixel));
         vec3 pigment = vPigment.rgb * (1.0 - slopeInk * .23);
-        float coverage = mix(1., terrainTint, smoothstep(.04, .46, reliefPoint.y));
+        // The chart is the visible seabed during the morph. Beach sand
+        // belongs on the exposed side of the *current* waterline only.
+        float coverage = smoothstep(.0, .105, reliefPoint.y)
+          * mix(1., terrainTint, smoothstep(.04, .46, reliefPoint.y));
         diffuseColor.rgb = chartPaint(mix(diffuseColor.rgb, pigment, vPigment.a * detailBlend * coverage), vMapUv);
         diffuseColor.rgb = basinPaint(diffuseColor.rgb, vMapUv, vPigment.a * detailBlend);`,
       );

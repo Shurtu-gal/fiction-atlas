@@ -42,16 +42,18 @@ export const waterInkFragment = cutTest + waterPigment + /* glsl */`
     float pixel = max(.0005,waterPixelRatio*length(vec2(length(dFdx(chartPoint)),length(dFdy(chartPoint))))*.7071/lakeSample.z);
     float span = 1./pixel;
     // Let the lake register as a continuous blue shape at a distance,
-    // then reveal the shelf and a single broken depth line as it opens up.
+    // then reveal the shelf and broken depth lines as it opens up.
     float detailed = smoothstep(16.,44.,span);
     float edge = max(.0006,length(vec2(dFdx(d),dFdy(d)))*waterPixelRatio);
     float wash = waterWash(chartPoint*vec2(.42,.59));
     float longGrain = waterWash(chartPoint*vec2(.21,.97)+.33*wash);
     float shelf = exp(-max(0.,d)*mix(10.,14.,wash));
     vec3 pigment = mix(basinDeep,basinShelf,shelf*.94);
-    float tidemark = contour(d,.087,edge)*detailed*(.25+.75*wash);
-    float deepLine = contour(d,.206,edge)*smoothstep(54.,120.,span)*smoothstep(.39,.81,longGrain);
-    pigment = mix(pigment,vec3(.24,.43,.41),.105*tidemark+.055*deepLine);
+    float shoal = waterWash(chartPoint*.124);
+    float tidemark = contour(d,.078+.024*(shoal-.5),edge)*detailed*(.50+.50*wash);
+    float deepLine = contour(d,.166+.037*(shoal-.5),edge)*smoothstep(32.,84.,span)
+      *smoothstep(.12,.72,.58*longGrain+.42*wash);
+    pigment = mix(pigment,vec3(.33,.55,.49),.235*tidemark+.187*deepLine);
     pigment *= 1.+detailed*(.13*(wash-.5)+.08*(longGrain-.5));
     float bank = (1.-smoothstep(.16*edge,1.44*edge,d))*smoothstep(8.,18.,span);
     pigment *= 1.-.32*bank;

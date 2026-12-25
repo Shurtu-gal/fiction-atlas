@@ -72,7 +72,12 @@ export const waterSurfaceFragment = waterPigment + /* glsl */`
     float calm = body.z;
     float flow = min(1.,length(body.xy));
     float open = (1.-calm)*(1.-flow);
-    float centre = smoothstep(1.3,3.4,depth/(edge*waterPixelRatio));
+    // At a narrow channel's medial axis the slope flips from bank to
+    // bank within one triangle. Using its reciprocal for colour there
+    // would draw the bed triangulation as dark diagonal teeth.
+    float channel = smoothstep(.08,.52,flow);
+    float centre = mix(smoothstep(1.3,3.4,depth/(edge*waterPixelRatio)),
+      smoothstep(.001,.063,depth*chartScale),channel);
     vec3 bottom = mix(vec3(.30,.35,.234),substrate,.42);
     float tint = clamp(dot(bedPigment,vec3(.21,.72,.07)),0.,.8);
     bottom *= .92+.25*tint*(1.-flow);
@@ -83,21 +88,27 @@ export const waterSurfaceFragment = waterPigment + /* glsl */`
     float silt = waterWash(chartPoint*vec2(.45,.71));
     float wash = waterWash(chartPoint*vec2(.072,.098)+silt*.26);
     vec3 water = mix(deep,shelf,exp(-opticalDepth*(.92+.48*wash))*centre);
-    water += lightThroughWater*bottom*vec3(.37,.59,.57)*bedsVisible*(.85+.32*silt);
+    water += lightThroughWater*bottom*vec3(.37,.59,.57)*bedsVisible*(.85+.32*silt)*(1.-.72*channel);
+    water = mix(water,vec3(.023,.125,.175),.49*channel);
     float drifts = waterWash(chartPoint*vec2(.15,.51)+.85*wash);
     water *= .84+.23*wash+.10*drifts;
 
     // At oblique angles the painted sky becomes visible along the surface.
     // Suppress unresolved waves, maintaining the same colour at both pixel densities.
     vec3 eye = normalize(cameraPosition-worldPoint);
-    float resolve = (1.-smoothstep(.041,.24,footprint))*centre;
+    // The smallest crests need several samples across their short axis.
+    // Fade the specular response first, before a camera tilt turns the
+    // undersampled normals into parallel rows of bright dashes.
+    float resolve = (1.-smoothstep(.036,.148,footprint))*centre;
     float warp = waterWash(chartPoint*vec2(.49,.62));
     vec2 normalXZ = vec2(0.);
     if (resolve > .005) {
-      vec2 across = vec2(-.44,.90);
+      vec2 across = normalize(vec2(-.32+.54*(wash-.5),.94));
       vec2 along = vec2(across.y,-across.x);
-      vec2 wind = vec2(dot(chartPoint,along)*1.8,dot(chartPoint,across)*4.6);
-      vec2 wave = waterGradient(wind+vec2(1.7*wash,.77*warp));
+      // Warp a fixed phase, never multiply the large chart coordinates
+      // by a spatially varying rotation.
+      vec2 wind = mat2(1.7,-1.41,.55,4.1)*chartPoint;
+      vec2 wave = waterGradient(wind+vec2(1.7*wash,1.53*warp+1.3*drifts));
       // A second, short capillary ripple breaks the long crest into dashes.
       // Both follow the wind in chart space and fade before aliasing.
       float fine=1.-smoothstep(.038,.102,footprint);
@@ -121,7 +132,8 @@ export const waterSurfaceFragment = waterPigment + /* glsl */`
       vec3 halfVector = normalize(eye+sunDirection);
       float sunlight = pow(max(0.,dot(normal,halfVector)),mix(23.,39.,calm));
       float sparkle = smoothstep(.034,.134,length(normalXZ))*(.31+.69*warp);
-      water += vec3(.64,.62,.48)*sunlight*resolve*sparkle;
+      float glint = (1.-smoothstep(.028,.086,footprint))*smoothstep(.22,.78,drifts);
+      water += vec3(.46,.48,.38)*sunlight*glint*resolve*sparkle;
     }
     float currentDetail = resolve*(1.-smoothstep(.039,.145,footprint));
     if (flow*currentDetail > .006) {
@@ -140,13 +152,13 @@ export const waterSurfaceFragment = waterPigment + /* glsl */`
     // edge, with neither treatment crossing the open join to a chart stroke.
     float shorePx = depth/(edge*waterPixelRatio);
     float tide = (1.-smoothstep(1.1,2.55,shorePx))*smoothstep(.15,.87,shorePx);
-    float rim = (1.-smoothstep(.095,.36,footprint))*tide*bank;
+    float rim = (1.-smoothstep(.042,.136,footprint))*tide*bank*(1.-channel);
     if (rim > .001) {
       float lace = waterWash(chartPoint*vec2(6.3,8.8));
       float fresh = (1.-calm)*open*smoothstep(.32,.77,lace);
       water = mix(water,vec3(.57,.72,.65),rim*(.035+.38*fresh));
     }
-    float opacity = smoothstep(.04,.94,waterBed.y)*smoothstep(0.,.9*edge,depth);
+    float opacity = smoothstep(.24,.96,waterBed.y)*smoothstep(0.,.9*edge,depth);
     opacity *= mix(smoothstep(0.,.96,depth),1.,bank);
     gl_FragColor = vec4(water,opacity);
     #include <tonemapping_fragment>
