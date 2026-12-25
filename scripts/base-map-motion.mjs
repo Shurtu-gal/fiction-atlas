@@ -1,4 +1,5 @@
 // Run from the checkout with node scripts/base-map-motion.mjs motion-final 4263 [world ...]
+import {reviewFolder} from './base-map-frames.mjs';
 import {chromium} from 'playwright';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {spawn} from 'node:child_process';
@@ -14,8 +15,10 @@ const worlds={
   asoiaf:['Ice & Fire','Winterfell','winterfell'],
 };
 assert(/^[a-z0-9-]+$/.test(folder) && /^\d+$/.test(port) && requested.every(w=>Object.hasOwn(worlds,w)));
-const dir=resolve('.review/maps-3',folder);
-mkdirSync('.review/maps-3',{recursive:true});
+const round=process.env.ATLAS_REVIEW_ROUND??'3';
+assert(round.startsWith('3'));
+const root=reviewFolder(round),dir=resolve(root,folder);
+mkdirSync(root,{recursive:true});
 mkdirSync(dir); // Never replace an existing recording.
 const viewport={width:1280,height:800}, fps=30;
 const browser=await chromium.launch({channel:process.env.FICTION_ATLAS_BROWSER_CHANNEL||'chrome',headless:true,args:['--enable-precise-memory-info']});

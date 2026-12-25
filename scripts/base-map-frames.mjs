@@ -1,3 +1,12 @@
+// Each lettered revision gets its own directory. Never recapture an
+// accepted baseline when adjusting a new candidate.
+export function reviewFolder(round){
+  if(round==='1')return '.review/maps-2/';
+  if(round==='2')return '.review/maps-2b/';
+  if(/^3[a-z]?$/.test(round))return '.review/maps-'+round+'/';
+  throw Error('Unknown review round');
+}
+
 // Use the same centre and field of view for both revisions. The old and
 // new registrations deliberately move physical features within these views.
 export const areas={

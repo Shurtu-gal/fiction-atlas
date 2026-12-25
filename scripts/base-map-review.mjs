@@ -1,20 +1,19 @@
 // Round 3 reader and reader-before capture the untouched app. Other labels
 // exercise the chart renderer alone at fixed, repeatable camera positions.
 import {chromium} from 'playwright';
-import {areas,views} from './base-map-frames.mjs';
+import {areas,views,reviewFolder} from './base-map-frames.mjs';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
 const round=process.env.ATLAS_REVIEW_ROUND??'1';
-assert(['1','2','3'].includes(round));
-const [label,port=round==='3'?'4263':'4257',...requested]=process.argv.slice(2);
+const root=reviewFolder(round),third=round.startsWith('3');
+const [label,port=third?'4263':'4257',...requested]=process.argv.slice(2);
 assert(label && /^[a-z0-9-]+$/.test(label) && /^\d+$/.test(port) && requested.every(w=>Object.hasOwn(areas,w)));
-const reader=round==='3' && ['reader','reader-before'].includes(label);
-const root={1:'.review/maps-2/',2:'.review/maps-2b/',3:'.review/maps-3/'}[round];
+const reader=third && ['reader','reader-before'].includes(label);
 const dir=root+label;
 mkdirSync(root,{recursive:true});
 // Fail before launching Chrome if this round's evidence already exists.
-mkdirSync(dir,{recursive:round!=='3'});
+mkdirSync(dir,{recursive:!third});
 const origin='http://127.0.0.1:'+port;
 const browser=await chromium.launch({channel:process.env.FICTION_ATLAS_BROWSER_CHANNEL||'chrome',headless:true});
 const errors=[],results=[];

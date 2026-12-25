@@ -2,10 +2,11 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync,writeFileSync} from 'node:fs';
 
-import {views} from './base-map-frames.mjs';
-const third=process.env.ATLAS_REVIEW_ROUND==='3';
+import {views,reviewFolder} from './base-map-frames.mjs';
+const round=process.env.ATLAS_REVIEW_ROUND??'1';
+const third=round.startsWith('3');
 const second=third||process.env.ATLAS_REVIEW_ROUND==='2';
-const root=third?'.review/maps-3/':second?'.review/maps-2b/':'.review/maps-2/';
+const root=reviewFolder(round);
 const baseline=second&&!third?'previous':'before';
 const worlds={
   malazan:['Malazan','Seven Cities','Follow the north coast between the two seas and look for the low country between the mountain belts.'],
@@ -88,7 +89,7 @@ i:after{content:'‹  ›';font:20px/34px Georgia;text-align:center;position:abs
 @media(max-width:650px){body{font-size:13px}button,select{padding:7px 9px}.tools{gap:5px}}
 </style>
 <main>
-<header><div><small>Fiction Atlas &nbsp; / &nbsp; Base maps &nbsp; / &nbsp; ${third?"03":second?"02":"01"}</small><h1>Four worlds in relief</h1></div>
+<header><div><small>Fiction Atlas &nbsp; / &nbsp; Base maps &nbsp; / &nbsp; ${third?"0"+round:second?"02":"01"}</small><h1>Four worlds in relief</h1></div>
 <div class="tools"><select id="world" aria-label="World">${Object.entries(worlds).map(([id,[name]])=>'<option value="'+id+'">'+name+'</option>').join('')}</select>
 <select id="scale" aria-label="Map scale"></select>
 <select id="width" aria-label="Window size"><option value="1280">Desktop · 1280</option><option value="680">Split · 680</option></select></div></header>
