@@ -16,3 +16,16 @@ dialog{width:min(96vw,1400px);max-width:96vw;background:var(--paper);color:inher
 .duo{grid-template-columns:repeat(2,minmax(0,1fr))}#content article{margin:.9rem auto;max-width:980px;overflow-wrap:anywhere}#content img{background:#dfdfd6;max-height:57vh;object-fit:contain;width:100%}a{color:#145e60;text-underline-offset:3px}
 #more{display:block;margin:1.5rem auto}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce8133;outline-offset:-3px}
 @media(max-width:650px){main{padding-top:1rem}.duo{gap:.7rem}.duo article{font-size:.86rem}.duo h3{font-size:1.1rem}.duo img{max-height:32vh}.duo button{padding:.4rem}.controls label{flex-basis:120px}dialog{padding:0 .7rem 1rem}}
+#content .inspect{width:100%;height:clamp(210px,50vh,630px);background:#e6e6dd;position:relative;overflow:auto;overscroll-behavior:contain}
+#content .inspect::before{content:"";display:block;width:var(--w,0);height:var(--h,0)}
+#content .inspect img{position:absolute;max-height:none;max-width:none;width:auto;background:none}
+#content article{min-width:0;width:100%}
+.image-tools{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.5rem 0 1.1rem}
+.image-tools input{padding:0;flex:1 1 58px;accent-color:#174e4a}
+.image-tools button,#content article>button{font-size:.84rem;padding:.5em .7em;margin:.12rem;white-space:normal;overflow-wrap:anywhere}
+.credit{padding:.35rem .9rem;font-size:.75rem;display:block;background:#e6ede6;color:#305b50;width:100%;text-align:left}
+#content details{margin:1.1rem auto;padding:.6rem;border-block:1px solid var(--rule);font-size:.88rem}
+#previous{margin-right:auto}#caption{flex:1}
+@media(max-width:650px){#content .duo .inspect,.duo .inspect{height:31vh}dialog form h2{font-size:1.1rem}dialog form button{padding:.5rem}.duo .image-tools input{width:100%;flex-basis:78%}.duo .image-tools{gap:.2rem}}
+
+#content article p{white-space:pre-line}#content .study{display:block;text-align:left;width:100%;margin:.5rem auto;background:transparent;border-color:var(--rule)}#content .study:hover{background:#174e4a}

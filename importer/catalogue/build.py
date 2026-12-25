@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import unicodedata
+from evidence import annotate
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -55,7 +56,7 @@ def plate(world, key, title, book, archive, member, **details):
     if target.read_bytes() != original:
         raise ValueError('Existing copy differs from source: ' + str(rel))
     return add(world, 'plate-'+key, title=title, place=title, kind='map', region=title,
-               image=str(rel), rights=PRIVATE, source=book+' · '+member, era=book,
+               image=str(rel), rights=PRIVATE, source=('Complete Malazan omnibus · ' if world=='malazan' else '')+book+' · '+member, era=book,
                inspection='Original bytes verified', **details)
 
 
@@ -136,7 +137,7 @@ def malazan(books):
                 match=(gazetteer if heading=='World destinations' else guides).get(lookup,{})
                 row=add('malazan',f'{key}-{j}-{slug(name)}',title=name,place=name,kind='place',region=region,
                     era=book,realm='Malazan world',inspection=BASIS,tags=[heading],aliases=aliases[name],
-                    source=f'{book} · sheet {key} · {member}',note=heading+' · '+region,design=design,
+                    source=f'Complete Malazan omnibus · {book} · sheet {key} · {member}',note=heading+' · '+region,design=design,
                     links=[s['id']],precision='Sheet only' if heading=='On the sheet only' else '')
                 if match:
                     row['note']=match['note']
@@ -220,4 +221,5 @@ if __name__ == '__main__':
     for w in list(WORLDS)[1:]:
         main_books(w,opt.books)
     import_research()
+    annotate(records, DEST)
     write_catalogue()
