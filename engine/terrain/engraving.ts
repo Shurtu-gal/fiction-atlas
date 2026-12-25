@@ -48,7 +48,7 @@ export function engraveRelief(base: Float32Array,cols:number,rows:number,width:n
     // Low, raking light. A long cast on the lee face darkens hollows,
     // while a short laplacian picks out the crest in front of that shadow.
     const x=surface[k+1]-surface[k-1],z=surface[k+width]-surface[k-width];
-    const slope=(x*.75+z*.66)/Math.sqrt(.42+x*x+z*z);
+    const slope=(x*.78+z*.62)/Math.sqrt(.42+x*x+z*z);
     const convex=h-(surface[k+1]+surface[k-1]+surface[k+width]+surface[k-width])*.25;
     const uplight=Math.max(0,surface[k-2-2*width]-h-.43,(surface[k-4-3*width]-h-1.2)*.6);
     // Cast shadows across narrow valleys. Increasing the sampling distance
@@ -58,7 +58,7 @@ export function engraveRelief(base: Float32Array,cols:number,rows:number,width:n
       const far=Math.max(surface[k-8-6*width]-2.1,surface[k-14-11*width]-3.9,surface[k-23-18*width]-6.8);
       shade=smoothstep(far-h,-.5,2.7);
     }
-    const relief=30*slope+clamp(convex*79,-27,29)-Math.min(23,uplight*18)-shade*29;
+    const relief=29*slope+clamp(convex*62,-22,25)-Math.min(18,uplight*16)-shade*25;
     light[k]=Math.round(smoothstep(h,.1,1.8)*relief);
   }
   return light;

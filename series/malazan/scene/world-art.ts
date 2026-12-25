@@ -226,7 +226,7 @@ function ridgeSignal(x: number, z: number, ranges: readonly (readonly ArtPoint[]
   return result;
 }
 
-function sevenCitiesBlend(x:number,z:number){
+export function sevenCitiesBlend(x:number,z:number){
   return smooth(384,400,x)*(1-smooth(596,614,x))*smooth(51,66,z)*(1-smooth(165,181,z));
 }
 
@@ -383,10 +383,10 @@ function paintedRelief(elevations: readonly number[], valley: Valley) {
         const dx = .62*(peaks[i+1]-peaks[i-1]) + .19*(peaks[i+3]-peaks[i-3]);
         const dz = .62*(peaks[i+stride]-peaks[i-stride]) + .19*(peaks[i+3*stride]-peaks[i-3*stride]);
         const slope = Math.hypot(dx,dz);
-        const sun = (.67 * dx + .49 * dz + .56) / Math.sqrt(slope*slope + 1);
+        const sun = (.65 * dx + .515 * dz + .56) / Math.sqrt(slope*slope + 1);
         const lee = smooth(.48,3.0,peaks[i-5-4*stride]-e);
         const hollow = smooth(.3,1.6,(peaks[i-3]+peaks[i+3]+peaks[i-3*stride]+peaks[i+3*stride])*.25-e);
-        light += flank * (.70*(sun-.56) - .17*lee - .10*hollow);
+        light += flank * (.60*(sun-.56) - .13*lee - .14*hollow);
         rock = smooth(.49,1.45,slope)*smooth(2.3,5.6,e);
       }
       const wx = x / resolution, wz = z / resolution;
@@ -408,7 +408,7 @@ function paintedRelief(elevations: readonly number[], valley: Valley) {
       const arid=sevenCitiesBlend(wx,wz)*(.54+.54*broad);
       const ground = regionalGround(wx,wz,brush);
       const low = smooth(.75,5.9,e+(brush-.48)*2.9);
-      const high = smooth(ice ? 4.3 : 5.3, ice ? 9.4 : 10.7, e + (patch-.5)*1.5);
+      const high = smooth(ice ? 4.3 : 5.9, ice ? 9.4 : 11.5, e + (patch-.5)*2.2+(broad-.5)*2.5);
       const leaf = jacuruku ? leaves.jungle : cool || wz>429 ? leaves.coastal : leaves.forest;
       for (let channel = 0; channel < 3; channel++) {
         const middle = palette[0][channel] * (1 - low) + palette[1][channel] * low;
@@ -422,7 +422,7 @@ function paintedRelief(elevations: readonly number[], valley: Valley) {
         const wash = (brush-.5)*(channel===0 ? 86 : channel===1 ? 49 : 23) * (1-facet*.65);
         const bank = floodplain * (channel===0 ? -51 : channel===1 ? -19 : -7);
         const paint = surface * (1 - facet) + palette[2][channel] * facet + wash + bank;
-        const sky = (channel === 2 ? 37 : channel === 1 ? 21 : 7) * Math.max(0, 1 - light);
+        const sky = (channel === 2 ? 62 : channel === 1 ? 36 : 18) * Math.max(0, 1 - light);
         const foliage = leaf[0][channel] + (leaf[1][channel]-leaf[0][channel]) * stand;
         image.data[4 * i + channel] = (paint + (foliage - paint) * forest) * light + sky;
       }

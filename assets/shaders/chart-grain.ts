@@ -69,29 +69,30 @@ export const chartGrain=/* glsl */`
     vec4 a=texture2D(blockPrint,p/83.);
     vec4 b=texture2D(blockPrint,mat2(.61,.79,-.79,.61)*p/36.);
     vec4 c=texture2D(blockPrint,p/10.);
-    vec4 grove=texture2D(blockPrint,p/129.+(a.ra-.5)*.009);
-    float tone=(a.r-.5)*.58+(b.r-.5)*.37+(c.r-.5)*.22+(a.a-.5)*.13;
-    vec3 land=colour*(1.+tone*(1.08-.55*local));
+    vec4 grove=texture2D(blockPrint,p/157.+(a.rr-.5)*.007);
+    float tone=(a.r-.5)*.46+(b.r-.5)*.23+(c.r-.5)*.11+(a.a-.5)*.055;
+    vec3 land=colour*(1.+tone*(.88-.34*local));
     land+=vec3(.035,.031,.012)*tone;
     // Read a shadow on the field side of the canopy edge. Only stamp
     // individual crowns when a branch spans enough pixels to be legible.
     float stand=keys.a;
     float backing=texture2D(coastField,sheetUV(uv+vec2(-.002,.003))).a;
-    float wash=smoothstep(.09,.81,stand+.36*(grove.r-.5)+.24*(b.r-.5));
+    float wash=smoothstep(.08,.83,stand+.28*(grove.r-.5)+.16*(b.r-.5));
     float woods=wash*(1.-local);
     float detail=smoothstep(.02,.18,footprint);
-    float crown=(grove.g-.34)*1.29+(b.g-.36)*.44+(a.g-.35)*.43;
+    float crown=(grove.g-.34)*1.52+(b.g-.36)*.19+(a.g-.35)*.38;
     // Large stands vary with the drainage and light, at a much longer
     // wavelength than the marks defining individual tree crowns.
     float opening=weather(.024*p+1.9*weather(.036*p))+.42*weather(.061*p);
     float moss=(grove.r-.5)*.64+(b.r-.5)*.29;
-    vec3 standColour=mix(vec3(.009,.047,.042),vec3(.104,.171,.051),smoothstep(-.26,.48,opening));
-    vec3 foliage=mix(land*vec3(.38,.62,.67),standColour,.67);
+    vec3 standColour=mix(vec3(.012,.052,.052),vec3(.135,.20,.047),smoothstep(-.29,.51,opening));
+    vec3 foliage=mix(land*vec3(.42,.65,.59),standColour,.74);
     foliage*=1.+clamp(crown*detail+moss,-.78,1.27);
-    foliage+=vec3(.059,.069,.024)*max(0.,crown+.42*moss)*detail;
-    foliage*=1.-.33*smoothstep(.57,.98,stand);
+    foliage+=vec3(.104,.107,.025)*max(0.,crown+.42*moss)*detail;
+    foliage*=1.-.25*smoothstep(.57,.98,stand);
+    foliage+=vec3(.060,.066,.009)*max(0.,stand-backing);
     land=mix(land,foliage,woods);
-    land*=1.-.34*max(0.,backing-stand)*(1.-local)*(1.-smoothstep(.04,.2,keys.b));
+    land*=1.-.57*max(0.,backing-stand)*(1.-local)*(1.-smoothstep(.04,.2,keys.b));
     vec3 sea=colour*(1.+(a.b-.5)*.53+(c.b-.5)*.23+tone*.49);
     return mix(colour,max(vec3(.001),mix(sea,land,keys.g)),visible);
   }

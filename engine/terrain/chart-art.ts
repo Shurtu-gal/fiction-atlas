@@ -2,6 +2,7 @@ import {fleck,paperNoise,engraveRelief} from './engraving.ts';
 export {paperNoise} from './engraving.ts';
 import { waterSegmentDistanceSq,waterBounds,waterPolygonSampler,type WaterPoint,type WaterGeometry } from './water.ts';
 import {inciseSlopes} from './drainage.ts';
+import {chartStand} from './stand.ts';
 import type { CoverField } from './cover.ts';
 import * as THREE from 'three';
 import { chartDepth, chartWidth } from '../camera/frame.ts';
@@ -91,10 +92,10 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
     // read as a valley even in the downsampled overview.
     const west=elevations[j*columns+Math.max(0,i-4)], east=elevations[j*columns+Math.min(columns-1,i+4)];
     const north=elevations[Math.max(0,j-4)*columns+i], south=elevations[Math.min(rows-1,j+4)*columns+i];
-    const diffuse=(dx*.78+dz*.63)/Math.sqrt(.39+slope*slope);
-    const face=Math.tanh((east-west+south-north)*.18);
+    const diffuse=(dx*.78+dz*.62)/Math.sqrt(.56+slope*slope);
+    const face=Math.tanh(((east-west)*1.12+(south-north)*.88)*.18);
     const recess=clamp((4*h-west-east-north-south)*.067,-.42,.32);
-    lit[k]=(diffuse*.79+face*.30+recess*.64)*(.22+.78*hill);
+    lit[k]=(diffuse*.69+face*.34+recess*.48)*(.22+.78*hill);
     exposed[k] = hill*(.48+.48*smoothstep(h,1.7,7));
     if(pigments){
       const bend=paperNoise(x*.023,z*.021)*18;
@@ -106,11 +107,11 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
           // Stand-scale clearings and thinner trees around exposed summits.
           // They change the visual density without inventing named meadows.
           const grove=paperNoise(.032*x+.05*turn,.041*z+.04*bend);
-          const stand=paperNoise(.104*x+grove,.088*z+.037*bend);
-          const opening=smoothstep(grove+.55*stand+.36*paperNoise(.016*z,.019*x),.12,.57);
-          const margin=smoothstep(weight+.32*stand+.16*grove,.13,.83);
-          const dense=margin*(1-.83*hill)*(1-.52*floodplain[k]);
-          canopy[k]=dense*(.94-.25*grove-.76*opening);
+          const actual=cover!(x,z);
+          const stand=chartStand(x,z,actual.kind==='forest'?actual.weight:0);
+          const margin=smoothstep(weight+.21*grove,.13,.83);
+          const dense=(.26*margin+.84*stand)*(1-.81*hill)*(1-.55*floodplain[k]);
+          canopy[k]=clamp(dense*(.97-.34*grove),0,1);
         }
         if(kind==='desert')sand[k]=smoothstep(weight,.06,.96)*(1-hill);
         const flecks=kind==='forest'?paperNoise(x*.24,z*.24)*.36+paperNoise(x*.065,z*.09)*.32:0;
@@ -157,7 +158,7 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       const dry = contrastSq>0 ? clamp(((px[p]-sea[0])*contrast[0]+(px[p+1]-sea[1])*contrast[1]
         +(px[p+2]-sea[2])*contrast[2])/contrastSq,0,1) : 1;
       forest[y*width+x]=Math.round(255*dry*Math.min(1,at(canopy)));
-      const grain = (fleck(x,y)+fleck(x>>1,y>>1)*.55-.775)*10;
+      const grain = (fleck(x,y)+fleck(x>>1,y>>1)*.55-.775)*6;
       const stone = at(exposed), stain = at(wash);
       const chip=stone>.01?paperNoise((u+.43*z)*.61,(z-.43*u)*.48):0;
       const cut=engraving[p/4];
@@ -166,7 +167,7 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       // Snow persists in high catchments. Keep lower, exposed spurs in
       // rock so a chain does not turn into a row of equal white teeth.
       const snowline=stone>0 ? paperNoise(u*.036,z*.028)*5.8+paperNoise(z*.014,u*.012)*2.4 : 0;
-      const summit = smoothstep(at(elevations)+chip*2.8+light*.63+cut*.021+snowline,7.5,11.3);
+      const summit = smoothstep(at(elevations)+chip*2.1-light*.58+cut*.014+snowline,8.3,12.7);
       const sunlit=clamp(.59+light*.48+cut*.009,.15,1);
       const pasture=(1-stone)*(1.-Math.min(1,at(canopy)+at(sand)));
       const bank=at(floodplain)*(1.-stone*.83);
@@ -178,9 +179,9 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       const seaTone=dry<1?.5*paperNoise(u*.015,z*.015)+paperNoise(u*.057,z*.054)*.26:0;
       const climate=thirst+soil*.59;
       for (let c=0; c<3; c++) {
-        const cliff=rock[c]*.39+[98,105,118][c]*.61;
-        const shadedStone=(cliff-land[c])*stone+light*(light>0?63-c*3:53-c*9)+summit*(46+c*15+37*sunlit)
-          +cut*(cut>0?.87-c*.09:.84-c*.115)+crag*chip*38;
+        const cliff=rock[c]*.34+[111,112,120][c]*.66;
+        const shadedStone=(cliff-land[c])*stone+light*(light>0?51-c*4:49-c*10)+summit*(48+c*11+29*sunlit)
+          +cut*(cut>0?.75-c*.09:.72-c*.14)+crag*chip*26;
         const greens=c===0?-37+climate*67:c===1?-25+climate*38:-17+climate*10;
         const dryEarth=scrub*((c===0?56:c===1?36:31)*soil+(c===0?-9:c===1?-13:-4)*thirst);
         const river=c===0?-57:c===1?-24:-3;
