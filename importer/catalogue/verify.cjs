@@ -32,7 +32,13 @@ async function verify(){
         assert(r.links.some(k=>records.find(i=>i.id===k).visuals?.includes(r.id)),r.id);
       }
     }
-    assert(boards.some(r=>r.url.includes('438186238761903978')));
+    for(const pin of ['854839573066909336','343469909110045948','438186238761903978']){
+      assert(boards.some(r=>r.url.includes(pin)&&r.image&&r.sha256),'Missing supplied pin '+pin);
+    }
+    for(const r of records){
+      assert(!/[?&]token=/i.test(r.download||''),'Remove temporary download tokens from '+r.id);
+      if(r.temporaryLink)assert(r.url&&r.image,r.id+' needs its source page and offline file');
+    }
     assert(boards.filter(r=>r.category==='Aerial series').length>=16);
     for(const r of records){
       for(const key of ['links','studies','regional','pair','duplicates','visuals']){
@@ -93,6 +99,18 @@ async function verify(){
       await p.getByRole('button',{name:'Compare these images'}).click();
       assert.equal(await p.locator('.duo .inspect img').count(),2);
       assert(await p.locator('.duo article').first().getByText('Image online ↗').isVisible());
+      await p.keyboard.press('Escape');
+    }
+    await p.click('#designs');
+    const designs=records.filter(r=>Number.isInteger(r.designOrder));
+    assert.equal(await p.locator('.card').count(),designs.length);
+    for(const id of series)assert(designs.filter(r=>r.series===id).length>=4);
+    for(let i=0;i<designs.length;i++){
+      const card=p.locator('.card').nth(i);
+      const expected=await card.locator('img').evaluateAll(imgs=>imgs.map(im=>im.src));
+      assert.equal(expected.length,2);
+      await card.locator('button').click();
+      assert.deepEqual(await p.locator('.duo .inspect img').evaluateAll(imgs=>imgs.map(im=>im.src)),expected);
       await p.keyboard.press('Escape');
     }
     await p.click('#pins');

@@ -39,3 +39,6 @@ dialog{width:min(96vw,1400px);max-width:96vw;background:var(--paper);color:inher
 #collections button{background:transparent;font-size:.85rem;padding:.48rem .65rem;border-color:transparent}
 #collections button[aria-pressed=true],#collections button:hover{background:#ebdec1;color:#193a38}
 #cards.mode-pins .art{height:clamp(290px,29vw,430px)}
+
+.mode-designs .art{height:clamp(150px,12vw,235px);background:#122528}
+.mode-designs .art+.art{border-top:2px solid var(--paper)}

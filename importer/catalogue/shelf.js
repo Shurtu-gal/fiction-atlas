@@ -16,6 +16,7 @@ const kinds={baseline:'Earlier atlas',art:'Artwork', map:'Map', place:'Place', t
 const keys=['series','kind','status','region','realm','era','creator','category'];
 const modes={
   art:r=>r.status==='Saved artwork',
+  designs:r=>Number.isInteger(r.designOrder)&&r.pair?.length===2,
   pins:r=>r.status==='Board or album',
   maps:r=>r.kind==='map' && r.image,
   context:r=>r.image && (r.kind==='context'||r.tags?.includes('Artist preview')) && !modes.pins(r),
@@ -86,6 +87,21 @@ function link(url,text){
 }
 function card(r){
   const n=node('article',null,'card');
+  if(mode==='designs'){
+    const pair=r.pair.map(id=>byId.get(id));
+    const open=btn('',()=>show(pair));
+    for(const p of pair){
+      const img=image(p);
+      img.className='art';
+      open.append(img);
+    }
+    const info=node('span',null,'info');
+    info.append(node('span',worlds[r.series]+' · Open comparison ↗','tag'),
+      node('strong',r.title),node('span',pair[1].title));
+    open.append(info);
+    n.append(open);
+    return n;
+  }
   const open=btn('',()=>show([r]));
   const plate=mode==='online'?null:r.links?.map(k=>byId.get(k)).find(p=>p.image);
   const preview=r.image?image(r):plate?image(plate):node('span',kinds[r.kind]||r.kind);
@@ -139,7 +155,7 @@ function detail(r){
   }
   const actions=node('div',null,'row');
   if(r.url&&/^https?:\/\//i.test(r.url))actions.append(link(r.url,'Source online ↗'));
-  if(r.download)actions.append(link(r.download,'Image online ↗'));
+  if(r.download&&!r.temporaryLink)actions.append(link(r.download,'Image online ↗'));
   if(r.image)actions.append(link(r.image,'Original size ↗'));
   for(const [title,url] of r.further||[])if(/^https?:/.test(url))actions.append(link(url,title+' online ↗'));
   if(r.pair&&trail.at(-1).length===1)actions.append(btn('Compare these images',()=>show(r.pair.map(id=>byId.get(id)),true)));
@@ -218,7 +234,9 @@ function render(){
   for(const button of collections)button.setAttribute('aria-pressed',String($('category').value===button.dataset.set));
   const terms=norm($('q').value).split(' ').filter(Boolean);
   const filters=keys.filter(k=>$(k).value);
-  const matches=records.filter(r=>modes[mode](r)&&(!$('images').checked||r.image)&&filters.every(k=>r[k]===$(k).value)&&terms.every(t=>words.get(r).includes(t)));
+  const matches=records.filter(r=>modes[mode](r)&&(!$('images').checked||r.image)&&filters.every(k=>r[k]===$(k).value)&&terms.every(t=>words.get(r).includes(t)||
+    (mode==='designs'&&words.get(byId.get(r.pair[1])).includes(t))));
+  if(mode==='designs')matches.sort((a,b)=>a.designOrder-b.designOrder||series.indexOf(a.series)-series.indexOf(b.series));
   if(terms[0]){
     const rank=r=>{
       const title=norm(r.title),place=norm(r.place),query=terms.join(' ');
@@ -232,7 +250,7 @@ function render(){
   if(!matches.length&&mode!=='all'&&terms[0]){
     const q=$('q').value;
     $('count').replaceChildren(btn('Search all references for “'+q+'”',()=>{switchMode('all');$('q').value=q;render()}));
-  }else $('count').textContent=matches.length.toLocaleString('en-US')+' references';
+  }else $('count').textContent=matches.length.toLocaleString('en-US')+(mode==='designs'?' pairs':' references');
   $('compare').disabled=picks.size!==2;
   $('compare').textContent='Compare ('+picks.size+'/2)';
   $('tray').replaceChildren(...[...picks].map(r=>btn('× '+r.title,()=>toggle(r))));
@@ -247,7 +265,7 @@ function reset(){
 $('ready').textContent=records.length.toLocaleString('en-US')+' entries · 4 worlds · Offline collection';
 $('enter').onclick=()=>{$('welcome').hidden=true;main.hidden=false;const subject={'#aerial':'Aerial series','#winterfell':'Winterfell layouts','#montages':'Place montages','#boards':''}[location.hash];
   if(subject!==undefined)openCollection(subject);
-  else switchMode(['#maps','#context','#all'].includes(location.hash)?location.hash.slice(1):'art');
+  else switchMode(['#maps','#context','#all','#designs'].includes(location.hash)?location.hash.slice(1):'art');
   $('q').focus({preventScroll:true})};
 $('lock').onclick=()=>{main.hidden=true;$('welcome').hidden=false;picks.clear();$('q').value='';$('enter').focus()};
 $('compare').onclick=()=>show([...picks]);
