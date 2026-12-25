@@ -42,7 +42,7 @@ for (const width of [680, 1440])
     await expect(page.locator('#search')).toBeEnabled();
     const start = await sample(page);
     const distance = await page.locator('#map').getAttribute('data-distance');
-    await page.screenshot({ path: '.review/goal2/zoom-' + width + '-before.png' });
+    await page.screenshot({ path: test.info().outputPath('before.png') });
     await visit(page, 'Lake Azur');
     await expect(page.locator('#map')).toHaveAttribute('data-lake-detail', 'darujhistan');
     const lake = await sample(page);
@@ -55,7 +55,7 @@ for (const width of [680, 1440])
     await page.locator('#overview').click();
     await expect(page.locator('#map')).toHaveAttribute('data-view', 'world');
     await expect(page.locator('#map')).toHaveAttribute('data-distance', distance!);
-    await page.screenshot({ path: '.review/goal2/zoom-' + width + '-after.png' });
+    await page.screenshot({ path: test.info().outputPath('after.png') });
     expect((await sample(page)).water).toBeCloseTo(start.water, 2);
     expect(faults).toEqual([]);
   });

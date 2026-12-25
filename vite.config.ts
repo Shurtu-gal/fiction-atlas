@@ -2,7 +2,13 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, normalizePath } from 'vite';
 
 // Local originals and temporary contact sheets are both private.
-const privateFolders = ['./research', './.review'].flatMap((path) => {
+const privateFolders = [
+  './research',
+  './.review',
+  './.comparison',
+  './references/images',
+  './.superpowers',
+].flatMap((path) => {
   const folder = normalizePath(fileURLToPath(new URL(path, import.meta.url)));
   return [folder, folder + '/**'];
 });
