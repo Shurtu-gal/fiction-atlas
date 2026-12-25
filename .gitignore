@@ -11,4 +11,9 @@ __pycache__/
 .env*
 *.epub
 *.pdf
-malazan/research/*.html
+series/malazan/research/*.html
+public/worlds/
+public/landscapes/
+
+# Local research catalogue and private reference originals
+/research/

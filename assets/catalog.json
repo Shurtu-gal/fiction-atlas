@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "shared:material/limestone",
+      "source": "https://polyhaven.com/a/medieval_blocks_02",
+      "author": "Rob Tuytel",
+      "licence": "CC0-1.0",
+      "widthMeters": 1.5,
+      "repeatDrawingUnits": 2.2,
+      "tier": "close",
+      "processing": "Unmodified 1K JPEG",
+      "files": [
+        {
+          "path": "assets/materials/medieval_blocks_02_diff.jpg",
+          "sha256": "91bc9f13dba69588efeaed86bd4490c4aae5d3381351a934e4d3fc5222c01a6c",
+          "space": "sRGB"
+        },
+        {
+          "path": "assets/materials/medieval_blocks_02_nor_gl.jpg",
+          "sha256": "aa5793843285dccc2494ef61a0f76003aa57096366307647659d0db9236bed7f",
+          "space": "linear"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/clay-tile",
+      "source": "https://polyhaven.com/a/clay_roof_tiles_02",
+      "author": "Amal Kumar",
+      "licence": "CC0-1.0",
+      "widthMeters": 2.5,
+      "repeatDrawingUnits": 1.35,
+      "tier": "close",
+      "processing": "Unmodified 1K JPEG",
+      "files": [
+        {
+          "path": "assets/materials/clay_roof_tiles_02_diff.jpg",
+          "sha256": "227a062b38b170e02c27eaa513dae45dc8bc893a62cbd8d0c08e2c32b381fc25",
+          "space": "sRGB"
+        },
+        {
+          "path": "assets/materials/clay_roof_tiles_02_nor_gl.jpg",
+          "sha256": "1548d3ebce335a4590d9e421556c4189a7b63852c793a568c71b9e533f8b62d5",
+          "space": "linear"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/cobbles",
+      "source": "https://polyhaven.com/a/cobblestone_color",
+      "author": "Rob Tuytel",
+      "licence": "CC0-1.0",
+      "widthMeters": 2.4,
+      "repeatDrawingUnits": 2.6,
+      "tier": "close",
+      "processing": "Unmodified 1K JPEG",
+      "files": [
+        {
+          "path": "assets/materials/cobblestone_color_diff.jpg",
+          "sha256": "bcd48286399ad7f5f5690a5b42147e564bc438ba9dd368e4df4999a727914a2a",
+          "space": "sRGB"
+        },
+        {
+          "path": "assets/materials/cobblestone_color_nor_gl.jpg",
+          "sha256": "77f2e4e16726c29a48d855f717c9cd49c3f987d7c0f91114408d30e593bb3a45",
+          "space": "linear"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/grass-rock",
+      "source": "https://polyhaven.com/a/aerial_grass_rock",
+      "author": "Rob Tuytel",
+      "licence": "CC0-1.0",
+      "widthMeters": 15,
+      "repeatDrawingUnits": null,
+      "tier": "close",
+      "processing": "512 px JPEG from 1K source, see materials/nature/credits.md",
+      "files": [
+        {
+          "path": "assets/materials/nature/aerial_grass_rock_diff.jpg",
+          "sha256": "abc44ebd8148740fe3d08aca58caf411596fb804c77fcda93cdd5bea103c332c",
+          "space": "sRGB"
+        },
+        {
+          "path": "assets/materials/nature/aerial_grass_rock_nor_gl.jpg",
+          "sha256": "882e65d8c7d07be7c35d4dad5149c73890b9fb32d238f79e9f7af3ccdc631e16",
+          "space": "linear"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/forest-soil",
+      "source": "https://polyhaven.com/a/forest_ground_04",
+      "author": "Rob Tuytel and Rico Cilliers",
+      "licence": "CC0-1.0",
+      "widthMeters": 3.2,
+      "repeatDrawingUnits": null,
+      "tier": "close",
+      "processing": "512 px JPEG from 1K source, see materials/nature/credits.md",
+      "files": [
+        {
+          "path": "assets/materials/nature/forest_ground_04_diff.jpg",
+          "sha256": "9b62311a09fbea743d67e47b6f15db311f99a74d991b1c47768b82447c8041ca",
+          "space": "sRGB"
+        },
+        {
+          "path": "assets/materials/nature/forest_ground_04_nor_gl.jpg",
+          "sha256": "ea0da209ba2d52b9dcc5ab072e3ba6fce10863a8b0ee54c4d8ccb01b968913c8",
+          "space": "linear"
+        }
+      ]
+    },
+    {
+      "id": "shared:architecture/stone-arch",
+      "source": "assets/architecture/stone-arch.ts",
+      "author": "Fiction Atlas",
+      "licence": "project-original",
+      "dependencies": [
+        "shared:material/limestone"
+      ],
+      "tier": "close"
+    },
+    {
+      "id": "shared:shader/water",
+      "source": "assets/shaders/water-surface.ts",
+      "author": "Fiction Atlas",
+      "licence": "project-original",
+      "dependencies": [],
+      "tier": "region"
+    },
+    {
+      "id": "shared:vegetation/temperate",
+      "source": "assets/vegetation/forms.ts",
+      "author": "Fiction Atlas",
+      "licence": "project-original",
+      "dependencies": [],
+      "tier": "close"
+    },
+    {
+      "id": "shared:shader/terrain",
+      "source": "assets/shaders/ground.ts",
+      "author": "Fiction Atlas",
+      "licence": "project-original",
+      "dependencies": [
+        "shared:material/grass-rock",
+        "shared:material/forest-soil"
+      ],
+      "tier": "close"
+    },
+    {
+      "id": "shared:material/plaster",
+      "source": "https://polyhaven.com/a/rough_plaster_broken",
+      "author": "Rob Tuytel",
+      "licence": "CC0-1.0",
+      "widthMeters": 1.5,
+      "repeatDrawingUnits": 2.1,
+      "tier": "close",
+      "processing": "1K source to 512 px with sips, JPEG quality 87. ARM packs ambient occlusion, roughness and metalness.",
+      "files": [
+        {
+          "path": "assets/materials/rough_plaster_broken_diff.jpg",
+          "sha256": "265f6bf5ebd154b461fc64bf5d1ed1ccb66e5540a97d9a067edb303303fe0ebd",
+          "space": "sRGB",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_plaster_broken/rough_plaster_broken_diff_1k.jpg",
+          "originalSha256": "ef13cbf8529f8b4b6a5b9628111a96f262f30c68d265964277b1976336885db1"
+        },
+        {
+          "path": "assets/materials/rough_plaster_broken_nor_gl.jpg",
+          "sha256": "49436cd2578ba22a39f0ec3cc752eeae74fa9aa0879e3536a1e4cdf563fdfc84",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_plaster_broken/rough_plaster_broken_nor_gl_1k.jpg",
+          "originalSha256": "f0534b35c0304a0c7f969095a014bea616bcb4b4eb0646a669e9062692ae16f6"
+        },
+        {
+          "path": "assets/materials/rough_plaster_broken_arm.jpg",
+          "sha256": "80bd76441d6280978272329658b137f7943b4cafc9b9776b54e11b9af52d2e19",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_plaster_broken/rough_plaster_broken_arm_1k.jpg",
+          "originalSha256": "573f433b4a32a4e76fdb400f42a0ff24c10dd1aeb21a1ee31c7a4cb1356976a3"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/lawn",
+      "source": "https://ambientcg.com/view?id=Grass001",
+      "author": "ambientCG",
+      "licence": "CC0-1.0",
+      "widthMeters": 1.4,
+      "repeatDrawingUnits": 4.3,
+      "tier": "close",
+      "processing": "512 px JPEGs with sips at quality 87. Only the source Color and NormalGL maps are used.",
+      "files": [
+        {
+          "path": "assets/materials/grass001_diff.jpg",
+          "sha256": "edc12cc32d229cdf254366847bbe1107fef0d67cdeffbfb08f5638b03670fbd9",
+          "space": "sRGB",
+          "original": "https://ambientcg.com/get?file=Grass001_1K-JPG.zip",
+          "member": "Grass001_1K-JPG_Color.jpg",
+          "originalSha256": "b9b6d61bc3b6137b868a3447eef18737896acd26d58fe2f4b83ce8c0e9d3f8ad"
+        },
+        {
+          "path": "assets/materials/grass001_nor_gl.jpg",
+          "sha256": "ea1d6f7b91e9f12a1b2e0ae46d3a299ddb082fed6beefea45eed3e3af0b9645a",
+          "space": "linear",
+          "original": "https://ambientcg.com/get?file=Grass001_1K-JPG.zip",
+          "member": "Grass001_1K-JPG_NormalGL.jpg",
+          "originalSha256": "eef0b56db5f00a6fcb3d0e0f8463e4e141e88aa85b26527a04d617b75a4ab5d2"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/castle-stone",
+      "source": "https://polyhaven.com/a/castle_brick_07",
+      "author": "Rob Tuytel",
+      "licence": "CC0-1.0",
+      "widthMeters": 2.5,
+      "repeatDrawingUnits": 3.1,
+      "tier": "close",
+      "processing": "1K source to 512 px with sips, JPEG quality 87. ARM packs ambient occlusion, roughness and metalness.",
+      "files": [
+        {
+          "path": "assets/materials/castle_brick_07_diff.jpg",
+          "sha256": "8f73a5b99885d1289711c19273b1239a517bde6db5ea896b716548e7832f9eb8",
+          "space": "sRGB",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/castle_brick_07/castle_brick_07_diff_1k.jpg",
+          "originalSha256": "86c90b92c19922e8f051f1130e45dbf1adc72aa0f51d7cb8aafa275dbec63937"
+        },
+        {
+          "path": "assets/materials/castle_brick_07_nor_gl.jpg",
+          "sha256": "8f9f5139810ecdebcb299cbab6a31a9a39e897a9df9cdab15289a28b9fda908c",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/castle_brick_07/castle_brick_07_nor_gl_1k.jpg",
+          "originalSha256": "bf602e16fdedae9eea5933748e48b94cb3cc0b250fda3a0089f57125b781de46"
+        },
+        {
+          "path": "assets/materials/castle_brick_07_arm.jpg",
+          "sha256": "817f7a0ddd3d5b4a60dd6bfdf36fa505a5bec25e6bee4fd349b51895666ca6f1",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/castle_brick_07/castle_brick_07_arm_1k.jpg",
+          "originalSha256": "05c38daf0634378a5b7a9ed83e5a912ea1c1c074ee09c73ff36818e84a2dfa7a"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/roof-slate",
+      "source": "https://polyhaven.com/a/roof_slates_02",
+      "author": "Rob Tuytel",
+      "licence": "CC0-1.0",
+      "widthMeters": 3,
+      "repeatDrawingUnits": 2.65,
+      "tier": "close",
+      "processing": "1K source to 512 px with sips, JPEG quality 87. ARM packs ambient occlusion, roughness and metalness.",
+      "files": [
+        {
+          "path": "assets/materials/roof_slates_02_diff.jpg",
+          "sha256": "7f0b30eafa3625e96a606a43ba8fa0bbb1352a394d75101857195f5b0e8405a0",
+          "space": "sRGB",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_02/roof_slates_02_diff_1k.jpg",
+          "originalSha256": "de3d2729ab385c5f7dd7106d3b435c737f6d2c3ea8883cea37de53cec2a34867"
+        },
+        {
+          "path": "assets/materials/roof_slates_02_nor_gl.jpg",
+          "sha256": "439f64540bb1abb41e844c539288929b4f01b171f5404c5e40804f4e16220a8e",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_02/roof_slates_02_nor_gl_1k.jpg",
+          "originalSha256": "32be0c0ba1565856156a315dc98a773d72f1a03415930657b8a8ad62bf60c1bf"
+        },
+        {
+          "path": "assets/materials/roof_slates_02_arm.jpg",
+          "sha256": "530fbc09fd2d92fc52ed5d9365cb3e25795122f4e921c3fd1b703b1bb996d7c5",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/roof_slates_02/roof_slates_02_arm_1k.jpg",
+          "originalSha256": "a43d670bb04a70d32502e8b976b0cb97dd975ccab04b8a612ac6543f2b89ad2a"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/thatch",
+      "source": "https://polyhaven.com/a/thatch_roof_angled",
+      "author": "Rob Tuytel and Dimitrios Savva",
+      "licence": "CC0-1.0",
+      "widthMeters": 0.54,
+      "repeatDrawingUnits": 1.55,
+      "tier": "close",
+      "processing": "1K source to 512 px with sips, JPEG quality 87. ARM packs ambient occlusion, roughness and metalness.",
+      "files": [
+        {
+          "path": "assets/materials/thatch_roof_angled_diff.jpg",
+          "sha256": "ae02002eb5cf09675bc830ed6310450f8f94e6961977ba9f0e23065fbd516886",
+          "space": "sRGB",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/thatch_roof_angled/thatch_roof_angled_diff_1k.jpg",
+          "originalSha256": "ad84b9bf0a826c6e573f4bac09a0b96f33aec673a7e31cdd360667dc355f3599"
+        },
+        {
+          "path": "assets/materials/thatch_roof_angled_nor_gl.jpg",
+          "sha256": "4e41524a0b736d2775226a911c7c91ff205bb380128f1066233883f244244bbb",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/thatch_roof_angled/thatch_roof_angled_nor_gl_1k.jpg",
+          "originalSha256": "073e2b374f2477605e23a1054e605de5268a012d2701865040d4551816b70d06"
+        },
+        {
+          "path": "assets/materials/thatch_roof_angled_arm.jpg",
+          "sha256": "f57f404ea0597e5e0d4bd9a5a246e4dc8268eb8219f630a8e4798ea8ed3f9dd7",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/thatch_roof_angled/thatch_roof_angled_arm_1k.jpg",
+          "originalSha256": "c953702de5afbae44cc975bd9867d0e4bbd4a33718b6789d8ecb692734999bc3"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/timber",
+      "source": "https://polyhaven.com/a/wood_planks_dirt",
+      "author": "Rob Tuytel",
+      "licence": "CC0-1.0",
+      "widthMeters": 2.0,
+      "repeatDrawingUnits": 1.95,
+      "tier": "close",
+      "processing": "1K source to 512 px with sips, JPEG quality 87. ARM packs ambient occlusion, roughness and metalness.",
+      "files": [
+        {
+          "path": "assets/materials/wood_planks_dirt_diff.jpg",
+          "sha256": "1fa527bd08a583985f8b79562c0df633d3642854e5ed6ba26d11dea58ac9b31e",
+          "space": "sRGB",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_dirt/wood_planks_dirt_diff_1k.jpg",
+          "originalSha256": "230bb4aabaebde24ead3ae593a48f8f45e93705aaf3cfdc438589bb49c2a7af3"
+        },
+        {
+          "path": "assets/materials/wood_planks_dirt_nor_gl.jpg",
+          "sha256": "76159aa1827e91024ac42e798a3e4d5b73c3def2a548f8d7484ecf08b6328f9b",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_dirt/wood_planks_dirt_nor_gl_1k.jpg",
+          "originalSha256": "877bf561c0bc83a583238c5133c221026ff25052f8f567174c6b285af4b74f0e"
+        },
+        {
+          "path": "assets/materials/wood_planks_dirt_arm.jpg",
+          "sha256": "43d699924fd8f970ccf0603e29177705422b360c53f9118bd783430b3886122f",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks_dirt/wood_planks_dirt_arm_1k.jpg",
+          "originalSha256": "a07318d2e53dfd574dd2751a9ea9367ab6a9e891e2f7f55aa4d7aea9f5e2fc27"
+        }
+      ]
+    },
+    {
+      "id": "shared:material/rock-face",
+      "source": "https://polyhaven.com/a/rock_face_03",
+      "author": "Dario Barresi, Rico Cilliers",
+      "licence": "CC0-1.0",
+      "widthMeters": 2.7,
+      "repeatDrawingUnits": 1.48,
+      "tier": "close",
+      "processing": "1K source to 512 px with sips, JPEG quality 87. ARM packs ambient occlusion, roughness and metalness.",
+      "files": [
+        {
+          "path": "assets/materials/rock_face_03_diff.jpg",
+          "sha256": "2b17882430c83e680db9fee697e15692e0752d051118356aa0987ef90317b96b",
+          "space": "sRGB",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_diff_1k.jpg",
+          "originalSha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d"
+        },
+        {
+          "path": "assets/materials/rock_face_03_nor_gl.jpg",
+          "sha256": "69f246bf84e7e70ccb0f15ec02cfbe23bd642f550cf62e5355b977f70b567f36",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_nor_gl_1k.jpg",
+          "originalSha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0"
+        },
+        {
+          "path": "assets/materials/rock_face_03_arm.jpg",
+          "sha256": "0624e257411b96a19a1361104b472721eb9ced7748511a5bc671a28391d6211a",
+          "space": "linear",
+          "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_arm_1k.jpg",
+          "originalSha256": "a1f8e60eaf4f119071840e36e165d3a9185be62bd3ac7068ab6d886aa639d29f"
+        }
+      ]
+    }
+  ]
+}

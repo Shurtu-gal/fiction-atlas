@@ -1,15 +1,17 @@
+import { daruScale } from '../series/malazan/scene/daru-art.ts';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Raycaster, Texture, Vector3 } from 'three';
-import { data } from '../malazan/facts.ts';
-import type { Panel, Point } from '../src/atlas-types.ts';
-import { buildSnapshot } from '../src/snapshots.ts';
-import { buildRegionalTerrain, sceneDepth, sceneWidth } from '../src/terrain-scene.ts';
+import { data } from '../series/malazan/facts.ts';
+import type { Panel, Point } from '../engine/series/atlas-types.ts';
+import { buildSnapshot } from '../engine/reading/snapshots.ts';
+import { buildRegionalTerrain, sceneDepth, sceneWidth } from '../series/malazan/scene/terrain-scene.ts';
 
 function sampleLocalMesh(panel: Panel, scale: number) {
   assert.ok(panel.anchor && panel.relief);
   const [x, z] = panel.anchor.at;
-  const [localX, localZ] = panel.sightline?.from ?? (panel.profile === 'coast' ? [81, 45] : [sceneWidth / 2, sceneDepth / 2]);
+  const [localX, localZ] =
+    panel.sightline?.from ?? (panel.profile === 'coast' ? [81, 45] : [sceneWidth / 2, sceneDepth / 2]);
   const origin: Point = [x - localX * scale, z - localZ * scale];
   // A flat parent chart isolates the local relief from the overview illustration.
   const grid = { columns: 321, rows: 193, heights: new Array(321 * 193).fill(0) };
@@ -31,7 +33,7 @@ function sampleLocalMesh(panel: Panel, scale: number) {
 test('coastal trees are whole and stay on the local hillside above the bay', () => {
   const coast = data.panels.find((panel) => panel.profile === 'coast');
   assert.ok(coast?.relief?.details);
-  const canopy = coast.relief.details.filter((mesh) => ['567356','647650','6d815d'].includes(mesh.color));
+  const canopy = coast.relief.details.filter((mesh) => ['567356', '647650', '6d815d'].includes(mesh.color));
   assert.ok(canopy.length);
   for (const part of canopy) {
     // Each tree has two five-sided rings and a single tip. Beyond the
@@ -51,7 +53,7 @@ test('the Chapter 1 ride descends from the crest and rises to the bluff above th
   const panel = coast.panels.find((item) => item.id === 'itko-kan');
   assert.ok(panel);
   assert.equal(panel.anchor?.certainty, 'approximate');
-  const elevation = sampleLocalMesh(panel, .44);
+  const elevation = sampleLocalMesh(panel, 0.44);
   const entries = new Map(coast.entries.map((entry) => [entry.id, entry]));
   const route = entries.get('crest-walk')?.route;
   assert.equal(route?.certainty, 'approximate');
@@ -67,7 +69,10 @@ test('the Chapter 1 ride descends from the crest and rises to the bluff above th
 
   // Chapter 1, scene 2, paragraphs 110 and 168–170.
   const profile = points.map(elevation);
-  assert.ok(profile.every((height) => height > 0), 'The road must stay above the waterline');
+  assert.ok(
+    profile.every((height) => height > 0),
+    'The road must stay above the waterline',
+  );
   const bluff = profile[profile.length - 1];
   assert.ok(profile[0] > profile[dipIndex] && profile[dipIndex] < bluff);
   const huts = elevation(village);
@@ -90,7 +95,7 @@ test('Chapter 5 reveals a rising wharf-to-hill sightline while the earlier city 
   assert.ok(wharf?.radius && wharf.radius > 0, 'The exact wharf position is unresolved');
   assert.deepEqual(from, wharf.at);
   assert.deepEqual(to, city.entries.find((entry) => entry.id === 'majesty-hill')?.plot?.at);
-  const elevation = sampleLocalMesh(panel, .235);
+  const elevation = sampleLocalMesh(panel, daruScale);
   const halfway: Point = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
   const shore = elevation(from);
   const tiers = elevation(halfway);

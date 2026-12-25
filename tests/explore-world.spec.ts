@@ -14,7 +14,7 @@ async function cursorOnPin(page: Page, id: string) {
 
 async function quietAtlas(page: Page) {
   await page.goto('/');
-  await expect(page.getByRole('combobox', { name: 'Reading checkpoint' })).toHaveValue('start');
+  await expect(page.getByRole('combobox', { name: 'Completed through' })).toHaveValue('start');
   await expect(pin(page, 'malaz-city')).toBeVisible();
 }
 
@@ -42,7 +42,28 @@ test('a wheel-only descent into Malaz City does not send the camera back overhea
   await expect(atlas(page).locator('[data-map-marker], .active-story')).toHaveCount(0);
 });
 
-test('wheel zoom into unlabelled terrain in Lether tilts the physical world without opening a story location', async ({ page }) => {
+test('a wheel step into a compact city uses its zoom range immediately', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await quietAtlas(page);
+  await page.locator('#search').fill('Malaz Island');
+  await page.locator('#entries').getByText('Malaz Island', { exact: true }).click();
+  await page.locator('#details').getByRole('button', { name: 'Close source card' }).click();
+  await expect(atlas(page)).toHaveAttribute('data-distance', '42.000');
+  await cursorOnPin(page, 'malaz-city');
+
+  await page.mouse.wheel(0, -160);
+
+  await expect(atlas(page)).toHaveAttribute('data-panel', 'malaz-city');
+  await expect(atlas(page)).toHaveAttribute('data-view', 'terrain');
+  await expect
+    .poll(async () => Number(await atlas(page).getAttribute('data-distance')))
+    .toBeCloseTo(42 * Math.exp(-0.64), 2);
+  await expect(atlas(page).locator('[data-map-marker], .active-story')).toHaveCount(0);
+});
+
+test('wheel zoom into unlabelled terrain in Lether tilts the physical world without opening a story location', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await quietAtlas(page);
   // Inland between the Letheras and Kolanse City labels at the common overview size.

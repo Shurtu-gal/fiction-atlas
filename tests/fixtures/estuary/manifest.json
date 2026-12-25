@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1, "id": "estuary", "title": "Estuary",
+  "bounds": [-80, -30, 80, 50], "landscapeUrl": "landscapes/estuary.json",
+  "styleProfile": "reed-and-chalk", "assetCatalogVersion": 1,
+  "requires": ["shared:material/limestone", "shared:architecture/stone-arch", "shared:shader/water"]
+}

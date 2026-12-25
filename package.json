@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.18.0" },
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "atlas:build": "node scripts/build-snapshots.ts",
     "atlas:report": "node scripts/report-story.ts",
@@ -13,13 +15,22 @@
     "preview:pilot": "vite preview --host 127.0.0.1 --port 4175 --strictPort --outDir .comparison/pilot",
     "test:unit": "npm run atlas:build && node --test tests/*.test.ts",
     "test:e2e": "playwright test",
-    "test": "npm run test:unit && npm run test:e2e"
+    "test": "npm run test:unit && npm run test:e2e",
+    "inventory": "node scripts/inventory/landmarks.mjs --guide",
+    "review": "node scripts/review/compare.mjs",
+    "review:check": "node scripts/review/check.mjs",
+    "format": "prettier --write \"*.ts\" \"{assets,engine,importer,reader,scripts,series,tests}/**/*.{js,cjs,mjs,ts}\"",
+    "format:check": "prettier --check \"*.ts\" \"{assets,engine,importer,reader,scripts,series,tests}/**/*.{js,cjs,mjs,ts}\"",
+    "check": "npm run format:check && tsc --noEmit"
   },
-  "dependencies": { "three": "^0.183.0" },
+  "dependencies": {
+    "three": "^0.183.0"
+  },
   "devDependencies": {
     "@playwright/test": "^1.61.1",
     "@types/node": "^24.10.0",
     "@types/three": "^0.183.0",
+    "prettier": "3.8.1",
     "typescript": "~5.9.3",
     "vite": "^8.2.0"
   }

@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-for (const [width, height] of [[390, 844], [680, 870], [1440, 920]]) {
+for (const [width, height] of [
+  [390, 844],
+  [680, 870],
+  [1440, 920],
+]) {
   test('city dots and leaders clear the printed overview at ' + width + 'px', async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -20,16 +24,17 @@ for (const [width, height] of [[390, 844], [680, 870], [1440, 920]]) {
       if (id !== 'seven-cities') await expect(button.locator('.anchor-dot')).toBeVisible();
     }
 
-    const conflicts = await page.locator('#labels').evaluate(root => {
+    const conflicts = await page.locator('#labels').evaluate((root) => {
       const words = [...root.querySelectorAll('.anchor-text, textPath')]
-        .map(el => ({ el, box: el.getBoundingClientRect() }))
+        .map((el) => ({ el, box: el.getBoundingClientRect() }))
         .filter(({ box }) => box.width && box.height);
       const hits: string[] = [];
       for (const dot of root.querySelectorAll('.anchor-dot')) {
         // A displaced button's layout box no longer contains its translated dot.
         const box = dot.getBoundingClientRect();
         if (!box.width || !box.height) continue;
-        const x = box.left + box.width / 2, y = box.top + box.height / 2;
+        const x = box.left + box.width / 2,
+          y = box.top + box.height / 2;
         for (const { el, box: word } of words) {
           if (dot.parentElement === el.parentElement) continue;
           const dx = Math.max(0, word.left - x, x - word.right);
@@ -42,11 +47,15 @@ for (const [width, height] of [[390, 844], [680, 870], [1440, 920]]) {
       }
       for (const stem of root.querySelectorAll<HTMLElement>('.geographic-stem:not([hidden])')) {
         const rotation = new DOMMatrix(getComputedStyle(stem).transform);
-        const x = parseFloat(stem.style.left), y = parseFloat(stem.style.top);
+        const x = parseFloat(stem.style.left),
+          y = parseFloat(stem.style.top);
         const length = parseFloat(stem.style.width);
         for (let s = 0; s < length; s++) {
-          const px = x + s * rotation.a, py = y + s * rotation.b;
-          const word = words.find(({ box }) => px > box.left && px < box.right && py > box.top && py < box.bottom);
+          const px = x + s * rotation.a,
+            py = y + s * rotation.b;
+          const word = words.find(
+            ({ box }) => px > box.left && px < box.right && py > box.top && py < box.bottom,
+          );
           if (word) {
             hits.push('Leader crosses ' + word.el.textContent);
             break;

@@ -26,29 +26,57 @@ async function startRecording(page, viewport) {
     void session.send('Page.screencastFrameAck', { sessionId }).catch(() => {});
     const file = 'frame-' + String(frames.length).padStart(5, '0') + '.jpg';
     frames.push({
-      file, timestamp: metadata.timestamp ?? Date.now() / 1000,
+      file,
+      timestamp: metadata.timestamp ?? Date.now() / 1000,
       saved: writeFile(join(framesDir, file), Buffer.from(data, 'base64')),
     });
   });
   await session.send('Page.startScreencast', {
-    format: 'jpeg', quality: 89, everyNthFrame: 1,
-    maxWidth: viewport.width, maxHeight: viewport.height,
+    format: 'jpeg',
+    quality: 89,
+    everyNthFrame: 1,
+    maxWidth: viewport.width,
+    maxHeight: viewport.height,
   });
   return async (destination) => {
     try {
       await session.send('Page.stopScreencast');
       await Promise.all(frames.map(({ saved }) => saved));
       if (frames.length < 12) throw new Error('The browser captured too few frames');
-      const manifest = frames.map(({ file, timestamp }, i) => {
-        const seconds = Math.max(1 / 60, (frames[i + 1]?.timestamp ?? (timestamp + 0.45)) - timestamp);
-        return "file '" + file + "'\nduration " + seconds.toFixed(4);
-      }).concat("file '" + frames[frames.length - 1].file + "'").join('\n');
+      const manifest = frames
+        .map(({ file, timestamp }, i) => {
+          const seconds = Math.max(1 / 60, (frames[i + 1]?.timestamp ?? timestamp + 0.45) - timestamp);
+          return "file '" + file + "'\nduration " + seconds.toFixed(4);
+        })
+        .concat("file '" + frames[frames.length - 1].file + "'")
+        .join('\n');
       await writeFile(join(framesDir, 'frames.txt'), manifest);
-      const rendered = spawnSync('ffmpeg', [
-        '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '1', '-i', 'frames.txt',
-        '-vf', 'fps=30,scale=trunc(iw/2)*2:trunc(ih/2)*2', '-c:v', 'libx264',
-        '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', destination,
-      ], { cwd: framesDir, encoding: 'utf8' });
+      const rendered = spawnSync(
+        'ffmpeg',
+        [
+          '-y',
+          '-loglevel',
+          'error',
+          '-f',
+          'concat',
+          '-safe',
+          '1',
+          '-i',
+          'frames.txt',
+          '-vf',
+          'fps=30,scale=trunc(iw/2)*2:trunc(ih/2)*2',
+          '-c:v',
+          'libx264',
+          '-crf',
+          '18',
+          '-pix_fmt',
+          'yuv420p',
+          '-movflags',
+          '+faststart',
+          destination,
+        ],
+        { cwd: framesDir, encoding: 'utf8' },
+      );
       if (rendered.status !== 0) throw new Error(rendered.stderr || 'ffmpeg failed');
       return frames.length;
     } finally {
@@ -82,16 +110,22 @@ try {
       await anchor.waitFor({ state: 'visible' });
       await holds(360);
       await anchor.click();
-      await page.waitForFunction(() => document.querySelector('#map')?.getAttribute('data-view') === 'region');
+      await page.waitForFunction(
+        () => document.querySelector('#map')?.getAttribute('data-view') === 'region',
+      );
       await holds(800);
       await page.screenshot({ path: join(output, viewport.name + '-' + step.key + '-regional.png') });
       await anchor.click();
-      await page.waitForFunction(() => Number(document.querySelector('#map')?.getAttribute('data-pitch')) > 42);
+      await page.waitForFunction(
+        () => Number(document.querySelector('#map')?.getAttribute('data-pitch')) > 42,
+      );
       await holds(560);
       await stage.locator('[data-map-marker="' + step.place + '"]').waitFor({ state: 'visible' });
       await page.screenshot({ path: join(output, viewport.name + '-' + step.key + '-terrain.png') });
       await page.getByRole('button', { name: 'Return to overview' }).click();
-      await page.waitForFunction(() => Number(document.querySelector('#map')?.getAttribute('data-pitch')) === 0);
+      await page.waitForFunction(
+        () => Number(document.querySelector('#map')?.getAttribute('data-pitch')) === 0,
+      );
       await holds(650);
     }
     const frames = await finalizeVideo(join(output, viewport.name + '-journey.mp4'));

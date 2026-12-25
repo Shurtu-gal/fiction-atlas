@@ -44,14 +44,14 @@ The shared physical map has 145 world anchors including 69 settlements. The 20 o
 
 | Volume | Maps | Linked map names | Index only | Local sites | Area only | Unplaced sites |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1. Gardens of the Moon | 2 | 74 | 67 | 75 | 90 | 72 |
+| 1. Gardens of the Moon | 2 | 82 | 59 | 75 | 90 | 72 |
 | 2. Deadhouse Gates | 3 | 69 | 114 | 14 | 235 | 398 |
 | 3. Memories of Ice | 2 | 56 | 65 | 8 | 425 | 578 |
 | 4. House of Chains | 3 | 53 | 58 | 1 | 473 | 449 |
 | 5. Midnight Tides | 2 | 31 | 20 | 32 | 228 | 322 |
 | 6. The Bonehunters | 3 | 78 | 67 | 17 | 439 | 448 |
 | 7. Reaper’s Gale | 1 | 28 | 55 | 4 | 517 | 397 |
-| 8. Toll the Hounds | 2 | 21 | 22 | 6 | 319 | 241 |
+| 8. Toll the Hounds | 2 | 29 | 14 | 6 | 319 | 241 |
 | 9. Dust of Dreams | 1 | 28 | 55 | 3 | 122 | 413 |
 | 10. The Crippled God | 1 | 8 | 7 | 11 | 56 | 523 |
 

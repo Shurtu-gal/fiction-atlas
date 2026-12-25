@@ -14,7 +14,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = (Path.home() / "Books/Fiction/Malazan Book of the Fallen"
            / "The Complete Malazan Book of the Fallen - Steven Erikson.epub")
-OUTPUT = ROOT / "malazan/research/mentions.json"
+OUTPUT = ROOT / "series/malazan/research/mentions.json"
 EPUB_SHA256 = "d571c2a62191912ca1efd1c037476059899d1b59a8a9d3d0a35f6bc31deaa920"
 
 # Continuations are untitled in the spine. Part dividers and separately
@@ -97,8 +97,8 @@ def normalize(text):
 
 def read_catalog():
     code = """
-      import { library } from './malazan/library.ts';
-      import { geography } from './malazan/geography.ts';
+      import { library } from './series/malazan/library.ts';
+      import { geography } from './series/malazan/geography.ts';
       console.log(JSON.stringify([library, geography.map(({id,name}) => [id,name])]));
     """
     books, places = json.loads(subprocess.check_output(

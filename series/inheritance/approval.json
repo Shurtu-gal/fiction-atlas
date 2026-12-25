@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "review": "2344ee4d1bbf41834855dfd01e7cc85c167ddd18ed036be4ea9aea43dcfc49b5",
+  "editions": [
+    {
+      "volume": "eragon",
+      "title": "Eragon",
+      "digest": "4ef744d40b4bf4dd8f6019793c6b68481a1e6d8768d6bb661a92276270f4c309"
+    },
+    {
+      "volume": "eldest",
+      "title": "Eldest",
+      "digest": "2d0a13c47db8f66667181a4954a36e51cae6b896b3eeb7dca43e87743a3fc3de"
+    },
+    {
+      "volume": "brisingr",
+      "title": "Brisingr",
+      "digest": "b0aca258ad41127078d82ca036bf0d0b5301c1b26e4036e1073fa77b9a5a72a0"
+    },
+    {
+      "volume": "inheritance",
+      "title": "Inheritance",
+      "digest": "6911a43accf8f686c71fff60490d972adccb7c64661b4f31c3a3df159d83ab4e"
+    }
+  ]
+}

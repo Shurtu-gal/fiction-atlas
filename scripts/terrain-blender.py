@@ -15,7 +15,7 @@ from mathutils import Vector, noise
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ART = ROOT / "malazan" / "art"
+ART = ROOT / "series" / "malazan" / "art"
 COLUMNS, ROWS = 121, 91
 # The working mesh extends around the in-game sample so camera shots have a horizon.
 MARGIN_X, MARGIN_Z = 69, 60
@@ -44,8 +44,8 @@ LANES = (
 
 
 def atlas_panels():
-    command = """import { panels } from './malazan/maps.ts';
-import { laterPanels } from './malazan/through-five.ts';
+    command = """import { panels } from './series/malazan/maps.ts';
+import { laterPanels } from './series/malazan/through-five.ts';
 process.stdout.write(JSON.stringify([...panels, ...laterPanels]
   .filter(panel => panel.profile === 'coast' || panel.profile === 'city')));"""
     result = subprocess.run(

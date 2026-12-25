@@ -1,0 +1,41 @@
+# Settlement survey across three worlds
+
+[Goals](archive/GOAL.md) · [First-pass standard](archive/FIRST-PASS.md) · [First four approaches](first-pass-comparison.md) · [Next fourteen](settlement-comparison.md)
+
+**Internal review, 24 December 2026. Spoilers through the last volume of each world.** The linked galleries require a local checkout with the private captures. No source plates, fan art, page extracts or browser captures belong in the public build.
+
+## What the reader can see
+
+[All 95 settlement records and three overviews](../.review/towns.html) contains 196 pairs at the last checkpoint of each series, at 1280 and 680 CSS pixels. [Twenty-four illustrated destinations](../.review/site-pairs/index.html) contains 144 pairs at the latest supported release of each design, at overview, regional and approach distances. Use the same place and width when comparing adjacent distances. Both pages withhold the images and selection controls until the reader acknowledges the warning.
+
+The first gallery uses the saved build at `811ce65`. The second uses `9034d70`. Counts overlap. The 24 designs use the common site format. Ellesméra, Hobbiton, Meereen and the published plan of King’s Landing have separate rendering paths. That gives **28 places with a specific study**. Variants from later scenes count once. The other records use terrain-aware symbols, illustrative settlements or an uncertain site. None of the counts establishes complete book coverage.
+
+## Evidence and next action
+
+| Review | Corrections verified in the running atlas | Still open |
+| --- | --- | --- |
+| [5 · Inheritance](archive/GOAL-5.md) · four books, 38 settlements, seven [sheet occurrences](../series/inheritance/MAP-CHECKS.md) | Restored continuous land under Eoam, corrected the Hedarth junction, added the Beartooth pool and traced Surda’s boundary. [Therinsford, Ceris and Sílthrim](../series/inheritance/SITE-PLANS.md) now show different relationships to a crossing, riverbank and lakeshore. | The high watch tree can disappear behind other crowns. Recheck the forest edge, small shore fragments and mountain valleys. Several ordinary towns with evidence for more specific forms still have an illustrative street pattern. |
+| [6 · Middle-earth](archive/GOAL-6.md) · three volumes, 12 settlements, 17 [sheet occurrences](../series/middle-earth/MAP-CHECKS.md) | Divided the Anduin around Cair Andros, traced its delta and placed Tolfalas offshore. [Dol Amroth, Pelargir and the Grey Havens](../series/middle-earth/SITE-PLANS.md) have different coastal settings and releases. | Trace the remaining road and ferry joins, check non-city markers and the eastward mountain passages. The approach to the firth and the coastal stronghold need a second check without suggested answers. The historical comparison is outstanding. |
+| [7 · Ice and Fire](archive/GOAL-7.md) · five volumes, 45 settlements, 14 [sheet occurrences](../series/asoiaf/MAP-CHECKS.md) | Removed the invented northern coast at the survey limit. The Wall spans the close view. [Castle Black, the Eyrie, the Twins and Riverrun](../series/asoiaf/SITE-PLANS.md) now have separate profiles. Earlier releases retain their own geometry. | Check the northern and southern sheet overlap, other islands, southern extent and the two Valyria printings separately. Audit the opening visibility of eastern names under the open-world setting. Some close-view rivers still change width conspicuously at the chart edge. |
+
+**All three reviews remain open.** Each of the 38 sheet appearances has an initial disposition. The map checklists distinguish initial observations, corrections and remaining features. A contact sheet cannot establish the precision of every fort, shore, crossing and route. Goal 8 waits for three separate first-pass decisions.
+
+## Sources and visual interpretation
+
+- [Inheriwiki on Therinsford](https://inheritance.fandom.com/wiki/Therinsford) led to the spacing of the houses. *Eragon*, chapter 16, local split 19 ¶47–61 establishes the approach. The [author's map](https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf) is a broader cross-check. Some other Fandom pages did not load. Retain the edition as the reference.
+- [Tolkien Gateway on the Grey Havens](https://tolkiengateway.net/wiki/Grey_Havens) discusses both shores of the gulf. *Return* VI.9 ¶97–99 supports one approach to a quay. [Dol Amroth](https://tolkiengateway.net/wiki/Dol_Amroth) prompted a check against *Return* V.1 ¶28 and the southwest quadrant. Use the castle by the sea. The chapter gives no detailed harbour plan.
+- [The cartographer’s account](https://www.fantasticmaps.com/2013/03/official-world-map-of-a-song-of-ice-and-fire/) distinguishes the known extent from the larger possible world. [Castle Black](https://awoiaf.westeros.org/index.php/Castle_Black) and [the Eyrie](https://awoiaf.westeros.org/index.php/Eyrie) supplied leads back to Jon III and Catelyn VI. The local maps and passages determine what appears and when. The illustrator studies, fan pages and Reddit links in the three goal files are research references. A link alone does not mean the artwork was inspected.
+
+## Visual review without captions
+
+An independent model reviewed images 12–21 in `.review/disguised/blind/` without labels or material scans. The reviewer chose among ten shuffled setting descriptions, each usable once. A human reading study is still pending. The ten choices matched in order with Riverrun, Ceris, Pelargir, Castle Black, the Twins, Grey Havens, Therinsford, the Eyrie, Sílthrim and Dol Amroth. Only eight matches were confident. The reviewer could interchange 17 and 21. The exercise itself assumed opposing quays at the Havens and a visible harbour at Dol Amroth. Remove those requirements from the next exercise. The supplied passages do not establish those details. The lookout at Ceris was hard to see, the ice could read as water and several streams narrowed too quickly.
+
+Inspect `.review/newwater/` at both widths for the follow-up. The revised shader removes the foam line across open water where local relief starts. The hill cascade now follows its slope without a vertical column at every bend. The chart transition is still visible. No second independent recognition score or timed reading result is claimed.
+
+## Reproduction and limits
+
+1. The edition checks, approval records and compiled snapshots cover 696 positions in the three imported worlds. The separate release audit covers 273 Malazan positions. Chapter changes, site recipes, references, river endpoints and geometry are checked by the unit suite. The production build still reports a large JavaScript chunk.
+2. `tests/settlement-survey.spec.ts` runs the search, region, terrain and return flow for every town. Use `ATLAS_TOUR=towns-before ATLAS_SAVED=build-811ce65`, then `ATLAS_TOUR=towns-after`. Run `node scripts/site-comparisons.mjs --towns` and the private gallery check with `ATLAS_TOWN_REVIEW=1`. Raw comparison captures are local only.
+3. `tests/settlement-comparison.spec.ts` uses `ATLAS_COMPARE=before` and `ATLAS_COMPARE=after`. Run `node scripts/site-comparisons.mjs`, then `ATLAS_COMPARE=review` to verify the guard and decode every matched pair. The two galleries have different reference builds and checkpoints.
+4. The desktop and split-window opening tests in `tests/plate-corrections.spec.ts` cover 11 destinations and reject later checkpoint requests. `tests/atlas-sites.spec.ts` covers 27 releases of the 24 designs, including progressive reveals, immediate rewinds and a delayed rewind during a moving descent. The earlier cross-world run covered 26 releases. After the Castle Black addition the two Ice and Fire widths and delayed rewind were repeated.
+5. The working revisions are `de49175` for the joined plates, `bb7014a` for Castle Black, `f987d4b` for the recognition set and `46e75ce` for water transitions. This is a rolling comparison. The latest shader captures replace the five targeted towns in the first gallery and the Ice and Fire approaches in the second. Recheck all three widths of interest, including Malazan at 1440, for any further shared shader change. The release build passed 228 unit checks. Private logs include `joins-units.log`, `joins-release.log`, `verified.log`, `newwater.log` and `river-review.log`.

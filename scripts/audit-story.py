@@ -25,7 +25,7 @@ opts = args.parse_args()
 digest = sha256(file.read_bytes()).hexdigest()
 if digest != edition['EPUB_SHA256']:
     raise ValueError('Local edition changed. Recheck paragraph numbers first.')
-notes = {i:json.loads((ROOT / 'malazan/story' / f'{i:02}.json').read_text()) for i in range(1,11)}
+notes = {i:json.loads((ROOT / 'series/malazan/story' / f'{i:02}.json').read_text()) for i in range(1,11)}
 manifest = {'edition':digest,'volumes':{}}
 failures=[]
 book_stats={}

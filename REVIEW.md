@@ -1,8 +1,10 @@
 # Malazan reading atlas · 17 December 2026
 
-[Open the local atlas](http://127.0.0.1:4173/) · [Coverage by volume](COVERAGE.md) · [Compare the illustrations](.review/compare.html) · [Session goal](GOAL.md)
+[Open the local atlas](http://127.0.0.1:4173/) · [Coverage by volume](COVERAGE.md) · [Compare the illustrations](.review/compare.html) · [Session goal](docs/archive/GOAL.md)
 
-**Session handoff.** The two-hour limit ends at 2:58 AM IST on 17 December. The passing build is ready for reading. Work will stay paused until requested. The independent passage checks were performed by separate AI reviewers. The human reader comparison is still open.
+**Historical test report.** See the [current handoff](HANDOFF.md) for recent failures. The following notes describe the earlier build.
+
+The earlier session ended on 17 December. The independent passage checks were performed by separate AI reviewers. The human reader comparison is still open.
 
 ## What you can rely on
 
@@ -57,6 +59,6 @@ The checkpoint checks cover the ordinary reading experience. Anyone who opens th
 2. Begin source review at the precise passage listed for each book in [Where to resume](COVERAGE.md#where-to-resume). Prioritize Volumes 9 and 10 for unplaced settings. For each, check whether the passage supports a city, a wider region, a local inset or only a description. Keep uncertain places unresolved.
 3. For candidate journeys, check the course and endpoints against the prose and sheet together. Add only supported portions. Recheck the checkpoint before and after every new route, alias or terrain change. Continue a separate pass over affiliations, changes of command and political control.
 
-The private review queue in `malazan/research/series-story.md` identifies five specific examples in Volumes 8–10 where a scene includes observers, travellers or groups at different positions. It contains spoilers. The public coverage report gives passage numbers without revealing events.
+The private review queue in `series/malazan/research/series-story.md` identifies five specific examples in Volumes 8–10 where a scene includes observers, travellers or groups at different positions. It contains spoilers. The public coverage report gives passage numbers without revealing events.
 
 For a fresh verification run, see [the project instructions](README.md#verify-it). The test and research files can disclose later material. The private audit records include the production manifest and the original source checksums.

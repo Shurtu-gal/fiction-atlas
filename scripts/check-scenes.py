@@ -19,7 +19,7 @@ NON_SPATIAL={(8,'chapter-19',16),(8,'chapter-19',23),(8,'chapter-21',52),
 base=Path(__file__).resolve().parents[1]
 reader=runpy.run_path(str(base/'scripts/read-story.py'))
 ed=reader['source']
-sources={i:json.loads((base/f'malazan/story/{i:02d}.json').read_text()) for i in range(1,11)}
+sources={i:json.loads((base/f'series/malazan/story/{i:02d}.json').read_text()) for i in range(1,11)}
 
 def boundaries(n,section,block):
     if n==1:

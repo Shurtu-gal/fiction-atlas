@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Texture } from 'three';
-import { buildOpenTerrain } from '../src/terrain-scene.ts';
+import { buildOpenTerrain } from '../series/malazan/scene/terrain-scene.ts';
 
-const base = {columns: 321, rows: 193, heights: Array(321 * 193).fill(.54)};
-const range = (x: number, z: number) => x < 400 ? -1 : .6 + Math.max(0, 9 - Math.abs(z - 250) * 2);
+const base = { columns: 321, rows: 193, heights: Array(321 * 193).fill(0.54) };
+const range = (x: number, z: number) => (x < 400 ? -1 : 0.6 + Math.max(0, 9 - Math.abs(z - 250) * 2));
 function windowAt(x: number) {
   return buildOpenTerrain(x, 250, base, new Texture(), (left, top, step, count) => {
     return (i, j) => {
@@ -27,14 +27,14 @@ test('free exploration keeps the same ridge and shoreline while the detail windo
     const bed = region.water.geometry.getAttribute('bed');
     let checks = 0;
     for (let i = 0; i < points.count; i += 139) {
-      assert.ok(Math.abs(points.getY(i) - bed.getY(i)) < .0001);
+      assert.ok(Math.abs(points.getY(i) - bed.getY(i)) < 0.0001);
       assert.equal(coarse.getY(i), bed.getX(i));
       if (Math.abs(points.getX(i) - 412) < 25 && Math.abs(points.getZ(i) - 250) < 40) {
-        assert.ok(Math.abs(points.getY(i) - range(points.getX(i), points.getZ(i))) < .0001);
+        assert.ok(Math.abs(points.getY(i) - range(points.getX(i), points.getZ(i))) < 0.0001);
         checks++;
       }
     }
     assert.ok(checks > 10);
-    assert.ok(Math.abs(points.getY(0) - .54) < .001);
+    assert.ok(Math.abs(points.getY(0) - 0.54) < 0.001);
   }
 });
