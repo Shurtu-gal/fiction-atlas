@@ -73,3 +73,15 @@ test('woodland and marsh transitions retain their relation to roads and the rive
   assert.ok(relief(430, 346) < relief(429, 321) * 0.6, 'open Gap of Rohan');
   assert.ok(relief(602, 353) > relief(588, 365), 'Emyn Muil rises above Nen Hithoel');
 });
+
+test('Mirkwood retains forest through the lighter road and river corridors', () => {
+  const cover = compileCover(chart.cover!);
+  assert.ok(cover(563, 126).weight < 0.4 && cover(574, 126).weight > 0.75, 'Forest Gate edge');
+  for (const [east, south] of [[584, 103], [620, 115], [646, 113], [611, 146], [625, 146], [652, 144]]) {
+    const stand = cover(east, south);
+    assert.equal(stand.kind, 'forest');
+    assert.ok(stand.weight > 0.3 && stand.weight < 0.53, `lighter stand at ${east}, ${south}`);
+  }
+  assert.ok(cover(634, 145).weight > 0.65, 'wooded interval on the Old Forest Road');
+  assert.ok(cover(615, 213).weight > 0.85, 'wooded connection west of the East Bight');
+});

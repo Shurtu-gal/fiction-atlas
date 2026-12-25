@@ -71,6 +71,10 @@ The Return reprints of panels 1–4, the Return front-matter contours and the we
 
 The source maps were consulted as cartographic evidence. The new geometry consists of authored lines, shapes and heights. No source artwork or textures accompany it.
 
+## Mirkwood corridors
+
+The Return northeast reprint `Art_P1573.jpg` sets the main woodland footprint and the open East Bight. Tolkien’s *Wilderland* survey shows the Forest Gate on the western edge north of the Old Forest Road, with tree symbols on both sides of the road and the Forest River. The atlas uses a shallow entrance in the western edge and short, staggered stands of lighter cover along the two corridors. The forest continues west of the East Bight into the southern woodland. The extent and spacing of individual stands are approximate. [Tolkien Estate map collection](https://www.tolkienestate.com/painting/maps/)
+
 ## Western and southern coastline refinement
 
 The owned Return reprints `Art_P1572.jpg`, `Art_P1574.jpg` and `Art_P1575.jpg` resolve the bends on either shore of the Icebay of Forochel and around the Gulf of Lune, the headland at Eryn Vorn, the Greyflood mouth and the Anfalas shore. At the head of the gulf, the north bank ties into the existing Mithlond landing plan. Detail 4 shows a projection south of the Anduin delta followed by a shallower recess before the Harnen. Those coastal bends replace the nearly straight reach. The Greyflood centreline extends slightly through its revised mouth. Detail 3 and the Return front-matter contours cross-check the Serni opening and the separate channels of the Anduin fan.
