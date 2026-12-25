@@ -16,7 +16,7 @@ def pack():
         raise ValueError('Rebuild the catalogue before packaging it')
     files = {ROOT / f for f in (
         'index.html', 'shelf.css', 'shelf.js', 'archive.js', 'inventory.json', 'revisions.json',
-        'README.md', 'REVIEW.md', 'INDEPENDENT-REVIEW.md',
+        'README.md', 'REVIEW.md', 'VISUAL-REVIEW.md', 'INDEPENDENT-REVIEW.md',
     )}
     for world in inventory['worlds']:
         files.update((ROOT / world).glob('*.json'))
