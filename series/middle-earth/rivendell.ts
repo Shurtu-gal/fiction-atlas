@@ -2,7 +2,7 @@ import {fitFoundation,shade,type Masonry,type SiteArchitecture} from '../../asse
 import type {Point} from '../../engine/series/atlas-types.ts';
 import type {SitePlan} from '../../engine/series/site-plan.ts';
 
-const ivory='#f1e4bb',ashlar='#bfb89f',cedar='#764633',brass='#deb665',slate='#43676a';
+const ivory='#f1e4bb',ashlar='#bfb89f',cedar='#764633',brass='#deb665',slate='#4f7775';
 const right=Math.PI/2;
 
 // Broad, upswept gables. Set out each rafter in the end plane of the
@@ -15,6 +15,12 @@ function roof({add,stone}:Masonry,x:number,z:number,y:number,length:number,span:
   const profile=[[0,rise],[.224*span,.326*rise],[.384*span,.08*rise],[.5*span,0]];
   add('joinery',x,y+rise+.02,z,length+.6,.16,.22,brass,yaw);
   for(const sign of [-1,1]){
+    const [eaveX,eaveZ]=point(0,sign*span/2);
+    add('joinery',eaveX,y-.023,eaveZ,length+.27,.20,.17,brass,yaw);
+    for(const end of [-1,1]){
+      const [tx,tz]=point(end*half,sign*span/2);
+      add('peak',tx,y+.18,tz,.18,.62,.18,brass);
+    }
     const [a,b]=point(half*sign,0);
     add('peak',a,y+rise+.37,b,.25,1.02,.25,brass);
     if(rise>3){
@@ -47,9 +53,41 @@ function roof({add,stone}:Masonry,x:number,z:number,y:number,length:number,span:
   }
 }
 
+// Two shallow circular arcs meet at the crown. Build only the carved band,
+// with daylight below and above it until it meets the deck or entablature.
+function arch(kit:Masonry,a:Point,b:Point,spring:number,rise:number,thickness:number,ink:number){
+  const dx=b[0]-a[0],dz=b[1]-a[1],run=Math.hypot(dx,dz);
+  const point=(i:number,edge:number,side:number):[number,number,number]=>{
+    const t=i/10,leg=2*Math.min(t,1-t);
+    const y=spring+rise*(Math.sqrt(1-(1-leg*.75)**2)/Math.sqrt(.9375));
+    const offset=.095*side/run;
+    return [a[0]+dx*t-dz*offset,y+edge*thickness,a[1]+dz*t+dx*offset];
+  };
+  for(let i=0;i<10;i++){
+    for(const side of [-1,1]){
+      kit.stone.panel(ink,point(i,0,side),point(i+1,0,side),point(i+1,1,side),point(i,1,side));
+    }
+    kit.stone.panel(ink,point(i,0,-1),point(i+1,0,-1),point(i+1,0,1),point(i,0,1));
+  }
+}
+
+function railing({add}:Masonry,a:Point,b:Point,low:number,high=low){
+  const dx=b[0]-a[0],dz=b[1]-a[1],dy=high-low,run=Math.hypot(dx,dz);
+  const yaw=-Math.atan2(dz,dx),pitch=Math.atan2(dy,run);
+  for(const h of [.21,.84]){
+    add('joinery',a[0]+dx/2,low+dy/2+h,a[1]+dz/2,Math.hypot(run,dy)+.04,.09,.114,cedar,yaw,pitch);
+  }
+  const n=Math.ceil(run/.46);
+  for(let i=0;i<n;i++){
+    const t=i/n;
+    add('round',a[0]+dx*t,low+dy*t+.48,a[1]+dz*t,.112,.78,.112,i?'#c7a777':ivory);
+  }
+}
+
 // A gallery may stand on the ground, or span a drop down to the river.
 // Take each foot down separately so there is daylight under the deck.
-function arcade({add,height}:Masonry,x:number,z:number,y:number,n:number,bay:number,yaw:number){
+function arcade(kit:Masonry,x:number,z:number,y:number,n:number,bay:number,yaw:number,balcony?:{side:number;entry?:number}){
+  const {add,height}=kit;
   const c=Math.cos(yaw),s=Math.sin(yaw);
   const point=(u:number,v:number):Point=>[x+u*c+v*s,z-u*s+v*c];
   const length=bay*n;
@@ -59,14 +97,16 @@ function arcade({add,height}:Masonry,x:number,z:number,y:number,n:number,bay:num
       const a=i*bay-length/2;
       const [u,v]=point(a,side*1.03);
       const bottom=Math.min(y-1,height(u,v)-.67);
-      add('round',u,(bottom+y)/2,v,.48,y-bottom,.48,ashlar);
-      add('round',u,y+1.27,v,.19,2.68,.19,ivory);
+      add('round',u,(bottom+y)/2,v,.55,y-bottom,.55,ashlar);
+      add('round',u,y+1.38,v,.24,2.86,.24,ivory);
       for(const h of [.14,2.49])add('round',u,y+h,v,.34,.31,.34,brass);
       if(i===n)continue;
       const [bx,bz]=point(a+bay/2,side*1.03);
-      add('vault',bx,y+2.49,bz,bay,1.31,.26,cedar,yaw);
-      add('joinery',bx,y+3.15,bz,bay,.13,.36,brass,yaw);
-      if(y-height(bx,bz)>1.8)add('vault',bx,y-.85,bz,bay,1.44,.46,ashlar,yaw);
+      const next=point(a+bay,side*1.03);
+      arch(kit,[u,v],next,y+2.29,.7,.17,0xceaa76);
+      add('joinery',bx,y+3.15,bz,bay,.19,.36,cedar,yaw);
+      if(y-height(bx,bz)>1.3)arch(kit,[u,v],next,y-1.25,.89,.24,0xbcb39a);
+      if(side===balcony?.side&&i!==balcony.entry)railing(kit,[u,v],next,y);
     }
   }
 }
@@ -82,9 +122,12 @@ function lantern({add,height}:Masonry,x:number,z:number,y:number,r:number){
     const a=i*Math.PI/4;
     add('round',x+.9*r*Math.cos(a),y+1.26,z+.9*r*Math.sin(a),.21,2.5,.21,cedar);
   }
-  add('peak',x,y+3.97,z,2.98*r,2.87,2.98*r,slate);
-  add('peak',x,y+5.79,z,1.72*r,4.63,1.72*r,'#537d79');
-  add('peak',x,y+8,z,.22,2.57,.22,brass);
+  add('round',x,y+2.81,z,3.03*r,.16,3.03*r,brass);
+  add('peak',x,y+4.06,z,3.09*r,2.5,3.09*r,slate);
+  add('round',x,y+4.5,z,1.34*r,.26,1.34*r,cedar);
+  add('round',x,y+4.68,z,1.54*r,.15,1.54*r,brass);
+  add('peak',x,y+6.42,z,1.65*r,3.5,1.65*r,'#69918a');
+  add('peak',x,y+8.24,z,.24,1.66,.24,brass);
 }
 
 function hall(kit:Masonry,x:number,z:number,length:number,span:number,h:number,yaw:number,colour:string){
@@ -116,16 +159,47 @@ function hall(kit:Masonry,x:number,z:number,length:number,span:number,h:number,y
   return y;
 }
 
+function gardenWalk(kit:Masonry,x:number,z:number,floor:number){
+  const {add,height,stone}=kit;
+  // Follow the top of the riverbank from the gallery into the gardens.
+  const line:Point[]=[[x+3.3,z],[x+4.65,z+.12],[x+5.94,z-.19],[x+7.23,z-.83],
+    [x+8.32,z-1.8],[x+9.1,z-3.05],[x+9.56,z-4.4]];
+  const landing=height(...line[line.length-1])+.16;
+  const deck=line.map(([x,z],i)=>{
+    const [a,b]=line[Math.max(i-1,0)], [c,d]=line[Math.min(i+1,line.length-1)];
+    const run=Math.hypot(c-a,d-b),offset=.83/run;
+    const y=i===0?floor:Math.max(height(x,z)+.16,floor+(landing-floor)*i/(line.length-1));
+    const outer:Point=[x-(d-b)*offset,z+(c-a)*offset];
+    const inner:Point=[x+(d-b)*offset,z-(c-a)*offset];
+    return {outer,inner,y};
+  });
+  for(let i=0;i<deck.length;i++){
+    const {outer,inner,y}=deck[i];
+    for(const [x,z] of [outer,inner]){
+      const foot=Math.min(y-.19,height(x,z)-.35);
+      add('round',x,(foot+y)/2,z,.39,y-foot,.39,ashlar);
+    }
+    const next=deck[i+1];
+    if(!next)break;
+    const top=([x,z]:Point,y:number):[number,number,number]=>[x,y,z];
+    stone.panel(0xe7d6ac,top(inner,y),top(outer,y),top(next.outer,next.y),top(next.inner,next.y));
+    for(const edge of ['outer','inner'] as const){
+      stone.panel(0xbfb194,top(deck[i][edge],y-.24),top(next[edge],next.y-.24),
+        top(next[edge],next.y),top(deck[i][edge],y));
+    }
+    railing(kit,outer,next.outer,y,next.y);
+  }
+}
+
 function garden(kit:Masonry,pieces:SitePlan['pieces']){
-  // The original crop planes occupied both the stair and the walk.
-  // Border the walk with planted ribbons, leaving its centre open.
+  // Low flowering borders leave the roofs and the bend of the walk visible.
   const {add,height}=kit;
-  for(const [x,z,w,h] of [[72,43.5,3,1.2],[77,45,6,1.15],[82,39,4,.86],[85,43,2,.8],[74,39,3,.8]]){
-    for(let i=0;i<26;i++){
-      const u=x+.5*w*Math.cos(i*2.4)*Math.sqrt(i/26),v=z+.82*Math.sin(i*2.4);
+  for(const [x,z,w,h] of [[72,44.5,2.5,.62],[77,45.6,4,.78],[82,39,4,.69],[85,43,2,.73],[74,39,3,.75]]){
+    for(let i=0;i<19;i++){
+      const u=x+.5*w*Math.cos(i*2.4)*Math.sqrt(i/19),v=z+.52*Math.sin(i*2.4)+(u-x)*.17;
       const y=height(u,v);
-      add('crown',u,y+h*.3,v,1.23,h,1.15,shade('#709041',.55+i/38),i);
-      add('crown',u,y+h*.71,v,.45,.37,.54,i%3?'#e3bf69':'#f3d2be',i);
+      add('crown',u,y+h*.24,v,.95,h,.86,shade('#708646',.62+i/30),i);
+      add('crown',u,y+h*.68,v,.29,.23,.34,i%4?'#eacf94':'#bf8d93',i);
     }
   }
   for(const [x,z,h] of [[46,41,6],[50,46,4],[43,35,7],[68,31,7],[71,30,6],[79,34,4],
@@ -148,21 +222,26 @@ export const rivendell:SiteArchitecture={
     for(const [,u,v,,,,,tone] of plan.pieces.filter(([k])=>k==='house')){
       if(v<30){
         const high=hall(kit,u,v-1,8.8,5.5,3.89,0,tone??slate);
-        if(high!==undefined)lantern(kit,u-2.5,v+1.45,high+5.3,1.29);
+        if(high!==undefined){
+          arcade(kit,u,v+2.82,high,4,1.74,0,{side:1});
+          roof(kit,u,v+2.82,high+3.17,7.8,3.45,1.63,0,'#69928a');
+          lantern(kit,u-2.5,v+1.45,high+5.3,1.29);
+        }
       }else if(v<42){
         hall(kit,u,v,6.4,5.4,4.05,0,tone??slate);
         arcade(kit,56,36,floor,2,1.88,0);
         roof(kit,56,36,floor+3.17,4.55,3.59,1.88,0,slate);
       }else{
         const y=height(u,v)+1.28;
-        arcade(kit,u,v,y,3,2.21,0);
+        arcade(kit,u,v,y,3,2.21,0,{side:1});
         roof(kit,u,v,y+3.16,8,3.77,2.45,0,tone??slate);
+        gardenWalk(kit,u,v,y);
       }
     }
     // The east porch opens onto the stair at the head of the garden.
-    arcade(kit,65,38,floor,5,2.1,right);
+    arcade(kit,65,38,floor,5,2.1,right,{side:1,entry:1});
     roof(kit,65,38,floor+3.16,11.85,3.92,1.87,right,'#55847d');
-    arcade(kit,61,44.69,floor,3,1.97,0);
+    arcade(kit,61,44.69,floor,3,1.97,0,{side:1});
     roof(kit,61,44.69,floor+3.16,7.42,3.57,2.04,0,slate);
     lantern(kit,60.65,33.13,floor+8.49,1.6);
     // A flight back to the road and a second flight from the porch.
