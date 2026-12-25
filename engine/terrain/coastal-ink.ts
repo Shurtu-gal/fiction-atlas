@@ -160,7 +160,7 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
         'vec4 inks=texture2D(coastField,sheetUV(vMapUv));',
         'diffuseColor.rgb=engraveCoast(diffuseColor.rgb,sheetUV(vMapUv));',
         'diffuseColor.rgb=chartHorizon(diffuseColor.rgb,vMapUv,map,coastField,inks);',
-        block?'diffuseColor.rgb=inkWash(diffuseColor.rgb,vMapUv,'+weight+',inks);':'',
+        block?'diffuseColor.rgb=inkWash(diffuseColor.rgb,vMapUv,'+weight+',inks,map);':'',
         '#include <color_fragment>',
       ].join('\n'));
   };

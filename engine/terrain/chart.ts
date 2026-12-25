@@ -10,7 +10,7 @@ import { buildWoodlandSite } from './woodland-site.ts';
 import { surfaceControls } from './surface-field.ts';
 import { updateForestView } from '../renderer/vegetation.ts';
 import { buildChartWoods } from './chart-woods.ts';
-import { chartStand } from './stand.ts';
+import { chartStand, riversideGrove } from './stand.ts';
 import { compileCover, type LandCover } from './cover.ts';
 import { registerShelf,shelfField,shorelineCoverage,withSeaContours } from './coastal-ink.ts';
 import { strokePlate,rampart,nearbyRamparts,type PlateLine } from './plate-lines.ts';
@@ -75,6 +75,12 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const basinShore=shoreBand(basins,band);
   const riverBank=shoreBand({...water,features:water.features.filter(f=>f.kind==='river')},26);
   const cover=recipe.cover?.length?compileCover(recipe.cover.map(area=>({...area,points:area.points.map(toChart),holes:area.holes?.map(ring=>ring.map(toChart))}))):undefined;
+  const localCover=cover && ((x:number,z:number)=>{
+    const zone=cover(x,z);
+    if(zone.kind)return zone;
+    const weight=riversideGrove(x,z,-riverBank(x,z));
+    return weight>0 ? {kind:'forest' as const,weight}:zone;
+  });
   const [w,d]=[120,90];
   const mountain=recipe.mountain;
   const strokes=recipe.strokes?.map(line=>({...line,points:line.points.map(toChart)}));
@@ -186,7 +192,13 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         return THREE.MathUtils.lerp(chartHeight(x,z),level,THREE.MathUtils.smoothstep(edge,0,14));
       }
       if(mountain) {
-        const roughness=paperNoise(east*1.3,south*1.3)*.55+paperNoise(east*3.2,south*3.2)*.16;
+        // Keep short, broken facets for rock. Open ground rolls in long
+        // asymmetric swales, leaving individual stems to the material.
+        const rock=THREE.MathUtils.smoothstep(parent*scale,1.25,3.7);
+        const drift=paperNoise(east*.052+7,south*.068-3);
+        const roll=paperNoise(east*.128+drift,south*.173-drift);
+        const roughness=(.53*drift+.28*roll+.068*paperNoise(east*.46,south*.39))*(1-rock)
+          +rock*(.55*paperNoise(east*1.3,south*1.3)+.16*paperNoise(east*3.2,south*3.2));
         local+=roughness*THREE.MathUtils.smoothstep(local,.08,1.8);
         if(!panel && local>.08){
           // Give an incised river a low alluvial bench and gentler spurs.
@@ -194,7 +206,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
           // authored site grades alone. Return to the parent at the rim.
           const distance=-riverBank(east,south);
           if(distance>0 && distance<26){
-            const shoulder=distance*(.28+.008*distance+.084*paperNoise(east*.21,south*.19));
+            const shoulder=distance*(.22+.008*distance+.076*roll+.068*drift);
             const cut=Math.min(local,shoulder);
             local=THREE.MathUtils.lerp(cut,local,THREE.MathUtils.smoothstep(distance,16,26));
           }
@@ -278,7 +290,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         for(let i=0;i<p.count;i++)groundMask[i*4+1]=THREE.MathUtils.smoothstep(1-detailNormals.getY(i),.065,.45);
         const paths=roads?.length ? pathMargins(roads.map(points=>({points,halfWidth:.26})),1) : undefined;
         controls=surfaceControls(mesh,groundMask,new THREE.Vector2(chartWidth,chartDepth),scale,(east,south)=>{
-          const {kind,weight}=cover?.(east,south)??{weight:0};
+          const {kind,weight}=localCover?.(east,south)??{weight:0};
           const canopy=kind==='forest' ? chartStand(east,south,weight) : 0;
           return {kind,weight,canopy};
         },paths);
@@ -317,7 +329,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         return margin/scale;
       };
     };
-    const plantWoods=cover && ((places: readonly MapPanel[], paths: readonly (readonly Point[])[], canopyPad=0)=>{
+    const plantWoods=localCover && ((places: readonly MapPanel[], paths: readonly (readonly Point[])[], canopyPad=0)=>{
       const clear=woodlandClearance(places,paths);
       const {widthSegments:nx,heightSegments:nz}=mesh.parameters;
       const localHeight=sampledHeight();
@@ -331,7 +343,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       });
       // The parent terrain supports crowns that straddle a small sheet.
       // Only actual water, roads and settlements should cut this stand.
-      return buildChartWoods(origin,scale,cover,floor,(x,z)=>Math.min(clear(x,z),
+      return buildChartWoods(origin,scale,localCover,floor,(x,z)=>Math.min(clear(x,z),
         canopyPad ? chartBank(x,z) : dry(x,z,terrainShore)),growth,recipe.forestClimate,canopyPad);
     });
     if(printed && recipe.roof)details.add(buildPrintedTown(printed,recipe.roof,height));

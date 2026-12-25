@@ -63,7 +63,8 @@ export function fairWater(points:Point[],closed:boolean,shoreControls?:readonly 
       !shoreControls.some(p=>waterSegmentDistanceSq(p[0],p[1],a,b)<144) &&
       !islands.some(p=>waterSegmentDistanceSq(p[0],p[1],a,b)<36);
     const segments=rough ? Math.min(48,Math.max(4,Math.ceil(length/1.35))) :
-      Math.min(9,Math.max(closed ? 4 : 1,Math.ceil(length/2.5)));
+      closed ? Math.min(9,Math.max(4,Math.ceil(length/2.5))) :
+        Math.min(24,Math.max(1,Math.ceil(length/.74)));
     const s=.86*length/(length+span(a,prev)),e=.86*length/(length+span(b,next));
     for(let k=1;k<segments;k++){
       const t=k/segments,u=1-t;

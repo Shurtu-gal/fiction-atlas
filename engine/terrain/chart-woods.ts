@@ -55,8 +55,8 @@ export function buildChartWoods(origin: Point, scale: number, cover: CoverField,
       density(east,south){
         const light=growth((east-left)/scale,(south-top)/scale);
         if(light<.11)return 0;
-        const patch=paperNoise(east*.57+11,south*.47);
-        return light*(.05+.69*smoothstep(patch,-.08,.39));
+        const patch=paperNoise(east*.26+11,south*.37)+.42*paperNoise(east*.57,south*.47);
+        return light*smoothstep(patch,.045,.26);
       },
       excludes(east,south,radius){
         const x=(east-left)/scale, z=(south-top)/scale;

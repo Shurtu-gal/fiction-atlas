@@ -312,9 +312,9 @@ function paintedRelief(elevations: readonly number[], valley: Valley) {
     }
   }
   const palettes = {
-    cold: [[108, 137, 118], [133, 147, 135], [231, 232, 222]],
-    temperate: [[115, 148, 104], [156, 148, 124], [236, 232, 216]],
-    warm: [[134, 150, 100], [169, 134, 97], [236, 211, 177]],
+    cold: [[103, 136, 107], [142, 142, 119], [240, 238, 224]],
+    temperate: [[110, 147, 84], [155, 137, 105], [239, 231, 209]],
+    warm: [[138, 149, 85], [172, 127, 85], [246, 214, 164]],
   };
   const leaves = {
     jungle: [[34, 69, 44], [101, 145, 65]],
@@ -412,7 +412,7 @@ function paintedRelief(elevations: readonly number[], valley: Valley) {
       const leaf = jacuruku ? leaves.jungle : cool || wz>429 ? leaves.coastal : leaves.forest;
       for (let channel = 0; channel < 3; channel++) {
         const middle = palette[0][channel] * (1 - low) + palette[1][channel] * low;
-        const dry = (channel===0?202:channel===1?164:101)+(brush-.5)*28;
+        const dry = (channel===0?212:channel===1?162:88)+(brush-.5)*38;
         const scrub = middle+(ground.heathColor[channel]-middle)*ground.heath*(1-low*.8)*.71;
         const meadow = scrub+(ground.wetColor[channel]-scrub)*ground.wet*(1-low*.68)*.82;
         const sandstone = meadow+(dry-meadow)*arid*(1-low)*.81;
@@ -422,7 +422,7 @@ function paintedRelief(elevations: readonly number[], valley: Valley) {
         const wash = (brush-.5)*(channel===0 ? 86 : channel===1 ? 49 : 23) * (1-facet*.65);
         const bank = floodplain * (channel===0 ? -51 : channel===1 ? -19 : -7);
         const paint = surface * (1 - facet) + palette[2][channel] * facet + wash + bank;
-        const sky = (channel === 2 ? 62 : channel === 1 ? 36 : 18) * Math.max(0, 1 - light);
+        const sky = (channel === 2 ? 43 : channel === 1 ? 28 : 15) * Math.max(0, 1 - light);
         const foliage = leaf[0][channel] + (leaf[1][channel]-leaf[0][channel]) * stand;
         image.data[4 * i + channel] = (paint + (foliage - paint) * forest) * light + sky;
       }

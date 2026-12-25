@@ -37,7 +37,7 @@ const chartWidth = 1000;
 const chartDepth = 600;
 const westMouth=campaignChannels.west.at(-1)!;
 
-const ground = new THREE.Color(0x829167);
+const ground = new THREE.Color(0x6e8f47);
 const portGrass = new THREE.Color(0x558256);
 const rock = new THREE.Color(0xb7a58a);
 const sand = new THREE.Color(0xc6b181);
@@ -46,10 +46,10 @@ const waterBlue = new THREE.Color(0x214d60);
 const fieldTint = new THREE.Color(0x919e6c);
 const pathTint = new THREE.Color(0xbda279);
 const wetBank = new THREE.Color(0x6f693e);
-const upland = new THREE.Color(0x9d9275);
+const upland = new THREE.Color(0x946840);
 const woodlandFloor = new THREE.Color(0x455d38);
 const mossyForestFloor = new THREE.Color(0x597c48);
-const grassTint = new THREE.Color(0x849453);
+const grassTint = new THREE.Color(0x709440);
 const greenwater = {left:670,top:196,right:699,bottom:224};
 const greenwaterShore = campaignLakes.find(({id})=>id==='greenwater')?.distance ?? (()=>-Infinity);
 const trailMargin = pathMargins([{points:rhiviTrail,halfWidth:.16}],1);
@@ -532,7 +532,7 @@ export function buildOpenTerrain(x: number, z: number, grid: ReliefGrid, texture
   const greenwaterVisible = left < greenwater.right && left+side > greenwater.left
     && top < greenwater.bottom && top+side > greenwater.top;
   const masks = new Float32Array(position.count * 4);
-  const gray = new THREE.Color(0x908363), stone = new THREE.Color(0xd6d0ba);
+  const gray = new THREE.Color(0x916c4a), stone = new THREE.Color(0xcfc3a8);
   const color = new THREE.Color();
   for (let j = 0; j < count; j++) for (let i = 0; i < count; i++) {
     const n = j * count + i;

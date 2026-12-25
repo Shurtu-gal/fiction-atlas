@@ -1,6 +1,6 @@
 // A repeating sheet of original brush impressions. The same texture can
 // serve map, transition and close terrain without noise loops per pixel.
-// R is dry brush, G is forest light, B is brushed waves, A is a tooth mask.
+// R is dry brush, G is forest light, B is brushed waves, A is short grass.
 export function cutBlock(size=512){
   const data=new Uint8ClampedArray(size*size*4);
   let state=17267;
@@ -55,12 +55,25 @@ export function cutBlock(size=512){
       touch(x-r*.41,y-r*.68,r*.27,r*.16,-.4,255,1,.87);
     }
   }
+  // Engrave small fans of stems into the last channel. Lay down the
+  // shadow first, so mip filtering integrates each tuft into a soft wash.
+  for(let i=3;i<data.length;i+=4)data[i]=119+.063*data[i];
+  for(let i=0;i<size*size/59;i++){
+    const x=roll()*size,y=roll()*size,lean=1.1*roll()-.9;
+    const h=1.9+roll()*3;
+    touch(x+.75,y+.75,h,1.5,.16,14,3,.84);
+    for(let j=-1;j<=1;j++){
+      const span=h*(.6+.4*roll()),skew=lean+j*.53;
+      touch(x-skew*span*.68,y-span*.68,.64+roll()*.53,span,skew,
+        j===1?174:216+roll()*39,3,.94);
+    }
+  }
   return new Uint8Array(data.buffer);
 }
 
 export const chartGrain=/* glsl */`
   uniform sampler2D blockPrint;
-  vec3 inkWash(vec3 colour,vec2 uv,float local,vec4 keys){
+  vec3 inkWash(vec3 colour,vec2 uv,float local,vec4 keys,sampler2D sheet){
     vec2 p=vec2(uv.x,1.-uv.y)*vec2(1000.,600.);
     float footprint=length(fwidth(p))*coastPixelRatio;
     float visible=1.-smoothstep(.6,1.,keys.b);
@@ -70,9 +83,45 @@ export const chartGrain=/* glsl */`
     vec4 b=texture2D(blockPrint,mat2(.61,.79,-.79,.61)*p/36.);
     vec4 c=texture2D(blockPrint,p/10.);
     vec4 grove=texture2D(blockPrint,p/157.+(a.rr-.5)*.007);
-    float tone=(a.r-.5)*.46+(b.r-.5)*.23+(c.r-.5)*.11+(a.a-.5)*.055;
-    vec3 land=colour*(1.+tone*(.88-.34*local));
-    land+=vec3(.035,.031,.012)*tone;
+    float tone=(a.r-.5)*.29+(b.r-.5)*.18+(c.r-.5)*.10;
+    vec3 land=colour*(1.+tone*(.73-.41*local));
+    float region=1.-smoothstep(.22,.95,footprint);
+    float dry=smoothstep(.82,1.,keys.g)*(1.-local);
+    // A broad sample of the actual relief print distinguishes mountains
+    // from pasture. Restore the ridge contrast as individual texels open
+    // out on screen, keeping the boost bounded on dark rock and snow.
+    vec3 mean=textureLod(sheet,sheetUV(uv),3.).rgb;
+    vec3 luma=vec3(.24,.67,.09);
+    float value=dot(colour,luma);
+    float contrast=clamp((value-dot(mean,luma))/(value+.10),-.47,.41);
+    float stone=smoothstep(.045,.24,abs(contrast));
+    float grass=smoothstep(-.008,.063,mean.g-.57*mean.r-.43*mean.b);
+    float soil=smoothstep(.025,.17,mean.r-mean.g);
+    float ridge=1.-grass*.91-soil*.55;
+    float light=smoothstep(.22,.65,value);
+    land*=1.+dry*(.49+.51*region)*contrast;
+    land+=dry*(colour-vec3(value))*.103;
+    land*=1.+dry*(grass*vec3(.014,.008,-.13)+soil*vec3(.039,.004,-.045));
+    land+=vec3(.073,.054,.017)*dry*light*(.4+stone);
+    // Swathes of dry grass follow subsoil moisture. At grazing seams
+    // the turf breaks into small patches of shade, then individual marks.
+    float swale=weather(mat2(.054,-.041,.017,.108)*p+1.62*(grove.r-.5));
+    float scrub=weather(mat2(.33,.12,-.07,.47)*p+vec2(swale,a.r)*1.29);
+    float pasture=swale+.54*scrub+.41*(b.r-.5)+.22*(c.r-.5);
+    float blade=(a.a-.53)+.45*(b.a-.53);
+    float heath=smoothstep(.04,.37,pasture+.17*blade);
+    float bank=1.-smoothstep(-.4,-.06,pasture+blade*.14);
+    vec3 turf=vec3(.33,.14,-.06)*heath-vec3(.31,.17,.07)*bank
+      +vec3(.41,.36,.14)*blade;
+    // Irregular planes of pale rock and earth. Warping the bedding
+    // before taking its slope keeps the lit lip on the uphill side.
+    vec2 axis=mat2(.74,.62,-.66,.81)*p;
+    float seam=weather(axis*vec2(.24,.52)+vec2(.76*swale,.64*scrub));
+    float split=abs(seam+.25*(b.r-.5)+.13*(c.r-.5));
+    float timber=clamp(.27-1.43*split,-.47,.28);
+    float wear=smoothstep(.08,.27,split)-.45;
+    float rib=timber+.16*wear+.17*(a.r-.5);
+    land*=1.+dry*region*(grass*turf+rib*(.69*ridge+.47*stone+.26*soil));
     // Read a shadow on the field side of the canopy edge. Only stamp
     // individual crowns when a branch spans enough pixels to be legible.
     float stand=keys.a;

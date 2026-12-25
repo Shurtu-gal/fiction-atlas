@@ -2,7 +2,7 @@ import {fleck,paperNoise,engraveRelief} from './engraving.ts';
 export {paperNoise} from './engraving.ts';
 import { waterSegmentDistanceSq,waterBounds,waterPolygonSampler,type WaterPoint,type WaterGeometry } from './water.ts';
 import {inciseSlopes} from './drainage.ts';
-import {chartStand} from './stand.ts';
+import {chartStand,riversideGrove} from './stand.ts';
 import type { CoverField } from './cover.ts';
 import * as THREE from 'three';
 import { chartDepth, chartWidth } from '../camera/frame.ts';
@@ -16,7 +16,7 @@ export function valleyWash(lines:readonly WaterGeometry[],columns:number,rows:nu
   const field=new Float32Array(columns*rows);
   for(const g of lines){
     if(g.type!=='line')continue;
-    const reach=4+Math.min(4,g.width*2.7);
+    const reach=6+Math.min(3,g.width*1.7);
     for(let i=1;i<g.points.length;i++){
       const a=g.points[i-1],b=g.points[i];
       const right=Math.min(columns-1,Math.max(a[0],b[0])+reach);
@@ -119,6 +119,11 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
         const blend=smoothstep(weight,.035,.985)*(1+flecks-.46*hill)*coverLimit;
         for(let c=0;c<3;c++)pigments[c][k]=inks[kind][c]*blend;
       }
+      if(floodplain[k]>0 && !kind && !cover?.(x,z).kind){
+        const flood=riversideGrove(x,z,7*(1-Math.sqrt(floodplain[k])));
+        canopy[k]=chartStand(x,z,flood)*(1-hill);
+        for(let c=0;c<3;c++)pigments[c][k]+=.73*inks.forest[c]*canopy[k];
+      }
       tint?.(x+bend+paperNoise(z*.06,x*.051)*10,z+turn+paperNoise(x*.074,z*.043)*10,
         pigments,k,(1-.76*hill)*(1-.44*canopy[k])*(1-.37*floodplain[k]));
     }
@@ -179,12 +184,12 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       const seaTone=dry<1?.5*paperNoise(u*.015,z*.015)+paperNoise(u*.057,z*.054)*.26:0;
       const climate=thirst+soil*.59;
       for (let c=0; c<3; c++) {
-        const cliff=rock[c]*.34+[111,112,120][c]*.66;
+        const cliff=rock[c]*.34+[121,111,106][c]*.66;
         const shadedStone=(cliff-land[c])*stone+light*(light>0?51-c*4:49-c*10)+summit*(48+c*11+29*sunlit)
-          +cut*(cut>0?.75-c*.09:.72-c*.14)+crag*chip*26;
+          +cut*(cut>0?.96-c*.096:.82-c*.14)+crag*chip*31;
         const greens=c===0?-37+climate*67:c===1?-25+climate*38:-17+climate*10;
         const dryEarth=scrub*((c===0?56:c===1?36:31)*soil+(c===0?-9:c===1?-13:-4)*thirst);
-        const river=c===0?-57:c===1?-24:-3;
+        const river=c===0?-48:c===1?-21:-12;
         const lagoon=shoal*(c===0?2:c===1?43:44)+foam*(c===0?44:35)+seaTone*32-9;
         const paper=(shadedStone+dryEarth+stain*(1-.46*stone)+pasture*greens+bank*river)*dry+lagoon*(1-dry);
         px[p+c] += paper + grain + (pigments ? dry*at(pigments[c]) : 0);

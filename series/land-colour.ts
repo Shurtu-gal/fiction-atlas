@@ -28,7 +28,7 @@ export const districts:Record<string,District[]>={
   'middle-earth':[
     // Cool headwaters and the wet, west-facing shores of Eriador.
     {colour:[-13,0,21],fade:30,rim:[[128,-90],[950,-100],[891,121],[533,102],[444,154],[257,104],[218,165],[112,140]]},
-    {colour:[-29,4,8],fade:47,rim:[[26,51],[230,110],[334,129],[380,195],[241,302],[145,311],[54,216]]},
+    {colour:[-14,3,-7],fade:47,rim:[[26,51],[230,110],[334,129],[380,195],[241,302],[145,311],[54,216]]},
     {colour:[-22,-6,1],fade:22,rim:[[452,67],[652,77],[677,171],[614,277],[497,304],[403,322],[441,205]]},
     // Rohan's grassland, green lower Anduin and Gondorian coastal valleys.
     {colour:[11,3,-9],fade:20,rim:[[373,326],[520,309],[608,353],[602,400],[460,382],[333,379]]},
@@ -42,7 +42,7 @@ export const districts:Record<string,District[]>={
   ],
   asoiaf:[
     // Northern Westeros, the Riverlands and the Reach, then Dorne.
-    {colour:[-17,-3,21],fade:27,rim:[[9,-38],[221,-62],[262,140],[201,227],[113,209],[51,177]]},
+    {colour:[-13,1,10],fade:27,rim:[[9,-38],[221,-62],[262,140],[201,227],[113,209],[51,177]]},
     {colour:[-26,4,4],fade:26,rim:[[84,214],[148,179],[216,247],[176,309],[184,350],[101,376],[62,323]]},
     {colour:[14,-8,-8],fade:18,rim:[[59,388],[152,371],[265,392],[254,440],[86,433]]},
     // Narrow Sea littoral and Rhoyne, the open sea of grass and red hills.

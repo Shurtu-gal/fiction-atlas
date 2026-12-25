@@ -121,35 +121,46 @@ export const groundColor = /* glsl */`
     float grass=max(0.,1.-used);
     float organic=grass+soil+cover.z;
     float earthWeight=(soil+.93*cover.z)/max(.001,organic);
-    vec3 fresh=mix(vec3(.23,.31,.092),vec3(.079,.194,.061),wet);
-    vec3 meadow=fresh*(1.+patchTone*vec3(.89,.62,.31));
-    vec3 loam=mix(vec3(.305,.19,.098),vec3(.138,.10,.052),wet);
-    vec3 litter=mix(vec3(.074,.106,.041),vec3(.151,.112,.046),wash.x);
-    vec3 stratum=mix(vec3(.149,.177,.194),vec3(.348,.316,.279),wash.x);
-    vec3 drift=mix(vec3(.65,.413,.193),vec3(.788,.61,.347),wash.x);
+    // A swale is green at its foot and dries towards its lip. Keep the
+    // long, curving boundary broken with the smaller clumps of grass.
+    mat2 lay=mat2(.063,.14,-.086,.092);
+    float swale=groundMottle(lay*groundUV+vec2(.31,-.16)*wash.x).x;
+    float seedHead=smoothstep(.51,.81,swale+.26*patchTone+.27*tooth-.24*wet);
+    vec3 fresh=mix(vec3(.132,.27,.055),vec3(.037,.164,.041),wet);
+    vec3 meadow=mix(fresh,vec3(.326,.332,.077),seedHead);
+    meadow*=1.+patchTone*vec3(.69,.51,.29);
+    vec3 loam=mix(vec3(.298,.138,.049),vec3(.111,.061,.023),wet);
+    vec3 litter=mix(vec3(.038,.072,.017),vec3(.139,.083,.029),wash.x);
+    vec3 stratum=mix(vec3(.107,.111,.103),vec3(.355,.265,.172),wash.x);
+    vec3 drift=mix(vec3(.57,.321,.108),vec3(.81,.587,.286),wash.x);
     vec3 frost=mix(vec3(.51,.653,.788),vec3(.836,.89,.93),smoothstep(.07,.93,wash.x+.38*tooth));
     vec3 pigment=grass*meadow+soil*loam+cover.z*litter+rock*stratum+cover.x*drift+cover.y*frost;
     float strokesWeight=.22+.5*organic+.27*rock;
     pigment*=1.+tooth*strokesWeight;
     // Keep local palette differences in the sunlit grass and the roads.
-    vec3 washColor=mix(diffuseColor.rgb,pigment,.48+.18*rock+.25*cover.y);
+    vec3 washColor=mix(diffuseColor.rgb,pigment,.53+.17*rock+.23*cover.y+.18*soil);
     washColor*=1.+patchTone*.15+tooth*(.19-.11*cover.y);
-    float nearDetail=1.-smoothstep(.025,.085,groundFootprint);
+    float nearDetail=1.-smoothstep(.031,.143,groundFootprint);
     if(nearDetail>.001) {
       // Wind-combed blades, sand grains and scree. Keep the brush anchored
       // to the chart and taper it out before it becomes subpixel.
-      mat2 bristle=mat2(8.4,2.9,-4.1,3.5);
-      vec3 flecks=groundMottle(bristle*groundUV+vec2(.74,1.22)*brush.x);
+      mat2 bristle=mat2(6.2,1.98,-3.24,2.7);
+      vec3 flecks=groundMottle(bristle*groundUV+vec2(1.4,1.82)*brush.x+wash.x*2.4);
       float grit=(flecks.x-.5)*nearDetail;
-      washColor*=1.+grit*(.36*grass+.21*(soil+cover.z)+.25*cover.x+.11*rock+.13*cover.y);
+      washColor*=1.+grit*(.63*grass+.45*(soil+cover.z)+.28*cover.x+.19*rock+.13*cover.y);
+      // Pair a short dark stroke with its sunward rim. This remains
+      // legible after the normal and colour scans have each mipmapped.
+      float tuft=(flecks.y*.42+flecks.z*.71)*nearDetail*organic;
+      washColor*=1.+tuft*vec3(.20,.19,.08);
+      washColor+=vec3(.102,.079,.018)*grass*max(0.,tuft)*smoothstep(.29,.68,brush.x);
       vec2 strokeD=vec2(dot(bristle*groundX,flecks.yz),dot(bristle*groundY,flecks.yz));
-      groundBump+=strokeD*(nearDetail*(.019*grass+.009*(cover.z+cover.x)+.004*cover.y));
+      groundBump+=strokeD*(nearDetail*(.033*grass+.016*(cover.z+cover.x+soil)+.004*cover.y));
     }
     float marksFootprint=groundFootprint*1.95;
     float marksWeight=1.-smoothstep(.08,.33,marksFootprint);
     if (marksWeight*organic>.001) {
       vec2 marksUV=mat2(.91,.41,-.41,.91)*groundUV*1.95;
-      washColor*=1.+1.31*organic*marksWeight*groundMarks(marksUV,marksFootprint,earthWeight,rock);
+      washColor*=1.+1.41*organic*marksWeight*groundMarks(marksUV,marksFootprint,earthWeight,rock);
     }
     float scanWeight=groundScanWeight*(1.-smoothstep(.095,.34,groundFootprint));
     float stoneWeight=rock*rockReady*(1.-smoothstep(.085,.32,rockFootprint));
@@ -181,9 +192,9 @@ export const groundColor = /* glsl */`
       groundBump+=iceD*(.023*iceCover);
     }
     if(scanWeight*organic>.001) {
-      mat2 meadowBasis=mat2(.92,.39,-.39,.92)/4.3;
-      mat2 earthBasis=mat2(.78,-.63,.63,.78)/2.8;
-      vec2 warp=vec2(.25,-.18);
+      mat2 meadowBasis=mat2(.92,.39,-.39,.92)/7.9;
+      mat2 earthBasis=mat2(.78,-.63,.63,.78)/5.4;
+      vec2 warp=vec2(.14,-.12);
       vec2 meadowUV=meadowBasis*groundUV+warp*(wash.x-.5);
       vec2 earthUV=earthBasis*groundUV-warp*(wash.x-.5);
       vec2 meadowX=meadowBasis*groundX+warp*washD.x, meadowY=meadowBasis*groundY+warp*washD.y;
@@ -191,15 +202,15 @@ export const groundColor = /* glsl */`
       vec3 leaves=textureGrad(groundMeadowColor,meadowUV,meadowX,meadowY).rgb;
       vec3 earth=textureGrad(groundEarthColor,earthUV,earthX,earthY).rgb;
       vec3 scan=mix(leaves-vec3(.171,.121,.027),earth-vec3(.151,.106,.062),earthWeight);
-      vec3 scanTone=clamp(scan*4.1,-.58,1.08);
+      vec3 scanTone=clamp(scan*5.9,-.59,1.14);
       // Preserve the cool greens of the chart while lifting the fine
       // dry stems and the gravel collected in the shadow of each tuft.
       float fiber=dot(scanTone,vec3(.45,.48,.07));
-      washColor*=1.+scanWeight*organic*mix(scanTone,vec3(fiber),.64);
+      washColor*=1.+scanWeight*organic*mix(scanTone,vec3(fiber),.74);
       vec2 leavesN=textureGrad(groundMeadowNormal,meadowUV,meadowX,meadowY).xy*2.-1.;
       vec2 earthN=textureGrad(groundEarthNormal,earthUV,earthX,earthY).xy*2.-1.;
-      groundBump+=mix(vec2(dot(meadowX,leavesN),dot(meadowY,leavesN))*4.3,
-        vec2(dot(earthX,earthN),dot(earthY,earthN))*2.8,earthWeight)*scanWeight*organic;
+      groundBump+=mix(vec2(dot(meadowX,leavesN),dot(meadowY,leavesN))*7.9,
+        vec2(dot(earthX,earthN),dot(earthY,earthN))*5.4,earthWeight)*scanWeight*organic;
     }
     if(stoneWeight>.001){
       vec3 axes=abs(cross(rockX,rockY));

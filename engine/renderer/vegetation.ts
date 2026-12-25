@@ -373,7 +373,7 @@ function understoryGeometry(habit: 'herb' | 'grass' | 'reed' | 'straw') {
   const herbs=habit==='herb', reeds=habit==='reed', straw=habit==='straw';
   const geometry = new PlantGeometry();
   const paint = pigment(reeds ? [0x3b512a,0x7a923a,0xbab471] : straw ? [0x776438,0xb49755,0xd2bb7b] :
-    herbs ? [0x394c2a, 0x687c42, 0x9caa5f] : [0x4a582c, 0x78864b, 0xadb36e]);
+    herbs ? [0x405329, 0x729045, 0xb7c867] : [0x495e27, 0x84a042, 0xd4ca70]);
   for (let i = 0; i < (herbs ? 9 : 15); i++) {
     const angle = i * 2.399963 + .21 * signed(12, i, 0);
     const x = Math.cos(angle), z = Math.sin(angle);
@@ -537,9 +537,15 @@ export function buildVegetation(
   }
   if (trees.length && hasClose) rooted.add(contactShadows(trees,elevation));
   if (grass.length) {
+    // A thin blade transmits skylight. A dark back face looks like a
+    // black pinhole when the whole plant spans only a few pixels.
     const blades = new THREE.MeshStandardMaterial({
       vertexColors: true, roughness: .99, side: THREE.DoubleSide,
     });
+    blades.onBeforeCompile=shader=>{
+      shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',
+        'outgoingLight=mix(outgoingLight,diffuseColor.rgb,.59);\n#include <opaque_fragment>');
+    };
     const sward = grass.filter(plant => plant.form<reedForm && plant.shade <= .78);
     const herbs = grass.filter(plant => plant.form<reedForm && plant.shade > .78);
     const reeds = grass.filter(plant => plant.form===reedForm);
@@ -622,7 +628,7 @@ function registerView(mesh: THREE.InstancedMesh, form?: TreeForm, spread = 0) {
       const pixels=focal*h/Math.max(camera.near,-(m[2]*x+m[6]*y+m[10]*z+m[14]));
       const jitter=colors[i*3+1];
       if(!form){
-        if(pixels>1.8*jitter)write(mesh,i);
+        if(pixels>5.6*jitter)write(mesh,i);
         continue;
       }
       // Stagger changes among neighbours. Keep one representation per root.
