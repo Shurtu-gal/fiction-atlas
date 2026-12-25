@@ -6,6 +6,8 @@ This is a snapshot of the current records, including repeated locations. A featu
 
 ## Goal 2 · first base map review
 
+The registration check keeps the Narda approach on dry land and meets the Ramr at the surveyed coast. The road to Teirm runs south of the upper bend and crosses the eastern Toark once at the pass. The sheet supports the corridor and crossing. The bends between them remain approximate.
+
 I registered the two opening *Eragon* panels in their existing 767 × 497 joint frame, using the approximate x = 500.65 sheet join in atlas units. The *Brisingr* reprints helped distinguish the smaller land forms from labels. The *Inheritance* overview checked continuity through the join, and its larger west and east prints checked individual shores and valleys. Paolini’s coloured regional map helped interpret the change from steppe into Hadarac. The reader’s two supplied maps helped establish a terrain hierarchy. All reference images remain in the private research catalogue. [Plate evidence](SOURCES.md) · [Private research review](../../research/REVIEW.md)
 
 | Area | Changes and limits |

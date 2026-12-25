@@ -4,6 +4,27 @@ import {surveyMargin, southernMargin} from '../engine/terrain/survey.ts';
 import {read} from '../importer/files.ts';
 import {compileReview} from '../importer/compile.ts';
 import type {Review,ChartData} from '../importer/model.ts';
+import type {WaterPoint} from '../engine/terrain/water.ts';
+
+test('refined shores never cut across themselves or nearby island rings',()=>{
+  const side=([x,y]:WaterPoint,[a,b]:WaterPoint,[m,n]:WaterPoint)=>(a-x)*(n-y)-(m-x)*(b-y);
+  for(const series of ['inheritance','middle-earth','asoiaf']){
+    const chart=read<ChartData>('public/worlds/'+series+'.json');
+    const edges=chart.water.flatMap(({id,geometry:g})=>g.type==='polygon'
+      ? g.rings.flatMap(ring=>ring.map((a,i)=>{
+          const b=ring[(i+1)%ring.length];
+          return {id,a,b,left:Math.min(a[0],b[0]),right:Math.max(a[0],b[0])};
+        })) : []).sort((a,b)=>a.left-b.left);
+    for(let i=0;i<edges.length;i++){
+      const {a,b,right,id}=edges[i];
+      for(let j=i+1;j<edges.length && edges[j].left<=right;j++){
+        const {a:c,b:d}=edges[j];
+        if(side(a,b,c)*side(a,b,d)<0 && side(c,d,a)*side(c,d,b)<0)
+          assert.fail([series,id,a,b,edges[j].id,c,d].join(' · '));
+      }
+    }
+  }
+});
 
 test('independent southern limits preserve the channel and compose with the northern one',()=>{
   const left={points:[[0,480],[200,520]] as const,fade:40};

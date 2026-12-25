@@ -133,6 +133,13 @@ export function compileReview(review:Review) {
     points.forEach(checkPoint);
     return {kind,points,source:attribution(plate)};
   });
+  // Keep the existing fine registration on approaches to printed
+  // settlements and river mouths, including the last bend before landfall.
+  const shoreControls=[
+    ...review.places.filter(place=>!place.learned).map(place=>place.at),
+    ...review.water.filter(w=>w.kind==='river'||w.kind==='canal').flatMap(w=>[w.points[0],w.points.at(-1)!]),
+  ];
+  const shores=review.water.filter(w=>w.kind==='coast');
   const chart:ChartData={
     ...(edge?{northernEdge:{points:edge.points,fade:edge.fade}}:{}),
     ...(southernEdges?.length?{southernEdges}:{}),
@@ -156,7 +163,9 @@ export function compileReview(review:Review) {
       assert.ok(['lake','coast','river','canal'].includes(kind));
       const area=kind==='coast'||kind==='lake';
       assert.ok(area ? points.length>=3 : width && width>0 && Number.isFinite(width),'Invalid water course · '+id);
-      const drawing=kind==='canal'?points:fairWater(points,area);
+      const drawing=kind==='canal'?points:kind==='coast'
+        ? fairWater(points,true,shoreControls,shores.filter(w=>w.id!==id).flatMap(w=>w.points))
+        : fairWater(points,area);
       const rings=[drawing];
       for(const hole of holes??[]){
         assert.ok(kind==='lake' && hole.length>=3,'Expected a lake island · '+id);
