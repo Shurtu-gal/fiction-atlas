@@ -513,7 +513,9 @@ export class WorldMap {
     const width=this.profile.overviewWidth ?? worldWidth;
     return {
       x: width / 2, y: 0, z: worldDepth / 2,
-      distance: distanceFor(width * 1.03, worldDepth * 1.05, this.aspect()),
+      // Keep the survey and its uncharted margins inside the opening frame.
+      // Tall and wide windows constrain different axes.
+      distance: distanceFor(width * 1.22, worldDepth * 1.28, this.aspect()),
       yaw: 0,
     };
   }

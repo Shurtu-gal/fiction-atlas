@@ -78,7 +78,14 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const heightAt=(x:number,z:number)=>{
     const dry=-terrainShore(x,z);
     const raw=dry<0 ? Math.max(-1.5,.35*dry) : Math.min(1,dry*.24)+(recipe.relief?.(x,z)??0)*THREE.MathUtils.smoothstep(dry,0,9);
-    return survey ? THREE.MathUtils.lerp(raw,.18,THREE.MathUtils.smoothstep(survey(x,z),0,.48)) : raw;
+    if(!survey || dry<0)return raw;
+    // Ease out relief before the artificial closing segment can carve
+    // a straight escarpment across a range. Keep real shores fully wet.
+    const distance=Math.min(x,chartWidth-x,z,chartDepth-z);
+    if(distance>48)return raw;
+    const wall=survey(x<48?0:x>chartWidth-48?chartWidth:x,z<48?0:z>chartDepth-48?chartDepth:z);
+    const air=1-THREE.MathUtils.smoothstep(distance,1,40+paperNoise(x*.037,z*.041)*14);
+    return THREE.MathUtils.lerp(raw,.18,air*THREE.MathUtils.smoothstep(wall,0,.6));
   };
   const gradients=new WeakMap<ReliefGrid,ReliefGrid[]>();
   function surfaceNormals(grid:ReliefGrid){

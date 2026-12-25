@@ -22,7 +22,7 @@ export const horizonInk=/* glsl */`
     float gap=-min(interior.x,interior.y);
     vec2 p=pos*.013;
     float depth=coverField.r;
-    if(gap < -30. && depth<.50)return colour;
+    if(gap < -54. && depth<.50)return colour;
     float n=weather(p), banks=weather(vec2(p.x*.57+p.y*.83,p.y*.57-p.x*.83)*2.3+1.8*n);
     float broken=weather(p*7.43+1.4*banks)+.35*weather(p*18.6);
     float swirl=n+.51*banks+.20*broken;
@@ -33,7 +33,7 @@ export const horizonInk=/* glsl */`
     ocean*=1.+.31*swirl+.26*weather(pos*.0038)+.18*tooth+.12*ribbon;
     if(gap > 255.){ coverField=vec4(1.,0.,1.,0.);return ocean; }
     vec3 printColour=mix(colour,ocean,smoothstep(.53,1.,depth)*.94);
-    if(gap < -30.)return printColour;
+    if(gap < -54.)return printColour;
 
     // Continue only the banks that really touch the survey boundary.
     // Use a sheared field of inland samples for pigments, independently
@@ -54,21 +54,24 @@ export const horizonInk=/* glsl */`
     // A chart often ends exactly on a vegetation polygon. Blend across
     // this last brush width with the undiluted wash a few units inland.
     vec2 normal=vec2(step(interior.x,interior.y),step(interior.y,interior.x))*sign(.5*extent-pos);
-    vec2 back=edge-over*(.91+.79*swirl)-bend*.87;
-    back+=normal*(5.8+4.5*banks+3.*broken)*smoothstep(-10.,0.,gap);
-    back+=min(r,35.)*vec2(banks+.33*broken,broken*.67+n);
-    back=extent-abs(extent-abs(back));
+    // Gather the continuation from a strip running along the edge.
+    // Reflecting the normal coordinate here duplicates entire mountain peaks.
+    float drag=smoothstep(-45.,-3.,gap+14.*swirl);
+    vec2 back=edge-bend*.48;
+    back+=normal*(9.+7.*banks+6.*broken)*drag;
+    back+=min(26.,r*.86)*vec2(banks+.27*broken,broken*.59+n);
+    back=clamp(back,vec2(1.),extent-1.);
     vec2 source=vec2(back.x/1000.,1.-back.y/600.);
-    float level=min(4.7,1.45+r*.089);
+    float level=mix(.6,4.96,drag)+min(1.1,.042*r);
     vec3 stain=textureLod(sheet,source,level).rgb;
     float sea=smoothstep(.02,.55,textureLod(field,source,level).r);
-    vec3 echo=textureLod(sheet,q+normal*vec2(.008,-.014),min(5.,2.3+r*.08)).rgb;
+    vec3 echo=textureLod(sheet,q+normal*vec2(.008,-.014),min(6.,4.68+r*.055)).rgb;
     vec3 outer=mix(stain,echo,.16+.75*sea);
     outer*=1.+.56*swirl+.38*broken+.22*tooth;
     vec3 cloud=mix(vec3(.022,.061,.094),vec3(.18,.26,.29),.52+.64*banks-.44*n);
     cloud*=1.+.59*broken+.16*tooth;
-    float fog=smoothstep(-18.,77.,gap+feather*81.);
-    float visible=1.-smoothstep(10.,148.,gap+76.*feather);
+    float fog=smoothstep(-26.,64.,gap+feather*71.);
+    float visible=1.-smoothstep(10.,114.,gap+59.*feather);
     outer=mix(outer,cloud,fog);
     float coast=mix(coverField.g,land,smoothstep(0.,2.,gap));
     // Carry the woodcut over the same strokes as the land pigment.
@@ -79,7 +82,7 @@ export const horizonInk=/* glsl */`
     coverField.g=coast*visible;
     coverField.b=smoothstep(15.,130.,gap+swirl*56.);
     printColour=mix(printColour,cloud,smoothstep(-30.,9.,gap)*coast*fog);
-    float lead=mix(1.,11.+6.*banks,coast*(1.-sea));
+    float lead=mix(1.,clamp(34.+25.*swirl+19.*banks,16.,53.),coast*(1.-sea));
     return mix(printColour,mix(ocean,outer,coast*visible),smoothstep(-lead,1.5,gap));
   }
 `;
