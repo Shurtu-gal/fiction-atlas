@@ -449,19 +449,9 @@ function woodlandCrowns(trees: readonly PlantInstance[], center: Point, height: 
   }
   for (const [plants, close] of [[outer,false],[core,true]] as const) {
     if (!plants.length) continue;
-    const { object } = buildVegetation(plants,[],height,close);
+    const { object } = buildVegetation(plants,[],height,close,{spread:.62});
     const [aerial,rooted] = object.children;
     for (const mesh of (close ? rooted : aerial).children.slice()) if (mesh instanceof THREE.InstancedMesh) {
-      const p = mesh.geometry.getAttribute('position');
-      // Broaden the upper limbs so the approaching and aerial views share a continuous canopy.
-      for (let i = 0; i < p.count; i++) {
-        const y = p.getY(i);
-        const spread = 1 + .43 * THREE.MathUtils.smoothstep(y,.19,.51);
-        p.setXYZ(i,p.getX(i)*spread,y,p.getZ(i)*spread);
-      }
-      mesh.geometry.computeVertexNormals();
-      mesh.geometry.computeBoundingSphere();
-      mesh.computeBoundingSphere();
       crowns.add(mesh);
     }
     if (close) {

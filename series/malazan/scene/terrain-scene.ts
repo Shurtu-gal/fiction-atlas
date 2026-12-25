@@ -24,6 +24,7 @@ import { wardHeight } from '../letheras-plan.ts';
 import { bindGroundMaterial, pathMargins } from '../../../engine/terrain/ground.ts';
 import type { GroundDetail } from '../../../engine/terrain/ground.ts';
 import { landscapeScreenScale } from '../../../engine/terrain/ground-view.ts';
+import { woodlandFloor as shadeWoodland } from '../../../engine/terrain/woodland-floor.ts';
 import { buildVegetation, scatterVegetation } from '../../../engine/renderer/vegetation.ts';
 import type { GroundMask, VegetationDetail } from '../../../engine/renderer/vegetation.ts';
 import { temperateGroundScans } from '../../../assets/materials/nature/surfaces.ts';
@@ -351,12 +352,12 @@ function woodlandCrowns(
     spacing, elevation, excludes,
     density(x,z) {
       const woodland = cover(x,z);
-      return woodland > 0 ? Math.min(.98,woodland*(.92+.46*woodlandStandAt(x,z))) : 0;
+      return woodland > 0 ? Math.min(.98,woodland*(.87+.60*woodlandStandAt(x,z))) : 0;
     },
     height(x,z,roll) {
       const stand = woodlandStandAt(x,z);
       const edge = THREE.MathUtils.smoothstep(cover(x,z),.06,.74);
-      return size*(.48+.39*stand+.56*roll)*(.67+.36*edge);
+      return size*(.40+.54*stand+.60*roll**1.2)*(.58+.47*edge);
     },
     form(x,z,roll) {
       return elevation(x,z)<.42 ? 2 : roll<.11+.64*woodlandStandAt(x,z)**2 ? 1 : roll>.85 ? 2 : 0;
@@ -458,15 +459,18 @@ export function populateLandscape(terrain: RegionalTerrain, places: readonly Pan
     Math.min(height(x,z),height(x-r,z),height(x+r,z),height(x,z-r),height(x,z+r));
   const inGreenwater = (x:number,z:number) => x >= greenwater.left && x < greenwater.right
     && z >= greenwater.top && z < greenwater.bottom;
-  const unsuitable = (x:number,z:number,r:number) =>
-    centers.some(([a,b]) => Math.hypot(x-a,z-b)<3.3+r) || trailMargin(x,z)<r || dry(x,z,r)<.12;
+  const clearing = (x:number,z:number) => Math.min(trailMargin(x,z),
+    ...centers.map(([a,b]) => Math.hypot(x-a,z-b)-3.3));
+  const unsuitable = (x:number,z:number,r:number) => clearing(x,z)<r*1.44 || dry(x,z,r*1.4)<.12;
   const excludes = (x:number,z:number,r:number) => unsuitable(x,z,r) || height(x,z)>4.9;
   const bounds = { left:cut.x+20, top:cut.y+20, right:cut.z-20, bottom:cut.w-20 };
   const regional = woodlandCrowns(bounds,height,excludes,(x,z)=>inGreenwater(x,z) ? 0 : woodlandBeltAt(x,z),.39,1.02);
   const blackdog = blackdogTrees(bounds,height,(x,z,r)=>unsuitable(x,z,r) || height(x,z)>6.6);
-  for (const trees of [regional,blackdog]) {
-    if (!trees.length) continue;
-    const forest = buildVegetation(trees,[],height,false).object;
+  const trees = [...regional,...blackdog];
+  if (trees.length) {
+    const forest = buildVegetation(trees,[],height,false,{spread:.65}).object;
+    const dryFloor = (x:number,z:number) => height(x,z) < .12 ? 0 : clearing(x,z);
+    forest.add(shadeWoodland(trees.filter(tree=>tree.height>.62),height,dryFloor,tree=>tree.height*.036));
     forest.name = 'Illustrative woodland';
     details.add(forest);
   }
@@ -492,7 +496,7 @@ export function populateLandscape(terrain: RegionalTerrain, places: readonly Pan
     height:(_x,_z,roll)=>.11+roll*.20,
     form:()=>0,
   });
-  const garden = buildVegetation(woodland,meadow,height);
+  const garden = buildVegetation(woodland,meadow,height,true,{spread:.55});
   garden.object.name = 'Illustrative woodland';
   detail.garden = garden;
   details.add(garden.object);

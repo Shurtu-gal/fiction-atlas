@@ -178,7 +178,7 @@ function foliageLobe(
   crownShell(mesh, lower, rim, upper, shoulder);
 }
 
-function broadleaf(mesh: PlantGeometry, form: BroadleafForm, detailed: boolean) {
+function broadleaf(mesh: PlantGeometry, form: BroadleafForm, detailed: boolean, woodland: boolean) {
   const paint = pigment(form.foliage), grain = pigment(form.bark);
   const [radius, fork, tip, leanX, leanZ] = form.trunk;
   if (detailed) bark(mesh, [[0, -.10, 0], [0, .022, 0], [-leanX * .33, fork * .64, -.005],
@@ -186,6 +186,8 @@ function broadleaf(mesh: PlantGeometry, form: BroadleafForm, detailed: boolean) 
   else bark(mesh, [[0, -.085, 0], [leanX * .46, .69, leanZ * .43]], radius, 3, grain, form.seed);
   const tilt = form.id === 'riparian' ? -.30 : .12;
   for (const [i, profile] of form.crown.entries()) {
+    // At atlas distances, spend the lower lobes' triangles on a rounder upper crown.
+    if (woodland && !detailed && i >= 5) break;
     const [x, y, z, width, depth, thickness, bearing] = profile;
     const seed = form.seed + i * 17;
     const tone = .52 + (y - .66) * .61 + signed(seed, i, 1) * .10;
@@ -196,7 +198,7 @@ function broadleaf(mesh: PlantGeometry, form: BroadleafForm, detailed: boolean) 
         radius * (i < 4 ? .63 : .47), 4, grain, seed);
       if (i < 4) bark(mesh, [elbow, [x + z * .26, y - .035, z - x * .27]], radius * .31, 3, grain, seed + 11);
     }
-    foliageLobe(mesh, profile, paint, tone, seed, detailed ? 7 : 5, detailed, tilt);
+    foliageLobe(mesh, profile, paint, tone, seed, detailed ? 7 : 5, detailed || woodland && i < 2, tilt);
     if (detailed) {
       const angle = bearing + .70 * signed(seed, i, 9);
       const direction = x * Math.cos(angle) + z * Math.sin(angle) < 0 ? -1 : 1;
@@ -247,11 +249,21 @@ function conifer(mesh: PlantGeometry, form: ConiferForm, detailed: boolean) {
   }
 }
 
-function treeGeometry(form: TreeForm, detailed: boolean) {
+function treeGeometry(form: TreeForm, detailed: boolean, woodland?: WoodlandCrowns) {
   const geometry = new PlantGeometry();
   if ('tiers' in form) conifer(geometry, form, detailed);
-  else broadleaf(geometry, form, detailed);
-  return geometry.finish();
+  else broadleaf(geometry, form, detailed,Boolean(woodland));
+  const model = geometry.finish();
+  if (woodland) {
+    const positions = model.getAttribute('position');
+    for (let i = 0; i < positions.count; i++) {
+      const y = positions.getY(i);
+      const flare = 1 + woodland.spread * THREE.MathUtils.smoothstep(y,.16,.52);
+      positions.setXYZ(i,positions.getX(i)*flare,y,positions.getZ(i)*flare);
+    }
+    model.computeVertexNormals();
+  }
+  return model;
 }
 
 function understoryGeometry(herbs: boolean) {
@@ -282,19 +294,29 @@ function understoryGeometry(herbs: boolean) {
   return geometry.finish();
 }
 
-function instances(geometry: THREE.BufferGeometry, material: THREE.Material, plants: readonly PlantInstance[]) {
+function instances(geometry: THREE.BufferGeometry, material: THREE.Material, plants: readonly PlantInstance[], woodland?: WoodlandCrowns) {
   const mesh = new THREE.InstancedMesh(geometry, material, plants.length);
   const matrix = new THREE.Matrix4();
   const scale = new THREE.Vector3();
   const color = new THREE.Color();
   for (const [index, plant] of plants.entries()) {
     const { x,y,z,height,bearing,shade } = plant;
-    const width = height * (.84 + shade * .25);
-    const depth = height * (.97 + .10 * Math.sin(bearing * 2));
+    const haze = woodland?.distance?.(x,z) ?? 0;
+    const fringe = 1 + haze * .25;
+    const width = height * (.84 + shade * .25) * fringe;
+    const depth = height * (.97 + .10 * Math.sin(bearing * 2)) * fringe;
     matrix.makeRotationY(bearing).scale(scale.set(width,height,depth)).setPosition(x,y,z);
     mesh.setMatrixAt(index,matrix);
     const tint = .81 + shade * .36;
     color.setRGB(tint * (.94 + shade * .12), tint, tint * (1.08 - shade * .14));
+    if (woodland) {
+      // Neighbouring crowns vary from dark evergreen to sunlit, olive tips.
+      // Distant stands lose the strongest warm/cool contrast.
+      color.multiplyScalar(THREE.MathUtils.lerp(.89 + .23*shade,1,haze));
+      color.r *= .89 + .22*shade;
+      color.g *= 1.02 + haze*.05;
+      color.b *= 1.09 - .23*shade;
+    }
     mesh.setColorAt(index,color);
   }
   mesh.computeBoundingSphere();
@@ -353,11 +375,33 @@ export interface VegetationDetail {
   update(treeCssPixels: number, grassCssPixels: number): void;
 }
 
+export interface WoodlandCrowns {
+  spread: number;
+  distance?(x: number, z: number): number;
+}
+
+function crownPigment(material: THREE.MeshStandardMaterial) {
+  material.onBeforeCompile = shader => {
+    shader.vertexShader = 'varying vec3 crownPoint;\n' + shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\ncrownPoint = position;');
+    shader.fragmentShader = 'varying vec3 crownPoint;\n' + shader.fragmentShader.replace('#include <color_fragment>', `
+      #include <color_fragment>
+      vec3 leaf = crownPoint * 69.0;
+      float resolution = 1.0 - smoothstep(.65, 2.3, length(fwidth(leaf)));
+      float foliage = smoothstep(.26, .49, crownPoint.y);
+      vec2 bough = vec2(leaf.x + leaf.y * 1.83, leaf.z - leaf.y * .72);
+      float clusters = sin(bough.x + .63 * sin(bough.y)) * cos(bough.y - leaf.y);
+      diffuseColor.rgb *= 1.0 + foliage * resolution * .18 * clusters;
+    `);
+  };
+}
+
 export function buildVegetation(
   trees: readonly PlantInstance[],
   grass: readonly PlantInstance[],
   elevation: GroundMask['elevation'],
   hasClose = true,
+  woodland?: WoodlandCrowns,
 ): VegetationDetail {
   const object = new THREE.Group();
   object.name = 'Vegetation';
@@ -369,11 +413,12 @@ export function buildVegetation(
   for (const [index, form] of treeForms.entries()) {
     const plants = trees.filter(plant => plant.form === index);
     if (plants.length === 0) continue;
-    foliage ??= new THREE.MeshStandardMaterial({
-      vertexColors: true, roughness: .96, side: THREE.DoubleSide,
-    });
-    canopy.add(instances(treeGeometry(form,false),foliage,plants));
-    if (hasClose) rooted.add(instances(treeGeometry(form,true),foliage,plants));
+    if (!foliage) {
+      foliage = new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96,side:THREE.DoubleSide});
+      if (woodland) crownPigment(foliage);
+    }
+    canopy.add(instances(treeGeometry(form,false,woodland),foliage,plants,woodland));
+    if (hasClose) rooted.add(instances(treeGeometry(form,true,woodland),foliage,plants,woodland));
   }
   if (trees.length && hasClose) rooted.add(contactShadows(trees,elevation));
   if (grass.length) {

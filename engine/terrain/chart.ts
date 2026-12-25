@@ -1,6 +1,6 @@
 import {bindGroundCover,groundCover} from './ground-cover.ts';
 import { surveyMargin,type SurveyBounds,type SurveyEdge } from './survey.ts';
-import { bindGroundMaterial, type GroundDetail } from './ground.ts';
+import { bindGroundMaterial, pathMargins, type GroundDetail } from './ground.ts';
 import { landscapeScreenScale } from './ground-view.ts';
 import { temperateGroundScans } from '../../assets/materials/nature/surfaces.ts';
 import { buildHillVillage, hillVillageRise } from './hill-village.ts';
@@ -74,6 +74,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const strokes=recipe.strokes?.map(line=>({...line,points:line.points.map(toChart)}));
   const undressed=new WeakMap<RegionalTerrain,()=>void>();
   const groundLayers=new WeakMap<RegionalTerrain,{ground:GroundDetail; bounds:THREE.Box3}>();
+  const openWoods=new WeakMap<RegionalTerrain,(places: readonly MapPanel[], roads: readonly (readonly Point[])[])=>THREE.Group>();
   const heightAt=(x:number,z:number)=>{
     const dry=-terrainShore(x,z);
     const raw=dry<0 ? Math.max(-1.5,.35*dry) : Math.min(1,dry*.24)+(recipe.relief?.(x,z)??0)*THREE.MathUtils.smoothstep(dry,0,9);
@@ -262,6 +263,25 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       const samples={columns:mesh.parameters.widthSegments+1,rows:mesh.parameters.heightSegments+1,heights:Array.from({length:p.count},(_,i)=>target.getY(i))};
       return (x:number,z:number)=>sampleElevation(samples,x/w,z/d);
     };
+    const woodlandClearance=(places: readonly MapPanel[], paths: readonly (readonly Point[])[])=>{
+      const lanes=pathMargins(paths.map(points=>({points,halfWidth:.82})),5);
+      const [left,top]=origin;
+      const settlements=places.flatMap(({geography:g})=>g?.kind==='city' && g.at[0]>=left-8 && g.at[0]<=left+w*scale+8
+        && g.at[1]>=top-8 && g.at[1]<=top+d*scale+8 ? [g] : []);
+      return (x:number,z:number)=>{
+        const east=left+x*scale, south=top+z*scale;
+        let margin=lanes(east,south);
+        for(const {at:[a,b],radius} of settlements){
+          const space=THREE.MathUtils.clamp((radius??5)*.4,1.6,4.2);
+          margin=Math.min(margin,Math.hypot(east-a,south-b)-space);
+        }
+        return margin/scale;
+      };
+    };
+    const plantWoods=cover && ((places: readonly MapPanel[], paths: readonly (readonly Point[])[])=>{
+      const clear=woodlandClearance(places,paths);
+      return buildChartWoods(origin,scale,cover,sampledHeight(),(x,z)=>Math.min(dry(x,z),clear(x,z)));
+    });
     if(printed && recipe.roof)details.add(buildPrintedTown(printed,recipe.roof,height));
     else if(landmark)details.add(landmark);
     else if(site && relief){
@@ -271,14 +291,17 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     }
     else if(port)details.add(buildTerracedPort(center,dry,height,form));
     else if(form==='wood'||form==='glade'||form==='loft'){
-      details.add(buildWoodlandSite(center,dry,height,form));
+      const rootHeight=sampledHeight();
+      details.add(buildWoodlandSite(center,dry,rootHeight,form));
       if(cover){
+        const clear=woodlandClearance([],roads??[]);
         const clearance=(x:number,z:number)=>{
           const east=origin[0]+x*scale,south=origin[1]+z*scale;
-          return Math.min(east,chartWidth-east,south,chartDepth-south,-water.shoreDistance(east,south))/scale;
+          const bank=Math.min(east,chartWidth-east,south,chartDepth-south,-water.shoreDistance(east,south))/scale;
+          return Math.min(bank,clear(x,z));
         };
         details.add(buildOuterCanopy(cover,origin,scale,
-          (x,z)=>x<0||x>w||z<0||z>d?chartHeight(x,z):height(x,z),clearance));
+          (x,z)=>x<0||x>w||z<0||z>d?chartHeight(x,z):rootHeight(x,z),clearance));
       }
     }else if(form==='hill-village'){
       const local=([x,z]:Point):Point=>[(x-origin[0])/scale,(z-origin[1])/scale];
@@ -291,8 +314,8 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     else if(panel && recipe.roof && town) {
       const streets=roads?.map(path=>path.map(([x,z]):Point=>[(x-origin[0])/scale,(z-origin[1])/scale]));
       details.add(buildSettlement(panel.id,center,recipe.roof,dry,sampledHeight(),panel.geography?.mark,setting||undefined,streets,panel.geography?.vernacular));
-    }else if(cover && (!panel || panel.anchor || panel.geography)){
-      const woods=buildChartWoods(origin,scale,cover,height,dry);
+    }else if(plantWoods && (panel?.anchor || panel?.geography)){
+      const woods=plantWoods([panel],roads??[]);
       if(woods.children.length)details.add(woods);
     }
     const spans=strokes && !printed && nearbyRamparts(strokes,origin,scale,w,d);
@@ -305,6 +328,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     }
     const cut=new THREE.Vector4(...origin,origin[0]+w*scale,origin[1]+d*scale);
     const patch={surface,water:drawWater(mesh,pigment,false,channelInk || undefined),details,cut,pigment,height};
+    if(!panel && plantWoods)openWoods.set(patch,plantWoods);
     if((site || details.children[0]?.name==='Illustrated settlement') && details.children[0] instanceof THREE.Group){
       const model=details.children[0];
       undressed.set(patch,()=>dressInstances(model,redraw));
@@ -411,8 +435,14 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     },
     buildRegionalTerrain:(panel,origin,scale,grid,texture,_inset,_coast,roads,redraw)=>build(panel,origin,scale,grid,texture,redraw,roads),
     buildOpenTerrain:(x,z,grid,texture)=>build(undefined,[x-w/2,z-d/2],1,grid,texture),
-    populateLandscape(terrain,_places,{grid}){
+    populateLandscape(terrain,places,{grid,roads}){
       const {x:left,y:top,z:right,w:bottom}=terrain.cut;
+      const plant=openWoods.get(terrain);
+      if(plant){
+        const woods=plant(places,roads);
+        if(woods.children.length)terrain.details.add(woods);
+        openWoods.delete(terrain);
+      }
       for(const obj of [terrain.surface,terrain.water]) obj.position.set(left,0,top);
       // Routes and waypoints arrive in chart coordinates after this call.
       for(const obj of terrain.details.children) {
