@@ -2,14 +2,14 @@
 
 [Original brief](../INITIAL-PROMPT.md) · [Visual guide](visual-direction.html) · [Landscape details](visual-direction.html#materials) · [Phase 2 plan](superpowers/plans/2026-12-25-landscapes.md) · [Phase 3 plan](superpowers/plans/2026-12-25-architecture.md)
 
-Phase 1 reached its first visual review at `a780b2f`. The next implementation goal is **Phase 2, landscape rendering in all four worlds**. Phase 3 follows with architecture. The geography revision moves to Phase 4. The original brief records the initial request. This sequence reflects the subsequent decision to judge scale again after seeing the landscape and buildings together.
+Phase 2 is ready for [four-world visual review](landscape-review.md). [Compare the landscapes and watch the approaches](../.review/maps-3c/index.html) before Phase 3 architecture. Phase 4 revisits scale with both landscapes and buildings in place. The original brief records the initial request.
 
 All phases share **4,000 credits including planning and research**. Account-wide usage cannot establish a project balance. The original checkout and its saved series data remain the working source.
 
 | Phase | Goal | Evidence for review |
 | --- | --- | --- |
 | **1 · Base maps** | Establish land, water, relief and forest distribution across four worlds. | [First review](../.review/maps-3b/index.html) delivered with 74 matched pairs, eight reader opening pairs and four flights. Remaining risks carry to Phase 4. |
-| **2 · Landscape rendering** | Give terrain, grass, canopy, water and light distinct character from the first frame to the closest approach. | Show the first four-world comparison early. Check open country without buildings as well as the reader. Require the same treelines, banks and light through a continuous flight. |
+| **2 · Landscape rendering** | Give terrain, grass, canopy, water and light distinct character from the first frame to the closest approach. | [108 pairs and four flights](../.review/maps-3c/index.html) include the reader, free descents and Kirtan search. Check [materials, water and repeat visits](landscape-review.md). |
 | **3 · Architecture and landmarks** | Give settlements their own silhouettes, plans and relationship to the land. | Review four contrasting sites first, then the complete settlement inventory. Judge unlabelled forms in neutral light, followed by fully lit approaches. Rewind chapter-dependent features. |
 | **4 · Geography and scale** | Reassess proportions, settlement scale and the continuity of landforms with the finished surfaces and structures present. | Revisit the original cameras, compare against the saved plates and recheck the route from the regional river down to the quay. |
 | **5 · Reading and chronology** | Deepen journeys and story coverage after the visual work. Preserve reading order separately from story time, ages and realms. | Revisit known events at the preceding, selected and following checkpoints. Rewind, reopen and switch series. Confirm finished-through chapter semantics and saved progress. |

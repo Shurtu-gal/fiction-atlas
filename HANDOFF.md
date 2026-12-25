@@ -2,14 +2,14 @@
 
 **Branch** `v3-multiseries` in `/Users/aspadhy/personal/fiction-atlas`. The previous branch `v2-malazan` remains at `10ccfad`. Work in the local checkout where the private references and captures are available.
 
-**Next implementation goal · Phase 2, landscape rendering.** Read [INITIAL-PROMPT.md](INITIAL-PROMPT.md) every session, then the [current five phases](docs/redesign.md). Phase 1 reached its first [four-world map review](.review/maps-3b/index.html) at `a780b2f`. The user moved landscape rendering and architecture ahead of the remaining geography revisions. The planning pass made no changes to the reader. The user intends to switch to Ultra for implementation.
+**Phase 2 is ready for review.** Read [INITIAL-PROMPT.md](INITIAL-PROMPT.md) each session, then the [current five phases](docs/redesign.md) and [landscape review](docs/landscape-review.md). Follow [AGENTS.md](AGENTS.md) for model selection. All changes are local on the existing branch.
 
-Open the [visual guide](docs/visual-direction.html) locally. It pairs the current maps and reader flights with the supplied Darujhistan study. Switch worlds and scales to see the intended treatment of ground, vegetation, water and lighting. The right-hand artwork is a reference. Both implementation plans remain open.
+Start with the [108 comparisons](.review/maps-3c/index.html). Switch worlds and scales, then compare the real openings and watch the approaches. The [visual guide](docs/visual-direction.html) pairs the earlier atlas with the supplied Darujhistan study. Keep the private captures local.
 
-1. [Phase 2 · Landscape materials, vegetation, water and lighting](docs/superpowers/plans/2026-12-25-landscapes.md) comes first. Capture unmarked terrain before code changes. Show the first four-world comparison at world, regional and close range as soon as the ground and light are continuous. Judge the results in motion and with the actual reader controls.
+1. [Phase 2 · Landscape materials, vegetation, water and lighting](docs/superpowers/plans/2026-12-25-landscapes.md) reached the review at `3cb1dd5`. Preserve the 3b and 3c evidence. Use a fresh directory for later captures.
 2. [Phase 3 · Architecture and landmarks](docs/superpowers/plans/2026-12-25-architecture.md) builds on that landscape. Review silhouettes before finishes and compare like-for-like chapter releases. Then revisit full geographical proportions in Phase 4. Phase 5 deepens reading and chronology.
 
-Use the [Kirtan forest study](docs/visual-direction.html#kirtan) as a Phase 2 close-up benchmark. The supplied screenshot documents the current shortcomings. Check free zoom and the search approach separately. Allow detailed branching and foliage near the camera. The existing triangle limits apply to the current models. Compare visual quality and measured cost before choosing the new representations.
+Preserve the [matched Kirtan treeline](.review/maps-3c/kirtan-approaches.jpg) when adding architecture. The forest now continues through the approximate marker. Use the same stand and terrain masks to reserve future roads, gates and foundations. Rivendell and Carvahall still use similar buildings. Give each a distinct relationship to its river and hillside in Phase 3.
 
 Use the parsed series data and saved references. Skip EPUB parsing and repeat research. Download a free material only for a demonstrated gap, verify its individual licence and register it before use. Old goals and deadlines in the [archive](docs/archive/GOAL.md) have expired.
 
