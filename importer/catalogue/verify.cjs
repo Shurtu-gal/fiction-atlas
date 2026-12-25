@@ -103,7 +103,7 @@ async function verify(){
     assert(await p.locator('.card').count()>0);
     await p.click('#coverage');
     assert.equal(await p.locator('#content article').count(),4);
-    const pairs=records.filter(r=>r.pair);
+    const pairs=records.filter(r=>r.kind==='study'&&r.pair);
     assert.equal(await p.locator('#content .study').count(),pairs.length);
     for(const r of pairs){
       await p.getByRole('button',{name:r.title,exact:true}).click();
@@ -117,10 +117,20 @@ async function verify(){
       await p.click('#coverage');
     }
     await p.keyboard.press('Escape');
+    const baselines=records.filter(r=>r.kind==='baseline'&&r.pair);
+    for(const r of baselines){
+      await p.click('#baselines');
+      const title=records.find(row=>row.id===r.pair[1]).title;
+      await p.getByRole('button',{name:r.title+' ↔ '+title,exact:true}).click();
+      assert.equal(await p.locator('.duo article').count(),2);
+      assert.equal(await p.locator('.duo h3').first().innerText(),r.title);
+      assert.equal(await p.locator('.duo h3').last().innerText(),title);
+      await p.keyboard.press('Escape');
+    }
     await p.click('#lock');
     assert(await p.locator('main').isHidden());
     assert.deepEqual(errors,[]);
-    console.log('Copied archive works offline at 3 widths. Verified four series, alias and filters, '+pairs.length+' study pairs, zoom, rotation, privacy screen and '+files+' image decodes.');
+    console.log('Copied archive works offline at 3 widths. Verified four series, alias and filters, '+pairs.length+' study pairs, '+baselines.length+' atlas comparisons, zoom, rotation, privacy screen and '+files+' image decodes.');
   }finally{
     await browser?.close();
     await fs.rm(copy,{recursive:true,force:true});

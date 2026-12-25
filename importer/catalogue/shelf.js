@@ -12,14 +12,14 @@ const node=(tag,text,cn)=>{
 };
 const btn=(text,click)=>{const n=node('button',text); n.onclick=click;return n};
 const norm=s=>String(s).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/['’‘]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-const kinds={art:'Artwork', map:'Map', place:'Place', terrain:'Terrain', model:'Model', source:'Source',context:'Context',study:'Study',lead:'Lead'};
+const kinds={baseline:'Earlier atlas',art:'Artwork', map:'Map', place:'Place', terrain:'Terrain', model:'Model', source:'Source',context:'Context',study:'Study',lead:'Lead'};
 const keys=['series','kind','status','region','realm','era'];
 const words=new Map();
 const picks=new Set();
 let limit=30;
 const highlights=['inheritance/supplied-0','asoiaf/companion-6','middle-earth/companion-24','malazan/supplied-3',
   'inheritance/supplied-1','asoiaf/plate-capital','middle-earth/plate-west','malazan/supplied-2'];
-const score=r=>highlights.includes(r.id)?highlights.indexOf(r.id):r.image?(r.kind==='art'?10:11):r.kind==='study'?12:r.url?13:r.kind==='place'?14:15;
+const score=r=>r.kind==='baseline'?16:highlights.includes(r.id)?highlights.indexOf(r.id):r.image?(r.kind==='art'?10:11):r.kind==='study'?12:r.url?13:r.kind==='place'?14:15;
 let trail=[];
 for(const r of records){
   words.set(r,norm([worlds[r.series],r.title,r.place,r.region,r.realm,r.era,r.aliases,r.tags,r.creator,r.note,r.context,r.design,r.source,r.locator,r.id,r.witnesses,r.further,r.inspection,r.precision].filter(Boolean).join(' ')));
@@ -109,7 +109,7 @@ function detail(r){
   if(r.url&&/^https?:\/\//i.test(r.url))actions.append(link(r.url,'Source online ↗'));
   if(r.image)actions.append(link(r.image,'Original size ↗'));
   for(const [title,url] of r.further||[])if(/^https?:/.test(url))actions.append(link(url,title+' online ↗'));
-  if(r.pair)actions.append(btn('Compare these images',()=>show(r.pair.map(id=>byId.get(id)),true)));
+  if(r.pair&&!(r.kind==='baseline'&&trail.at(-1).length===2))actions.append(btn('Compare these images',()=>show(r.pair.map(id=>byId.get(id)),true)));
   actions.append(pick(r));n.append(actions);
   for(const [heading,value] of [['Orientation',r.orientation],['Observation',r.note],['Regional evidence',r.context],['Drawing guidance',r.design],['Evidence',[r.source,r.locator,r.creator,r.inspection,r.precision].filter(Boolean).join(' · ')],['Other names and subjects',r.aliases?.join(' · ')],['Use',r.rights],['Record',r.id]]){
     if(value)n.append(node('h4',heading,'tag'),node('p',value));
@@ -145,6 +145,23 @@ function show(list,nested=false){
 }
 $('previous').onclick=()=>{trail.pop();show(trail.pop(),true)};
 window.addEventListener('resize',()=>{if(modal.open)for(const z of modal.querySelectorAll('input[type=range]'))z.oninput()});
+function baselines(){
+  $('previous').hidden=true;
+  const items=[node('p','Each pair opens an earlier atlas capture on the left. The other side shows the cited plate, a design reference or a second saved view. Different camera fits can obscure differences in scale.')];
+  for(const [id,title] of Object.entries(worlds)){
+    const rows=records.filter(r=>r.series===id&&r.kind==='baseline'&&r.pair);
+    if(!rows.length)continue;
+    const group=node('article');
+    group.append(node('h3',title));
+    for(const r of rows){
+      const b=btn(r.title+'  ↔  '+byId.get(r.pair[1]).title,()=>show(r.pair.map(k=>byId.get(k))));
+      b.className='study';
+      group.append(b);
+    }
+    items.push(group);
+  }
+  display('Atlas comparisons',items);
+}
 function report(){
   $('previous').hidden=true;
   const items=[node('p','Counts include repeat printings, alternate names and partial evidence. A catalogue entry does not certify a complete geography.')];
@@ -196,5 +213,6 @@ $('lock').onclick=()=>{main.hidden=true;$('welcome').hidden=false;picks.clear();
 $('compare').onclick=()=>show([...picks]);
 $('reset').onclick=reset;
 $('coverage').onclick=report;
+$('baselines').onclick=baselines;
 $('more').onclick=()=>{limit+=30;render()};
 for(const k of [...keys,'q','images'])$(k).oninput=()=>{limit=30;if(k==='series')options();render()};

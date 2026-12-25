@@ -9,6 +9,8 @@ WORLDS = {'malazan': 'Malazan world', 'inheritance': 'Elëa',
 
 def status(row):
     inspection = row.get('inspection', '').lower()
+    if row['kind'] == 'baseline':
+        return 'Earlier atlas'
     if 'Review priority' in row.get('tags', []):
         return 'Review priority'
     if row.get('image'):
@@ -62,7 +64,7 @@ def annotate(records, folder):
         if pair:
             if len(pair) != 2 or pair[0] == pair[1] or any(not lookup.get(k,{}).get('image') for k in pair):
                 raise ValueError('Expected two distinct local images for '+r['id'])
-            r['links'] = pair + r.get('links', [])
+            r['links'] = [k for k in pair if k != r['id']] + r.get('links', [])
         if r.get('links'):
             r['links']=list(dict.fromkeys(r['links']))
             for k in r['links']:
