@@ -4,9 +4,9 @@
 
 **Phase 2 is ready for review.** Read [INITIAL-PROMPT.md](INITIAL-PROMPT.md) each session, then the [current five phases](docs/redesign.md) and [landscape review](docs/landscape-review.md). Follow [AGENTS.md](AGENTS.md) for model selection. All changes are local on the existing branch.
 
-Start with the [108 comparisons](.review/maps-3c/index.html). Switch worlds and scales, then compare the real openings and watch the approaches. The [visual guide](docs/visual-direction.html) pairs the earlier atlas with the supplied Darujhistan study. Keep the private captures local.
+Start with the [40 landscape comparisons](.review/earth/index.html) for the ten screenshots. Compare the [34 reader views](.review/p2-earth-fixed/index.html) and watch the approaches. The [earlier 108 comparisons](.review/maps-3c/index.html) and the [visual guide](docs/visual-direction.html) remain available. Keep the private captures local.
 
-1. [Phase 2 · Landscape materials, vegetation, water and lighting](docs/superpowers/plans/2026-12-25-landscapes.md) reached the review at `3cb1dd5`. Preserve the 3b and 3c evidence. Use a fresh directory for later captures.
+1. [Phase 2 · Landscape materials, vegetation, water and lighting](docs/superpowers/plans/2026-12-25-landscapes.md) includes the follow-up through `ba40880`. See [how a world reaches the renderer](docs/shared-engine.md#how-a-world-reaches-the-renderer) for the series boundary and the Orodruin example. Preserve earlier captures and use a fresh directory for future reviews.
 2. [Phase 3 · Architecture and landmarks](docs/superpowers/plans/2026-12-25-architecture.md) builds on that landscape. Review silhouettes before finishes and compare like-for-like chapter releases. Then revisit full geographical proportions in Phase 4. Phase 5 deepens reading and chronology.
 
 Preserve the [matched Kirtan treeline](.review/maps-3c/kirtan-approaches.jpg) when adding architecture. The forest now continues through the approximate marker. Use the same stand and terrain masks to reserve future roads, gates and foundations. Rivendell and Carvahall still use similar buildings. Give each a distinct relationship to its river and hillside in Phase 3.

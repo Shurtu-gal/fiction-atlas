@@ -2,6 +2,20 @@
 
 The reader handles one series at a time. [The roadmap](archive/ROADMAP.md) lists the publication order. Use the [Estuary test world](../tests/fixtures/estuary/) as a small example and [the Malazan pack](../series/malazan/) as the worked example.
 
+## How a world reaches the renderer
+
+The engine receives a [series pack](../engine/series/pack.ts) and a [scene profile](../engine/series/scene.ts). The pack identifies the edition, its coordinate system, public places, books, reading positions and assets. The profile tells the engine how to draw that geography.
+
+| Input | Owner | What happens |
+| --- | --- | --- |
+| Reviewed geography | [Published editions](../importer/files.ts) | For Alagaësia, Middle-earth and Ice & Fire, the build applies [river corrections](../series/river-controls.ts) before fitting the source sheet. It writes public geography, ridges, water, cover and the palette to `public/worlds/<id>.json`. Original traces stay in each series’ review data. |
+| Local terrain | [Chart recipe](../series/chart-recipe.ts) | The recipe adds the series’ outer shores, forest climate, regional colours and optional relief and rock. The [chart adapter](../engine/terrain/chart.ts) uses these inputs to build a scene profile. Malazan supplies its [own profile](../series/malazan/scene/profile.ts) directly. |
+| Reading progress | [Mounted atlas](../engine/renderer/atlas.ts) | The atlas validates the profile against the pack. It combines permanent sheets with the selected book and chapter snapshot, clears the previous snapshot on a change and rejects stale responses. Locations learned through reading live in that snapshot. |
+
+For example, [Orodruin](../series/middle-earth/mordor.ts) uses the summit point from the public map after registration. The ash boundary and the shapes of the crater, gullies and old flows are artistic interpretations. Both the illustrated map and close terrain sample elevation, rock coverage and colour in the same coordinates. The shared renderer has no place-specific branch. If the public summit is absent, the original ridges remain. An eruption or another story event would belong in the chapter snapshot.
+
+Most terrain only needs ridges, water, cover and palette data. Reserve procedural code in the owning series for shapes or materials those inputs cannot describe. Keep new reusable rendering techniques in the shared engine and shaders.
+
 ## What belongs in a pack
 
 1. Define the versioned manifest, coordinate limits, approved assets, book order, chapter IDs and a public gazetteer. Use stable IDs for the lifetime of a bookmark. Coordinates run east and south. A book-specific physical plate or a confirmed scene can clear a cloud. A mention alone does not establish a visit.
