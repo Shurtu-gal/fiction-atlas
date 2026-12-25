@@ -1,7 +1,11 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig, normalizePath } from 'vite';
 
-const archive = normalizePath(fileURLToPath(new URL('./research', import.meta.url)));
+// Local originals and temporary contact sheets are both private.
+const privateFolders = ['./research', './.review/goal1'].flatMap(path => {
+  const folder = normalizePath(fileURLToPath(new URL(path, import.meta.url)));
+  return [folder, folder + '/**'];
+});
 
 export default defineConfig({
   server: {
@@ -9,9 +13,9 @@ export default defineConfig({
       // Keep Vite's default exclusions when adding the private root archive.
       deny: [
         '.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml',
-        '**/.git/**', archive, archive + '/**',
+        '**/.git/**', ...privateFolders,
       ],
     },
-    watch: { ignored: [archive + '/**'] },
+    watch: { ignored: privateFolders },
   },
 });

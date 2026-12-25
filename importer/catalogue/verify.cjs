@@ -4,12 +4,35 @@ const fs=require('node:fs/promises');
 const {pathToFileURL}=require('node:url');
 const {join, resolve}=require('node:path');
 const {tmpdir}=require('node:os');
+const {createHash}=require('node:crypto');
 const assert=require('node:assert/strict');
 async function verify(){
   const copy=await fs.mkdtemp(join(tmpdir(),'atlas-copy-'));
   let browser;
   try {
-    await fs.cp(resolve('research'),copy,{recursive:true});
+    await fs.cp(resolve(process.env.ARCHIVE_DIR||'research'),copy,{
+      recursive:true,filter:path=>!path.endsWith('/portable')
+    });
+    const {records}=JSON.parse(await fs.readFile(join(copy,'inventory.json'),'utf8'));
+    const ids=new Set(records.map(r=>r.id));
+    assert.equal(ids.size,records.length);
+    const photos=new Set();
+    for(const r of records){
+      for(const key of ['links','studies','regional','pair','duplicates']){
+        for(const ref of r[key]||[])assert(ids.has(ref),r.id+' has a broken '+key+' reference');
+      }
+      for(const key of ['creator','source','place','realm','region','era','rights','inspection','precision','note']){
+        assert(r[key],r.id+' missing '+key);
+      }
+      if(['place','terrain'].includes(r.kind))assert(r.design&&(r.studies?.length||r.regional?.length),r.id);
+      if(!r.image)continue;
+      const buf=await fs.readFile(join(copy,r.image));
+      assert.equal(createHash('sha256').update(buf).digest('hex'),r.sha256,r.id);
+      photos.add(r.image);
+    }
+    for(const f of await fs.readdir(copy,{recursive:true})){
+      if(/\.(png|jpe?g|webp|gif)$/i.test(f))assert(photos.has(f),f+' missing from inventory');
+    }
     browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome',headless:true});
     const p=await browser.newPage({offline:true});
     const errors=[];
@@ -20,6 +43,7 @@ async function verify(){
     await p.goto(pathToFileURL(join(copy,'index.html')).href);
     assert(await p.locator('main').isHidden());
     await p.click('#enter');
+    assert.equal(await p.evaluate(()=>window.ARCHIVE.records.length),records.length);
     const files=await p.evaluate(async()=>{
       const images=window.ARCHIVE.records.filter(r=>r.image);
       for(const r of images){
@@ -39,6 +63,17 @@ async function verify(){
       await p.locator('.card footer button').nth(1).click();
       await p.click('#compare');
       assert.equal(await p.locator('.duo article').count(),2);
+      const frames=p.locator('.duo .inspect');
+      const sliders=p.locator('.duo input[type=range]');
+      await sliders.first().press('End');
+      assert.equal(await sliders.first().inputValue(),'5');
+      assert.equal(await sliders.last().inputValue(),'1');
+      await p.locator('.duo').getByText('Rotate ↻').first().click();
+      assert(await frames.first().evaluate(n=>n.scrollWidth>n.clientWidth||n.scrollHeight>n.clientHeight));
+      assert(await frames.first().locator('img').evaluate(n=>n.style.transform.includes('90deg')));
+      assert(await frames.last().locator('img').evaluate(n=>n.style.transform.includes('(0deg)')));
+      await p.locator('.duo').getByText('Fit').first().click();
+      assert.equal(await sliders.first().inputValue(),'1');
       assert(await p.locator('#viewer').evaluate(n=>n.scrollWidth<=n.clientWidth+1));
       await p.keyboard.press('Escape');
       await p.locator('#tray button').first().click();
@@ -54,13 +89,38 @@ async function verify(){
       assert(await p.locator('#viewer').isVisible());
       await p.keyboard.press('Escape');
     }
+    await p.click('#reset');
+    await p.fill('#q','Caitly');
+    assert.equal(await p.locator('.card strong').first().innerText(),'Catlin River');
+    await p.click('#reset');
+    await p.selectOption('#series','malazan');
+    await p.selectOption('#status','Sheet only');
+    await p.selectOption('#kind','place');
+    assert(await p.locator('.card').count()>0);
+    await p.locator('#filters summary').click();
+    const sample=records.find(r=>r.series==='malazan'&&r.status==='Sheet only');
+    for(const k of ['realm','region','era'])await p.selectOption('#'+k,sample[k]);
+    assert(await p.locator('.card').count()>0);
     await p.click('#coverage');
     assert.equal(await p.locator('#content article').count(),4);
+    const pairs=records.filter(r=>r.pair);
+    assert.equal(await p.locator('#content .study').count(),pairs.length);
+    for(const r of pairs){
+      await p.getByRole('button',{name:r.title,exact:true}).click();
+      await p.getByRole('button',{name:'Compare these images'}).click();
+      const src=await p.locator('#content .inspect img').evaluateAll(images=>images.map(i=>i.getAttribute('src')));
+      assert.deepEqual(src,r.pair.map(k=>records.find(row=>row.id===k).image));
+      assert(await p.locator('#viewer').evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+      await p.click('#previous');
+      assert.equal(await p.locator('#content h3').innerText(),r.title);
+      await p.keyboard.press('Escape');
+      await p.click('#coverage');
+    }
     await p.keyboard.press('Escape');
     await p.click('#lock');
     assert(await p.locator('main').isHidden());
     assert.deepEqual(errors,[]);
-    console.log('Copied archive works offline at 3 widths. Verified four series, comparison, privacy screen and '+files+' image decodes.');
+    console.log('Copied archive works offline at 3 widths. Verified four series, alias and filters, '+pairs.length+' study pairs, zoom, rotation, privacy screen and '+files+' image decodes.');
   }finally{
     await browser?.close();
     await fs.rm(copy,{recursive:true,force:true});
