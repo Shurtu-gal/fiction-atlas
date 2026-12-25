@@ -7,6 +7,8 @@ import type { Elevation } from '../engine/series/scene.ts';
 import { westlandsTerrain } from './middle-earth/highlands.ts';
 import { alagaesiaTerrain } from './inheritance/highlands.ts';
 import { iceAndFireTerrain } from './asoiaf/highlands.ts';
+import { winterfell } from './asoiaf/winterfell.ts';
+import { minasTirith } from './middle-earth/minas-tirith.ts';
 import { openCoast, outerCover, outerRanges } from './outer-shores.ts';
 
 // Bind optional terrain to the current edition's public geography. A series
@@ -30,6 +32,7 @@ export function chartRecipe(chart:ChartData):ChartRecipe {
     survey:chart.survey,strokes:chart.strokes,northernEdge:chart.northernEdge,
     southernEdges:chart.southernEdges,
     highlights:chart.overview??geography.map(p=>p.id),
+    architecture:id==='asoiaf'?{winterfell}:id==='middle-earth'?{'minas-tirith':minasTirith}:undefined,
     ...terrain,
   };
 }
