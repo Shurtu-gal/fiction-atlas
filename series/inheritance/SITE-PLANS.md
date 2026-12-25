@@ -4,6 +4,10 @@
 
 Internal source review through *Inheritance*. Positions use the *Eragon* front-matter plates, cross-checked against the matching *Inheritance* details. The public map corroborates the regional geography. Building footprints, street geometry, counts and vertical proportions are illustrative unless noted. Source paragraphs count empty HTML paragraphs. [Paolini’s printable Alagaësia map](https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf)
 
+## Ellesméra
+
+The [forest approach source notes](SOURCES.md#forest-approach--internal-source-review) support three distinct forms in [the edition review](review.json). The opening east plate locates the city approximately. Keep its woodland intact. Completing *Eldest* Chapter 26 releases the glade, living dwelling and galleries. Chapter 27 adds the high lodging and stair. The [woodland builder](../../engine/terrain/woodland-site.ts) interprets their positions, scale and structure. The [supplied painting](../../references/images/ellesmera.png) guides the composition. Check the `wood`, `glade` and `loft` views separately and rewind to the preceding chapter.
+
 ## Carvahall
 
 *Eragon*, “Palancar Valley” (`eragon` / `palancar-valley` / scene 2), `content/Eragon_split_6.html`, ¶18–24. Release at chapter completion. The Anora drops from slate at the valley’s north end. The overlook reveals small square fields and a brown cluster a little way below the waterfall. The descent reaches low log buildings with broad porches, thatch and shingles.
