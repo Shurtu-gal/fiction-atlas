@@ -101,7 +101,7 @@ export function registerShelf(canvas:HTMLCanvasElement,field:Uint8Array,shore?:U
 
 // The full sheet and nearby apron use one distance texture per world. An
 // evicted detail tile cannot dispose the sheet that the overview still uses.
-export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.Texture,local=false) {
+export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.Texture,local:boolean|'regional'=false) {
   const image=chart.image as HTMLCanvasElement;
   const field=fields.get(image);
   if(!field)return material;
@@ -151,7 +151,7 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
         '\n diffuseColor.rgb=refineShore(diffuseColor.rgb, sheetUV(vMapUv), map);');
     }
     const block=blocks.get(chart);
-    const weight=local?'detailBlend * paperCoverage':'0.';
+    const weight=local==='regional'?'detailBlend * vPigment.a':local?'detailBlend * paperCoverage':'0.';
     if(block)shader.uniforms.blockPrint={value:block};
     // Keep the last known woodcut density and the colour wash in register
     // over the open end of the sheet, before stamping individual crowns.

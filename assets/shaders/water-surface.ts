@@ -91,7 +91,9 @@ export const waterSurfaceFragment = waterPigment + /* glsl */`
     water += lightThroughWater*bottom*vec3(.37,.59,.57)*bedsVisible*(.85+.32*silt)*(1.-.72*channel);
     water = mix(water,vec3(.023,.125,.175),.49*channel);
     float drifts = waterWash(chartPoint*vec2(.15,.51)+.85*wash);
-    water *= .84+.23*wash+.10*drifts;
+    float swell = waterWash(mat2(.32,.08,-.19,.93)*chartPoint+vec2(drifts,wash)*1.24);
+    water *= .79+.28*wash+.13*drifts;
+    water += vec3(.012,.041,.036)*open*(swell-.42)*(.23+.77*drifts);
 
     // At oblique angles the painted sky becomes visible along the surface.
     // Suppress unresolved waves, maintaining the same colour at both pixel densities.

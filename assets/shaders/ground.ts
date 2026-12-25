@@ -127,7 +127,7 @@ export const groundColor = /* glsl */`
     float swale=groundMottle(lay*groundUV+vec2(.31,-.16)*wash.x).x;
     float seedHead=smoothstep(.51,.81,swale+.26*patchTone+.27*tooth-.24*wet);
     vec3 fresh=mix(vec3(.132,.27,.055),vec3(.037,.164,.041),wet);
-    vec3 meadow=mix(fresh,vec3(.326,.332,.077),seedHead);
+    vec3 meadow=mix(fresh,vec3(.298,.314,.068),seedHead*.89);
     meadow*=1.+patchTone*vec3(.69,.51,.29);
     vec3 loam=mix(vec3(.298,.138,.049),vec3(.111,.061,.023),wet);
     vec3 litter=mix(vec3(.038,.072,.017),vec3(.139,.083,.029),wash.x);
@@ -145,7 +145,7 @@ export const groundColor = /* glsl */`
       washColor=mix(washColor,diffuseColor.rgb*1.07+vec3(.011,.009,.008),vBedrock);
     #endif
     washColor*=1.+patchTone*.15+tooth*(.19-.11*cover.y);
-    float nearDetail=1.-smoothstep(.031,.143,groundFootprint);
+    float nearDetail=1.-smoothstep(.048,.167,groundFootprint);
     if(nearDetail>.001) {
       // Wind-combed blades, sand grains and scree. Keep the brush anchored
       // to the chart and taper it out before it becomes subpixel.
@@ -156,7 +156,7 @@ export const groundColor = /* glsl */`
       // Pair a short dark stroke with its sunward rim. This remains
       // legible after the normal and colour scans have each mipmapped.
       float tuft=(flecks.y*.42+flecks.z*.71)*nearDetail*organic;
-      washColor*=1.+tuft*vec3(.20,.19,.08);
+      washColor*=1.+tuft*vec3(.26,.22,.10);
       washColor+=vec3(.102,.079,.018)*grass*max(0.,tuft)*smoothstep(.29,.68,brush.x);
       vec2 strokeD=vec2(dot(bristle*groundX,flecks.yz),dot(bristle*groundY,flecks.yz));
       groundBump+=strokeD*(nearDetail*(.033*grass+.016*(cover.z+cover.x+soil)+.004*cover.y));

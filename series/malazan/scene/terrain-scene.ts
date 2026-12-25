@@ -247,7 +247,7 @@ function nearMaterial(texture: THREE.Texture, blend: { value: number }, datum: n
         diffuseColor.rgb = basinPaint(diffuseColor.rgb, vMapUv, vPigment.a * detailBlend);`,
       );
   };
-  return withSeaContours(material,texture);
+  return withSeaContours(material,texture,'regional');
 }
 
 type Bounds = { left: number; top: number; right: number; bottom: number };

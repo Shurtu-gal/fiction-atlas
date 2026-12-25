@@ -73,6 +73,16 @@ export function cutBlock(size=512){
 
 export const chartGrain=/* glsl */`
   uniform sampler2D blockPrint;
+  // Return both elevation and the analytic slope along the atlas light.
+  // Differentiating the folds in screen space instead gives neighbouring
+  // pairs of pixels identical normals and makes a moving crest sparkle.
+  vec2 reliefWash(vec2 p,vec2 sun){
+    vec2 tile=floor(p), f=fract(p), t=f*f*(3.-2.*f);
+    float a=edgeRand(tile), b=edgeRand(tile+vec2(1.,0.));
+    float c=edgeRand(tile+vec2(0.,1.)), d=edgeRand(tile+1.);
+    vec2 slope=vec2(mix(b-a,d-c,t.y),mix(c-a,d-b,t.x))*6.*f*(1.-f);
+    return vec2(mix(mix(a,b,t.x),mix(c,d,t.x),t.y)-.5,dot(sun,slope));
+  }
   vec3 inkWash(vec3 colour,vec2 uv,float local,vec4 keys,sampler2D sheet){
     vec2 p=vec2(uv.x,1.-uv.y)*vec2(1000.,600.);
     float footprint=length(fwidth(p))*coastPixelRatio;
@@ -105,31 +115,44 @@ export const chartGrain=/* glsl */`
     land+=vec3(.073,.054,.017)*dry*light*(.4+stone);
     // Swathes of dry grass follow subsoil moisture. At grazing seams
     // the turf breaks into small patches of shade, then individual marks.
-    float swale=weather(mat2(.054,-.041,.017,.108)*p+1.62*(grove.r-.5));
-    float scrub=weather(mat2(.33,.12,-.07,.47)*p+vec2(swale,a.r)*1.29);
-    float pasture=swale+.54*scrub+.41*(b.r-.5)+.22*(c.r-.5);
+    vec2 sun=vec2(.78,.62);
+    mat2 roll=mat2(.054,-.041,.017,.108),clump=mat2(.33,.12,-.07,.47);
+    vec2 bend=reliefWash(p*.078,sun*.078);
+    vec2 swale=reliefWash(roll*p+.61*bend.x,roll*sun+.61*bend.y);
+    vec2 scrub=reliefWash(clump*p+vec2(swale.x,bend.x)*1.6,clump*sun+vec2(swale.y,bend.y)*1.6);
+    float pasture=swale.x+.48*scrub.x+.31*(b.r-.5)+.18*(c.r-.5);
     float blade=(a.a-.53)+.45*(b.a-.53);
     float heath=smoothstep(.04,.37,pasture+.17*blade);
     float bank=1.-smoothstep(-.4,-.06,pasture+blade*.14);
-    vec3 turf=vec3(.33,.14,-.06)*heath-vec3(.31,.17,.07)*bank
-      +vec3(.41,.36,.14)*blade;
+    float lip=1.-smoothstep(.02,.13,abs(pasture-.18));
+    float meadow=(swale.y+.38*scrub.y)*(1.+.51*lip);
+    vec3 turf=vec3(.54,.17,-.07)*heath-vec3(.27,.18,.11)*bank
+      +vec3(.52,.42,.19)*blade+clamp(meadow*1.31,-.32,.32);
     // Irregular planes of pale rock and earth. Warping the bedding
     // before taking its slope keeps the lit lip on the uphill side.
-    vec2 axis=mat2(.74,.62,-.66,.81)*p;
-    float seam=weather(axis*vec2(.24,.52)+vec2(.76*swale,.64*scrub));
-    float split=abs(seam+.25*(b.r-.5)+.13*(c.r-.5));
-    float timber=clamp(.27-1.43*split,-.47,.28);
-    float wear=smoothstep(.08,.27,split)-.45;
-    float rib=timber+.16*wear+.17*(a.r-.5);
-    land*=1.+dry*region*(grass*turf+rib*(.69*ridge+.47*stone+.26*soil));
+    mat2 axis=mat2(.74,.62,-.66,.81);
+    vec2 seam=reliefWash(axis*p*vec2(.28,.45)+vec2(.76*swale.x,.82*scrub.x),
+      axis*sun*vec2(.28,.45)+vec2(.76*swale.y,.82*scrub.y));
+    vec2 split=reliefWash((axis*p).yx*vec2(.62,.91)+vec2(.37*seam.x,swale.x),
+      (axis*sun).yx*vec2(.62,.91)+vec2(.37*seam.y,swale.y));
+    vec2 spur=seam+.25*split;
+    float crag=.36*scrub.y-spur.y*clamp(spur.x*17.,-1.,1.)-.29*split.y*clamp(split.x*13.,-1.,1.);
+    float rib=.54*(.18-abs(spur.x))+clamp(crag*.84,-.43,.52);
+    float cut=1.-smoothstep(.13,.54,footprint);
+    land*=1.+dry*region*(grass*turf+rib*(.71*ridge+.43*stone+.23*soil)*cut);
+    // A few high lit lips separate exposed ridges from the darker
+    // interlocking spurs. High snow and grass do not take up the ink.
+    land+=vec3(.093,.064,.033)*dry*stone*cut*max(0.,crag)*(1.-light);
     // Read a shadow on the field side of the canopy edge. Only stamp
     // individual crowns when a branch spans enough pixels to be legible.
     float stand=keys.a;
     float backing=texture2D(coastField,sheetUV(uv+vec2(-.002,.003))).a;
     float wash=smoothstep(.08,.83,stand+.28*(grove.r-.5)+.16*(b.r-.5));
-    float woods=wash*(1.-local);
-    float detail=smoothstep(.02,.18,footprint);
-    float crown=(grove.g-.34)*1.52+(b.g-.36)*.19+(a.g-.35)*.38;
+    // The mesh crowns become visible once their roots have reached
+    // the ground. Hold the printed canopy through the last part of tilt.
+    float woods=wash*(1.-smoothstep(.94,1.,local));
+    float detail=1.-smoothstep(.56,1.83,footprint);
+    float crown=(grove.g-.34)*1.39+(b.g-.36)*.29+(a.g-.35)*.68;
     // Large stands vary with the drainage and light, at a much longer
     // wavelength than the marks defining individual tree crowns.
     float opening=weather(.024*p+1.9*weather(.036*p))+.42*weather(.061*p);
