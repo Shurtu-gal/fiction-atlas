@@ -96,6 +96,8 @@ test('campaign towns stand on land and named waters stay connected at both terra
     const art=(await import(artPath)).createWorldArt();
     const {campaignNames}=await import(labels);
     const {campaignChannels,rhiviTrail}=await import(waters);
+    const worldWater='/series/malazan/water-world.ts';
+    const reath=(await import(worldWater)).channelGuide('reath-river');
     const errors:string[]=[];
     for(const step of [.1,1000/(art.grid.columns-1)/8]){
       const x0=662.5,z0=112.5;
@@ -106,7 +108,7 @@ test('campaign towns stand on land and named waters stay connected at both terra
         const [x,z]=place.path[1];
         if((bed(x,z)>0)!==(place.kind==='town')) errors.push(place.name+' '+step+' '+bed(x,z).toFixed(2));
       }
-      for (const [id,path] of Object.entries({...campaignChannels,road:rhiviTrail}) as [string,number[][]][]) {
+      for (const [id,path] of Object.entries({...campaignChannels,reath,road:rhiviTrail}) as [string,number[][]][]) {
         for(let i=1;i<path.length;i++) {
           const [x,z]=path[i-1], [a,b]=path[i];
           for(let j=0;j<=12;j++) {
@@ -117,7 +119,7 @@ test('campaign towns stand on land and named waters stay connected at both terra
           }
         }
       }
-      for(const [x,z] of [[738,187.5],[745.9,184.6],[733,195.6],[728.1,260.7]]) {
+      for(const [x,z] of [[738,187.5],[745.9,184.6],[733,195.6],[728.1,260.7],[713.1,250.5],[716,250.8]]) {
         if(bed(x,z)<=0) errors.push('lost dry bank at '+x+','+z);
       }
     }
