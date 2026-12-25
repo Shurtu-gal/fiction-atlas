@@ -2,7 +2,7 @@
 
 **Branch** `v3-multiseries` in `/Users/aspadhy/personal/fiction-atlas`. The previous branch `v2-malazan` remains at `10ccfad`. Work in the local checkout where the private references and captures are available.
 
-**Phase 2 is ready for review.** Read [INITIAL-PROMPT.md](INITIAL-PROMPT.md) each session, then the [current five phases](docs/redesign.md) and [landscape review](docs/landscape-review.md). Follow [AGENTS.md](AGENTS.md) for model selection. All changes are local on the existing branch.
+**Phase 3 architecture is next.** The 3D zoom pause and lake outlines are [deferred tasks](TODO.md). Read [INITIAL-PROMPT.md](INITIAL-PROMPT.md) each session, then the [current five phases](docs/redesign.md) and [landscape review](docs/landscape-review.md). Follow [AGENTS.md](AGENTS.md) for model selection. All changes are local on the existing branch.
 
 Start with the [54 landscape comparisons](.review/summits/index.html#near) and the [zoom into the Bones](.review/summits/zooms/asoiaf.mp4). Check the [34 reader views](.review/p2-summits/index.html) at both widths. The [previous ten screenshots](.review/earth/index.html), [earlier 108 comparisons](.review/maps-3c/index.html) and [visual guide](docs/visual-direction.html) remain available. Keep the private captures local.
 
