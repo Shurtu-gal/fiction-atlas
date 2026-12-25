@@ -51,14 +51,17 @@ export const horizonInk=/* glsl */`
     float land=smoothstep(-.86,.86,d);
     vec2 over=pos-clamp(pos,vec2(0.),extent);
     vec2 normal=gap>0.?normalize(over):vec2(0.,1.);
-    // Carry the regional colour, without stretching the last row of cliffs.
-    vec2 bank=pos-over+normal*(sheetPad-14.+9.*banks+5.*broken)
-      +vec2(-normal.y,normal.x)*(swirl+broken*.35)*min(32.,max(0.,edge)*.45);
+    // Sample an increasingly broad band of the adjacent climate. Fixed
+    // offsets would pull every clearing and valley into a parallel streak.
+    float drift=smoothstep(-23.,78.,edge);
+    float radius=mix(4.,7.6,drift);
+    vec2 bank=pos-over+normal*(sheetPad-14.+9.*banks+5.*broken-drift*(32.+34.*n+17.*broken))
+      +vec2(-normal.y,normal.x)*(swirl+broken*.45)*drift*74.;
     bank=clamp(bank,vec2(0.,0.)-sheetPad,extent+sheetPad);
     vec2 inner=sheetUV(bank/extent);
     inner.y=1.-inner.y;
-    vec4 ink=textureLod(field,inner,4.);
-    vec3 soil=textureLod(sheet,inner,4.85).rgb;
+    vec4 ink=textureLod(field,inner,radius);
+    vec3 soil=textureLod(sheet,inner,radius+.85).rgb;
     vec3 base=mix(vec3(.24,.25,.149),soil,smoothstep(.26,.94,ink.g));
     // Unpadded polar ice crosses three sides of the sheet. Keep the blue
     // ice tint and carry its seaward edge through the same distance field.
@@ -72,7 +75,9 @@ export const horizonInk=/* glsl */`
     float shoal=1.-smoothstep(.1,11.,-d);
     vec3 coast=ocean+vec3(.018,.095,.093)*shoal*shoal;
     coast+=vec3(.10,.14,.10)*(1.-smoothstep(.12,1.4,abs(d)));
-    float trees=ink.a*(1.-rock)*land;
+    float breaks=weather(p*1.65+swirl)+.63*broken+.35*weather(p*11.7);
+    float density=mix(ink.a,smoothstep(.14,.77,ink.a+.76*breaks),drift);
+    float trees=density*(1.-rock)*land;
     float join=smoothstep(-34.,0.,edge+swirl*min(19.,max(0.,-edge)));
     if(sheetPad==0. && gap<0.) {
       // Preserve small islands that end before the edge. The coarse outer
