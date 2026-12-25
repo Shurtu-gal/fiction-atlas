@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 // @ts-expect-error Plain JS review tool, outside the reader bundle.
-import { cities, compareFrames, pilots } from '../scripts/architecture-study.mjs';
+import { cities, compareFrames, pilots, selectStudies } from '../scripts/architecture-study.mjs';
 
 test('the extended review separates four supported sightings and covers every world beyond the pilots', () => {
   assert.equal(new Set(cities.map((r: string[]) => r[4])).size, cities.length);
@@ -43,4 +43,11 @@ test('a comparison fails on checkpoint, framing or render-layer drift, not chang
   assert.throws(() => compareFrames([shot, other], [shot, shot]));
   assert.throws(() => compareFrames([shot, other], [shot]));
   assert.throws(() => compareFrames([], []));
+});
+
+test('review scopes reject misspelled selections instead of quietly dropping a view', () => {
+  assert.equal(selectStudies('wall', ['towerB', 'hamlet', 'northB'])[0][1], 'castle-black');
+  assert.throws(() => selectStudies('wall', ['towerB', 'towr']));
+  assert.throws(() => selectStudies('draft', ['winter', 'wrong']));
+  assert.equal(selectStudies('draft', ['city', 'loft', 'white', 'winter']).length, 4);
 });

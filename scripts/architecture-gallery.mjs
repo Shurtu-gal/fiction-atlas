@@ -1,5 +1,6 @@
 // node scripts/architecture-gallery.mjs p3-base p3-final .review/p3-work/index.html
 import assert from 'node:assert/strict';
+import { wallViews } from './review-presets.mjs';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { cities, compareFrames, pilots } from './architecture-study.mjs';
@@ -132,7 +133,13 @@ function checkpointLabel(section) {
 
 const views = {
   layer: { plain: 'Plain form', matte: 'Neutral clay', lit: 'Lit materials', reader: 'Reader interface' },
-  angle: { approach: 'Approach', quarter: 'Three-quarter', reverse: 'Reverse', close: 'Close' },
+  angle: {
+    ...Object.fromEntries(Object.entries(wallViews).map(([key, view]) => [key, view.label])),
+    approach: 'Approach',
+    quarter: 'Three-quarter',
+    reverse: 'Reverse',
+    close: 'Close',
+  },
 };
 
 const [before, after, target, extra] = process.argv.slice(2);
@@ -552,5 +559,5 @@ const page = `<!doctype html>
 `;
 
 mkdirSync(dirname(output), { recursive: true });
-writeFileSync(output, page);
+writeFileSync(output, page, { flag: 'wx' });
 console.log('Wrote ' + relative(process.cwd(), output) + ' with ' + frames.length + ' matched image pairs.');

@@ -1,6 +1,7 @@
 // Capture the reader's actual models in a fresh private directory.
 // node scripts/architecture-study.mjs p3-start 4263 pilots [world ...]
 import assert from 'node:assert/strict';
+import { wallViews } from './review-presets.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -78,20 +79,39 @@ export function compareFrames(a, b) {
   }
   assert.equal(lookup.size, 0);
 }
-async function capture(run, port, scope, ...selected) {
+
+export function selectStudies(scope, selected) {
+  const expanded = ['cities', 'draft'].includes(scope);
+  assert(expanded || ['wall', 'pilots', 'quick', 'releases'].includes(scope), 'Unknown capture scope');
+  if (scope === 'wall') {
+    for (const key of selected) assert(Object.hasOwn(wallViews, key), 'Unknown Wall view ' + key);
+    return cities.filter((row) => row[4] === 'castle-black');
+  }
+  const choices = expanded ? cities : pilots.slice(0, scope === 'releases' ? pilots.length : 4);
+  const rows = choices.filter(
+    ([world, , , , id]) => !selected.length || selected.includes(world) || selected.includes(id),
+  );
+  for (const key of selected)
+    assert(
+      rows.some((row) => row[0] === key || row[4] === key),
+      'Unknown study ' + key,
+    );
+  return rows;
+}
+
+export async function capture(run, port, scope, ...selected) {
   const { chromium } = await import('playwright');
   assert(/^[a-z0-9-]+$/.test(run) && /^\d+$/.test(port));
   const expanded = ['cities', 'draft'].includes(scope);
-  assert(expanded || ['pilots', 'quick', 'releases'].includes(scope));
+  const rows = selectStudies(scope, selected);
   const dir = '.review/' + run;
-  mkdirSync(dir, { recursive: true });
-  assert(!existsSync(dir + '/frames.json'), 'Choose a fresh run name to preserve the existing manifest');
+  mkdirSync('.review', { recursive: true });
+  mkdirSync(dir); // Reject partial runs as well as completed galleries.
   const frames = [];
-  const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-precise-memory-info'] });
-  const rows = (expanded ? cities : pilots.slice(0, scope === 'releases' ? pilots.length : 4)).filter(
-    ([world, , , , id]) => !selected.length || selected.includes(world) || selected.includes(id),
-  );
-  assert(rows.length > 0);
+  const browser = await chromium.launch({
+    channel: process.env.FICTION_ATLAS_BROWSER_CHANNEL ?? 'chrome',
+    args: ['--enable-precise-memory-info'],
+  });
   async function inspect([world, place, book, section, id]) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
     const errors = [];
@@ -142,6 +162,68 @@ async function capture(run, port, scope, ...selected) {
     const css = await page.addStyleTag({
       content: '#atlas > :not(#map),#map > :not(canvas){visibility:hidden!important}',
     });
+
+    async function saveFrame(angle, layer, width, height, mode) {
+      const name = [id, width, layer, angle].join('-');
+      const path = dir + '/' + name + '.png';
+      assert(!existsSync(path), path);
+      if (layer === 'lit') {
+        await page.waitForTimeout(100);
+        await page.waitForLoadState('networkidle');
+        await page.waitForFunction(() => window.pending === 0);
+      }
+      const state = await page.evaluate(async () => {
+        const m = window.study;
+        m.queue();
+        for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+        const { render, memory } = m.renderer.info;
+        return {
+          activePanel: m.activePanel?.id ?? null,
+          book: document.querySelector('#volume').value,
+          section: document.querySelector('#checkpoint').value,
+          form: m.activePanel?.approach?.form ?? 'base',
+          mode: m.mode,
+          scale: m.sceneScale,
+          pose: { ...m.pose, pitch: m.renderedPitch, fov: m.camera.fov },
+          dpr: m.renderer.getPixelRatio(),
+          calls: render.calls,
+          triangles: render.triangles,
+          ...memory,
+        };
+      });
+      assert.deepEqual([state.book, state.section], [book, section]);
+      if (mode === 'site') assert.equal(state.activePanel, place);
+      else assert.equal(state.mode, mode === 'chart' ? 'world' : 'terrain');
+      assert.deepEqual(errors, []);
+      await page.screenshot({ path });
+      frames.push({ world, place, name, layer, angle, width, height, ...state });
+      writeFileSync(dir + '/frames.json', JSON.stringify(frames, null, 2));
+    }
+    if (scope === 'wall') {
+      for (const [angle, view] of Object.entries(wallViews)) {
+        if (selected.length && !selected.includes(angle)) continue;
+        const { width, height, mode } = view;
+        await page.setViewportSize({ width, height });
+        await page.evaluate(
+          ({ mode, pose, place }) => {
+            const m = window.study;
+            m.overview();
+            if (mode === 'site') {
+              m.focusPanel(place);
+              m.focusPanel(place);
+            }
+            if (mode === 'ground') m.exploreGround(pose.x, pose.z);
+            Object.assign(m.pose, pose);
+            m.queue();
+          },
+          { ...view, place },
+        );
+        await page.evaluate(() => new Promise(requestAnimationFrame));
+        await saveFrame(angle, 'lit', width, height, mode);
+      }
+      await page.close();
+      return;
+    }
     const moon = id.startsWith('moon-');
     for (const width of scope === 'quick' || scope === 'draft' ? [1280] : [1280, 680]) {
       await page.setViewportSize({ width, height: 800 });
@@ -236,9 +318,6 @@ async function capture(run, port, scope, ...selected) {
           : expanded && layer === 'matte'
             ? ['approach', 'reverse']
             : shots) {
-          const name = [id, width, layer, angle].join('-');
-          const path = dir + '/' + name + '.png';
-          assert(!existsSync(path), path);
           await page.evaluate(
             ({ angle, target, moon }) => {
               const { scale, mode, place: unused, ...p } = target;
@@ -257,35 +336,7 @@ async function capture(run, port, scope, ...selected) {
             },
             { target, angle, moon },
           );
-          if (layer === 'lit') {
-            await page.waitForTimeout(100);
-            await page.waitForLoadState('networkidle');
-            await page.waitForFunction(() => window.pending === 0);
-          }
-          const state = await page.evaluate(async () => {
-            const m = window.study;
-            m.queue();
-            for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
-            const { render, memory } = m.renderer.info;
-            return {
-              place: m.activePanel.id,
-              book: document.querySelector('#volume').value,
-              section: document.querySelector('#checkpoint').value,
-              form: m.activePanel.approach?.form ?? 'base',
-              mode: m.mode,
-              scale: m.sceneScale,
-              pose: { ...m.pose, pitch: m.renderedPitch, fov: m.camera.fov },
-              dpr: m.renderer.getPixelRatio(),
-              calls: render.calls,
-              triangles: render.triangles,
-              ...memory,
-            };
-          });
-          assert.deepEqual([state.place, state.book, state.section], [place, book, section]);
-          assert.deepEqual(errors, []);
-          await page.screenshot({ path });
-          frames.push({ world, name, layer, angle, width, height: 800, ...state });
-          writeFileSync(dir + '/frames.json', JSON.stringify(frames, null, 2));
+          await saveFrame(angle, layer, width, 800, 'site');
         }
         console.log(id, width, layer, target.distance / target.scale);
       }
@@ -301,6 +352,7 @@ async function capture(run, port, scope, ...selected) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [command, ...args] = process.argv.slice(2);
   if (command === 'compare') {
+    assert(args.length === 2 && args.every((run) => /^[a-z0-9-]+$/.test(run)));
     compareFrames(...args.map((run) => JSON.parse(readFileSync('.review/' + run + '/frames.json'))));
   } else await capture(command, ...args);
 }

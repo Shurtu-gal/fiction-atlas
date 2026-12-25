@@ -81,7 +81,10 @@ async function record(page) {
   };
 }
 
-const b = await chromium.launch({ channel: 'chrome', args: ['--enable-precise-memory-info'] });
+const b = await chromium.launch({
+  channel: process.env.FICTION_ATLAS_BROWSER_CHANNEL ?? 'chrome',
+  args: ['--enable-precise-memory-info'],
+});
 const stats = [];
 try {
   for (const [world, place, book, section, id] of selected) {
