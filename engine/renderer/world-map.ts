@@ -10,7 +10,8 @@ import { discoveryAreas, insideDiscovery, mergeDiscovery, type CloudDiscovery, t
 import { MapLettering } from './map-lettering.ts';
 import { along, type MapName } from '../reading/chart-names.ts';
 import { sampleElevation } from '../terrain/relief-grid.ts';
-import { signedDistance, buildingTop, worldGeometry } from '../terrain/geometry.ts';
+import { signedDistance, buildingTop } from '../terrain/geometry.ts';
+import { horizonGeometry } from '../terrain/horizon.ts';
 
 const landscapeScale = 0.52;
 const insetCenter: Point = [1500, 300];
@@ -206,7 +207,7 @@ export class WorldMap {
     this.worldTexture = new THREE.CanvasTexture(worldImage);
     this.worldTexture.colorSpace = THREE.SRGBColorSpace;
     this.worldTexture.anisotropy = 8;
-    this.world = new THREE.Mesh(worldGeometry(this.atlasGrid), profile.worldMaterial(this.worldTexture, this.cut));
+    this.world = new THREE.Mesh(horizonGeometry(this.atlasGrid), profile.worldMaterial(this.worldTexture, this.cut));
     this.waterInk = new WaterInk(atlas.water, (x,z)=>this.worldHeight(x,z), profile.channelCoverage);
     this.world.add(this.waterInk.object);
     this.scene.background = new THREE.Color(0x0b2232);
@@ -818,7 +819,8 @@ export class WorldMap {
     this.regional = this.profile.buildOpenTerrain(x, z, this.atlasGrid, this.worldTexture, this.hillside);
     this.profile.populateLandscape(this.regional, this.snapshot?.panels ?? [], {
       grid: this.atlasGrid, texture: this.worldTexture, redraw: () => this.queue(),
-      roads: this.snapshot?.names?.filter(f=>f.city && f.city===this.profile.waterfront?.city && f.kind==='road').map(f=>f.path) ?? [],
+      roads: this.snapshot?.names?.filter(f=>this.profile.cityFrame ? Boolean(f.roadRank)
+        : f.city && f.city===this.profile.waterfront?.city && f.kind==='road').map(f=>f.path) ?? [],
     });
     this.height = this.regional.height;
     this.stage.add(this.regional.surface, this.regional.water, this.regional.details);

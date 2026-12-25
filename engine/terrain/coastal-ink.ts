@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { chartGrain,cutBlock } from '../../assets/shaders/chart-grain.ts';
+import { horizonInk } from '../../assets/shaders/horizon.ts';
 import { seaContours } from '../../assets/shaders/sea-contours.ts';
 
 // Only the ocean and its inlets enter this mask. The sheet's lakes and
@@ -138,6 +139,8 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
     }
     shader.fragmentShader=seaContours+shader.fragmentShader.replace('#include <color_fragment>',
       'diffuseColor.rgb = engraveCoast(diffuseColor.rgb, vMapUv);\n#include <color_fragment>');
+    shader.fragmentShader=horizonInk+shader.fragmentShader.replace('#include <color_fragment>',
+      'diffuseColor.rgb=chartHorizon(diffuseColor.rgb,vMapUv,map,coastField);\n#include <color_fragment>');
   };
   return material;
 }

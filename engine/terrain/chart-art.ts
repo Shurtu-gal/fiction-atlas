@@ -184,29 +184,14 @@ export function bindPaperDetail(material:THREE.MeshStandardMaterial,blend:{value
   };
 }
 
-// A crop has no physical shoreline. Vary the paper at the margin, with a
-// restrained diagonal engraving to distinguish it from open water or cloud.
+// Suppress engraved shoreline strokes at an artificial survey closure.
+// Pigment continues into the surrounding wash on the same mesh.
 export function paintSurveyMargin(ctx:CanvasRenderingContext2D,unknown:Elevation){
   const {width,height}=ctx.canvas;
-  const picture=ctx.getImageData(0,0,width,height);
-  const px=picture.data, mask=new Uint8Array(width*height);
-  const graphite=[40,61,76];
+  const mask=new Uint8Array(width*height);
   for(let j=0;j<height;j++)for(let i=0;i<width;i++){
     const x=(i+.5)*chartWidth/width, z=(j+.5)*chartDepth/height;
-    const value=unknown(x,z);
-    if(!value)continue;
-    const k=j*width+i;
-    mask[k]=Math.round(255*value);
-    const broad=paperNoise(x*.024,z*.024);
-    const grain=paperNoise(x*.12,z*.12);
-    // The east sheet can end at the very last texel. Let the wash reach
-    // the frame colour there too, without extending over a mapped river.
-    const atEdge=smoothstep(x,chartWidth-18,chartWidth);
-    const fade=smoothstep(value,.002,lerp(.8+.32*broad+.06*grain,.50,atEdge));
-    const hatch=Math.max(0,Math.cos((x+z*.68)*.76))**10;
-    const stain=7*broad+4*grain+5*(fleck(i,j)-.5)+7*hatch;
-    for(let c=0;c<3;c++)px[4*k+c]=lerp(px[4*k+c],graphite[c]+stain,fade);
+    mask[j*width+i]=Math.round(255*unknown(x,z));
   }
-  ctx.putImageData(picture,0,0);
   return mask;
 }
