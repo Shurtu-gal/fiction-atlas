@@ -16,6 +16,32 @@ export const pilots=[
   ['asoiaf','winterfell','a-game-of-thrones','chapter-8','walls'],
   ['asoiaf','winterfell','a-game-of-thrones','start','keep'],
 ];
+// Include both standing geographical markers and the first released
+// landmark plans. The last four rows are actual observations in the reader.
+export const cities=[
+  ...pilots.slice(0,4),
+  ...['highgarden','storms-end','casterly-rock','dragonstone','sunspear','kings-landing','lannisport']
+    .map(id=>['asoiaf',id,'a-game-of-thrones','start',id]),
+  ['asoiaf','the-eyrie','a-game-of-thrones','chapter-34','eyrie'],
+  ['asoiaf','the-twins','a-game-of-thrones','chapter-59','twins'],
+  ['asoiaf','riverrun','a-game-of-thrones','chapter-71','riverrun'],
+  ['asoiaf','pyke','a-clash-of-kings','chapter-11','pyke'],
+  ['asoiaf','castle-black','a-game-of-thrones','chapter-19','castle-black'],
+  ['asoiaf','braavos','a-feast-for-crows','chapter-6','braavos'],
+  ['middle-earth','rivendell','fellowship','book-2-chapter-1','rivendell'],
+  ['middle-earth','edoras','two-towers','book-3-chapter-6','edoras'],
+  ['middle-earth','bree','fellowship','book-1-chapter-9','bree'],
+  ['inheritance','carvahall','eragon','palancar-valley','carvahall'],
+  ['inheritance','ceris','eldest','chapter-20','ceris'],
+  ['inheritance','teirm','eragon','chapter-24','teirm'],
+  ['inheritance','uru-baen','inheritance','chapter-58','uru-baen'],
+  ['malazan','letheras','gardens-of-the-moon','start','letheras'],
+  ['malazan','malaz-city','gardens-of-the-moon','start','malaz-city'],
+  ['malazan','pale','gardens-of-the-moon','chapter-2','moon-pale'],
+  ['malazan','darujhistan','gardens-of-the-moon','chapter-23','moon-east'],
+  ['malazan','darujhistan','gardens-of-the-moon','chapter-24','moon-west'],
+  ['malazan','coral','memories-of-ice','chapter-25','moon-coral'],
+];
 export function compareFrames(a,b){
   assert.ok(a.length);
   assert.equal(a.length,b.length);
@@ -34,13 +60,15 @@ export function compareFrames(a,b){
 async function capture(run,port,scope,...selected){
   const {chromium}=await import('playwright');
   assert(/^[a-z0-9-]+$/.test(run)&&/^\d+$/.test(port));
-  assert(['pilots','quick','releases'].includes(scope));
+  const expanded=['cities','draft'].includes(scope);
+  assert(expanded||['pilots','quick','releases'].includes(scope));
   const dir='.review/'+run;
   mkdirSync(dir,{recursive:true});
   assert(!existsSync(dir+'/frames.json'),'Choose a fresh run name to preserve the existing manifest');
   const frames=[];
   const browser=await chromium.launch({channel:'chrome',args:['--enable-precise-memory-info']});
-  const rows=pilots.slice(0,scope==='releases'?pilots.length:4).filter(([world])=>!selected.length||selected.includes(world));
+  const rows=(expanded?cities:pilots.slice(0,scope==='releases'?pilots.length:4)).filter(([world,,,,id])=>
+    !selected.length||selected.includes(world)||selected.includes(id));
   assert(rows.length>0);
   async function inspect([world,place,book,section,id]){
     const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'});
@@ -61,7 +89,9 @@ async function capture(run,port,scope,...selected){
       `});
     });
     await page.goto('http://127.0.0.1:'+port+'/?world='+world);
-    const ready=()=>page.locator('#search:enabled').waitFor({timeout:25000});
+    const ready=()=>page.locator('#search:enabled').waitFor({timeout:35000}).catch(async e=>{
+      console.error(id,errors,(await page.locator('body').innerText()).slice(0,400));throw e;
+    });
     await ready();
     await page.evaluate(()=>document.fonts.ready);
     const select=async (key,value)=>{
@@ -70,7 +100,8 @@ async function capture(run,port,scope,...selected){
     await select('#volume',book);
     await select('#checkpoint',section);
     const css=await page.addStyleTag({content:'#atlas > :not(#map),#map > :not(canvas){visibility:hidden!important}'});
-    for(const width of scope==='quick'?[1280]:[1280,680]){
+    const moon=id.startsWith('moon-');
+    for(const width of scope==='quick'||scope==='draft'?[1280]:[1280,680]){
       await page.setViewportSize({width,height:800});
       await page.evaluate(()=>{document.documentElement.setAttribute('data-no-textures','');window.study.overview()});
       await page.waitForTimeout(90);
@@ -81,8 +112,17 @@ async function capture(run,port,scope,...selected){
       },place);
       assert.equal(target.place,place,id);
       assert.equal(target.mode,'terrain',id);
+      if(moon){
+        await page.waitForFunction(()=>window.study.mobileLandmarks[0]?.landmark.object.visible);
+        const mark=await page.evaluate(()=>{
+          const {at:[x,z],landmark}=window.study.mobileLandmarks[0];
+          return {x,z,y:landmark.object.getObjectByName('airborne fortress').position.y};
+        });
+        Object.assign(target,mark,{distance:width===680?9.3:7.9,pitch:1.04,yaw:.06});
+      }
       const shots=scope==='quick'?['approach','reverse','close']:['approach','quarter','reverse','close'];
-      for(const layer of scope==='quick'?['plain']:['plain','matte','lit','reader']){
+      const layers=scope==='quick'?['plain']:scope==='draft'?['lit']:expanded&&width===680?['lit','reader']:['plain','matte','lit','reader'];
+      for(const layer of layers){
         // Change only the diffuse term, after vertex colours, instances,
         // alpha cutouts, skinning and terrain morphs have been evaluated.
         await css.evaluate((el,layer)=>{el.sheet.disabled=layer==='reader'},layer);
@@ -92,7 +132,7 @@ async function capture(run,port,scope,...selected){
           if(layer==='matte'){
             window.restore=[];
             const seen=new Set();
-            m.stage.traverse(o=>{
+            const visit=o=>{
               if(!o.isMesh)return;
               for(const mat of [o.material].flat()){
                 if(!mat?.isMeshStandardMaterial||seen.has(mat))continue;
@@ -101,28 +141,32 @@ async function capture(run,port,scope,...selected){
                 mat.customProgramCacheKey=()=>base+'-clay';
                 mat.onBeforeCompile=function(s,r){
                   compile.call(this,s,r);
+                  if(s.uniforms.canopyWeight)s.fragmentShader=s.fragmentShader.replace(
+                    'vGladePoint,vGladeView),canopyWeight);','vGladePoint,vGladeView),0.);');
                   s.fragmentShader=s.fragmentShader.replace('#include <alphatest_fragment>',
                     '#include <alphatest_fragment>\n diffuseColor.rgb=vec3(.53);');
                 };
                 mat.needsUpdate=true;
                 window.restore.push(()=>{mat.onBeforeCompile=compile;mat.customProgramCacheKey=key;mat.needsUpdate=true});
               }
-            });
+            };
+            m.stage.traverse(visit);m.mobileLayer.traverse(visit);
           }else if(window.restore){window.restore.forEach(f=>f());delete window.restore}
           m.queue();
         },layer);
-        for(const angle of layer==='reader'?['approach']:shots){
+        for(const angle of layer==='reader'||expanded&&width===680?['approach']:
+            expanded&&layer==='matte'?['approach','reverse']:shots){
           const name=[id,width,layer,angle].join('-');
           const path=dir+'/'+name+'.png';
           assert(!existsSync(path),path);
-          await page.evaluate(({angle,target,place})=>{
+          await page.evaluate(({angle,target,moon})=>{
             const {scale,mode,place:unused,...p}=target;
             if(angle==='quarter')Object.assign(p,{yaw:.84,pitch:.84,distance:p.distance*.86});
             if(angle==='reverse')Object.assign(p,{yaw:3.59,pitch:.81});
-            if(angle==='close')Object.assign(p,{yaw:.42,pitch:.89,distance:Math.max(31*scale,p.distance*.49)});
+            if(angle==='close')Object.assign(p,{yaw:.42,pitch:moon?1.13:.89,distance:moon?4.85:Math.max(31*scale,p.distance*.49)});
             const m=window.study;
             m.pose=p;m.queue();
-          },{target,angle,place});
+          },{target,angle,moon});
           if(layer==='lit'){
             await page.waitForTimeout(100);await page.waitForLoadState('networkidle');
             await page.waitForFunction(()=>window.pending===0);

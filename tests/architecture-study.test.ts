@@ -1,7 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 // @ts-expect-error Plain JS review tool, outside the reader bundle.
-import {compareFrames,pilots} from '../scripts/architecture-study.mjs';
+import {cities,compareFrames,pilots} from '../scripts/architecture-study.mjs';
+
+test('the extended review separates four supported sightings and covers every world beyond the pilots',()=>{
+  assert.equal(new Set(cities.map((r:string[])=>r[4])).size,cities.length);
+  for(const [world] of pilots.slice(0,4))assert(cities.filter((r:string[])=>r[0]===world).length>=3);
+  const sightings=cities.filter((r:string[])=>r[4].startsWith('moon-'));
+  assert.equal(sightings.length,4);
+  assert.equal(new Set(sightings.map((r:string[])=>r.slice(1,4).join('/'))).size,4);
+});
 
 test('pilot review covers all worlds and includes the preceding release states',()=>{
   assert.equal(new Set(pilots.slice(0,4).map(([id]:string[])=>id)).size,4);
