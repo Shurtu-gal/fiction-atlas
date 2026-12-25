@@ -2,7 +2,7 @@ import { splitLocations } from './location-releases.ts';
 import type { Approach } from '../engine/series/approach.ts';
 import assert from 'node:assert/strict';
 import { defineSeries } from '../engine/series/pack.ts';
-import { compileSurvey,northernMargin,type SurveyBounds } from '../engine/terrain/survey.ts';
+import { compileSurvey,northernMargin,southernMargin,type SurveyBounds } from '../engine/terrain/survey.ts';
 import { compileWater, waterPolygonSampler } from '../engine/terrain/water.ts';
 import { checkpointsFor, makeReading, validateReading } from '../engine/reading/reading.ts';
 import { validateSnapshot } from '../engine/reading/checkpoint.ts';
@@ -38,7 +38,13 @@ const assets=['shared:material/limestone','shared:material/timber','shared:mater
 export function compileReview(review:Review) {
   unique([review],'series');
   assert.ok(review.id!=='malazan' && review.space && review.era && review.calendar);
-  unique(review.plates,'plate');
+  const surveys=[...review.plates,...(review.physicalSources??[])];
+  unique(surveys,'plate');
+  const physical=new Map((review.physicalSources??[]).map(p=>{
+    assert.ok(p.title.trim(),'Missing physical reference title');
+    if(p.bounds)compileSurvey([p.bounds]);
+    return [p.id,p.title];
+  }));
   unique(review.events,'observation');
   unique(review.volumes,'volume');
   unique(review.ridges,'ridge');
@@ -54,6 +60,7 @@ export function compileReview(review:Review) {
     assert.ok(title,'Unregistered source plate · '+id);
     return title;
   }
+  const physicalAttribution=(id:string)=>physical.get(id)??attribution(id);
   const roads=review.roads??[];
   unique([...review.water,...roads],'physical line');
   const roadSources=roads.map(road=>{
@@ -75,7 +82,10 @@ export function compileReview(review:Review) {
     return {road,source,order:review.volumes.findIndex(book=>book.id===owner),plate};
   });
   for (const line of [...review.water,...review.ridges,...roads]){
-    if(!('rank' in line))attribution(line.plate);
+    if(!('rank' in line)){
+      physicalAttribution(line.plate);
+      if('label' in line && line.label)attribution(line.plate);
+    }
     assert.ok(line.points.length>=2,'Missing path · '+line.id);
     line.points.forEach(checkPoint);
     if('height' in line) assert.ok(line.height>0 && line.height<=12 && line.width>0 && Number.isFinite(line.width));
@@ -83,7 +93,7 @@ export function compileReview(review:Review) {
   if(review.cover){
     unique(review.cover,'land cover');
     for(const area of review.cover){
-      attribution(area.plate);
+      physicalAttribution(area.plate);
       assert.ok(['forest','desert','marsh','tundra','steppe'].includes(area.kind) && area.points.length>=3,'Invalid cover · '+area.id);
       area.points.forEach(checkPoint);
       for(const ring of area.holes??[]){
@@ -97,7 +107,7 @@ export function compileReview(review:Review) {
     assert.ok(review.overview.every(id=>physical.has(id)),'Unreleased overview location');
   }
   const survey=review.easternSurvey?.map(({plate,extendNorth}):SurveyBounds=>{
-    const bounds=review.plates.find(p=>p.id===plate)?.bounds;
+    const bounds=surveys.find(p=>p.id===plate)?.bounds;
     assert.ok(bounds,'Unregistered survey limit · '+plate);
     const [x,z,e,s]=bounds;
     return [x,extendNorth?0:z,e,s];
@@ -105,10 +115,16 @@ export function compileReview(review:Review) {
   if(survey)compileSurvey(survey);
   const edge=review.northernEdge;
   if(edge){
-    attribution(edge.plate);
+    physicalAttribution(edge.plate);
     edge.points.forEach(checkPoint);
     northernMargin(edge);
   }
+  const southernEdges=review.southernEdges?.map(({plate,points,fade})=>{
+    physicalAttribution(plate);
+    points.forEach(checkPoint);
+    southernMargin({points,fade});
+    return {points,fade};
+  });
   const strokes=review.strokes?.map(({kind,plate,points})=>{
     const sheet=review.plates.find(p=>p.id===plate);
     assert.ok(sheet && !sheet.after && (!sheet.volume || sheet.volume===review.volumes[0].id),
@@ -119,6 +135,7 @@ export function compileReview(review:Review) {
   });
   const chart:ChartData={
     ...(edge?{northernEdge:{points:edge.points,fade:edge.fade}}:{}),
+    ...(southernEdges?.length?{southernEdges}:{}),
     ...(strokes?{strokes}:{}),
     ...(survey?{survey}:{}),
     ...(review.overview?{overview:review.overview}:{}),
@@ -152,7 +169,7 @@ export function compileReview(review:Review) {
           clearShoreline(island,rings),'Invalid island shoreline · '+id);
         rings.push(island);
       }
-      return {id,kind,source:attribution(plate),release:'permanent',precision:'schematic',importance:'major',
+      return {id,kind,source:physicalAttribution(plate),release:'permanent',precision:'schematic',importance:'major',
         geometry:area?{type:'polygon',rings}:{type:'line',points:drawing,width:width!}};
     }),
     palette:review.palette,ridges:review.ridges.map(({points,width,height})=>({points,width,height})),

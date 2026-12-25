@@ -63,6 +63,7 @@ async function switchTo(id:string,launch:Launch){
       const palette=chart.palette;
       const recipe={
         ...palette,water:chart.water,cover:chart.cover,survey:chart.survey,strokes:chart.strokes,northernEdge:chart.northernEdge,
+        southernEdges:chart.southernEdges,
         highlights:chart.overview??pack.geography.map(p=>p.id),
         relief:chartRelief(chart.ridges)
       };

@@ -50,6 +50,9 @@ export interface Review {
   label?:string;
   overview?:Id[];
   northernEdge?:import('../engine/terrain/survey.ts').SurveyEdge & {plate:Id};
+  southernEdges?:(import('../engine/terrain/survey.ts').SurveyEdge & {plate:Id})[];
+  // References for unlabeled physical geometry only. Never imply an edition's release.
+  physicalSources?:{id:Id;title:string;bounds?:[number,number,number,number]}[];
   strokes?:{plate:Id;kind:'boundary'|'rampart';points:Point[]}[];
   easternSurvey?:{plate:Id; extendNorth?:boolean}[];
   space:Id;
@@ -72,6 +75,7 @@ export interface Review {
 export interface ChartData {
   source:SeriesSource;
   northernEdge?:import('../engine/terrain/survey.ts').SurveyEdge;
+  southernEdges?:import('../engine/terrain/survey.ts').SurveyEdge[];
   strokes?:import('../engine/terrain/plate-lines.ts').PlateLine[];
   survey?:import('../engine/terrain/survey.ts').SurveyBounds[];
   overview?:Id[];
