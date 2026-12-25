@@ -27,6 +27,14 @@ for(const width of [1280,680])test('a confirmed airborne landmark clears on rewi
   await page.mouse.wheel(0,-220);
   await expect.poll(async()=>Number(await map.getAttribute('data-pitch'))).toBeGreaterThan(45);
   await expect(map).toHaveAttribute('data-landmark','moons-spawn');
+  // In a split window, pan from the town towards the sighting to frame both.
+  if(width===680){
+    await page.mouse.move(475,438);
+    await page.mouse.down();
+    await page.mouse.move(350,438,{steps:10});
+    await page.mouse.up();
+    await expect(map).toHaveAttribute('data-landmark','moons-spawn');
+  }
   if(process.env.ATLAS_MAP_REVIEW)await page.screenshot({path:'.review/maps-2/pale-'+width+'.png'});
   await check(1,false);
   await check(2,true);
