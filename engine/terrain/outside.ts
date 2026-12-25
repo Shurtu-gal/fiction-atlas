@@ -3,7 +3,7 @@ import type {Elevation} from '../series/scene.ts';
 import {chartWidth,chartDepth} from '../camera/frame.ts';
 
 // Signed distance and relief outside the high-resolution sheet. Two chart
-// units per sample keep the extra field under 1 MiB, even in portrait.
+// units per sample keep the extra field near 1 MiB, even in portrait.
 // Use the same ordinates for the horizon vertices and its fragment shader.
 export const margin=336;
 const dx=2,columns=(chartWidth+2*margin)/dx+1,rows=(chartDepth+2*margin)/dx+1;

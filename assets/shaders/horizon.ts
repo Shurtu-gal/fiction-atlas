@@ -76,7 +76,7 @@ export const horizonInk=/* glsl */`
     vec3 coast=ocean+vec3(.018,.095,.093)*shoal*shoal;
     coast+=vec3(.10,.14,.10)*(1.-smoothstep(.12,1.4,abs(d)));
     float breaks=weather(p*1.65+swirl)+.63*broken+.35*weather(p*11.7);
-    float density=mix(ink.a,smoothstep(.14,.77,ink.a+.76*breaks),drift);
+    float density=mix(ink.a,smoothstep(.14,.77,ink.a+.76*breaks)*smoothstep(0.,.12,ink.a),drift);
     float trees=density*(1.-rock)*land;
     float join=smoothstep(-34.,0.,edge+swirl*min(19.,max(0.,-edge)));
     if(sheetPad==0. && gap<0.) {
