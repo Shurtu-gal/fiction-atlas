@@ -1,12 +1,12 @@
 import { registerShelf, shelfField, shorelineCoverage } from '../../../engine/terrain/coastal-ink.ts';
-import { chartRelief } from '../../../engine/terrain/chart-relief.ts';
+import { valleyWash } from '../../../engine/terrain/chart-art.ts';
 import { inciseSlopes } from '../../../engine/terrain/drainage.ts';
 export { lakeOutline } from './lake-azur.ts';
 import { hillSpines } from '../hill-relief.ts';
 import { campaignNames } from '../campaign-names.ts';
 import { chartWater, legacyRiverIds } from '../water-world.ts';
-import { landforms, sevenCitiesRanges, worldWaterNoise as noise } from '../water-world-controls.ts';
-import { regionalGround, surveyedCanopy, surveyedCrests, surveyedLowland } from '../physical-relief.ts';
+import { landforms, worldWaterNoise as noise } from '../water-world-controls.ts';
+import { northernRanges, regionalGround, surveyedCanopy, surveyedRelief, surveyedLowland } from '../physical-relief.ts';
 
 type ArtPoint = readonly [x: number, y: number];
 
@@ -135,8 +135,10 @@ export function woodlandBeltAt(x: number, z: number) {
   }
   const surveyed = surveyedCanopy(x,z);
   if (radius > 1.22) return surveyed;
-  const boundary = radius + (noise(x * .29,z * .4,88) - .5) * .47;
-  return Math.max(surveyed,(1 - smooth(.64,1.07,boundary)) * (.58 + noise(x * 1.25, z * 1.14, 29) * .39));
+  const fringe = smooth(.34,.91,radius);
+  const boundary = radius + (noise(x * .29,z * .4,88) - .5) * .47
+    + fringe * (noise(x*.088,z*.132,41)-.5) * .49;
+  return Math.max(surveyed,(1-smooth(1,1.22,radius)) * (1 - smooth(.64,1.07,boundary)) * (.58 + noise(x * 1.25, z * 1.14, 29) * .39));
 }
 
 export function canopyAt(x: number, z: number) {
@@ -224,7 +226,6 @@ function ridgeSignal(x: number, z: number, ranges: readonly (readonly ArtPoint[]
   return result;
 }
 
-const northernRanges=chartRelief(sevenCitiesRanges);
 function sevenCitiesBlend(x:number,z:number){
   return smooth(384,400,x)*(1-smooth(596,614,x))*smooth(51,66,z)*(1-smooth(165,181,z));
 }
@@ -235,7 +236,22 @@ function regionalBlend(x: number,z: number) {
   return z >= 231 || (x>445 && x<583 && z>184) || x>814 ? 1 : 0;
 }
 
-function worldHeights(land: Uint8Array) {
+// A common valley for the overview grid, the illustrated fine relief and
+// the hillside samples. The water layer still owns the exact channel bed.
+function riverValleys(water: ReturnType<typeof chartWater>) {
+  const stride=width+1;
+  const field=valleyWash(water.features.map(f=>f.geometry),stride,height+1);
+  return (x:number,z:number)=>{
+    const i=Math.min(width-1,Math.floor(x)), j=Math.min(height-1,Math.floor(z));
+    const k=i+j*stride, u=x-i, v=z-j;
+    return (field[k]*(1-u)+field[k+1]*u)*(1-v)
+      +(field[k+stride]*(1-u)+field[k+stride+1]*u)*v;
+  };
+}
+
+type Valley = ReturnType<typeof riverValleys>;
+
+function worldHeights(land: Uint8Array, valley: Valley) {
   const shore = coastalDistances(land);
   return Array.from(land, (island, i) => {
     if (!island) return -0.32;
@@ -246,12 +262,13 @@ function worldHeights(land: Uint8Array) {
     const crags = noise(x / 5.5, z / 6.5, 31);
     const survey = sevenCitiesBlend(x,z);
     const regional = regionalBlend(x,z);
-    const inland = smooth(0, 8 - 3 * regional, shore[i]);
+    const inland = smooth(0, 6 - 2.8 * regional, shore[i]);
     const chain = regional < 1 ? ridgeSignal(x, z, landforms[island - 1].ranges ?? []) : 0;
     let landHeight = .67 + low * 2.85 + 3 * fault * fault * low + .76 * crags + chain * (5.8 + 4.8 * fault);
     if (regional) {
       const baseline = .75 + low * 1.8 + crags * .66;
-      const surveyed = baseline * (1 - surveyedLowland(x,z) * .62) + surveyedCrests(x,z);
+      const basin = surveyedLowland(x,z);
+      const surveyed = baseline * (1 - basin * .62) + surveyedRelief(x,z,basin);
       landHeight += (surveyed - landHeight) * regional;
     }
     // Keep open plains and valley floors between the registered highlands.
@@ -262,13 +279,13 @@ function worldHeights(land: Uint8Array) {
     landHeight *= 1 - floor * .73;
     landHeight += area(715,232,9,6) * (1.1+1.5*crags);
     if(survey)landHeight+=(.6+low*1.4+.48*crags+northernRanges(x,z)-landHeight)*survey;
-    return 0.28 + inland * landHeight;
+    return 0.28 + inland * landHeight * (1-.51*valley(x,z));
   });
 }
 
 // Keep the mesh economical. Carve fine branching facets into the painted
 // relief on a finer grid, weighted by the broad ridge beneath each texel.
-function paintedRelief(elevations: readonly number[]) {
+function paintedRelief(elevations: readonly number[], valley: Valley) {
   const shade = document.createElement('canvas');
   const resolution = 2;
   shade.width = width * resolution;
@@ -295,9 +312,9 @@ function paintedRelief(elevations: readonly number[]) {
     }
   }
   const palettes = {
-    cold: [[122, 145, 115], [144, 153, 130], [225, 231, 216]],
-    temperate: [[146, 156, 110], [168, 158, 125], [239, 221, 180]],
-    warm: [[160, 155, 100], [181, 144, 99], [238, 209, 155]],
+    cold: [[108, 137, 118], [133, 147, 135], [231, 232, 222]],
+    temperate: [[115, 148, 104], [156, 148, 124], [236, 232, 216]],
+    warm: [[134, 150, 100], [169, 134, 97], [236, 211, 177]],
   };
   const leaves = {
     jungle: [[34, 69, 44], [101, 145, 65]],
@@ -329,11 +346,10 @@ function paintedRelief(elevations: readonly number[]) {
       const east=x/resolution,southward=z/resolution;
       const regional=regionalBlend(east,southward);
       if (regional && coarse>.15) {
-        const range = surveyedCrests(east,southward);
         const basin = surveyedLowland(east,southward);
+        const range = surveyedRelief(east,southward,basin);
         const tread = noise(east*.16,southward*.17,125);
-        const skirt = 1.75*smooth(.55,2.9,range)*(1-smooth(3.4,7.8,range));
-        const detail = range + .95 + tread*.85 + skirt*(.57+tread*.43) - basin*.83;
+        const detail = range + .95 + tread*.85 - basin*.83;
         coarse += (detail-coarse)*regional*smooth(.08,1.34,coarse)*.72;
       }
       const survey=sevenCitiesBlend(east,southward);
@@ -341,6 +357,7 @@ function paintedRelief(elevations: readonly number[]) {
         const detail=northernRanges(x/resolution,z/resolution);
         coarse+=survey*(detail+1.1-coarse)*smooth(.18,1,coarse)*.79;
       }
+      coarse *= 1-.42*valley(east,southward);
       coarse += peaks[pixel] * smooth(.1,.85,coarse);
       if (coarse <= 1) {
         peaks[pixel] = coarse;
@@ -385,11 +402,13 @@ function paintedRelief(elevations: readonly number[]) {
       canopy[i] = Math.round(forest*255);
       const stand = forest > .001 ? woodlandStandAt(wx,wz) : 0;
       const patch = noise(wx*.18,wz*.126,49);
-      const brush = noise(wx*.55,wz*.49,71)*.35 + patch*.65;
-      const arid=sevenCitiesBlend(wx,wz);
+      const broad = noise(wx*.045+patch*.48,wz*.059-patch*.39,342);
+      const brush = noise(wx*.55,wz*.49,71)*.16 + patch*.35 + broad*.49;
+      const floodplain = valley(wx,wz)*(.55+.6*patch);
+      const arid=sevenCitiesBlend(wx,wz)*(.54+.54*broad);
       const ground = regionalGround(wx,wz,brush);
       const low = smooth(.75,5.9,e+(brush-.48)*2.9);
-      const high = smooth(ice ? 4.3 : 6.55, ice ? 9.4 : 12, e) * (ice || cool ? 1 : .76);
+      const high = smooth(ice ? 4.3 : 5.3, ice ? 9.4 : 10.7, e + (patch-.5)*1.5);
       const leaf = jacuruku ? leaves.jungle : cool || wz>429 ? leaves.coastal : leaves.forest;
       for (let channel = 0; channel < 3; channel++) {
         const middle = palette[0][channel] * (1 - low) + palette[1][channel] * low;
@@ -399,9 +418,10 @@ function paintedRelief(elevations: readonly number[]) {
         const sandstone = meadow+(dry-meadow)*arid*(1-low)*.81;
         const clay = sandstone+(ground.dryColor[channel]-sandstone)*ground.dry*(1-low*.6)*(cool ? .58 : .94);
         const surface = clay+(ground.coldColor[channel]-clay)*ground.frost*.88;
-        const facet = Math.max(high,rock*.27);
-        const wash = (brush-.5)*(channel===0 ? 35 : channel===1 ? 21 : 16) * (1-facet*.65);
-        const paint = surface * (1 - facet) + palette[2][channel] * facet + wash;
+        const facet = Math.max(high,rock*.39);
+        const wash = (brush-.5)*(channel===0 ? 86 : channel===1 ? 49 : 23) * (1-facet*.65);
+        const bank = floodplain * (channel===0 ? -51 : channel===1 ? -19 : -7);
+        const paint = surface * (1 - facet) + palette[2][channel] * facet + wash + bank;
         const sky = (channel === 2 ? 37 : channel === 1 ? 21 : 7) * Math.max(0, 1 - light);
         const foliage = leaf[0][channel] + (leaf[1][channel]-leaf[0][channel]) * stand;
         image.data[4 * i + channel] = (paint + (foliage - paint) * forest) * light + sky;
@@ -530,7 +550,8 @@ export function createWorldArt(adaptiveWater = true) {
   maskContext.scale(ratio, ratio);
   drawMask(maskContext, paths);
   const land = sampleMask(maskContext.getImageData(0, 0, mask.width, mask.height).data, mask.width, mask.height);
-  const heights = worldHeights(land);
+  const valley = riverValleys(water);
+  const heights = worldHeights(land,valley);
   if (adaptiveWater) {
     // Keep the physical height grid wet. The chart pigment under a tiny
     // lake needs to read as land when the adaptive layer hides the fill.
@@ -552,7 +573,7 @@ export function createWorldArt(adaptiveWater = true) {
   landPaint.height = canvas.height;
   const landContext = landPaint.getContext('2d')!;
   landContext.scale(ratio, ratio);
-  const { shade, peaks, canopy } = paintedRelief(heights);
+  const { shade, peaks, canopy } = paintedRelief(heights,valley);
   landContext.drawImage(shade, 0, 0, width, height);
   drawContours(landContext, heights);
   engraveSlopes(landContext, peaks);

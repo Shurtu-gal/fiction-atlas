@@ -1,5 +1,5 @@
 import { chartRelief, type Crest } from '../../engine/terrain/chart-relief.ts';
-import { worldWaterNoise as noise } from './water-world-controls.ts';
+import { sevenCitiesRanges, worldWaterNoise as noise } from './water-world-controls.ts';
 
 // Ridge axes in the atlas coordinate system. Parallel crests frame the
 // printed valleys. Lower and shorter crests on their flanks are illustrative.
@@ -12,6 +12,13 @@ const crests: Crest[] = [
   {points:[[315,151],[332,156],[348,156],[367,161],[381,154],[397,150]],width:6.1,height:5.8},
   {points:[[350,176],[358,177],[368,172]],width:3.2,height:2.6},
   {points:[[278,131],[292,116],[308,108],[316,115]],width:6,height:3.5},
+
+  // Low broken spurs below the western divides, leaving the central odhan open.
+  {points:[[233,161],[242,164],[251,172]],width:4.1,height:3.8},
+  {points:[[234,190],[246,195],[254,204],[268,208]],width:5.1,height:4.2},
+  {points:[[294,203],[285,198],[280,191]],width:3.1,height:3.1},
+  {points:[[348,157],[358,166],[374,169]],width:3.8,height:3.2},
+  {points:[[322,155],[318,146],[311,141]],width:4.7,height:3.4},
 
   // Quon Tali. Fenn forms a north-facing arc, with a separate ridge
   // east of Ero Lake and above the channels to the Bloor Sea.
@@ -29,6 +36,10 @@ const crests: Crest[] = [
   {points:[[502,254],[496,253],[492,256]],width:2.2,height:3.6},
   {points:[[526,255],[528,251],[528,246]],width:2.2,height:4.1},
   {points:[[539,264],[543,262],[548,262],[553,265]],width:2.65,height:4.3},
+
+  {points:[[525,256],[530,259],[532,264]],width:1.8,height:3.4},
+  {points:[[508,261],[505,265],[499,268]],width:1.9,height:2.7},
+  {points:[[555,276],[557,281],[555,288],[558,294]],width:3.2,height:2.7},
 
   // Northwestern Lether and the horseshoe around the Bluerose Sea.
   {points:[[85,333],[89,330],[94,330.8],[100,332.2],[106,332.1]],width:2.7,height:4.75},
@@ -51,6 +62,13 @@ const crests: Crest[] = [
   {points:[[96,331],[99,334],[100,337]],width:1.8,height:2.55},
   {points:[[203,410],[200,416],[194,418],[191,422]],width:2.6,height:3.7},
   {points:[[126,385],[130,382],[134,383]],width:2.4,height:3.1},
+  // Broken ridges south of the Dracons Sea and along the upper Awl.
+  {points:[[141,398],[151,397],[158,401],[164,406]],width:3.5,height:3.3},
+  {points:[[188,402],[187,410],[178,417]],width:3.4,height:4.1},
+  {points:[[201,429],[209,434],[213,441]],width:4.1,height:3.9},
+  {points:[[219,413],[227,406],[236,401]],width:3.2,height:3.2},
+  {points:[[159,318],[165,311],[168,306]],width:3.4,height:4.1},
+  {points:[[102,343],[93,346],[87,352]],width:3.3,height:3.15},
   // North of Estobanse is the Ses range. The next two walls leave
   // Estobanse, the East Elan Plain and the Valley of Blessed Gift open.
   {points:[[288,369],[299,373],[310,373.6],[318,374],[324,377]],width:3.1,height:7.4},
@@ -121,6 +139,13 @@ const crests: Crest[] = [
   {points:[[746,339],[742,344],[741,351]],width:2.8,height:4.0},
   {points:[[780,353],[778,350],[774,349]],width:2.55,height:3.7},
 
+  // Lower folds below the northern scarps, thinning into Bael heath.
+  {points:[[763,309],[767,316],[764,322]],width:2.7,height:4.2},
+  {points:[[780,314],[784,321],[781,330]],width:2.9,height:3.75},
+  {points:[[749,374],[745,380],[739,381]],width:3.4,height:3.6},
+  {points:[[767,427],[775,422],[779,415]],width:4.3,height:3.2},
+  {points:[[779,441],[786,437],[789,429]],width:3.4,height:2.6},
+
   // Genostel is weakly charted. Narrow, parallel island divides
   // follow the long bays on the manuscript and later reconstruction.
   {points:[[833,142],[836,126],[847,114],[851,99],[854,83],[860,65]],width:4.1,height:4.7},
@@ -134,7 +159,35 @@ const crests: Crest[] = [
   {points:[[548,575],[563,563],[577,566],[588,560]],width:9.4,height:2.7},
 ];
 
-export const surveyedCrests = chartRelief(crests);
+// Lower branches descend from the Thalas and Olyphara crests. Keep the
+// intervening Ugarat plain and the narrow bed of the Vathar open.
+const northern: Crest[] = [
+  ...sevenCitiesRanges,
+  {points:[[417,118],[415,123],[407,127]],width:2.5,height:4.4},
+  {points:[[428,116],[426,122],[429,125]],width:2.7,height:4.3},
+  {points:[[441,111],[438,117],[431,119]],width:2.4,height:3.1},
+  {points:[[478,99],[482,94],[482,89]],width:2.25,height:3.5},
+  {points:[[489,99],[487,103],[490,107]],width:2.4,height:3.3},
+  {points:[[474,124],[478,129],[483,130]],width:2.1,height:3.5},
+  {points:[[538,103],[541,107],[548,109]],width:2.35,height:3.7},
+  {points:[[548,125],[554,123],[556,120]],width:2.15,height:3.1},
+];
+
+// The wider field gives the narrow crests a skirt of foothills. Leave the
+// floor of each registered basin clear, even where the two flanks meet.
+function divide(ranges: Crest[]) {
+  const peak = chartRelief(ranges);
+  const foothills = chartRelief(ranges.filter(c=>c.height>=4).map(c=>({
+    points:c.points, width:c.width*2.25, height:c.height*.42,
+  })));
+  function relief(x:number,z:number,basin=0) {
+    const summit = peak(x,z);
+    return summit + Math.max(0,foothills(x,z)-.28*summit)*(1-basin);
+  }
+  return { peak, relief };
+}
+export const { peak: surveyedCrests, relief: surveyedRelief } = divide(crests);
+export const { relief: northernRanges } = divide(northern);
 
 type Belt = readonly [x: number, z: number, width: number, depth: number, slope?: number];
 
@@ -181,13 +234,19 @@ export function surveyedCanopy(x: number,z: number) {
   else if (x>83 && x<149 && z>327 && z<367) shape = westernWoods;
   else if (x>679 && x<757 && z>247 && z<270) shape = southernGenabackisWoods;
   else return 0;
-  const radius = beltDistance(x,z,shape);
+  // A warped perimeter breaks up conjoined elliptical belts, but preserve
+  // the core of each named stand. The open spaces between belts stay open.
+  const core = beltDistance(x,z,shape);
+  if (core >= 1.45) return 0;
+  const bend = smooth(.24,.94,core);
+  const radius = beltDistance(x+(noise(x*.15,z*.13,51)-.5)*4*bend,
+    z+(noise(x*.087,z*.16,83)-.5)*3.2*bend,shape);
   if (radius>1.22) return 0;
   const stands = noise(.37*x,.42*z,133);
   const edge = noise(x*.73,z*.64,181);
   const clearing = smooth(.19,.66,noise(x*.71,z*.83,67));
   const boundary = radius + (stands-.5)*.39 + (edge-.5)*.28;
-  return (1-smooth(.66,1.13,boundary)) * (.75+.25*stands) * (.67+.33*clearing);
+  return (1-smooth(1.12,1.45,core)) * (1-smooth(.66,1.13,boundary)) * (.75+.25*stands) * (.67+.33*clearing);
 }
 
 const floors: readonly Belt[] = [
@@ -206,7 +265,7 @@ export function surveyedLowland(x: number,z: number) {
 
 // The published Kolanse sheet shows only the direction of the Glass Desert.
 // Color the broad central rain shadow without drawing a boundary around it.
-const dryBelts: readonly Belt[] = [[246,383,23,10,.3],[247,398,24,12,-.16],[263,401,14,17,.18],
+const dryBelts: readonly Belt[] = [[244,377,23,16,.26],[247,398,26,21,-.16],[263,401,14,19,.18],[233,420,13,16,-.25],
   [421.4,395.5,20.2,17.5,-.19],[425,411,16,12,.15],[373,151,25,22],[399,147,32,16,-.18],
   [757.9,343.1,8.1,11.2,-.23],[755.5,353.6,8.5,6.9,.13]];
 const frostBelts: readonly Belt[] = [[132,313,21,6.9,-.19],[154,306,12,8.5,-.38],
@@ -223,8 +282,8 @@ const heathBelts: readonly Belt[] = [[739.5,303.9,7.5,7.5,-.22],[745.8,296.9,6.1
   [785.6,295.6,11.3,7.3,.05],[747.4,380.9,11.2,8.2,-.18],
   [765.1,403.3,11.4,10.6,.16],[764.4,447.3,10.1,21.5,.27],[786,459.1,15.2,8.1,-.2]];
 const coldColor = [179,194,186];
-const dryColor = [193,162,104];
-const wetColor = [103,142,104];
+const dryColor = [211,161,93];
+const wetColor = [82,128,102];
 const heathColor = [180,169,124];
 
 export function regionalGround(x: number,z: number,detail: number) {
