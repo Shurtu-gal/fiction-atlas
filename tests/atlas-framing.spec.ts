@@ -10,24 +10,29 @@ test('the chart road waits for Winterfell to recede on return',async({page})=>{
     await expect(map).toHaveAttribute('data-view',view);
   }
   await expect(page.locator('[data-standing-road]')).not.toHaveCount(0);
+  // data-view changes when the target is selected. Distance and road
+  // visibility are committed on the next draw, which may still be queued.
+  await expect.poll(async()=>Number(await map.getAttribute('data-distance'))).toBeLessThan(30);
+  await expect(map.locator('[data-standing-road]:visible')).toHaveCount(0);
   await page.emulateMedia({reducedMotion:'no-preference'});
   const result=await map.evaluate(async element=>{
     const distance=()=>Number(element.getAttribute('data-distance'));
     const start=distance();
-    let hidden=true,restored=false,near=0;
+    const exposed:number[]=[];
+    let restored=false,near=0;
     document.getElementById('overview')!.click();
     const until=performance.now()+1100;
     while(performance.now()<until){
       await new Promise(requestAnimationFrame);
       const visible=Array.from(element.querySelectorAll<SVGElement>('[data-standing-road]'))
         .some(line=>line.style.display!=='none');
-      if(distance()<start*1.15){near++; hidden&&=!visible}
+      if(distance()<start*1.15){near++; if(visible)exposed.push(distance())}
       if(distance()>start*2 && visible)restored=true;
     }
-    return {near,hidden,restored};
+    return {start,near,exposed,restored};
   });
   expect(result.near).toBeGreaterThan(0);
-  expect(result.hidden).toBe(true);
+  expect(result.exposed,'Road visible near starting distance '+result.start).toEqual([]);
   expect(result.restored).toBe(true);
 });
 

@@ -49,7 +49,8 @@ for(const name of expected){
 const studiesByView={};
 if(landscapes){
   assert.deepEqual(frames('reader-before'),frames('reader'),'Different opening titles, views or distances');
-  const pairs=matchFrames(frames('../p2-start'),frames('../p2-final'));
+  const runs=['p2-start','p2-polish'];
+  const pairs=matchFrames(...runs.map(run=>frames('../'+run)));
   for(const id of Object.keys(worlds)){
     const stages={close:'Close',region:'Region',world:'World'};
     if(id==='inheritance')stages.search='Search';
@@ -60,7 +61,7 @@ if(landscapes){
         const name=[id,stage,width].join('-');
         const frame=pairs.find(([f])=>f.name===name)?.[0];
         assert(frame && frame.world===id && frame.stage===stage && frame.width===width,name);
-        const paths=['p2-start','p2-final'].map(run=>'../'+run+'/'+name);
+        const paths=runs.map(run=>'../'+run+'/'+name);
         verifyImages(paths,width);
         studiesByView[[id,key,width].join('-')]=paths;
         if(width===1280)extra.push([key,label+' · '+frame.place]);
