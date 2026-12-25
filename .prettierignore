@@ -1,0 +1,9 @@
+.review/
+.comparison/
+.superpowers/
+research/
+references/images/
+public/
+dist/
+test-results/
+playwright-report/
