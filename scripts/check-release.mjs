@@ -204,12 +204,25 @@ for (const {id} of JSON.parse(get('series/library.json'))) {
   assert.deepEqual(chart.source.volumes,data.volumes.map(({id,title,sections})=>({
     id,title,sections:sections.map(({id,name})=>({id,name})),
   })));
+  // The reviewed coordinates are in source space. Check every permanent
+  // and deferred pin against the registered meridians without running the
+  // compiler or using its published positions as the expected values.
+  function registered(value,stations) {
+    if(!stations)return value;
+    for(let i=1;i<stations.length;i++){
+      const [a,start]=stations[i-1],[b,end]=stations[i];
+      if(value>=a && value<=b)return start+(end-start)*((value-a)/(b-a));
+    }
+    assert.fail('Outside registered sheet · '+id+' · '+value);
+  }
+  const position=([x,z])=>[registered(x,data.sheetFit?.eastings),registered(z,data.sheetFit?.southings)];
   // Derive expected releases from the edition independently of the compiler.
   const plateFor=p=>data.plates.find(sheet=>sheet.id===p.plate);
   const deferred=data.gatePlatePlaces ? data.places.filter(p=>!p.learned && (plateFor(p).after ||
     (plateFor(p).volume??data.volumes[0].id)!==data.volumes[0].id)) : [];
   const permanent=data.places.filter(p=>!p.learned && !deferred.includes(p));
   assert.deepEqual(chart.source.geography.map(p=>p.id),permanent.map(p=>p.id));
+  assert.deepEqual(chart.source.geography.map(p=>p.at),permanent.map(p=>position(p.at)),world);
   assert.ok((chart.overview??[]).every(id=>permanent.some(p=>p.id===id)));
   assert.ok(!JSON.stringify(chart).match(/\.epub|\.xhtml|\.html|"events":/));
   assert.deepEqual(JSON.parse(get('dist/'+land)),{});
@@ -233,7 +246,7 @@ for (const {id} of JSON.parse(get('series/library.json'))) {
       assert.deepEqual(frame.reading.heard??[],mentions.map(p=>({name:p.name,...p.mentioned})),path);
       for(const p of frame.reading.locations??[]){
         const original=pins.find(g=>g.id===p.id);
-        assert.deepEqual(p.at,original.at,path);
+        assert.deepEqual(p.at,position(original.at),path);
         assert.equal(p.name,original.name,path);
         if(!allowed(plateFor(original),plateFor(original).after))assert.ok(p.witnessed && p.source.includes('Scene '),path);
       }
