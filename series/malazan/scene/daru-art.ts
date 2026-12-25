@@ -189,6 +189,9 @@ export function buildDaru(elevation:(x:number,z:number)=>number, redraw?:()=>voi
       stone.panel(plinth,b1,a1,c1,d1); stone.panel(limestone,a0,b0,d0,c0);
       wood.shadedPanel(0x78513a,0x3d2b25,d0,c0,c1,d1);
     });
+    // Use independent samples so changes to one facade cannot move other lots.
+    const craft=plantSample(Math.round(x*16),Math.round(z*16),1105,7);
+    const terrace=flat && craft<.69 && w>1.2 && w<2;
     const roof=rect(x,z,w+.17,d+.17,angle);
     roof.forEach((a,i)=>{
       const b=roof[(i+1)%4];
@@ -196,28 +199,75 @@ export function buildDaru(elevation:(x:number,z:number)=>number, redraw?:()=>voi
     });
     wood.panel(beam,...roof.map(p=>up(p,y-.075)));
     apertures(lot,y-.09,floors,.64,entrance);
+    if (floors>1 && w<2 && craft>.36) {
+      // A street-facing gallery, with its shade roof tucked into the upper
+      // eave. Stop at the street or curtain even on oblique corner plots.
+      const a=lot[entrance],b=lot[(entrance+1)%4];
+      const front=(t:number,v:number):Point=>[a[0]+(b[0]-a[0])*t+v*(b[1]-a[1])/w,
+        a[1]+(b[1]-a[1])*t-v*(b[0]-a[0])/w];
+      const apron=[front(.06,.28),front(.94,.28),front(.94,0),front(.06,0)];
+      if(apron.every(p=>daruRoadMargin(...p)>.03 && architectureMargin(...p)>.04)) {
+        const deck=y-.66, shade=craft>.75?0xbe633a:x>82?jade:0x3a8583;
+        const [l,r,u,v]=apron;
+        wood.panel(beam,up(l,deck),up(v,deck),up(u,deck),up(r,deck));
+        wood.shadedPanel(beam,bronze,up(l,deck-.065),up(r,deck-.065),up(r,deck+.08),up(l,deck+.08));
+        for(const t of [.11,.89]) {
+          wood.panel(beam,up(front(t,0),deck-.26),up(front(t,0),deck),up(front(t,.265),deck));
+          wood.panel(ivory,up(front(t,0),deck+.14),up(front(t,.28),deck+.14),
+            up(front(t,.28),deck+.19),up(front(t,0),deck+.19));
+        }
+        for(const t of [.11,.5,.89]) {
+          const a=front(t-.028,.25),b=front(t+.028,.25);
+          wood.panel(beam,up(a,deck),up(b,deck),up(b,y-.15),up(a,y-.15));
+          wood.panel(beam,up(a,deck),up(a,y-.15),up(front(t,.19),y-.13),up(front(t,.19),deck));
+        }
+        wood.panel(ivory,up(l,deck+.14),up(r,deck+.14),up(r,deck+.19),up(l,deck+.19));
+        tile.shadedPanel(shade,pigments(shade,ivory,.38),up(l,y-.18),up(r,y-.18),up(u,y-.056),up(v,y-.056));
+      }
+    }
     if (flat) {
-      stone.panel(0xc3a380,...roof.map(p=>up(p,y+.065)).reverse());
+      const walk=rect(x,z,w-.055,d-.055,angle);
+      stone.panel(0xc3a380,...walk.map(p=>up(p,y+.065)).reverse());
       for (let i=0;i<4;i++) {
-        const [cx,cz]=interpolate(roof[i],roof[(i+1)%4],.5);
-        box(stone,cx,cz,(i%2?d:w)+.17,.105,y+.018,.155,upper,angle+i*Math.PI/2);
+        const j=(i+1)%4, a=roof[i],b=roof[j],c=walk[j],e=walk[i];
+        stone.shadedPanel(tint,upper,up(a,y),up(b,y),up(b,y+.17),up(a,y+.17));
+        stone.panel(ivory,up(a,y+.17),up(b,y+.17),up(c,y+.17),up(e,y+.17));
+        stone.panel(plinth,up(c,y+.065),up(e,y+.065),up(e,y+.17),up(c,y+.17));
+      }
+      if(terrace) {
+        // A small open belvedere over the estate roof walk.
+        const [cx,cz]=interpolate([x,z],lot[craft>.33?0:2],.22);
+        const edge=rect(cx,cz,w*.68,d*.66,angle);
+        const cap=rect(cx,cz,w*(craft>.33?.31:.13),d*.18,angle);
+        const patina=x>82?jade:craft>.33?0xb85a3c:0x487677;
+        edge.forEach((a,i)=>{
+          const j=(i+1)%4;
+          const [u,v]=interpolate(a,[cx,cz],.23);
+          box(wood,u,v,.087,.087,y+.062,.624,beam,angle);
+          tile.shadedPanel(patina,pigments(patina,ivory,.27),up(a,y+.57),up(edge[j],y+.57),up(cap[j],y+.81),up(cap[i],y+.81));
+        });
+        wood.panel(bronze,...cap.map(p=>up(p,y+.81)));
       }
     } else {
       const style=plantSample(Math.round(x*16),Math.round(z*16),1105,2);
       const gabled=style<.34;
-      const height=y+gableRise(d,waterfront)*(style>.78?.77:1.07)+.08;
-      const halfRidge=gabled?(w+.17)*.5:w*(style>.78?.24:.38);
-      const ridge=(sign:number,off=0,yOffset=0):XYZ=>[x+sign*halfRidge*Math.cos(angle)-off*Math.sin(angle),
-        height+yOffset,z+sign*halfRidge*Math.sin(angle)+off*Math.cos(angle)];
+      const cross=w<2 && craft<.39;
+      const axis=angle+(cross?Math.PI/2:0);
+      const span=cross?d:w;
+      const height=y+gableRise(cross?w:d,waterfront)*(style>.78?.70:cross?1.33:1.07)+.08;
+      const halfRidge=gabled?(span+.17)*.5:span*(style>.78?.17:.38);
+      const ridge=(sign:number,off=0,yOffset=0):XYZ=>[x+sign*halfRidge*Math.cos(axis)-off*Math.sin(axis),
+        height+yOffset,z+sign*halfRidge*Math.sin(axis)+off*Math.cos(axis)];
+      const aligned=(points:Path)=>cross?[points[1],points[2],points[3],points[0]]:points;
       const a=ridge(-1),b=ridge(1);
-      const [p,q,r,s]=roof.map(v=>up(v,y));
+      const [p,q,r,s]=aligned(roof).map(v=>up(v,y));
       const roofTint=pick(x>82?hillRoofs:clayRoofs);
       const eaves=pigments(roofTint,0x49352e,.33), ridgeTint=pigments(roofTint,0xf1cca1,.31);
       tile.shadedPanel(eaves,roofTint,q,p,a,b); tile.shadedPanel(eaves,roofTint,s,r,b,a);
       if(gabled) {
-        const [l,m,n,o]=lot.map(p=>up(p,y-.075));
-        stone.panel(tint,l,o,[a[0]+.085*Math.cos(angle),height,a[2]+.085*Math.sin(angle)]);
-        stone.panel(tint,n,m,[b[0]-.085*Math.cos(angle),height,b[2]-.085*Math.sin(angle)]);
+        const [l,m,n,o]=aligned(lot).map(p=>up(p,y-.075));
+        stone.panel(tint,l,o,[a[0]+.085*Math.cos(axis),height,a[2]+.085*Math.sin(axis)]);
+        stone.panel(tint,n,m,[b[0]-.085*Math.cos(axis),height,b[2]-.085*Math.sin(axis)]);
         for(const [first,last] of [[p,a],[a,s],[r,b],[b,q]]) {
           const below=([u,v,w]:XYZ):XYZ=>[u,v-.063,w];
           wood.shadedPanel(eaves,roofTint,below(first),below(last),last,first);
@@ -228,7 +278,7 @@ export function buildDaru(elevation:(x:number,z:number)=>number, redraw?:()=>voi
       wood.shadedPanel(roofTint,ridgeTint,ridge(1,-.055,-.048),ridge(-1,-.055,-.048),ridge(-1,0,.031),ridge(1,0,.031));
       wood.shadedPanel(roofTint,ridgeTint,ridge(-1,.055,-.048),ridge(1,.055,-.048),ridge(1,0,.031),ridge(-1,0,.031));
     }
-    if (random()<.48) {
+    if (random()<.48 && !terrace) {
       const [cx,cz]=interpolate([x,z],lot[0],.53);
       box(stone,cx,cz,.22,.24,y,.65,tint,angle);
       box(wood,cx,cz,.27,.28,y+.63,.09,beam,angle);

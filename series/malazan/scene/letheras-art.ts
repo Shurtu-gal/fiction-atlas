@@ -463,9 +463,9 @@ export function buildCentralLetheras(height:Height,house:Architecture) {
       const b=row*2.30+.66*Math.floor(row/3)+m*.26;
       const [x,z]=project([a,b]);
       if(!inside([x,z],area)||occupied.has(key(x,z))||height(x,z)<.39||Math.hypot(x-lake[0],z-lake[1])<3.8) continue;
-      const roof=n>.955?'tower':n>.56?'hip':n>.09?'gable':'flat';
+      const roof=n>.955?'tower':n>.52?'hip':n>.09?'gable':'flat';
       house({x:a,z:b,width:1.64+n*.41,depth:1.54+m*.45},roof,project,
-        roof==='tower'?2.47+m*.93:.86+m*.84,paint);
+        roof==='tower'?2.47+m*.93:.97+m*.64+(n>.66?.65:0),paint);
       occupy([x,z],1.98);
     }
   }

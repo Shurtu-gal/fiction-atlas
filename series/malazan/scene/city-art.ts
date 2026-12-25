@@ -43,6 +43,7 @@ const palettes = [
   { walls: ['b2ab98', 'd6bc97', 'a69785'], roofs: ['63716c', '8a7d66', '895d50', '415e60'], stone: 'a19b87' },
 ];
 const capustanPaints = { walls: ['e1c7a2', 'd3b089', 'ceb198', 'dfd2b2'], roofs: ['ac674b', '955446', '936658', '72786f', 'b87d57'], stone: 'b5a284' };
+const malazTimber = { walls: ['d6bda4', 'bf9d7b', 'ddc59b','ad9987'], roofs: ['704638','465860','566568','8c5641','a46942'] };
 const portRoofs = { walls: ['c7b496', 'd6c39e', 'ae987e'], roofs: ['536767', '466263', '72695a', '7a564c'], stone: 'a49a83' };
 const harbourStreets = { walls: ['cdb793', 'c1ad94', 'dbbf96'], roofs: ['a3654d', '81736b', '65807a', '906254'], stone: 'a59b82' };
 
@@ -237,6 +238,14 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
   function available(rect: Rect, margin = .37, project = toSite, interior?: readonly Point[], authored = false) {
     const footprint = corners(rect, margin).map(project);
     const probes = [...footprint, project([rect.x, rect.z])];
+    // At canal junctions a point of water can split a facade between
+    // two dry corners. Check the actual wall and the overhang along it.
+    if (id === 'letheras' && closePlan) {
+      const rim = corners(rect,.13).map(project);
+      for (const [i,p] of rim.entries()) {
+        for (const t of [0,.25,.5,.75]) probes.push(linear(p,rim[(i+1)%4],t));
+      }
+    }
     // The campaign plate pins the city to the north bank. A dry footprint
     // south of the meander is on the wrong side even if no wall touches water.
     if (northBank) {
@@ -392,13 +401,26 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
     const levels = site.map(ground);
     const base = Math.max(...levels);
     const central = 1 - Math.min(1, Math.hypot(rect.x / 33, rect.z / 23));
+    const malaz = dense && closePlan;
+    const lether = id === 'letheras' && closePlan;
+    const waterfront = malaz || lether;
+    const form = waterfront ? variation() : 0;
+    // The islands use narrow warehouses with the gable to the street.
+    // Leave the same lots clear around the bridges, even on the longer plots.
+    if (malaz) {
+      paints = malazTimber;
+      if (roof === 'flat') roof = 'gable';
+    }
     const top = base + (wallHeight ?? (roof === 'tower' ? 2.65 + variation() * 1.35
-      : (.91 + central * .46 + variation() * .55) * (paints.wallScale ?? 1)));
+      : (.91 + central * .46 + variation() * .55) * (paints.wallScale ?? 1)))
+      + (malaz && form < .44 && roof !== 'tower' ? .67 : 0);
     const wall = new THREE.Color('#' + paints.walls[Math.floor(variation() * paints.walls.length)]);
     const cap = new THREE.Color('#' + paints.roofs[Math.floor(variation() * paints.roofs.length)]);
     wall.multiplyScalar(.93 + variation() * .12);
     box(buildings, site.map((point, i) => vertex(point, levels[i] - .39)), site.map((point) => vertex(point, top)), wall, surface.plaster);
     let facing = rect.z < 0 ? 2 : 0;
+    if (malaz) facing = rect.z > Math.round(rect.z / blockDepth) * blockDepth ? 2 : 0;
+    if (lether) facing = project([rect.x,rect.z])[1] < 51 ? 2 : 0;
     if (illustrated && id === 'capustan') {
       const distances = site.map((point, index) => {
         const [x, z] = linear(point, site[(index + 1) % 4], .5);
@@ -416,10 +438,31 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
       const threshold = wall.clone().lerp(ashlar, .42);
       opening(site[facing], site[next], doorBase + .06, doorTop + .053, .50, .24, threshold, .055);
       opening(site[facing], site[next], doorBase + .055, doorTop, .50, .19, shadow, .064);
-      const shutters = new THREE.Color(id === 'capustan' ? 0x647064 : 0x576960);
+      const shutters = new THREE.Color(id === 'capustan' ? 0x647064 : lether ? 0x37766d : malaz ? 0x724c36 : 0x576960);
+      const beam = new THREE.Color(malaz ? 0x5f4131 : 0x915f3f);
       for (const side of [facing, (facing + 1) % 4, (facing + 2) % 4, (facing + 3) % 4]) {
         const a = site[side];
         const b = site[(side + 1) % 4];
+        if (waterfront) {
+          const high = top - base >= 1.55;
+          const lintel = top - .24;
+          const sill = Math.max(base + .25, lintel - .42);
+          const band = malaz ? beam : threshold;
+          opening(a,b,top-.17,top-.06,.5,1,band,.029);
+          if (high) opening(a,b,top-.84,top-.735,.5,1,band,.043);
+          if (malaz || (lether && high)) for (const post of [.054,.946]) {
+            const y = ground(linear(a,b,post));
+            opening(a,b,y+.11,top-.09,post,.069,band,.05);
+          }
+          const bays = side%2 ? [.50] : [.245,.755];
+          for (const t of bays) {
+            opening(a,b,sill,lintel,t,.246,shutters,.021);
+            opening(a,b,sill,lintel,t,.126,shadow,.029);
+            opening(a,b,sill-.061,sill,t,.272,threshold,.047);
+            if (high) opening(a,b,base+.30,base+.62,t,.137,shadow,.027);
+          }
+          continue;
+        }
         for (const offset of (side === facing || side%2===0 ? [.22, .77] : [.48])) {
           opening(a, b, top - .451, top - .217, offset, .168, shutters, .021);
           opening(a, b, top - .426, top - .222, offset, .067, shadow, .026);
@@ -445,8 +488,8 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
       for (let i = 0; i < 4; i++) opening(site[i], site[(i + 1) % 4], top - 1.09, top - .51, .5, .19);
     }
 
-    const parapet = roof === 'flat' ? paints.parapet : undefined;
-    const overhang = parapet ? 0 : illustrated ? Math.min(.19, rect.width * .105) : .12;
+    const parapet = roof === 'flat' ? lether ? .23 : paints.parapet : undefined;
+    const overhang = parapet ? 0 : waterfront ? .126 : illustrated ? Math.min(.19, rect.width * .105) : .12;
     const eaves = corners(rect, overhang).map(project);
     if (illustrated && roof !== 'flat') {
       const fascia = cap.clone().multiplyScalar(.62);
@@ -477,6 +520,63 @@ export function buildCityArt(id: string, height: Elevation, reserved: readonly T
       panel(buildings, muted, surface.tile, [b, peak, c]);
       panel(buildings, dark, surface.tile, [c, peak, d]);
       panel(buildings, muted, surface.tile, [d, peak, a]);
+    } else if (malaz && roof === 'gable' && form < .66) {
+      // On the broadest frontage two parallel roofs meet at a valley.
+      const bays = form < .24 && rect.width > 1.78 ? 2 : 1;
+      const low = top + .024;
+      const high = low + (rect.width + overhang*2) / bays * (.52 + form*.16);
+      const beam = new THREE.Color(0x613f30);
+      for (let i=0;i<bays;i++) {
+        const north = (u:number) => linear(eaves[0],eaves[1],(i+u)/bays);
+        const south = (u:number) => linear(eaves[3],eaves[2],(i+u)/bays);
+        const peak = vertex(north(.5),high), far = vertex(south(.5),high);
+        const left = vertex(north(0),low), right = vertex(north(1),low);
+        const backLeft = vertex(south(0),low), backRight = vertex(south(1),low);
+        panel(buildings,cap,surface.tile,[left,backLeft,far,peak],[left,backLeft]);
+        panel(buildings,muted,surface.tile,[backRight,right,peak,far],[backRight,right]);
+        for(const edge of [north,south]) {
+          const u = edge === north ? 0 : 1, v = 1-u;
+          const apex = vertex(edge(.5),high);
+          panel(buildings,wall,surface.plaster,[vertex(edge(u),low),apex,vertex(edge(v),low)],[vertex(edge(u),low),vertex(edge(v),low)]);
+          opening(edge(u),edge(v),low+.04,low+(high-low)*.49,.5,.17,shadow,.024);
+          for(const t of [u,v]) {
+            const end = vertex(edge(t),low);
+            const [l,r] = t===u ? [end,apex] : [apex,end];
+            const dx=r[0]-l[0], dz=r[2]-l[2], scale=.018/Math.hypot(dx,dz);
+            const trim = (p:Vertex,dy:number):Vertex => [p[0]+dz*scale,p[1]+dy,p[2]-dx*scale];
+            panel(buildings,beam,surface.timber,[trim(l,-.098),trim(l,.018),trim(r,.018),trim(r,-.098)]);
+          }
+        }
+      }
+    } else if (lether && (roof==='hip' || form<.25)) {
+      // Shallow two-stage tile roofs over a timber clerestory. All tiers
+      // follow the street angle and fit inside the original eave line.
+      const tier = (width:number,depth:number) => corners({...rect,width:rect.width*width,depth:rect.depth*depth}).map(project);
+      const slope = (foot:Point[], crown:Point[], bottom:number, high:number) => {
+        for (const [i,p] of foot.entries()) {
+          const j=(i+1)%4;
+          panel(buildings,i%2 ? muted : cap,surface.tile,
+            [vertex(p,bottom),vertex(crown[i],high),vertex(crown[j],high),vertex(foot[j],bottom)]);
+        }
+      };
+      const transverse = form>.68 || form<.17;
+      const ledge = transverse ? tier(.53,.76) : tier(.73,.54);
+      const step = top + .31;
+      slope(eaves,ledge,top+.024,step);
+      const raised = form<.58;
+      const crown = raised ? step+.33 : step;
+      if (raised) {
+        const timber = new THREE.Color(0x814f30);
+        box(buildings,ledge.map(p=>vertex(p,step)),ledge.map(p=>vertex(p,crown)),timber,surface.timber);
+        for(const i of [0,2]) for(const t of [.2,.5,.8])
+          opening(ledge[i],ledge[i+1],step+.035,crown-.04,t,.21,shadow);
+      }
+      const crest = transverse ? tier(.09,.43) : tier(.48,.09);
+      const upper = transverse ? tier(.71,.88) : tier(.86,.72);
+      const peak = crown+.31+form*.23;
+      slope(raised ? upper : ledge,crest,crown,peak);
+      const ridge = crest.toReversed().map(p=>vertex(p,peak));
+      polygon(buildings,cap.clone().lerp(ashlar,.33),ridge,ridge.map(([x,,z])=>[x,z,surface.masonry,1]));
     } else {
       const ridgeX = (rect.width / 2 + overhang) * (roof === 'hip' ? .55 : 1);
       const ridgeY = top + Math.min(1.28, .34 + rect.depth * .27) * (paints.pitch ?? 1);
