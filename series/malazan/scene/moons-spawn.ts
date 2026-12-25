@@ -48,8 +48,10 @@ function basalt() {
   ];
   const layers=strata.map(([radius,y,rough,split,shift],k)=>rim.map(([x,z],i)=>{
     const fault=.46*Math.sin(2.33*i)+.43*Math.cos(.67*i)+.39*Math.cos(i*1.26+k*.54);
-    const r=radius+rough*fault;
-    const breakage=split*(.62*Math.sin(1.53*i+k*.45)+.65*Math.cos(i*.43-k*.9));
+    const offset=Math.atan2(z,x);
+    const ledge=Math.sin(offset*5.0+.38*k)+.45*Math.cos(7.*offset-.67*k);
+    const r=radius+rough*(1.34*fault+.94*ledge);
+    const breakage=split*(.91*Math.sin(1.53*i+k*.45)+.86*Math.cos(i*.43-k*.9)+.8*ledge);
     return new THREE.Vector3(x*r+shift,y+breakage,z*r-shift*.3);
   }));
   const summit=new THREE.Vector3(0,.06+shoulderRise,0),toe=new THREE.Vector3(-.44,-3.16,.15);
@@ -77,7 +79,7 @@ function basalt() {
       const t=a+j*Math.PI*2/5;
       return new THREE.Vector3(p.x+r*Math.cos(t),p.y+.05,p.z+r*Math.sin(t));
     });
-    const end=new THREE.Vector3(p.x-.064,p.y-.23-.28*Math.sin(i*2.32)**2,p.z+.035);
+    const end=new THREE.Vector3(p.x-.064,Math.max(-3.16,p.y-.22-.55*Math.sin(i*2.32)**2),p.z+.035);
     const root=new THREE.Vector3(p.x*.85,p.y+.28,p.z*.85);
     for(let j=0;j<cap.length;j++){
       const b=cap[(j+1)%cap.length];
