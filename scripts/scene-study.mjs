@@ -18,7 +18,7 @@ const contrasts={
   malazan:[['seven-cities',460,108],['lake-azur',690,218]],
   inheritance:[['hadarac',617,252],['beors',681,408],['spine',196,156],['kirtan',634,116]],
   'middle-earth':[['bruinen',487,152],['meadow',438,365],['mordor',674,394]],
-  asoiaf:[['winter',154,27],['jade-sea',790,433],['wolfswood',139,136]],
+  asoiaf:[['winter',154,27],['jade-sea',790,506],['wolfswood',139,136]],
 };
 function folder(name){
   assert(/^[a-z0-9][a-z0-9-]*$/.test(name),'Use a new review name with letters, digits or hyphens');

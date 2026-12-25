@@ -3,10 +3,13 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync,writeFileSync} from 'node:fs';
 
 import {views,reviewFolder} from './base-map-frames.mjs';
+import {matchFrames} from './scene-study.mjs';
 const round=process.env.ATLAS_REVIEW_ROUND??'1';
 const third=round.startsWith('3');
 const second=third||process.env.ATLAS_REVIEW_ROUND==='2';
 const root=reviewFolder(round);
+const landscapes=round==='3c';
+const flights=landscapes?'motion-return':'motion-final';
 const baseline=second&&!third?'previous':'before';
 const worlds={
   malazan:['Malazan','Seven Cities','Follow the north coast between the two seas and look for the low country between the mountain belts.'],
@@ -41,6 +44,31 @@ for(const name of expected){
   assert(a.triangles>0 && b.triangles>0,name);
   verifyImages([baseline,'after'].map(run=>run+'/'+name),Number(name.split('-').at(-1)));
 }
+// The closer studies use the reader's normal camera, unlike the fixed
+// top-down plates. Keep their capture manifests separate and share the viewer.
+const studiesByView={};
+if(landscapes){
+  assert.deepEqual(frames('reader-before'),frames('reader'),'Different opening titles, views or distances');
+  const pairs=matchFrames(frames('../p2-start'),frames('../p2-final'));
+  for(const id of Object.keys(worlds)){
+    const stages={close:'Close',region:'Region',world:'World'};
+    if(id==='inheritance')stages.search='Search';
+    const extra=[];
+    for(const [stage,label] of Object.entries(stages)){
+      const key='land-'+stage;
+      for(const width of [680,1280]){
+        const name=[id,stage,width].join('-');
+        const frame=pairs.find(([f])=>f.name===name)?.[0];
+        assert(frame && frame.world===id && frame.stage===stage && frame.width===width,name);
+        const paths=['p2-start','p2-final'].map(run=>'../'+run+'/'+name);
+        verifyImages(paths,width);
+        studiesByView[[id,key,width].join('-')]=paths;
+        if(width===1280)extra.push([key,label+' · '+frame.place]);
+      }
+    }
+    choices[id].unshift(...extra,['reader','Opening reader view']);
+  }
+}
 const movies={}, references={
   malazan:'../maps-2b/comparison/world-2025.png',
   inheritance:'../../references/images/alagaesia-relief.png',
@@ -55,12 +83,12 @@ const studies={
 };
 const previews={};
 if(third){
-  const {worlds:trips}=JSON.parse(readFileSync(root+'motion-final/summary.json','utf8'));
+  const {worlds:trips}=JSON.parse(readFileSync(root+flights+'/summary.json','utf8'));
   for(const id of Object.keys(worlds)){
     for(const width of [1280,680])verifyImages(['reader-before','reader'].map(run=>run+'/'+id+'-'+width),width);
-    choices[id].splice(1,0,['reader','Opening reader view']);
+    if(!landscapes)choices[id].splice(1,0,['reader','Opening reader view']);
     const trip=trips.find(t=>t.world===id);
-    assert(trip?.returned && !trip.errors.length && existsSync(root+'motion-final/'+id+'.mp4'),id);
+    assert(trip?.returned && !trip.errors.length && existsSync(root+flights+'/'+id+'.mp4'),id);
     movies[id]={place:trip.place,...trip.performance,heap:trip.peak.jsHeapMiB};
     if(!existsSync(root+references[id]))delete references[id];
     const preview='studies/'+id+'.jpg';
@@ -69,8 +97,8 @@ if(third){
 }
 const reading=[1280,680].filter(w=>existsSync(root+'pale-'+w+'.png')).map(w=>
   '<a href="pale-'+w+'.png">Chapter 2 · '+w+' px</a>').join(' &nbsp; ');
-const other=second&&!third?'../maps-2/index.html':'../maps-2b/index.html';
-const adjacent=existsSync(root+other)?'<a href="'+other+'">'+(second&&!third?'First review':'Second review')+'</a>':'';
+const other=landscapes?'../maps-3b/index.html':second&&!third?'../maps-2/index.html':'../maps-2b/index.html';
+const adjacent=existsSync(root+other)?'<a href="'+other+'">'+(landscapes?'Phase 1 review':second&&!third?'First review':'Second review')+'</a>':'';
 const readers=second&&!third&&Object.keys(worlds).every(id=>[680,1280].every(w=>existsSync(root+'reader/'+id+'-'+w+'.png')));
 writeFileSync(root+'index.html',`<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -101,7 +129,7 @@ details{padding:7px 0}summary{color:#efd2a3}
 @media(max-width:650px){body{font-size:13px}button,select{padding:7px 9px}.tools{gap:5px}}
 </style>
 <main>
-<header><div><small>Fiction Atlas &nbsp; / &nbsp; Base maps &nbsp; / &nbsp; ${third?"0"+round:second?"02":"01"}</small><h1>Four worlds in relief</h1></div>
+<header><div><small>Fiction Atlas &nbsp; / &nbsp; ${landscapes?'Landscapes &nbsp; / &nbsp; Phase 2':'Base maps &nbsp; / &nbsp; '+(third?'0'+round:second?'02':'01')}</small><h1>Four worlds in relief</h1></div>
 <div class="tools"><select id="world" aria-label="World">${Object.entries(worlds).map(([id,[name]])=>'<option value="'+id+'">'+name+'</option>').join('')}</select>
 <select id="scale" aria-label="Map scale"></select>
 <select id="width" aria-label="Window size"><option value="1280">Desktop · 1280</option><option value="680">Split · 680</option></select></div></header>
@@ -121,12 +149,14 @@ ${third?`<div class="line"><div class="tools"><a id="trip">Watch the flight</a><
 The two maps use different extents and scales. Open either image for the full version.</details>
 <p id="stats"></p>
 <details><summary>How to read the measurements</summary><p>Headless Chrome recorded a continuous approach, wheel zoom, pan, rotation, tilt and return at 1280 × 800. All four runs returned to their initial camera and checkpoint. Timings use successive map draws during active motion. Recordings play at 30 fps. Peak JavaScript heap excludes GPU memory.</p></details>`:''}
-<p>${readers?'<a id="reader">Opening reader view</a>':''}${adjacent}</p>
+<p>${readers?'<a id="reader">Opening reader view</a>':''}${adjacent}
+${landscapes && existsSync(root+'motion-measure/summary.json')?' · <a href="motion-measure/summary.json">Unrecorded trips</a>':''}</p>
 ${reading?'<details><summary>Optional reading view · Gardens of the Moon through Chapter 2</summary>'+reading+'</details>':''}</footer></main>
 <script>
 const worlds=${JSON.stringify(worlds)},choices=${JSON.stringify(choices)},get=id=>document.getElementById(id);
 const movies=${JSON.stringify(movies)},references=${JSON.stringify(references)};
 const previews=${JSON.stringify(previews)},studies=${JSON.stringify(studies)};
+const terrainPairs=${JSON.stringify(studiesByView)};
 function study(){
   const id=get('world').value;
   if(!get('study')?.open || !references[id] || get('study').dataset.world===id)return;
@@ -157,17 +187,20 @@ function show(){
   const order=get('scale').selectedIndex;
   const [key,caption]=choices[id][order];
   get('position').textContent=(order+1)+' / '+choices[id].length;
-  get('guide').textContent=key==='reader'?'Compare the first view with the reader controls and labels visible.':guide;
+  const terrain=terrainPairs[[id,key,w].join('-')];
+  get('guide').textContent=key==='reader'?'Compare the first view with the reader controls and labels visible.':
+    key==='land-search'?'Compare the forest around the Kirtan marker after using Search.':
+    terrain?'Follow the ground, water and treelines at the same camera position with buildings and lettering hidden.':guide;
   pair.style.width=w+'px'; pair.style.aspectRatio=w+' / 800';size();
   const area=name+' · '+caption;
   get('old').alt=area+' before';get('new').alt=area+' after';
-  get('old').src=get('left').href=key==='reader'?'reader-before/'+id+'-'+w+'.png':'${baseline}/'+path;
-  get('new').src=get('right').href=key==='reader'?'reader/'+id+'-'+w+'.png':'after/'+path;
+  get('old').src=get('left').href=terrain?terrain[0]+'.png':key==='reader'?'reader-before/'+id+'-'+w+'.png':'${baseline}/'+path;
+  get('new').src=get('right').href=terrain?terrain[1]+'.png':key==='reader'?'reader/'+id+'-'+w+'.png':'after/'+path;
   if(movies[id]){
     const m=movies[id];
     get('trip').textContent='Watch the flight to '+m.place;
-    get('trip').href='motion-final/'+id+'.mp4';
-    get('trace').href='motion-final/'+id+'.json';
+    get('trip').href='${flights}/'+id+'.mp4';
+    get('trace').href='${flights}/'+id+'.json';
     get('reference').hidden=!references[id];
     if(references[id])get('reference').href=references[id];
     get('study').hidden=!references[id];
@@ -202,4 +235,4 @@ function restore(){
 window.onhashchange=restore;
 restore();slide();
 </script></html>`);
-console.log('Verified '+expected.length+' matched camera pairs'+(third?', eight opening pairs and four return trips':'')+'. Open '+root+'index.html');
+console.log('Verified '+(expected.length+Object.keys(studiesByView).length)+' matched camera pairs'+(third?', eight opening pairs and four return trips':'')+'. Open '+root+'index.html');
