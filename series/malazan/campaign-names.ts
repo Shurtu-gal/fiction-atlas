@@ -19,7 +19,7 @@ function town(name:string,x:number,z:number,note:string,aliases?:string[]): Char
 export const campaignNames: readonly ChartName[] = [
   {id:'lead-sea',name:'Lead Sea',kind:'water',sheets,path:[[730.5,201.1],[735.4,200.7],[741.35,200.3]],
     note:'The inland sea below the Old King Plateau, bordered on the south by the Lead Steppes. Lead stands on the northwestern shore.'},
-  {id:'greenwater-lake',name:'Greenwater Lake',kind:'water',sheets,path:[[683.5,205.4],[686.6,205],[690.6,205.55]],
+  {id:'greenwater-lake',name:'Greenwater Lake',kind:'water',sheets,path:[[685.7,205.4],[687.7,205.5],[690.55,205.55]],
     note:'The forked lake inland of the Moranth Forest, north of Cloud Forest and west of the Rhivi Trail.'},
   {id:'pilgrim-lake',name:'Pilgrim Lake',kind:'water',sheets,path:[[727.7,257.35],[732.5,258],[737.2,258.8]],
     note:'South of the Gods Walk Mountains, between the Stem and Heath rivers. Outlook sits near its southeastern shore.'},

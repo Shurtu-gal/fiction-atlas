@@ -38,6 +38,22 @@ test('all regional guides centre on their stated surface', () => {
   }
 });
 
+test('lettering stays on its surface along the length of each regional guide',()=>{
+  for(const name of [...eastNames,...northNames,...westNames]){
+    if(name.city || !['river','water','canal','wood','island'].includes(name.kind))continue;
+    const wet=['river','water','canal'].includes(name.kind);
+    const samples=Array.from({length:9},(_,i)=>along(name.path,(i+1)/10));
+    const surfaces=samples.map(p=>water.shoreDistance(...p)>0);
+    if(name.id==='pockface-islands'){
+      // One title spans two islands, with a channel between the letters.
+      assert.deepEqual(surfaces,[false,false,false,false,false,true,true,false,false]);
+      continue;
+    }
+    assert.ok(surfaces.every(sample=>sample===wet),name.id);
+    if(name.kind==='wood')assert.ok(samples.every(p=>canopyAt(...p)>.15),name.id);
+  }
+});
+
 test('the two eastern rivers meet while the Malybridge course runs separately to the basin', () => {
   const fork = water.junctions.get('culvern-fork')!;
   assert.deepEqual(fork,[741.6,164.45]);
