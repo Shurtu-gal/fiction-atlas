@@ -35,7 +35,7 @@ export function appendRoads(plan:SitePlan,height:(x:number,z:number)=>number,
     const [,line,roadWidth]=path;
     const point=atStart?line[0]:line.at(-1)!;
     const [x,z]=point;
-    const edge=Math.min(x,120-x,z,90-z)<.12;
+    const edge=Math.min(Math.abs(x),Math.abs(120-x),Math.abs(z),Math.abs(90-z))<.12;
     const landing=plan.paths.some(([kind,line,width])=>spanKinds.has(kind) &&
       Math.min(...[line[0],line.at(-1)!].map(([u,v])=>Math.hypot(x-u,z-v)))<.5+width*.74);
     if(edge || landing)return {taper:false,butt:true};

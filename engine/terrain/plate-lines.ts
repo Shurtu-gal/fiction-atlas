@@ -117,14 +117,14 @@ export function iceInk(material:THREE.MeshStandardMaterial,lines:PlateLine[],act
         float drift=iceDistance+2.3*(dune-.5)+1.2*(scour-.5)+.66*flake;
         float north=1.-smoothstep(-3.,3.,frostGap.y);
         float approach=${s.uniforms.cut?'iceBuilt':'detailBlend'};
-        float nearSnow=approach*(1.-smoothstep(.011,.063,icePixel));
+        float nearSnow=approach*(1.-smoothstep(.022,.094,icePixel));
         float forest=smoothstep(.045,.68,inks.a+.19*(dune-.5)+.11*(scour-.5));
-        float apron=1.-smoothstep(.36+nearSnow*6.,2.15+nearSnow*9.,drift);
-        float gift=1.-smoothstep(4.,17.,drift);
+        float apron=1.-smoothstep(.36+nearSnow*11.4,2.15+nearSnow*16.7,drift);
+        float gift=1.-smoothstep(4.+nearSnow*9.,17.+nearSnow*3.,drift);
         float winter=max(gift,north*(1.-smoothstep(49.,81.,iceDistance)));
         winter*=smoothstep(.47,.90,inks.g)*smoothstep(0.,9.,frostAt.x-iceRegion.x)
           *smoothstep(0.,8.,iceRegion.z-frostAt.x);
-        vec3 baseSnow=mix(vec3(.43,.56,.72),vec3(.84,.91,.97),.54*dune+.46*scour+.27*flake);
+        vec3 baseSnow=mix(vec3(.38,.49,.65),vec3(.85,.92,.99),.54*dune+.46*scour+.41*flake);
         float shade=dot(diffuseColor.rgb,vec3(.23,.67,.10));
         vec3 meadow=diffuseColor.rgb*vec3(.73,.97,1.13)+vec3(.035,.065,.067);
         float snow=max(apron,north*(.45+.26*smoothstep(6.,38.,drift)+.32*(dune-.5)));

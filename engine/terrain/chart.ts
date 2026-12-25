@@ -388,7 +388,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     else if(site && relief){
       // Sample the same triangle heights the GPU sees. Thin raised paths can
       // otherwise sink behind an interpolated shoulder on a steep slope.
-      details.add(buildSite(site,relief.bank,localHeight,architecture,{crest:wall?.crest}));
+      details.add(buildSite(site,relief.bank,floor,architecture,{crest:wall?.crest}));
       if(architecture?.surroundings)details.add(architecture.surroundings({height:floor,dry:bankAt,crest:wall?.crest}));
     }
     else if(port)details.add(buildTerracedPort(center,dry,height,form));
@@ -430,7 +430,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     if(wall){
       details.add(wall);
       barriers.add(details);
-      if(mountain)fadeRampartShadow(material);
+      if(mountain && !architecture?.crestRise)fadeRampartShadow(material);
     }
     const cut=new THREE.Vector4(...origin,origin[0]+w*scale,origin[1]+d*scale);
     const crestRise=architecture?.crestRise;

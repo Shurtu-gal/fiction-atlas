@@ -763,7 +763,6 @@ export class WorldMap {
     this.origin = [center[0] - localAnchor[0] * sceneScale, center[1] - localAnchor[1] * sceneScale];
     this.stage.position.set(this.origin[0], 0, this.origin[1]);
     this.stage.scale.setScalar(sceneScale);
-    this.lightSheet(center[0], center[1], sceneScale * 80);
     const coast = panel.schematicTown || panel.profile==='headland' ? this.cityCoast(this.origin, sceneScale) : undefined;
     // Only the selected snapshot may supply approaches to a town.
     const roads = this.snapshot?.names?.filter(f=>this.profile.cityFrame
@@ -771,6 +770,9 @@ export class WorldMap {
     const surface = this.profile.buildRegionalTerrain(panel, this.origin, sceneScale, this.atlasGrid, this.worldTexture, inset, coast, roads,
       () => this.queue());
     this.regional = surface;
+    // Outlying roofs, trees and the approach road straddle the detailed
+    // sheet. Receive their shadows on the coarser hillside as well.
+    this.lightSheet(center[0], center[1], sceneScale*(surface.skyline?121:80));
     this.height = surface.height;
     if (inset) this.drawInsetFrame();
     this.stage.add(surface.surface, surface.water, surface.details);
@@ -1198,16 +1200,17 @@ export class WorldMap {
     const daylight=landscapeLight(THREE.MathUtils.radToDeg(pitch),this.stage.visible ? this.surfaceBlend(this.pose.distance) : 0);
     const ice=this.regional?.skyline && this.stage.visible ?
       1-THREE.MathUtils.smoothstep(this.pose.distance,this.detailDistance()*.8,this.detailDistance()*1.42) : 0;
+    this.world.receiveShadow=Boolean(this.regional?.skyline && this.stage.visible);
     if(this.regional?.skyline){
       // Raking light picks out the relief and casts the stair and hoist
       // across the face. Ease back to the chart's azimuth on departure.
       this.light.position.fromArray(daylight.sun);
       this.light.position.z+=ice*.95;
       this.light.position.y-=ice*.145;
-      this.light.position.setLength(this.sceneScale*80+44).add(this.light.target.position);
+      this.light.position.setLength(this.sceneScale*121+44).add(this.light.target.position);
     }
-    this.light.intensity=daylight.direct*(1-.17*ice);
-    this.sky.intensity=daylight.sky*(1+.08*ice);
+    this.light.intensity=daylight.direct*(1-.14*ice);
+    this.sky.intensity=daylight.sky*(1-.09*ice);
     // The focus and foreground stay clear. Air separates the receding
     // slopes only when looking obliquely across the landscape.
     this.air.color.set(0xb3cad0).lerp(winterAir,ice);
