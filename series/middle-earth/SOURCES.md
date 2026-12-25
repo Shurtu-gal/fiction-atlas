@@ -40,6 +40,19 @@ The reader requested an open physical world. Only neutral geography can be searc
 
 The [Tolkien Gateway map history](https://tolkiengateway.net/wiki/General_Map_of_Middle-earth) provides context for differing printings. The three local editions determine the register and reading boundaries.
 
+## Physical geography first review
+
+The high-resolution Return general overview and details 1–4 (`Art_P1571.jpg`–`Art_P1575.jpg`) were inspected north up and overlaid privately on the existing chart using the registered panel transforms. Fellowship's corresponding maps provide the attribution for the general survey. Return's contour map (`Art_Pxiv.jpg`) controls the higher-detail Gondor network. The chart still uses one end-of-Third-Age frame. For reader inspection, use the Gulf of Lune around [118, 164], northern Mirkwood around [635, 124], East Bight around [658, 213], the Gladden Fields around [554, 196], and Núrnen around [818, 476]. Coordinates are chart units. Shorelines and courses are schematic at close zoom.
+
+| Area | Observed controls and decision |
+| --- | --- |
+| Western shore | Detail 1 controls Himling, the Icebay of Forochel, the Gulf of Lune and the woods on both sides of the Blue Mountains. Use the detail 3 coast after the Eryn Vorn overlap. Tie the Lune, Brandywine, Greyflood, Isen, Lefnui and Morthond to the redrawn shore. The existing Ethir Anduin, Tolfalas and Harnen estuary retain their controls. |
+| Eriador and the north | Detail 1 separates the Angmar chain from the Misty Mountains at their junction near Mount Gundabad. Retain the Ettenmoors branch and the smaller hills across Eriador. Follow the Gladden channel as far as its junction in the fields. Keep Swanfleet in the low land at the Glanduin–Greyflood junction and preserve the Shire detail controls. |
+| Rhovanion | Detail 2 controls the two headwaters, the Anduin's crossings and bends, the Celebrant–Nimrodel link, Limlight and the approach to Nen Hithoel. The Forest River meets the Long Lake separately from the Running River. The Enchanted River, the Mirkwood ridges, the open East Bight and the varying woodland edge follow the printed symbols. The companion Wilderland maps clarify the Enchanted River's relationship to the forest and the mountain group. Shores and channel widths remain generalized. |
+| Gondor and the east | Detail 3 controls the crest from Andrast through the White Mountains and its connection to the existing Mindolluin spur. Detail 4 controls the Núrnen basin and four separately drawn feeder courses. Preserve the relief opening near the Morannon and Morgul Vale, and the Emyn Muil relief on both banks. The contour-sheet choice for Celos and Sirith still controls that part of the network. The southern and eastern edges cut across land. The survey margins fade there and in the cropped north. The enclosing neatline sides of the mainland polygon are tessellation controls. |
+
+The archived Tolkien Estate sheets were reviewed for compass, coverage and period. Thrór’s map is east up and corroborates the mountain–lake relationship at its own scale. Wilderland's ruled western edge and the working sheets' paper joins describe their drawings. The later published panels control the plotted outlines. The rotated Númenor plate, Ambarkanta plan and section and the Beleriand maps remain evidence for separate frames. The *Unfinished Tales* western and eastern Third Age plates corroborate the same broad limits. No coordinates were imported from the early oblique Mordor or Helm's Deep drawings. No reference images, site art, new names or later story facts accompany these physical changes. [Tolkien Estate map collection](https://www.tolkienestate.com/painting/maps/)
+
 # Reading order for the three owned editions
 
 | Volume ID | Printed books | Narrative chapters | Other section starts | Checkpoints |
