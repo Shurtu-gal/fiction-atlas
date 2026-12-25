@@ -124,13 +124,13 @@ export const groundColor = /* glsl */`
     vec3 litter=mix(vec3(.074,.106,.041),vec3(.151,.112,.046),wash.x);
     vec3 stratum=mix(vec3(.149,.177,.194),vec3(.348,.316,.279),wash.x);
     vec3 drift=mix(vec3(.65,.413,.193),vec3(.788,.61,.347),wash.x);
-    vec3 frost=vec3(.77,.863,.90)*(1.+patchTone*.19);
+    vec3 frost=mix(vec3(.51,.653,.788),vec3(.836,.89,.93),smoothstep(.22,.94,brush.x));
     vec3 pigment=grass*meadow+soil*loam+cover.z*litter+rock*stratum+cover.x*drift+cover.y*frost;
-    float strokesWeight=.31+.46*organic+.24*rock;
+    float strokesWeight=.22+.5*organic+.27*rock;
     pigment*=1.+tooth*strokesWeight;
     // Keep local palette differences in the sunlit grass and the roads.
     vec3 washColor=mix(diffuseColor.rgb,pigment,.48+.18*rock+.25*cover.y);
-    washColor*=1.+patchTone*.18+tooth*.19;
+    washColor*=1.+patchTone*.15+tooth*(.19-.11*cover.y);
     float nearDetail=1.-smoothstep(.025,.085,groundFootprint);
     if(nearDetail>.001) {
       // Wind-combed blades, sand grains and scree. Keep the brush anchored
@@ -138,7 +138,7 @@ export const groundColor = /* glsl */`
       mat2 bristle=mat2(8.4,2.9,-4.1,3.5);
       vec3 flecks=groundMottle(bristle*groundUV+vec2(.74,1.22)*brush.x);
       float grit=(flecks.x-.5)*nearDetail;
-      washColor*=1.+grit*(.36*grass+.21*(soil+cover.z)+.11*(rock+cover.x)+.06*cover.y);
+      washColor*=1.+grit*(.36*grass+.21*(soil+cover.z)+.25*cover.x+.11*rock+.13*cover.y);
       vec2 strokeD=vec2(dot(bristle*groundX,flecks.yz),dot(bristle*groundY,flecks.yz));
       groundBump+=strokeD*(nearDetail*(.019*grass+.009*(cover.z+cover.x)+.004*cover.y));
     }
@@ -151,15 +151,31 @@ export const groundColor = /* glsl */`
     float scanWeight=groundScanWeight*(1.-smoothstep(.095,.34,groundFootprint));
     float stoneWeight=rock*rockReady*(1.-smoothstep(.085,.32,rockFootprint));
     groundRoughness=.94-.24*wet-.11*cover.y+.04*cover.x;
-    // Finer directional marks complement the organic scans. A separate
-    // ripple frequency follows the wind on exposed sand and drifting snow.
-    float driftCover=cover.x+cover.y;
-    if(driftCover>.01) {
+    // The crest of a sand drift has a short lee slope. Disturb its line
+    // with the broader wind field and interrupt it at patches of gravel.
+    if(cover.x>.025) {
       vec2 wind=vec2(.34,.94);
-      float ripple=dot(groundUV,wind)*16.+7.*wash.x+1.1*tooth;
-      float strength=driftCover*(1.-smoothstep(.045,.21,groundFootprint));
-      washColor*=1.+strength*(.071*abs(sin(ripple))+.14*tooth-.04);
-      groundBump+=vec2(dot(groundX,wind),dot(groundY,wind))*(strength*.105*cos(ripple));
+      float crossing=dot(groundUV,wind);
+      float driftPhase=crossing*3.4+5.2*wash.x+1.9*tooth;
+      float driftLip=smoothstep(.35,.97,sin(driftPhase));
+      float driftFace=cos(driftPhase)*(.24+.76*driftLip);
+      float driftStrength=cover.x*smoothstep(.18,.74,brush.x);
+      float ripple=crossing*17.+17.*wash.x+5.*tooth;
+      float grainStrength=driftStrength*(1.-smoothstep(.04,.13,groundFootprint));
+      washColor*=1.+driftStrength*(.24*driftFace+.07*driftLip-.018)+grainStrength*.046*sin(ripple);
+      groundBump+=vec2(dot(groundX,wind),dot(groundY,wind))
+        *(.21*driftStrength*driftFace+.09*grainStrength*cos(ripple));
+    }
+    // Cool sastrugi collect against the lee of exposed rock. Avoid a
+    // periodic ripple and keep the snow bright enough to read in shade.
+    if(cover.y>.025) {
+      mat2 iceBasis=mat2(1.23,3.31,-.46,4.3);
+      vec3 crust=groundMottle(iceBasis*groundUV+vec2(wash.x,brush.x)*1.85);
+      float iceCover=cover.y*(1.-smoothstep(.054,.19,rockFootprint));
+      float lip=smoothstep(.54,.91,crust.x);
+      washColor*=1.+iceCover*(lip-.28)*vec3(.17,.135,.095);
+      vec2 iceD=vec2(dot(iceBasis*groundX,crust.yz),dot(iceBasis*groundY,crust.yz));
+      groundBump+=iceD*(.023*iceCover);
     }
     if(scanWeight*organic>.001) {
       mat2 meadowBasis=mat2(.92,.39,-.39,.92)/4.3;
