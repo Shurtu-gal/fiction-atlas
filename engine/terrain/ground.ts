@@ -84,6 +84,7 @@ export function createGroundTextureCache(load: LoadTexture = loadTexture) {
 const acquire = createGroundTextureCache();
 
 export interface GroundDetail {
+  onReady(redraw:()=>void): void;
   update(cssPixelsPerUnit: number, maxAnisotropy: number, enabled: boolean): void;
 }
 
@@ -94,7 +95,17 @@ export function bindGroundMaterial(
   redraw: (() => void) | undefined,
   acquireScans = acquire,
   unitScale = 1,
+  controls?: THREE.DataTexture,
 ): GroundDetail {
+  const transform=new THREE.Vector4();
+  let organic=!controls || controls.userData.needsOrganic===true;
+  if(controls) {
+    transform.set(controls.repeat.x, controls.repeat.y, controls.offset.x, controls.offset.y);
+    const rgba=controls.userData.needsOrganic===undefined ? controls.image.data??[] : [];
+    for(let i=0;i<rgba.length;i+=4){
+      if(rgba[i]+rgba[i+1]<190){organic=true;break;}
+    }
+  }
   type TextureUniform = { value: THREE.Texture | null };
   const uniforms = {
     groundMeadowColor: { value: null } as TextureUniform,
@@ -105,6 +116,8 @@ export function bindGroundMaterial(
     rockNormals: {value:null} as TextureUniform,
     rockPacked: {value:null} as TextureUniform,
     rockReady: {value:0},
+    groundControls: {value: controls??null},
+    groundTransform: {value:transform},
     groundUnitScale:{value:unitScale},
     groundPatternWeight: { value: 0 },
     groundScanWeight: { value: 0 },
@@ -130,6 +143,7 @@ export function bindGroundMaterial(
   }
   material.addEventListener('dispose', () => {
     disposed = true;
+    controls?.dispose();
     release();
   });
 
@@ -143,11 +157,12 @@ export function bindGroundMaterial(
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGroundMask = terrainGround;');
     shader.fragmentShader = groundFragment + shader.fragmentShader
       .replace('#include <color_fragment>', groundColor + '\n#include <color_fragment>')
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, rockRoughness, rockWeight * scanWeight);')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, groundRoughness, paintWeight);')
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + groundNormal);
   };
 
   return {
+    onReady(callback){redraw=callback;},
     update(pixels, anisotropy, enabled) {
       if (disposed) return;
       uniforms.groundPatternWeight.value = enabled ? THREE.MathUtils.smoothstep(pixels, 1.8, 10) : 0;
@@ -161,7 +176,7 @@ export function bindGroundMaterial(
         if (ready) uniforms.groundScanWeight.value = weight;
         return;
       }
-      if(scans.cliff && !cliff) {
+      if(scans.cliff && !cliff && controls?.userData.needsRock!==false) {
         const stone=cliff=acquireSurface(scans.cliff,'close');
         stone.subscribe(()=>{
           if(!stone.map || !stone.normalMap || !stone.packed || cliff!==stone)return;
@@ -172,6 +187,7 @@ export function bindGroundMaterial(
           redraw?.();
         });
       }
+      if(!organic)return;
       const lease = acquireScans(scans, anisotropy);
       request = lease;
       void lease.ready.then(maps => {

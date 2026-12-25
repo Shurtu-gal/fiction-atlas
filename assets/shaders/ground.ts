@@ -4,6 +4,8 @@ export const groundVaryings = /* glsl */`
 `;
 
 export const groundFragment = /* glsl */`
+  uniform sampler2D groundControls;
+  uniform vec4 groundTransform;
   uniform sampler2D rockScan;
   uniform sampler2D rockNormals;
   uniform sampler2D rockPacked;
@@ -66,105 +68,150 @@ export const groundFragment = /* glsl */`
     vec3 green = vec3(.24, .30, .12) * max(left, right * .66);
     return (1. - soilCover) * (root * (green + tip * vec3(.18, .24, .10)) - shadow * vec3(.18, .20, .16));
   }
+  // Each face uses the same projection and mip footprint for pigment, ARM
+  // and normal. Accumulate the normal as a screen-space surface gradient,
+  // so turning a cliff through a corner cannot reverse the bump direction.
+  void stoneFace(vec2 p, vec2 dx, vec2 dy, float amount,
+    inout vec3 color, inout vec2 bump, inout float roughness) {
+    if (amount < .003) return;
+    vec2 arm=textureGrad(rockPacked,p,dx,dy).rg;
+    vec2 slope=textureGrad(rockNormals,p,dx,dy).xy*2.-1.;
+    vec3 rock=textureGrad(rockScan,p,dx,dy).rgb;
+    color+=amount*(.64+.36*arm.x)*clamp(.43+2.65*rock,.42,1.92);
+    bump+=amount*vec2(dot(dx,slope),dot(dy,slope));
+    roughness+=amount*clamp(arm.y,.48,.99);
+  }
 `;
 
 export const groundColor = /* glsl */`
-  vec2 groundUV = vMapUv * groundChartSize;
-  vec2 groundX = dFdx(groundUV), groundY = dFdy(groundUV);
-  float groundFootprint = max(length(groundX), length(groundY));
-  mat2 meadowBasis = mat2(.92, .39, -.39, .92) / 1.12;
-  mat2 earthBasis = mat2(.78, -.63, .63, .78) / .63;
-  vec2 meadowUV = meadowBasis * groundUV;
-  vec2 earthUV = earthBasis * groundUV;
-  vec2 meadowX = meadowBasis * groundX, meadowY = meadowBasis * groundY;
-  vec2 earthX = earthBasis * groundX, earthY = earthBasis * groundY;
-  float groundCoverage = vGroundMask.x * detailBlend * smoothstep(.015, .11, reliefPoint.y);
-  float earthWeight = clamp(max(vGroundMask.z, .64 * vGroundMask.y) + .34 * vGroundMask.w, 0., 1.);
-  float scanWeight = groundCoverage * groundScanWeight
-    * (1. - smoothstep(.10, .40, max(length(meadowX), length(meadowY))));
-  float paintWeight = groundCoverage * groundPatternWeight
-    * (1. - smoothstep(.47, 1.2, groundFootprint));
-  if (paintWeight > .001 || scanWeight > .001) {
-    // Broad wash with a finer, oblique edge. Both fields use the chart frame.
-    mat2 washBasis = mat2(.19, -.09, .07, .29);
-    mat2 edgeBasis = mat2(.58, .31, -.26, .91);
-    vec3 wash = groundMottle(washBasis * groundUV + vec2(9., 21.));
-    vec3 patchEdge = groundMottle(edgeBasis * groundUV);
-    float edgeWeight = 1. - smoothstep(.21, .65, groundFootprint);
-    float island = clamp(wash.x + (patchEdge.x - .5) * .36 * edgeWeight, 0., 1.);
-    float soil = 1. - smoothstep(.21, .53, island + .19 * (1. - earthWeight));
-    earthWeight = mix(earthWeight, 1., soil * .85);
-    float fertile = smoothstep(.34, .85, island);
-    vec3 meadowPigment = mix(vec3(-.11, -.14, -.10), vec3(.13, .24, .13), fertile);
-    vec3 soilPigment = vec3(.13, -.27, -.31) + (patchEdge.x - .5) * edgeWeight * .18;
-    vec3 pigment = mix(meadowPigment, soilPigment, soil * (.68 + .22 * vGroundMask.z));
-
-    float marksFootprint = groundFootprint * 2.8;
-    float marksWeight = 1. - smoothstep(.08, .33, marksFootprint);
-    if (marksWeight * paintWeight > .001) {
-      vec2 marksUV = mat2(.91, .41, -.41, .91) * groundUV * 2.8;
-      pigment += marksWeight * groundMarks(marksUV, marksFootprint, earthWeight, vGroundMask.y);
-    }
-    diffuseColor.rgb *= 1. + paintWeight * pigment;
-
-    if (scanWeight > .001) {
-      vec2 warp = vec2(.71, -.56);
-      float warpX = dot(wash.yz, washBasis * groundX);
-      float warpY = dot(wash.yz, washBasis * groundY);
-      meadowUV += warp * (wash.x - .5);
-      meadowX += warp * warpX;
-      meadowY += warp * warpY;
-      earthUV -= warp * (wash.x - .5);
-      earthX -= warp * warpX;
-      earthY -= warp * warpY;
-    }
-  }
-  float rockWeight = rockReady * smoothstep(.19, .82, vGroundMask.y);
-  float rockRoughness=.92;
-  vec2 rockBump=vec2(0.);
-  vec3 rockPoint=vec3(groundUV.x,reliefPoint.y*groundUnitScale,groundUV.y)/1.48;
+  vec2 groundUV=vec2(vMapUv.x,1.-vMapUv.y)*groundChartSize;
+  vec2 groundX=dFdx(groundUV), groundY=dFdy(groundUV);
+  float groundFootprint=max(length(groundX),length(groundY));
+  float groundCoverage=vGroundMask.x*detailBlend*smoothstep(.015,.11,reliefPoint.y);
+  float paintWeight=groundCoverage*groundPatternWeight*(1.-smoothstep(.47,1.2,groundFootprint));
+  float groundRoughness=.95;
+  vec2 groundBump=vec2(0.);
+  vec3 rockPoint=vec3(groundUV.x,reliefPoint.y*groundUnitScale,groundUV.y);
   vec3 rockX=dFdx(rockPoint), rockY=dFdy(rockPoint);
-  if (scanWeight > .001) {
-    vec3 meadow = textureGrad(groundMeadowColor, meadowUV, meadowX, meadowY).rgb;
-    vec3 earth = textureGrad(groundEarthColor, earthUV, earthX, earthY).rgb;
-    vec3 scan = mix(meadow, earth, earthWeight);
-    // Centre each scan around its mean linear RGB to retain the biome palette.
-    vec3 mean = mix(vec3(.171, .121, .027), vec3(.151, .106, .062), earthWeight);
-    vec3 modulation = clamp(1. + (scan - mean) * 2.85, .56, 1.73);
-    if (rockWeight>.002) {
-      vec3 weights=abs(cross(rockX,rockY));
-      weights*=weights;
-      weights/=max(.00000000001,weights.x+weights.y+weights.z);
-      vec3 rockColor=textureGrad(rockScan,rockPoint.zy,rockX.zy,rockY.zy).rgb*weights.x
-        +textureGrad(rockScan,rockPoint.xz,rockX.xz,rockY.xz).rgb*weights.y
-        +textureGrad(rockScan,rockPoint.xy,rockX.xy,rockY.xy).rgb*weights.z;
-      vec2 stoneUV=vec2(rockPoint.x+.43*rockPoint.y,rockPoint.z-.63*rockPoint.y);
-      vec2 stoneX=rockX.xz+rockX.y*vec2(.43,-.63),stoneY=rockY.xz+rockY.y*vec2(.43,-.63);
-      vec2 arm=textureGrad(rockPacked,stoneUV,stoneX,stoneY).rg;
-      rockRoughness=clamp(arm.y,.48,.99);
-      rockBump=textureGrad(rockNormals,stoneUV,stoneX,stoneY).xy*2.-1.;
-      modulation=mix(modulation,(.73+.27*arm.x)*clamp(.48+2.32*rockColor,.45,1.86),rockWeight);
+  float rockFootprint=max(length(rockX),length(rockY));
+
+  if (paintWeight > .001) {
+    vec4 field=groundTransform.x>0. ? texture2D(groundControls,groundUV*groundTransform.xy+groundTransform.zw)
+      : vec4(0.,0.,0.,vGroundMask.w);
+    float wet=field.a;
+    mat2 washBasis=mat2(.19,-.09,.07,.29);
+    vec3 wash=groundMottle(washBasis*groundUV);
+    vec2 washD=vec2(dot(wash.yz,washBasis*groundX),dot(wash.yz,washBasis*groundY));
+    mat2 strokes=mat2(.74,-.81,.31,2.12);
+    vec3 brush=groundMottle(strokes*groundUV+wash.x*1.32);
+    float brushWeight=1.-smoothstep(.12,.38,groundFootprint);
+    float tooth=(brush.x-.5)*brushWeight;
+    float patchTone=wash.x-.5+.52*tooth;
+    // Break up the lip of snow banks and patches of scree. Re-normalize
+    // after interpolation so a saturated cliff never adds light to snow.
+    vec3 cover=clamp(field.rgb+(field.rgb*(1.-field.rgb))*patchTone*1.61,0.,1.);
+    float rock=clamp(vGroundMask.y*(1.+patchTone*.89),0.,1.);
+    float soil=clamp(vGroundMask.z*(1.-patchTone*.91),0.,1.);
+    float used=dot(cover,vec3(1.))+rock+soil;
+    float norm=max(1.,used);
+    cover/=norm; rock/=norm; soil/=norm;
+    float grass=max(0.,1.-used);
+    float organic=grass+soil+cover.z;
+    float earthWeight=(soil+.93*cover.z)/max(.001,organic);
+    vec3 fresh=mix(vec3(.23,.31,.092),vec3(.079,.194,.061),wet);
+    vec3 meadow=fresh*(1.+patchTone*vec3(.89,.62,.31));
+    vec3 loam=mix(vec3(.305,.19,.098),vec3(.138,.10,.052),wet);
+    vec3 litter=mix(vec3(.074,.106,.041),vec3(.151,.112,.046),wash.x);
+    vec3 stratum=mix(vec3(.149,.177,.194),vec3(.348,.316,.279),wash.x);
+    vec3 drift=mix(vec3(.65,.413,.193),vec3(.788,.61,.347),wash.x);
+    vec3 frost=vec3(.77,.863,.90)*(1.+patchTone*.19);
+    vec3 pigment=grass*meadow+soil*loam+cover.z*litter+rock*stratum+cover.x*drift+cover.y*frost;
+    float strokesWeight=.31+.46*organic+.24*rock;
+    pigment*=1.+tooth*strokesWeight;
+    // Keep local palette differences in the sunlit grass and the roads.
+    vec3 washColor=mix(diffuseColor.rgb,pigment,.48+.18*rock+.25*cover.y);
+    washColor*=1.+patchTone*.18+tooth*.19;
+    float nearDetail=1.-smoothstep(.025,.085,groundFootprint);
+    if(nearDetail>.001) {
+      // Wind-combed blades, sand grains and scree. Keep the brush anchored
+      // to the chart and taper it out before it becomes subpixel.
+      mat2 bristle=mat2(8.4,2.9,-4.1,3.5);
+      vec3 flecks=groundMottle(bristle*groundUV+vec2(.74,1.22)*brush.x);
+      float grit=(flecks.x-.5)*nearDetail;
+      washColor*=1.+grit*(.36*grass+.21*(soil+cover.z)+.11*(rock+cover.x)+.06*cover.y);
+      vec2 strokeD=vec2(dot(bristle*groundX,flecks.yz),dot(bristle*groundY,flecks.yz));
+      groundBump+=strokeD*(nearDetail*(.019*grass+.009*(cover.z+cover.x)+.004*cover.y));
     }
-    diffuseColor.rgb *= mix(vec3(1.), modulation, scanWeight);
+    float marksFootprint=groundFootprint*1.95;
+    float marksWeight=1.-smoothstep(.08,.33,marksFootprint);
+    if (marksWeight*organic>.001) {
+      vec2 marksUV=mat2(.91,.41,-.41,.91)*groundUV*1.95;
+      washColor*=1.+1.31*organic*marksWeight*groundMarks(marksUV,marksFootprint,earthWeight,rock);
+    }
+    float scanWeight=groundScanWeight*(1.-smoothstep(.095,.34,groundFootprint));
+    float stoneWeight=rock*rockReady*(1.-smoothstep(.085,.32,rockFootprint));
+    groundRoughness=.94-.24*wet-.11*cover.y+.04*cover.x;
+    // Finer directional marks complement the organic scans. A separate
+    // ripple frequency follows the wind on exposed sand and drifting snow.
+    float driftCover=cover.x+cover.y;
+    if(driftCover>.01) {
+      vec2 wind=vec2(.34,.94);
+      float ripple=dot(groundUV,wind)*16.+7.*wash.x+1.1*tooth;
+      float strength=driftCover*(1.-smoothstep(.045,.21,groundFootprint));
+      washColor*=1.+strength*(.071*abs(sin(ripple))+.14*tooth-.04);
+      groundBump+=vec2(dot(groundX,wind),dot(groundY,wind))*(strength*.105*cos(ripple));
+    }
+    if(scanWeight*organic>.001) {
+      mat2 meadowBasis=mat2(.92,.39,-.39,.92)/4.3;
+      mat2 earthBasis=mat2(.78,-.63,.63,.78)/2.8;
+      vec2 warp=vec2(.25,-.18);
+      vec2 meadowUV=meadowBasis*groundUV+warp*(wash.x-.5);
+      vec2 earthUV=earthBasis*groundUV-warp*(wash.x-.5);
+      vec2 meadowX=meadowBasis*groundX+warp*washD.x, meadowY=meadowBasis*groundY+warp*washD.y;
+      vec2 earthX=earthBasis*groundX-warp*washD.x, earthY=earthBasis*groundY-warp*washD.y;
+      vec3 leaves=textureGrad(groundMeadowColor,meadowUV,meadowX,meadowY).rgb;
+      vec3 earth=textureGrad(groundEarthColor,earthUV,earthX,earthY).rgb;
+      vec3 scan=mix(leaves-vec3(.171,.121,.027),earth-vec3(.151,.106,.062),earthWeight);
+      vec3 scanTone=clamp(scan*4.1,-.58,1.08);
+      // Preserve the cool greens of the chart while lifting the fine
+      // dry stems and the gravel collected in the shadow of each tuft.
+      float fiber=dot(scanTone,vec3(.45,.48,.07));
+      washColor*=1.+scanWeight*organic*mix(scanTone,vec3(fiber),.64);
+      vec2 leavesN=textureGrad(groundMeadowNormal,meadowUV,meadowX,meadowY).xy*2.-1.;
+      vec2 earthN=textureGrad(groundEarthNormal,earthUV,earthX,earthY).xy*2.-1.;
+      groundBump+=mix(vec2(dot(meadowX,leavesN),dot(meadowY,leavesN))*4.3,
+        vec2(dot(earthX,earthN),dot(earthY,earthN))*2.8,earthWeight)*scanWeight*organic;
+    }
+    if(stoneWeight>.001){
+      vec3 axes=abs(cross(rockX,rockY));
+      axes*=axes;
+      axes/=max(1e-14,axes.x+axes.y+axes.z);
+      vec3 stoneColor=vec3(0.);
+      vec2 stoneBump=vec2(0.);
+      float rough=0.;
+      // A continuous fold through all three projections. Its derivative
+      // also enters the normal and the mip footprint on each face.
+      vec3 bend=vec3(.79,.61,-.22);
+      vec3 p=rockPoint/3.3+bend*wash.x;
+      vec3 dx=rockX/3.3+bend*washD.x,dy=rockY/3.3+bend*washD.y;
+      stoneFace(p.zy,dx.zy,dy.zy,axes.x,stoneColor,stoneBump,rough);
+      stoneFace(p.xz,dx.xz,dy.xz,axes.y,stoneColor,stoneBump,rough);
+      stoneFace(p.xy,dx.xy,dy.xy,axes.z,stoneColor,stoneBump,rough);
+      washColor*=mix(vec3(1.),stoneColor,stoneWeight);
+      groundBump+=3.3*stoneBump*stoneWeight;
+      groundRoughness=mix(groundRoughness,rough,stoneWeight);
+    }
+    diffuseColor.rgb=mix(diffuseColor.rgb,washColor,paintWeight);
+    groundRoughness=mix(groundRoughness,.96,smoothstep(.035,.23,rockFootprint));
   }
 `;
 
 export const groundNormal = /* glsl */`
-  vec3 groundViewX = dFdx(-vViewPosition), groundViewY = dFdy(-vViewPosition);
-  // The texture bases differ, so express both normals in the same UV frame.
-  vec2 groundSlope = vec2(0.);
-  if (scanWeight > .001) {
-    vec2 meadowNormal = textureGrad(groundMeadowNormal, meadowUV, meadowX, meadowY).xy * 2. - 1.;
-    vec2 earthNormal = textureGrad(groundEarthNormal, earthUV, earthX, earthY).xy * 2. - 1.;
-    groundSlope = mix(mat2(.92, -.39, .39, .92) * meadowNormal,
-      mat2(.78, .63, -.63, .78) * earthNormal, earthWeight);
-  }
-  groundSlope=mix(groundSlope,rockBump,rockWeight);
-  if (scanWeight > .001 && dot(groundSlope, groundSlope) > .00001) {
-    vec3 dp2perp = cross(groundViewY, normal), dp1perp = cross(normal, groundViewX);
-    vec3 tangent = dp2perp * groundX.x + dp1perp * groundY.x;
-    vec3 bitangent = dp2perp * groundX.y + dp1perp * groundY.y;
-    float scale = inversesqrt(max(max(dot(tangent, tangent), dot(bitangent, bitangent)), 1e-15));
-    normal = normalize(normal + (tangent * groundSlope.x + bitangent * groundSlope.y) * scale * (.58 * scanWeight));
+  vec3 groundViewX=dFdx(-vViewPosition), groundViewY=dFdy(-vViewPosition);
+  if (dot(groundBump,groundBump)>1e-14) {
+    vec3 axisX=cross(groundViewY,normal),axisY=cross(normal,groundViewX);
+    float det=dot(groundViewX,axisX);
+    vec3 slope=(axisX*groundBump.x+axisY*groundBump.y)*sign(det)/max(abs(det),1e-12);
+    normal=normalize(normal+slope*(.69*paintWeight));
   }
 `;

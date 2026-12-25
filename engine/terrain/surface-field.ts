@@ -1,0 +1,170 @@
+import * as THREE from 'three';
+import type { LandCover } from './cover.ts';
+import { paperNoise } from './engraving.ts';
+
+const { clamp, smoothstep } = THREE.MathUtils;
+const unit = (v:number) => clamp(v,0,1);
+
+export interface SurfaceInput {
+  east:number;
+  south:number;
+  elevation:number;
+  /** 1 - up component of the unit normal. */
+  slope:number;
+  /** Sunward component, from -1 to 1. */
+  exposure:number;
+  /** Positive on the dry bank, in chart units. */
+  bank:number;
+  kind?:LandCover['kind'];
+  weight:number;
+  canopy:number;
+  moisture:number;
+  pathClearance:number;
+}
+
+export interface SurfaceWeights {
+  grass:number; soil:number; stone:number; sand:number; litter:number; snow:number;
+  wetness:number; plantDensity:number;
+}
+
+export function sampleSurface(input:SurfaceInput):SurfaceWeights {
+  const {east,south,elevation,slope,exposure,bank,kind,weight,canopy,moisture,pathClearance}=input;
+  const dry=bank>0 && elevation>0;
+  const patch=paperNoise(east*.19+south*.07,south*.29-east*.09);
+  const wind=paperNoise(east*.057,south*.081);
+  const shore=1-smoothstep(bank,.08,2.1);
+  const track=1-smoothstep(pathClearance,0,.52);
+  const arid=kind==='desert' ? weight : kind==='steppe' ? .42*weight : 0;
+  const wetness=dry ? unit(Math.max(moisture,shore*.86,kind==='marsh' ? .78*weight : 0)
+    +canopy*.12+wind*.15-exposure*.1-.22*slope) : 1;
+  const cliffs=smoothstep(slope,.032,.31);
+  const high=smoothstep(elevation+wind*2.4+patch*2.1-exposure*1.1,7.5,11.3);
+  const snow=Math.max(high,kind==='tundra'?weight:0)*(1-.72*cliffs)*(1-.85*track);
+  const stone=(1-snow)*unit(cliffs+.46*smoothstep(elevation,3,7)+.18*shore)*(1-.8*track);
+  const open=1-snow-stone;
+  const sand=open*(1-track)*Math.max(arid*(1-.63*wetness),shore*.64*(1-.68*canopy));
+  const litter=(open-sand)*unit(canopy*1.25)*(1-track);
+  const meadow=open-sand-litter;
+  const soil=meadow*Math.max(track,unit(.17+.42*arid-.16*wetness-.44*patch-.22*wind));
+  const grass=meadow-soil;
+  return {grass,soil,stone,sand,litter,snow,wetness,
+    plantDensity:dry ? unit((grass+.11*litter)*(.83+.44*wetness+.28*patch)*(1-track)) : 0};
+}
+
+type Habitat = (east:number,south:number) => Pick<SurfaceInput,'kind'|'weight'|'canopy'>;
+
+/**
+ * Sample the already registered bed, including carved channels and local roads.
+ * The coarse control grid shares a chart origin, with an extra texel for bilinear
+ * reads along each edge. Keep small paths and steep faces on the finer mesh.
+ */
+export function surfaceControls(mesh:THREE.PlaneGeometry, masks:Float32Array, chartSize:THREE.Vector2,
+  scale:number, habitat:Habitat, path?:(east:number,south:number)=>number) {
+  const {widthSegments:nx,heightSegments:nz,width,height}=mesh.parameters;
+  const uv=mesh.getAttribute('uv'), positions=mesh.getAttribute('position'), normals=mesh.getAttribute('normal');
+  const x0=uv.getX(0)*chartSize.x, z0=(1-uv.getY(0))*chartSize.y;
+  // Named plates resolve four samples to every open-country interval.
+  const step=scale<.25 ? 1/6 : 2/3;
+  const left=Math.floor(x0/step)-1,top=Math.floor(z0/step)-1;
+  const cols=Math.ceil((x0+width*scale)/step)-left+2, rows=Math.ceil((z0+height*scale)/step)-top+2;
+  const rgba=new Uint8Array(cols*rows*4);
+  const dry=new Uint8Array(cols*rows*3);
+  let needsRock=false,needsOrganic=false;
+  const dx=width*scale/nx,dz=height*scale/nz;
+  const surface:SurfaceInput={east:0,south:0,elevation:0,slope:0,exposure:0,bank:0,
+    weight:0,canopy:0,moisture:0,pathClearance:Infinity};
+  for(let j=0,k=0;j<rows;j++){
+    const south=(j+top)*step;
+    const row=clamp(Math.round((south-z0)/dz),0,nz)*(nx+1);
+    for(let i=0;i<cols;i++,k++){
+      const east=(i+left)*step;
+      const n=row+clamp(Math.round((east-x0)/dx),0,nx);
+      const local=positions.getY(n), land=habitat(east,south);
+      surface.east=east;
+      surface.south=south;
+      surface.elevation=local*scale;
+      surface.slope=1-normals.getY(n);
+      surface.exposure=-.8*normals.getX(n)-.6*normals.getZ(n);
+      // The chart bank rises at .24 per unit before saturating. Named
+      // sites use a local ramp, which follows their own channel cuts.
+      surface.bank=local/.24;
+      surface.kind=land.kind;
+      surface.weight=land.weight;
+      surface.canopy=land.canopy;
+      surface.moisture=masks[n*4+3];
+      surface.pathClearance=path?.(east,south)??Infinity;
+      const w=sampleSurface(surface);
+      if(local>0 && masks[n*4]>.06){
+        if(w.stone>.14 || masks[n*4+1]>.14)needsRock=true;
+        if(w.grass+w.soil+w.litter>.25)needsOrganic=true;
+      }
+      rgba[4*k]=Math.round(w.sand*255);
+      rgba[4*k+1]=Math.round(w.snow*255);
+      rgba[4*k+2]=Math.round(w.litter*255);
+      rgba[4*k+3]=Math.round(w.wetness*255);
+      dry[3*k]=Math.round(w.stone*255);
+      dry[3*k+1]=Math.round(w.soil*255);
+      dry[3*k+2]=Math.round(w.plantDensity*255);
+    }
+  }
+  for(let j=0,n=0;j<=nz;j++){
+    const v=(z0+j*dz)/step-top, row=Math.floor(v)*cols, b=v%1;
+    for(let i=0;i<=nx;i++,n++){
+      const u=(x0+i*dx)/step-left,a=u%1, k=3*(row+Math.floor(u));
+      const stone=filtered(dry,k,3*cols,a,b);
+      const soil=filtered(dry,k+1,3*cols,a,b);
+      masks[4*n+1]=Math.max(stone,masks[4*n+1]*.8);
+      masks[4*n+2]=Math.max(soil,masks[4*n+2]*.85);
+      masks[4*n+3]=positions.getY(n)>0 ? filtered(dry,k+2,3*cols,a,b) : 0;
+    }
+  }
+  const texture=new THREE.DataTexture(rgba,cols,rows,THREE.RGBAFormat);
+  texture.magFilter=texture.minFilter=THREE.LinearFilter;
+  texture.offset.set((.5-left)/cols,(.5-top)/rows);
+  texture.repeat.set(1/(step*cols),1/(step*rows));
+  texture.userData={needsRock,needsOrganic};
+  texture.needsUpdate=true;
+  return texture;
+}
+
+function filtered(values:Uint8Array,k:number,stride:number,a:number,b:number){
+  return (((1-a)*values[k]+a*values[k+3])*(1-b)
+    +((1-a)*values[k+stride]+a*values[k+stride+3])*b)/255;
+}
+
+/**
+ * Nested terrain meets the parent at the same height but normals computed
+ * independently on either side of a trim can light a straight seam. Blend
+ * towards the parent's actual triangles on both sides of the height morph.
+ */
+export function joinSurfaceRim(outer:THREE.PlaneGeometry, inner:THREE.PlaneGeometry, band:number) {
+  const uv=outer.getAttribute('uv'), childUV=inner.getAttribute('uv');
+  const {widthSegments:cols,heightSegments:rows}=outer.parameters;
+  const {widthSegments:nx,heightSegments:nz}=inner.parameters;
+  const sx=cols/(uv.getX(cols)-uv.getX(0));
+  const sz=rows/(uv.getY(uv.count-1)-uv.getY(0));
+  const attributes=(mesh:THREE.PlaneGeometry)=>[
+    mesh.getAttribute('normal'),mesh.morphAttributes.normal![0],mesh.getAttribute('terrainGround')
+  ];
+  const source=attributes(outer), target=attributes(inner);
+  for(let j=0;j<=nz;j++){
+    for(let i=0;i<=nx;i++){
+      const edge=Math.min(i,j,nx-i,nz-j);
+      if(edge>=band)continue;
+      const n=j*(nx+1)+i;
+      const x=(childUV.getX(n)-uv.getX(0))*sx, z=(childUV.getY(n)-uv.getY(0))*sz;
+      const left=clamp(Math.floor(x),0,cols-1), top=clamp(Math.floor(z),0,rows-1);
+      const u=unit(x-left),v=unit(z-top), nw=top*(cols+1)+left;
+      const a=u+v<1 ? nw : nw+cols+2, b=nw+1,c=nw+cols+1;
+      const wa=Math.abs(1-u-v), wb=Math.min(u,1-v), wc=Math.min(v,1-u);
+      const t=smoothstep(edge,0,band);
+      for(let layer=0;layer<source.length;layer++){
+        const from=source[layer],to=target[layer];
+        for(let axis=0;axis<to.itemSize;axis++){
+          const match=wa*from.getComponent(a,axis)+wb*from.getComponent(b,axis)+wc*from.getComponent(c,axis);
+          to.setComponent(n,axis,THREE.MathUtils.lerp(match,to.getComponent(n,axis),t));
+        }
+      }
+    }
+  }
+}
