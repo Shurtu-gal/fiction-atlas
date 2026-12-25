@@ -1,6 +1,8 @@
 import type { Crest } from '../../engine/terrain/chart-relief.ts';
 import { roundWaterRing, type WaterPoint } from '../../engine/terrain/water.ts';
 
+import { scatteredIslands, shoreArcs, southPolarCoast } from './physical-shores.ts';
+
 type ArtPoint = WaterPoint;
 
 interface Landform {
@@ -186,6 +188,7 @@ export const landforms: readonly Landform[] = [
   {coast:[[68.7,321.8],[70.3,319.7],[74.1,320.5],[76.1,323.2],[79.2,323.3],
     [80.3,324.4],[78.4,326.3],[75.4,326.6],[73.9,324.1],[70.4,324.6]]},
   {coast:[[65.65,331.6],[67.4,328.9],[69.8,329.3],[71.1,331.2],[69,333.2],[66.6,332.6]]},
+  ...scatteredIslands.map(coast=>({ coast })),
 ];
 
 // The two Seven Cities plates and the march enlargements. Keep the wide
@@ -267,6 +270,20 @@ export function shoreline(points: readonly WaterPoint[], random: () => number, n
     }
     edge.splice(first,last-first+1,...detailed);
   }
+  const index = landforms.findIndex(landform=>landform.coast===points)+1;
+  if (index === 44) return roundWaterRing(southPolarCoast, 5);
+  for (const arc of shoreArcs.get(index) ?? []) {
+    const [x0,z0] = arc[0], [x1,z1] = arc[arc.length-1];
+    const start = edge.findIndex(([x,z])=>x===x0&&z===z0);
+    const end = edge.findIndex(([x,z])=>x===x1&&z===z1);
+    if (start < 0 || end < 0) throw Error('Coast lost its end controls on shore ' + index);
+    if (end > start) edge.splice(start,end-start+1,...arc);
+    else {
+      // The first and last controls are adjacent across the closed ring.
+      edge.splice(start);
+      edge.splice(0,end+1,...arc);
+    }
+  }
   return roundWaterRing(edge, 3);
 }
 
@@ -282,7 +299,7 @@ export const waterways = [
   'M 111 334 Q 103 330.5 98 332 Q 96 332 93 330 Q 88 328 81 339',
   'M 112 321 Q 110 324 105 323 T 101 324 Q 99 326 96 326.8 T 93 327',
   'M 477 122 Q 480 124 484 129 T 491 131 Q 494 132 497 131.6 T 503 134 Q 505 137 507 139.8 T 511.8 141.65 L 513 142.1',
-  'M 444 388 Q 452 386 456 392 T 475 395',
+  'M 444 388 Q 452 386 456 392 Q 458.2 394.9 463.6 395.9 Q 468.5 396.3 475 395',
   'M 443 404 Q 435 407 435 412 T 424 416',
   'M 761 352 Q 765 350 765 347 T 770 343',
   'M 755 383 Q 760 385 763 383 T 772 384',
@@ -301,6 +318,31 @@ export const waterways = [
   'M 546 123.6 Q 547.8 125 546.6 126.2 Q 545.8 127.3 545.8 130.1',
   // Short lower Merykh. Its upstream connections are unresolved.
   'M 476 154 Q 472 154 470 155 T 467.5 160.6',
+  // The Bonehunters. Separate the Ero tributary and the Wickan drainage.
+  'M 534.3 269 Q 533.4 270.1 534.3 271.4 T 535 275',
+  'M 545.15 253 Q 547.2 255.3 550.4 256.9 T 555.4 262 Q 560.9 261.7 564.6 264.2 L 570.8 266.1',
+  'M 542.3 254.9 Q 542.1 256.25 544.6 257.15 T 548.7 261.4 Q 553.3 262.4 555.4 262',
+  'M 501 282.9 Q 498.5 286.8 499.6 290.1 T 497 295.1 Q 493.6 296 490.3 295.7 L 483.6 295.6',
+  // Reaper's Gale. Bring the main Lether to its mountain foot and keep
+  // the eastern Dracons tributary separate from it.
+  'M 144 349 Q 139.6 351.1 141 353.2 T 139.4 356.25 Q 138.3 357.75 136 359',
+  'M 155.2 386 Q 150.2 389.65 148.5 393.25 Q 147.05 395.3 143.5 396.35 T 136.3 399.5',
+  'M 178.8 383 Q 177.3 386 178.4 389.15 Q 177.1 392 173.8 394.6 Q 170 396.5 168.8 401.25 T 162.8 412.7 Q 160.7 420.4 158.7 432',
+  // The Crippled God. An unnamed lake drains east across the lower spur.
+  'M 335.9 383.3 Q 337.8 384.25 338.4 382.8 Q 339 381.7 340.4 382.5 L 345.5 382.8',
+  'M 315.5 381.55 Q 320.4 382.2 322.2 382.9 Q 324.3 384 328.6 384.6 Q 330.5 386.2 331.2 388.4 Q 331.4 391 335.9 391.45',
+  'M 308.3 405.15 Q 308.6 408.6 305.1 410 Q 302 412 301.4 415.5 L 301 420',
+  'M 280.6 404.8 Q 283 406.9 282.45 409.3 T 285.15 412.25 L 288 417.9',
+  'M 319.9 400.7 Q 321.4 405.1 325.5 405.65 Q 329.5 405.1 331.65 408.3 T 343.7 410.9 L 349.2 409.9',
+  // Blood and Bone. The central drainage has two upper branches.
+  'M 446.1 383 Q 448.4 383.6 450.15 386.2 Q 451.5 389.8 456 392',
+  'M 449.6 399 Q 453.3 397.1 456.7 396.7 T 463.6 395.9',
+  // Assail. The Green River drains the Greystone uplands eastward,
+  // while the short Black River enters its namesake inlet from the south.
+  'M 775.2 357.85 Q 778.5 358.25 780.5 357.25 T 785.55 357.14 Q 791.5 354.65 802.5 354.8',
+  'M 756.5 373.65 Q 759.6 372.5 760.15 370.15 L 762.7 367.45',
+  // South Genabackis and environs. The Reath flows north from Lamathath Plain.
+  'M 710.2 264.5 Q 712.5 261.1 712.2 258.1 Q 711.5 255.8 713.3 253.15 T 714.8 248.3 Q 715.3 245.3 718.2 242.7',
 ];
 
 // These cuts apply to all three scales. A coast that crosses the outer edge
@@ -331,15 +373,40 @@ export const cuts = [
   'M587 354 L592 357 Q595 360 602 362 L607 364 L612 371 L618 381 L615 385 L607 375 L605 369 L601 367 L595 366 L588 371 L583 378 L575 375 L582 367Z',
   // Assail. The Sea of Gold drains toward the Dread Sea. The Black Sea
   // farther south is a separate inlet. Lake Blessing has a small outlet.
-  'M775 307 L778 309 L774 315 L769 320 L770 326 L769 332 L771 334 L774 333 L772 338 L777 344 L782 345 L790 342 L791 348 L784 352 L772 348 L768 345 L766 338 L767 332 L766 326 L765 320 L768 314 L772 310Z',
+  `M775 307 Q778 307.5 778 309 Q777.6 311.4 774 315 Q768.4 318.5 769.8 321.9 Q771.2 324.8 770 327
+    L769 331 Q769.4 333.7 771.5 333.8 Q774.3 331.3 775 332.6 Q775.4 333.5 773.4 335.5 Q771.7 337.7 774.15 340.2
+    L775.9 342.9 Q778.6 346.2 782 345 Q786.8 342.7 790 342 L791 348 Q788.5 349.1 786.8 350.8
+    Q783.2 353 780.3 350.7 L775.5 349.4 Q770.1 349.2 767.7 344.8 Q765.7 341.1 765.9 336.5 Q766.8 333.1 766.5 330.5
+    Q765.6 328.4 766.4 325.8 Q766.7 323.2 764.9 321.2 Q764.9 318.8 767.7 314.4 Q769.9 311.3 772.4 310.2Z`,
   'M759.6 351 Q762 349 763 352 L762 354 Q759.4 355 759.6 351Z',
-  'M761 363 L765 362 L769 363 L773 361 L779 364 L783 363 L790 365 L787 369 L779 368 L773 366 L769 368 L765 367 L762 369Z',
+  `M761 363.8 Q762.2 361.8 765 362 Q767.4 362.1 769 363 Q771.6 361.6 773.3 361.15 Q775.1 362.1 777 363.4
+    Q779.2 364.4 781.2 363.7 Q782.5 362.8 784.5 363.9 L790 365 L787 369 Q782.3 367.3 779 368
+    Q776.3 367.7 773.2 365.9 L770.7 366.8 Q769.4 368.6 767.1 367.6 Q764.7 366.4 762.1 369 L761.5 368.1
+    Q762.35 366 761 363.8Z`,
   // Western Lether with separate outlets to the Domain Ocean. Eastern
   // Kolanse Bay is a much smaller indentation on the opposite coast.
   'M61 383 L77 381 L86 382 L94 380.5 L91 385 L86 387 L82 386 L74 390 L65 387Z',
-  'M61 398 L80 398 Q85 399 91 395 L92 391 L99 393 Q105 387 110 390 L117 389 L123 392 L129 388 L133 395 L131 402 L134 407 L126 406 L118 412 L113 411 L109 415 L101 410 L95 412 L91 408 L87 408 L84 403 L77 404 L70 402 L65 404Z',
+  `M61 398 L80 398 Q86 399.1 90.7 395.4 Q92 394.4 91.1 392.4 Q91.8 390.3 94.4 391.1 L99 393
+    Q104.5 387.8 107.7 389.3 Q111.6 391.3 115.2 389.2 Q117.2 388.5 119.9 390.6 L123 392 Q127.3 388.2 129.2 389.1
+    Q131.5 390.1 133 395 Q132.6 399.6 131.1 402 L134 407 Q129.3 407.2 126 406 Q123.1 408.1 120.3 410.75
+    Q118.6 412.5 115.6 411.5 L113 411 Q112.3 414.2 109 415 Q106.4 414.3 104.1 411.6 Q102.3 409.5 101 410
+    Q98.6 412.5 95 412 Q92.3 411.3 91 408 Q88.25 409.2 86.4 407 Q85 404.3 83.9 403 L77 404 Q74.9 402.35 70 402
+    L65 404Z`,
   'M157 349 L161 343 L163 338 L169 333 L174 336 L177 339 L170 344 L168 351 L163 355 L161 361 L154 361 L150 365 L143 365 L141 361 L145 357 L151 355Z',
   'M334 390 L338 387 Q341 388 348 384 L350 394 L344 397 L339 393 L336 394Z',
+  // Bluerose's small eastern finger and Dracons' Hyacinth Passage.
+  'M151 363 L154 359.4 Q155.1 361.1 157.2 362 L159.6 361.4 Q161.4 361.4 161.7 363.9 L160.2 365.1 L155 364.7Z',
+  'M125 399 L132 396.6 Q134 396.8 136.3 397.65 L138.8 399.7 Q136.3 400 135.6 402.5 L136.6 407.9 L134 410.2 L131.7 408.5 L132.1 403.7 L128 403.2Z',
+  // The small inland basin below Hetok and the south-facing Pelasiar bight.
+  'M334.8 382.1 Q335.25 381.1 336.8 381.6 L337.5 383.1 L336.2 384.55 Q335.05 384.8 334.4 383.45Z',
+  'M271 430 L274.5 419.1 Q276.3 416 281.5 415.4 L283.6 413 Q285.6 412.6 287.2 414.2 L288.2 416 L292.4 415.8 L294.2 413.1 Q295.8 411.5 298 412.3 L299.7 415.7 L304.3 416.7 Q306.9 416.1 309.2 417.5 L309 420 L313.4 423 L314.6 430 L308.4 433 L290 438Z',
+  // Tower Sea is open through its eastern islands toward Sender's Sea.
+  'M575 379 L583 375 L586 377 L581 382.4 L575 385 Q570.7 385.5 568.6 389.5 L570.1 394 Q569.6 398.5 566.5 401.6 L562 404 L558.2 403.4 L555 401 Q552.3 399.2 551.2 395.9 Q550.1 392.4 552.6 389.8 L555.9 386.6 L559.5 386.5 L561.2 384.7 L567.1 384.6 L571.7 381.7Z',
+  // A southern inlet at the broadly charted Sea of Chimes.
+  'M586.4 458.6 L588.2 451.3 L590.6 447.3 Q589.7 444 592.6 440.5 Q594.2 438.9 597.1 439.7 L598.5 444 L601.5 447.7 L604.5 455 L605 466 L611 473 L609 481 L592 478Z',
+  // A western bay below the Barren Coast. Keep it apart from the
+  // north-south Range of the Saints and the eastern Dread Sea.
+  'M729 328 L735.7 326.7 L739.3 325.5 Q740.7 327 738.7 328.3 L736.9 331.9 L729.8 334Z',
 ];
 
 export const additions = [
@@ -358,6 +425,13 @@ export const additions = [
   'M620 342 L625 341 L625 346 L622 349 L618 348Z',
   'M87 399 L90 400 L89 402 L86 401Z M78 400 L82 399 L84 401 L81 402 L78 401Z',
   'M152.5 356.4 L155.9 354.2 L158 355.8 L156.3 358.4 L153.7 359Z',
+  // Two additional ridged islands in the Dracons entrance.
+  'M89.7 400.4 Q91.7 400 92.5 399.3 Q94.5 399.1 94.6 400.2 L95.3 401.8 Q93.8 402.8 92.75 402.15 L91.2 401.8Z M95.7 402.9 Q97.5 402.7 98.4 401.6 Q99.6 400.8 100.7 402.2 Q100.1 403.1 100.3 404.2 L97.1 405.3 Q95.7 405.4 95.3 404.6Z',
+  'M102 403.1 Q104.4 400.1 107 400.4 L109.8 401.2 L109.6 403.9 L106.2 405.14 L103.7 404.8Z',
+  // The central island inside Tower Sea and its little outer skerry.
+  'M556.2 391.9 Q557.6 389.5 560.7 389.35 L563.45 390.15 L565 392.1 Q564.7 394.8 562.1 396.3 L559 396.75 L556.65 395.45Z M570.1 385.2 L572.9 383.8 L574.45 384.6 L573 386.05 L570.3 386.6Z',
+  // A pair of islands at the approach to Pelasiar.
+  'M285 420.2 Q287.1 418.1 289 419.25 L291.2 420.1 L290.7 421.4 L287.5 422 L285.2 421.2Z M295.5 422.6 L297.15 421 L299.7 421.55 L301.25 423.5 L299.4 424.57 L296.9 424.28Z',
 ];
 
 

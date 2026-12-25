@@ -10,14 +10,22 @@ const campaign = { ...permanent, source: campaignSource };
 const riverIds = ['idryn-river', 'idryn-north-fork', 'lether-river', 'lether-north-watercourse',
   'lether-white-point-west', 'lether-white-point-east', 'seven-cities-west-river', 'fist-west-river',
   'fist-south-river', 'lake-blessing-outlet', 'assail-south-river', 'sekala-river', 'culvern-river',
-  'maly-river', 'fools-river', 'lether-south-watercourse', 'patha-river', 'tep-river', 'bakun-river', 'lower-merykh'] as const;
+  'maly-river', 'fools-river', 'lether-south-watercourse', 'patha-river', 'tep-river', 'bakun-river', 'lower-merykh',
+  'ero-outlet', 'wickan-drainage', 'wickan-south-fork', 'dal-hon-west-watercourse',
+  'upper-lether-river', 'dracons-east-drainage', 'akryn-watercourse', 'hetok-lake-outlet',
+  'estobanse-watercourse', 'pelasiar-east-watercourse', 'pelasiar-west-watercourse', 'kolanse-east-watercourse',
+  'himatan-north-fork', 'himatan-south-fork', 'green-river', 'black-river', 'reath-river'] as const;
 const cutIds = ['crest-bay', 'silver-lake', 'owndos-sea', 'malyn-sea', 'otataral-sea', 'clatar-sea',
   'karas-sea', 'kokakal-sea', 'white-point-inlet', 'ero-lake', 'lake-seti', 'walk-sea', 'fist-sea',
   'black-water-strait', 'sea-of-gold', 'lake-blessing', 'black-sea', 'ouster-sea', 'dracons-sea',
-  'bluerose-sea', 'kolanse-bay'] as const;
+  'bluerose-sea', 'kolanse-bay', 'bluerose-eastern-arm', 'hyacinth-passage', 'hetok-basin',
+  'pelasiar-sea', 'tower-sea', 'sea-of-chimes', 'assail-west-bight'] as const;
 const closedBasins = new Set<string>([
-  'silver-lake', 'owndos-sea', 'malyn-sea', 'clatar-sea', 'karas-sea', 'ero-lake', 'lake-seti', 'lake-blessing',
+  'silver-lake', 'owndos-sea', 'malyn-sea', 'clatar-sea', 'karas-sea', 'ero-lake', 'lake-seti', 'lake-blessing', 'hetok-basin',
 ]);
+
+const tributaries = new Set<string>(['idryn-north-fork','lether-south-watercourse','tep-river','bakun-river','lower-merykh',
+  'ero-outlet','wickan-south-fork','upper-lether-river','hetok-lake-outlet','himatan-north-fork','himatan-south-fork','black-river']);
 
 function lake(id: string, ring: readonly WaterPoint[], importance: WaterFeature['importance'], anchor?: WaterPoint): WaterFeature {
   return { ...campaign, id, kind: 'lake', importance, anchor, geometry: { type: 'polygon', rings: [ring] } };
@@ -26,15 +34,30 @@ function lake(id: string, ring: readonly WaterPoint[], importance: WaterFeature[
 export const lakeAzurRing = roundWaterRing(azurControls);
 export const campaignLakeRings = Object.entries(basinControls).map(([id, controls]) => ({ id, ring: roundWaterRing(controls) }));
 
-// The first branch of the Culvern ends at a vertex of its main stem. The
-// inherited Nazca notations for T/Q bends normally need only be sampled once.
+// Exact shared vertices connect a tributary to the channel it feeds.
+const riverJunctions: Partial<Record<typeof riverIds[number],readonly [string, WaterPoint][]>> = {
+  'culvern-river': [['culvern-fork',[741.6,164.45]]],
+  'maly-river': [['culvern-fork',[741.6,164.45]]],
+  'idryn-river': [['ero-confluence',[535,275]]],
+  'ero-outlet': [['ero-confluence',[535,275]]],
+  'wickan-drainage': [['wickan-confluence',[555.4,262]]],
+  'wickan-south-fork': [['wickan-confluence',[555.4,262]]],
+  'lether-river': [['lether-upper-reach',[136,359]]],
+  'upper-lether-river': [['lether-upper-reach',[136,359]]],
+  'fist-west-river': [['himatan-north-confluence',[456,392]],['himatan-south-confluence',[463.6,395.9]]],
+  'himatan-north-fork': [['himatan-north-confluence',[456,392]]],
+  'himatan-south-fork': [['himatan-south-confluence',[463.6,395.9]]],
+};
+
 const regionalRivers = waterways.map((path, i): WaterFeature => {
   const [points] = traceWaterPath(path);
   const id = riverIds[i];
-  const connection = id === 'culvern-river' || id === 'maly-river'
-    ? [{ id: 'culvern-fork', vertex: points.findIndex(([x, z]) => x === 741.6 && z === 164.45) }] : undefined;
-  return { ...permanent, id, kind: 'river', importance: ['idryn-north-fork','lether-south-watercourse','tep-river','bakun-river','lower-merykh'].includes(id)
-    ? 'ordinary' : 'major', geometry: { type: 'line', points, width: .68 }, connections: connection };
+  const connections = riverJunctions[id]?.map(([junction,[east,south]])=>({
+    id: junction, vertex: points.findIndex(([x,z])=>x===east&&z===south),
+  }));
+  const tributary = tributaries.has(id);
+  return { ...permanent, id, kind: 'river', importance: tributary ? 'ordinary' : 'major',
+    geometry: { type: 'line', points, width: .68 }, connections };
 });
 
 // Share the channel used for the relief with the lettering. Anonymous
@@ -89,7 +112,7 @@ const oceanCuts = cuts.map((path, i): WaterFeature => {
 
 const islands = additions.flatMap((path, index) => traceWaterPath(path).map((ring, part): WaterFeature => ({
   ...permanent, id: 'coastal-island-' + (index + 1) + '-' + (part + 1), kind: 'island',
-  importance: 'major', geometry: { type: 'polygon', rings: [ring] },
+  importance: 'major', geometry: { type: 'polygon', rings: [index >= 14 || (index >= 5 && index <= 11) ? roundWaterRing(ring, 4) : ring] },
 })));
 
 export const legacyRiverIds = riverIds;

@@ -6,6 +6,7 @@ import { hillSpines } from '../hill-relief.ts';
 import { campaignNames } from '../campaign-names.ts';
 import { chartWater, legacyRiverIds } from '../water-world.ts';
 import { landforms, sevenCitiesRanges, worldWaterNoise as noise } from '../water-world-controls.ts';
+import { regionalGround, surveyedCanopy, surveyedCrests, surveyedLowland } from '../physical-relief.ts';
 
 type ArtPoint = readonly [x: number, y: number];
 
@@ -91,9 +92,7 @@ export function blackdogCanopyAt(x: number, z: number) {
 // are illustrative within the broad forest belts on the printed plates.
 export function woodlandBeltAt(x: number, z: number) {
   let radius = 2;
-  if (x > 443 && x < 480 && z > 351 && z < 426) {
-    radius = Math.hypot((x - 463 - (z - 388) * .11) / 18, (z - 390) / 36);
-  } else if (x>382 && x<562 && z>79 && z<161) {
+  if (x>382 && x<562 && z>79 && z<161) {
     // Shared stand field for the woods on the two general sheets and the
     // cover along Vathar, Clatar and the foot of the Caron range.
     radius = Math.min(
@@ -118,12 +117,6 @@ export function woodlandBeltAt(x: number, z: number) {
       Math.hypot((x-682.7)/1.95,(z-213.5)/.96),Math.hypot((x-686.1)/1.15,(z-211.2)/1.8));
     const density=noise(x*.64,z*.57,156);
     radius=Math.min(moranth,cloud,spur,tongue)+.58*(density-.44)+.78*(1-smooth(.25,1.55,gap));
-  } else if (x>736 && x<755 && z>261 && z<270) {
-    radius=Math.hypot((x-744)/6.55,(z-265.7+(x-744)*.15)/2.45);
-  } else if (x>500 && x<545 && z>252 && z<270) {
-    radius = Math.hypot((x-522)/16,(z-261+(x-522)*.18)/3.5);
-  } else if (x>484 && x<522 && z>288 && z<306) {
-    radius = Math.hypot((x-502)/15,(z-297+(x-502)*.1)/4.3);
   }
   // Smaller forest belts from the northern plates. Keep candidate
   // windows outside the fade so the canopy never stops at a rectangle.
@@ -140,9 +133,10 @@ export function woodlandBeltAt(x: number, z: number) {
   } else if (z>151 && z<158 && x>466 && x<476) {
     radius=Math.min(radius,Math.hypot((x-471.8)/2.75,(z-154.85+(x-472)*.23)/1.29));
   }
-  if (radius > 1.22) return 0;
+  const surveyed = surveyedCanopy(x,z);
+  if (radius > 1.22) return surveyed;
   const boundary = radius + (noise(x * .29,z * .4,88) - .5) * .47;
-  return (1 - smooth(.64,1.07,boundary)) * (.58 + noise(x * 1.25, z * 1.14, 29) * .39);
+  return Math.max(surveyed,(1 - smooth(.64,1.07,boundary)) * (.58 + noise(x * 1.25, z * 1.14, 29) * .39));
 }
 
 export function canopyAt(x: number, z: number) {
@@ -235,6 +229,12 @@ function sevenCitiesBlend(x:number,z:number){
   return smooth(384,400,x)*(1-smooth(596,614,x))*smooth(51,66,z)*(1-smooth(165,181,z));
 }
 
+function regionalBlend(x: number,z: number) {
+  if (z < 249 && x < 401) return 1-smooth(361,401,x);
+  if (x > 644 && x < 814 && z < 296) return smooth(285,296,z);
+  return z >= 231 || (x>445 && x<583 && z>184) || x>814 ? 1 : 0;
+}
+
 function worldHeights(land: Uint8Array) {
   const shore = coastalDistances(land);
   return Array.from(land, (island, i) => {
@@ -244,9 +244,16 @@ function worldHeights(land: Uint8Array) {
     const low = noise(x / 40, z / 34, 7);
     const fault = 1 - Math.abs(noise(x / 15 + low, z / 12, 19) * 2 - 1);
     const crags = noise(x / 5.5, z / 6.5, 31);
-    const inland = smooth(0, 8, shore[i]);
-    const chain = ridgeSignal(x, z, landforms[island - 1].ranges ?? []);
+    const survey = sevenCitiesBlend(x,z);
+    const regional = regionalBlend(x,z);
+    const inland = smooth(0, 8 - 3 * regional, shore[i]);
+    const chain = regional < 1 ? ridgeSignal(x, z, landforms[island - 1].ranges ?? []) : 0;
     let landHeight = .67 + low * 2.85 + 3 * fault * fault * low + .76 * crags + chain * (5.8 + 4.8 * fault);
+    if (regional) {
+      const baseline = .75 + low * 1.8 + crags * .66;
+      const surveyed = baseline * (1 - surveyedLowland(x,z) * .62) + surveyedCrests(x,z);
+      landHeight += (surveyed - landHeight) * regional;
+    }
     // Keep open plains and valley floors between the registered highlands.
     const area = (cx:number,cz:number,w:number,d:number) =>
       1 - smooth(.35,1,Math.hypot((x-cx)/w,(z-cz)/d));
@@ -254,7 +261,6 @@ function worldHeights(land: Uint8Array) {
       area(546,248,14,9),area(319,380,11,7),area(508,104,12,8));
     landHeight *= 1 - floor * .73;
     landHeight += area(715,232,9,6) * (1.1+1.5*crags);
-    const survey=sevenCitiesBlend(x,z);
     if(survey)landHeight+=(.6+low*1.4+.48*crags+northernRanges(x,z)-landHeight)*survey;
     return 0.28 + inland * landHeight;
   });
@@ -314,7 +320,13 @@ function paintedRelief(elevations: readonly number[]) {
         coarse += 4.5 * (1 - smooth(.04,.4,rim)) * opening * bank * (b < 0 ? 1 : .74);
       }
       const pixel = z * shade.width + x;
-      const survey=sevenCitiesBlend(x/resolution,z/resolution);
+      const east=x/resolution,southward=z/resolution;
+      const regional=regionalBlend(east,southward);
+      if (regional && coarse>.15) {
+        const detail = surveyedCrests(east,southward) + 1.3 - surveyedLowland(east,southward)*.8;
+        coarse += (detail-coarse)*regional*smooth(.08,1.34,coarse)*.68;
+      }
+      const survey=sevenCitiesBlend(east,southward);
       if(survey>0){
         const detail=northernRanges(x/resolution,z/resolution);
         coarse+=survey*(detail+1.1-coarse)*smooth(.18,1,coarse)*.79;
@@ -345,20 +357,23 @@ function paintedRelief(elevations: readonly number[]) {
       const north = wx < 610 && wz < 249 && (wx < 460 || wz < 184);
       const jacuruku = wx > 404 && wx < 479 && wz >= 350 && wz < 432;
       const cool = (wx > 722 && wz > 285 && wz < 480) || (wx > 815 && wz < 192);
-      const palette = wz > 500 || (wx > 815 && wz > 475) ? icePalette : north || jacuruku
+      const palette = wz >= 509 || (wx > 810 && wz > 481) ? icePalette : north || jacuruku
         ? palettes.warm : cool ? palettes.cold : palettes.temperate;
       const blackdog = blackdogCanopyAt(wx,wz);
       const forest = Math.max(woodlandBeltAt(wx,wz),blackdog);
       const stand = forest > 0 ? woodlandStandAt(wx,wz) : 0;
       const brush = noise(wx*.52,wz*.54,71)*.46+noise(wx*.147,wz*.17,49)*.54;
       const arid=sevenCitiesBlend(wx,wz);
+      const ground = regionalGround(wx,wz,brush);
       const low = smooth(.65,5.7,e+(brush-.48)*2.65);
       const high = smooth(5.7, 10.5, e);
       for (let channel = 0; channel < 3; channel++) {
         const middle = palette[0][channel] * (1 - low) + palette[1][channel] * low;
         const dry = (channel===0?202:channel===1?164:101)+(brush-.5)*28;
         const sandstone = middle+(dry-middle)*arid*(1-low)*.81;
-        const paint = sandstone * (1 - high) + palette[2][channel] * high;
+        const clay = sandstone+(ground.dryColor[channel]-sandstone)*ground.dry*(1-low*.78)*.87;
+        const surface = clay+(ground.coldColor[channel]-clay)*ground.frost*.88;
+        const paint = surface * (1 - high) + palette[2][channel] * high;
         const sky = (channel === 2 ? 42 : channel === 1 ? 17 : 0) * Math.max(0, 1 - light);
         const leaves = blackdog > 0
           ? (channel === 0 ? 59+25*stand : channel === 1 ? 106+29*stand : 66+17*stand)
@@ -446,61 +461,6 @@ function engraveSlopes(ctx:CanvasRenderingContext2D, peaks:Float32Array) {
   ctx.restore();
 }
 
-function frame(context: CanvasRenderingContext2D) {
-  context.strokeStyle = 'rgba(212, 191, 145, 0.38)';
-  context.lineWidth = 0.65;
-  context.strokeRect(12, 12, width - 24, height - 24);
-  context.strokeRect(17, 17, width - 34, height - 34);
-  context.lineWidth = .48;
-  for (let x = 20; x < width - 18; x += 5) {
-    const tick = x % 50 === 0 ? 5 : x % 10 === 0 ? 3.1 : 1.5;
-    context.beginPath();
-    context.moveTo(x, 12); context.lineTo(x, 12 + tick);
-    context.moveTo(x, height - 12); context.lineTo(x, height - 12 - tick);
-    context.stroke();
-  }
-
-  context.save();
-  context.translate(907, 431);
-  for (let i = 0; i < 96; i++) {
-    context.rotate(Math.PI / 48);
-    context.beginPath();
-    context.moveTo(0, -32);
-    context.lineTo(0, i % 6 ? -30 : -26);
-    context.stroke();
-  }
-  for (const radius of [23, 28, 32]) {
-    context.beginPath();
-    context.arc(0, 0, radius, 0, Math.PI * 2);
-    context.stroke();
-  }
-  for (let rotation = 0; rotation < 8; rotation++) {
-    const long = rotation % 2 === 0;
-    const radius = long ? 28 : 15;
-    context.beginPath();
-    context.moveTo(0, -radius);
-    context.lineTo(5, 0);
-    context.lineTo(0, 4);
-    context.closePath();
-    context.fillStyle = long ? 'rgba(215, 191, 145, 0.64)' : 'rgba(152, 171, 157, 0.31)';
-    context.fill();
-    context.beginPath();
-    context.moveTo(0, -radius);
-    context.lineTo(-5, 0);
-    context.lineTo(0, 4);
-    context.closePath();
-    context.fillStyle = 'rgba(10, 27, 34, 0.6)';
-    context.fill();
-    context.stroke();
-    context.rotate(Math.PI / 4);
-  }
-  context.fillStyle = 'rgba(224, 202, 156, 0.86)';
-  context.font = '10px Georgia, serif';
-  context.textAlign = 'center';
-  context.fillText('N', 0, -39);
-  context.restore();
-}
-
 export function createWorldArt(adaptiveWater = true) {
   const canvas = document.createElement('canvas');
   const ratio = 3.4;
@@ -550,7 +510,6 @@ export function createWorldArt(adaptiveWater = true) {
   // Paint from the final silhouette, so no line bridges the mouth of a bay.
   context.drawImage(landPaint, 0, 0, width, height);
   if (!adaptiveWater) drawRivers(context, paths);
-  frame(context);
 
   const texture = context.getImageData(0, 0, canvas.width, canvas.height);
   const shelf=shelfField(maskPixels,canvas.width,canvas.height,ratio);
