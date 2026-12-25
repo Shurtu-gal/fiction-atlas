@@ -26,7 +26,14 @@ img,video{width:100%;display:block;background:#071719;border-radius:4px}
 section,footer{border-top:1px solid var(--line);margin-top:20px;padding-top:17px}
 #layers{grid-template-columns:repeat(4,1fr);font-size:14px}
 .sample{aspect-ratio:2;background:url(../references/images/darujhistan-styles.png) no-repeat;background-size:465.45455% auto;margin-bottom:11px;border-radius:4px}
-#matrix,.all #study{display:none}
+#matrix,.all #study,#forest,.forest #study{display:none}
+.forest #forest{display:block}
+.field{position:relative;margin-top:18px}
+.field b,.key b{background:#10292b;color:#ffdfa8;display:grid;place-items:center;width:27px;height:27px;border:1px solid #f4d28c;border-radius:50%;font:600 14px system-ui}
+.field b{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);box-shadow:0 1px 8px #061414b0;pointer-events:none}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:20px;margin-top:20px;font-size:15px}
+.key h2{display:flex;align-items:center;gap:10px}
+header .row{gap:20px}
 .all #matrix{display:block}
 .all .plate{display:grid;grid-template-columns:110px repeat(3,1fr);gap:16px;align-items:start;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
 .plate p{font-size:14px;margin-top:0}
@@ -40,8 +47,25 @@ h2{margin:0}footer{font-size:14px;color:var(--muted)}
 </style>
 <main>
 <header><div><small>Fiction Atlas &nbsp; / &nbsp; Visual plan &nbsp; / &nbsp; Phases 2 and 3</small>
-<h1>From chart to ground</h1></div>
-<a id="switch" href="#materials">Compare landscape layers →</a></header>
+<h1 id="heading">From chart to ground</h1></div>
+<div class="row"><a id="forest-link" href="#kirtan">Kirtan forest study</a>
+<a id="switch" href="#materials">Compare landscape layers →</a></div></header>
+<div id="forest">
+<p>Supplied reader screenshot · Inheritance · Four details to revisit on the next descent</p>
+<figure class="field">
+<a href="../references/images/kirtan-forest.png"><img alt="Kirtan forest with repeated conifers, angular leaf clusters and a smooth clearing" src="../references/images/kirtan-forest.png"></a>
+<b style="--x:19%;--y:28%">1</b><b style="--x:43%;--y:45%">2</b>
+<b style="--x:54%;--y:71%">3</b><b style="--x:71%;--y:62%">4</b>
+</figure>
+<div class="key">
+<div><h2><b>1</b>Stand structure</h2><p>Break the repeating conifer tiers with uneven boughs, varied ages and overlapping crowns. Preserve open pockets through the stand.</p></div>
+<div><h2><b>2</b>Leaf silhouette</h2><p>Give the trunk visible forks. Let clusters of leaves break the outer contour and admit small windows of light.</p></div>
+<div><h2><b>3</b>Forest floor</h2><p>Grow grass in the brighter gaps. Blend needles, litter, roots and scattered stones into shaded soil under the trees.</p></div>
+<div><h2><b>4</b>Ground contact</h2><p>Fit the trunk to the slope. Let its shadow meet the roots, and let the canopy cast a broader broken shadow across the ground.</p></div>
+</div>
+<footer><span>Compare free zoom with search, then rotate and pull back. Keep each tree rooted in the same clearing.</span>
+<a href="../references/images/kirtan-forest.png">Open supplied image ↗</a></footer>
+</div>
 <div id="study">
 <nav aria-label="Study">
 <select id="world" aria-label="World">
@@ -104,7 +128,7 @@ const studies={
     close:['','Winterfell','Thin the tree line at the wall. Use trampled earth at the gate, rough grass outside it and contact shadows at the base of the stone.','Read the defensive rings, courts and great hall from several bearings. Hold the relative scale of gates and towers without texture cues.']
   }
 };
-const picker=get('world'),buttons=[...document.querySelectorAll('button')];
+const picker=get('world'),buttons=[...document.querySelectorAll('nav button')];
 let scale='region';
 function sample(x,y,row){
   const detail=document.createElement('div');
@@ -160,12 +184,18 @@ function show(){
   history.replaceState(null,'','#'+id+'/'+scale);
 }
 function restore(){
-  const all=location.hash==='#materials';
+  const all=location.hash==='#materials',forest=location.hash==='#kirtan';
   document.body.classList.toggle('all',all);
+  document.body.classList.toggle('forest',forest);
+  get('heading').textContent=forest?'Kirtan · The forest edge':'From chart to ground';
+  get('forest-link').textContent=forest?'← Inheritance':'Kirtan forest study';
+  get('forest-link').href=forest?'#inheritance/region':'#kirtan';
   get('switch').textContent=all?'← View the four worlds':'Compare landscape layers →';
   get('switch').href=all?'#'+picker.value+'/'+scale:'#materials';
-  if(all){get('now').querySelector('video')?.pause();matrix();return}
+  if(all||forest)get('now').querySelector('video')?.pause();
+  if(all){matrix();return}
   get('rows').replaceChildren();
+  if(forest)return;
   const [world,key]=location.hash.slice(1).split('/');
   if(Object.hasOwn(studies,world))picker.value=world;
   if(Object.hasOwn(directions,key))scale=key;

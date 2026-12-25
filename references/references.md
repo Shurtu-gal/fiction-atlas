@@ -19,6 +19,8 @@ Use the [published map](https://www.fantasticmaps.com/2013/03/official-world-map
 
 ## Inheritance
 
+[Kirtan reader screenshot](images/kirtan-forest.png) · [Annotated study](../docs/visual-direction.html#kirtan). Use this supplied view to evaluate the repeated conifers, blocky broadleaf crowns, sparse forest floor and shallow shadows. It records a rendering issue, independent of the geographical sources below.
+
 Keep the map focused on Alagaësia. Use the route drawing as a lead for later reading checkpoints.
 
 [Relief map](images/alagaesia-relief.png) · [Artist’s post](https://www.reddit.com/r/Eragon/comments/11r6k1t/map_of_alaga%C3%ABsia_v20_from_the_upcoming/) · [Routes and travel times](images/alagaesia-routes.png) · [Illustrated map](images/alagaesia-illustrated.png) · [Landscape](images/alagaesia-landscape.png)

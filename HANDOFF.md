@@ -9,6 +9,8 @@ Open the [visual guide](docs/visual-direction.html) locally. It pairs the curren
 1. [Phase 2 · Landscape materials, vegetation, water and lighting](docs/superpowers/plans/2026-12-25-landscapes.md) comes first. Capture unmarked terrain before code changes. Show the first four-world comparison at world, regional and close range as soon as the ground and light are continuous. Judge the results in motion and with the actual reader controls.
 2. [Phase 3 · Architecture and landmarks](docs/superpowers/plans/2026-12-25-architecture.md) builds on that landscape. Review silhouettes before finishes and compare like-for-like chapter releases. Then revisit full geographical proportions in Phase 4. Phase 5 deepens reading and chronology.
 
+Use the [Kirtan forest study](docs/visual-direction.html#kirtan) as a Phase 2 close-up benchmark. The supplied screenshot documents the current shortcomings. Check free zoom and the search approach separately. Allow detailed branching and foliage near the camera. The existing triangle limits apply to the current models. Compare visual quality and measured cost before choosing the new representations.
+
 Use the parsed series data and saved references. Skip EPUB parsing and repeat research. Download a free material only for a demonstrated gap, verify its individual licence and register it before use. Old goals and deadlines in the [archive](docs/archive/GOAL.md) have expired.
 
 **Budget** — 4,000 credits total across all four series and all five phases, including prior planning and research. The account meter includes other activity. It cannot establish a project balance.

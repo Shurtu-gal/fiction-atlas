@@ -26,7 +26,9 @@ The [local guide](visual-direction.html) pairs current reader footage and terrai
 | Light | One clear direction describes relief | Warm faces, cool shadow planes and atmospheric separation | Stable soft shadows, local occlusion and restrained highlights |
 | Settlements | True position and readable silhouettes where justified | Streets, skyline, walls and river crossings form a coherent plan | Load-bearing structure, inhabited edges, local construction and materials |
 
-**First demonstration.** Start with the lake below Darujhistan, the wooded margins of Du Weldenvarden, the Bruinen valley and the Wolfswood. Show the four landscapes at the same three scales with buildings and lettering hidden. Follow this with the actual first view and a recorded flight in each reader. Include the Hadarac, Seven Cities, northern ice and the Jade Sea as deliberate contrasts before expanding the material set.
+**First demonstration.** Start with the lake below Darujhistan, the [forest edge at Kirtan](visual-direction.html#kirtan), the Bruinen valley and the Wolfswood. Show the four landscapes at the same three scales with buildings and lettering hidden. Follow this with the actual first view and a recorded flight in each reader. Include the Hadarac, Seven Cities, northern ice and the Jade Sea as deliberate contrasts before expanding the material set.
+
+**Forest quality.** Close trees have no prescribed low-poly style. Choose the geometry and shading by the shape and scale visible on screen. Compare procedural shading alone with a version that includes detailed branches, leaf silhouettes, undergrowth and contact shadows. Measure the cost of the visible stand during motion. Keep fine detail local so distant woodland stays calm.
 
 Use the current projection and anchors throughout Phases 2 and 3. Fix defects that block the work, such as a submerged road or a floating foundation, in their owning layer. Record larger geography changes for Phase 4. Keep visual judgments separate from automated checks. A passing build cannot show whether a forest looks planted in rows or a city feels the right size.
 
