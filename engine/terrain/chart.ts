@@ -12,7 +12,7 @@ import { compileCover, type LandCover } from './cover.ts';
 import { registerShelf,shelfField,shorelineCoverage,withSeaContours } from './coastal-ink.ts';
 import { strokePlate,rampart,nearbyRamparts,type PlateLine } from './plate-lines.ts';
 import { buildSettlement } from './settlement.ts';
-import { bindPaperDetail,paintChartPaper,paperNoise } from './chart-art.ts';
+import { bindPaperDetail,paintChartPaper,paperNoise,type District } from './chart-art.ts';
 import * as THREE from 'three';
 import { chartWidth,chartDepth,frameFor } from '../camera/frame.ts';
 import { compileWater,shoreBand,type WaterFeature } from './water.ts';
@@ -35,6 +35,7 @@ export interface ChartRecipe {
   // are drawing units, independent of distortion in a source plate.
   water: readonly WaterFeature[];
   cover?: readonly LandCover[];
+  districts?:readonly District[];
   survey?: readonly SurveyBounds[];
   strokes?: PlateLine[];
   northernEdge?: SurveyEdge;
@@ -436,7 +437,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         shelf=shelfField(raster.data,mask.width,mask.height,2);
         shore=shorelineCoverage(raster.data,mask.width,mask.height);
       }
-      const forest=mountain ? paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain},recipe.relief??(()=>0),cover,water.features.map(f=>f.geometry),shelf,pad) : undefined;
+      const forest=mountain ? paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain,districts:recipe.districts},recipe.relief??(()=>0),cover,water.features.map(f=>f.geometry),shelf,pad) : undefined;
       if(strokes)strokePlate(ctx,strokes);
       if(shelf) registerShelf(canvas,shelf,shore,undefined,forest,pad);
       const grid={columns:321,rows:193,heights:Array.from({length:321*193},(_,i)=>heightAt((i%321)*chartWidth/320,Math.floor(i/321)*chartDepth/192))};

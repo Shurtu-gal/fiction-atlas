@@ -1,3 +1,4 @@
+import {districts} from '../series/land-colour.ts';
 import {openCoast,outerCover,outerRanges} from '../series/outer-shores.ts';
 import catalog from '../series/library.json' with { type:'json' };
 import { activeSeries } from './series-registry.ts';
@@ -63,7 +64,9 @@ async function switchTo(id:string,launch:Launch){
       const pack=defineSeries(chart.source);
       const palette=chart.palette;
       const recipe={
-        ...palette,water:chart.water.map(openCoast),cover:[...(chart.cover??[]),...(outerCover[id]??[])],survey:chart.survey,strokes:chart.strokes,northernEdge:chart.northernEdge,
+        ...palette,water:chart.water.map(openCoast),
+        cover:[...(chart.cover??[]),...(outerCover[id]??[])],districts:districts[id],
+        survey:chart.survey,strokes:chart.strokes,northernEdge:chart.northernEdge,
         southernEdges:chart.southernEdges,
         highlights:chart.overview??pack.geography.map(p=>p.id),
         relief:chartRelief([...chart.ridges,...(outerRanges[id]??[])])

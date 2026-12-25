@@ -1,6 +1,6 @@
 import {fleck,paperNoise,engraveRelief} from './engraving.ts';
 export {paperNoise} from './engraving.ts';
-import { waterSegmentDistanceSq, type WaterGeometry } from './water.ts';
+import { waterSegmentDistanceSq,waterBounds,waterPolygonSampler,type WaterPoint,type WaterGeometry } from './water.ts';
 import {inciseSlopes} from './drainage.ts';
 import type { CoverField } from './cover.ts';
 import * as THREE from 'three';
@@ -32,7 +32,28 @@ export function valleyWash(lines:readonly WaterGeometry[],columns:number,rows:nu
   return field;
 }
 
-export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:string; sea:string; mountain:string},relief:Elevation,cover?:CoverField,water:readonly WaterGeometry[]=[],shelf?:Uint8Array,pad=0) {
+// These gradients distinguish broad landscapes independently of the vegetation
+// type. The same woodland can grow on dark high ground and on a light delta.
+export interface District {
+  rim:WaterPoint[];
+  fade:number;
+  colour:[number,number,number];
+}
+function regionalColour(districts:readonly District[]){
+  const layers=districts.map(({rim,fade,colour})=>({
+    ...waterBounds(rim),fade,colour,distance:waterPolygonSampler([rim],fade+1),
+  }));
+  return (x:number,z:number,pigments:Float32Array[],k:number,strength:number)=>{
+    for(const zone of layers){
+      const {fade}=zone;
+      if(x<zone.left-fade || x>zone.right+fade || z<zone.top-fade || z>zone.bottom+fade)continue;
+      const value=strength*smoothstep(zone.distance(x,z),-fade,fade);
+      for(let i=0;i<3;i++)pigments[i][k]+=zone.colour[i]*value;
+    }
+  };
+}
+
+export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:string; sea:string; mountain:string;districts?:readonly District[]},relief:Elevation,cover?:CoverField,water:readonly WaterGeometry[]=[],shelf?:Uint8Array,pad=0) {
   const step = 1, columns = (chartWidth+2*pad)/step+1, rows = (chartDepth+2*pad)/step+1;
   const elevations = new Float32Array(columns*rows);
   const courses=pad ? water.map(g=>g.type==='polygon'?g:
@@ -57,7 +78,8 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
   const wash = new Float32Array(elevations.length);
   const canopy=new Float32Array(wash.length);
   const sand=new Float32Array(wash.length);
-  const pigments=cover ? [0,1,2].map(()=>new Float32Array(wash.length)) : undefined;
+  const tint=palette.districts && regionalColour(palette.districts);
+  const pigments=cover||tint ? [0,1,2].map(()=>new Float32Array(wash.length)) : undefined;
   const inks = {forest:[-94,-72,-44],desert:[56,19,2],steppe:[25,14,4],tundra:[43,54,99],marsh:[-57,-27,-7]};
   for (let j=0; j<rows; j++) for (let i=0; i<columns; i++) {
     const k = j*columns+i, x = i*step-pad, z = j*step-pad, h = elevations[k];
@@ -74,11 +96,11 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
     const recess=clamp((4*h-west-east-north-south)*.067,-.42,.32);
     lit[k]=(diffuse*.79+face*.30+recess*.64)*(.22+.78*hill);
     exposed[k] = hill*(.48+.48*smoothstep(h,1.7,7));
-    if(cover && pigments){
+    if(pigments){
       const bend=paperNoise(x*.023,z*.021)*18;
       const turn=paperNoise(z*.026+7,x*.018)*15;
-      const {kind,weight}=cover(x+bend+paperNoise(x*.071,z*.059)*14+paperNoise(x*.29,z*.24)*7,
-        z+turn+paperNoise(x*.08,z*.08)*13+paperNoise(x*.22,z*.27)*7);
+      const {kind,weight=0}=cover?.(x+bend+paperNoise(x*.071,z*.059)*14+paperNoise(x*.29,z*.24)*7,
+        z+turn+paperNoise(x*.08,z*.08)*13+paperNoise(x*.22,z*.27)*7)??{};
       if(kind){
         if(kind==='forest'){
           // Stand-scale clearings and thinner trees around exposed summits.
@@ -96,6 +118,8 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
         const blend=smoothstep(weight,.035,.985)*(1+flecks-.46*hill)*coverLimit;
         for(let c=0;c<3;c++)pigments[c][k]=inks[kind][c]*blend;
       }
+      tint?.(x+bend+paperNoise(z*.06,x*.051)*10,z+turn+paperNoise(x*.074,z*.043)*10,
+        pigments,k,(1-.76*hill)*(1-.44*canopy[k])*(1-.37*floodplain[k]));
     }
     // Break the broad hillside into small planes. The shadow on the
     // lee face uses the same light direction as the surrounding wash.
@@ -106,7 +130,7 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
     const contour = (h+.1*paperNoise(x*.105,z*.105))/1.85;
     const stroke = 1-smoothstep(Math.abs(contour-Math.round(contour)),.008,.044+slope*.1);
     const t=paperNoise(x*.012,z*.014), d=paperNoise(z*.049+t*2,x*.028-t*1.2);
-    const lowland=t*38+d*34+paperNoise(x*.15+d,z*.14+2*t)*19+paperNoise(x*.31,z*.38)*10;
+    const lowland=t*29+d*27+paperNoise(x*.15+d,z*.14+2*t)*15+paperNoise(x*.31,z*.38)*10;
     // Dunes occupy patches, and turn with the broad swales. Keep open flats
     // between them so the desert never reads as an evenly ruled polygon.
     const drift=sand[k]?paperNoise(x*.018,z*.024):0;
@@ -141,9 +165,9 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       const crag=stone*fleck(y,x)*.75;
       // Snow persists in high catchments. Keep lower, exposed spurs in
       // rock so a chain does not turn into a row of equal white teeth.
-      const snowline=stone>0 ? paperNoise(u*.036,z*.028)*3.8 : 0;
-      const summit = smoothstep(at(elevations)+chip*3.8+light*.8+cut*.016+snowline,7.4,12.7);
-      const pasture=(1-stone)*(1.-Math.min(1,Math.abs(at(pigments?.[0]??canopy))*.018));
+      const snowline=stone>0 ? paperNoise(u*.036,z*.028)*5.8+paperNoise(z*.014,u*.012)*2.4 : 0;
+      const summit = smoothstep(at(elevations)+chip*2.7+light*.69+cut*.014+snowline,7.9,13.2);
+      const pasture=(1-stone)*(1.-Math.min(1,at(canopy)+at(sand)));
       const bank=at(floodplain)*(1.-stone*.83);
       const scrub=at(sand);
       const thirst=dry>0 ? paperNoise(u*.012+7,z*.011-3) : 0;
@@ -153,10 +177,10 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       const seaTone=dry<1?.5*paperNoise(u*.015,z*.015)+paperNoise(u*.057,z*.054)*.26:0;
       const climate=thirst+soil*.59;
       for (let c=0; c<3; c++) {
-        const cliff=rock[c]*.39+[103,108,120][c]*.61;
+        const cliff=rock[c]*.39+[98,105,118][c]*.61;
         const shadedStone=(cliff-land[c])*stone+light*(light>0?63-c*3:53-c*9)+summit*(73+c*16)
           +cut*(cut>0?.90-c*.05:.85-c*.13)+crag*chip*38;
-        const greens=c===0?-37+climate*86:c===1?-25+climate*47:-17+climate*10;
+        const greens=c===0?-37+climate*67:c===1?-25+climate*38:-17+climate*10;
         const dryEarth=scrub*((c===0?56:c===1?36:31)*soil+(c===0?-9:c===1?-13:-4)*thirst);
         const river=c===0?-57:c===1?-24:-3;
         const lagoon=shoal*(c===0?2:c===1?43:44)+foam*(c===0?44:35)+seaTone*32-9;
