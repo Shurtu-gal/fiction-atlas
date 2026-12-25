@@ -52,7 +52,7 @@ export const waterInkFragment = cutTest + `
     vec3 pigment = mix(waterColour,vec3(.015,.056,.087),smoothstep(.08,.37,d));
     pigment = mix(pigment,vec3(.094,.264,.266),shallow*.49);
     pigment *= 1.+grain*detailed;
-    pigment = mix(pigment,vec3(.31,.56,.48),line*.45);
+    pigment = mix(pigment,vec3(.31,.56,.48),line*.19);
     pigment *= 1.-.5*(1.-smoothstep(.15*pixel,1.38*pixel,d))*smoothstep(8.,18.,span);
     gl_FragColor = vec4(pigment, alpha);
     #include <tonemapping_fragment>

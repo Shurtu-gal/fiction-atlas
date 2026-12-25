@@ -75,11 +75,10 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
     lit[k]=(diffuse*.79+face*.30+recess*.64)*(.22+.78*hill);
     exposed[k] = hill*(.48+.48*smoothstep(h,1.7,7));
     if(cover && pigments){
-      const over=Math.max(0,-x,-z,x-chartWidth,z-chartDepth);
-      const bend=paperNoise(x*.023,z*.021)*(18+Math.min(84,over*1.5));
-      const turn=paperNoise(z*.026+7,x*.018)*(15+Math.min(71,over*1.1));
-      const {kind,weight}=cover(clamp(x+bend+paperNoise(x*.071,z*.059)*14+paperNoise(x*.29,z*.24)*7,7,chartWidth-7),
-        clamp(z+turn+paperNoise(x*.08,z*.08)*13+paperNoise(x*.22,z*.27)*7,7,chartDepth-7));
+      const bend=paperNoise(x*.023,z*.021)*18;
+      const turn=paperNoise(z*.026+7,x*.018)*15;
+      const {kind,weight}=cover(x+bend+paperNoise(x*.071,z*.059)*14+paperNoise(x*.29,z*.24)*7,
+        z+turn+paperNoise(x*.08,z*.08)*13+paperNoise(x*.22,z*.27)*7);
       if(kind){
         if(kind==='forest'){
           // Stand-scale clearings and thinner trees around exposed summits.
@@ -140,7 +139,10 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       const cut=engraving[p/4];
       const light=at(lit)*.76+chip*.42*stone;
       const crag=stone*fleck(y,x)*.75;
-      const summit = smoothstep(at(elevations)+chip*4.5+light*1.4+cut*.026,6.9,11.4);
+      // Snow persists in high catchments. Keep lower, exposed spurs in
+      // rock so a chain does not turn into a row of equal white teeth.
+      const snowline=stone>0 ? paperNoise(u*.036,z*.028)*3.8 : 0;
+      const summit = smoothstep(at(elevations)+chip*3.8+light*.8+cut*.016+snowline,7.4,12.7);
       const pasture=(1-stone)*(1.-Math.min(1,Math.abs(at(pigments?.[0]??canopy))*.018));
       const bank=at(floodplain)*(1.-stone*.83);
       const scrub=at(sand);
@@ -152,7 +154,7 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       const climate=thirst+soil*.59;
       for (let c=0; c<3; c++) {
         const cliff=rock[c]*.39+[103,108,120][c]*.61;
-        const shadedStone=(cliff-land[c])*stone+light*(light>0?68-c*3:64-c*10)+summit*(77+c*17)
+        const shadedStone=(cliff-land[c])*stone+light*(light>0?63-c*3:53-c*9)+summit*(73+c*16)
           +cut*(cut>0?.90-c*.05:.85-c*.13)+crag*chip*38;
         const greens=c===0?-37+climate*86:c===1?-25+climate*47:-17+climate*10;
         const dryEarth=scrub*((c===0?56:c===1?36:31)*soil+(c===0?-9:c===1?-13:-4)*thirst);

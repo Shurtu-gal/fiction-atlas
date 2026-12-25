@@ -53,6 +53,6 @@ export const seaContours = /* glsl */`
     float ink=coastStroke(d,2.45,css)*(.46+.27*wide+.18*space)
       +coastStroke(d,5.14,css)*wide*.58
       +coastStroke(d,8.15,css)*wide*wide*.27;
-    return mix(pigment,vec3(.37,.69,.68),ink*visible*.36*(1.-smoothstep(.01,.39,shelf.b)));
+    return mix(pigment,vec3(.37,.69,.68),ink*visible*.19*(1.-smoothstep(.01,.39,shelf.b)));
   }
 `;

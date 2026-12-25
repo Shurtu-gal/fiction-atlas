@@ -20,7 +20,7 @@ export function outsideSurvey(water:WaterNetwork,relief?:Elevation){
     for(let i=0;i<columns;i++){
       const x=i*dx-margin, k=2*(i+j*columns);
       const gap=Math.max(-x,x-chartWidth,-z,z-chartDepth);
-      if(gap < -4)continue;
+      if(gap < -38)continue;
       let d=-16;
       for(const coast of coasts)d=Math.max(d,coast(x,z));
       pixels[k]=128+8*d;

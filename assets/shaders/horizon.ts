@@ -38,11 +38,11 @@ export const horizonInk=/* glsl */`
     vec3 ocean=mix(vec3(.007,.037,.077),vec3(.018,.091,.138),
       clamp(.46+.58*swirl+.47*weather(pos*.0038),0.,1.));
     ocean*=1.+.15*tooth+.11*ribbon;
-    vec3 printed=mix(colour,ocean,smoothstep(.50,1.,depth)*.97);
+    vec3 printed=mix(colour,ocean,smoothstep(.50,1.,depth));
     if(edge<=-36.)return printed;
 
     float fade=smoothstep(78.,304.,gap+swirl*53.);
-    vec3 paper=vec3(.134,.149,.142)*(1.+swirl*.21+.11*broken+.12*tooth);
+    vec3 paper=vec3(.072,.104,.116)*(1.+swirl*.28+.14*broken+.14*tooth);
     if(gap>330.){coverField=vec4(0.,0.,1.,0.);return paper;}
     vec2 texel=1./vec2(textureSize(outerField,0));
     vec2 at=(.5*(pos+${margin}.)+.5)*texel;
@@ -60,7 +60,9 @@ export const horizonInk=/* glsl */`
     vec4 ink=textureLod(field,inner,4.);
     vec3 soil=textureLod(sheet,inner,4.85).rgb;
     vec3 base=mix(vec3(.24,.25,.149),soil,smoothstep(.26,.94,ink.g));
-    if(sheetPad==0.)base=vec3(.39,.54,.55);
+    // Unpadded polar ice crosses three sides of the sheet. Keep the blue
+    // ice tint and carry its seaward edge through the same distance field.
+    if(sheetPad==0.)base=vec3(.33,.48,.53)+vec3(.06,.065,.05)*banks;
     float height=terrain.g*19.6;
     float light=terrain.g-textureLod(outerField,at-vec2(1.2,1.)*texel,0.).g;
     float rock=smoothstep(.5,4.7,height);
@@ -73,8 +75,9 @@ export const horizonInk=/* glsl */`
     float trees=ink.a*(1.-rock)*land;
     float join=smoothstep(-34.,0.,edge+swirl*min(19.,max(0.,-edge)));
     if(sheetPad==0. && gap<0.) {
-      land=coverField.g;
-      join*=smoothstep(.3,.97,land)*smoothstep(-25.,0.,gap);
+      // Preserve small islands that end before the edge. The coarse outer
+      // field contains only the bodies of land that cross the frame.
+      join*=1.-smoothstep(.01,.8,coverField.g)*step(d,-12.);
     }
     coverField=mix(coverField,vec4(clamp(-d/12.,0.,1.),land,fade,trees),join);
     return mix(printed,mix(mix(coast,ground,land),paper,fade),join);

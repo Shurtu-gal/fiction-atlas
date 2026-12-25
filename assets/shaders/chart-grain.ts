@@ -89,6 +89,7 @@ export const chartGrain=/* glsl */`
     vec3 foliage=mix(land*vec3(.38,.62,.67),standColour,.67);
     foliage*=1.+clamp(crown*detail+moss,-.78,1.27);
     foliage+=vec3(.059,.069,.024)*max(0.,crown+.42*moss)*detail;
+    foliage*=1.-.33*smoothstep(.57,.98,stand);
     land=mix(land,foliage,woods);
     land*=1.-.34*max(0.,backing-stand)*(1.-local)*(1.-smoothstep(.04,.2,keys.b));
     vec3 sea=colour*(1.+(a.b-.5)*.53+(c.b-.5)*.23+tone*.49);
