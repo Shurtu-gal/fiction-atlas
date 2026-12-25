@@ -1,5 +1,7 @@
 # Goal 9 · Performance, accessibility and reader validation
 
+> Historical record. The [current handoff](../../HANDOFF.md) supersedes these goals, budgets and deadlines.
+
 **Queued after the [geographic review](GOAL-8B.md).** [Goal index](GOAL.md) · [Final artwork and transfer](GOAL-9B.md)
 
 Prove that the atlas is useful beside a book on the reader’s hardware. Preserve the recognizable forms and source distinctions established earlier.

@@ -1,6 +1,6 @@
 # Alagaësia settlement approaches
 
-[Goal 5](../../GOAL-5.md) · [Settlement review](FIRST-PASS.md) · [EPUB editions and plate register](SOURCES.md) · [Approach records](review.json)
+[Goal 5](../../docs/archive/GOAL-5.md) · [Settlement review](FIRST-PASS.md) · [EPUB editions and plate register](SOURCES.md) · [Approach records](review.json)
 
 Internal source review through *Inheritance*. Positions use the *Eragon* front-matter plates, cross-checked against the matching *Inheritance* details. The public map corroborates the regional geography. Building footprints, street geometry, counts and vertical proportions are illustrative unless noted. Source paragraphs count empty HTML paragraphs. [Paolini’s printable Alagaësia map](https://www.paolini.net/wp-content/uploads/2016/06/MapAlagaesiaPrintOut.pdf)
 

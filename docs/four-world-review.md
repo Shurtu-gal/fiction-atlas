@@ -2,7 +2,7 @@
 
 **Planning only. Every map, region and place is open for visual review.** This includes Malazan, Inheritance, Middle-earth and A Song of Ice and Fire. The reader rejected the current visual standard across all four. Keep verified source work, functioning code, saves and test evidence. Previous pictures establish a baseline. No previous visual approval carries forward.
 
-This is an internal document with later geography. See the [roadmap](../ROADMAP.md), [source rules](../FIRST-PASS.md), [previous findings](joint-review.md) and [history rules](reading-and-time.md). Keep reference plates and review captures private.
+This is an internal document with later geography. See the [roadmap](archive/ROADMAP.md), [source rules](archive/FIRST-PASS.md), [previous findings](joint-review.md) and [history rules](reading-and-time.md). Keep reference plates and review captures private.
 
 ## What the reader should be able to do
 
@@ -19,7 +19,7 @@ Keep a short factual description for every place in the working research records
 - Locate the place on its sheet and in the prose. Record nearby features, scale cues, terrain, built form or vegetation, the approach and what changes by era. Track uncertainty, source location and the first safe checkpoint for each visible detail. If a place is known only by name, say so privately and withhold unsupported precision.
 - Search for alternate spellings and check author maps, companion works, illustrated editions, Fandom, specialist wikis, Reddit, artist portfolios and adaptations. Record what was actually seen, who made it and what it changes. For important sites compare two independent visual interpretations where available. Record access gaps honestly. Give the edition priority. Keep visual references distinct from assets licensed for reuse.
 - Convert each supported observation to a drawing decision and an inspection test. A small-scale map symbol can establish a location while saying little about the footprint. A port with a rising roofline calls for a section from quay to upper street. A wooded court calls for space between the buildings. Test these with names and textures hidden. If the place is still generic, revise the form.
-- Use existing surfaces, simple colours and lighting during this pass. Defer new texture production, material upgrades and shader polish to [Goal 9B](../GOAL-9B.md). Keep architecture, canopy, ground relief, shorelines and street placement in scope now.
+- Use existing surfaces, simple colours and lighting during this pass. Defer new texture production, material upgrades and shader polish to [Goal 9B](archive/GOAL-9B.md). Keep architecture, canopy, ground relief, shorelines and street placement in scope now.
 
 ### Leads from realignment
 

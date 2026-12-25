@@ -1,6 +1,6 @@
 # Middle-earth illustrated approaches
 
-[Goal 6](../../GOAL-6.md) · [First-pass coverage](FIRST-PASS.md) · [Edition and plate register](SOURCES.md) · [Site records](review.json)
+[Goal 6](../../docs/archive/GOAL-6.md) · [First-pass coverage](FIRST-PASS.md) · [Edition and plate register](SOURCES.md) · [Site records](review.json)
 
 Internal source review. The Isengard section discusses changes described in *The Two Towers*.
 

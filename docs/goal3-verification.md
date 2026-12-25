@@ -23,4 +23,4 @@ The final Malaz City paving change passed another 11 production tests covering t
 
 ## Limits
 
-A test that reaches a source does not validate a whole map. The opening-sheet tour samples one target on each sheet at 1440 and 680 pixels. The city tour covers every named city plan at 1280 and 680 pixels. The detailed terrain comparison samples two forests and several zoom levels around Genabackis. Local widths, colour, tree density, roof positions, road bends and relief are interpretive. The [story audit](../ROADMAP.md) remains a later goal. [Goal 9B](../GOAL-9B.md) owns the final cross-world artwork, motion and texture review.
+A test that reaches a source does not validate a whole map. The opening-sheet tour samples one target on each sheet at 1440 and 680 pixels. The city tour covers every named city plan at 1280 and 680 pixels. The detailed terrain comparison samples two forests and several zoom levels around Genabackis. Local widths, colour, tree density, roof positions, road bends and relief are interpretive. The [story audit](archive/ROADMAP.md) remains a later goal. [Goal 9B](archive/GOAL-9B.md) owns the final cross-world artwork, motion and texture review.

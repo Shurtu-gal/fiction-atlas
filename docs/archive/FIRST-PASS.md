@@ -1,24 +1,26 @@
 # What a first atlas must show
 
-[Joint review and outstanding checks](docs/joint-review.md) · [Earlier settlement survey](docs/settlement-survey.md) · [Goal index](GOAL.md) · [Roadmap](ROADMAP.md) · [Fourteen additional approaches](docs/settlement-comparison.md) · [Source and time rules](docs/reading-and-time.md)
+> Historical record. The [current handoff](../../HANDOFF.md) supersedes these goals, budgets and deadlines.
 
-A reader should be able to recognize the place by its setting, tell where the approach goes and understand what is still uncertain. Passing an import test establishes a technical baseline. Apply the [four-world visual review](docs/four-world-review.md) before Goal 8. All places return to open visual status, including every Malazan region. The inventory below covers the three newer series. Track Malazan through its [separate map catalogue](series/malazan/research/map-catalogue.md). Keep a distinct verdict for each atlas.
+[Joint review and outstanding checks](../joint-review.md) · [Earlier settlement survey](../settlement-survey.md) · [Goal index](GOAL.md) · [Roadmap](ROADMAP.md) · [Fourteen additional approaches](../settlement-comparison.md) · [Source and time rules](../reading-and-time.md)
+
+A reader should be able to recognize the place by its setting, tell where the approach goes and understand what is still uncertain. Passing an import test establishes a technical baseline. Apply the [four-world visual review](../four-world-review.md) before Goal 8. All places return to open visual status, including every Malazan region. The inventory below covers the three newer series. Track Malazan through its [separate map catalogue](../../series/malazan/research/map-catalogue.md). Keep a distinct verdict for each atlas.
 
 **Internal planning. The linked research includes material from later books.** Keep all planning records, raw illustrations, local source excerpts and comparisons out of the reader build.
 
 | Series | Volumes | Sheet occurrences | City records | Other place records | Water / ridges / cover | Evidence and review queue |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| [Inheritance](GOAL-5.md) | 4 | 7 | 38 | 31 | 30 / 18 / 12 | [Settlements](series/inheritance/FIRST-PASS.md) · [Each sheet](series/inheritance/MAP-CHECKS.md) |
-| [Middle-earth](GOAL-6.md) | 3 | 17 | 12 | 79 | 43 / 27 / 15 | [Settlements](series/middle-earth/FIRST-PASS.md) · [Each sheet](series/middle-earth/MAP-CHECKS.md) |
-| [Ice and Fire](GOAL-7.md) | 5 | 14 | 45 | 54 | 64 / 15 / 12 | [Settlements](series/asoiaf/FIRST-PASS.md) · [Each sheet](series/asoiaf/MAP-CHECKS.md) |
+| [Inheritance](GOAL-5.md) | 4 | 7 | 38 | 31 | 30 / 18 / 12 | [Settlements](../../series/inheritance/FIRST-PASS.md) · [Each sheet](../../series/inheritance/MAP-CHECKS.md) |
+| [Middle-earth](GOAL-6.md) | 3 | 17 | 12 | 79 | 43 / 27 / 15 | [Settlements](../../series/middle-earth/FIRST-PASS.md) · [Each sheet](../../series/middle-earth/MAP-CHECKS.md) |
+| [Ice and Fire](GOAL-7.md) | 5 | 14 | 45 | 54 | 64 / 15 / 12 | [Settlements](../../series/asoiaf/FIRST-PASS.md) · [Each sheet](../../series/asoiaf/MAP-CHECKS.md) |
 
-These counts describe the working review data. They include repeated plates, alternate releases and castles classified as cities. The separate town plan and 41 road records sit outside the terrain counts. Three roads belong to Inheritance, 23 to Middle-earth and 15 to Ice and Fire. Their release follows the evidence for each road. [The first matched comparison](docs/first-pass-comparison.md) records four approaches, the review with labels hidden and the remaining problems. The **95 settlement records are a floor**. The Eoam mark remains uncertain. Inspect other classifications for settlements, crossings, gates, ruins and landmarks. Begin with the printed sheets to find omissions that a database comparison cannot catch.
+These counts describe the working review data. They include repeated plates, alternate releases and castles classified as cities. The separate town plan and 41 road records sit outside the terrain counts. Three roads belong to Inheritance, 23 to Middle-earth and 15 to Ice and Fire. Their release follows the evidence for each road. [The first matched comparison](../first-pass-comparison.md) records four approaches, the review with labels hidden and the remaining problems. The **95 settlement records are a floor**. The Eoam mark remains uncertain. Inspect other classifications for settlements, crossings, gates, ruins and landmarks. Begin with the printed sheets to find omissions that a database comparison cannot catch.
 
 ## Work across all four before polishing one
 
 1. In parallel, assign one source reviewer per world. Each checks a complete region at a time against the user's edition, its plates, relevant author material and saved views. Rotate reviewers for the independent comparison. Follow the [model selection rules](ROADMAP.md#choosing-subagent-models). Choose a stronger reviewer from the outset for hard cases or upgrade a specific assignment when the evidence or visual quality warrants it. Return to a lighter model for routine work.
 2. Compare all four full maps first. Use one continuous descent per world as an early diagnostic. Work across woodland or valley, coastal or river, and fortified or mountain settings in the next batches. Make a second circuit for outlying regions and small settlements. Save the remaining gaps per sheet after each circuit. Finish and sign off in goal order. Use the revised ceiling and protected allocations in the [roadmap](ROADMAP.md#sequential-execution-and-credit-reserve).
-3. Maintain a [private factual description and drawing decisions](docs/four-world-review.md#private-research-for-building-each-place) for **every** place. Keep this research out of the reader. Give each supported place an immediately legible form. For a known settlement without a plan, illustrate anonymous houses, gardens and local paths using its region’s forms and materials. Follow the known shore, road, slope or valley. Keep illustrative features separate from named places, verified roads and journeys. Label the layout as illustrative. Use an area or local inset for an uncertain site and explain every omission.
+3. Maintain a [private factual description and drawing decisions](../four-world-review.md#private-research-for-building-each-place) for **every** place. Keep this research out of the reader. Give each supported place an immediately legible form. For a known settlement without a plan, illustrate anonymous houses, gardens and local paths using its region’s forms and materials. Follow the known shore, road, slope or valley. Keep illustrative features separate from named places, verified roads and journeys. Label the layout as illustrative. Use an area or local inset for an uncertain site and explain every omission.
 4. Keep a working table for the next reviewer. Assign each finding to one place or feature ID and record it alongside that series’ checklist. Reconcile the list against new imports and remove stale approvals when geometry changes.
 
 | Feature ID and sheet | Book, scene or plate control | First safe position and confidence | What the reader can recognize | Capture, width and revision | Decision and remaining work |
@@ -48,7 +50,7 @@ For each site link a short reference sheet to its feature record. Include a view
 
 ## Share the tools and preserve each world's character
 
-The [common chart](engine/terrain/chart.ts) can combine a settlement with its woodland, a river crossing or a printed plan. Keep extending these shared tools. Clear only supported roads and footprints. A woodland town should retain its forest, a gate should interrupt its wall and a bridge should join two usable banks.
+The [common chart](../../engine/terrain/chart.ts) can combine a settlement with its woodland, a river crossing or a printed plan. Keep extending these shared tools. Clear only supported roads and footprints. A woodland town should retain its forest, a gate should interrupt its wall and a bridge should join two usable banks.
 
 | Distance | Shared engine and assets | Series decisions |
 | --- | --- | --- |
@@ -62,7 +64,7 @@ Use the local edition to determine release. Printed geography and illustrated de
 
 ## Evidence required from each world
 
-- Compare each sheet to the running map in both directions. Account for missing labels, invented coast, misplaced features and unsupported detail. Include crossing continuity, shore placement, relief, forest extent and joined sheets. Verify a control excluded from each fit. Keep uncertain fits in [their own space](docs/map-spaces.md).
+- Compare each sheet to the running map in both directions. Account for missing labels, invented coast, misplaced features and unsupported detail. Include crossing continuity, shore placement, relief, forest extent and joined sheets. Verify a control excluded from each fit. Keep uncertain fits in [their own space](../map-spaces.md).
 - Check all records cheaply for safe release, search destination, usable framing, water and ground contact. Inspect every settlement and non-city destination in context at both widths. Use compact regional contact sheets keyed to feature IDs. Check each river, route, forest and ridge along its extent. Revisit illegible or ambiguous views individually. A list of IDs or a passing build cannot close the review.
 - At **1,280 and 680 CSS pixels**, check every place at the scales where it should be legible. Compare matched before and after views for each change, every distinct treatment, each failure and the original six approaches per series. The six are regression tests, never a limit on coverage. Capture overview, region and approach. Disable names and surface textures for the silhouette check. Hand the reviewer a shuffled selection and ask which setting and approach each shows. Record misses and retest. Restore labels and check search and card placement. Use existing captures when framing matches. Avoid generating concept images for routine checks.
 - Test immediately before, after and back across each new reveal. Rewind during a delayed load and a moving descent. Check geometry, naming, aliases, search, cards, history, requests and saved progress. Verify stable bookmarks and no world crossover. Record performance at both widths.

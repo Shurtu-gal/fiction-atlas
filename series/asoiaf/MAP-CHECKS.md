@@ -1,6 +1,6 @@
 # Ice and Fire · map review checklist
 
-**Internal working file. Contains later geography.** [Goal 7](../../GOAL-7.md) · [Settlement designs and evidence](FIRST-PASS.md) · [Source decisions](SOURCES.md) · [Reviewed records](review.json)
+**Internal working file. Contains later geography.** [Goal 7](../../docs/archive/GOAL-7.md) · [Settlement designs and evidence](FIRST-PASS.md) · [Source decisions](SOURCES.md) · [Reviewed records](review.json)
 
 ## Regional roads
 

@@ -1,12 +1,10 @@
 # Fiction Atlas
 
-[All goal files](GOAL.md) · [Roadmap](ROADMAP.md) · [Overarching goal](OVERARCHING-GOAL.md) · [Shared engine](docs/shared-engine.md) · [Open the local atlas](http://127.0.0.1:4173/)
+[Current handoff](HANDOFF.md) · [Supplied references](references/references.md) · [Shared engine](docs/shared-engine.md) · [Earlier plans](docs/archive/GOAL.md)
 
-**First-pass reviews** · [Inheritance](GOAL-5.md) · [Middle-earth](GOAL-6.md) · [Ice and Fire](GOAL-7.md) · [Map checklists and acceptance criteria](FIRST-PASS.md)
+The four map packs are Malazan, Inheritance, Middle-earth and A Song of Ice and Fire. The reader guide below covers Malazan.
 
 ## Malazan reader
-
-[Goal 1 and verification](GOAL-1.md) · [Earlier brief](GOAL-ORIGINAL.md)
 
 A local atlas for the ten *Malazan Book of the Fallen* novels. Each volume has its own bookmark, opening maps and index of places named so far. Set **Completed through** to the last section you finished. Choose **Not started** before the prologue. Chapter 14 includes the end of Chapter 14. The ten books have 273 reading positions in this edition. Selecting one book leaves the others untouched.
 

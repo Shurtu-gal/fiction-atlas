@@ -1,6 +1,8 @@
 # Goal 2B · Medieval art direction and rendering quality
 
-Approved 24 December 2026 · [All goals](ROADMAP.md) · [Shared engine evidence](docs/goal2-verification.md)
+> Historical record. The [current handoff](../../HANDOFF.md) supersedes these goals, budgets and deadlines.
+
+Approved 24 December 2026 · [All goals](ROADMAP.md) · [Shared engine evidence](../goal2-verification.md)
 
 Transform Fiction Atlas into a continuous illustrated 3D map. Keep a painterly miniature landscape as the dominant identity. Borrow pen-and-ink clarity for the distant chart and material realism at close range. Use the three reader-supplied views of Darujhistan as art direction. Follow the published plates for geography.
 

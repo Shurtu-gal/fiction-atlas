@@ -1,6 +1,8 @@
 # Goal 2 · One engine, readable water and detailed landscapes
 
-[Roadmap](ROADMAP.md) · [Implementation plan](docs/superpowers/plans/2026-12-24-shared-engine.md) · [Current build](http://127.0.0.1:4173/)
+> Historical record. The [current handoff](../../HANDOFF.md) supersedes these goals, budgets and deadlines.
+
+[Roadmap](ROADMAP.md) · [Implementation plan](../superpowers/plans/2026-12-24-shared-engine.md) · [Current build](http://127.0.0.1:4173/)
 
 **Reader test.** At full-world scale I can identify Lake Azur and the shape of the coast. I can follow a river inland, zoom toward Darujhistan, see the water pass under a bridge, turn the camera and return to the same overview. At every point the map includes only the geography and story layers allowed by my reading position.
 

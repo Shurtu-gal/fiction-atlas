@@ -1,5 +1,7 @@
 # Build the complete Malazan reading atlas
 
+> Historical record. The [current handoff](../../HANDOFF.md) supersedes these goals, budgets and deadlines.
+
 Transform my existing Malazan atlas into a beautiful, source-verified, spoiler-safe interactive companion for all ten *Malazan Book of the Fallen* novels.
 
 **HARD DEADLINE — 3:00 AM IST, 17 December 2026. Maximum two additional hours of work.** Use 2:58 AM IST as the operational cutoff. Stop all work by then, including delegated tasks. Reserve the final ten minutes for verification and handoff. Do not extend the deadline automatically.

@@ -1,6 +1,6 @@
 # Middle-earth · first geographic atlas
 
-**Historical baseline.** [Goal 6](../GOAL-6.md) is reopened for the [expanded visual and source review](../FIRST-PASS.md). The results below describe the earlier build.
+**Historical baseline.** [Goal 6](archive/GOAL-6.md) is reopened for the [expanded visual and source review](archive/FIRST-PASS.md). The results below describe the earlier build.
 
 [Source register and registration](../series/middle-earth/SOURCES.md) · [Reviewed data](../series/middle-earth/review.json) · [Local atlas](http://127.0.0.1:4173/?world=middle-earth)
 
@@ -18,6 +18,6 @@ The handoff release in `.review/goal6/verified-build/` has manifest digest `54c8
 
 The Hobbiton approach now uses the Water and an unoccupied slope before the first chapter. The later view adds turf homes, lanes, garden walls and the field below the Hill. The first capture exposed a clipped grass edge near the Water. The wash now ends above the river.
 
-Checked both widths (1280 and 680 by 850) with `tests/atlas-approaches.spec.ts` against the production preview. Inspected the world, region and close views in `.review/joint3/`. The checks include both directions of the release, removal of the prior detail, the correct series requests, four ground scans and browser rendering errors. `tests/approach-releases.test.ts` checks both series across all 347 reading positions, including carry-forward. The local bend and lane heights are illustrative. Smaller roads and the regional approach remain open. This is one site in the wider [first-pass review](../FIRST-PASS.md).
+Checked both widths (1280 and 680 by 850) with `tests/atlas-approaches.spec.ts` against the production preview. Inspected the world, region and close views in `.review/joint3/`. The checks include both directions of the release, removal of the prior detail, the correct series requests, four ground scans and browser rendering errors. `tests/approach-releases.test.ts` checks both series across all 347 reading positions, including carry-forward. The local bend and lane heights are illustrative. Smaller roads and the regional approach remain open. This is one site in the wider [first-pass review](archive/FIRST-PASS.md).
 
 [Regional Shire comparison](../series/middle-earth/SHIRE-CHECK.md) · Six solid roads, the river mouth, the pool and the small northern stream are registered on the Prologue sheet. Both widths passed a held rewind from the inhabited approach. The corrected desktop camera keeps both ends of the bridge in frame. The printed lane and standing crossing remain separate from the story path.

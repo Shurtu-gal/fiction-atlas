@@ -1,6 +1,6 @@
 # Alagaësia · map review checklist
 
-**Internal working file. Contains later geography.** [Goal 5](../../GOAL-5.md) · [Settlement designs and evidence](FIRST-PASS.md) · [Source decisions](SOURCES.md) · [Reviewed records](review.json)
+**Internal working file. Contains later geography.** [Goal 5](../../docs/archive/GOAL-5.md) · [Settlement designs and evidence](FIRST-PASS.md) · [Source decisions](SOURCES.md) · [Reviewed records](review.json)
 
 This is a snapshot of the current records, including repeated locations. A feature box stays open until its placement and rendering pass comparison at the applicable scales. The sheet audit below records the evidence and what still needs a retest.
 

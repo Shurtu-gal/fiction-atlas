@@ -1,6 +1,6 @@
 # Shared Fiction Atlas engine implementation plan
 
-> **For agentic workers:** Use superpowers:executing-plans to implement approved milestones one at a time under the [sequencing and reserve rules](../../../ROADMAP.md#sequential-execution-and-credit-reserve). Mark the boxes as each check passes.
+> **For agentic workers:** Use superpowers:executing-plans to implement approved milestones one at a time under the [sequencing and reserve rules](../../archive/ROADMAP.md#sequential-execution-and-credit-reserve). Mark the boxes as each check passes.
 
 **Goal:** Preserve the running Malazan atlas while introducing a reusable engine, scale-aware water everywhere and a visible art upgrade in two contrasting landscapes.
 
@@ -8,7 +8,7 @@
 
 **Tech stack:** TypeScript, Vite, Three.js, Node tests, Playwright, optional Blender and offline texture processing.
 
-**Spec:** [Goal 2](../../../GOAL-2.md) · [Roadmap](../../../ROADMAP.md)
+**Spec:** [Goal 2](../../archive/GOAL-2.md) · [Roadmap](../../archive/ROADMAP.md)
 
 ## Global constraints
 
@@ -16,7 +16,7 @@
 - Use one continuous canvas. Preserve free pan, zoom, automatic tilt, manual rotation, overview restoration and reduced motion. Retain optional clouds and the distinction between permanent and changing geography.
 - Keep private source files, research, fixture and future chapter assets out of the production reader. Reuse current snapshots. Keep the per-series compiler offline.
 - Each milestone ends in a working build. Prefer a small compatibility wrapper over changing every caller at once. Retire temporary wrappers once callers and tests have migrated. No new series content in this goal.
-- Use the [model and cost guidance](../../../ROADMAP.md#working-method). Use screenshots of the running product for art review. Avoid a separate paid visual review of every reading position.
+- Use the [model and cost guidance](../../archive/ROADMAP.md#working-method). Use screenshots of the running product for art review. Avoid a separate paid visual review of every reading position.
 
 ## Review focus
 
@@ -85,7 +85,7 @@ interface SeriesPack {
 
 **Interfaces** `chooseWaterStyle(sample: ProjectedWater, previous?: WaterStyle): WaterStyle` in `water-detail.ts`. The sample contains the authorized feature's importance, projected area, local channel width and connected visible length in CSS pixels. Return a style of `hidden`, `symbol`, `line`, `fill` or `banks` plus blend weights. Camera projection supplies geometry error and dictates refinement independently.
 
-- [x] Write table tests for all thresholds in [the spec](../../../GOAL-2.md#b-apply-one-water-system-across-the-entire-existing-atlas). Include the same lake at 1× and 2× pixel density, a 2 px landmark, a 2 px pond and a long narrow channel. Check a sequence of widths 2, 4.2, 3.8, 4.1, 3.2, 2.8 produces line, banks, banks, banks, banks, line. Confirm the policy test fails before writing it.
+- [x] Write table tests for all thresholds in [the spec](../../archive/GOAL-2.md#b-apply-one-water-system-across-the-entire-existing-atlas). Include the same lake at 1× and 2× pixel density, a 2 px landmark, a 2 px pond and a long narrow channel. Check a sequence of widths 2, 4.2, 3.8, 4.1, 3.2, 2.8 produces line, banks, banks, banks, banks, line. Confirm the policy test fails before writing it.
 - [x] Project segment widths across the stream normal using the camera and CSS viewport. Use the diameter of a circle of equal projected area for compact basins, keeping long narrow reaches eligible for a line. Keep significance and area distinct. Measure size before viewport clipping to avoid shrinking a lake as it leaves the screen. Clip actual draws and keep related tributaries connected.
 - [x] Simplify shared boundaries together with locked junctions and islands. Choose the coarsest level under the projected error target. Carry the previous state per feature and camera, crossfade within a short transition and respect reduced motion. Reset hidden states on rewind and never crossfade future facts back onto the screen. Suppress subpixel detail in the base map, material and water mesh together. Render selection and lettering separately.
 - [x] Run `node --test tests/water-detail.test.ts` and `npm run test:e2e -- water-zoom.spec.ts daru-navigation.spec.ts lettering.spec.ts`. Check a slow zoom reversal, mixed near and far reaches in an oblique view, split-window resize, a rotated return, and a hidden lake. Compare sampled screen pixels with predicted geometry, including the disappearance of decorative contours at world scale. Tune and record thresholds.
@@ -94,7 +94,7 @@ interface SeriesPack {
 
 **Files** Add `assets/catalog.json`, `assets/shaders/`, `assets/vegetation/`, `assets/architecture/`, `engine/series/style.ts` and `tests/asset-reuse.test.ts`. Create `engine/materials/catalog.ts`, `engine/terrain/ground.ts`, `engine/renderer/vegetation.ts`, `assets/materials/credits.md`, `series/malazan/scene/style.ts`, `tests/materials.test.ts` and `tests/terrain-art.spec.ts`. Adapt `src/architectural-materials.ts` and the release checker. Keep sources and processed exports individually attributable.
 
-**Interfaces** `resolveStyle(profile: StyleProfile, context: ReleasedContext): ResolvedStyle` resolves the shared defaults and increasingly local role overrides in the order in [the charter](../../../GOAL-2.md#how-a-series-uses-the-engine-and-library). Define the types in `engine/series/style.ts`. Resolved IDs point to typed, licensed catalogue entries. Only allow local resources with validated paths. `acquireSurface(id: string, tier: DetailTier): SurfaceLease` returns shared texture handles and `release(): void`. `DetailTier` is `overview`, `region` or `close`. `scatterVegetation(tile: TileBounds, seed: number, exclusions: GroundMask): PlantInstance[]` returns reproducible transforms in ground coordinates. Define the supporting types alongside each export.
+**Interfaces** `resolveStyle(profile: StyleProfile, context: ReleasedContext): ResolvedStyle` resolves the shared defaults and increasingly local role overrides in the order in [the charter](../../archive/GOAL-2.md#how-a-series-uses-the-engine-and-library). Define the types in `engine/series/style.ts`. Resolved IDs point to typed, licensed catalogue entries. Only allow local resources with validated paths. `acquireSurface(id: string, tier: DetailTier): SurfaceLease` returns shared texture handles and `release(): void`. `DetailTier` is `overview`, `region` or `close`. `scatterVegetation(tile: TileBounds, seed: number, exclusions: GroundMask): PlantInstance[]` returns reproducible transforms in ground coordinates. Define the supporting types alongside each export.
 
 - [x] Test that an overview requests no fine scans, entering one site twice reuses live assets, and a disposed lease ignores late deliveries. Assert seeded placements survive camera motion and exclude crossings, streets, water and roofs. Run the new tests and confirm missing implementations fail.
 - [x] Add a reuse test that builds two bridge variants with the same arch and stone handles. Assert identical shared geometry and base texture identities, independent tint and scale, different rooflines, no cross-pack private requests and no access to a hidden replacement. Release the first lease and confirm the second still renders. After the last owner releases a resource it must be eligible for eviction. Run `node --test tests/asset-reuse.test.ts` before and after wiring the catalogue to the renderer.
@@ -114,6 +114,6 @@ interface SeriesPack {
 - [x] Use the project development runner for tests importing source modules. For production-only browser checks, serve the fresh build on an unused local port with the preview configuration. Run `npx playwright test -c tests/goal2-preview.config.ts` against the production app. Cover city continuity, camera, routes, rewind, delayed loads, failed loads, search, spoiler isolation, materials and performance. Record failures by environment. A blank WebGL canvas with working labels fails.
 - [x] Replay the same world, regional, city and natural landscape poses at 1440×900 and 680×870. Record a continuous approach and return at each width. Capture a threshold reversal at 1× and 2× pixel ratio. Compare visible results and geometry samples. Use matching hardware and browser settings. Mark software rendering separately.
 - [x] Repeat ten journeys. Record the metrics in the charter, investigate sustained resource growth and fix regressions. Confirm idle rendering settles. Rerun the affected checks after every correction.
-- [x] Write the review with actual pass counts, before and after evidence, remaining approximations, and work deferred to Goal 3. Leave this build running locally for review. Record Goal 2 as finished only when verified. Apply the [roadmap handoff](../../../ROADMAP.md#sequential-execution-and-credit-reserve) before starting a subsequent goal. Planning alone does not authorize execution.
+- [x] Write the review with actual pass counts, before and after evidence, remaining approximations, and work deferred to Goal 3. Leave this build running locally for review. Record Goal 2 as finished only when verified. Apply the [roadmap handoff](../../archive/ROADMAP.md#sequential-execution-and-credit-reserve) before starting a subsequent goal. Planning alone does not authorize execution.
 
 [Completed run and adjustments](../../goal2-verification.md) · [Water ownership and projected detail](../../goal2-water.md). The vector boundaries and moving surface replace the proposed cache of high-resolution distance tiles. The production run used the existing local preview.

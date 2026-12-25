@@ -1,6 +1,6 @@
 # A Song of Ice and Fire sources
 
-[Goal 7](../../GOAL-7.md) · [Settlement evidence](FIRST-PASS.md) · [Map checklist](MAP-CHECKS.md) · [Reviewed data](review.json)
+[Goal 7](../../docs/archive/GOAL-7.md) · [Settlement evidence](FIRST-PASS.md) · [Map checklist](MAP-CHECKS.md) · [Reviewed data](review.json)
 
 ## Five-volume map register
 

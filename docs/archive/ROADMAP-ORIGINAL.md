@@ -1,5 +1,7 @@
 Three textures are just samples. We're going to need a **shared material and architectural library** that can grow with every fictional world.
 
+> Historical record. The [current handoff](../../HANDOFF.md) supersedes these goals, budgets and deadlines.
+
 ## 1. Shared asset library
 
 | Category | Materials and assets |

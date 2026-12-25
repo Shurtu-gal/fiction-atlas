@@ -1,6 +1,6 @@
 # First comparison across three worlds
 
-[Goal index](../GOAL.md) · [Common standard](../FIRST-PASS.md) · [Current roadmap](../ROADMAP.md)
+[Goal index](archive/GOAL.md) · [Common standard](archive/FIRST-PASS.md) · [Current roadmap](archive/ROADMAP.md)
 
 **Internal review. Contains geography and architectural evidence from later books.** The browser reads only the selected series and reading position. The private captures and book pages stay outside the release.
 

@@ -13,7 +13,7 @@ These are opening samples from the Goal 4 build. Each uses one reviewed part of 
 - The same renderer opens each approved recipe from the series picker. The atlas keeps separate bookmarks. Direct links use the world ID. The browser receives a chart and the selected checkpoint. A switch clears old controls, pending requests and the scene. A failed load can be retried.
 - The register includes source-backed locations, approximations and reports. Five of the twelve Inheritance places depend on the prose. They are absent from the permanent chart and the starting checkpoint. Story time is printed separately from the source citation. The complete timeline and cross-volume history are later work.
 - A long route initially ran past the edge of the screen. It now fits beside the card and keeps the route visible during descent. The Shire walk has an approximate bend west of Hobbiton to cross the Water. Only the named endpoints are selectable. Intermediate points do not imply a surveyed trail.
-- Settlements use repeatable clusters of small buildings, a track and planted groups. These are illustrative. They do not establish street plans, local building styles or exact house positions. More specific architecture and material variation remain part of [9B](../GOAL-9B.md).
+- Settlements use repeatable clusters of small buildings, a track and planted groups. These are illustrative. They do not establish street plans, local building styles or exact house positions. More specific architecture and material variation remain part of [9B](archive/GOAL-9B.md).
 
 ## Checks
 

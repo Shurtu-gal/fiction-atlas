@@ -1,6 +1,6 @@
 # A Song of Ice and Fire first-pass atlas brief
 
-[Goal 7](../../GOAL-7.md) · [Map checklist](MAP-CHECKS.md) · [Shared review criteria](../../FIRST-PASS.md)
+[Goal 7](../../docs/archive/GOAL-7.md) · [Map checklist](MAP-CHECKS.md) · [Shared review criteria](../../docs/archive/FIRST-PASS.md)
 
 **Internal planning · Spoilers through book 5.** See the [implemented approaches and passage notes](SITE-PLANS.md) and [visual review](../../docs/settlement-comparison.md). The wider geographic checks remain open.
 

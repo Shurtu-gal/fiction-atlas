@@ -1,18 +1,20 @@
 # Goal 5 · Inheritance Cycle
 
-**Visual review reopened across the entire atlas.** Follow the [four-world review](docs/four-world-review.md) from whole sheets through regions to every place. Keep earlier technical checks as baseline evidence.
+> Historical record. The [current handoff](../../HANDOFF.md) supersedes these goals, budgets and deadlines.
 
-[Joint review and remaining evidence](docs/joint-review.md) · [Settlement findings](docs/inheritance-town-review.md) · [Country findings](docs/inheritance-country-review.md)
+**Visual review reopened across the entire atlas.** Follow the [four-world review](../four-world-review.md) from whole sheets through regions to every place. Keep earlier technical checks as baseline evidence.
+
+[Joint review and remaining evidence](../joint-review.md) · [Settlement findings](../inheritance-town-review.md) · [Country findings](../inheritance-country-review.md)
 
 Require a [web and artwork review](FIRST-PASS.md#research-before-modelling-important-places) for every important place before modelling or signing it off. Verify the result against the book and the visual references.
 
-**Reopened for geography and visual identity.** [Goal index](GOAL.md) · [Technical baseline](docs/goal5-verification.md) · [First-pass standard](FIRST-PASS.md)
+**Reopened for geography and visual identity.** [Goal index](GOAL.md) · [Technical baseline](../goal5-verification.md) · [First-pass standard](FIRST-PASS.md)
 
 Make all four novels readable as one Alagaësia. A reader should be able to follow the valley to the coast, distinguish the lake cities and understand why the wooded north and southeastern mountains call for different kinds of settlement.
 
-**Internal design notes below include later geography.** [Settlement review and passages](series/inheritance/FIRST-PASS.md) · [Map checklist](series/inheritance/MAP-CHECKS.md) · [Local sources](series/inheritance/SOURCES.md)
+**Internal design notes below include later geography.** [Settlement review and passages](../../series/inheritance/FIRST-PASS.md) · [Map checklist](../../series/inheritance/MAP-CHECKS.md) · [Local sources](../../series/inheritance/SOURCES.md)
 
-[New site studies](series/inheritance/SITE-PLANS.md) · [Second browser comparison](docs/settlement-comparison.md) · [Latest survey, evidence and open checks](docs/settlement-survey.md)
+[New site studies](../../series/inheritance/SITE-PLANS.md) · [Second browser comparison](../settlement-comparison.md) · [Latest survey, evidence and open checks](../settlement-survey.md)
 
 ## Compare the illustrated map to the atlas
 
@@ -22,7 +24,7 @@ The saved *Eragon* overview has a recognizable coast and a clear interior desert
 
 Apply the [review criteria and related sources](FIRST-PASS.md#related-works-and-visual-references) to every valley, hamlet, forest, coast, mountain settlement, island and route between them. Check *Murtagh*, *The Fork, the Witch, and the Worm*, Paolini’s sketches and alternate maps, plus artists’ interpretations. Compare the woodland and river networks across editions. Verify names, story details and release dates against the reading edition. Record every gap, correction and retest by region. Use regionally appropriate illustrative layouts for known settlements without plans.
 
-Use [private research for every place](docs/four-world-review.md#private-research-for-building-each-place) to give it a readable approach, grounded forms and convincing scale. Keep texture upgrades for Goal 9B. Prioritise weak areas and improvements that carry across the region. Use the following examples to catch regressions. They cannot stand in for the rest of the map.
+Use [private research for every place](../four-world-review.md#private-research-for-building-each-place) to give it a readable approach, grounded forms and convincing scale. Keep texture upgrades for Goal 9B. Prioritise weak areas and improvements that carry across the region. Use the following examples to catch regressions. They cannot stand in for the rest of the map.
 
 | Descent | What readers should recognise throughout the descent |
 | --- | --- |

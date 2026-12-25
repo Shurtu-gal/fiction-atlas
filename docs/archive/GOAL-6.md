@@ -1,18 +1,20 @@
 # Goal 6 · The Lord of the Rings
 
-**Visual review reopened across the entire atlas.** Follow the [four-world review](docs/four-world-review.md) from whole sheets through regions to every place. Keep earlier technical checks as baseline evidence.
+> Historical record. The [current handoff](../../HANDOFF.md) supersedes these goals, budgets and deadlines.
 
-[Joint review and remaining evidence](docs/joint-review.md) · [Settlement findings](docs/middle-earth-town-review.md) · [Country findings](docs/middle-earth-country-review.md)
+**Visual review reopened across the entire atlas.** Follow the [four-world review](../four-world-review.md) from whole sheets through regions to every place. Keep earlier technical checks as baseline evidence.
+
+[Joint review and remaining evidence](../joint-review.md) · [Settlement findings](../middle-earth-town-review.md) · [Country findings](../middle-earth-country-review.md)
 
 Require a [web and artwork review](FIRST-PASS.md#research-before-modelling-important-places) for every important place before modelling or signing it off. Verify the result against the book and the visual references.
 
-**Reopened for geography and visual identity.** [Goal index](GOAL.md) · [Technical baseline](docs/goal6-verification.md) · [First-pass standard](FIRST-PASS.md)
+**Reopened for geography and visual identity.** [Goal index](GOAL.md) · [Technical baseline](../goal6-verification.md) · [First-pass standard](FIRST-PASS.md)
 
 Make the three volumes legible by their roads, crossings, changing countryside and settlements. A reader should be able to see why the route follows a valley, where a road meets water, and how an approach changes from the Shire to the mountains and Gondor.
 
-**Internal design notes below include later geography.** [Settlement review and passages](series/middle-earth/FIRST-PASS.md) · [Map checklist](series/middle-earth/MAP-CHECKS.md) · [Local sources](series/middle-earth/SOURCES.md)
+**Internal design notes below include later geography.** [Settlement review and passages](../../series/middle-earth/FIRST-PASS.md) · [Map checklist](../../series/middle-earth/MAP-CHECKS.md) · [Local sources](../../series/middle-earth/SOURCES.md)
 
-[New site studies](series/middle-earth/SITE-PLANS.md) · [Second browser comparison](docs/settlement-comparison.md) · [Latest survey, evidence and open checks](docs/settlement-survey.md)
+[New site studies](../../series/middle-earth/SITE-PLANS.md) · [Second browser comparison](../settlement-comparison.md) · [Latest survey, evidence and open checks](../settlement-survey.md)
 
 ## Compare the sheets to the atlas
 
@@ -22,7 +24,7 @@ The saved overview establishes the long ranges, but the reader cannot follow the
 
 Apply the [review criteria and related sources](FIRST-PASS.md#related-works-and-visual-references) to every settlement, lane, crossing, forest margin, pass, refuge and coastline. Check *The Hobbit*, *The Silmarillion*, *Unfinished Tales*, the Great Tales, Fonstad’s atlas, illustrations and adaptations. Record the age and version of each comparison. Keep earlier geography in its own time and space. Verify names, story details and release dates against the reading edition. Record every gap, correction and retest by region. Use regionally appropriate illustrative layouts for known settlements without plans.
 
-Use [private research for every place](docs/four-world-review.md#private-research-for-building-each-place) to give it a readable approach, grounded forms and convincing scale. Keep texture upgrades for Goal 9B. Prioritise weak areas and improvements that carry across the region. Use the following examples to catch regressions. They cannot stand in for the rest of the map.
+Use [private research for every place](../four-world-review.md#private-research-for-building-each-place) to give it a readable approach, grounded forms and convincing scale. Keep texture upgrades for Goal 9B. Prioritise weak areas and improvements that carry across the region. Use the following examples to catch regressions. They cannot stand in for the rest of the map.
 
 | Descent | What readers should recognise throughout the descent |
 | --- | --- |

@@ -1,6 +1,6 @@
 # Adding a world to Fiction Atlas
 
-The reader handles one series at a time. [The roadmap](../ROADMAP.md) lists the publication order. Use the [Estuary test world](../tests/fixtures/estuary/) as a small example and [the Malazan pack](../series/malazan/) as the worked example.
+The reader handles one series at a time. [The roadmap](archive/ROADMAP.md) lists the publication order. Use the [Estuary test world](../tests/fixtures/estuary/) as a small example and [the Malazan pack](../series/malazan/) as the worked example.
 
 ## What belongs in a pack
 

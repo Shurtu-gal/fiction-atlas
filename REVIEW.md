@@ -1,8 +1,10 @@
 # Malazan reading atlas · 17 December 2026
 
-[Open the local atlas](http://127.0.0.1:4173/) · [Coverage by volume](COVERAGE.md) · [Compare the illustrations](.review/compare.html) · [Session goal](GOAL.md)
+[Open the local atlas](http://127.0.0.1:4173/) · [Coverage by volume](COVERAGE.md) · [Compare the illustrations](.review/compare.html) · [Session goal](docs/archive/GOAL.md)
 
-**Session handoff.** The two-hour limit ends at 2:58 AM IST on 17 December. The passing build is ready for reading. Work will stay paused until requested. The independent passage checks were performed by separate AI reviewers. The human reader comparison is still open.
+**Historical test report.** See the [current handoff](HANDOFF.md) for recent failures. The following notes describe the earlier build.
+
+The earlier session ended on 17 December. The independent passage checks were performed by separate AI reviewers. The human reader comparison is still open.
 
 ## What you can rely on
 

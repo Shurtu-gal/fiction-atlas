@@ -1,19 +1,21 @@
 # Goal 2 · Physical maps of four worlds
 
-**First review ready.** [Open the local map comparison](.review/maps-2/index.html) in a browser. Drag the divider, use the arrow keys or switch between Before and After. Each world has an overview and an enlarged region at desktop and split-window sizes. The comparison includes permanent geography. The optional reading screenshots contain *Gardens of the Moon* material through Chapter 2.
+> Historical record. The [current handoff](../../HANDOFF.md) supersedes these goals, budgets and deadlines.
+
+**First review ready.** [Open the local map comparison](../../.review/maps-2/index.html) in a browser. Drag the divider, use the arrow keys or switch between Before and After. Each world has an overview and an enlarged region at desktop and split-window sizes. The comparison includes permanent geography. The optional reading screenshots contain *Gardens of the Moon* material through Chapter 2.
 
 ### What to inspect
 
 | World | Changes in this pass | Open questions |
 | --- | --- | --- |
-| [Malazan](series/malazan/SEVEN-CITIES.md) | Seven Cities has facing bays, straits, island groups, distinct lowlands, wooded belts and five checked outlets. Six label paths now follow their features more closely in Seven Cities, Quon Tali and Genabackis. | Smaller settlements on the sheets, the eastern interior and southern islands still need review. Western Lether and the other continents need comparable work. |
-| [Inheritance](series/inheritance/MAP-CHECKS.md) | Follow the skerries and Spine, the Toark crossing, northern forest openings, Hadarac and the Beor valleys. The northern and eastern edges now fade where the map ends. | The eastern and southern limits remain open. Compare the forest density and the relative scale of the Beors with the wider Elëa references. |
-| [Middle-earth](series/middle-earth/SOURCES.md#physical-geography-first-review) | The western bays and estuaries, central ranges, woods, Anduin tributaries and southern coast were re-registered. | Survey margins still show at the northern and southern sheet limits. Earlier ages and distant lands require separate evidence and frames. |
-| [A Song of Ice and Fire](series/asoiaf/EASTERN-EDGE.md) | The large masked corner east of the novel sheets now contains the extended Essos mainland, eastern range, Jade Sea and island passages. Compare the western inlets, Valyrian shores and inland lakes too. | The far east is compressed to fit the chart. Sothoryos and Ulthos have separate open limits. Full continental outlines are unresolved. |
+| [Malazan](../../series/malazan/SEVEN-CITIES.md) | Seven Cities has facing bays, straits, island groups, distinct lowlands, wooded belts and five checked outlets. Six label paths now follow their features more closely in Seven Cities, Quon Tali and Genabackis. | Smaller settlements on the sheets, the eastern interior and southern islands still need review. Western Lether and the other continents need comparable work. |
+| [Inheritance](../../series/inheritance/MAP-CHECKS.md) | Follow the skerries and Spine, the Toark crossing, northern forest openings, Hadarac and the Beor valleys. The northern and eastern edges now fade where the map ends. | The eastern and southern limits remain open. Compare the forest density and the relative scale of the Beors with the wider Elëa references. |
+| [Middle-earth](../../series/middle-earth/SOURCES.md#physical-geography-first-review) | The western bays and estuaries, central ranges, woods, Anduin tributaries and southern coast were re-registered. | Survey margins still show at the northern and southern sheet limits. Earlier ages and distant lands require separate evidence and frames. |
+| [A Song of Ice and Fire](../../series/asoiaf/EASTERN-EDGE.md) | The large masked corner east of the novel sheets now contains the extended Essos mainland, eastern range, Jade Sea and island passages. Compare the western inlets, Valyrian shores and inland lakes too. | The far east is compressed to fit the chart. Sothoryos and Ulthos have separate open limits. Full continental outlines are unresolved. |
 
 The relief combines ridge axes, shaded slopes, simulated drainage and bank colour. The shapes between surveyed points and the heights are illustrations. The comparison uses the same camera coordinates for each pair, so a revised coastline can move within the frame. The tests protect ports, river mouths, crossings and narrow capes. The label audit still flags the Pockface Islands because the group name crosses its channel. The registration test checks the two land spans and the gap.
 
-**Mobile landmark.** Moon’s Spawn is an original 3D model hovering above the active relief with a separate ground shadow. It appears at four direct observations. The atlas changes its position by reading checkpoint and leaves gaps between sightings. Its visual scale and offsets are schematic. The [internal evidence table](series/malazan/source-audit.md#moons-spawn-observations) contains later spoilers.
+**Mobile landmark.** Moon’s Spawn is an original 3D model hovering above the active relief with a separate ground shadow. It appears at four direct observations. The atlas changes its position by reading checkpoint and leaves gaps between sightings. Its visual scale and offsets are schematic. The [internal evidence table](../../series/malazan/source-audit.md#moons-spawn-observations) contains later spoilers.
 
 ### Repeating the review
 

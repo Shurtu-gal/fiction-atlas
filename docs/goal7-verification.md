@@ -1,6 +1,6 @@
 # Ice and Fire · partial verification
 
-[Goal 7](../GOAL-7.md) · [Settlement review](../series/asoiaf/FIRST-PASS.md) · [Sheet checks](../series/asoiaf/MAP-CHECKS.md) · [Sources](../series/asoiaf/SOURCES.md)
+[Goal 7](archive/GOAL-7.md) · [Settlement review](../series/asoiaf/FIRST-PASS.md) · [Sheet checks](../series/asoiaf/MAP-CHECKS.md) · [Sources](../series/asoiaf/SOURCES.md)
 
 **Open.** The saved five-volume build established a technical baseline at `35f7007`. Viewpoint labels and reported control have separate checks in `6cfc1a6` and `ad3e1ac`. The five books have 344 narrative sections, including 337 viewpoint chapters, five prologues and two epilogues. Including five starts gives 349 reading positions. The initial review data has 98 place records and 18 selected observations. Those observations do not establish complete scene coverage.
 

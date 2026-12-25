@@ -1,6 +1,6 @@
 # Middle-earth · map review checklist
 
-**Internal working file. Contains later geography.** [Goal 6](../../GOAL-6.md) · [Settlement designs and evidence](FIRST-PASS.md) · [Source decisions](SOURCES.md) · [Reviewed records](review.json)
+**Internal working file. Contains later geography.** [Goal 6](../../docs/archive/GOAL-6.md) · [Settlement designs and evidence](FIRST-PASS.md) · [Source decisions](SOURCES.md) · [Reviewed records](review.json)
 
 ## Westlands physical geography follow-up
 

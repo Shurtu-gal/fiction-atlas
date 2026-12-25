@@ -1,6 +1,6 @@
 # Middle-earth first-pass coverage brief
 
-[Goal 6](../../GOAL-6.md) · [Map checklist](MAP-CHECKS.md) · [Shared review criteria](../../FIRST-PASS.md)
+[Goal 6](../../docs/archive/GOAL-6.md) · [Map checklist](MAP-CHECKS.md) · [Shared review criteria](../../docs/archive/FIRST-PASS.md)
 
 **Internal review. Spoilers for all three volumes, including the end of the war and the return to the Shire.** See the [implemented approaches and passage notes](SITE-PLANS.md) and [visual review](../../docs/settlement-comparison.md). The wider geographic checks remain open.
 

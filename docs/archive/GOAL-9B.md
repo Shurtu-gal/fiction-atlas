@@ -1,10 +1,12 @@
 # Goal 9B · Final artwork and performance review
 
+> Historical record. The [current handoff](../../HANDOFF.md) supersedes these goals, budgets and deadlines.
+
 Require a [web and artwork review](FIRST-PASS.md#research-before-modelling-important-places) for every important place before modelling or signing it off. Verify the result against the book and the visual references.
 
 Recheck [every place](OVERARCHING-GOAL.md#the-standard-applies-to-every-place), including places that already received detailed artwork in Goals 5–7. Start from the [approved silhouettes and terrain relationships](FIRST-PASS.md) for each world. Compare identical views with materials on and off. Preserve the forms and chapter gates while adding individual structures, detailed vegetation, materials and light. Check each series against its own reference studies and performance baseline.
 
-Make every built atlas readable and convincing through the full descent, from a moving overview to the closest supported view. Use the measurements from Goal 9 and the city and terrain captures from [Goal 2B](docs/goal2b-verification.md) as baselines. Passing the earlier material checks established that surfaces could be shared. The user's later assessment leaves visual quality open.
+Make every built atlas readable and convincing through the full descent, from a moving overview to the closest supported view. Use the measurements from Goal 9 and the city and terrain captures from [Goal 2B](../goal2b-verification.md) as baselines. Passing the earlier material checks established that surfaces could be shared. The user's later assessment leaves visual quality open.
 
 ## Match the reader’s three references
 
@@ -20,7 +22,7 @@ Then rotate to the opposite side and descend. Check for blank backs, repeating b
 - Inspect the worst cases in the running atlas. Start with flat roofs, featureless walls and ground, repeating stone, dense and sparse tree stands, distant rivers, lake contours, ports and the seam between town and region. Include at least one oblique grazing angle. Test a late and an early state of a changed place.
 - Keep measurements for cold start, warm return, frame times including the 95th percentile, visible triangles, texture residency, bytes and the number of resources after repeated travel. Keep device, pixel ratio, route, checkpoint and viewport fixed. A different device needs a new baseline.
 
-Preserve these [Goal 3 review cases](docs/goal3-verification.md) in the comparison set. Malaz City and Letheras have textured buildings, but roof repetition, verge transitions and the endings of narrow streets remain visible. The upper ends of rivers can look blunt at close range. Forests are denser but need less uniform crowns and a better transition to the grass. Compare the unplaced inset edges with the main world. A history change must keep the same camera on the same place, even as the objects in view change.
+Preserve these [Goal 3 review cases](../goal3-verification.md) in the comparison set. Malaz City and Letheras have textured buildings, but roof repetition, verge transitions and the endings of narrow streets remain visible. The upper ends of rivers can look blunt at close range. Forests are denser but need less uniform crowns and a better transition to the grass. Compare the unplaced inset edges with the main world. A history change must keep the same camera on the same place, even as the objects in view change.
 
 ## Improve the material library and each world
 

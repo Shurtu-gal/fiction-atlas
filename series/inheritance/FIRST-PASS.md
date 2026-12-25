@@ -1,6 +1,6 @@
 # Alagaësia first-pass source-to-map review
 
-[Goal 5](../../GOAL-5.md) · [Map checklist](MAP-CHECKS.md) · [Shared review criteria](../../FIRST-PASS.md)
+[Goal 5](../../docs/archive/GOAL-5.md) · [Map checklist](MAP-CHECKS.md) · [Shared review criteria](../../docs/archive/FIRST-PASS.md)
 
 **Internal brief. Spoilers through *Inheritance*.** See the [implemented approaches and passage notes](SITE-PLANS.md) and [visual review](../../docs/settlement-comparison.md). The wider geographic checks remain open. The [settlement inventory](review.json) contains 38 settlement records, including one uncertain symbol. The [source register](SOURCES.md) identifies the four owned EPUBs and their plates. References use the local spine file's split number and one-based HTML paragraph index, including empty paragraphs. Chapter-level release means completion of the cited chapter.
 

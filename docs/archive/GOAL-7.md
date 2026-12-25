@@ -1,18 +1,20 @@
 # Goal 7 · A Song of Ice and Fire
 
-**Visual review reopened across the entire atlas.** Follow the [four-world review](docs/four-world-review.md) from whole sheets through regions to every place. Keep earlier technical checks as baseline evidence.
+> Historical record. The [current handoff](../../HANDOFF.md) supersedes these goals, budgets and deadlines.
 
-[Joint review and remaining evidence](docs/joint-review.md) · [Settlement findings](docs/asoiaf-town-review.md) · [Country findings](docs/asoiaf-country-review.md)
+**Visual review reopened across the entire atlas.** Follow the [four-world review](../four-world-review.md) from whole sheets through regions to every place. Keep earlier technical checks as baseline evidence.
+
+[Joint review and remaining evidence](../joint-review.md) · [Settlement findings](../asoiaf-town-review.md) · [Country findings](../asoiaf-country-review.md)
 
 Require a [web and artwork review](FIRST-PASS.md#research-before-modelling-important-places) for every important place before modelling or signing it off. Verify the result against the book and the visual references.
 
-**Open.** [Goal index](GOAL.md) · [Partial evidence](docs/goal7-verification.md) · [First-pass standard](FIRST-PASS.md)
+**Open.** [Goal index](GOAL.md) · [Partial evidence](../goal7-verification.md) · [First-pass standard](FIRST-PASS.md)
 
 Make both shores of the Narrow Sea usable across all five numbered novels. The reader should be able to distinguish a castle, a port, a pass and a river crossing from their setting, and understand which part of the land the available maps actually cover.
 
-**Internal design notes below include later geography.** [Settlement review and passages](series/asoiaf/FIRST-PASS.md) · [Map checklist](series/asoiaf/MAP-CHECKS.md) · [Local sources](series/asoiaf/SOURCES.md)
+**Internal design notes below include later geography.** [Settlement review and passages](../../series/asoiaf/FIRST-PASS.md) · [Map checklist](../../series/asoiaf/MAP-CHECKS.md) · [Local sources](../../series/asoiaf/SOURCES.md)
 
-[New site studies](series/asoiaf/SITE-PLANS.md) · [Second browser comparison](docs/settlement-comparison.md) · [Latest survey, evidence and open checks](docs/settlement-survey.md)
+[New site studies](../../series/asoiaf/SITE-PLANS.md) · [Second browser comparison](../settlement-comparison.md) · [Latest survey, evidence and open checks](../settlement-survey.md)
 
 ## Compare the sheets to the atlas
 
@@ -22,7 +24,7 @@ The saved overview draws a long, straight edge across the eastern landmass. Chec
 
 Apply the [review criteria and related sources](FIRST-PASS.md#related-works-and-visual-references) to every mapped region of Westeros and Essos, including small seats, ports, hinterlands, crossings, archipelagos and survey edges. Check *Fire & Blood*, *The Tales of Dunk & Egg*, *The World of Ice & Fire*, *The Lands of Ice and Fire*, adaptations and fan reconstructions. Distinguish enduring terrain from historical structures, political changes and artistic invention. Verify names, story details and release dates against the reading edition. Record every gap, correction and retest by region. Use regionally appropriate illustrative layouts for known settlements without plans.
 
-Use [private research for every place](docs/four-world-review.md#private-research-for-building-each-place) to give it a readable approach, grounded forms and convincing scale. Keep texture upgrades for Goal 9B. Prioritise weak areas and improvements that carry across the region. Use the following examples to catch regressions. They cannot stand in for the rest of the map.
+Use [private research for every place](../four-world-review.md#private-research-for-building-each-place) to give it a readable approach, grounded forms and convincing scale. Keep texture upgrades for Goal 9B. Prioritise weak areas and improvements that carry across the region. Use the following examples to catch regressions. They cannot stand in for the rest of the map.
 
 | Descent | What readers should recognise throughout the descent |
 | --- | --- |
