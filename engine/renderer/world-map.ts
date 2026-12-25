@@ -1482,7 +1482,11 @@ export class WorldMap {
         }
       }
     }
-    this.lettering.draw(width, height, zoom, this.mode === 'inset' ? 'inset' : city,
+    // Overview clears the selection immediately, but the withdrawing camera
+    // still sees the town. Keep chart roads and names off the roofs until
+    // the local geometry has receded, just as on the way in.
+    const leavingSite=this.flight?.returning && !this.openCenter && this.stage.visible && this.regional?.details.visible;
+    this.lettering.draw(width, height, zoom, this.mode === 'inset' || leavingSite ? 'inset' : city,
       this.clouds.strength.value > .34 ? point => insideDiscovery(point,this.cloudAreas) : undefined,
       this.named, ([x,z],local) => {
         const y = local ? (this.height?.(x,z) ?? 0) * this.sceneScale

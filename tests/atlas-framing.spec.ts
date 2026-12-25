@@ -1,5 +1,36 @@
 import {expect,test} from '@playwright/test';
 
+test('the chart road waits for Winterfell to recede on return',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/?world=asoiaf');
+  const map=page.locator('#map');
+  for(const view of ['region','terrain']){
+    await page.fill('#search','Winterfell');
+    await page.locator('#entries').getByText('Winterfell',{exact:true}).first().click();
+    await expect(map).toHaveAttribute('data-view',view);
+  }
+  await expect(page.locator('[data-standing-road]')).not.toHaveCount(0);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  const result=await map.evaluate(async element=>{
+    const distance=()=>Number(element.getAttribute('data-distance'));
+    const start=distance();
+    let hidden=true,restored=false,near=0;
+    document.getElementById('overview')!.click();
+    const until=performance.now()+1100;
+    while(performance.now()<until){
+      await new Promise(requestAnimationFrame);
+      const visible=Array.from(element.querySelectorAll<SVGElement>('[data-standing-road]'))
+        .some(line=>line.style.display!=='none');
+      if(distance()<start*1.15){near++; hidden&&=!visible}
+      if(distance()>start*2 && visible)restored=true;
+    }
+    return {near,hidden,restored};
+  });
+  expect(result.near).toBeGreaterThan(0);
+  expect(result.hidden).toBe(true);
+  expect(result.restored).toBe(true);
+});
+
 for(const width of [1280,680])test('search shows the surrounding country before an approach · '+width,async({page})=>{
   await page.setViewportSize({width,height:850});
   await page.emulateMedia({reducedMotion:'reduce'});
