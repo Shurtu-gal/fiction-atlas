@@ -127,11 +127,32 @@ export function compileWater(input: readonly WaterFeature[], released: (rule: st
       anchor: feature.anchor && chartPoint(feature.anchor) });
   }
 
+  return { features, junctions, shoreDistance:shoreSampler(features) };
+}
+
+// Terrain ramps saturate a short distance from a bank. Clip only that
+// sampler, leaving the full network available to placement and route tests.
+export function shoreBand(network:WaterNetwork,radius:number) {
+  if(!Number.isFinite(radius)||radius<=0)throw Error('Invalid shoreline radius');
+  const local=network.features.map(feature=>{
+    const {geometry,bounds}=feature;
+    const reach=radius+(geometry.type==='line'?geometry.width*.5:0);
+    const sample=geometry.type==='polygon'?waterPolygonSampler(geometry.rings,radius):feature.distance;
+    const distance=(x:number,z:number)=>{
+      if(x<bounds.left-reach || x>bounds.right+reach || z<bounds.top-reach || z>bounds.bottom+reach)return -radius;
+      return Math.min(radius,Math.max(-radius,sample(x,z)));
+    };
+    return {...feature,distance};
+  });
+  return shoreSampler(local,radius);
+}
+
+function shoreSampler(features:readonly CompiledWaterFeature[],radius=Infinity) {
   const coasts = features.filter(feature => feature.kind === 'coast');
   const overrides = features.filter(feature => feature.kind === 'island');
   const water = features.filter(feature => feature.kind !== 'coast' && feature.kind !== 'island');
-  function shoreDistance(x: number, z: number) {
-    let distance = -Infinity;
+  return (x: number, z: number) => {
+    let distance = -radius;
     if (coasts.length) {
       let dry = -Infinity;
       for (const feature of coasts) dry = Math.max(dry, feature.distance(x, z));
@@ -140,8 +161,7 @@ export function compileWater(input: readonly WaterFeature[], released: (rule: st
     for (const feature of water) distance = Math.max(distance, feature.distance(x, z));
     for (const feature of overrides) distance = Math.min(distance, -feature.distance(x, z));
     return distance;
-  }
-  return { features, junctions, shoreDistance };
+  };
 }
 
 // Quadratic smoothing for surveyed control polygons. Paint and distance

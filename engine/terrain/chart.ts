@@ -15,7 +15,7 @@ import { buildSettlement } from './settlement.ts';
 import { bindPaperDetail,paintChartPaper,paintSurveyMargin,paperNoise } from './chart-art.ts';
 import * as THREE from 'three';
 import { chartWidth,chartDepth,frameFor } from '../camera/frame.ts';
-import { compileWater,type WaterFeature } from './water.ts';
+import { compileWater,shoreBand,type WaterFeature } from './water.ts';
 import { sheetWaterDistance } from './water-sheet.ts';
 import { apronWeight,sampleElevation } from './relief-grid.ts';
 import { siteChannelBank,siteChannels,siteRelief } from './site-relief.ts';
@@ -65,6 +65,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const water=compileWater(recipe.water.map(f=>({...f, anchor:f.anchor && toChart(f.anchor),
     geometry:f.geometry.type==='polygon' ? {type:'polygon',rings:f.geometry.rings.map(r=>r.map(toChart))} :
       {...f.geometry,points:f.geometry.points.map(toChart)}})));
+  const terrainShore=shoreBand(water,12);
   const basins=compileWater(water.features.filter(feature=>feature.geometry.type==='polygon'));
   const cover=recipe.cover?.length?compileCover(recipe.cover.map(area=>({...area,points:area.points.map(toChart),holes:area.holes?.map(ring=>ring.map(toChart))}))):undefined;
   const [w,d]=[120,90];
@@ -74,7 +75,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
   const undressed=new WeakMap<RegionalTerrain,()=>void>();
   const groundLayers=new WeakMap<RegionalTerrain,{ground:GroundDetail; bounds:THREE.Box3}>();
   const heightAt=(x:number,z:number)=>{
-    const dry=-water.shoreDistance(x,z);
+    const dry=-terrainShore(x,z);
     const raw=dry<0 ? Math.max(-1.5,.35*dry) : Math.min(1,dry*.24)+(recipe.relief?.(x,z)??0)*THREE.MathUtils.smoothstep(dry,0,9);
     return survey ? THREE.MathUtils.lerp(raw,.18,THREE.MathUtils.smoothstep(survey(x,z),0,.48)) : raw;
   };
@@ -401,7 +402,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         shelf=shelfField(raster.data,mask.width,mask.height,2);
         shore=shorelineCoverage(raster.data,mask.width,mask.height);
       }
-      const forest=mountain ? paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain},recipe.relief??(()=>0),cover,water.features.map(f=>f.geometry)) : undefined;
+      const forest=mountain ? paintChartPaper(ctx,{land:recipe.land,sea:recipe.sea,mountain},recipe.relief??(()=>0),cover,water.features.map(f=>f.geometry),shelf) : undefined;
       if(strokes)strokePlate(ctx,strokes);
       const unknown=survey && paintSurveyMargin(ctx,survey);
       if(shelf) registerShelf(canvas,shelf,shore,unknown,forest);
