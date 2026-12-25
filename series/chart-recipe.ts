@@ -19,6 +19,7 @@ import { carvahall } from './inheritance/carvahall.ts';
 import { uruBaen } from './inheritance/uru-baen.ts';
 import { rivendell } from './middle-earth/rivendell.ts';
 import { edoras } from './middle-earth/edoras.ts';
+import { bree } from './middle-earth/bree.ts';
 import { minasTirith } from './middle-earth/minas-tirith.ts';
 import { openCoast, outerCover, outerRanges } from './outer-shores.ts';
 import type {SiteArchitecture} from '../assets/architecture/structure.ts';
@@ -54,7 +55,7 @@ export function chartRecipe(chart:ChartData):ChartRecipe {
       dragonstone:{...dragonstone,finishes:{wall:'castle-stone',roof:'roof-slate',ground:'rock-face'}}}:undefined,
     architecture:id==='asoiaf'?castles
       :id==='inheritance'?{'uru-baen':uruBaen,teirm,carvahall:{...carvahall,finishes:{roof:'roof-slate',hip:'thatch'}}}
-      :id==='middle-earth'?{'minas-tirith':minasTirith,edoras,rivendell:{...rivendell,finishes:{roof:'roof-slate'}}}:undefined,
+      :id==='middle-earth'?{'minas-tirith':minasTirith,edoras,bree,rivendell:{...rivendell,finishes:{roof:'roof-slate'}}}:undefined,
     ...terrain,
   };
 }

@@ -8,6 +8,7 @@ import type {SitePlan} from '../engine/series/site-plan.ts';
 import {buildSite} from '../engine/terrain/built-site.ts';
 import {siteRelief} from '../engine/terrain/site-relief.ts';
 import {rivendell} from '../series/middle-earth/rivendell.ts';
+import {bree} from '../series/middle-earth/bree.ts';
 import {carvahall} from '../series/inheritance/carvahall.ts';
 
 function plans(series:string,place:string){
@@ -28,6 +29,18 @@ function survey(site:SitePlan,architecture:SiteArchitecture){
   const top=(x:number,z:number)=>ray(x,z,64,-1)[0]?.point.y??-Infinity;
   return {ray,top,level,bank};
 }
+
+test('the inn at the bend in Bree has a clear way into its yard below two storeys',()=>{
+  const [plan]=plans('middle-earth','bree');
+  const {ray,level,top}=survey(plan,bree);
+  const a=40*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+  for(const u of [1.92,2.42,2.92])for(let v=-3.6;v<3.7;v+=.45){
+    const x=53+c*u-s*v,z=53+s*u+c*v,y=level(x,z);
+    const overhead=ray(x,z,y+.23,1)[0];
+    assert(overhead?.distance>1.38,'passage blocked at '+[x,z]);
+    assert(top(x,z)>y+7);
+  }
+});
 
 test('the Bruinen approach does not acquire the house, roof lanterns or garden before II.1',()=>{
   const {top}=survey(ravine,rivendell);
