@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { chooseWaterStyle, measureWater, simplifyWaterLine } from '../engine/terrain/water-detail.ts';
+import { BufferAttribute, PlaneGeometry } from 'three';
+import { chooseWaterStyle, measureWater, simplifyWaterLine, waterSurfaceField } from '../engine/terrain/water-detail.ts';
+import { drawWater } from '../engine/renderer/water-surface.ts';
+import { compileWater } from '../engine/terrain/water.ts';
 
 const river = { kind: 'channel', importance: 'major', projectedArea: 0, width: 2, visibleLength: 60 } as const;
 
@@ -194,4 +197,59 @@ test('water teardown releases cached outlines that the scene no longer owns', as
   ink.dispose();
   assert.equal(released, 1);
   assert.equal(currentReleased, 0);
+});
+
+test('confluence current interpolates across reversed courses and weakens where branches turn', () => {
+  const feature = { kind: 'river', importance: 'major', source: 'fixture', release: 'permanent', precision: 'registered' } as const;
+  const field = waterSurfaceField(compileWater([
+    { ...feature, id: 'west', geometry: { type: 'line', points: [[-5, 0], [0, 0]], width: 1 } },
+    { ...feature, id: 'east', geometry: { type: 'line', points: [[5, 0], [0, 0]], width: 1 } },
+    { ...feature, id: 'tributary', geometry: { type: 'line', points: [[0, 0], [2, 2]], width: .6 } },
+  ]));
+  assert.equal(field(-1, 0).currentX, 1);
+  assert.equal(field(1, 0).currentX, 1);
+  assert.equal(field(1, 1).currentZ, 1);
+  assert.ok(field(0, 0).currentX > .6 && field(0, 0).currentZ > .3);
+  assert.deepEqual(field(1, -.8), { currentX: 0, currentZ: 0, shelter: 0 });
+  assert.ok(Math.abs(field(-.001, 0).currentZ - field(.001, 0).currentZ) < .001);
+});
+
+test('the basin field stills the lake interior while leaving islands, sea and river mouths separate', () => {
+  const feature = { importance: 'major', source: 'fixture', release: 'permanent', precision: 'registered' } as const;
+  const field = waterSurfaceField(compileWater([
+    { ...feature, id: 'lake', kind: 'lake', geometry: { type: 'polygon', rings: [
+      [[0, 0], [8, 0], [8, 8], [0, 8]], [[3, 3], [3, 5], [5, 5], [5, 3]],
+    ] } },
+    { ...feature, id: 'river', kind: 'river', geometry: { type: 'line', width: 1, points: [[-5, 1], [1, 1]] } },
+  ]));
+  assert.deepEqual(field(6, 6), { currentX: 0, currentZ: 0, shelter: 1 });
+  assert.deepEqual(field(1, 1), field(6, 6));
+  assert.deepEqual(field(4, 4), { currentX: 0, currentZ: 0, shelter: 0 });
+  assert.deepEqual(field(8.2, 4), field(4, 4));
+  assert.deepEqual(field(-.1, 1), { currentX: 1, currentZ: 0, shelter: 0 });
+  assert.ok(field(.1, 1).currentX > 0 && field(.1, 1).currentX < 1);
+});
+
+test('the water mesh retains the shared bed, coverage and open joins during a partial morph', () => {
+  const surface = new PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
+  const chart = surface.getAttribute('position');
+  const local = chart.clone();
+  const pigment = new BufferAttribute(new Float32Array([0, 0, 0, .4, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1]), 4);
+  surface.setAttribute('terrainPigment', pigment);
+  surface.morphAttributes.position = [local];
+  chart.setY(0, .5);
+  local.setY(0, -1);
+  chart.setY(1, .9);
+  local.setY(1, 1);
+  const blend = { value: .62 };
+  const water = drawWater(surface, blend, { origin: [48, 32], scale: .25, channelInk: new Float32Array([1, 0, 0, .3]) });
+  const bed = water.geometry.getAttribute('bed');
+  assert.equal(water.geometry.index, surface.index);
+  assert.equal(water.geometry.getAttribute('terrainPigment'), pigment);
+  assert.equal(water.material.uniforms.detailBlend, blend);
+  assert.deepEqual(water.material.uniforms.chartOrigin.value.toArray(), [48, 32]);
+  assert.equal(water.material.uniforms.chartScale.value, .25);
+  assert.deepEqual([bed.getX(0), bed.getY(0), bed.getZ(0).toFixed(2), bed.getW(0)], [.5, -1, '0.40', 0]);
+  assert.ok(bed.getX(1) > 0 && bed.getY(1) > 0);
+  assert.equal(bed.getW(1), 1);
 });

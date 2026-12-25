@@ -1,84 +1,145 @@
-export const waterSurfaceVertex = `
-  attribute vec4 bed;
-  varying float bank;
-  uniform float detailBlend;
-  varying vec2 sheetPoint;
-  varying float waterDepth;
-  varying float coverage;
-  void main() {
-    waterDepth = -mix(bed.x, bed.y, detailBlend);
-    coverage = bed.z * detailBlend;
-    bank = bed.w;
-    sheetPoint = position.xz;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`;
-
-export const waterSurfaceFragment = `
-  varying float bank;
-  uniform vec2 waveScale;
-  uniform float waterPixelRatio;
-  varying vec2 sheetPoint;
-  varying float waterDepth;
-  varying float coverage;
+// Both the painted basin and the mesh surface use the same linear daylight
+// colours. Watermark grain is anchored in chart coordinates at every scale.
+export const waterPigment = /* glsl */`
+  const vec3 basinDeep = vec3(.014,.070,.108);
+  const vec3 basinShelf = vec3(.042,.176,.183);
+  const vec3 seaDeep = vec3(.010,.081,.142);
+  const vec3 seaShelf = vec3(.052,.211,.228);
 
   float waterFleck(vec2 cell) {
-    vec3 h = fract(cell.xyx * vec3(.1031, .1079, .0973));
-    h += dot(h, h.yzx + 33.33);
-    return fract((h.x + h.y) * h.z);
+    vec3 h = fract(cell.xyx * vec3(.1031,.1079,.0973));
+    h += dot(h,h.yzx+33.33);
+    return fract((h.x+h.y)*h.z);
   }
   float waterWash(vec2 p) {
     vec2 c = floor(p), t = fract(p);
-    t = t*t*(3.0-2.0*t);
+    t = t*t*(3.-2.*t);
     return mix(mix(waterFleck(c),waterFleck(c+vec2(1.,0.)),t.x),
       mix(waterFleck(c+vec2(0.,1.)),waterFleck(c+vec2(1.)),t.x),t.y);
   }
+`;
+
+export const waterSurfaceVertex = /* glsl */`
+  attribute vec4 bed;
+  attribute vec4 terrainPigment;
+  attribute vec3 waterBody;
+  uniform vec2 chartOrigin;
+  uniform float chartScale;
+  uniform float detailBlend;
+  varying vec3 waterBed;
+  varying vec3 bedPigment;
+  varying vec3 body;
+  varying vec2 chartPoint;
+  varying vec3 worldPoint;
+  void main() {
+    waterBed = vec3(-mix(bed.x,bed.y,detailBlend),bed.z*detailBlend,bed.w);
+    bedPigment = terrainPigment.rgb;
+    body = waterBody;
+    chartPoint = chartOrigin + position.xz*chartScale;
+    worldPoint = (modelMatrix*vec4(position,1.)).xyz;
+    gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.);
+  }
+`;
+
+export const waterSurfaceFragment = waterPigment + /* glsl */`
+  vec2 waterGradient(vec2 p) {
+    vec2 c = floor(p), t = fract(p), u = t*t*(3.-2.*t);
+    float nw = waterFleck(c), ne = waterFleck(c+vec2(1.,0.));
+    float sw = waterFleck(c+vec2(0.,1.)), se = waterFleck(c+vec2(1.));
+    return 6.*t*(1.-t)*vec2(mix(ne-nw,se-sw,u.y),mix(sw-nw,se-ne,u.x));
+  }
+  uniform float waterPixelRatio;
+  uniform vec3 sunDirection;
+  uniform float chartScale;
+  uniform float detailBlend;
+  uniform vec3 substrate;
+  varying vec3 waterBed;
+  varying vec3 bedPigment;
+  varying vec3 body;
+  varying vec2 chartPoint;
+  varying vec3 worldPoint;
 
   void main() {
-    float edge = max(.0001, length(vec2(dFdx(waterDepth), dFdy(waterDepth))));
-    float cssEdge = edge * waterPixelRatio;
-    float footprint = length(fwidth(sheetPoint)) * waterPixelRatio;
-    if (waterDepth <= 0.0 || coverage <= .001) discard;
+    float depth = waterBed.x;
+    float bank = waterBed.z;
+    float edge = max(.0001,length(vec2(dFdx(depth),dFdy(depth))));
+    float footprint = length(fwidth(chartPoint))*waterPixelRatio;
+    if (depth <= 0. || waterBed.y <= .001) discard;
 
-    vec3 deep = vec3(.013, .103, .159);
-    vec3 middle = vec3(.029, .139, .187);
-    vec3 shallow = vec3(.106, .337, .303);
-    // A bank gets colour only if screen space can resolve it. A narrow
-    // gap retains an uninterrupted midtone, without a pair of bright rims.
-    float resolved = 1.0 - smoothstep(.065, .25, footprint);
-    float shallows = (1.0 - smoothstep(.12, 1.72, waterDepth)) * resolved;
-    vec3 water = mix(middle, deep, smoothstep(.04, 2.25, waterDepth));
-    float centre = smoothstep(1.3 * cssEdge, 3.1 * cssEdge, waterDepth);
-    water = mix(water, shallow, shallows * centre * .72);
+    // Absorption follows chart depth even across sheets built at different
+    // scales. The local bed and bank still control wet coverage.
+    float opticalDepth = sqrt(5.4*depth*chartScale);
+    float calm = body.z;
+    float flow = min(1.,length(body.xy));
+    float open = (1.-calm)*(1.-flow);
+    float centre = smoothstep(1.3,3.4,depth/(edge*waterPixelRatio));
+    vec3 bottom = mix(vec3(.30,.35,.234),substrate,.42);
+    float tint = clamp(dot(bedPigment,vec3(.21,.72,.07)),0.,.8);
+    bottom *= .92+.25*tint*(1.-flow);
+    vec3 deep = mix(seaDeep,basinDeep,calm);
+    vec3 shelf = mix(seaShelf,basinShelf,calm);
+    vec3 lightThroughWater = exp(-opticalDepth*vec3(3.9,1.8,1.4));
+    float bedsVisible = (1.-smoothstep(.07,.38,footprint))*centre;
+    float silt = waterWash(chartPoint*vec2(.45,.71));
+    float wash = waterWash(chartPoint*vec2(.072,.098)+silt*.26);
+    vec3 water = mix(deep,shelf,exp(-opticalDepth*(.92+.48*wash))*centre);
+    water += lightThroughWater*bottom*vec3(.37,.59,.57)*bedsVisible*(.85+.32*silt);
+    float drifts = waterWash(chartPoint*vec2(.15,.51)+.85*wash);
+    water *= .84+.23*wash+.10*drifts;
 
-    // Broad depth and wind bands remain legible even where individual
-    // ripples would project to subpixels. The field is fixed to the sheet.
-    float large = waterWash(sheetPoint * vec2(.022,.036));
-    float shelf = 1.0 - smoothstep(.08, 1.65, waterDepth);
-    water *= .94 + .14 * large;
-    water = mix(water, shallow, shelf * (1.0-resolved) * .63 * centre);
-    float fine = resolved * smoothstep(.12, .68, waterDepth) * centre;
-    if (fine > .003) {
-      float swell = waterWash(sheetPoint * vec2(.28,.67));
-      float ripple = waterWash(sheetPoint * waveScale + swell * 1.6);
-      water *= 1.0 + ((swell - .5) * .32 + (ripple - .5) * .17) * fine;
-      water += vec3(.052,.097,.086) * smoothstep(.72,.96,ripple) * fine;
+    // At oblique angles the painted sky becomes visible along the surface.
+    // Suppress unresolved waves, maintaining the same colour at both pixel densities.
+    vec3 eye = normalize(cameraPosition-worldPoint);
+    float resolve = (1.-smoothstep(.041,.24,footprint))*centre;
+    float warp = waterWash(chartPoint*vec2(.49,.62));
+    vec2 normalXZ = vec2(0.);
+    if (resolve > .005) {
+      vec2 across = vec2(-.44,.90);
+      vec2 along = vec2(across.y,-across.x);
+      vec2 wind = vec2(dot(chartPoint,along)*1.8,dot(chartPoint,across)*4.6);
+      vec2 wave = waterGradient(wind+vec2(1.7*wash,.77*warp));
+      normalXZ = (wave.x*along*.036+wave.y*across*.082)*resolve*(.22+.78*open);
     }
-    // A broken pale stroke follows the actual waterline. Use the bed
-    // gradient to keep this close-up foam narrow as the camera turns.
-    float shorePx=waterDepth/max(.0001,cssEdge);
-    float tide=(1.-smoothstep(1.3,2.7,shorePx))*smoothstep(.15,1.1,shorePx);
-    float rim=(1.-smoothstep(.16,.45,footprint))*tide;
-    // A join to a printed river is open water. A band of white foam
-    // crossing the current reads as a dam at the relief boundary.
-    rim*=bank;
-    if(rim>.001) {
-      float lace=waterWash(sheetPoint*vec2(2.75,3.8));
-      water=mix(water,vec3(.62,.79,.69),rim*(.12+.42*lace));
+    vec3 normal = normalize(vec3(normalXZ.x,1.,normalXZ.y));
+    float fresnel = pow(1.-clamp(dot(eye,normal),0.,1.),3.);
+    float reflection = (.028+.42*fresnel)*(.42+.58*centre)*(.42+.58*detailBlend);
+    vec3 sky = mix(vec3(.115,.238,.282),vec3(.29,.43,.44),fresnel);
+    sky *= .70+.25*wash+.24*drifts;
+    water = mix(water,sky,reflection*(.88+.12*calm));
+    if (resolve > .005) {
+      // Soft angular response for the sky's bright patch plus broken crests.
+      // A lake keeps a broad reflection, a coast breaks it into shorter strokes.
+      vec3 halfVector = normalize(eye+sunDirection);
+      float sunlight = pow(max(0.,dot(normal,halfVector)),mix(22.,43.,calm));
+      float sparkle = (.26+.38*warp)*(.43+.57*open);
+      water += vec3(.071,.091,.079)*sunlight*resolve*sparkle;
     }
-    float opacity = smoothstep(.04, .94, coverage) * smoothstep(0., .9 * edge, waterDepth);
-    opacity *= mix(smoothstep(0.,.96,waterDepth),1.,bank);
-    gl_FragColor = vec4(water, opacity);
+    float currentDetail = resolve*(1.-smoothstep(.039,.145,footprint));
+    if (flow*currentDetail > .006) {
+      float angle = .5*atan(body.y,body.x);
+      vec2 axis = vec2(cos(angle),sin(angle));
+      // Stretch local noise samples along the centreline. Rotating chart
+      // coordinates by the interpolated angle would compress the pattern
+      // into subpixel arcs whenever the channel turns.
+      vec2 p = chartPoint*7.6;
+      float filaments = .42*waterWash(p)+.29*(waterWash(p+axis*1.09)+waterWash(p-axis*1.09));
+      float strands = smoothstep(.42,.72,filaments)*(.58+.42*warp);
+      water += vec3(.022,.048,.057)*(strands-.18)*flow*currentDetail;
+    }
+
+    // Ocean foam breaks on an actual bank. Inland water gets a quiet wet
+    // edge, with neither treatment crossing the open join to a chart stroke.
+    float shorePx = depth/(edge*waterPixelRatio);
+    float tide = (1.-smoothstep(1.1,2.55,shorePx))*smoothstep(.15,.87,shorePx);
+    float rim = (1.-smoothstep(.095,.36,footprint))*tide*bank;
+    if (rim > .001) {
+      float lace = waterWash(chartPoint*vec2(6.3,8.8));
+      float fresh = (1.-calm)*open*smoothstep(.32,.77,lace);
+      water = mix(water,vec3(.57,.72,.65),rim*(.035+.38*fresh));
+    }
+    float opacity = smoothstep(.04,.94,waterBed.y)*smoothstep(0.,.9*edge,depth);
+    opacity *= mix(smoothstep(0.,.96,depth),1.,bank);
+    gl_FragColor = vec4(water,opacity);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }

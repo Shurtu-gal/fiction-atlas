@@ -1,4 +1,6 @@
-export const seaContours = /* glsl */`
+import { waterPigment } from './water-surface.ts';
+
+export const seaContours = waterPigment + /* glsl */`
   uniform sampler2D coastField;
   uniform float coastPixelRatio;
   float coastStroke(float d,float r,float px){
@@ -25,7 +27,7 @@ export const seaContours = /* glsl */`
     float inside=smoothstep(.5-aa,.5+aa,field.g);
     vec3 ink=mix(sea,land,inside);
     float froth=1.-smoothstep(aa,aa*3.5,abs(field.g-.5));
-    ink=mix(ink,vec3(.56,.75,.61),froth*.32);
+    ink=mix(ink,vec3(.34,.54,.49),froth*.18);
     return mix(pigment,ink,blend*smoothstep(.13,.52,strength));
   }
   vec3 engraveCoast(vec3 pigment, vec2 uv) {
@@ -36,23 +38,29 @@ export const seaContours = /* glsl */`
     vec2 derivative=vec2(dFdx(d),dFdy(d));
     float css=max(.018, length(derivative)*coastPixelRatio);
     float scale=length(fwidth(uv*(vec2(1000.,600.)+2.*sheetPad)))*coastPixelRatio;
-    // At world scale a single fine outer wave suffices. At larger scales
-    // reveal progressively closer waves, then yield to the actual water.
-    float detail=smoothstep(.046,.19,scale)*(1.-smoothstep(2.1,5.,scale));
-    float wide=1.-smoothstep(.38,1.37,scale);
-    // At the centre of a strait the two approaching distance fronts
-    // meet. Suppress outer offsets when there is no open sea beyond.
-    vec2 outwards=normalize(derivative+vec2(.0000001));
-    vec2 stepUV=dFdx(uv)*outwards.x+dFdy(uv)*outwards.y;
-    float ahead=12.*texture2D(coastField,uv+stepUV*min(6.,2.6/max(.01,length(derivative)))).r;
-    float space=smoothstep(.1,1.55,ahead-d);
-    // In sounds between two islands shorten the secondary strokes before
-    // they touch. A single quiet hairline still locates the near bank.
-    wide*=space*smoothstep(.45,2.36,ahead-d);
-    float visible=smoothstep(.035,.185,pigment.b-pigment.r+.062)*detail;
-    float ink=coastStroke(d,2.45,css)*(.46+.27*wide+.18*space)
-      +coastStroke(d,5.14,css)*wide*.58
-      +coastStroke(d,8.15,css)*wide*wide*.27;
-    return mix(pigment,vec3(.37,.69,.68),ink*visible*.19*(1.-smoothstep(.01,.39,shelf.b)));
+    vec2 p = uv*(vec2(1000.,600.)+2.*sheetPad);
+    // A weak submerged shelf appears before the printed stroke. It is cut
+    // to the observed wet area and kept separate from the coverage edge.
+    float known = 1.-smoothstep(.01,.36,shelf.b);
+    float wet = smoothstep(.16,.87,d)*(1.-smoothstep(.22,.45,shelf.g))*known;
+    vec2 uvX = dFdx(uv), uvY = dFdy(uv);
+    if (wet < .001 || d > 11.95) return pigment;
+    float shelfWash = waterWash(p*vec2(.16,.19));
+    float seams = waterWash(p*vec2(.47,.23)+shelfWash*.8);
+    float shoal = exp(-d*(.22+.073*shelfWash))*(1.-smoothstep(7.,11.8,d));
+    vec3 coast = mix(pigment,seaShelf,shoal*wet*(.27+.20*shelfWash));
+    coast *= 1.+wet*shoal*(.07*(seams-.5)+.10*(shelfWash-.5));
+
+    // Distances meet at the centre of a narrow sound. Admit another offset
+    // only where the coast field still increases away from this bank.
+    vec2 outwards = derivative/max(.0001,length(derivative));
+    vec2 stepUV = uvX*outwards.x+uvY*outwards.y;
+    float ahead = 12.*textureGrad(coastField,uv+stepUV*min(6.,2.6/max(.01,length(derivative))),uvX,uvY).r;
+    float space = smoothstep(.20,1.60,ahead-d);
+    float detail = smoothstep(.046,.19,scale)*(1.-smoothstep(2.1,5.,scale));
+    float fracture = .26+.74*smoothstep(.29,.83,seams);
+    float ink = coastStroke(d,2.24,css)*(.34+.43*space)*(.51+.49*shelfWash)
+      + coastStroke(d,5.8,css)*space*fracture*(1.-smoothstep(.38,1.37,scale))*.42;
+    return mix(coast,vec3(.25,.53,.52),ink*wet*detail*.12);
   }
 `;

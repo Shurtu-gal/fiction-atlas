@@ -1,4 +1,4 @@
-import { waterSegmentDistanceSq, type WaterImportance, type WaterPoint } from './water.ts';
+import { waterSegmentDistanceSq, type WaterImportance, type WaterNetwork, type WaterPoint } from './water.ts';
 
 export interface ProjectedWater {
   kind: 'basin' | 'channel';
@@ -122,4 +122,77 @@ export function simplifyWaterLine(projected: readonly (WaterPoint | undefined)[]
   }
   for (let i = 1; i < fixed.length; i++) reduce(fixed[i - 1], fixed[i]);
   return [...kept].sort((a, b) => a - b);
+}
+
+interface WaterSurfaceSample {
+  // Double-angle axes blend across a confluence without cancelling when
+  // adjacent plates digitise the same reach in opposite directions.
+  currentX: number;
+  currentZ: number;
+  shelter: number;
+}
+
+const openSea: WaterSurfaceSample = { currentX: 0, currentZ: 0, shelter: 0 };
+
+export function waterSurfaceField(network: WaterNetwork) {
+  const cellSize = 8;
+  type Reach = { x: number; z: number; dx: number; dz: number; lengthSq: number; radius: number; axisX: number; axisZ: number };
+  const cells = new Map<number, Map<number, Reach[]>>();
+  const lakes = network.features.filter(({ kind, geometry }) => kind === 'lake' && geometry.type === 'polygon');
+  for (const { geometry, kind } of network.features) {
+    if (geometry.type !== 'line' || (kind !== 'river' && kind !== 'canal')) continue;
+    const { points, width } = geometry;
+    for (let i = 1; i < points.length; i++) {
+      const [x, z] = points[i - 1], [east, south] = points[i];
+      const dx = east - x, dz = south - z, lengthSq = dx * dx + dz * dz;
+      if (!lengthSq) continue;
+      const radius = width * .73;
+      const reach = { x, z, dx, dz, lengthSq, radius, axisX: (dx * dx - dz * dz) / lengthSq, axisZ: 2 * dx * dz / lengthSq };
+      for (let row = cell(Math.min(z, south) - radius); row <= cell(Math.max(z, south) + radius); row++) {
+        let columns = cells.get(row);
+        if (!columns) cells.set(row, columns = new Map());
+        for (let column = cell(Math.min(x, east) - radius); column <= cell(Math.max(x, east) + radius); column++) {
+          let reaches = columns.get(column);
+          if (!reaches) columns.set(column, reaches = []);
+          reaches.push(reach);
+        }
+      }
+    }
+  }
+
+  return (x: number, z: number): WaterSurfaceSample => {
+    let shelter = 0;
+    for (const { bounds, distance } of lakes) {
+      if (x < bounds.left || x > bounds.right || z < bounds.top || z > bounds.bottom) continue;
+      const bank = distance(x, z);
+      if (bank <= 0) continue;
+      const span = Math.min(bounds.right - bounds.left, bounds.bottom - bounds.top);
+      const margin = Math.min(.28, span * .09);
+      shelter = Math.max(shelter, smooth01(bank / margin));
+      if (shelter === 1) return { ...openSea, shelter };
+    }
+    const reaches = cells.get(cell(z))?.get(cell(x));
+    if (!reaches) return shelter ? { ...openSea, shelter } : openSea;
+    let currentX = 0, currentZ = 0, total = 0, strength = 0;
+    for (const reach of reaches) {
+      const dx = x - reach.x, dz = z - reach.z;
+      const t = Math.max(0, Math.min(1, (dx * reach.dx + dz * reach.dz) / reach.lengthSq));
+      const offsetSq = (dx - t * reach.dx) ** 2 + (dz - t * reach.dz) ** 2;
+      if (offsetSq >= reach.radius ** 2) continue;
+      const weight = smooth01((1 - offsetSq / reach.radius ** 2) * 2);
+      currentX += reach.axisX * weight;
+      currentZ += reach.axisZ * weight;
+      total += weight;
+      strength = Math.max(strength, weight);
+    }
+    const blend = total ? strength * (1 - shelter) / total : 0;
+    return { currentX: currentX * blend, currentZ: currentZ * blend, shelter };
+  };
+
+  function cell(value: number) { return Math.floor(value / cellSize); }
+}
+
+function smooth01(value: number) {
+  const t = Math.max(0, Math.min(1, value));
+  return t * t * (3 - 2 * t);
 }

@@ -1,3 +1,5 @@
+import { waterPigment } from './water-surface.ts';
+
 const cutTest = `
   uniform vec4 waterCut;
   uniform float reliefBlend;
@@ -21,8 +23,7 @@ export const waterInkVertex = `
   }
 `;
 
-export const waterInkFragment = cutTest + `
-  uniform vec3 waterColour;
+export const waterInkFragment = cutTest + waterPigment + /* glsl */`
   uniform sampler2D lakeField;
   uniform float waterPixelRatio;
   varying vec3 lakeSample;
@@ -40,20 +41,20 @@ export const waterInkFragment = cutTest + `
     float d = (texture2D(lakeField,lakeSample.xy).r*255.-16.)/470.;
     float pixel = max(.0005,waterPixelRatio*length(vec2(length(dFdx(chartPoint)),length(dFdy(chartPoint))))*.7071/lakeSample.z);
     float span = 1./pixel;
-    // Space depth lines by apparent size. A small lake reads as one
-    // shaded shape. Pen work is anchored to the shore at both densities.
-    float detailed = smoothstep(16.,34.,span);
-    float line = contour(d,.081,pixel)*detailed;
-    line += contour(d,.163,pixel)*smoothstep(34.,70.,span)*.72;
-    line += contour(d,.247,pixel)*smoothstep(66.,122.,span)*.44;
-    float shallow = 1.-smoothstep(.0,.26,d);
-    float grain = sin(chartPoint.y*13.+sin(chartPoint.x*3.))*.017
-                + sin(chartPoint.y*23.+chartPoint.x*.97)*.011;
-    vec3 pigment = mix(waterColour,vec3(.015,.056,.087),smoothstep(.08,.37,d));
-    pigment = mix(pigment,vec3(.094,.264,.266),shallow*.49);
-    pigment *= 1.+grain*detailed;
-    pigment = mix(pigment,vec3(.31,.56,.48),line*.19);
-    pigment *= 1.-.5*(1.-smoothstep(.15*pixel,1.38*pixel,d))*smoothstep(8.,18.,span);
+    // Let the lake register as a continuous blue shape at a distance,
+    // then reveal the shelf and a single broken depth line as it opens up.
+    float detailed = smoothstep(16.,44.,span);
+    float edge = max(.0006,length(vec2(dFdx(d),dFdy(d)))*waterPixelRatio);
+    float wash = waterWash(chartPoint*vec2(.42,.59));
+    float longGrain = waterWash(chartPoint*vec2(.21,.97)+.33*wash);
+    float shelf = exp(-max(0.,d)*mix(10.,14.,wash));
+    vec3 pigment = mix(basinDeep,basinShelf,shelf*.94);
+    float tidemark = contour(d,.087,edge)*detailed*(.25+.75*wash);
+    float deepLine = contour(d,.206,edge)*smoothstep(54.,120.,span)*smoothstep(.39,.81,longGrain);
+    pigment = mix(pigment,vec3(.24,.43,.41),.105*tidemark+.055*deepLine);
+    pigment *= 1.+detailed*(.13*(wash-.5)+.08*(longGrain-.5));
+    float bank = (1.-smoothstep(.16*edge,1.44*edge,d))*smoothstep(8.,18.,span);
+    pigment *= 1.-.32*bank;
     gl_FragColor = vec4(pigment, alpha);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

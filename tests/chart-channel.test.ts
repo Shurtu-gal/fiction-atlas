@@ -142,10 +142,10 @@ test('inked water fades into relief without drawing a shoreline across the chann
   const base=new PlaneGeometry(1,1);
   base.morphAttributes.position=[base.getAttribute('position').clone()];
   base.setAttribute('terrainPigment',new BufferAttribute(new Float32Array(16).fill(1),4));
-  const water=drawWater(base,{value:1},false,new Float32Array([0,.25,.5,1]));
+  const water=drawWater(base,{value:1},{channelInk:new Float32Array([0,.25,.5,1])});
   const bed=water.geometry.getAttribute('bed');
   assert.deepEqual([0,1,2,3].map(i=>bed.getW(i)),[1,.75,.5,0]);
-  const lake=drawWater(base,{value:1},true);
+  const lake=drawWater(base,{value:1},{sheltered:true});
   assert.equal(lake.geometry.getAttribute('bed').itemSize,3);
   for(const mesh of [water,lake]){mesh.material.dispose();mesh.geometry.dispose()}
   base.dispose();
