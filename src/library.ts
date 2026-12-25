@@ -1,13 +1,13 @@
 import { chartRecipe } from '../series/chart-recipe.ts';
-import catalog from '../series/library.json' with { type: 'json' };
-import { activeSeries } from './series-registry.ts';
+import { preferences } from './preferences.ts';
+import { bundledSeries, library } from './series-registry.ts';
 import { profile } from '../series/malazan/scene/profile.ts';
 import { defineSeries, type SeriesPack } from '../engine/series/pack.ts';
 import { chartScene } from '../engine/terrain/chart.ts';
 import type { SceneProfile } from '../engine/series/scene.ts';
 import type { ChartData } from '../importer/model.ts';
 
-const library = [{ id: activeSeries.id, title: activeSeries.title }, ...catalog];
+const { read, save } = preferences();
 const storageKey = 'fiction-atlas:library';
 type Launch = (pack: SeriesPack, scene: SceneProfile) => void;
 let request: AbortController | undefined;
@@ -22,14 +22,8 @@ export function chooseWorld(id: string, launch: Launch) {
 
 export function startLibrary(launch: Launch, clear: () => void) {
   reset = clear;
-  let saved: string | null = null;
-  try {
-    saved = localStorage.getItem(storageKey);
-  } catch {
-    /* temporary session */
-  }
-  const requested = new URL(location.href).searchParams.get('world') ?? saved;
-  void switchTo(library.find((item) => item.id === requested)?.id ?? activeSeries.id, launch);
+  const requested = new URL(location.href).searchParams.get('world') ?? read(storageKey);
+  void switchTo(library.find((item) => item.id === requested)?.id ?? bundledSeries.id, launch);
 }
 
 async function switchTo(id: string, launch: Launch) {
@@ -40,7 +34,7 @@ async function switchTo(id: string, launch: Launch) {
   chooseWorld(id, launch);
   const current = document.querySelector<HTMLElement>('#atlas')!;
   const choice = library.find((item) => item.id === id)!;
-  current.querySelector('#title')!.textContent = id === activeSeries.id ? activeSeries.title : 'Loading…';
+  current.querySelector('#title')!.textContent = id === bundledSeries.id ? bundledSeries.title : 'Loading…';
   current.querySelector('#series')!.textContent = 'Fiction Atlas';
   const error = current.querySelector<HTMLElement>('#load-error')!;
   error.hidden = true;
@@ -48,11 +42,7 @@ async function switchTo(id: string, launch: Launch) {
   current.setAttribute('aria-busy', 'true');
   // Only store a choice once the chart belongs to this world.
   const persist = () => {
-    try {
-      localStorage.setItem(storageKey, id);
-    } catch {
-      /* temporary session */
-    }
+    save(storageKey, id);
     const url = new URL(location.href);
     if (url.searchParams.has('world')) {
       url.searchParams.set('world', id);
@@ -60,7 +50,7 @@ async function switchTo(id: string, launch: Launch) {
     }
   };
   try {
-    if (id === activeSeries.id) launch(activeSeries, profile);
+    if (id === bundledSeries.id) launch(bundledSeries, profile);
     else {
       const response = await fetch(import.meta.env.BASE_URL + 'worlds/' + id + '.json', { signal });
       if (!response.ok) throw new Error('World data unavailable');

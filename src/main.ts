@@ -1,4 +1,6 @@
 import './styles.css';
+import { preferences } from './preferences.ts';
+import { createSearchIndex, drawnCourse, kindLabels, searchable, sightingStatus } from './search.ts';
 import type { SeriesPack } from '../engine/series/pack.ts';
 import type { SceneProfile } from '../engine/series/scene.ts';
 import { mountAtlas } from '../engine/renderer/atlas.ts';
@@ -53,22 +55,7 @@ export function openSeries(pack: SeriesPack, profile: SceneProfile) {
   const mapView = element('map-view');
   const mapTitle = element('map-title');
   const mapNote = element('map-note');
-  const kindLabels = { place: 'Place', character: 'Character', army: 'Army', route: 'Route' };
-  const keyFor = storageKeys(pack);
-  function read(key: string) {
-    try {
-      return localStorage.getItem(keyFor(key));
-    } catch {
-      return null;
-    }
-  }
-  function save(key: string, value: string) {
-    try {
-      localStorage.setItem(keyFor(key), value);
-    } catch {
-      /* Private, temporary session. */
-    }
-  }
+  const { read, save } = preferences(storageKeys(pack));
   let volume = library[0];
   let positions = checkpointsFor(volume);
   let reading: Reading | undefined;
@@ -606,25 +593,6 @@ export function openSeries(pack: SeriesPack, profile: SceneProfile) {
     await loading;
   }
 
-  function searchable(value: string) {
-    return value
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/\p{Diacritic}/gu, '')
-      .replace(/[’']/g, '')
-      .replace(/[-‐‑–.()]+/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .replace(/\bm(?:t|tn)s\b/g, 'mountains')
-      .replace(/\brd\b/g, 'road')
-      .replace(/^l blued$/, 'lake blued')
-      .replace(
-        /^([nsew]) (caravan road|inside tower|stick in hole)$/,
-        (_, direction: string, site: string) =>
-          (({ n: 'north', s: 'south', w: 'west', e: 'east' })[direction] ?? direction) + ' ' + site,
-      );
-  }
-
   function openIndex() {
     if (!snapshot || search.disabled) return;
     searchResults.hidden = false;
@@ -651,27 +619,6 @@ export function openSeries(pack: SeriesPack, profile: SceneProfile) {
     list.append(row);
   }
 
-  function sightingStatus(entry: AtlasEntry) {
-    if (entry.kind === 'place' && entry.references.every((r) => r.mention)) return 'Mention only';
-    if (entry.kind === 'place' && entry.references.every((r) => r.mention || r.certainty === 'reported'))
-      return 'Report only';
-    if (entry.kind !== 'character' && entry.kind !== 'army') return '';
-    const latest = entry.references.find((r) => r.sighting === 'last');
-    if (!latest)
-      return entry.references.some((r) => r.sighting === 'reported') ? 'Report only' : 'Mention only';
-    const scope =
-      latest.scope === 'members'
-        ? 'Members last seen'
-        : latest.scope === 'remnants'
-          ? 'Remnants last seen'
-          : 'Last seen';
-    return scope + ' · ' + (latest.place ?? 'Location unresolved');
-  }
-
-  const searchKeys = new WeakMap<AtlasEntry, string>();
-  function drawnCourse(entry: AtlasEntry) {
-    return Boolean(entry.route?.points?.length || entry.route?.regional);
-  }
   function routeDescription(entry: AtlasEntry) {
     const ref = entry.references.find((r) => r.certainty === 'approximate') ?? entry.references[0];
     const status = drawnCourse(entry)
@@ -681,54 +628,16 @@ export function openSeries(pack: SeriesPack, profile: SceneProfile) {
         : 'Text only';
     return status + ' · ' + sourceLabel(ref.source) + ' · scene ' + ref.source.scene;
   }
+  const searchIndex = createSearchIndex();
   function drawIndex(current: Snapshot) {
-    const query = searchable(search.value.trim()).replace(/^r (.+)$/, '$1 river');
     const regional = currentPanel();
-    const titles = new Map(current.panels.map((p) => [p.id, p.name]));
-    const entries = current.entries.filter((entry) => {
-      if (!query) return true;
-      if (query === 'mapped routes') return drawnCourse(entry);
-      let key = searchKeys.get(entry);
-      if (key === undefined) {
-        key = searchable(
-          [
-            entry.name,
-            ...entry.aliases,
-            entry.control?.holder,
-            entry.affiliation,
-            entry.lastSeen?.place,
-            kindLabels[entry.kind],
-            titles.get(entry.plot?.panel ?? entry.route?.panel ?? entry.area ?? ''),
-          ].join(' '),
-        );
-        searchKeys.set(entry, key);
-      }
-      return key.includes(query);
-    });
-    const areaLabels = new Set(current.names?.map((f) => f.id));
-    const areas = current.panels.filter(
-      (panel) => !areaLabels.has(panel.id) && searchable(panel.name).includes(query),
+    const { query, entries, areas, names, print, heard, total } = searchIndex(
+      current,
+      reading,
+      search.value,
+      checkpointId,
+      regional?.id,
     );
-    const names = (current.names ?? []).filter((f) =>
-      searchable([f.name, ...(f.aliases ?? []), nameKind[f.kind], f.region].join(' ')).includes(query),
-    );
-    const print = reading?.index.filter((f) => searchable(f.name).includes(query)) ?? [];
-    const heard = reading?.heard?.filter((h) => searchable(h.name).includes(query)) ?? [];
-    const total = entries.length + areas.length + names.length + print.length + heard.length;
-    const score = (entry: AtlasEntry) => {
-      const name = searchable(entry.name);
-      if (query && (name === query || entry.aliases.some((a) => searchable(a) === query))) return 3;
-      if (query && name.startsWith(query)) return 2;
-      if (
-        regional &&
-        (entry.plot?.panel === regional.id ||
-          entry.route?.panel === regional.id ||
-          entry.area === regional.id)
-      )
-        return 1.5;
-      return Number(entry.references.some((r) => r.after === checkpointId));
-    };
-    entries.sort((left, right) => score(right) - score(left));
     list.replaceChildren();
     const featured = new Set<string>();
     const directArea = query && areas.find((a) => searchable(a.name) === query);
