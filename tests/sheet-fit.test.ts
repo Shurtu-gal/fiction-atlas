@@ -45,3 +45,29 @@ test('reject a folded sheet before generating any snapshot',()=>{
   broken.sheetFit!.eastings[1]=[90,0];
   assert.throws(()=>compileEdition(broken),/Fold/);
 });
+
+test('the registered north continues through the survey and the southern islands remain separate',()=>{
+  const published=fitSheet(source);
+  const water=compileWater((compileEdition(source).get('worlds/asoiaf.json') as ChartData).water);
+  for(const x of [96,126,165,194,231])assert.ok(water.shoreDistance(x,1)<0,'Northern land at '+x);
+  const shards=published.water.filter(w=>w.id.startsWith('smoking-')||w.id==='grief-middle-isle');
+  assert.equal(shards.length,10);
+  for(const isle of shards){
+    for(const f of water.features){
+      if(f.id===isle.id||f.kind!=='coast')continue;
+      assert.ok(isle.points.every(p=>f.distance(...p)<0),isle.id+' joins '+f.id);
+    }
+  }
+});
+
+test('woodland, marshes and separate mountain spurs survive the projection',async()=>{
+  const {compileCover}=await import('../engine/terrain/cover.ts');
+  const {chartRelief}=await import('../engine/terrain/chart-relief.ts');
+  const published=fitSheet(source);
+  const cover=compileCover(published.cover!),height=chartRelief(published.ridges);
+  for(const [x,z] of [[112,136],[183,57],[472,277],[809,498],[863,468]])assert.equal(cover(x,z).kind,'forest');
+  assert.equal(cover(145,220).kind,'marsh');
+  assert.equal(cover(812,300).kind,'steppe');
+  for(const [x,z] of [[180,248],[137,322],[477,388],[699,348],[970,434]])assert.ok(height(x,z)>1.8);
+  assert.ok(height(145,220)<.3);
+});
