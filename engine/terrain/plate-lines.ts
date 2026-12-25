@@ -72,12 +72,16 @@ export function rampart(lines:PlateLine[],origin:Point,scale:number,dry:Elevatio
         const apex=height(east,south)+h*(.997+.006*grain);
         const top=(s:number)=>[east+a*s,apex,south+b*s];
         const foot=(s:number)=>[east+a*s,height(east+a*s,south+b*s)-.4,south+b*s];
-        const shoulder=(s:number)=>[east+a*s,apex-h*(.69+.07*grain),south+b*s];
-        const current=[foot(-1),shoulder(-.96),top(-.66),top(.66),shoulder(.96),foot(1)];
+        const flank=(s:number,r:number,depth:number)=>{
+          const reach=s*(r+.044*Math.sin(65*t+3*depth)+.05*Math.cos(t*13+depth*9));
+          return [east+a*reach,apex-h*(depth+.049*(grain-.5)+.028*Math.cos(19*t+depth)),south+b*reach];
+        };
+        const current=[foot(-1),flank(-1,.89,.86),flank(-1,.79,.59),flank(-1,.71,.14),flank(-1,.69,.039),
+          top(-.66),top(.66),flank(1,.69,.039),flank(1,.71,.14),flank(1,.79,.59),flank(1,.89,.86),foot(1)];
         if(last){
           const clear=grain>.9?'#cce7f0':grain>.13?'#c5e3f1':'#bcd9e9';
-          const facets=['#93bdd1',clear,'#f1fbfb',clear,'#99c4da'];
-          for(let k=0;k<5;k++)face(last[k],last[k+1],current[k+1],current[k],facets[k]);
+          const facets=['#6b8ba5','#82abc5','#a1c8da',clear,'#d9f2f7','#f1fbfb','#d9f2f7',clear,'#9ac7e4','#7aa0bf','#587f9c'];
+          for(let k=0;k<facets.length;k++)face(last[k],last[k+1],current[k+1],current[k],facets[k]);
         }
         last=current;
       }
@@ -88,7 +92,27 @@ export function rampart(lines:PlateLine[],origin:Point,scale:number,dry:Elevatio
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
   geo.computeVertexNormals();
-  const barrier=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.82,emissive:0x33485e}));
+  const ice=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.69,emissive:0x253d52});
+  ice.onBeforeCompile=shader=>{
+    // Keep crevices stationary in chart space on adjacent terrain sheets.
+    shader.uniforms.iceFrame={value:new THREE.Vector3(origin[0],origin[1],scale)};
+    const varying='varying vec3 vIce;\n';
+    shader.vertexShader=varying+'uniform vec3 iceFrame;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      vIce=position*iceFrame.z+vec3(iceFrame.x,0.,iceFrame.y);
+    `);
+    shader.fragmentShader=varying+shader.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      float x=vIce.x+.18*vIce.z+.022*sin(3.3*vIce.y+vIce.x*4.)+.007*sin(vIce.y*12.+vIce.x*22.);
+      float strut=sin(x*34.)*.31+sin(x*87.)*.22+.22*cos(119.*x+3.8*vIce.y);
+      float vein=abs(fract(x*4.2+.23*sin(21.*x))-0.5);
+      float line=1.-smoothstep(.014,.04+fwidth(x)*4.2,vein);
+      float strength=1.-smoothstep(.013,.061,fwidth(x));
+      diffuseColor.rgb*=1.+strength*(.41*strut-.31*line);
+      diffuseColor.rgb+=vec3(.08,.16,.22)*smoothstep(.14,.72,strut)*strength;
+    `);
+  };
+  const barrier=new THREE.Mesh(geo,ice);
   barrier.name='Printed barrier';
   barrier.castShadow=barrier.receiveShadow=true;
   return barrier;

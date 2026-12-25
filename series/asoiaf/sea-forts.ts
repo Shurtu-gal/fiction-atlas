@@ -79,8 +79,8 @@ export const stormsEnd:SiteArchitecture={
 type Loft=[x:number,y:number,z:number,rx:number,rz:number];
 function carve({ground}:Masonry,sections:Loft[],color:number,n=9,rough=0){
   const ring=([x,y,z,w,d]:Loft,i:number):Vertex=>{
-    const a=tau*i/n,k=1+rough*Math.sin(9*a+3*x+z);
-    return [x+w*k*Math.sin(a),y,z+d*k*Math.cos(a)];
+    const a=tau*i/n,k=1+rough*(Math.sin(9*a+3*x+z)+.36*Math.cos(4*a+y));
+    return [x+w*k*Math.sin(a),y+rough*w*.76*Math.cos(5*a+x),z+d*k*Math.cos(a)];
   };
   for(let j=1;j<sections.length;j++){
     const p=sections[j-1],q=sections[j];
@@ -177,16 +177,20 @@ export const casterlyRock:SiteArchitecture={
     const marble='#d9b18a';
     for(let i=0;i<13;i++){
       const x=29+4.75*i,z=42+Math.sin(i*.58)*2.6;
-      const peak=y+32-1.9*i+Math.sin(i*1.35)*2.7;
+      const peak=y+24-1.29*i+Math.sin(i*1.35)*2.18;
       const width=10+Math.sin(i*1.8)*1.6;
-      carve(kit,[[x,-1,z,10,width+4],[x,peak-7,z,7,width],
-        [x+.83,peak,z,5,width*.65],[x+1,peak+1.35,z,0,0]],ochre[i%5],13,.15);
+      carve(kit,[[x,-1,z,11,width+4],[x-1,y+3.5,z+1,8,width+1],[x,peak-6,z,7,width],
+        [x+.43,peak-4,z,7.3,width*.98],[x+.83,peak,z,5,width*.65],
+        [x+1,peak+1.35,z,0,0]],ochre[i%5],13,.15);
       for(const sign of signs)for(let j=0;j<4;j++){
         const u=x+j*1.27,v=z+sign*(width+2.22*Math.sin(8*i+j*3.7));
-        if(dry(u,v)<3.5)continue;
+        if(dry(u,v)<3.5||Math.abs(u-77)<6.2&&v>46)continue;
         const h=peak-(peak-y)*(.12+.38*Math.sin(i+j)**2);
-        carve(kit,[[u,-.7,v,3.7,4.6],[u,h-2,v,2.2,2.6],
-          [u+.6,h,v-.47,1.4,1.6],[u,h+.6,v,0,0]],ochre[(j+i)%5],7,.22);
+        const rock=ochre[(j+i)%5],slant=1.42*Math.cos(i*4+j);
+        carve(kit,[[u,-.7,v+2*sign,4.7,5.6],[u,y+1,v+1.7*sign,4.4,4.1],
+          [u+slant,y+(h-y)*.46,v+.28*sign,2.78,3.3],[u+slant*.55,y+(h-y)*.61,v,3,3.25],
+          [u,h-2,v,2.2,2.6],[u+.6,h,v-.47,1.4,1.6],[u,h+.6,v,0,0]],rock,11,.26);
+        if(j%2===0)add('foliage',u,h+.27,v,1.87,.92,2.05,'#71622b',u);
       }
     }
     function gallery(x:number,z:number,level:number,n:number){
@@ -205,18 +209,34 @@ export const casterlyRock:SiteArchitecture={
       add('block',x,floor+3,z-2,w+.64,.39,5.9,'#cb986d');
       add('block',x,floor+3.29,z-2,w+.44,.21,5.74,'#804339');
     }
-    gallery(36,55.5,19,5);
-    gallery(48,58.5,11,7);
-    gallery(64,54,7,5);
-    gallery(42,49.8,24,4);
+    gallery(36,56.1,15,5);
+    gallery(48,59.4,9,7);
+    gallery(64,56,6,5);
+    gallery(42,49.8,19,4);
+    // The crown steps down from a fortified summit into smaller galleries.
+    for(const [i,u] of [30,35,39,43,47,53].entries()){
+      const top=y+26-i*1.58,w=i===0?4.71:2.76;
+      add('block',u,top-3.17,42,w,8.4,4.56,'#b58155');
+      add('hip',u,top+1.49,42,w+.71,1.93,5.12,'#8f3325');
+      add('block',u,top+.84,42,w+.62,.32,5.16,'#efc68c');
+      for(const s of signs){
+        add('joinery',u,top-.24,42+s*2.31,.72,1.59,.24,iron);
+        add('round',u+s*w*.48,top-2.31,44,1.01,7.1,1.01,'#c6986b');
+        add('peak',u+s*w*.48,top+2.07,44,1.34,2.09,1.34,'#613838');
+      }
+    }
     // Arched road entry with deep jambs, recessed doors and stepped coping.
-    const base=height(77,59);
-    const t=portal(kit,77,57,0,8.7,6.5,3.17,4.7,marble);
-    add('block',77,base+3.24,55.6,7.34,7.6,.43,'#422920');
-    add('block',77,t+.3,57,9.55,.66,7,'#ae7550');
+    const base=height(77,61);
+    const t=portal(kit,77,59,0,8.7,9.1,3.17,4.7,marble);
+    add('block',77,base+3.24,59.6,7.34,7.6,.43,'#422920');
+    add('block',77,t+.3,59,9.55,.66,9.5,'#ae7550');
+    for(let j=0;j<13;j++){
+      const a=Math.PI*j/12;
+      add('block',77+3.78*Math.cos(a),t-4.57+4.01*Math.sin(a),63.66,.78,1.14,.39,marble,0,a-Math.PI/2);
+    }
     for(const s of signs){
-      add('block',77+4.74*s,(t+base)/2,57,1.53,t-base+.6,7,marble);
-      add('crown',77+4.74*s,t+1,60,1.54,2,1.56,'#ddae6c');
+      add('block',77+4.74*s,(t+base)/2,59,1.53,t-base+.6,9.5,marble);
+      add('crown',77+4.74*s,t+1,63,1.54,2,1.56,'#ddae6c');
     }
     return {...plan,paths:[['road',[[77,57],[77,65],[82,69],[95,72],[106,78]],3.8,0]]};
   }
