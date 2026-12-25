@@ -41,10 +41,27 @@ function plaster(){
   return new THREE.ExtrudeGeometry(face,{depth:1,bevelEnabled:false}).translate(0,0,-.5).rotateY(Math.PI/2);
 }
 
+// An uneven shell for fruit trees and small topiary. The lobes and the
+// shadow at the foot of the crown are shared by all planting instances.
+function foliage(){
+  const mesh=new THREE.IcosahedronGeometry(.51,1),p=mesh.getAttribute('position');
+  const colors=new Float32Array(p.count*3);
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+    const lobe=Math.sin(x*23+z*7)*Math.sin(z*17-y*12)*Math.cos(21*y+x*8);
+    const r=1+.214*lobe;
+    p.setXYZ(i,x*r,y*r,z*r);
+    const light=(.53+.94*(y+.5))*(1+.27*lobe);
+    colors.set([light*(1+.22*y),light,light*(.94-.21*y)],i*3);
+  }
+  mesh.setAttribute('color',new THREE.BufferAttribute(colors,3));
+  return mesh;
+}
+
 // Keep roofs, timber, stone and foliage in a handful of shared draw calls.
 // Unit meshes have their origin at the middle, with Y as the vertical axis.
 const shapes={
-  vault,hip:()=>new THREE.CylinderGeometry(.15,Math.SQRT1_2,1,4).rotateY(Math.PI/4),
+  vault,foliage,hip:()=>new THREE.CylinderGeometry(.15,Math.SQRT1_2,1,4).rotateY(Math.PI/4),
   block:()=>new THREE.BoxGeometry(),round:()=>new THREE.CylinderGeometry(.5,.5,1,12),
   peak:()=>new THREE.ConeGeometry(.5,1,10),gable,
   crown:()=>new THREE.IcosahedronGeometry(.53,0),
@@ -56,7 +73,7 @@ const shapes={
 type Shape=keyof typeof shapes;
 
 export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:SiteArchitecture,scans=architecture?.finishes) {
-  const c=plan.colors,shadow='#302c27';
+  const shadow='#302c27';
   const group=new THREE.Group();
   group.name='Chapter approach';
   const parts=new Map<Shape,{matrix:THREE.Matrix4;color:THREE.Color}[]>();
@@ -174,7 +191,7 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
         part('round',0,0,.24*h,w*.12,h*.63,w*.12,c.wood);
         for(let k=0;k<9;k++){
           const angle=k*tau/8;
-          part('crown',k===8?0:Math.sin(angle)*w*.25,k===8?0:Math.cos(angle)*d*.25,
+          part('foliage',k===8?0:Math.sin(angle)*w*.25,k===8?0:Math.cos(angle)*d*.25,
             (k===8?.81:.57+.15*random())*h,w*.56,h*.39,d*.59,shade(tone,.65+.085*k),angle);
         }
       }
@@ -274,6 +291,8 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
       }
 
       if(pitched){
+        // Select by plot so adding a lot won't reshuffle the whole street.
+        const type=Math.floor(Math.abs(x*113+z*317))%7;
         const rise=h*.38;
         part('gable',0,0,h-rise*.5,w*1.13,rise,d*1.08,roof);
         join(0,0,h,w*1.13,Math.min(.145,h*.045),Math.min(.22,d*.12),shade(roof,1.29));
@@ -295,11 +314,33 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
         const chimneyW=Math.min(.59,w*.14),chimneyD=Math.min(.53,d*.17);
         box(chimneyX,-d*.21,h*.865,chimneyW,h*.31,chimneyD,shade(stone,.78));
         box(chimneyX,-d*.21,h*1.018,chimneyW*1.2,Math.min(.16,h*.08),chimneyD*1.2,stone);
+        if(type<3 || publicRoom){
+          // Gabled dormers grow out of the front pitch. Extend their
+          // cheeks through the roof so there is no daylight at the sill.
+          for(const u of (publicRoom?[-.27,0,.27]:type===0?[-.21,.21]:[.15])){
+            const span=Math.min(.24*w,.97);
+            part('plaster',u*w,d*.21,h*.776,d*.32,h*.184,span,wall,Math.PI/2);
+            part('gable',u*w,d*.21,h*.886,d*.39,h*.13,span*1.32,shade(roof,.84),Math.PI/2);
+            join(u*w,d*.378,h*.815,span*.5,.097*h,.078,shadow);
+          }
+        }else if(type===3||type===4){
+          join(0,front+.038,eaves*.68,w*.97,beam*.94,beam*1.35);
+          for(const s of [-1,1]){
+            join(w*s*.376,front+.056,eaves*.815,beam*.8,eaves*.38,beam);
+            join(w*s*.163,front+.056,eaves*.815,beam*.8,eaves*.38,beam);
+          }
+        }
       }else{
         box(0,0,eaves+beam*.57,2*side,eaves*.024,2*front,shade(roof,.74));
         for(const s of [-1,1]){
           join(0,s*front,eaves+beam,2*side,beam,beam);
           join(s*side,0,eaves+beam,beam,beam,2*front);
+        }
+        if(Math.sin(67*x+15*z)>.15){
+          const rise=Math.min(h*.17,1.12);
+          box(-.18*w,-.13*d,eaves+rise*.45,.438*w,rise,.42*d,wall);
+          join(-.18*w,-.13*d,eaves+rise,.48*w,.12,.45*d,roof);
+          join(-.18*w,.083*d,eaves+.52*rise,.19*w,rise*.58,.06,shadow);
         }
       }
       return;
@@ -376,6 +417,7 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
       group.add(mesh);
     }
   }
+  const c=plan.colors;
   const decks=boardwalks(plan.paths,height);
   for(const run of plan.paths)for(let k=1;k<run[1].length;k++){
     if(run[0]==='road')continue;
@@ -565,6 +607,22 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
     const surface=key==='light'?new THREE.MeshBasicMaterial({toneMapped:false}):
       new THREE.MeshStandardMaterial({roughness:.89,vertexColors:geometry.hasAttribute('color')});
     const mesh=new THREE.InstancedMesh(geometry,surface,items.length);
+    if(key==='foliage'){
+      surface.onBeforeCompile=shader=>{
+        const varying='varying vec3 leafAt;\n';
+        shader.vertexShader=varying+shader.vertexShader.replace('#include <begin_vertex>',`
+          #include <begin_vertex>
+          leafAt=(instanceMatrix*vec4(position,1.)).xyz;`);
+        shader.fragmentShader=varying+shader.fragmentShader.replace('#include <color_fragment>',`
+          #include <color_fragment>
+          vec2 p=leafAt.xz+leafAt.y*vec2(.52,.79);
+          float filterWidth=length(fwidth(p));
+          float clump=sin(11.*p.x+sin(p.y*8.4))*sin(p.y*14.+cos(10.*p.x));
+          float tips=sin(p.x*44.+3.*clump)*sin(p.y*40.+p.x*8.);
+          diffuseColor.rgb*=1.+.36*clump*(1.-smoothstep(.069,.23,filterWidth))
+            +.53*tips*(1.-smoothstep(.018,.075,filterWidth));`);
+      };
+    }
     mesh.name=architecture&&key==='peak'?'pitched turret':key;
     const scan=key==='hip' ? scans?.hip??scans?.roof
       : ['gable','shingle','peak'].includes(key) ? scans?.roof

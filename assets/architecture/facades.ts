@@ -45,12 +45,35 @@ export function facadeMaterial(surface: Surface, redraw?: () => void, options: F
   });
   // Use the scan's luminance as weathering, so the pigment of a copper
   // ridge or a red tile roof remains legible in the coarsest mip level.
+  const crag = id === 'shared:material/rock-face';
+  const dressed = id === 'shared:material/castle-stone' || id === 'shared:material/roof-slate';
+  material.customProgramCacheKey = () => 'facade-' + id;
   material.onBeforeCompile = shader => {
+    if(crag) {
+      // Keep softer sedimentary beds continuous even where the sculpted
+      // face changes direction, with local faults and widening seams.
+      const varying = 'varying vec3 ledgePosition;\n';
+      shader.vertexShader = varying + shader.vertexShader.replace('#include <begin_vertex>',`
+        #include <begin_vertex>
+        ledgePosition=position;`);
+      shader.fragmentShader = varying + shader.fragmentShader.replace('#include <color_fragment>',`
+        #include <color_fragment>
+        vec3 cliff=ledgePosition;
+        float bedding=cliff.y+.067*cliff.x-.104*cliff.z+.17*sin(.84*cliff.x+.47*cliff.z)
+          +.085*sin(2.*cliff.z-.7*cliff.x);
+        float seam=abs(fract(bedding*.71)-.5);
+        float edge=min(.45,.038+.6*fwidth(bedding));
+        float fracture=(1.-smoothstep(.013,edge,seam))*(1.-smoothstep(.12,.41,edge));
+        diffuseColor.rgb*=(.96+.131*sin(3.1*bedding)-.31*fracture)*vec3(1.,.982,.95);
+      `);
+    }
     shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
       #ifdef USE_MAP
         vec3 texel = texture2D(map, vMapUv).rgb;
         float value = dot(texel,vec3(.28,.56,.16));
-        diffuseColor.rgb *= clamp(.57 + value * 1.5 + texel * .32, .55, 1.46);
+        diffuseColor.rgb *= ${crag?'clamp(.41 + value * 2.56 + texel * .41, .43, 1.63)'
+          :dressed?'clamp(.57 + value * 2.37 + texel * .26, .56, 1.58)'
+          :'clamp(.57 + value * 1.5 + texel * .32, .55, 1.46)'};
       #endif`);
   };
   return material;

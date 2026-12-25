@@ -10,7 +10,7 @@ export interface Masonry {
   ground:Facades;
   height:Sample;
   dry:Sample;
-  add:(shape:'block'|'round'|'peak'|'dome'|'gable'|'plaster'|'joinery'|'crown'|'vault'|'hip'|'shingle',
+  add:(shape:'block'|'round'|'peak'|'dome'|'gable'|'plaster'|'joinery'|'crown'|'vault'|'hip'|'shingle'|'foliage',
     x:number,y:number,z:number,w:number,h:number,d:number,tint:Dye,yaw?:number,tilt?:number)=>void;
 }
 export interface SiteArchitecture {

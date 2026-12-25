@@ -6,7 +6,7 @@ import type { Point } from '../../engine/series/atlas-types.ts';
 
 type Piece=SitePlan['pieces'][number];
 type Path=SitePlan['paths'][number];
-const stone='#98978c',trim='#b6b2a2',slate='#46545d',oak='#594437',iron='#242327';
+const stone='#a5a59b',trim='#c2bda9',slate='#526771',oak='#614b39',iron='#242327';
 const sides=[-1,1];
 
 // All dimensions are in the released site's local units. A range may
@@ -322,8 +322,8 @@ function heartTree({add,height}:Masonry,[,x,z,w,,h]:Piece){
     }
     for(let i=0;i<32;i++){
       const b=i*2.4+j,arm=Math.sqrt(i)*.39,scale=.76+.43*Math.sin(b);
-      add('crown',x+r*dx+arm*Math.cos(b),y+k+1.25-arm*.56,z+r*dz+arm*Math.sin(b),
-        scale*1.46,scale*.92,scale*1.29,shade(i%3?'#952431':'#bd352f',.54+(i%5)*.23),b);
+      add('foliage',x+r*dx+arm*Math.cos(b),y+k+1.25-arm*.56,z+r*dz+arm*Math.sin(b),
+        scale*1.46,scale*.92,scale*1.29,shade(i%3?'#792636':'#af4437',.54+(i%5)*.23),b);
     }
   }
 }
@@ -373,10 +373,10 @@ export const winterfell:SiteArchitecture={
       ['road',[[57,45],[55,40],[56,34],[60,30]],1.11,0,'#a19072']);
 
     const ranges=[
-      [46,28,5.24,4.56,5.76,-15],[55,37,6.35,3.41,5.23,80],
+      [46,28,5.24,4.56,5.76,-15],
       [82,51,6.9,3.4,5.4,-67],[50.86,54,5.21,3.3,4.82,1],
       [36.9,30.4,7,3.6,5.22,-42],[64,59,4.6,3.1,4.6,-4],
-      [78.65,53.49,5.52,3.52,4.36,-80],[59,59.2,4.63,3.21,4.11,2],
+      [59,59.2,4.63,3.21,4.11,2],
       [76.58,37.62,5.8,3.08,4.24,12],[50.7,24.64,7.65,3.58,4.25,-12]
     ];
     if(plan.pieces.some(p=>p[0]==='inn'))ranges.push(

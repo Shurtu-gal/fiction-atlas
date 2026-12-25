@@ -17,7 +17,7 @@ export function along(kit:Masonry,a:Point,b:Point,y:number,h:number,d:number,ink
   kit.add(shape,(a[0]+b[0])/2,y,(a[1]+b[1])/2,Math.hypot(dx,dz)+.056,h,d,ink,Math.atan2(-dz,dx));
 }
 
-export function terrace(kit:Masonry,r:Enclosure,lower:number,wallH:number,lawn:number){
+export function terrace(kit:Masonry,r:Enclosure,lower:number,wallH:number,lawn:number,planted=true){
   const {add,ground,stone}=kit,y=r.y,top=y+wallH,angle=tau/64;
   const apex:Vertex=[r.x,y,r.z];
   const door=2*r.rx*Math.sin(angle);
@@ -37,7 +37,9 @@ export function terrace(kit:Masonry,r:Enclosure,lower:number,wallH:number,lawn:n
         return [u,Math.min(y-1.21,kit.height(u,v))-.26,v];
       };
       const a1:Vertex=[p[0],foundation,p[1]],a2:Vertex=[q[0],foundation,q[1]];
-      ground.shadedPanel(0x57622c,0x97a34e,toe(a),toe(a+angle),a2,a1);
+      if(!planted||kit.dry(...p)<4.8)
+        stone.shadedPanel(0x806046,0xc79e6d,toe(a),toe(a+angle),a2,a1);
+      else ground.shadedPanel(0x526230,0x8c9a49,toe(a),toe(a+angle),a2,a1);
       stone.shadedPanel(0x6e6049,0x907b54,[p[0],base,p[1]],[q[0],base,q[1]],a2,a1);
     }
     if(i===-1||i===0)continue;
@@ -78,8 +80,8 @@ export const highgarden:SiteArchitecture={
     const roll=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
     function cypress([u,v]:Point,floor:number,h:number){
       add('joinery',u,floor+h*.23,v,.14,h*.48,.14,'#5c4223');
-      add('crown',u,floor+h*.52,v,h*.29,h*.84,h*.28,'#25452c');
-      add('crown',u+.035,floor+h*.72,v,h*.205,h*.65,h*.22,'#466334');
+      add('foliage',u,floor+h*.52,v,h*.29,h*.84,h*.28,'#25452c');
+      add('foliage',u+.035,floor+h*.72,v,h*.205,h*.65,h*.22,'#466334');
     }
     function turret([u,v]:Point,floor:number,d:number,h:number,cap:'cupola'|'spire'|'parapet'){
       const top=floor+h;
@@ -144,16 +146,17 @@ export const highgarden:SiteArchitecture={
         const a=tau*(i+.5)/48;
         if(Math.abs(Math.atan2(Math.sin(a),Math.cos(a))-rings[j+1].gate)<.14)continue;
         const [u,v]=point(r,a,j?3.66:4.46);
+        if(j===1&&[-1.83,-1.18,.89,2.76].some(v=>Math.abs(v-Math.atan2(Math.sin(a),Math.cos(a)))<.21))continue;
         const high=r.y+1.31+roll();
         add('joinery',u,(r.y+high)/2,v,.145,high-r.y,.145,'#654627');
-        for(let k=0;k<4;k++)add('crown',u+roll()-.5,high+roll()*.7,v+roll()-.5,
+        for(let k=0;k<4;k++)add('foliage',u+roll()-.5,high+roll()*.7,v+roll()-.5,
           1.24,1.08,1.32,shade(i%7===3?'#d78872':i%4===2?'#66822f':'#445c23',.83+roll()*.61));
       }
       for(const s of [-1,1]){
         for(let i=0;i<11;i++){
           const t=s*(.28+i*.183);
           const p=point(r,t,.61);
-          if(Math.abs(t-r.gate)<.2)continue;
+          if(Math.abs(t-r.gate)<.2||j===1&&[-1.83,-1.18,.89,2.76].some(v=>Math.abs(v-t)<.19))continue;
           cypress(p,r.y,1.87+roll()*2.8);
         }
       }
@@ -225,10 +228,10 @@ export const highgarden:SiteArchitecture={
       else{
         const y=height(...p);
         add('joinery',p[0],y+h*.27,p[1],.2,h*.7,.2,'#64452b');
-        for(let k=0;k<3;k++)add('crown',p[0]+roll()-.5,y+h*(.54+k*.16),p[1]+roll()-.5,
+        for(let k=0;k<3;k++)add('foliage',p[0]+roll()-.5,y+h*(.54+k*.16),p[1]+roll()-.5,
           1.75,h*.52,1.74,shade(roll()<.18?'#d98f7e':'#647f37',.64+roll()*.64));
       }
     }
-    return plan;
+    return {...plan,paths:[['road',[[x,z+16],[x,72],[64,76],[70,80],[79,83],[95,86],[115,90]],1.61,0,'#9f885e']]};
   },
 };
