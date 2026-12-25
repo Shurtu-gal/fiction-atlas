@@ -20,10 +20,13 @@ const tau=Math.PI*2;
 const shade=(color:Dye,value:number)=>new THREE.Color(color).multiplyScalar(value);
 const {lerp}=THREE.MathUtils;
 
-function gable(){
+function gable(filled=false){
   const face=new THREE.Shape();
   face.moveTo(-.5,-.5);face.lineTo(0,.5);face.lineTo(.5,-.5);
-  face.lineTo(.435,-.5);face.lineTo(0,.37);face.lineTo(-.435,-.5);face.closePath();
+  if(!filled){
+    face.lineTo(.435,-.5);face.lineTo(0,.37);face.lineTo(-.435,-.5);
+  }
+  face.closePath();
   const geometry=new THREE.ExtrudeGeometry(face,{depth:1,bevelEnabled:false}).translate(0,0,-.5).rotateY(Math.PI/2);
   const normals=geometry.getAttribute('normal');
   const colors=new Float32Array(normals.count*3);
@@ -64,7 +67,7 @@ function foliage(){
 const shapes={
   vault,foliage,hip:()=>new THREE.CylinderGeometry(.15,Math.SQRT1_2,1,4).rotateY(Math.PI/4),
   block:()=>new THREE.BoxGeometry(),round:()=>new THREE.CylinderGeometry(.5,.5,1,12),
-  peak:()=>new THREE.ConeGeometry(.5,1,10),gable,
+  peak:()=>new THREE.ConeGeometry(.5,1,10),gable,pediment:()=>gable(true),pane:()=>new THREE.BoxGeometry(),
   crown:()=>new THREE.IcosahedronGeometry(.53,0),
   plaster,joinery:()=>new THREE.BoxGeometry(),shingle:()=>new THREE.BoxGeometry(),
 
@@ -654,7 +657,8 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
       }
       geometry.setAttribute('color',new THREE.BufferAttribute(colour,3));
     }
-    const surface=key==='light'?new THREE.MeshBasicMaterial({toneMapped:false}):
+    const lit=key==='light'||key==='pane';
+    const surface=lit?new THREE.MeshBasicMaterial({toneMapped:false}):
       new THREE.MeshStandardMaterial({roughness:.89,vertexColors:geometry.hasAttribute('color')});
     const mesh=new THREE.InstancedMesh(geometry,surface,items.length);
     if(key==='foliage'){
@@ -686,7 +690,7 @@ export function buildSite(plan:SitePlan,dry:Sample,height:Sample,architecture?:S
       mesh.setMatrixAt(index,item.matrix);
       mesh.setColorAt(index,item.color);
     }
-    mesh.castShadow=mesh.receiveShadow=key!=='light';
+    mesh.castShadow=mesh.receiveShadow=!lit;
     mesh.computeBoundingSphere();
     (key==='plaster'||key==='joinery'?finishes:group).add(mesh);
   }

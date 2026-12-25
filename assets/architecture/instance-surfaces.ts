@@ -13,6 +13,7 @@ const finishes=new Map<string,[Surface,string]>([
   ['pitched turret',['Tile','shared:material/clay-tile']],
   ['plaster',['Plaster','shared:material/plaster']],
   ['joinery',['Carpentry','shared:material/timber']],
+  ['pediment',['Carpentry','shared:material/timber']],
 ]);
 
 // Batch by silhouette. Reconstruct the face dimensions from each instance

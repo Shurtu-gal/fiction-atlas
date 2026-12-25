@@ -32,10 +32,11 @@ export function snowOnStructure(material:THREE.MeshStandardMaterial,roof:boolean
       float drift=flurry(roofPoint*.83);
       float torn=flurry(roofPoint*3.5+drift);
       float grit=(flurry(roofPoint*14.)-.5)*(1.-smoothstep(.03,.19,snowPixel));
-      float depth=.63*drift+.37*torn+.16*grit;
-      float powder=smoothstep(.32,.75,snowSlope+depth*.44-${roof?'.215':'.54'});
-      powder*=smoothstep(.24,.55,depth+.26*snowSlope);
-      diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.42,.51,.64),vec3(.91,.95,1.),depth),powder);
+      float lee=flurry(roofPoint*.17);
+      float depth=.34*lee+.31*drift+.35*torn+.21*grit;
+      float powder=smoothstep(.32,.76,snowSlope+depth*.54-${roof?'.31':'.57'});
+      powder*=smoothstep(.38,.72,depth+.22*snowSlope);
+      diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.24,.32,.45),vec3(.85,.92,1.),depth),powder);
       roughnessFactor=mix(roughnessFactor,.95,powder);
     `).replace('#include <normal_fragment_maps>',`
       vec3 packedNormal=normal;

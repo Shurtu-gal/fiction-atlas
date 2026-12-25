@@ -20,12 +20,12 @@ export function wallAccess({crest,add,height}:Masonry){
 
   // Each flight has a timber stringer on either side, an outside handrail,
   // tie beams buried in the ice and a braced landing for reversing direction.
-  const flights=11,run=5.1,half=run/2;
-  const foot=height(72-half,stairs.z+6.4)-.14;
+  const flights=11,run=4.74,half=run/2;
+  const foot=height(72-half,stairs.z+6.65)+.12;
   const rise=(stairs.y+.11-foot)/flights;
   function landing(i:number):XYZ{
     const side=i%2===0?-1:1;
-    const z=stairs!.z+4.25+2.15*(1-i/flights)**6;
+    const z=stairs!.z+4.15+2.5*(1-i/flights)**6;
     return [72+side*half,foot+rise*i,z];
   }
   for(let i=0;i<=flights;i++){
@@ -33,28 +33,48 @@ export function wallAccess({crest,add,height}:Masonry){
     const outside=x+sign*1.43;
     add('joinery',x+sign*.69,y-.13,z,1.61,.26,1.69,oak);
     add('joinery',x+sign*.69,y+.018,z,1.57,.05,1.62,'#adaba6');
-    for(const u of [x+sign*.07,outside]){
-      beam([u,y-.29,z+.84],[u,y-.29,stairs.z+.72],.21,shade);
-      if(i>0)beam([u,y-.38,z+.59],[u,y-2.23,stairs.z+1.28],.175,oak);
-      post(u,y-.23,z+.76,1.13);
+    for(const u of [x,outside]){
+      beam([u,y-.29,z+.84],[u,y-.29,stairs.z+.72],.27,shade);
+      if(i>0){
+        beam([u,y-.38,z+.59],[u,y-2.23,stairs.z+.82],.24,oak);
+        beam([u,y-.32,z-.86],[u,y-1.86,z-.86],.18,shade);
+        beam([u,y-1.67,z-.86],[u,y-1.67,stairs.z+.74],.19,iron);
+      }
+      for(const offset of [-.68,.68]){
+        post(u,y-.24,z+offset,1.22,.16);
+        add('joinery',u,y+.94,z+offset,.22,.19,.23,iron);
+      }
     }
-    post(outside,y-.23,z-.76,1.13);
-    beam([outside,y+.87,z-.76],[outside,y+.87,z+.76],.13);
-    beam([outside,y+.87,z+.76],[x,y+.87,z+.76],.13);
+    for(const k of [.4,.87]){
+      beam([outside,y+k,z-.68],[outside,y+k,z+.68],.14);
+      beam([outside,y+k,z+.68],[x,y+k,z+.68],.14);
+      if(i<flights)beam([outside,y+k,z-.68],[x,y+k,z-.68],.13);
+    }
+    if(i===0){
+      add('block',x+sign*.64,y-.43,z+.23,2.4,.71,2.01,'#847f7c');
+      for(let j=0;j<3;j++)add('block',x+sign*.59,y-.25-j*.13,z+1.23+j*.38,2,.42,.45,'#756d67');
+    }
     if(i===flights){
-      add('joinery',x+sign*.7,y-.12,stairs.z+2,1.62,.26,4.05,oak);
-      beam([outside,y+.87,z-.76],[outside,y+.87,stairs.z+.45],.14);
+      for(let j=0;j<9;j++)add('joinery',x+sign*.7,y-.12,stairs.z+.24+j*.38,1.62,.25,.36,j%2?edge:oak);
+      for(const u of [x,outside]){
+        for(const v of [1.05,2.31])post(u,y-.21,stairs.z+v,1.23,.17);
+        beam([u,y-.31,z-.66],[u,y-.31,stairs.z+.24],.26);
+        beam([u,y+.87,z-.68],[u,y+.87,stairs.z+1.04],.14);
+        beam([u,y+.42,z-.68],[u,y+.42,stairs.z+1.04],.11);
+      }
       break;
     }
     const [u,v,w]=landing(i+1);
-    for(const offset of [-.58,.58]){
-      beam([x,y-.14,z+offset],[u,v-.14,w+offset],.24,shade,.19);
-      beam([x,y+.87,z+offset],[u,v+.87,w+offset],.13,edge);
-      for(let j=1;j<4;j++)post(x+(u-x)*j/4,y+rise*j/4-.24,z+(w-z)*j/4+offset,1.14,.104);
+    for(const offset of [-.68,.68]){
+      beam([x,y-.14,z+offset],[u,v-.14,w+offset],.36,shade,.21);
+      beam([x,y+.87,z+offset],[u,v+.87,w+offset],.145,edge);
+      beam([x,y+.39,z+offset],[u,v+.39,w+offset],.095,oak);
+      for(let j=1;j<5;j++)post(x+(u-x)*j/5,y+rise*j/5-.24,z+(w-z)*j/5+offset,1.14,.11);
     }
+    beam([x,y-.19,z],[u,v-.19,w],.21,iron,1.23);
     for(let step=0;step<15;step++){
       const t=(step+.5)/15;
-      add('joinery',x+(u-x)*t,y+rise*t,z+(w-z)*t,run/15+.07,.15,1.35,step%3===0?edge:oak);
+      add('joinery',x+(u-x)*t,y+rise*t,z+(w-z)*t,run/15+.08,.18,1.48,step%3===0?edge:oak);
     }
   }
 
@@ -67,20 +87,34 @@ export function wallAccess({crest,add,height}:Masonry){
   for(const side of [-1,1]){
     const a=x+side*1.33;
     beam([a,y-.38,z-.94],[a,y-.38,outreach+.34],.32,shade);
-    beam([a,y-.48,z+5.49],[a,y-3.83,z+1.24],.28);
+    beam([a,y-.48,z+5.49],[a,y-3.83,z+.94],.31);
+    beam([a,y-.35,z+3.10],[a,y-4.18,z+3.10],.28);
+    beam([a,y-3.92,z+3.10],[a,y-3.92,z+.71],.34,shade);
     beam([a,y+.07,z+.84],[a,y+2.96,outreach],.28,oak);
-    beam([a,y+.02,outreach-.11],[a,y+2.92,outreach],.28,shade);
+    beam([a,y-.49,outreach-.11],[a,y+2.92,outreach],.28,shade);
     beam([a,y+2.86,outreach-.18],[a,y+.14,z+4.84],.22,edge);
+    beam([a,y-.22,z+5.7],[a,y+2.31,z+5.7],.21,shade);
+    post(a,y-.1,z+1.54,1.31,.34);
+    beam([a,y+.02,z+.64],[a,y+1.05,z+1.54],.19,oak);
+    beam([a,y+.02,z+2.54],[a,y+1.05,z+1.54],.19,oak);
     for(let j=0;j<4;j++)post(x+side*1.75,y,z+.1+j*1.73,1.02);
     beam([x+side*1.75,y+.97,z],[x+side*1.75,y+.97,z+5.4],.15,oak);
   }
   beam([x-1.76,y+2.97,outreach],[x+1.76,y+2.97,outreach],.36,shade);
+  beam([x-1.5,y-.33,z+5.45],[x+1.5,y-.33,z+5.45],.38);
+  beam([x-1.54,y-2.96,z+3.09],[x+1.54,y-2.96,z+3.09],.24,shade);
+  beam([x-1.85,y+.92,z+1.54],[x+1.85,y+.92,z+1.54],.23,iron);
   add('round',x,y+.92,z+1.54,.91,2.66,.91,edge,0,Math.PI/2);
+  for(let j=-5;j<=5;j++)add('round',x+j*.162,y+.92,z+1.54,.99,.116,.99,'#836345',0,Math.PI/2);
   const floor=y-(y-height(x,outreach))*.42;
   for(const side of [-1,1]){
     const a=x+side*.81;
     add('round',a,y+2.91,outreach,.77,.28,.77,iron,0,Math.PI/2);
     add('round',x+side*1.22,y+.92,z+1.54,1.58,.18,1.58,iron,0,Math.PI/2);
+    for(let k=0;k<8;k++){
+      const angle=k*Math.PI/4,u=x+1.53*side;
+      beam([u,y+.92,z+1.54],[u,y+.92+1.01*Math.sin(angle),z+1.54+1.01*Math.cos(angle)],.11,edge);
+    }
     beam([a,y+1.22,z+1.54],[a,y+3.23,outreach],.074,iron);
     beam([a,y+3.18,outreach+.29],[a,floor+3.52,outreach+.29],.094,iron);
     for(const s of [-1,1]){
@@ -94,7 +128,34 @@ export function wallAccess({crest,add,height}:Masonry){
     beam([a,floor+.12,outreach-.86],[a,floor+2.3,outreach+.86],.103,edge);
   }
   for(const k of [0,.36,2.4])add('joinery',x,floor+k,outreach,2.01,.22,2.2,k===.36?edge:shade);
+  for(const side of [-1,1]){
+    beam([x-.88,floor+1.21,outreach+side*.97],[x+.88,floor+1.21,outreach+side*.97],.096,iron);
+    add('block',x+side*.81,floor-.16,outreach,.28,.31,2.22,'#3e3532');
+  }
   add('joinery',x,floor+2.56,outreach,2.06,.1,2.24,snow);
+
+  // The tunnel mouth is set back between stone cheeks, at the head of
+  // the road. Keep the foot of the stair and the cage landing clear.
+  const gate=64.15,footing=height(gate,z+5.7);
+  add('block',gate,footing+1.72,z+4.19,4.05,4.88,3.7,'#42444b');
+  add('vault',gate,footing+3.3,z+5.61,3.85,1.74,1.86,'#73727a');
+  add('joinery',gate,footing+1.47,z+6.08,2.98,3.23,.23,'#201c1d');
+  for(let j=-4;j<=4;j++){
+    const rise=2.5+1.12*Math.sqrt(1-(j/4.37)**2);
+    add('joinery',gate+j*.299,footing+rise*.5,z+6.17,.27,rise,.18,j%3?shade:oak);
+  }
+  for(const hand of [-1,1]){
+    const u=gate+1.76*hand;
+    add('block',u,footing+1.05,z+5.7,.71,2.94,1.86,'#59575c');
+    add('block',u,footing+2.4,z+5.7,.85,.25,2.07,'#787170');
+    for(let j=0;j<2;j++){
+      add('joinery',gate+hand*.73,footing+.77+j*1.42,z+6.29,1.31,.16,.11,iron);
+    }
+    add('joinery',u,footing+2.85,z+6.74,.37,.67,.43,shade);
+    add('pane',u,footing+2.85,z+6.97,.25,.47,.08,'#f8a14e');
+    add('hip',u,footing+3.32,z+6.8,.63,.33,.68,iron);
+  }
+  add('block',gate,footing+4.22,z+5.16,4.31,.31,3.18,snow);
 
   // Snow-covered sentry shelters along the top read as small accents
   // against the unbroken ice. The wall itself remains open for patrols.
@@ -105,7 +166,11 @@ export function wallAccess({crest,add,height}:Masonry){
     add('joinery',u,y+.04,z,3.29,.38,2.78,shade);
     add('joinery',u,y+.86,z,2.54,1.74,1.95,oak);
     add('joinery',u,y+.85,z+.985,.79,1.48,.08,iron);
-    add('gable',u,y+2.04,z,3.17,1.1,2.67,snow);
+    add('pediment',u,y+2.09,z,2.55,1.02,1.98,oak);
+    add('gable',u,y+2.13,z,3.17,1.1,2.67,'#524846');
+    add('joinery',u,y+2.67,z,3.22,.13,.22,snow);
+    add('pane',u+.76,y+1.07,z+.987,.34,.51,.063,'#df9351');
+    add('joinery',u+.76,y+1.05,z+1.05,.43,.065,.06,shade);
     add('block',u+.81,y+2.28,z-.3,.33,1.39,.42,shade);
     for(const s of [-1,1])post(u+s*1.18,y,z+.97,1.82);
   }

@@ -12,7 +12,7 @@ export interface Masonry {
   dry:Sample;
   /** Centre of a surveyed crest in the same local coordinates as the site. */
   crest?:(x:number)=>{y:number;z:number}|undefined;
-  add:(shape:'block'|'round'|'peak'|'dome'|'gable'|'plaster'|'joinery'|'crown'|'vault'|'hip'|'shingle'|'foliage',
+  add:(shape:'block'|'round'|'peak'|'dome'|'gable'|'pediment'|'pane'|'plaster'|'joinery'|'crown'|'vault'|'hip'|'shingle'|'foliage',
     x:number,y:number,z:number,w:number,h:number,d:number,tint:Dye,yaw?:number,tilt?:number)=>void;
 }
 export interface SiteArchitecture {
