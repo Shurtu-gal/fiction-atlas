@@ -1,3 +1,5 @@
+import {fleck,paperNoise,engraveRelief} from './engraving.ts';
+export {paperNoise} from './engraving.ts';
 import { waterSegmentDistanceSq, type WaterGeometry } from './water.ts';
 import {inciseSlopes} from './drainage.ts';
 import type { CoverField } from './cover.ts';
@@ -6,18 +8,6 @@ import { chartDepth, chartWidth } from '../camera/frame.ts';
 import type { Elevation } from '../series/scene.ts';
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
-
-function fleck(x:number,z:number) {
-  let hash = Math.imul(x,0x1f123bb5) ^ Math.imul(z,0x5f356495);
-  hash = Math.imul(hash ^ (hash >>> 15),0x2c1b3c6d);
-  return ((hash ^ (hash >>> 12)) >>> 0) / 0x100000000;
-}
-
-export function paperNoise(x:number,z:number) {
-  const i = Math.floor(x), j = Math.floor(z);
-  const u = smoothstep(x-i,0,1), v = smoothstep(z-j,0,1);
-  return lerp(lerp(fleck(i,j),fleck(i+1,j),u),lerp(fleck(i,j+1),fleck(i+1,j+1),u),v)-.5;
-}
 
 // A tint at the banks gives small rivers a setting before the detailed bed
 // is visible. Take the strongest wash at a confluence, never stack strokes.
@@ -66,7 +56,7 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
   const canopy=new Float32Array(wash.length);
   const sand=new Float32Array(wash.length);
   const pigments=cover ? [0,1,2].map(()=>new Float32Array(wash.length)) : undefined;
-  const inks = {forest:[-109,-87,-55],desert:[50,-5,-29],steppe:[22,-5,-16],tundra:[41,43,65],marsh:[-54,-27,-4]};
+  const inks = {forest:[-105,-95,-58],desert:[43,0,-27],steppe:[15,8,1],tundra:[50,56,93],marsh:[-57,-27,-7]};
   for (let j=0; j<rows; j++) for (let i=0; i<columns; i++) {
     const k = j*columns+i, x = i*step, z = j*step, h = elevations[k];
     const dx = (elevations[k+Number(i<columns-1)]-elevations[k-Number(i>0)])/(2*step);
@@ -83,12 +73,13 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
     lit[k]=(diffuse*.79+face*.30+recess*.64)*(.22+.78*hill);
     exposed[k] = hill*(.48+.48*smoothstep(h,1.7,7));
     if(cover && pigments){
-      const {kind,weight}=cover(x+paperNoise(x*.055,z*.055)*15,z+paperNoise(x*.08,z*.08)*11);
+      const {kind,weight}=cover(clamp(x+paperNoise(x*.055,z*.055)*14+paperNoise(x*.29,z*.24)*6,7,chartWidth-7),
+        clamp(z+paperNoise(x*.08,z*.08)*11+paperNoise(x*.22,z*.27)*7,7,chartDepth-7));
       if(kind){
-        if(kind==='forest')canopy[k]=smoothstep(weight,.15,.77)*(1-.44*hill);
+        if(kind==='forest')canopy[k]=smoothstep(weight,.14,.65)*(1-.51*hill);
         if(kind==='desert')sand[k]=smoothstep(weight,.06,.96)*(1-hill);
         const flecks=kind==='forest'?paperNoise(x*.24,z*.24)*.36+paperNoise(x*.065,z*.09)*.32:0;
-        const blend=smoothstep(weight,.05,.95)*(1+flecks-.35*hill);
+        const blend=smoothstep(weight,.05,.91)*(1+flecks-.46*hill);
         for(let c=0;c<3;c++)pigments[c][k]=inks[kind][c]*blend;
       }
     }
@@ -100,7 +91,8 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
     }
     const contour = (h+.1*paperNoise(x*.105,z*.105))/1.85;
     const stroke = 1-smoothstep(Math.abs(contour-Math.round(contour)),.008,.044+slope*.1);
-    const lowland=paperNoise(x*.017,z*.019)*38+paperNoise(x*.048,z*.048)*22+paperNoise(x*.19,z*.19)*6;
+    const t=paperNoise(x*.012,z*.014), d=paperNoise(z*.049+t*2,x*.028-t*1.2);
+    const lowland=t*38+d*34+paperNoise(x*.15+d,z*.14+2*t)*19+paperNoise(x*.31,z*.38)*10;
     // Dunes occupy patches, and turn with the broad swales. Keep open flats
     // between them so the desert never reads as an evenly ruled polygon.
     const drift=sand[k]?paperNoise(x*.018,z*.024):0;
@@ -112,6 +104,7 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
 
   const { width, height } = ctx.canvas;
   const forest=new Uint8Array(width*height);
+  const engraving=engraveRelief(elevations,columns,rows,width,height);
   const picture = ctx.getImageData(0,0,width,height);
   const px = picture.data;
   for (let y=0; y<height; y++) {
@@ -124,24 +117,31 @@ export function paintChartPaper(ctx:CanvasRenderingContext2D,palette:{land:strin
       const dry = contrastSq>0 ? clamp(((px[p]-sea[0])*contrast[0]+(px[p+1]-sea[1])*contrast[1]
         +(px[p+2]-sea[2])*contrast[2])/contrastSq,0,1) : 1;
       forest[y*width+x]=Math.round(255*dry*at(canopy));
-      const grain = (fleck(x,y)+fleck(x>>1,y>>1)*.55-.775)*5.4;
+      const grain = (fleck(x,y)+fleck(x>>1,y>>1)*.55-.775)*10;
       const stone = at(exposed), stain = at(wash);
       const chip=stone>.01?paperNoise((u+.43*z)*.61,(z-.43*u)*.48):0;
-      const light=at(lit)+chip*.56*stone;
-      const summit = smoothstep(at(elevations)+chip*3+light*.6,6.7,10.8);
+      const cut=engraving[p/4];
+      const light=at(lit)*.76+chip*.42*stone;
+      const crag=stone*fleck(y,x)*.75;
+      const summit = smoothstep(at(elevations)+chip*4.5+light*1.4+cut*.026,6.9,11.4);
       const pasture=(1-stone)*(1.-Math.min(1,Math.abs(at(pigments?.[0]??canopy))*.018));
-      const bank=at(floodplain)*(1.-stone*.66);
+      const bank=at(floodplain)*(1.-stone*.83);
+      const scrub=at(sand);
+      const thirst=dry>0 ? paperNoise(u*.012+7,z*.011-3) : 0;
+      const soil=dry>0 ? paperNoise(u*.024+thirst*2,z*.018-3.8*thirst) : 0;
       const depth=shelf?shelf[p/4]/255:1;
       const shoal=(1-depth)**2, foam=1-smoothstep(depth,.01,.128);
       const seaTone=dry<1?.5*paperNoise(u*.015,z*.015)+paperNoise(u*.057,z*.054)*.26:0;
-      const climate=dry>0 ? paperNoise(u*.012+7,z*.011-3) : 0;
+      const climate=thirst+soil*.59;
       for (let c=0; c<3; c++) {
-        const cliff=rock[c]*.53+[83,82,80][c]*.47;
-        const shadedStone=(cliff-land[c])*stone+light*(light>0?75-c*6:54-c*10)+summit*(101+c*14);
-        const greens=c===0?-45+climate*56:c===1?-30+climate*30:-23+climate*8;
-        const river=c===0?-52:c===1?-14:1;
-        const lagoon=shoal*(c===0?18:c===1?67:57)+foam*(c===0?53:32)+seaTone*24-9;
-        const paper=(shadedStone+stain*(1-.68*stone)+pasture*greens+bank*river)*dry+lagoon*(1-dry);
+        const cliff=rock[c]*.46+[92,101,106][c]*.54;
+        const shadedStone=(cliff-land[c])*stone+light*(light>0?68-c*3:64-c*10)+summit*(77+c*17)
+          +cut*(cut>0?.90-c*.05:.85-c*.13)+crag*chip*38;
+        const greens=c===0?-50+climate*77:c===1?-32+climate*41:-12+climate*9;
+        const dryEarth=scrub*((c===0?58:c===1?24:-11)*soil+(c===0?-11:c===1?-19:-7)*thirst);
+        const river=c===0?-50:c===1?-18:0;
+        const lagoon=shoal*(c===0?2:c===1?43:44)+foam*(c===0?44:35)+seaTone*32-9;
+        const paper=(shadedStone+dryEarth+stain*(1-.46*stone)+pasture*greens+bank*river)*dry+lagoon*(1-dry);
         px[p+c] += paper + grain + (pigments ? dry*at(pigments[c]) : 0);
       }
     }

@@ -15,22 +15,23 @@ export const horizonInk=/* glsl */`
                mix(edgeRand(a+vec2(0,1)),edgeRand(a+1.),f.x),f.y)-.5;
   }
 
-  vec3 chartHorizon(vec3 colour,vec2 uv,sampler2D sheet,sampler2D field){
+  vec3 chartHorizon(vec3 colour,vec2 uv,sampler2D sheet,sampler2D field,inout vec4 coverField){
     vec2 extent=vec2(1000.,600.);
     vec2 pos=vec2(uv.x,1.-uv.y)*extent;
     vec2 interior=min(pos,extent-pos);
     float gap=-min(interior.x,interior.y);
     vec2 p=pos*.013;
-    float depth=texture2D(field,uv).r;
+    float depth=coverField.r;
     if(gap < -30. && depth<.50)return colour;
     float n=weather(p), banks=weather(vec2(p.x*.57+p.y*.83,p.y*.57-p.x*.83)*2.3+1.8*n);
     float broken=weather(p*7.43+1.4*banks)+.35*weather(p*18.6);
     float swirl=n+.51*banks+.20*broken;
     float seaFade=smoothstep(115.,680.,gap-45.*swirl);
-    vec3 ocean=mix(vec3(.008,.040,.074),vec3(.004,.016,.029),seaFade);
+    vec3 ocean=mix(vec3(.009,.044,.096),vec3(.004,.016,.029),seaFade);
     float tooth=weather(pos*1.8)+.38*weather(pos*vec2(.13,.51));
-    ocean*=1.+.28*swirl+.18*weather(pos*.0038)+.16*tooth;
-    if(gap > 255.)return ocean;
+    float ribbon=weather(vec2(.36*pos.x,1.96*pos.y)+.6*banks);
+    ocean*=1.+.31*swirl+.26*weather(pos*.0038)+.18*tooth+.12*ribbon;
+    if(gap > 255.){ coverField=vec4(1.,0.,1.,0.);return ocean; }
     vec3 printColour=mix(colour,ocean,smoothstep(.53,1.,depth)*.94);
     if(gap < -30.)return printColour;
 
@@ -42,10 +43,11 @@ export const horizonInk=/* glsl */`
     vec2 bend=vec2(-over.y,over.x);
     vec2 edge=pos-over+bend*(.34+.67*n+.26*banks)+
       (vec2(banks,broken)+vec2(broken,n)*.45)*min(11.,r*.52);
-    vec2 q=clamp(edge/extent,vec2(.0006),vec2(.9994));
+    vec2 q=clamp(edge/extent,vec2(.0002),vec2(.9998));
     q.y=1.-q.y;
     float offshore=textureLod(field,q,min(4.6,1.+r*.096)).r;
-    float land=1.-smoothstep(.016,.29,offshore);
+    vec4 bank=textureLod(field,q,.5);
+    float land=(1.-smoothstep(.016,.29,offshore))*smoothstep(.13,.68,bank.g);
     float broad=1.-smoothstep(.015,.6,textureLod(field,q,5.8).r);
     land*=mix(1.,broad,smoothstep(0.,34.,r));
     float feather=weather(p*1.23+9.7)+.52*banks+.13*broken;
@@ -68,7 +70,14 @@ export const horizonInk=/* glsl */`
     float fog=smoothstep(-18.,77.,gap+feather*81.);
     float visible=1.-smoothstep(10.,148.,gap+76.*feather);
     outer=mix(outer,cloud,fog);
-    float coast=mix(1.-smoothstep(.015,.45,depth),land,smoothstep(0.,4.,gap));
+    float coast=mix(coverField.g,land,smoothstep(0.,2.,gap));
+    // Carry the woodcut over the same strokes as the land pigment.
+    // The tree line dissolves in patchy stands well past the last sheet.
+    float trees=mix(coverField.a,bank.a,smoothstep(0.,4.,r));
+    float fade=smoothstep(-12.,70.,gap+feather*47.+swirl*26.);
+    coverField.a=trees*(1.-fade)*coast;
+    coverField.g=coast*visible;
+    coverField.b=smoothstep(15.,130.,gap+swirl*56.);
     printColour=mix(printColour,cloud,smoothstep(-30.,9.,gap)*coast*fog);
     float lead=mix(1.,11.+6.*banks,coast*(1.-sea));
     return mix(printColour,mix(ocean,outer,coast*visible),smoothstep(-lead,1.5,gap));

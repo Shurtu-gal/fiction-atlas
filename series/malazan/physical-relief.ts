@@ -169,7 +169,7 @@ const stratemWoods: readonly Belt[] = [[541.8,444.8,7.0,5,-.07],[546,450,13.7,6.
 const westernWoods: readonly Belt[] = [[92,336.6,6.5,2.8,-.31],[110.3,336.5,11.1,5.8,-.22],
   [120.3,346,10.4,4.2,-.29],[137,346.5,6.1,4.35,.16],[136.2,354.2,4.7,7.2,.43]];
 const southernGenabackisWoods: readonly Belt[] = [[694,253,7.5,3.9,.24],[700,257,4.2,3.7,.11],
-  [745.3,265,7,2.2,-.14]];
+  [745.3,265,7,2.2,-.14],[740.1,266.6,3.55,1.95,-.2]];
 
 export function surveyedCanopy(x: number,z: number) {
   let shape: readonly Belt[];

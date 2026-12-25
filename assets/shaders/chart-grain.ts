@@ -31,43 +31,63 @@ export function cutBlock(size=512){
     touch(x,y,r,.4+roll()*1.1,-2,140+roll()*115,2,.7);
     touch(x-1,y+1.8,r*.76,.84,-2,52,2,.42);
   }
-  // Scatter trees in rows from the distant bank to the foreground. Dark
-  // outer rims, overlapping lobes and a small upper left highlight.
-  for(let row=0;row<size;row+=8)for(let col=0;col<size;col+=9){
-    if(roll()<.12)continue;
-    const x=col+roll()*8,y=row+roll()*6,r=4.3+roll()*4.5,m=roll()*43;
-    touch(x+1,y+2,r*1.22,r*1.17,.2,12,1,.9);
-    for(let l=0;l<6;l++){
-      const u=x+Math.cos(l*2.4)*r*.5,v=y+Math.sin(l*2.4)*r*.41;
-      touch(u,v,.69*r,.76*r,.05,88+m+roll()*50,1,.93);
-      touch(u-r*.17,v-r*.24,.48*r,.42*r,-.45,138+m+roll()*52,1,.91);
+  // Draw a tile of overlapping, irregular crowns in depth order. Their
+  // shadows fall to the southeast. Stagger the stands to avoid orchard rows.
+  const trees=Array.from({length:Math.ceil(size*size/91)},()=>({
+    x:roll()*size,y:roll()*size,r:4+roll()*5.9, evergreen:roll()<.38,
+  })).sort((a,b)=>a.y-b.y);
+  for(const {x,y,r,evergreen} of trees) {
+    const deep=50+roll()*38,lit=148+roll()*87;
+    touch(x+r*.34,y+r*.61,r*1.31,r*1.12,.18,3,1,.97);
+    if(evergreen){
+      for(let t=0;t<3;t++){
+        const w=r*(.83-t*.19),v=y-r*(.12+t*.56);
+        touch(x,v,w,r*.8,0,deep*.6,1,1);
+        touch(x-.31*w,v-r*.19,w*.52,r*.52,-.23,lit*.87,1,.92);
+      }
+      touch(x-.12*r,y-1.63*r,.19*r,.53*r,-.1,230,1,.88);
+    } else {
+      for(let l=0;l<5;l++){
+        const u=x+Math.cos(l*2.4)*r*.48,v=y+Math.sin(l*2.4)*r*.41;
+        touch(u,v,.69*r,.76*r,.05,deep,1,.96);
+        touch(u-r*.2,v-r*.29,.45*r,.37*r,-.4,lit,1,.9);
+      }
+      touch(x-r*.41,y-r*.68,r*.27,r*.16,-.4,255,1,.87);
     }
-    touch(x-r*.41,y-r*.68,r*.33,r*.2,-.4,255,1,.84);
   }
   return new Uint8Array(data.buffer);
 }
 
 export const chartGrain=/* glsl */`
   uniform sampler2D blockPrint;
-  vec3 inkWash(vec3 colour,vec2 uv,float local){
+  vec3 inkWash(vec3 colour,vec2 uv,float local,vec4 keys){
     vec2 p=vec2(uv.x,1.-uv.y)*vec2(1000.,600.);
-    vec4 keys=texture2D(coastField,uv);
     float footprint=length(fwidth(p))*coastPixelRatio;
-    float visible=1.-smoothstep(.1,.7,keys.b);
+    float visible=1.-smoothstep(.6,1.,keys.b);
     // Use the source-space position of each stroke. Smaller brush marks
     // come forward on approach while the chart canopy yields to 3D trees.
     vec4 a=texture2D(blockPrint,p/83.);
     vec4 b=texture2D(blockPrint,mat2(.61,.79,-.79,.61)*p/36.);
     vec4 c=texture2D(blockPrint,p/10.);
-    float tone=(a.r-.5)*.47+(b.r-.5)*.31+(c.r-.5)*.22+(a.a-.5)*.09;
-    float woods=keys.a*(1.-local);
-    float branch=(a.g-.5)*.86+(b.g-.5)*.84;
-    vec3 land=colour*(1.+tone*(.92-.48*local));
-    land+=vec3(.023,.021,.005)*tone;
-    float crown=mix(-.04,branch,smoothstep(.03,.18,footprint));
-    land=mix(land,land*vec3(.64,.94,.82)*(1.+crown)
-         +vec3(.065,.074,.023)*max(0.,crown),woods);
-    vec3 sea=colour*(1.+(a.b-.5)*.42+(c.b-.5)*.18+tone*.35);
+    vec4 grove=texture2D(blockPrint,p/129.+(a.ra-.5)*.009);
+    float tone=(a.r-.5)*.58+(b.r-.5)*.37+(c.r-.5)*.22+(a.a-.5)*.13;
+    vec3 land=colour*(1.+tone*(1.08-.55*local));
+    land+=vec3(.035,.031,.012)*tone;
+    // Read a shadow on the field side of the canopy edge. Only stamp
+    // individual crowns when a branch spans enough pixels to be legible.
+    float stand=keys.a;
+    float backing=texture2D(coastField,uv+vec2(-.002,.003)).a;
+    float wash=smoothstep(.08,.64,stand+.21*(grove.r-.5)+.12*(b.r-.5));
+    float woods=wash*(1.-local);
+    float detail=smoothstep(.02,.18,footprint);
+    float crown=(grove.g-.34)*1.92+(b.g-.36)*.58+(a.g-.35)*.53;
+    float moss=(grove.r-.5)*.50+(b.r-.5)*.16;
+    vec3 foliage=mix(land*vec3(.45,.68,.61),vec3(.021,.068,.036),.48);
+    foliage*=1.+clamp(crown*detail+moss,-.82,1.34);
+    foliage+=vec3(.097,.113,.027)*max(0.,crown+.42*moss)*detail;
+    land=mix(land,foliage,woods);
+    land*=1.-.34*max(0.,backing-stand)*(1.-local)*(1.-smoothstep(.04,.2,keys.b));
+    vec3 sea=colour*(1.+(a.b-.5)*.53+(c.b-.5)*.23+tone*.49);
     return mix(colour,max(vec3(.001),mix(sea,land,keys.g)),visible);
   }
 `;

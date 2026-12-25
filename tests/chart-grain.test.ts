@@ -45,3 +45,21 @@ test('connected reaches have one continuous bank wash with no seam, and no false
   assert.equal(joined[50*20+49],0);
   assert.equal(joined[12],0);
 });
+
+import {engraveRelief} from '../engine/terrain/engraving.ts';
+test('there is no rock engraving on an open plain and etched mountain light is repeatable',()=>{
+  const hills=new Float32Array(128*65);
+  for(let j=0;j<65;j++)for(let i=0;i<128;i++)hills[j*128+i]=Math.max(0,9-.38*Math.abs(i-52-j*.3));
+  const original=hills.slice();
+  const light=engraveRelief(hills,128,65,256,130);
+  assert.deepEqual(hills,original);
+  assert.deepEqual(light,engraveRelief(hills,128,65,256,130));
+  let facing=0,lee=0;
+  for(const [i,value] of light.entries()){
+    if(i%256<48||i%256>212)assert.equal(value,0);
+    const fromSpine=(i%256)/2-52-Math.floor(i/256)*.15;
+    if(fromSpine>-15 && fromSpine<-3)facing+=value;
+    if(fromSpine>3 && fromSpine<15)lee+=value;
+  }
+  assert.ok(facing>0 && lee<0,'northwest light across the ridge');
+});

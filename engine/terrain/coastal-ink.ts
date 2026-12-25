@@ -131,16 +131,18 @@ export function withSeaContours(material:THREE.MeshStandardMaterial,chart:THREE.
         '#include <map_fragment>\n diffuseColor.rgb=refineShore(diffuseColor.rgb, vMapUv, map);');
     }
     const block=blocks.get(chart);
-    if(block){
-      shader.uniforms.blockPrint={value:block};
-      const weight=local?'detailBlend * paperCoverage':'0.';
-      shader.fragmentShader=chartGrain+shader.fragmentShader.replace('#include <color_fragment>',
-        'diffuseColor.rgb=inkWash(diffuseColor.rgb,vMapUv,'+weight+');\n#include <color_fragment>');
-    }
-    shader.fragmentShader=seaContours+shader.fragmentShader.replace('#include <color_fragment>',
-      'diffuseColor.rgb = engraveCoast(diffuseColor.rgb, vMapUv);\n#include <color_fragment>');
-    shader.fragmentShader=horizonInk+shader.fragmentShader.replace('#include <color_fragment>',
-      'diffuseColor.rgb=chartHorizon(diffuseColor.rgb,vMapUv,map,coastField);\n#include <color_fragment>');
+    const weight=local?'detailBlend * paperCoverage':'0.';
+    if(block)shader.uniforms.blockPrint={value:block};
+    // Keep the last known woodcut density and the colour wash in register
+    // over the open end of the sheet, before stamping individual crowns.
+    shader.fragmentShader=horizonInk+seaContours+(block?chartGrain:'')+
+      shader.fragmentShader.replace('#include <color_fragment>',[
+        'vec4 inks=texture2D(coastField,vMapUv);',
+        'diffuseColor.rgb=engraveCoast(diffuseColor.rgb,vMapUv);',
+        'diffuseColor.rgb=chartHorizon(diffuseColor.rgb,vMapUv,map,coastField,inks);',
+        block?'diffuseColor.rgb=inkWash(diffuseColor.rgb,vMapUv,'+weight+',inks);':'',
+        '#include <color_fragment>',
+      ].join('\n'));
   };
   return material;
 }
