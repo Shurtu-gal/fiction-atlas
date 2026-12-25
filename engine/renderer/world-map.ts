@@ -1202,7 +1202,8 @@ export class WorldMap {
     const channelHeight=this.profile.channelCoverage && this.stage.visible && this.mode!=='inset'
       ? (x:number,z:number)=>this.surfaceHeight(x,z,this.pose.distance) : undefined;
     this.waterInk.update(this.camera,width,height,this.cut,this.stage.visible ? this.surfaceBlend(this.pose.distance) : 0,
-      this.renderer?.getPixelRatio() ?? 1,Boolean(this.activePanel?.town?.waterReturn || this.activePanel?.approach?.site),channelHeight);
+      this.renderer?.getPixelRatio() ?? 1,Boolean(this.activePanel?.town?.waterReturn || this.activePanel?.approach?.site),channelHeight,
+      this.regional?.surface.geometry.parameters.widthSegments);
     const animating=this.settleFigures(time);
     const seeingThrough = this.exploringClouds || this.mode === 'terrain' || this.flight?.returning;
     const mist = this.clearPlaces && this.mode !== 'inset'

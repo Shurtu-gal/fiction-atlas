@@ -229,7 +229,7 @@ export class WaterInk {
   }
 
   update(camera: THREE.Camera, width: number, height: number, cut: THREE.Vector4, blend: number, pixelRatio = 1, localBank = false,
-    regionalHeight?: GroundHeight) {
+    regionalHeight?: GroundHeight, columns?:number) {
     // On a tilted local shore, a chart-wide translucent lake can otherwise
     // paint over a tower, even when its whole shore lies behind the tower.
     const occluded=localBank && blend>.92;
@@ -281,7 +281,7 @@ export class WaterInk {
     const bankScale = .49 + .51*THREE.MathUtils.smoothstep(blend,0,.55);
     let strokeCount = 0, bankCount = 0;
     let remaining = this.projectedInk && regionalHeight && blend>.5 ? nearSamples : 0;
-    const coverage = (p:WaterPoint,w:number)=>this.channelCoverage(p,cut,blend,w,localBank);
+    const coverage = (p:WaterPoint,w:number)=>this.channelCoverage(p,cut,blend,w,localBank,columns);
     for (const channel of this.channels) {
       const sample = measureWater(channel.points, project, viewport);
       if (!sample.visible || !sample.visibleLength) continue;

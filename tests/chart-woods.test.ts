@@ -4,9 +4,22 @@ import { Group, InstancedMesh, Matrix4, Mesh, Vector3 } from 'three';
 import type { Point } from '../engine/series/atlas-types.ts';
 import { buildChartWoods } from '../engine/terrain/chart-woods.ts';
 import type { CoverField } from '../engine/terrain/cover.ts';
+import {forestClimates} from '../series/land-colour.ts';
 
 const forest: CoverField = () => ({kind: 'forest', weight: 1});
 const slope = (x: number, z: number) => 3 + .06 * x - .035 * z;
+
+test('the northern conifer belt and the temperate forest have distinct crowns on the same roots',()=>{
+  const sample=(id:string)=>{
+    const stand=buildChartWoods([90,90],1,forest,slope,()=>Infinity,undefined,forestClimates[id]);
+    const plants=trees(stand,[90,90]);
+    const roots=plants.map(t=>[t.x,t.z,t.size].join('/')).sort();
+    return {roots,needles:plants.filter(t=>t.form===1).length/plants.length};
+  };
+  const cold=sample('asoiaf'), temperate=sample('inheritance');
+  assert.deepEqual(cold.roots,temperate.roots);
+  assert.ok(cold.needles>.75 && cold.needles-temperate.needles>.32);
+});
 
 function trees(woods: Group, origin: Point = [0,0], scale = 1) {
   const crowns = woods.children[0];

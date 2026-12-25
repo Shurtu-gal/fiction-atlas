@@ -33,7 +33,9 @@ test('a region prepares terrain shaders without downloading detail or exposing i
   try{
     await approach();
     await expect(map).toHaveAttribute('data-view','region');
-    await expect(page.locator('html')).toHaveAttribute('data-ground-compiled','true');
+    const parallel=await page.evaluate(()=>!!document.querySelector<HTMLCanvasElement>('#map canvas')
+      ?.getContext('webgl2')?.getExtension('KHR_parallel_shader_compile'));
+    if(parallel)await expect(page.locator('html')).toHaveAttribute('data-ground-compiled','true');
     expect(started).toBe(0);
     await approach();
     await expect.poll(()=>started).toBe(4);

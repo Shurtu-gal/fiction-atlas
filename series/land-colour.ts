@@ -1,4 +1,14 @@
 import type {District} from '../engine/terrain/chart-art.ts';
+import {MathUtils} from 'three';
+
+// Latitude is local to each plate. Tree mix and foliage temperature vary
+// together across the mapped forest, while its glades stay in place.
+const {smoothstep}=MathUtils;
+export const forestClimates:Record<string,(east:number,south:number)=>number>={
+  inheritance:(x,z)=>.22+.23*(1-smoothstep(z,25,115))+.16*(1-smoothstep(x,190,390)),
+  'middle-earth':(x,z)=>.16+.43*(1-smoothstep(z,108,310))+.16*smoothstep(x,505,610),
+  asoiaf:(x,z)=>.12+.82*(1-smoothstep(z,138,250))*(1-smoothstep(x,225,340)),
+};
 
 // Broad, illustrative land colours in registered coordinates. A wash can
 // cross the sheet and can overlap the forest, marsh and desert masks. No

@@ -58,7 +58,7 @@ export interface SceneProfile {
   alternateLabels?: Readonly<Record<string,string>>;
   buildLandmark?(model: string): SceneLandmark | undefined;
   createWorldArt(adaptive?:boolean):WorldArt;
-  channelCoverage?(point: Point, cut: THREE.Vector4, blend: number, width?: number, localBank?: boolean): number;
+  channelCoverage?(point: Point, cut: THREE.Vector4, blend: number, width?: number, localBank?: boolean, columns?:number): number;
   worldMaterial(texture:THREE.Texture,cut:THREE.Vector4):THREE.MeshStandardMaterial;
   buildOpenTerrain(x:number,z:number,grid:ReliefGrid,texture:THREE.Texture,sample:LocalField):RegionalTerrain;
   buildRegionalTerrain(panel:MapPanel,origin:Point,scale:number,grid:ReliefGrid,texture:THREE.Texture,inset:boolean,

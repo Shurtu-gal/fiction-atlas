@@ -83,6 +83,7 @@ test('the imported chart passes the seam opacity to both ends of each river reac
 test('narrow brooks stay inked until both banks are resolved by the local grid',()=>{
   assert.ok(profile.channelCoverage);
   assert.equal(profile.channelCoverage([60,45],new Vector4(0,0,120,90),1,.135),1);
+  assert.equal(profile.channelCoverage([60,45],new Vector4(0,0,120,90),1,1.35,false,360),0);
   assert.equal(profile.channelCoverage([3,2],new Vector4(0,0,6,4.5),1,.135),0);
 });
 

@@ -11,16 +11,16 @@ const { smoothstep } = THREE.MathUtils;
 type TerrainSample = (x: number, z: number) => number;
 
 export function buildChartWoods(origin: Point, scale: number, cover: CoverField,
-  height: TerrainSample, dry: TerrainSample, growth?: TerrainSample): THREE.Group {
+  height: TerrainSample, dry: TerrainSample, growth?: TerrainSample, climate?:TerrainSample, padding=0): THREE.Group {
   const woods = new THREE.Group();
   woods.name = 'Chart woodland';
   if (!Number.isFinite(scale) || scale <= 0) return woods;
   const [left, top] = origin;
-  const clearance = (x: number, z: number) => Math.min(x,width-x,z,depth-z,dry(x,z));
+  const clearance = (x: number, z: number) => Math.min(Math.min(x,width-x,z,depth-z)+padding/scale,dry(x,z));
   // Sample and size the forest in chart coordinates so overlapping terrain patches
   // share the same stand edges, clearings and trees at every regional scale.
   const bounds={left, top, right: left + width * scale, bottom: top + depth * scale};
-  const trees = scatterVegetation(bounds, 1709, {
+  const trees = scatterVegetation({left:left-padding,top:top-padding,right:bounds.right+padding,bottom:bounds.bottom+padding}, 1709, {
     spacing: 2,
     density(east,south) {
       const {kind,weight} = cover(east,south);
@@ -39,9 +39,10 @@ export function buildChartWoods(origin: Point, scale: number, cover: CoverField,
       return height * (.63 + .37*edge);
     },
     form(east,south,sample) {
-      const climate = .14 + .48 * (1-smoothstep(south,75,275));
-      const needles = Math.min(.82,climate+.36*smoothstep(paperNoise(east*.052+31,south*.062),-.31,.24));
-      return sample < needles ? 1 : sample < .81 ? 0 : 2;
+      const cold=climate?.(east,south) ?? .32+.48*(1-smoothstep(south,75,275));
+      const stand=smoothstep(paperNoise(east*.052+31,south*.062),-.31,.24);
+      const needles=THREE.MathUtils.clamp(cold+.32*(stand-.5),.05,.94);
+      return sample < needles ? 1 : sample < needles+.69*(1-needles) ? 0 : 2;
     },
   }).map(tree => ({ ...tree, x: (tree.x-left)/scale, z: (tree.z-top)/scale, height: tree.height/scale }));
 
@@ -72,7 +73,8 @@ export function buildChartWoods(origin: Point, scale: number, cover: CoverField,
     for(const plant of meadow)grass.push({...plant,x:(plant.x-left)/scale,z:(plant.z-top)/scale,height:plant.height/scale});
   }
   if(trees.length || grass.length){
-    const forest=buildVegetation(trees,grass,height,false,{spread:.80});
+    const cold=climate && ((x:number,z:number)=>climate(left+x*scale,top+z*scale));
+    const forest=buildVegetation(trees,grass,height,false,{spread:.80,cold});
     const [aerial,,tufts]=forest.object.children;
     if(trees.length)woods.add(aerial,woodlandFloor(trees,height,clearance,tree=>Math.max(.004,tree.height*.005)));
     if(grass.length){

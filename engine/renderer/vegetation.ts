@@ -423,6 +423,12 @@ function instances(geometry: THREE.BufferGeometry, material: THREE.Material, pla
       color.r *= .89 + .22*shade;
       color.g *= 1.02 + haze*.05;
       color.b *= 1.09 - .23*shade;
+      if(woodland.cold){
+        const cold=woodland.cold(x,z)-.4;
+        color.r *= 1.-.68*cold;
+        color.g *= 1.-.32*cold;
+        color.b *= 1.+.48*cold;
+      }
     }
     mesh.setColorAt(index,color);
   }
@@ -486,6 +492,7 @@ export interface VegetationDetail {
 export interface WoodlandCrowns {
   spread: number;
   distance?(x: number, z: number): number;
+  cold?(x: number, z: number): number;
 }
 
 function crownPigment(material: THREE.MeshStandardMaterial) {

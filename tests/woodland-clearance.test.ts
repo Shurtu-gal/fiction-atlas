@@ -63,7 +63,7 @@ test('open woodland respects the active plate roads and settlement and sits on t
   assert.deepEqual(reserved.filter(({z})=>Math.abs(z-290)>5),open.filter(({z})=>Math.abs(z-290)>5));
 });
 
-test('an approximate forest site uses the same glade and roots for search and free zoom',()=>{
+for(const scale of [.16,.5])test('search and free zoom preserve the stand through the woodland rim at '+scale,()=>{
   const {fromChart}=frameFor(estuary.bounds);
   const ring: Point[]=[[400,210],[575,210],[575,375],[400,375]];
   const profile=chartScene(estuary,{
@@ -78,27 +78,30 @@ test('an approximate forest site uses the same glade and roots for search and fr
     id:'glade',name:'Glade',kind:'city',at:[500,300],radius:9,mark:'site',
     note:'Fixture',source:'Fixture',approximate:true,
   }};
-  const searched=profile.buildRegionalTerrain(site,[470,277.5],.5,grid,texture,false);
+  const searched=profile.buildRegionalTerrain(site,[500-60*scale,300-45*scale],scale,grid,texture,false);
   const open=profile.buildOpenTerrain(500,300,grid,texture,()=>()=>0);
   profile.populateLandscape(open,[site],{grid,texture,roads:[],redraw:()=>{}});
-  function sample(patch:typeof open,scale:number){
+  function sample(patch:typeof open,unit:number){
     const crowns=patch.details.getObjectByName('Aerial crowns');
     assert.ok(crowns);
     const matrix=new THREE.Matrix4();
-    const positions:string[]=[];
+    const positions:number[][]=[];
     for(const batch of crowns.children){
       assert.ok(batch instanceof THREE.InstancedMesh);
       for(let i=0;i<batch.count;i++){
         batch.getMatrixAt(i,matrix);
-        const x=patch.cut.x+matrix.elements[12]*scale;
-        const z=patch.cut.y+matrix.elements[14]*scale;
-        if(Math.abs(x-500)<26 && Math.abs(z-300)<18)
-          positions.push([x.toFixed(3),z.toFixed(3),matrix.elements[5]*scale].join(','));
+        const x=patch.cut.x+matrix.elements[12]*unit;
+        const z=patch.cut.y+matrix.elements[14]*unit;
+        if(Math.abs(x-500)<60*scale && Math.abs(z-300)<45*scale)
+          positions.push([x,z,matrix.elements[5]*unit]);
       }
     }
-    return positions.sort();
+    return positions.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
   }
-  const searchedTrees=sample(searched,.5);
-  assert.ok(searchedTrees.length>80);
-  assert.deepEqual(searchedTrees,sample(open,1));
+  const searchedTrees=sample(searched,scale);
+  const freeTrees=sample(open,1);
+  assert.equal(searchedTrees.length,freeTrees.length);
+  for(const [i,tree] of searchedTrees.entries())for(let k=0;k<tree.length;k++)
+    assert.ok(Math.abs(tree[k]-freeTrees[i][k])<.00002);
+  assert.ok(searchedTrees.length>(scale===.5?80:5));
 });

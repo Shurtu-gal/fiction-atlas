@@ -38,6 +38,7 @@ export interface ChartRecipe {
   // are drawing units, independent of distortion in a source plate.
   water: readonly WaterFeature[];
   cover?: readonly LandCover[];
+  forestClimate?:(east:number,south:number)=>number;
   districts?:readonly District[];
   survey?: readonly SurveyBounds[];
   strokes?: PlateLine[];
@@ -304,17 +305,22 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         return margin/scale;
       };
     };
-    const plantWoods=cover && ((places: readonly MapPanel[], paths: readonly (readonly Point[])[])=>{
+    const plantWoods=cover && ((places: readonly MapPanel[], paths: readonly (readonly Point[])[], canopyPad=0)=>{
       const clear=woodlandClearance(places,paths);
       const {widthSegments:nx,heightSegments:nz}=mesh.parameters;
+      const localHeight=sampledHeight();
+      const floor=(x:number,z:number)=>x<0||z<0||x>w||z>d ? chartHeight(x,z) : localHeight(x,z);
       const growth=groundMask && ((x:number,z:number)=>{
+        if(x<0||z<0||x>w||z>d)return 0;
         const k=4*(Math.round(z/d*nz)*(nx+1)+Math.round(x/w*nx));
         // The surface field already excludes snow and water. Keep grass off
         // mixed scree too, even when its nearest control still includes soil.
         return groundMask[k+1]>.46 ? 0 : groundMask[k+3];
       });
-      return buildChartWoods(origin,scale,cover,sampledHeight(),
-        (x,z)=>Math.min(dry(x,z,terrainShore),clear(x,z)),growth);
+      // The parent terrain supports crowns that straddle a small sheet.
+      // Only actual water, roads and settlements should cut this stand.
+      return buildChartWoods(origin,scale,cover,floor,(x,z)=>Math.min(clear(x,z),
+        canopyPad ? chartBank(x,z) : dry(x,z,terrainShore)),growth,recipe.forestClimate,canopyPad);
     });
     if(printed && recipe.roof)details.add(buildPrintedTown(printed,recipe.roof,height));
     else if(landmark)details.add(landmark);
@@ -347,7 +353,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     else if(form==='meadow'){ /* Site on the early chart, before the inhabited bank is described. */ }
     else if(plantWoods && panel?.geography?.mark==='site' && panel.geography.approximate && setting && setting.kind==='forest') {
       // A printed woodland marker does not imply a town or a clearing.
-      details.add(plantWoods([panel],roads??[]));
+      details.add(plantWoods([panel],roads??[],6));
     }
     else if(panel && recipe.roof && town) {
       const streets=roads?.map(path=>path.map(([x,z]):Point=>[(x-origin[0])/scale,(z-origin[1])/scale]));
@@ -404,14 +410,14 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       const pixels=landscapeScreenScale(camera,entry.bounds,cssHeight);
       entry.ground.update(pixels*patch.pigment.value,filter,enabled);
     },
-    channelCoverage([x,z],cut,blend,width=Infinity){
+    channelCoverage([x,z],cut,blend,width=Infinity,_localBank,columns=180){
       if(x<=cut.x || x>=cut.z || z<=cut.y || z>=cut.w) return 1;
       const coverage=apronWeight(x-cut.x,z-cut.y,cut.z-cut.x,cut.w-cut.y)*blend;
       // The bed's shader also feathers its coverage. Keep the chart stroke
       // solid until the regional water underneath is substantially opaque.
       // A creek narrower than one grid cell can miss every bed vertex.
       // Keep its drawn centreline until the patch resolves both banks.
-      const cells=width/((cut.z-cut.x)/180);
+      const cells=width/((cut.z-cut.x)/columns);
       return 1-THREE.MathUtils.smoothstep(coverage,.72,.94)*THREE.MathUtils.smoothstep(cells,1.5,3);
     },
     createWorldArt(adaptive=true){
