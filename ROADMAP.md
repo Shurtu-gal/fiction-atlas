@@ -1,6 +1,21 @@
 # Fiction Atlas roadmap
 
-[All goal files](GOAL.md) · [Joint review of Goals 5–7](docs/joint-review.md) · [First-pass review](FIRST-PASS.md) · [Goal 2 evidence](docs/goal2-verification.md) · [Goal 2B evidence](docs/goal2b-verification.md) · [Overarching goal](OVERARCHING-GOAL.md) · [Earlier roadmap](ROADMAP-ORIGINAL.md) · [Malazan baseline](GOAL-1.md)
+[All goal files](GOAL.md) · [Joint review of Goals 5–7](docs/joint-review.md) · [First-pass review](FIRST-PASS.md) · [Goal 2 evidence](docs/goal2-verification.md) · [Goal 2B evidence](docs/goal2b-verification.md) · [Archived overarching goal](OVERARCHING-GOAL.md) · [Earlier roadmap](ROADMAP-ORIGINAL.md) · [Malazan baseline](GOAL-1.md)
+
+## Four separate goals
+
+The [approved plan](https://chatgpt.com/space/page_8c6ed9e6e8d48191b047394b7d29bfa5) replaces the older sequence below. Only the research round has approval. Each step ends with a review. No overarching goal is running.
+
+| Goal | Scope across all four series | Planning limit including review |
+| --- | --- | ---: |
+| 1 · Research | [Private offline catalogue](importer/catalogue/README.md), research on maps and art, provenance, place notes, gaps and independent sampling. Start with finished artwork, including freely saveable copyrighted works and fan art for private study. Aim for at least eight distinct downloaded works from three independent artists per world. Follow related Pinterest boards and the supplied albums. Keep provenance and rights in the private inventory. Defer the public credit file. Stop before editing any map. | 1,300 |
+| 2 · Base maps | Reconcile full extents, sheet joins, eras and separate realms. Check the land, water, relief and cover with labels, textures and exploration clouds off. Test both window sizes and the continuous camera journey. | 2,000 |
+| 3 · Places | Compare silhouettes, terrain, approaches, population density cues and city footprints at a common ground scale, from small crossings to capitals. | 1,700 provisional |
+| 4 · Textures and light | Use the shared material library with cleared free assets. Test the effects, performance and accessibility in each world. Repeat the first-reader comparison. | 900 provisional |
+
+Keep cumulative use within 7,000 credits including preparation and checks. The estimates total 5,900, about 314 above the balance at planning. Recheck the balance before committing any later work. Revisit the split for cities and materials after inspecting the base maps and measuring remaining credits. Earlier allocations below are historical. Comprehensive story extraction follows all four visual reviews. Preserve the existing reading controls throughout.
+
+## Earlier sequence
 
 Build one reader and renderer that can open a folder for any series. The [target layout and example style recipe](GOAL-2.md#how-a-series-uses-the-engine-and-library) explain how the worlds reuse the same assets. Keep Malazan usable throughout. Move the artwork and engine work forward together. Apply the [quality standard for every place](OVERARCHING-GOAL.md#the-standard-applies-to-every-place) to all four worlds, including companion and derivative research. Run the expensive story review after each world has a usable map.
 

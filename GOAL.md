@@ -1,8 +1,16 @@
 # Fiction Atlas · goal index
 
-[Overarching goal](OVERARCHING-GOAL.md) · [Roadmap and credit limits](ROADMAP.md) · [What a first atlas must show](FIRST-PASS.md) · [Original Malazan brief](GOAL-ORIGINAL.md)
+[Archived overarching goal](OVERARCHING-GOAL.md) · [Roadmap and credit limits](ROADMAP.md) · [What a first atlas must show](FIRST-PASS.md) · [Original Malazan brief](GOAL-ORIGINAL.md)
 
-**Realignment only. The live goal was cleared.** [Replacement goal text](docs/atlas-objective.txt) · [Four-world review](docs/four-world-review.md) · [Revised sequence](ROADMAP.md#four-world-redesign)
+## Current review
+
+**Goal 1 · Research and private offline catalogue.** [How to open and verify the archive](importer/catalogue/README.md) · [Four separate goals](ROADMAP.md#four-separate-goals) · [Approved plan](https://chatgpt.com/space/page_8c6ed9e6e8d48191b047394b7d29bfa5)
+
+Only the research goal has approval. The local review is in `research/REVIEW.md`. Keep the archive private and stop for reader review before any change to the maps. No goal starts automatically.
+
+## Earlier planning history
+
+The earlier numbering and budget below are retained for reference. [Replacement goal text](docs/atlas-objective.txt) · [Four-world review](docs/four-world-review.md) · [Revised sequence](ROADMAP.md#four-world-redesign)
 
 All four atlases are open for visual review from world scale to individual places. The existing surveys provide baseline evidence only.
 

@@ -1,4 +1,6 @@
-# Fiction Atlas · overarching goal
+# Fiction Atlas · archived overarching goal
+
+**Historical reference only.** The [four separate goals](ROADMAP.md#four-separate-goals) supersede this sequence. There is no active overarching goal.
 
 Build a private, source-backed reading atlas in `/Users/aspadhy/personal/fiction-atlas`. Follow the [goal index](GOAL.md), [roadmap](ROADMAP.md), [shared engine plan](docs/superpowers/plans/2026-12-24-shared-engine.md) and [first-pass requirements](FIRST-PASS.md). Preserve the functioning reader, saves, spoiler boundaries, original editions and in-progress work. Keep one canvas with direct map navigation. Preserve the [engine](GOAL-2.md), [art foundations](GOAL-2B.md), [Malazan inventory](GOAL-3.md) and [three opening trials](GOAL-4.md).
 
