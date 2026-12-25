@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compileReview } from './compile.ts';
+import { compileEdition } from './sheet-fit.ts';
 import type { Review, Approval } from './model.ts';
 
 export const root=fileURLToPath(new URL('../',import.meta.url));
@@ -26,7 +26,7 @@ export function published(){
     const approval=read<Approval>('series/'+id+'/approval.json');
     assert.ok(approval.version===1 && approval.review===digest(review) && review.id===id && review.title===title,
       'Unreviewed change · stage and verify '+id);
-    for(const [path,data] of compileReview(review)){
+    for(const [path,data] of compileEdition(review)){
       assert.ok(!files.has(path),'Duplicate output '+path);
       files.set(path,data);
     }

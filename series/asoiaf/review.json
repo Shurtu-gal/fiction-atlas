@@ -3,6 +3,10 @@
   "title": "A Song of Ice and Fire",
   "label": "Ice & Fire",
   "space": "known-world",
+  "sheetFit": {
+    "eastings": [[0,0],[90,14],[393,317],[429,353],[525,426],[565,456],[603,489],[696,540],[726,566],[782,622],[816,669],[844,710],[875,771],[909,841],[948,915],[1000,1000]],
+    "southings": [[0,0],[32,32],[340,340],[394,374],[531,511],[573,550],[600,600]]
+  },
   "gatePlatePlaces": true,
   "era": "The five numbered novels",
   "calendar": "Local narrative intervals",

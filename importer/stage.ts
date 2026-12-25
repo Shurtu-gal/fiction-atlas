@@ -6,7 +6,7 @@ import { existsSync, realpathSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { catalog, digest, read, root, write } from './files.ts';
 import { verifyEdition } from './evidence.ts';
-import { compileReview } from './compile.ts';
+import { compileEdition } from './sheet-fit.ts';
 import type { Review, Inventory, Approval } from './model.ts';
 
 const [, , id,mode='--stage']=process.argv;
@@ -28,7 +28,7 @@ const editions=review.volumes.map(({epub,id:volume},i)=>{
   return ref;
 });
 const approval:Approval={version:1,review:digest(review),editions};
-const output=compileReview(review);
+const output=compileEdition(review);
 const old=existsSync(root+folder+'approval.json')?read<Approval>(folder+'approval.json'):undefined;
 if(mode==='--check'){
   assert.deepEqual(approval,old,'Review or edition changed. Compare with the staged candidate.');

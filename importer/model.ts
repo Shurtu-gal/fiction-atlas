@@ -44,6 +44,9 @@ type Road = {id:Id;name:string;points:Point[];rank:'lane'|'trunk'|'road';note:st
   ({plate:Id;passage?:never} | {passage:Passage;plate?:never});
 
 export interface Review {
+  // The source survey remains in plate units. Fit all geographic controls
+  // together at publication, before water interpolation and snapshot release.
+  sheetFit?:{eastings:Point[];southings:Point[]};
   gatePlatePlaces?:boolean;
   id:Id;
   title:string;
