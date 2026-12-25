@@ -47,6 +47,13 @@ const movies={}, references={
   'middle-earth':'../../references/images/westlands-parchment.png',
   asoiaf:'../../references/images/map_natural.jpg',
 };
+const studies={
+  malazan:'Follow the island chain from Seven Cities through Falar to Quon Tali. The reconstruction places the outlying islands farther apart. Several smaller groups still have simplified outlines.',
+  inheritance:'Trace the Spine down the west coast, then follow Du Weldenvarden across the north. Look for the lakes between the eastern Beor ridges. The southern crests still repeat more regularly than in the relief drawing.',
+  'middle-earth':'Follow the Anduin between the Misty Mountains and Mirkwood, then turn east at the White Mountains. Compare the breaks in the forest and the open ground towards Rhûn. The drawing covers the Westlands of the Third Age.',
+  asoiaf:'Use the natural terrain drawing for Westeros, the Narrow Sea and western Essos. It ends well before the eastern edge of the atlas. The distance east from Volantis has increased, with more room for the coast around Slaver’s Bay.',
+};
+const previews={};
 if(third){
   const {worlds:trips}=JSON.parse(readFileSync(root+'motion-final/summary.json','utf8'));
   for(const id of Object.keys(worlds)){
@@ -56,6 +63,8 @@ if(third){
     assert(trip?.returned && !trip.errors.length && existsSync(root+'motion-final/'+id+'.mp4'),id);
     movies[id]={place:trip.place,...trip.performance,heap:trip.peak.jsHeapMiB};
     if(!existsSync(root+references[id]))delete references[id];
+    const preview='studies/'+id+'.jpg';
+    if(existsSync(root+preview))previews[id]=preview;
   }
 }
 const reading=[1280,680].filter(w=>existsSync(root+'pale-'+w+'.png')).map(w=>
@@ -86,6 +95,9 @@ input::-webkit-slider-thumb{appearance:none;width:1px}input{-webkit-appearance:n
 i{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#ffe8bf;transform:translateX(-50%);box-shadow:0 0 6px #132120}
 i:after{content:'‹  ›';font:20px/34px Georgia;text-align:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid #efd2a3;color:#efd2a3;background:#0c222a;width:34px;height:34px;border-radius:100%}
 .line{margin:12px 0 10px}.line p{margin:0}#position{color:#e1bf84;font-variant-numeric:tabular-nums}#reader{margin-right:16px}#pair{max-width:min(100%,var(--max))}#pair>input{touch-action:pan-y}button:focus-visible,select:focus-visible{outline:2px solid #e1bf84}footer{margin-top:18px;border-top:1px solid #304b50;font-size:14px;color:#b7c8c9;padding-top:13px}summary{cursor:pointer}
+details{padding:7px 0}summary{color:#efd2a3}
+.study-pair{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr));margin-bottom:12px}
+.study-pair img{aspect-ratio:1.6;height:auto;margin-top:10px;background:#081419}
 @media(max-width:650px){body{font-size:13px}button,select{padding:7px 9px}.tools{gap:5px}}
 </style>
 <main>
@@ -103,6 +115,10 @@ i:after{content:'‹  ›';font:20px/34px Georgia;text-align:center;position:abs
 ${third?'Land beyond the original sheets and smaller branching ridges are illustrative.':second?'The outer wash illustrates where the surveyed land continues. Names and events still depend on reading progress.':''}
 ${third?`<div class="line"><div class="tools"><a id="trip">Watch the flight</a><a id="trace">Frame data</a><a id="reference">Local reference</a></div>
 <div class="tools">${['overview','region'].filter(k=>existsSync(root+'after-'+k+'.jpg')).map(k=>'<a href="after-'+k+'.jpg">'+(k==='overview'?'Four worlds':'Four regions')+'</a>').join(' ')}</div></div>
+<details id="study"><summary>Compare the saved reference with the revised world</summary>
+<p id="notes"></p>
+<div class="study-pair"><a id="plate">Saved reference<img alt="Saved geographical reference"></a><a id="chart">Revised atlas<img alt="Revised physical map"></a></div>
+The two maps use different extents and scales. Open either image for the full version.</details>
 <p id="stats"></p>
 <details><summary>How to read the measurements</summary><p>Headless Chrome recorded a continuous approach, wheel zoom, pan, rotation, tilt and return at 1280 × 800. All four runs returned to their initial camera and checkpoint. Timings use successive map draws during active motion. Recordings play at 30 fps. Peak JavaScript heap excludes GPU memory.</p></details>`:''}
 <p>${readers?'<a id="reader">Opening reader view</a>':''}${adjacent}</p>
@@ -110,6 +126,17 @@ ${reading?'<details><summary>Optional reading view · Gardens of the Moon throug
 <script>
 const worlds=${JSON.stringify(worlds)},choices=${JSON.stringify(choices)},get=id=>document.getElementById(id);
 const movies=${JSON.stringify(movies)},references=${JSON.stringify(references)};
+const previews=${JSON.stringify(previews)},studies=${JSON.stringify(studies)};
+function study(){
+  const id=get('world').value;
+  if(!get('study')?.open || !references[id] || get('study').dataset.world===id)return;
+  get('study').dataset.world=id;
+  get('notes').textContent=studies[id];
+  get('plate').href=references[id];
+  get('plate').querySelector('img').src=previews[id]||references[id];
+  get('chart').querySelector('img').src=get('chart').href='after/'+id+'-world-1280.png';
+}
+if(get('study'))get('study').ontoggle=study;
 const pair=get('pair'),slider=pair.querySelector('input'),buttons=document.querySelectorAll('[data-value]');
 function slide(){
   pair.style.setProperty('--split',slider.value+'%');
@@ -143,6 +170,8 @@ function show(){
     get('trace').href='motion-final/'+id+'.json';
     get('reference').hidden=!references[id];
     if(references[id])get('reference').href=references[id];
+    get('study').hidden=!references[id];
+    study();
     get('stats').textContent=m.meanFps.toFixed(1)+' fps average · '+m.p95Ms.toFixed(1)+' ms at the 95th percentile · '+m.worstMs+' ms longest frame · '+Math.round(m.heap)+' MiB peak JS heap';
   }
   if(get('reader'))get('reader').href='reader/'+id+'-'+w+'.png';

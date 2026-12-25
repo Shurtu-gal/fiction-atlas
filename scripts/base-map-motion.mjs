@@ -15,9 +15,9 @@ const worlds={
   asoiaf:['Ice & Fire','Winterfell','winterfell'],
 };
 assert(/^[a-z0-9-]+$/.test(folder) && /^\d+$/.test(port) && requested.every(w=>Object.hasOwn(worlds,w)));
-const round=process.env.ATLAS_REVIEW_ROUND??'3';
-assert(round.startsWith('3'));
-const root=reviewFolder(round),dir=resolve(root,folder);
+const reviewRound=process.env.ATLAS_REVIEW_ROUND??'3';
+assert(reviewRound.startsWith('3'));
+const root=reviewFolder(reviewRound),dir=resolve(root,folder);
 mkdirSync(root,{recursive:true});
 mkdirSync(dir); // Never replace an existing recording.
 const viewport={width:1280,height:800}, fps=30;
