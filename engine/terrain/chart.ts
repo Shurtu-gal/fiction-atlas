@@ -7,7 +7,10 @@ import { buildHillVillage, hillVillageRise } from './hill-village.ts';
 import { buildTerracedPort } from './terraced-port.ts';
 import { buildOuterCanopy } from './outer-canopy.ts';
 import { buildWoodlandSite } from './woodland-site.ts';
+import { surfaceControls } from './surface-field.ts';
+import { updateForestView } from '../renderer/vegetation.ts';
 import { buildChartWoods } from './chart-woods.ts';
+import { chartStand } from './stand.ts';
 import { compileCover, type LandCover } from './cover.ts';
 import { registerShelf,shelfField,shorelineCoverage,withSeaContours } from './coastal-ink.ts';
 import { strokePlate,rampart,nearbyRamparts,type PlateLine } from './plate-lines.ts';
@@ -99,7 +102,8 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     const mesh=new THREE.PlaneGeometry(w,d,close?288:180,close?216:135).rotateX(-Math.PI/2).translate(w/2,0,d/2);
     const p=mesh.getAttribute('position'), target=p.clone();
     const attributes=new Float32Array(p.count*4), uv=mesh.getAttribute('uv');
-    const groundMask=mountain && panel ? new Float32Array(p.count*4) : undefined;
+    let controls:THREE.DataTexture|undefined;
+    const groundMask=mountain ? new Float32Array(p.count*4) : undefined;
     const bank=panel?.terrain.some(shape=>shape.tone==='river'||shape.tone==='water') && sheetWaterDistance(panel);
     const site=panel?.approach?.site;
     const town=panel && recipe.roof && !recipe.builders?.[panel.id] &&
@@ -249,6 +253,12 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       }
       if(groundMask){
         for(let i=0;i<p.count;i++)groundMask[i*4+1]=THREE.MathUtils.smoothstep(1-detailNormals.getY(i),.065,.45);
+        const paths=roads?.length ? pathMargins(roads.map(points=>({points,halfWidth:.26})),1) : undefined;
+        controls=surfaceControls(mesh,groundMask,new THREE.Vector2(chartWidth,chartDepth),scale,(east,south)=>{
+          const {kind,weight}=cover?.(east,south)??{weight:0};
+          const canopy=kind==='forest' ? chartStand(east,south,weight) : 0;
+          return {kind,weight,canopy};
+        },paths);
         mesh.setAttribute('terrainGround',new THREE.BufferAttribute(groundMask,4));
       }
       mesh.morphAttributes.normal=[detailNormals];
@@ -260,9 +270,9 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     const surface=new THREE.Mesh(mesh,material);
     surface.receiveShadow=true;
     const landmark=panel && recipe.builders?.[panel.id]?.(panel,redraw);
-    const dry=(x:number,z:number)=>{
+    const dry=(x:number,z:number,shoreline=water.shoreDistance)=>{
       const east=origin[0]+x*scale, south=origin[1]+z*scale;
-      const chartDry=Math.min(east,chartWidth-east,south,chartDepth-south,-water.shoreDistance(east,south))/scale;
+      const chartDry=Math.min(east,chartWidth-east,south,chartDepth-south,-shoreline(east,south))/scale;
       return Math.min(chartDry,x,w-x,z,d-z,bank ? bank(x,z) : Infinity);
     };
     const sampledHeight=()=>{
@@ -272,7 +282,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     const woodlandClearance=(places: readonly MapPanel[], paths: readonly (readonly Point[])[])=>{
       const lanes=pathMargins(paths.map(points=>({points,halfWidth:.82})),5);
       const [left,top]=origin;
-      const settlements=places.flatMap(({geography:g})=>g?.kind==='city' && g.at[0]>=left-8 && g.at[0]<=left+w*scale+8
+      const settlements=places.flatMap(({geography:g})=>g?.kind==='city' && !(g.mark==='site' && g.approximate) && g.at[0]>=left-8 && g.at[0]<=left+w*scale+8
         && g.at[1]>=top-8 && g.at[1]<=top+d*scale+8 ? [g] : []);
       return (x:number,z:number)=>{
         const east=left+x*scale, south=top+z*scale;
@@ -286,7 +296,15 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     };
     const plantWoods=cover && ((places: readonly MapPanel[], paths: readonly (readonly Point[])[])=>{
       const clear=woodlandClearance(places,paths);
-      return buildChartWoods(origin,scale,cover,sampledHeight(),(x,z)=>Math.min(dry(x,z),clear(x,z)));
+      const {widthSegments:nx,heightSegments:nz}=mesh.parameters;
+      const growth=groundMask && ((x:number,z:number)=>{
+        const k=4*(Math.round(z/d*nz)*(nx+1)+Math.round(x/w*nx));
+        // The surface field already excludes snow and water. Keep grass off
+        // mixed scree too, even when its nearest control still includes soil.
+        return groundMask[k+1]>.46 ? 0 : groundMask[k+3];
+      });
+      return buildChartWoods(origin,scale,cover,sampledHeight(),
+        (x,z)=>Math.min(dry(x,z,terrainShore),clear(x,z)),growth);
     });
     if(printed && recipe.roof)details.add(buildPrintedTown(printed,recipe.roof,height));
     else if(landmark)details.add(landmark);
@@ -317,6 +335,10 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       }));
     }
     else if(form==='meadow'){ /* Site on the early chart, before the inhabited bank is described. */ }
+    else if(plantWoods && panel?.geography?.mark==='site' && panel.geography.approximate && setting && setting.kind==='forest') {
+      // A printed woodland marker does not imply a town or a clearing.
+      details.add(plantWoods([panel],roads??[]));
+    }
     else if(panel && recipe.roof && town) {
       const streets=roads?.map(path=>path.map(([x,z]):Point=>[(x-origin[0])/scale,(z-origin[1])/scale]));
       details.add(buildSettlement(panel.id,center,recipe.roof,dry,sampledHeight(),panel.geography?.mark,setting||undefined,streets,panel.geography?.vernacular));
@@ -333,7 +355,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       if(wall)details.add(wall);
     }
     const cut=new THREE.Vector4(...origin,origin[0]+w*scale,origin[1]+d*scale);
-    const patch={surface,water:drawWater(mesh,pigment,false,channelInk || undefined),details,cut,pigment,height};
+    const patch={surface,water:drawWater(mesh,pigment,{origin,scale,network:water,channelInk:channelInk || undefined,substrate:recipe.land}),details,cut,pigment,height};
     if(!panel && plantWoods)openWoods.set(patch,plantWoods);
     if((site || details.children[0]?.name==='Illustrated settlement') && details.children[0] instanceof THREE.Group){
       const model=details.children[0];
@@ -350,7 +372,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
       const level=height(center[0],center[1])*scale;
       const bounds=new THREE.Box3(new THREE.Vector3(cut.x,level-1,cut.y),new THREE.Vector3(cut.z,level+1,cut.w));
       const ground=bindGroundMaterial(material,temperateGroundScans,
-        new THREE.Vector2(chartWidth,chartDepth),redraw,undefined,scale);
+        new THREE.Vector2(chartWidth,chartDepth),redraw,undefined,scale,controls);
       groundLayers.set(patch,{ground,bounds});
     }
     return patch;
@@ -366,6 +388,7 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
         undressed.get(patch)!();
         undressed.delete(patch);
       }
+      updateForestView(patch.details,camera,cssHeight);
       const entry=groundLayers.get(patch);
       if(!entry)return;
       const pixels=landscapeScreenScale(camera,entry.bounds,cssHeight);
@@ -445,7 +468,8 @@ export function chartScene(pack:SeriesPack,recipe:ChartRecipe):SceneProfile {
     },
     buildRegionalTerrain:(panel,origin,scale,grid,texture,_inset,_coast,roads,redraw)=>build(panel,origin,scale,grid,texture,redraw,roads),
     buildOpenTerrain:(x,z,grid,texture)=>build(undefined,[x-w/2,z-d/2],1,grid,texture),
-    populateLandscape(terrain,places,{grid,roads}){
+    populateLandscape(terrain,places,{grid,roads,redraw}){
+      groundLayers.get(terrain)?.ground.onReady(redraw);
       const {x:left,y:top,z:right,w:bottom}=terrain.cut;
       const plant=openWoods.get(terrain);
       if(plant){

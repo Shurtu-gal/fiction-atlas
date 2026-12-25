@@ -1,6 +1,7 @@
 import { withSeaContours } from '../../../engine/terrain/coastal-ink.ts';
 import { sheetWaterDistance } from '../../../engine/terrain/water-sheet.ts';
-import { waterLineDistance } from '../../../engine/terrain/water.ts';
+import { chartInlandWater } from '../water-world.ts';
+import { compileWater, waterLineDistance } from '../../../engine/terrain/water.ts';
 import { drawWater } from '../../../engine/renderer/water-surface.ts';
 import { inkWash } from '../../../assets/shaders/ink.ts';
 export { inkWash } from '../../../assets/shaders/ink.ts';
@@ -15,7 +16,8 @@ import type { MapPanel as Panel, Point, ReliefGrid, Terrain } from '../../../eng
 import { dressCity } from '../../../assets/architecture/city-surfaces.ts';
 import { buildCityArt, hasIllustratedFootprint } from './city-art.ts';
 import { apronWeight, sampleElevation } from '../../../engine/terrain/relief-grid.ts';
-import { blackdogBounds, blackdogCanopyAt, lakeOutline, woodlandBeltAt, woodlandStandAt } from './world-art.ts';
+import { surfaceControls, joinSurfaceRim } from '../../../engine/terrain/surface-field.ts';
+import { canopyAt, sevenCitiesBlend, blackdogBounds, blackdogCanopyAt, lakeOutline, woodlandBeltAt, woodlandStandAt } from './world-art.ts';
 import { coralHeight } from './coral-art.ts';
 import { gateTownHeight } from './gate-towns.ts';
 import { portRise } from './seven-ports.ts';
@@ -25,7 +27,7 @@ import { bindGroundMaterial, pathMargins } from '../../../engine/terrain/ground.
 import type { GroundDetail } from '../../../engine/terrain/ground.ts';
 import { landscapeScreenScale } from '../../../engine/terrain/ground-view.ts';
 import { woodlandFloor as shadeWoodland } from '../../../engine/terrain/woodland-floor.ts';
-import { buildVegetation, scatterVegetation } from '../../../engine/renderer/vegetation.ts';
+import { buildVegetation, scatterVegetation, understory, updateForestView } from '../../../engine/renderer/vegetation.ts';
 import type { GroundMask, VegetationDetail } from '../../../engine/renderer/vegetation.ts';
 import { temperateGroundScans } from '../../../assets/materials/nature/surfaces.ts';
 
@@ -51,11 +53,15 @@ const grassTint = new THREE.Color(0x849453);
 const greenwater = {left:670,top:196,right:699,bottom:224};
 const greenwaterShore = campaignLakes.find(({id})=>id==='greenwater')?.distance ?? (()=>-Infinity);
 const trailMargin = pathMargins([{points:rhiviTrail,halfWidth:.16}],1);
-const greenwaterBounds = new THREE.Box3(
-  new THREE.Vector3(greenwater.left,0,greenwater.top),
-  new THREE.Vector3(greenwater.right,4,greenwater.bottom),
-);
 const chartSize = new THREE.Vector2(chartWidth,chartDepth);
+const inlandWater = compileWater(chartInlandWater);
+
+function malazanHabitat(east:number,south:number) {
+  const canopy=canopyAt(east,south);
+  if(south>=509 || (east>810 && south>481)) return {kind:'tundra' as const,weight:1,canopy};
+  const sand=sevenCitiesBlend(east,south)*(1-canopy);
+  return {kind:'desert' as const,weight:sand,canopy};
+}
 
 function broadGround(x:number,z:number) {
   return .5 + .25 * Math.sin(.57*x+.73*z) * Math.cos(.47*z-.29*x)
@@ -78,6 +84,7 @@ export function updateLandscapeDetail(
   const pixels = landscapeScreenScale(camera,detail.bounds,cssHeight);
   detail.ground?.update(pixels*patch.pigment.value,maxAnisotropy,texturesEnabled);
   detail.garden?.update(pixels*detail.plantScale,pixels*detail.plantScale*.18);
+  updateForestView(patch.details,camera,cssHeight);
 }
 
 function applyGroundSlope(
@@ -400,7 +407,7 @@ function attachLake(terrain: RegionalTerrain, city: Panel, context: LakeContext)
   // The local pigment fades to the base chart at the sheet edge. Taper
   // the outside colour wash to the same chart to avoid a rectangular seam.
   const pigment = geometry.getAttribute('terrainPigment');
-  const groundScans = geometry.getAttribute('terrainGround');
+  joinSurfaceRim(geometry,lake.surface.geometry,15);
   // Water keeps its own coverage across the nested sheet. Fading the dry pigment
   // into the chart here used to swallow the inlet at the seam.
   for (let i=0; i<vertices.count; i++) {
@@ -408,10 +415,8 @@ function attachLake(terrain: RegionalTerrain, city: Panel, context: LakeContext)
     const distance=Math.max(cut.x-x,x-cut.z,cut.y-z,z-cut.w);
     if (distance<0 || distance>3) continue;
     const feather = THREE.MathUtils.smoothstep(distance,0,3);
-    const weight = pigment.getW(i)*feather;
-    pigment.setW(i,weight);
-    if (groundScans) groundScans.setX(i,groundScans.getX(i)*feather);
-
+    // Only feather the city tint. Fading the scans exposes a bare rim.
+    pigment.setW(i,pigment.getW(i)*feather);
   }
   let count = 0;
   for (let i=0; i<index.length; i+=6) {
@@ -468,7 +473,10 @@ export function populateLandscape(terrain: RegionalTerrain, places: readonly Pan
   const blackdog = blackdogTrees(bounds,height,(x,z,r)=>unsuitable(x,z,r) || height(x,z)>6.6);
   const trees = [...regional,...blackdog];
   if (trees.length) {
-    const forest = buildVegetation(trees,[],height,false,{spread:.65}).object;
+    const grass = understory(blackdog.filter(tree=>tree.height>.62),height,unsuitable,5);
+    const stand = buildVegetation(trees,grass,height,false,{spread:.65});
+    const forest = stand.object;
+    stand.update(0,3);
     const dryFloor = (x:number,z:number) => height(x,z) < .12 ? 0 : clearing(x,z);
     forest.add(shadeWoodland(trees.filter(tree=>tree.height>.62),height,dryFloor,tree=>tree.height*.036));
     forest.name = 'Illustrative woodland';
@@ -477,7 +485,8 @@ export function populateLandscape(terrain: RegionalTerrain, places: readonly Pan
 
   const detail = landscapeDetails.get(terrain);
   if (!detail) return;
-  detail.ground = bindGroundMaterial(terrain.surface.material,temperateGroundScans,chartSize,context?.redraw);
+  if(context?.redraw) detail.ground?.onReady(context.redraw);
+  if(cut.x>=greenwater.right || cut.z<=greenwater.left || cut.y>=greenwater.bottom || cut.w<=greenwater.top)return;
   // Fixed cells stay in place as the terrain window moves. Smaller patches
   // under the big crowns break the even spacing on the lakeside slopes.
   const woodland = woodlandCrowns(overlap(greenwater,bounds),height,excludes,woodlandBeltAt,.31,1.13);
@@ -519,7 +528,7 @@ export function buildOpenTerrain(x: number, z: number, grid: ReliefGrid, texture
   const pigments = new Float32Array(position.count * 4);
   const greenwaterVisible = left < greenwater.right && left+side > greenwater.left
     && top < greenwater.bottom && top+side > greenwater.top;
-  const masks = greenwaterVisible ? new Float32Array(position.count * 4) : undefined;
+  const masks = new Float32Array(position.count * 4);
   const gray = new THREE.Color(0x908363), stone = new THREE.Color(0xd6d0ba);
   const color = new THREE.Color();
   for (let j = 0; j < count; j++) for (let i = 0; i < count; i++) {
@@ -536,7 +545,9 @@ export function buildOpenTerrain(x: number, z: number, grid: ReliefGrid, texture
     color.copy(ground).lerp(gray, THREE.MathUtils.smoothstep(y, 1.4, 3.6))
       .lerp(stone, THREE.MathUtils.smoothstep(y, 3.6, 6.2));
     color.lerp(sand, 1 - THREE.MathUtils.smoothstep(y, .05, .49));
-    if (masks && y > 0) {
+    masks[4*n]=opacity;
+    masks[4*n+3]=1-THREE.MathUtils.smoothstep(y,0,.7);
+    if (greenwaterVisible && y > 0) {
       const edge = Math.min(east-greenwater.left,greenwater.right-east,south-greenwater.top,greenwater.bottom-south);
       const coverage = opacity*THREE.MathUtils.smoothstep(edge,0,4);
       if (coverage > 0) {
@@ -548,7 +559,7 @@ export function buildOpenTerrain(x: number, z: number, grid: ReliefGrid, texture
         color.lerp(grassTint,coverage*(.19+.34*soil))
           .lerp(woodlandFloor,coverage*woodland*.65)
           .lerp(sand,coverage*damp*.28);
-        masks.set([coverage,0,soil*.52+woodland*.32,damp],n*4);
+        masks.set([opacity,0,coverage*(soil*.52+woodland*.32),damp],n*4);
       }
     }
     if (y > .12) {
@@ -564,6 +575,7 @@ export function buildOpenTerrain(x: number, z: number, grid: ReliefGrid, texture
   }
   geometry.computeVertexNormals();
   applyGroundSlope(geometry,position,masks,pigments,1);
+  const controls=surfaceControls(geometry,masks,chartSize,1,malazanHabitat,trailMargin);
   geometry.morphAttributes.position = [new THREE.BufferAttribute(detailed, 3)];
   geometry.morphAttributes.normal = [geometry.getAttribute('normal').clone()];
   for (let n = 0; n < position.count; n++) {
@@ -586,10 +598,11 @@ export function buildOpenTerrain(x: number, z: number, grid: ReliefGrid, texture
     const dx = px-i, dz = pz-j;
     return dx + dz <= 1 ? nw + (ne-nw)*dx + (sw-nw)*dz : se + (sw-se)*(1-dx) + (ne-se)*(1-dz);
   };
-  const terrain = { surface, details: new THREE.Group(), water: drawWater(geometry, pigment, false), pigment, height,
+  const terrain = { surface, details: new THREE.Group(), water: drawWater(geometry, pigment, { network: inlandWater }), pigment, height,
     cut: new THREE.Vector4(left + .5, top + .5, left + side - .5, top + side - .5) };
-  if (masks) landscapeDetails.set(terrain,{
-    bounds:greenwaterBounds,
+  landscapeDetails.set(terrain,{
+    ground:bindGroundMaterial(surface.material,temperateGroundScans,chartSize,undefined,undefined,1,controls),
+    bounds:new THREE.Box3(new THREE.Vector3(left,0,top),new THREE.Vector3(left+side,6,top+side)),
     plantScale:.71,
   });
   return terrain;
@@ -748,11 +761,12 @@ export function buildRegionalTerrain(
       // Carry the unnamed western inlet across the nested Azur sheet.
       const east=origin[0]+x*scale;
       if (east<westMouth[0]+.73) {
-        // A rounded channel end follows the actual inlet, including its
-        // upstream bend. Fade into the deeper lake without a vertical cut.
+        // Hold the registered channel open until it reaches the lake, then
+        // blend its bed into the shelf before the centreline's rounded cap.
         const d=waterLineDistance(campaignChannels.west,east,origin[1]+z*scale);
-        const blend=1-THREE.MathUtils.smoothstep(d,.44,.73);
-        level=THREE.MathUtils.lerp(level,Math.min(level,(d-.44)*.72/scale),blend);
+        const channel=1-THREE.MathUtils.smoothstep(d,.44,.73);
+        const mouth=1-THREE.MathUtils.smoothstep(bank,-.025,.69);
+        level=THREE.MathUtils.lerp(level,Math.min(level,(d-.44)*.72/scale),channel*mouth);
       }
       const radius=tenderRadius(x,z);
       if (radius<1.65) level=Math.max(level,1.25*(1-radius));
@@ -893,6 +907,12 @@ export function buildRegionalTerrain(
       masks.set([edge,0,desertTown ? .86 : .78*(1-open)+open*loam*.53,damp],i*4);
     }
     if (masks && lake && y > 0) {
+      // The nested sheet follows the whole lake, well beyond the streets.
+      // Preserve its inner join to the open terrain at full coverage.
+      const apron = outside ? 1 : THREE.MathUtils.smoothstep(edgeDistance(x,z),.5,10);
+      const bankWet = 1-THREE.MathUtils.smoothstep(-bank,.03,1.32);
+      masks[i*4]=apron;
+      masks[i*4+3]=bankWet;
       const region = Math.hypot((x-58)/91,(z-47)/54);
       const coverage = (1-THREE.MathUtils.smoothstep(region,.8,1.16))
         * THREE.MathUtils.smoothstep(edgeDistance(x,z),2,13);
@@ -904,7 +924,7 @@ export function buildRegionalTerrain(
         const soil = broadGround(x*scale,z*scale);
         color.lerp(grassTint, coverage*.22*soil).lerp(pathTint,coverage*road*.49);
         ink = Math.max(ink,coverage * (.32+.33*road));
-        masks.set([coverage,0,Math.max(road,soil*.6),damp],i*4);
+        masks.set([apron,0,coverage*Math.max(road,soil*.6),Math.max(bankWet,damp)],i*4);
       }
     }
     if (streets.length && y > .07) {
@@ -927,6 +947,7 @@ export function buildRegionalTerrain(
   }
   geometry.computeVertexNormals();
   applyGroundSlope(geometry,position,masks,pigments,scale);
+  const controls=masks && surfaceControls(geometry,masks,chartSize,scale,malazanHabitat);
   geometry.morphAttributes.position = [new THREE.BufferAttribute(detailedPositions, 3)];
   geometry.morphAttributes.normal = [geometry.getAttribute('normal').clone()];
   for (let i = 0; i < position.count; i++) position.setY(i, base(position.getX(i), position.getZ(i)));
@@ -943,14 +964,14 @@ export function buildRegionalTerrain(
   // a grazing-angle gap or coplanar fragments along the depth boundary.
   const trim = outside ? 0 : 1.15;
   cut.add(new THREE.Vector4(trim, trim, -trim, -trim));
-  const terrain = { surface, details, water: drawWater(geometry, pigment, Boolean(lake)), cut, pigment, height, isBasin: !!lake };
+  const terrain = { surface, details, water: drawWater(geometry, pigment, { origin, scale, network: inlandWater }), cut, pigment, height, isBasin: !!lake };
   if (masks) landscapeDetails.set(terrain,{
     bounds: new THREE.Box3(
-      new THREE.Vector3(origin[0]+scale*6,0,origin[1]+scale*18),
-      new THREE.Vector3(origin[0]+scale*128,scale*14,origin[1]+scale*89),
+      new THREE.Vector3(origin[0]+scale*bounds.left,0,origin[1]+scale*bounds.top),
+      new THREE.Vector3(origin[0]+scale*bounds.right,scale*14,origin[1]+scale*bounds.bottom),
     ),
     plantScale:1.85*scale,
-    ground:bindGroundMaterial(surface.material,temperateGroundScans,chartSize,redraw,undefined,scale),
+    ground:bindGroundMaterial(surface.material,temperateGroundScans,chartSize,redraw,undefined,scale,controls),
     garden:daruVegetation(details),
   });
   return terrain;
