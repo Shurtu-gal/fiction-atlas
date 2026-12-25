@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {compileReview} from '../importer/compile.ts';
 import {read} from '../importer/files.ts';
+import {compileEdition} from '../importer/sheet-fit.ts';
 import type {ChartData,Review} from '../importer/model.ts';
 import {compileWater} from '../engine/terrain/water.ts';
 
@@ -22,32 +23,86 @@ test('the five volumes preserve the trial IDs and withhold later control and cha
   assert.throws(()=>compileReview(broken),/Invalid change of control/);
 });
 
-test('all named settlements are on land and all 25 channel tips meet their receiving waters',()=>{
-  const network=compileWater(chart.water);
-  for(const place of review.places){
-    const distance=network.shoreDistance(...place.at);
-    if(['city','island'].includes(place.kind))assert.ok(distance<0,place.name);
-    if(['lake','sea'].includes(place.kind))assert.ok(distance>0,place.name);
-  }
-  const hosts:Record<string,string>={
-    'the-green-fork':'trident','blue-fork':'trident','red-fork':'trident',tumblestone:'red-fork',
-    'gods-eye-run':'blackwater',scourge:'greenblood','upper-rhoyne':'rhoyne',
-    noyne:'rhoyne',qho:'rhoyne',selhoru:'rhoyne',
-    'inner-east-west-fork':'inner-east-long-basin','inner-east-outlet':'eastern-shore','shadow-land-river':'eastern-shore',
+test('settlements stay on land and all 56 channel tips meet their receiving waters',()=>{
+  const receivers:Record<string,readonly string[]>={
+    'northern-mainland':['white-knife','last-river','kings-river','trident','blackwater','mander','honeywine',
+      'greenblood','milkwater','torrentine','brimstone'],
+    'eastern-shore':['rhoyne','skahazadhan','worm','inner-east-outlet','shadow-land-river','myr-headwater',
+      'rhoyne-delta-west','rhoyne-delta-east','northeastern-inlet-river','sarne','bay-of-tusks-outlet'],
+    'sothoryos-shore':['zamoyos'],
+    'southeast-outer-shore':['ulthos-west-drainage'],
+    'trident':['the-green-fork','blue-fork','red-fork'],
+    'red-fork':['tumblestone'],
+    'tumblestone':['tumblestone-west-branch'],
+    'blackwater':['gods-eye-run'],
+    'greenblood':['scourge','vaith'],
+    'mander':['mander-west-branch','blueburn'],
+    'white-knife':['white-knife-east-branch'],
+    'kings-river':['kings-river-west-fork'],
+    'rhoyne':['upper-rhoyne','noyne','qho','selhoru','lhorulu','volaena'],
+    'upper-rhoyne':['little-rhoyne'],
+    'qho':['darkwash'],
+    'darkwash':['darkwash-east-branch'],
+    'inner-east-long-basin':['inner-east-west-fork','bleeding-north-feeder','bleeding-east-feeder','bleeding-southeast-feeder'],
+    'inner-east-outlet':['yi-ti-outlet-west-fork','yi-ti-outlet-east-fork'],
+    'sarne':['sarne-west-fork','sarne-upper-fork'],
+    'skahazadhan':['skahazadhan-upper-fork'],
+    'zamoyos':['zamoyos-west-fork','zamoyos-east-fork'],
   };
-  const rivers=network.features.filter(f=>f.geometry.type==='line');
-  assert.equal(rivers.length,25);
-  for(const f of rivers){
-    if(f.geometry.type!=='line')continue;
-    const tip=f.geometry.points.at(-1)!;
-    const host=hosts[f.id]??(tip[0]<365?'northern-mainland':'eastern-shore');
-    const receiver=network.features.find(w=>w.id===host)!;
-    const overlap=(receiver.kind==='coast'?-1:1)*receiver.distance(...tip);
-    assert.ok(overlap>=0&&overlap<2,f.id+' → '+host+' · '+overlap);
+  for(const sheet of [chart,compileEdition(review).get('worlds/asoiaf.json') as ChartData]){
+    const network=compileWater(sheet.water);
+    for(const place of sheet.source.geography){
+      const distance=network.shoreDistance(...place.at);
+      if(['city','island'].includes(place.kind))assert.ok(distance<0,place.name);
+      if(['lake','sea'].includes(place.kind))assert.ok(distance>0,place.name);
+    }
+    const byId=new Map(network.features.map(f=>[f.id,f]));
+    const rivers=network.features.filter(f=>f.geometry.type==='line');
+    assert.equal(rivers.length,56);
+    assert.deepEqual(rivers.map(f=>f.id).sort(),Object.values(receivers).flat().sort());
+    for(const [host,channels] of Object.entries(receivers)){
+      const receiver=byId.get(host)!;
+      for(const id of channels){
+        const f=byId.get(id)!;
+        assert.ok(f.geometry.type==='line',id);
+        const tip=f.geometry.points.at(-1)!;
+        const overlap=(receiver.kind==='coast'?-1:1)*receiver.distance(...tip);
+        assert.ok(overlap>=0&&overlap<2,id+' → '+host+' · '+overlap);
+      }
+    }
+    for(const [id,source] of [
+      ['inner-east-outlet','inner-east-long-basin'],
+      ['bay-of-tusks-outlet','bay-of-tusks-lake'],
+      ['rhoyne-delta-west','rhoyne'],
+      ['rhoyne-delta-east','rhoyne'],
+    ]){
+      const river=byId.get(id)!;
+      assert.ok(river.geometry.type==='line');
+      assert.ok(byId.get(source)!.distance(...river.geometry.points[0])>0,id+' leaves '+source);
+    }
   }
-  const outlet=rivers.find(f=>f.id==='inner-east-outlet')!;
-  const lake=network.features.find(f=>f.id==='inner-east-long-basin')!;
-  assert.ok(outlet.geometry.type==='line' && lake.distance(...outlet.geometry.points[0])>0);
+});
+
+test('the surveyed eastern and southern shores retain their controls and separate islets',()=>{
+  const network=compileWater(chart.water);
+  const features=new Map(network.features.map(f=>[f.id,f]));
+  const mainland=review.water.find(f=>f.id==='eastern-shore')!;
+  for(const point of [[606.748,258.76],[790.51,511.903],[923.33,567.83]]){
+    assert.ok(mainland.points.some(at=>at[0]===point[0]&&at[1]===point[1]),point.join(','));
+  }
+  for(const [id,host] of [
+    ['ibben-east-bank-island','eastern-shore'],
+    ['basilisk-centre-skerry','sothoryos-shore'],
+    ['saffron-west-bank-islet','southeast-outer-shore'],
+  ]){
+    const island=features.get(id)!;
+    assert.ok(island.geometry.type==='polygon',id);
+    assert.ok(island.geometry.rings[0].every(p=>features.get(host)!.distance(...p)<0),id);
+  }
+  const inland=features.get('inner-east-long-basin')!;
+  assert.ok(inland.geometry.type==='polygon' && inland.geometry.rings.length===2);
+  assert.ok(network.shoreDistance(925.56,352.5)<0,'island in the Bleeding Sea');
+  assert.ok(network.shoreDistance(927.5,352.5)>0,'channel east of the island');
 });
 
 test('the wider survey keeps islands separate, straits open and the eastern lakes inland',()=>{
