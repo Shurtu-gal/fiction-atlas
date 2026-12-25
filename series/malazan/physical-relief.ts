@@ -25,6 +25,10 @@ const crests: Crest[] = [
   {points:[[500,248],[504,237],[503,230],[501,224]],width:2.95,height:4.5},
   {points:[[528.5,206],[533,208.4],[539,206.3],[545,207.6]],width:2.8,height:4.5},
   {points:[[552,230],[558,229],[565,232]],width:1.95,height:3.1},
+  {points:[[509,248],[513,243],[517,239]],width:2.65,height:4.2},
+  {points:[[502,254],[496,253],[492,256]],width:2.2,height:3.6},
+  {points:[[526,255],[528,251],[528,246]],width:2.2,height:4.1},
+  {points:[[539,264],[543,262],[548,262],[553,265]],width:2.65,height:4.3},
 
   // Northwestern Lether and the horseshoe around the Bluerose Sea.
   {points:[[85,333],[89,330],[94,329.9],[101,331],[108,328]],width:3.7,height:5.3},
@@ -38,6 +42,14 @@ const crests: Crest[] = [
   {points:[[172,397],[181,396],[189,402],[201,408],[213,415],[221,413]],width:4.4,height:5.9},
   {points:[[179,447],[185,437],[198,431],[207,428],[213,420]],width:3.9,height:5.2},
   {points:[[210,403],[220,402],[228,392],[235,387]],width:3.7,height:3.4},
+  {points:[[140,344],[135,348],[130,350],[128,354],[125,355]],width:3.4,height:5.2},
+  {points:[[136,351],[132,353],[134,358]],width:1.9,height:3.4},
+  {points:[[149,333],[145,328],[144,321],[142,317]],width:2.65,height:4.4},
+  {points:[[143,359],[138,364],[139,370],[136,373]],width:3.1,height:4.5},
+  {points:[[168,367],[171,373],[178,378]],width:3.2,height:4.8},
+  {points:[[98,336],[102,332],[101,328]],width:2.55,height:3.9},
+  {points:[[203,410],[200,416],[194,418],[191,422]],width:2.6,height:3.7},
+  {points:[[126,385],[130,382],[134,383]],width:2.4,height:3.1},
   // North of Estobanse is the Ses range. The next two walls leave
   // Estobanse, the East Elan Plain and the Valley of Blessed Gift open.
   {points:[[288,369],[299,373],[310,373.6],[318,374],[324,377]],width:3.1,height:7.4},
@@ -49,6 +61,9 @@ const crests: Crest[] = [
   {points:[[310,413],[315,418],[318,429]],width:3.2,height:4.4},
   {points:[[250,372],[266,373],[277,375],[287,369]],width:4.25,height:3.7},
   {points:[[250,421],[264,415],[274,410],[287,405]],width:4.6,height:4.9},
+  {points:[[305,365],[307,360],[311,357]],width:2.3,height:3.2},
+  {points:[[284,400],[280,396],[279,391]],width:2.45,height:3.5},
+  {points:[[326,423],[322,428],[323,436]],width:2.9,height:4.6},
 
   // Jacuruku. Canyon Lands cross into the main Gangrek divide. Himatan
   // follows the eastern catchment around the plate's branching rivers.
@@ -58,6 +73,11 @@ const crests: Crest[] = [
   {points:[[444,413],[440,420],[434,421]],width:3,height:4.2},
   {points:[[444,378],[449,380],[453,385]],width:2.6,height:3.2},
   {points:[[446,403],[454,400],[463,404]],width:3.2,height:3.6},
+  {points:[[439,368],[435,368],[431,371],[426,370]],width:2.7,height:3.75},
+  {points:[[440,376],[445,374],[450,376],[454,374]],width:2.4,height:4.9},
+  {points:[[441,387],[435,388],[431,393],[428,394]],width:2.15,height:4.5},
+  {points:[[443,392],[447,394],[450,393]],width:2.15,height:5.1},
+  {points:[[444,406],[447,410],[455,410],[458,414]],width:2.35,height:4.4},
 
   // Stonewielder. Low islands and channels separate the two northern
   // ridges. The Iceback flank faces the southern tundra and Stratem.
@@ -69,6 +89,14 @@ const crests: Crest[] = [
   {points:[[566,385],[572,389],[574,395],[585,398]],width:2.9,height:5.9},
   {points:[[540,429],[551,425],[565,422],[577,421],[589,417],[600,414],[613,412],[627,415]],width:4.8,height:8.5},
   {points:[[567,425],[558,436],[551,445],[550,456]],width:5.4,height:6.5},
+  {points:[[548,368],[550,375],[554,380]],width:2.15,height:3.3},
+  {points:[[568,388],[563,387],[561,384]],width:2.2,height:4.0},
+  {points:[[579,408],[583,403],[591,399]],width:3.05,height:4.55},
+  {points:[[550,426],[545,420],[538,419]],width:2.9,height:4.4},
+  {points:[[580,420],[581,414],[587,411],[590,405]],width:3.15,height:5.7},
+  {points:[[591,418],[594,424],[592,429],[595,434]],width:3.7,height:5.1},
+  {points:[[604,414],[607,419],[616,424],[618,430]],width:3.8,height:5.55},
+  {points:[[611,413],[613,408],[617,406],[622,406]],width:3.1,height:4.9},
   // Stratem's southern interior is largely schematic.
   {points:[[556,455],[562,449],[576,451],[583,454]],width:5.9,height:4.1},
   {points:[[622,439],[627,445],[634,448]],width:3.8,height:3.4},
@@ -85,6 +113,12 @@ const crests: Crest[] = [
   {points:[[749,421],[758,420],[770,428],[774,442],[781,454]],width:6,height:4.2},
   {points:[[769,429],[777,428],[787,431]],width:3.5,height:3.4},
   {points:[[761,441],[764,449],[759,455]],width:3.2,height:2.9},
+  {points:[[754,310],[758,313],[757,319]],width:2.45,height:4.7},
+  {points:[[760,307],[760,302],[755,300]],width:2.7,height:4.6},
+  {points:[[783,306],[787,310],[786,317]],width:2.4,height:4.1},
+  {points:[[745,335],[750,338],[751,343]],width:2.3,height:4.35},
+  {points:[[746,339],[742,344],[741,351]],width:2.8,height:4.0},
+  {points:[[780,353],[778,350],[774,349]],width:2.55,height:3.7},
 
   // Genostel is weakly charted. Narrow, parallel island divides
   // follow the long bays on the manuscript and later reconstruction.
@@ -119,35 +153,40 @@ function beltDistance(x: number,z: number,belts: readonly Belt[]) {
   return distance;
 }
 
-const fennForest: readonly Belt[] = [[511,264.6,8,2.7,-.11],[521.5,262.6,7.6,3.5,-.21],
-  [529.4,259.8,4.7,2.4,-.24],[542.6,248.4,4.4,2.3,-.12],[543.3,266.7,2.6,5.1,-.35]];
-const forestHorn: readonly Belt[] = [[492,298.8,7.3,7.3],[503,298.3,10.5,7.4,-.12],
-  [514,296.7,7,5.15,-.22],[518.7,295.3,4.6,2.75,-.35]];
-const himatan: readonly Belt[] = [[451,365.4,7.2,12,.12],[456,378.5,12.5,12.4,.08],
-  [464.5,391.2,14.5,13.3,-.2],[459,407,12.6,13.5,-.2],[452,417.2,11,10,-.15]];
-const assailWoods: readonly Belt[] = [[785,351,10,4.2,-.1],[789,355.7,6.8,3.4,-.06],
-  [782.5,363.5,10.6,3.1,.12],[777.3,360,4.1,3.2,-.1]];
-const stratemWoods: readonly Belt[] = [[546,450,14,8,-.11],[552.8,461,12.5,8.1,.11],
-  [562,469,9.2,4.6,-.06],[628.6,455,5.9,4.25,.25]];
-const westernWoods: readonly Belt[] = [[112,336.5,13,6.1,-.26],[125,343,9,4.9,-.1],
-  [141,349,3.1,8.75,.4]];
+const fennForest: readonly Belt[] = [[507,263.4,6.8,2.8,.12],[515,264.5,7.6,3.55,-.1],
+  [524,262,8.4,3.5,-.24],[531.5,258.8,4.8,2.7,-.19],[541.9,250.65,4.5,2.1,-.12],
+  [543.8,251.6,3.4,2.1,.12],[543.3,267.1,2.6,4.7,-.35]];
+const forestHorn: readonly Belt[] = [[489,296,6.7,6.0,.24],[495,300.3,8.9,8.15,.28],
+  [504,298.4,10.2,8.6,-.23],[514.3,296.6,8.8,6.25,-.18],[521.1,294.6,4.3,3.2,-.2]];
+const himatan: readonly Belt[] = [[446,359,5.6,9.3,.4],[451,369.3,9.25,12.5,.25],
+  [457.4,381.1,12.45,11.8,-.25],[465,392,14.75,12.9,-.2],[462.2,405.8,13.9,12.5,.09],
+  [455.2,420.5,10.2,10.3,-.24],[450.2,414.2,6.45,8.6,-.24]];
+const assailWoods: readonly Belt[] = [[788.4,349,7.4,3.15,-.13],[793.2,346.5,5.7,3.35,-.18],
+  [793.8,352,5.8,2.85,.15],[784.5,362.1,10,2.45,-.17],[778.1,362.55,4.55,2.9,.25]];
+const stratemWoods: readonly Belt[] = [[541.8,444.8,7.0,5,-.07],[546,450,13.7,6.6,-.11],
+  [551.3,460,11.6,7.55,.16],[560.4,468,12.9,5.75,.05],[572.1,460,7.45,4.85,-.14],
+  [621.5,448.5,5.65,5.1,.21],[628.6,455,8.9,4.25,.25]];
+const westernWoods: readonly Belt[] = [[92,336.6,6.5,2.8,-.31],[110.3,336.5,11.1,5.8,-.22],
+  [120.3,346,10.4,4.2,-.29],[137,346.5,6.1,4.35,.16],[136.2,354.2,4.7,7.2,.43]];
 const southernGenabackisWoods: readonly Belt[] = [[694,253,7.5,3.9,.24],[700,257,4.2,3.7,.11],
   [745.3,265,7,2.2,-.14]];
 
 export function surveyedCanopy(x: number,z: number) {
   let shape: readonly Belt[];
-  if (x>476 && x<551 && z>242 && z<311) shape = z<278 ? fennForest : forestHorn;
-  else if (x>440 && x<488 && z>351 && z<433) shape = himatan;
+  if (x>475 && x<560 && z>241 && z<313) shape = z<278 ? fennForest : forestHorn;
+  else if (x>438 && x<486 && z>346 && z<436) shape = himatan;
   else if (x>764 && x<804 && z>342 && z<370) shape = assailWoods;
   else if (x>520 && x<638 && z>436 && z<482) shape = stratemWoods;
-  else if (x>94 && x<148 && z>325 && z<362) shape = westernWoods;
+  else if (x>83 && x<149 && z>327 && z<367) shape = westernWoods;
   else if (x>679 && x<757 && z>247 && z<270) shape = southernGenabackisWoods;
   else return 0;
   const radius = beltDistance(x,z,shape);
   if (radius>1.22) return 0;
-  const stands = noise(.47*x,.52*z,133);
-  const clearing = smooth(.17,.48,noise(x*.97,z*.88,67));
-  return (1-smooth(.57,1.13,radius+(stands-.48)*.47))*(.57+.31*stands)*(.72+.28*clearing);
+  const stands = noise(.37*x,.42*z,133);
+  const edge = noise(x*.73,z*.64,181);
+  const clearing = smooth(.19,.66,noise(x*.71,z*.83,67));
+  const boundary = radius + (stands-.5)*.39 + (edge-.5)*.28;
+  return (1-smooth(.66,1.13,boundary)) * (.75+.25*stands) * (.67+.33*clearing);
 }
 
 const floors: readonly Belt[] = [
@@ -165,14 +204,22 @@ export function surveyedLowland(x: number,z: number) {
 // The published Kolanse sheet shows only the direction of the Glass Desert.
 // Color the broad central rain shadow without drawing a boundary around it.
 const dryBelts: readonly Belt[] = [[246,383,23,10,.3],[247,398,24,12,-.16],[263,401,14,17,.18],
-  [422,399,18,16,-.15],[426,411,16,11,.15],[373,151,25,22],[399,147,32,16,-.18]];
+  [421.4,395.5,20.2,17.5,-.19],[425,411,16,12,.15],[373,151,25,22],[399,147,32,16,-.18],
+  [760.2,345,6.5,8.75,-.2],[757.5,352.5,7.15,5.5,.34],[732.8,325.5,7.35,10.1,0]];
 const frostBelts: readonly Belt[] = [[132,313,21,6.9,-.19],[154,306,12,8.5,-.38],
-  [512,245,18,7.23,-.18],[569,429,23,9.1,-.15],[601,429,31,8,-.08]];
-const coldColor = [156,179,172];
-const dryColor = [189,154,104];
+  [513,244.3,18,8.2,-.17],[569,429,23,9.1,-.15],[601,429,31,8,-.08]];
+// Broad washes suggest wetter foothills and bottoms. Forest coverage is
+// traced separately, so open floodplains remain open at ground level.
+const wetBelts: readonly Belt[] = [[99,362,23,13,-.54],[130,372,29,8,.16],[127,432,28,9,-.12],
+  [282,418,22,12,-.25],[512,278,30,5,-.05],[551,277,21,10,.04],
+  [464,397,17,26,.04],[598,393,29,9,.07],[759,316,22,8.6,.08]];
+const coldColor = [179,194,186];
+const dryColor = [193,162,104];
+const wetColor = [103,142,104];
 
 export function regionalGround(x: number,z: number,detail: number) {
   const dry = 1-smooth(.4,1.14,beltDistance(x,z,dryBelts)+(detail-.49)*.24);
   const frost = 1-smooth(.43,1.14,beltDistance(x,z,frostBelts)+(detail-.49)*.21);
-  return { dry, frost, dryColor, coldColor };
+  const wet = 1-smooth(.28,1.16,beltDistance(x,z,wetBelts)+(detail-.49)*.33);
+  return { dry, frost, wet, dryColor, coldColor, wetColor };
 }

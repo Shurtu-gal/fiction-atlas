@@ -1,4 +1,4 @@
-import { registerShelf, shelfField } from '../../../engine/terrain/coastal-ink.ts';
+import { registerShelf, shelfField, shorelineCoverage } from '../../../engine/terrain/coastal-ink.ts';
 import { chartRelief } from '../../../engine/terrain/chart-relief.ts';
 import { inciseSlopes } from '../../../engine/terrain/drainage.ts';
 export { lakeOutline } from './lake-azur.ts';
@@ -276,6 +276,7 @@ function paintedRelief(elevations: readonly number[]) {
   const pencil = shade.getContext('2d')!;
   const image = pencil.createImageData(shade.width, shade.height);
   const peaks = new Float32Array(shade.width * shade.height);
+  const canopy = new Uint8Array(peaks.length);
   // Small hill groups straddle only one or two world grid cells. Draw their
   // spurs on the denser field shared by the relief painting and the close mesh.
   for (const path of Object.values(hillSpines)) {
@@ -294,9 +295,14 @@ function paintedRelief(elevations: readonly number[]) {
     }
   }
   const palettes = {
-    cold: [[80, 132, 120], [149, 167, 154], [232, 243, 239]],
-    temperate: [[97, 151, 119], [177, 166, 116], [253, 239, 213]],
-    warm: [[148, 153, 99], [195, 149, 91], [247, 224, 180]],
+    cold: [[122, 145, 115], [144, 153, 130], [225, 231, 216]],
+    temperate: [[146, 156, 110], [168, 158, 125], [239, 221, 180]],
+    warm: [[160, 155, 100], [181, 144, 99], [238, 209, 155]],
+  };
+  const leaves = {
+    jungle: [[34, 69, 44], [101, 145, 65]],
+    coastal: [[44, 73, 60], [111, 143, 97]],
+    forest: [[45, 75, 49], [106, 137, 75]],
   };
   const spacing = (columns - 1) / shade.width;
   for (let z = 0; z < shade.height; z++) {
@@ -323,8 +329,12 @@ function paintedRelief(elevations: readonly number[]) {
       const east=x/resolution,southward=z/resolution;
       const regional=regionalBlend(east,southward);
       if (regional && coarse>.15) {
-        const detail = surveyedCrests(east,southward) + 1.3 - surveyedLowland(east,southward)*.8;
-        coarse += (detail-coarse)*regional*smooth(.08,1.34,coarse)*.68;
+        const range = surveyedCrests(east,southward);
+        const basin = surveyedLowland(east,southward);
+        const tread = noise(east*.16,southward*.17,125);
+        const skirt = 1.75*smooth(.55,2.9,range)*(1-smooth(3.4,7.8,range));
+        const detail = range + .95 + tread*.85 + skirt*(.57+tread*.43) - basin*.83;
+        coarse += (detail-coarse)*regional*smooth(.08,1.34,coarse)*.72;
       }
       const survey=sevenCitiesBlend(east,southward);
       if(survey>0){
@@ -337,9 +347,9 @@ function paintedRelief(elevations: readonly number[]) {
         continue;
       }
       const warp = noise(x / 14, z / 14, 39) * 2.2;
-      const flank = 1 - Math.abs(2 * noise((.8*x + .6*z) / 11 + warp * .38, (.8*z - .6*x) / 8, 111) - 1);
-      const ribs = 1 - Math.abs(2 * noise((.6*x - .8*z) / 5.4, (.6*z + .8*x) / 4.5 + warp * .5, 109) - 1);
-      peaks[pixel] = coarse + smooth(.9, 7, coarse) * (2.4 * flank * flank + .88 * ribs - .97);
+      const cleft = Math.abs(2 * noise((.8*x + .6*z) / 13 + warp * .74, (.8*z - .6*x) / 9, 111) - 1);
+      const rib = 1 - Math.abs(2 * noise((.6*x - .8*z) / 5.9, (.6*z + .8*x) / 5.1 + warp, 109) - 1);
+      peaks[pixel] = coarse + smooth(1.3, 7, coarse) * (1.15 * rib * rib - 1.65 * smooth(.12,.66,cleft) + .44);
     }
   }
   inciseSlopes(peaks,shade.width,shade.height);
@@ -347,44 +357,59 @@ function paintedRelief(elevations: readonly number[]) {
     for (let x = 0; x < shade.width; x++) {
       const i = z * shade.width + x;
       const e = peaks[i];
-      const dx = x && x < shade.width - 1 ? peaks[i + 1] - peaks[i - 1] : 0;
-      const dz = z && z < shade.height - 1 ? peaks[i + shade.width] - peaks[i - shade.width] : 0;
-      const sun = (.58 * dx + .47 * dz + .69) / Math.sqrt(dx * dx + dz * dz + 1);
-      const light = .51 + sun * .76;
+      const stride = shade.width;
+      const interior = x >= 5 && x < stride - 3 && z >= 4 && z < shade.height - 3;
+      let light = 1;
+      let rock = 0;
+      if (interior) {
+        const flank = smooth(.38,2.5,e);
+        const dx = .62*(peaks[i+1]-peaks[i-1]) + .19*(peaks[i+3]-peaks[i-3]);
+        const dz = .62*(peaks[i+stride]-peaks[i-stride]) + .19*(peaks[i+3*stride]-peaks[i-3*stride]);
+        const slope = Math.hypot(dx,dz);
+        const sun = (.67 * dx + .49 * dz + .56) / Math.sqrt(slope*slope + 1);
+        const lee = smooth(.48,3.0,peaks[i-5-4*stride]-e);
+        const hollow = smooth(.3,1.6,(peaks[i-3]+peaks[i+3]+peaks[i-3*stride]+peaks[i+3*stride])*.25-e);
+        light += flank * (.70*(sun-.56) - .17*lee - .10*hollow);
+        rock = smooth(.49,1.45,slope)*smooth(2.3,5.6,e);
+      }
       const wx = x / resolution, wz = z / resolution;
       // Palette transitions lie entirely in the ocean. Sampling coarse
       // island ids at an indented shore would leave coloured squares.
       const north = wx < 610 && wz < 249 && (wx < 460 || wz < 184);
       const jacuruku = wx > 404 && wx < 479 && wz >= 350 && wz < 432;
       const cool = (wx > 722 && wz > 285 && wz < 480) || (wx > 815 && wz < 192);
-      const palette = wz >= 509 || (wx > 810 && wz > 481) ? icePalette : north || jacuruku
+      const ice = wz >= 509 || (wx > 810 && wz > 481);
+      const palette = ice ? icePalette : north || jacuruku
         ? palettes.warm : cool ? palettes.cold : palettes.temperate;
-      const blackdog = blackdogCanopyAt(wx,wz);
-      const forest = Math.max(woodlandBeltAt(wx,wz),blackdog);
-      const stand = forest > 0 ? woodlandStandAt(wx,wz) : 0;
-      const brush = noise(wx*.52,wz*.54,71)*.46+noise(wx*.147,wz*.17,49)*.54;
+      const forest = canopyAt(wx,wz) * (1 - smooth(4.1,8.4,e)*.92);
+      canopy[i] = Math.round(forest*255);
+      const stand = forest > .001 ? woodlandStandAt(wx,wz) : 0;
+      const patch = noise(wx*.18,wz*.126,49);
+      const brush = noise(wx*.55,wz*.49,71)*.35 + patch*.65;
       const arid=sevenCitiesBlend(wx,wz);
       const ground = regionalGround(wx,wz,brush);
-      const low = smooth(.65,5.7,e+(brush-.48)*2.65);
-      const high = smooth(5.7, 10.5, e);
+      const low = smooth(.75,5.9,e+(brush-.48)*2.9);
+      const high = smooth(ice ? 4.3 : 6.55, ice ? 9.4 : 12, e) * (ice || cool ? 1 : .76);
+      const leaf = jacuruku ? leaves.jungle : cool || wz>429 ? leaves.coastal : leaves.forest;
       for (let channel = 0; channel < 3; channel++) {
         const middle = palette[0][channel] * (1 - low) + palette[1][channel] * low;
         const dry = (channel===0?202:channel===1?164:101)+(brush-.5)*28;
-        const sandstone = middle+(dry-middle)*arid*(1-low)*.81;
-        const clay = sandstone+(ground.dryColor[channel]-sandstone)*ground.dry*(1-low*.78)*.87;
+        const meadow = middle+(ground.wetColor[channel]-middle)*ground.wet*(1-low*.68)*.82;
+        const sandstone = meadow+(dry-meadow)*arid*(1-low)*.81;
+        const clay = sandstone+(ground.dryColor[channel]-sandstone)*ground.dry*(1-low*.6)*(cool ? .58 : .94);
         const surface = clay+(ground.coldColor[channel]-clay)*ground.frost*.88;
-        const paint = surface * (1 - high) + palette[2][channel] * high;
-        const sky = (channel === 2 ? 42 : channel === 1 ? 17 : 0) * Math.max(0, 1 - light);
-        const leaves = blackdog > 0
-          ? (channel === 0 ? 59+25*stand : channel === 1 ? 106+29*stand : 66+17*stand)
-          : (channel === 0 ? 46+14*stand : channel === 1 ? 96+25*stand : 64+16*stand);
-        image.data[4 * i + channel] = (paint + (leaves - paint) * forest) * light + sky + (brush-.5)*20;
+        const facet = Math.max(high,rock*.27);
+        const wash = (brush-.5)*(channel===0 ? 35 : channel===1 ? 21 : 16) * (1-facet*.65);
+        const paint = surface * (1 - facet) + palette[2][channel] * facet + wash;
+        const sky = (channel === 2 ? 37 : channel === 1 ? 21 : 7) * Math.max(0, 1 - light);
+        const foliage = leaf[0][channel] + (leaf[1][channel]-leaf[0][channel]) * stand;
+        image.data[4 * i + channel] = (paint + (foliage - paint) * forest) * light + sky;
       }
       image.data[4 * i + 3] = 255;
     }
   }
   pencil.putImageData(image, 0, 0);
-  return { shade, peaks };
+  return { shade, peaks, canopy };
 }
 
 function drawContours(context: CanvasRenderingContext2D, heights: readonly number[]) {
@@ -461,6 +486,31 @@ function engraveSlopes(ctx:CanvasRenderingContext2D, peaks:Float32Array) {
   ctx.restore();
 }
 
+// Small overlapping ink marks describe the woodland as clusters of crowns.
+// Use the paint density so the marks stop at the same clearings and slopes.
+function engraveCanopy(ctx: CanvasRenderingContext2D, density: Uint8Array, stride: number) {
+  const random = randomizer(42109);
+  const shadow = new Path2D();
+  const light = new Path2D();
+  for (let row = 1; row < height * 2 - 1; row += 2) {
+    for (let column = 1; column < stride - 1; column += 2) {
+      const cover = density[row * stride + column] / 255;
+      if (cover < .11 || random() > cover * .93) continue;
+      const x = (column + random() - .5) * .5;
+      const z = (row + random() - .5) * .5;
+      const crown = .18 + random() * .31;
+      shadow.moveTo(x + crown, z);
+      shadow.ellipse(x, z, crown, crown*.73, 0, 0, Math.PI*2);
+      light.moveTo(x + crown*.38, z - crown*.26);
+      light.ellipse(x - crown*.21, z - crown*.26, crown*.59, crown*.33, 0, 0, Math.PI*2);
+    }
+  }
+  ctx.fillStyle = 'rgba(34,50,29,.42)';
+  ctx.fill(shadow);
+  ctx.fillStyle = 'rgba(156,176,99,.46)';
+  ctx.fill(light);
+}
+
 export function createWorldArt(adaptiveWater = true) {
   const canvas = document.createElement('canvas');
   const ratio = 3.4;
@@ -501,10 +551,11 @@ export function createWorldArt(adaptiveWater = true) {
   landPaint.height = canvas.height;
   const landContext = landPaint.getContext('2d')!;
   landContext.scale(ratio, ratio);
-  const { shade, peaks } = paintedRelief(heights);
+  const { shade, peaks, canopy } = paintedRelief(heights);
   landContext.drawImage(shade, 0, 0, width, height);
   drawContours(landContext, heights);
   engraveSlopes(landContext, peaks);
+  engraveCanopy(landContext, canopy, shade.width);
   landContext.globalCompositeOperation = 'destination-in';
   landContext.drawImage(mask, 0, 0, width, height);
   // Paint from the final silhouette, so no line bridges the mouth of a bay.
@@ -513,7 +564,14 @@ export function createWorldArt(adaptiveWater = true) {
 
   const texture = context.getImageData(0, 0, canvas.width, canvas.height);
   const shelf=shelfField(maskPixels,canvas.width,canvas.height,ratio);
-  registerShelf(canvas,shelf);
+  const shore=shorelineCoverage(maskPixels,canvas.width,canvas.height);
+  const forest=new Uint8Array(shelf.length);
+  const shadeColumns=Uint16Array.from({length:canvas.width},(_,x)=>Math.floor(x*shade.width/canvas.width));
+  for(let z=0,i=0;z<canvas.height;z++){
+    const line=Math.floor(z*shade.height/canvas.height)*shade.width;
+    for(let x=0;x<canvas.width;x++,i++) forest[i]=canopy[line+shadeColumns[x]]*shore[i]/255;
+  }
+  registerShelf(canvas,shelf,shore,undefined,forest);
   engraveShelf(texture,shelf);
   for (let offset = 0; offset < texture.data.length; offset += 4) {
     const grain = (random() - 0.5) * 15;

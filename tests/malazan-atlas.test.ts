@@ -44,6 +44,15 @@ test('mapped ridgelines frame open country and woods occupy their supported slop
   assert.equal(surveyedCanopy(425,399),0);
 });
 
+test('the expanded woods preserve open ground between stands', () => {
+  assert.ok(surveyedCanopy(541.9,250.6)>.6);
+  assert.equal(surveyedCanopy(514,285),0);
+  assert.ok(surveyedCanopy(447,361)>.6 && surveyedCanopy(460,419)>.6);
+  assert.ok(surveyedCanopy(790,348)>.6 && surveyedCanopy(783,361)>.6);
+  assert.ok(surveyedCanopy(778,356)<.2);
+  assert.ok(surveyedCrests(587,410)>surveyedCrests(590,425)+2);
+});
+
 test('new tributaries meet the registered parent channels at shared vertices', () => {
   assert.deepEqual(chart.junctions.get('lether-upper-reach'),[136,359]);
   assert.deepEqual(chart.junctions.get('ero-confluence'),[535,275]);
