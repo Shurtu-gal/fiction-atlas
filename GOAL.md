@@ -6,7 +6,7 @@
 
 **[Goal 2 · Base maps, first review](BASE-MAPS.md)** · [How to open and verify the archive](importer/catalogue/README.md) · [Four separate goals](ROADMAP.md#four-separate-goals) · [Approved plan](https://chatgpt.com/space/page_8c6ed9e6e8d48191b047394b7d29bfa5)
 
-Work on all four physical maps together. Pause around 600 credits into the 2,000-credit map budget. Keep the private research reviews in `research/REVIEW.md` and `research/VISUAL-REVIEW.md`. No goal starts automatically.
+The first four-world pass is ready for [local visual review](.review/maps-2/index.html). Wait for the reader before continuing the 2,000-credit base map goal. Keep the private research reviews in `research/REVIEW.md` and `research/VISUAL-REVIEW.md`. No goal starts automatically.
 
 ## Earlier planning history
 
