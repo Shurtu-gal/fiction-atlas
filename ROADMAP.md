@@ -19,11 +19,25 @@ Build one reader and renderer that can open a folder for any series. The [target
 | [9 · Performance and reader validation](GOAL-9.md) | Measure and refine startup, memory, navigation, visual consistency and accessibility across the library. | Performance and spoiler regression report. A first-time reader completes matched orientation tasks on both builds at the same checkpoint. Record accuracy, time and unassisted return to overview. |
 | **[9B · Final artwork and performance](GOAL-9B.md)** | Improve material quality across every built atlas and audit motion at desktop and split widths. Run the previously untouched Stormlight import and realm test last. | Review every map and settlement, compare matched paths, document texture and memory costs, verify spoiler-safe history, then record the final transfer result. |
 
+## Four-world redesign
+
+**Planning only.** The live goal was cleared. Keep the [replacement objective](docs/atlas-objective.txt) ready for reactivation. Every place and landscape in all four series is open for visual review. Follow the [detailed comparison and acceptance criteria](docs/four-world-review.md). Work in this order after reactivation.
+
+| Step | Work across all four atlases | Evidence to continue |
+| --- | --- | --- |
+| Preparation · Private research | [Record the facts that determine the drawing](docs/four-world-review.md#private-research-for-building-each-place) for every place as its region comes up. Check plates, prose, web, Fandom, art and related works. | Tie each observation to a visual decision and a check. Keep these working notes out of the reader. |
+| 1 · Whole maps | Compare each atlas with complete plates, panel joins and margins. Recompose land, sea, relief, forest, open country, labels and framing at both widths. | Without labels an independent reviewer can identify defining landforms and follow their relationships. Check Alagaësia in its entirety, including the west/east join. |
+| 2 · Regional continuity | Connect coast, water, passes, roads, gateways and settlement footprints. Resolve scale changes, unexplored edges and misleading joins. | A reader can follow a supported route from the overview into each region and back. Unsupported connections stay visibly uncertain. |
+| 3 · Every place | Calibrate settlement scale independently of camera framing. Give each region distinct architecture and vegetation. Test with textures off and reserve new surface work for 9B. Revisit ordinary and remote places alongside the capitals. | Matched views establish relative size, occupancy, skyline and approach. Winterfell and King’s Landing test different failures. Check both and every other place. |
+| 4 · Independent review | Verify source, visual and spoiler results separately. Audit omissions and compare each region at both widths, in motion and on rewind. | A separate verdict for each world. Unresolved defects remain open. Deeper independent geographic reconciliation still begins with Seven Cities in 8B. |
+
+Measure a first batch spanning all four worlds before extending the work. Retest the same paths after each shared change. An attractive reference scene cannot pass a region. Keep existing technical evidence and supersede earlier visual approvals.
+
 ## Current handoff
 
 The [engine](docs/goal2-verification.md), [art foundations](docs/goal2b-verification.md), [initial Malazan inventory](docs/goal3-verification.md) and [import trials](docs/goal4-verification.md) established the earlier baselines. [Inheritance](docs/goal5-verification.md) and [Middle-earth](docs/goal6-verification.md) passed the earlier technical checks. **Goals 5 and 6 are reopened. Goal 7 is unfinished.** The [partial handoff](docs/goal7-verification.md) records the previous build. The [baseline settlement survey](docs/settlement-survey.md) covers all 95 settlement records and all 38 sheet appearances. The three verdicts list the remaining checks.
 
-Treat 5–7 as one coordinated phase with three separate decisions. Apply the [new acceptance criteria](FIRST-PASS.md) to all three. Review the series in parallel and integrate small changes in turn. Use the [first matched comparison](docs/first-pass-comparison.md) and [fourteen further approaches](docs/settlement-comparison.md) to guide the checks of smaller settlements and regional connections. Compare each atlas to its original sheets before relying on counts. Continue across all regions, including modest towns and landmarks outside the city category. Finish in goal order. Check every mapped place against the same standard, including features absent from the starting inventory. Use region and feature records to direct artwork toward the weakest remaining areas. The original examples are regression tests. Do not begin Goal 8 until all three have passed.
+Run 5–7 together with a fourth visual review for Malazan. Apply the [new acceptance criteria](FIRST-PASS.md) to all four. Review the series in parallel and integrate small changes in turn. Use the [first matched comparison](docs/first-pass-comparison.md) and [fourteen further approaches](docs/settlement-comparison.md) to guide the checks of smaller settlements and regional connections. Compare each atlas to its original sheets before relying on counts. Continue across all regions, including modest towns and landmarks outside the city category. Finish in goal order. Check every mapped place against the same standard, including features absent from the starting inventory. Use region and feature records to direct artwork toward the weakest remaining areas. The original examples are regression tests. Begin Goal 8 only once all three first passes and the Malazan visual review pass.
 
 ## Sequential execution and credit reserve
 
@@ -39,7 +53,7 @@ The approved sequence covers 2, 2B, 3, 4, the coordinated 5–7 reviews, 8, 8B, 
 
 | Stage | Allocation within 7,000 | Scope |
 | --- | ---: | --- |
-| 5–7 and shared corrections | 3,100 | Includes spend since the offer, the four-world scale review, outstanding first passes and sign-off |
+| 5–7 and shared corrections | 3,100 | Includes spend since the offer, the four-world redesign, outstanding first passes and sign-off |
 | 8 | 1,450 | Story, sightings, armies, routes and history |
 | 8B | 900 | Full independent geographic comparison beginning with Seven Cities |
 | 9 | 650 | Performance, accessibility and the reader study |
@@ -52,19 +66,19 @@ Before a batch, compute the lower of the remaining project ceiling and the live 
 
 ### Working distribution for the next pass
 
-Plan up to 1,800 credits of the remaining 5–7 allowance, subject to a fresh reading. These are adjustable estimates within the shared stage. They confer no additional credit. Keep any difference available for delayed charges, verification and handoff. If less is available, reduce or reorder the next batch and keep unfinished checks visible.
+Plan **up to 1,600 credits for the first round** from the remaining allowance for 5–7 and shared corrections. This forecast sets a limit on the next round. Full completion cost remains unknown. Reconcile the actual allowance first and keep the difference for pending charges and handoff. If less is available, reduce the batch and retain the unfinished checks.
 
-| Work | Planning credits | What earns the next step |
+| Work | Planning credits | First use |
 | --- | ---: | --- |
-| Shared scale, terrain and materials | 350 | Matched comparisons in all four worlds, a continuous descent and a working approach without labels |
-| Malazan | 200 | Apply shared fixes to existing city and town views, check water, districts, gates and street scale against plans |
-| Inheritance | 300 | Towns and ports, wooded settlements, mountain relief and outstanding river joins |
-| Middle-earth | 300 | Occupied terraces, hillside settlements, river crossings and survey margins |
-| Ice and Fire | 450 | Castle complexes, urban districts, ports, islands, map edges and chapter-specific changes |
-| Review and regression | 200 | Same-build comparisons at both widths, independent evidence, checkpoint tests and individual verdicts |
-| **Total** | **1,800** | **Forecast only. Stop at the actual remaining allowance.** |
+| Shared rendering and scale | 400 | Compare all four maps, correct common framing, terrain, water and scale problems |
+| Malazan | 250 | Whole world, regions beyond Genabackis, cities, towns and their approaches |
+| Inheritance | 250 | All Alagaësia, panel joins, forest, desert, mountains, coast, settlement hierarchy |
+| Middle-earth | 250 | Complete sheet, survey edges, river valleys, passes and settlement form |
+| Ice and Fire | 250 | Both continents, islands, cities, fortresses and hinterlands |
+| Independent verification | 200 | Matched comparisons, source review, spoiler checks, retests and individual verdicts |
+| **Total** | **1,600** | **Planning estimates within the existing allocation** |
 
-Rebalance within this pass by evidence after each small verified batch. Resolve issues shared by multiple worlds first. Preserve the review allocation until the costs of verification are known. If the stage runs short, report the unfinished places and estimates. Keep the 3,900 for later work intact.
+Include research and private place notes in each series share. Start with equal series shares. Spend in small verified batches. After the first comparisons, forecast the remaining work using measured cost and unresolved regions. Rebalance toward the highest-impact defects across worlds. Keep verification funded. When the work exceeds the allowance, record outstanding regions and revised estimates. Protect the entire 3,900 for later goals.
 
 ### Original allocation for reconciliation
 

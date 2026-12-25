@@ -2,7 +2,11 @@
 
 [Overarching goal](OVERARCHING-GOAL.md) · [Roadmap and credit limits](ROADMAP.md) · [What a first atlas must show](FIRST-PASS.md) · [Original Malazan brief](GOAL-ORIGINAL.md)
 
-**In progress** — Goals 5, 6 and 7 share a [first comparison](docs/first-pass-comparison.md). The [second comparison](docs/settlement-comparison.md) adds fourteen places. All eighteen focal places have an illustrated approach at a supported checkpoint. The [settlement survey](docs/settlement-survey.md) covers 95 settlement records and 38 map appearances. It includes ten further site studies and a separate verdict for each world. The [joint review](docs/joint-review.md) adds the other 164 destinations, 33 settings with staged approaches, water corrections and browser checks. All three reviews remain open. Apply the [quality standard for every place](OVERARCHING-GOAL.md#the-standard-applies-to-every-place), check [related works and visual references](FIRST-PASS.md#related-works-and-visual-references) and follow the [budget and reserve](ROADMAP.md#sequential-execution-and-credit-reserve).
+**Realignment only. The live goal was cleared.** [Replacement goal text](docs/atlas-objective.txt) · [Four-world review](docs/four-world-review.md) · [Revised sequence](ROADMAP.md#four-world-redesign)
+
+All four atlases are open for visual review from world scale to individual places. The existing surveys provide baseline evidence only.
+
+**Earlier work.** Goals 5, 6 and 7 share a [first comparison](docs/first-pass-comparison.md). The [second comparison](docs/settlement-comparison.md) adds fourteen places. All eighteen focal places have an illustrated approach at a supported checkpoint. The [settlement survey](docs/settlement-survey.md) covers 95 settlement records and 38 map appearances. It includes ten further site studies and a separate verdict for each world. The [joint review](docs/joint-review.md) adds the other 164 destinations, 33 settings with staged approaches, water corrections and browser checks. All three reviews remain open. Apply the [quality standard for every place](OVERARCHING-GOAL.md#the-standard-applies-to-every-place), check [related works and visual references](FIRST-PASS.md#related-works-and-visual-references) and follow the [budget and reserve](ROADMAP.md#sequential-execution-and-credit-reserve).
 
 | Goal | Current scope | Evidence or next review |
 | --- | --- | --- |
@@ -14,7 +18,7 @@
 | **[5](GOAL-5.md)** | **Inheritance Cycle · reopened** | [Settlement brief](series/inheritance/FIRST-PASS.md) · [7 sheet checks](series/inheritance/MAP-CHECKS.md) |
 | **[6](GOAL-6.md)** | **The Lord of the Rings · reopened** | [Settlement brief](series/middle-earth/FIRST-PASS.md) · [17 sheet checks](series/middle-earth/MAP-CHECKS.md) |
 | **[7](GOAL-7.md)** | **A Song of Ice and Fire · open** | [Settlement brief](series/asoiaf/FIRST-PASS.md) · [14 sheet checks](series/asoiaf/MAP-CHECKS.md) |
-| [8](GOAL-8.md) | Story, sightings, routes and history | After all three first passes have evidence |
+| [8](GOAL-8.md) | Story, sightings, routes and history | After the three first passes and the Malazan visual review pass |
 | [8B](GOAL-8B.md) | Full geographic reconciliation | Start with Seven Cities, then review every world |
 | [9](GOAL-9.md) | Performance and reader trials | Compare builds and record reader results |
 | [9B](GOAL-9B.md) | Detailed artwork, materials and performance | All maps, then the Stormlight transfer trial last |

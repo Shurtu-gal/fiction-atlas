@@ -1,5 +1,7 @@
 # Goal 7 · A Song of Ice and Fire
 
+**Visual review reopened across the entire atlas.** Follow the [four-world review](docs/four-world-review.md) from whole sheets through regions to every place. Keep earlier technical checks as baseline evidence.
+
 [Joint review and remaining evidence](docs/joint-review.md) · [Settlement findings](docs/asoiaf-town-review.md) · [Country findings](docs/asoiaf-country-review.md)
 
 Require a [web and artwork review](FIRST-PASS.md#research-before-modelling-important-places) for every important place before modelling or signing it off. Verify the result against the book and the visual references.
@@ -20,12 +22,12 @@ The saved overview draws a long, straight edge across the eastern landmass. Chec
 
 Apply the [review criteria and related sources](FIRST-PASS.md#related-works-and-visual-references) to every mapped region of Westeros and Essos, including small seats, ports, hinterlands, crossings, archipelagos and survey edges. Check *Fire & Blood*, *The Tales of Dunk & Egg*, *The World of Ice & Fire*, *The Lands of Ice and Fire*, adaptations and fan reconstructions. Distinguish enduring terrain from historical structures, political changes and artistic invention. Verify names, story details and release dates against the reading edition. Record every gap, correction and retest by region. Use regionally appropriate illustrative layouts for known settlements without plans.
 
-Give every place a readable approach, grounded forms and convincing materials now. Prioritise weak areas and improvements that carry across the region. Use the following examples to catch regressions. They cannot stand in for the rest of the map.
+Use [private research for every place](docs/four-world-review.md#private-research-for-building-each-place) to give it a readable approach, grounded forms and convincing scale. Keep texture upgrades for Goal 9B. Prioritise weak areas and improvements that carry across the region. Use the following examples to catch regressions. They cannot stand in for the rest of the map.
 
 | Descent | What readers should recognise throughout the descent |
 | --- | --- |
-| Winterfell | Uneven enclosed courts and a wooded interior within the correct road, forest and river setting. |
-| King’s Landing | Correctly oriented river mouth, hills, walls, roads and gates drawn from the inset, with a simpler earlier view. |
+| Winterfell | A vast complex with room for a wood, connected courts, halls and layered defences. Compare against a smaller seat at the same scale and check the separately revealed exterior settlement. |
+| King’s Landing | A capital on three distinct hills, with dense street blocks, connected gates and a working riverfront. Check the printed plan against the river mouth and preserve a simpler earlier view. |
 | Pyke | The fortress spread across sea stacks and spans. Show the island channels and distinguish the nearby landing. |
 | Braavos | A narrow entrance opening into a sheltered lagoon, the entrance landmark and low islands crossed by bridges. |
 | Meereen | A stepped skyline, distinct wall and dry riverbank where the river meets the bay. |

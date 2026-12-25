@@ -1,6 +1,6 @@
 # Goal 8 · Stories, chronology and place history
 
-**Queued after all three first-pass reviews.** [Goal index](GOAL.md) · [Reading and time](docs/reading-and-time.md) · [Realms](docs/map-spaces.md)
+**Queued after the three first passes and Malazan’s visual review pass.** [Goal index](GOAL.md) · [Reading and time](docs/reading-and-time.md) · [Realms](docs/map-spaces.md)
 
 Cover the ten Malazan novels, four Inheritance books, three Middle-earth volumes and five numbered Ice and Fire novels. Use scripts for extraction and duplication checks. Keep uncertain reports, scene-only locations and unresolved periods visible in the editorial queue.
 

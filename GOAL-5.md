@@ -1,5 +1,7 @@
 # Goal 5 · Inheritance Cycle
 
+**Visual review reopened across the entire atlas.** Follow the [four-world review](docs/four-world-review.md) from whole sheets through regions to every place. Keep earlier technical checks as baseline evidence.
+
 [Joint review and remaining evidence](docs/joint-review.md) · [Settlement findings](docs/inheritance-town-review.md) · [Country findings](docs/inheritance-country-review.md)
 
 Require a [web and artwork review](FIRST-PASS.md#research-before-modelling-important-places) for every important place before modelling or signing it off. Verify the result against the book and the visual references.
@@ -20,12 +22,12 @@ The saved *Eragon* overview has a recognizable coast and a clear interior desert
 
 Apply the [review criteria and related sources](FIRST-PASS.md#related-works-and-visual-references) to every valley, hamlet, forest, coast, mountain settlement, island and route between them. Check *Murtagh*, *The Fork, the Witch, and the Worm*, Paolini’s sketches and alternate maps, plus artists’ interpretations. Compare the woodland and river networks across editions. Verify names, story details and release dates against the reading edition. Record every gap, correction and retest by region. Use regionally appropriate illustrative layouts for known settlements without plans.
 
-Give every place a readable approach, grounded forms and convincing materials now. Prioritise weak areas and improvements that carry across the region. Use the following examples to catch regressions. They cannot stand in for the rest of the map.
+Use [private research for every place](docs/four-world-review.md#private-research-for-building-each-place) to give it a readable approach, grounded forms and convincing scale. Keep texture upgrades for Goal 9B. Prioritise weak areas and improvements that carry across the region. Use the following examples to catch regressions. They cannot stand in for the rest of the map.
 
 | Descent | What readers should recognise throughout the descent |
 | --- | --- |
 | Carvahall | The confined valley, falls, road, fields and low village form. Keep the separate farm at the precision of the account. |
-| Teirm | Estuary and walled port with a rising roofline. Distinguish smaller fishing ports along the same coast. |
+| Teirm | Fit a working waterfront, connected streets and rising port districts within the estuary and walls. Compare an ordinary house with Carvahall at the same scale. Distinguish smaller fishing ports along the same coast. |
 | Ellesméra | Pine canopy continuing across the site, small openings and buildings grown from trunks. Separate the first glade, high lodging and later broad tree clearing. |
 | Tarnag | The water approach, quay, rising stone terraces and a high focal structure. Keep the nested mountain city in its own local setting. |
 | Belatona | Lake-facing docks and the keep above a graded town. Contrast the neighboring low, dense city and the isolated summit. |

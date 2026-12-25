@@ -1,5 +1,7 @@
 # Goal 3 · Malazan geographic inventory
 
+**Visual review reopened across the entire atlas.** Follow the [four-world review](docs/four-world-review.md) from whole sheets through regions to every place. Keep earlier technical checks as baseline evidence.
+
 **Baseline recorded.** [Goal index](GOAL.md) · [Verification](docs/goal3-verification.md) · [Geography still open in 8B](GOAL-8B.md)
 
 Reconcile the opening maps of all ten novels against the shared terrain. Make it possible to trace a destination back to its printed sheet and explain why a precise placement is unavailable.

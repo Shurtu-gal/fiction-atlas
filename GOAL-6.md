@@ -1,5 +1,7 @@
 # Goal 6 · The Lord of the Rings
 
+**Visual review reopened across the entire atlas.** Follow the [four-world review](docs/four-world-review.md) from whole sheets through regions to every place. Keep earlier technical checks as baseline evidence.
+
 [Joint review and remaining evidence](docs/joint-review.md) · [Settlement findings](docs/middle-earth-town-review.md) · [Country findings](docs/middle-earth-country-review.md)
 
 Require a [web and artwork review](FIRST-PASS.md#research-before-modelling-important-places) for every important place before modelling or signing it off. Verify the result against the book and the visual references.
@@ -20,7 +22,7 @@ The saved overview establishes the long ranges, but the reader cannot follow the
 
 Apply the [review criteria and related sources](FIRST-PASS.md#related-works-and-visual-references) to every settlement, lane, crossing, forest margin, pass, refuge and coastline. Check *The Hobbit*, *The Silmarillion*, *Unfinished Tales*, the Great Tales, Fonstad’s atlas, illustrations and adaptations. Record the age and version of each comparison. Keep earlier geography in its own time and space. Verify names, story details and release dates against the reading edition. Record every gap, correction and retest by region. Use regionally appropriate illustrative layouts for known settlements without plans.
 
-Give every place a readable approach, grounded forms and convincing materials now. Prioritise weak areas and improvements that carry across the region. Use the following examples to catch regressions. They cannot stand in for the rest of the map.
+Use [private research for every place](docs/four-world-review.md#private-research-for-building-each-place) to give it a readable approach, grounded forms and convincing scale. Keep texture upgrades for Goal 9B. Prioritise weak areas and improvements that carry across the region. Use the following examples to catch regressions. They cannot stand in for the rest of the map.
 
 | Descent | What readers should recognise throughout the descent |
 | --- | --- |
@@ -29,7 +31,7 @@ Give every place a readable approach, grounded forms and convincing materials no
 | Rivendell | A sheltered river valley with a ford downstream, a steep bank and a house in the garden above it. |
 | Edoras | A hill rising by the stream, a winding climb and a dominant hall overlooking the approach. |
 | Isengard | A valley ending at a ring with one approach and a central tower. Separate its successive conditions. |
-| Minas Tirith | A layered city against the mountain spur, with cultivated land between city and river. Check the levels, offset gates and approach against the passage. |
+| Minas Tirith | Occupied terraces climbing the mountain spur, with cultivated land between city and river. Compare the footprint and occupied streets with Bree at the same scale. Check the levels, offset gates and approach against the passage. |
 
 Account for every one of the 12 city IDs and the forts, refuges, crossings, river cities and settlements filed as regions or missing from the register. Check the Deeping-coomb, Hornburg, Moria, Osgiliath, Cair Andros, Dale, Esgaroth and Grey Havens. Give the northern and eastern margins the same review as the Shire. Keep unrelated spaces separate and mark historical evidence by period.
 

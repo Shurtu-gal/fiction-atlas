@@ -2,7 +2,7 @@
 
 Require a [web and artwork review](FIRST-PASS.md#research-before-modelling-important-places) for every important place before modelling or signing it off. Verify the result against the book and the visual references.
 
-Carry the [first-pass findings](FIRST-PASS.md) forward by feature and sheet. Compare against the source afresh to find missing marks and misclassified features. Keep the earlier evidence for comparison. The three new atlases need their defining geography and recognizable places before Goal 8.
+Carry the [first-pass findings](FIRST-PASS.md) forward by feature and sheet. Compare against the source afresh to find missing marks and misclassified features. Keep the earlier evidence for comparison. All four atlases need their [first visual review](docs/four-world-review.md) before Goal 8. Repeat the geographic comparison independently here.
 
 After the story pass and before performance and final artwork, make every supported region usable for orientation. Start with Seven Cities. Repeat the same test for every sheet, including Genabackis, the other Malazan continents, cities and local insets, and the other three series. Keep Stormlight unseen until the final transfer exercise. [Goal 3](docs/goal3-verification.md) is the first inventory. A registered name, a whole-region destination or a review of a few screenshots cannot establish that a map is complete.
 
