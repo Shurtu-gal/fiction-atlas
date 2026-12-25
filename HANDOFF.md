@@ -2,18 +2,18 @@
 
 **Branch** `v3-multiseries` in `/Users/aspadhy/personal/fiction-atlas`. The previous branch `v2-malazan` remains at `10ccfad`. Work in the local checkout where the private references and captures are available.
 
-**Phase 3 architecture is in progress.** Start with the [first four studies](docs/architecture-review.md) and [260 matched comparisons](.review/p3-work/index.html). The 3D zoom pause and lake outlines are [deferred tasks](TODO.md). Read [INITIAL-PROMPT.md](INITIAL-PROMPT.md) each session, then the [current five phases](docs/redesign.md) and [landscape review](docs/landscape-review.md). Follow [AGENTS.md](AGENTS.md) for model selection. All changes are local on the existing branch.
+**Phase 3 architecture is in progress.** Start with the [four-world follow-up](docs/architecture-courts.md) and [390 matched comparisons](.review/p3-courts/index.html). The gallery includes later reading positions. Keep the [first four studies](docs/architecture-review.md) and [earlier gallery](.review/p3-work/index.html) for comparison. The 3D zoom pause and lake outlines are [deferred tasks](TODO.md). Read [INITIAL-PROMPT.md](INITIAL-PROMPT.md) each session, then the [current five phases](docs/redesign.md) and [landscape review](docs/landscape-review.md). Follow [AGENTS.md](AGENTS.md) for model selection. All changes are local on the existing branch.
 
 The [54 landscape comparisons](.review/summits/index.html#near) and the [zoom into the Bones](.review/summits/zooms/asoiaf.mp4) preserve Phase 2. Check the [34 reader views](.review/p2-summits/index.html) at both widths. The [previous ten screenshots](.review/earth/index.html), [earlier 108 comparisons](.review/maps-3c/index.html) and [visual guide](docs/visual-direction.html) remain available. Keep the private captures local.
 
 1. [Phase 2 · Landscape materials, vegetation, water and lighting](docs/superpowers/plans/2026-12-25-landscapes.md) includes custom terrain and progressive relief through `1ffa59f`. See [how a world reaches the renderer](docs/shared-engine.md#how-a-world-reaches-the-renderer) for each series’ inputs. Preserve earlier captures and use a fresh directory for future reviews.
 2. [Phase 3 · Architecture and landmarks](docs/superpowers/plans/2026-12-25-architecture.md) builds on that landscape. Review silhouettes before finishes and compare like-for-like chapter releases. Then revisit full geographical proportions in Phase 4. Phase 5 deepens reading and chronology.
 
-Preserve the [matched Kirtan treeline](.review/maps-3c/kirtan-approaches.jpg) when adding architecture. The forest now continues through the approximate marker. Use the same stand and terrain masks to reserve future roads, gates and foundations. Rivendell and Carvahall still use similar buildings. Give each a distinct relationship to its river and hillside in Phase 3.
+Preserve the [matched Kirtan treeline](.review/maps-3c/kirtan-approaches.jpg) when adding architecture. The forest continues through the approximate marker. Use the same stand and terrain masks to reserve future roads, gates and foundations. Work across the four series together. Check new sites against the [Rivendell terrace](.review/p3-courts/index.html#rivendell) and [Carvahall porches](.review/p3-courts/index.html#carvahall) for terrain contact.
 
 Use the parsed series data and saved references. Skip EPUB parsing and repeat research. Download a free material only for a demonstrated gap, verify its individual licence and register it before use. Old goals and deadlines in the [archive](docs/archive/GOAL.md) have expired.
 
-**Budget** — 4,000 credits total across all four series and all five phases, including prior planning and research. The account meter includes other activity. It cannot establish a project balance.
+**Budget** — The user capped this Phase 3 follow-up at 1,000 credits. The earlier redesign ceiling was 4,000 including planning and research. The account meter includes other activity and cannot establish a project balance. Neither amount renews with a new session.
 
 ## What matters
 

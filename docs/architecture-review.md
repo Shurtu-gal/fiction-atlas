@@ -1,5 +1,7 @@
 # Phase 3 · First four architectural studies
 
+This is the original pilot review. See the [follow-up across the four worlds](architecture-courts.md) for the next revision, including the mobile landmark.
+
 [Compare in the local gallery](../.review/p3-work/index.html) · [Lit approaches](../.review/p3-work/lit-pilots.jpg) · [680 px reader](../.review/p3-work/narrow.jpg) · [Site inventory](../.review/p3-base/sites.json)
 
 The first four studies are in the reader. Visual acceptance and the wider architecture pass remain open. Use the divider to compare the same release, or switch to neutral clay to judge silhouette and support. The recordings and later chapter views reveal the geography available at those reading positions.
