@@ -2,7 +2,7 @@
 
 [Original brief](../INITIAL-PROMPT.md) · [Visual guide](visual-direction.html) · [Landscape details](visual-direction.html#materials) · [Phase 2 plan](superpowers/plans/2026-12-25-landscapes.md) · [Phase 3 plan](superpowers/plans/2026-12-25-architecture.md)
 
-Phase 3 architecture is next. The [TODO list](../TODO.md) tracks the deferred zoom pause and lake outlines. Keep the [Phase 2 review](landscape-review.md) and [matched landscapes](../.review/summits/index.html) as the visual baseline. Phase 4 revisits scale with both landscapes and buildings in place.
+Phase 3 is in progress. Review the [first four architectural studies](architecture-review.md) and [matched reader captures](../.review/p3-work/index.html). The [TODO list](../TODO.md) tracks the deferred zoom pause and lake outlines. Keep the [Phase 2 review](landscape-review.md) and [matched landscapes](../.review/summits/index.html) as the visual baseline. Phase 4 revisits scale with both landscapes and buildings in place.
 
 All phases share **4,000 credits including planning and research**. Account-wide usage cannot establish a project balance. The original checkout and its saved series data remain the working source.
 
