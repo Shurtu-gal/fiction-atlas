@@ -8,13 +8,13 @@ import type {Review} from './model.ts';
 export function riverControls(review:Review):Review{
   if(review.id!=='asoiaf' && review.id!=='middle-earth')return review;
   const water=review.water.map(line=>{
-    const ends=line.points;
+    const stations=line.points;
     if(review.id==='asoiaf' && line.id==='white-knife-east-branch'){
       // Drain the western side of the divide, clear of both King's River
       // forks. Retain the registered confluence on the White Knife.
       const points:Point[]=[[274.8,164.1],[271.9,163.7],[268.7,161.8],[265.1,162.2],
-        [261.7,160.7],[258.2,161.5],[256.6,162.7],[251.8,162.4],ends.at(-1)!];
-      return {...line,points};
+        [261.7,160.7],[258.2,161.5],[256.6,162.7],[251.8,162.4],stations.at(-1)!];
+      return {...line,points:fairWater(points,false,undefined,[],.72)};
     }
     if(review.id==='middle-earth' && line.id==='brandywine'){
       // The lower floodplain below Sarn Ford has long straight chords.
@@ -28,7 +28,10 @@ export function riverControls(review:Review):Review{
         [223.548,[[219.2,245.71],[214.56,243.46],[211.58,243.23],[207.45,244.37],[203.47,241.83]]],
         [199.828,[[196.85,245.14],[196.57,249.93],[194.42,252.78],[195.8,258.19]]],
       ]);
-      return {...line,points:ends.flatMap(p=>[p,...bends.get(p[0])??[]])};
+      const ford=stations.findIndex(([x,z])=>x===288.322 && z===202.006);
+      if(ford<0)throw Error('Missing lower Brandywine control');
+      const downstream=stations.slice(ford).flatMap(p=>[p,...(bends.get(p[0])??[])]);
+      return {...line,points:[...stations.slice(0,ford),...fairWater(downstream,false,undefined,[],.72)]};
     }
     return line;
   });
@@ -38,7 +41,7 @@ export function riverControls(review:Review):Review{
 // Interpolate *through* the registered stations. A chord-length limit
 // keeps a short headland between longer stretches from overshooting.
 // Endpoints, freshwater confluences and the neatline remain fixed.
-export function fairWater(points:Point[],closed:boolean,shoreControls?:readonly Point[],islands:readonly Point[]=[]):Point[]{
+export function fairWater(points:Point[],closed:boolean,shoreControls?:readonly Point[],islands:readonly Point[]=[],spacing=2.5):Point[]{
   const n=points.length;
   const result:Point[]=[];
   const span=(a:Point,b:Point)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -63,8 +66,7 @@ export function fairWater(points:Point[],closed:boolean,shoreControls?:readonly 
       !shoreControls.some(p=>waterSegmentDistanceSq(p[0],p[1],a,b)<144) &&
       !islands.some(p=>waterSegmentDistanceSq(p[0],p[1],a,b)<36);
     const segments=rough ? Math.min(48,Math.max(4,Math.ceil(length/1.35))) :
-      closed ? Math.min(9,Math.max(4,Math.ceil(length/2.5))) :
-        Math.min(24,Math.max(1,Math.ceil(length/.74)));
+      Math.min(9,Math.max(closed ? 4 : 1,Math.ceil(length/spacing)));
     const s=.86*length/(length+span(a,prev)),e=.86*length/(length+span(b,next));
     for(let k=1;k<segments;k++){
       const t=k/segments,u=1-t;

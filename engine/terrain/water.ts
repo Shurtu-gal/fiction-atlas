@@ -137,7 +137,10 @@ export function shoreBand(network:WaterNetwork,radius:number) {
   const local=network.features.map(feature=>{
     const {geometry,bounds}=feature;
     const reach=radius+(geometry.type==='line'?geometry.width*.5:0);
-    const sample=geometry.type==='polygon'?waterPolygonSampler(geometry.rings,radius):feature.distance;
+    // A long meandering river can cover a whole tile with its bounds.
+    // Visit only segments within the same bank band as the sample.
+    const sample=geometry.type==='polygon'?waterPolygonSampler(geometry.rings,radius):
+      geometry.points.length>36 ? channelBand(geometry,reach) : feature.distance;
     const distance=(x:number,z:number)=>{
       if(x<bounds.left-reach || x>bounds.right+reach || z<bounds.top-reach || z>bounds.bottom+reach)return -radius;
       return Math.min(radius,Math.max(-radius,sample(x,z)));
@@ -145,6 +148,19 @@ export function shoreBand(network:WaterNetwork,radius:number) {
     return {...feature,distance};
   });
   return shoreSampler(local,radius);
+}
+
+function channelBand(line:Extract<WaterGeometry,{type:'line'}>,reach:number){
+  const rows=indexWaterEdges(waterEdges(line.points,false),reach);
+  return (x:number,z:number)=>{
+    let distance=reach*reach;
+    const edges=rows.get(Math.floor(z));
+    if(edges)for(const edge of edges){
+      if(x<edge.left-reach || x>edge.right+reach)continue;
+      distance=Math.min(distance,waterSegmentDistanceSq(x,z,edge.a,edge.b));
+    }
+    return line.width*.5-Math.sqrt(distance);
+  };
 }
 
 function shoreSampler(features:readonly CompiledWaterFeature[],radius=Infinity) {

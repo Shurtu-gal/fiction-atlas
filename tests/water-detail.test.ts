@@ -3,7 +3,20 @@ import { test } from 'node:test';
 import { BufferAttribute, PlaneGeometry } from 'three';
 import { chooseWaterStyle, measureWater, simplifyWaterLine, waterSurfaceField } from '../engine/terrain/water-detail.ts';
 import { drawWater } from '../engine/renderer/water-surface.ts';
-import { compileWater } from '../engine/terrain/water.ts';
+import { compileWater, shoreBand } from '../engine/terrain/water.ts';
+
+test('a bounded long channel preserves both banks, bends and end caps',()=>{
+  const points=Array.from({length:124},(_,i)=>[i*.69-13,6*Math.sin(i/8)] as const);
+  const water=compileWater([{id:'rill',kind:'river',source:'fixture',release:'permanent',precision:'registered',
+    importance:'ordinary',geometry:{type:'line',points,width:.74}}]);
+  for(const band of [.25,3.8,11]){
+    const distance=shoreBand(water,band);
+    for(let x=-16;x<77;x+=.57)for(let z=-15;z<=15;z+=.87){
+      const expected=Math.max(-band,Math.min(band,water.shoreDistance(x,z)));
+      assert.ok(Math.abs(distance(x,z)-expected)<1e-9);
+    }
+  }
+});
 
 const river = { kind: 'channel', importance: 'major', projectedArea: 0, width: 2, visibleLength: 60 } as const;
 
