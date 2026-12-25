@@ -1,20 +1,40 @@
 # Fiction Atlas redesign
 
-The current goal is to bring all four base maps to their first visual review. The reader should be able to recognize each world with lettering, buildings and story layers turned off. Judge the maps against the saved references and the previous renders first. Automated checks protect navigation, geography and reading progress.
+[Original brief](../INITIAL-PROMPT.md) · [Visual guide](visual-direction.html) · [Landscape details](visual-direction.html#materials) · [Phase 2 plan](superpowers/plans/2026-12-25-landscapes.md) · [Phase 3 plan](superpowers/plans/2026-12-25-architecture.md)
+
+Phase 1 reached its first visual review at `a780b2f`. The next implementation goal is **Phase 2, landscape rendering in all four worlds**. Phase 3 follows with architecture. The geography revision moves to Phase 4. The original brief records the initial request. This sequence reflects the subsequent decision to judge scale again after seeing the landscape and buildings together.
 
 All phases share **4,000 credits including planning and research**. Account-wide usage cannot establish a project balance. The original checkout and its saved series data remain the working source.
 
 | Phase | Goal | Evidence for review |
 | --- | --- | --- |
-| **1 · Base maps** | Make the coastlines, relative distances, mountain systems, drainage and forests convincing in all four worlds. | Compare the original and revised maps at 37 fixed views at two window widths. Check the eight reader openings, four recorded landmark approaches, independent visual feedback and performance. Stop here for the first map review. |
-| **2 · Map revisions and scale** | Resolve the geographical and visual weaknesses identified at review. Keep the same landforms, water and settlement anchors through overview, regional and ground views. | Revisit flagged areas at the same cameras. Follow rivers across terrain boundaries. Check legibility during wheel zoom, pan, orbit, automatic tilt and return. Compare stalls and memory with phase 1. |
-| **3 · Landscape surfaces** | Give each environment recognizable materials, vegetation, lighting and water at the scale where they become visible. | Compare the same route in each world at multiple scales. Check treelines, shorelines, contact shadows, transitions, load cost and resource use. Keep attribution for any new assets. |
-| **4 · Settlements and landmarks** | Express local culture, topography and function in the silhouettes, layouts and architecture. | Inspect major settlements with materials disabled and enabled. Follow a road, riverbank or harbour into each settlement. Check chapter-dependent landmarks against their supported positions. |
+| **1 · Base maps** | Establish land, water, relief and forest distribution across four worlds. | [First review](../.review/maps-3b/index.html) delivered with 74 matched pairs, eight reader opening pairs and four flights. Remaining risks carry to Phase 4. |
+| **2 · Landscape rendering** | Give terrain, grass, canopy, water and light distinct character from the first frame to the closest approach. | Show the first four-world comparison early. Check open country without buildings as well as the reader. Require the same treelines, banks and light through a continuous flight. |
+| **3 · Architecture and landmarks** | Give settlements their own silhouettes, plans and relationship to the land. | Review four contrasting sites first, then the complete settlement inventory. Judge unlabelled forms in neutral light, followed by fully lit approaches. Rewind chapter-dependent features. |
+| **4 · Geography and scale** | Reassess proportions, settlement scale and the continuity of landforms with the finished surfaces and structures present. | Revisit the original cameras, compare against the saved plates and recheck the route from the regional river down to the quay. |
 | **5 · Reading and chronology** | Deepen journeys and story coverage after the visual work. Preserve reading order separately from story time, ages and realms. | Revisit known events at the preceding, selected and following checkpoints. Rewind, reopen and switch series. Confirm finished-through chapter semantics and saved progress. |
 
-Only phase 1 is active. Later phases describe the direction of the redesign. The first map review precedes any new textures or models.
+## How the art should change with distance
 
-## Visual checks for the first review
+The [local guide](visual-direction.html) pairs current reader footage and terrain captures with the [supplied A/B/C study](../references/images/darujhistan-styles.png). Use its treatment of light, texture and edges. Each world keeps its own climate, colour and architecture. B → A → C describes a continuous transition as detail becomes large enough to see.
+
+| Layer | World · B | Region · A | Close · C |
+| --- | --- | --- | --- |
+| Ground | Broad land colours, legible mountain planes, restrained paper tooth | Brush direction follows slope, worn paths cut through grass | Distinct soil, scree, tufts, leaf litter, rock faces and wet margins |
+| Vegetation | Connected stands with irregular glades | Groups of overlapping crowns, shaded edges and occasional tall trees | Root contact, visible trunks, branching and translucent leaf edges |
+| Water | Unbroken channels, quiet shelves and tapering ink | Depth, distinct currents, sheltered pools and exposed shores | Broken reflections, visible shallows, glints and foam only where water breaks |
+| Light | One clear direction describes relief | Warm faces, cool shadow planes and atmospheric separation | Stable soft shadows, local occlusion and restrained highlights |
+| Settlements | True position and readable silhouettes where justified | Streets, skyline, walls and river crossings form a coherent plan | Load-bearing structure, inhabited edges, local construction and materials |
+
+**First demonstration.** Start with the lake below Darujhistan, the wooded margins of Du Weldenvarden, the Bruinen valley and the Wolfswood. Show the four landscapes at the same three scales with buildings and lettering hidden. Follow this with the actual first view and a recorded flight in each reader. Include the Hadarac, Seven Cities, northern ice and the Jade Sea as deliberate contrasts before expanding the material set.
+
+Use the current projection and anchors throughout Phases 2 and 3. Fix defects that block the work, such as a submerged road or a floating foundation, in their owning layer. Record larger geography changes for Phase 4. Keep visual judgments separate from automated checks. A passing build cannot show whether a forest looks planted in rows or a city feels the right size.
+
+## Phase 4 review list
+
+Revisit the separation of Genabackis, Assail and the eastern islands, the repeated summit spacing in the Beors and Bone Mountains, regional river widths, the road toward the Ford of Bruinen, and the relationship between settlement size and the surrounding terrain. Compare the same landing point with structures on and off. Preserve the Phase 1 original and the most recent completed phase as separate baselines.
+
+## Geography to preserve through each phase
 
 - **Malazan** — follow the Reath through the split ridge, then compare Falar, Lether, Jacuruku, Korel and Assail with the northern continents. Check the polar margin at the narrow width.
 - **Inheritance** — follow the Spine, the treeline of Du Weldenvarden and the transition across the Hadarac. Trace the Tarnag lake outlet to the Az Ragni, and check the southern Beors for repeated ridges or a false coast.
