@@ -1,7 +1,7 @@
 import { drawRoute } from './route-ink.ts';
 import * as THREE from 'three';
 import type { AtlasEntry, MapPanel as Panel, Point, ReliefGrid, MapSnapshot as Snapshot } from '../series/atlas-types.ts';
-import type { SceneProfile, WorldArt, RegionalTerrain } from '../series/scene.ts';
+import type { SceneProfile, WorldArt, RegionalTerrain, SceneLandmark } from '../series/scene.ts';
 import { WaterInk } from './water-ink.ts';
 import { chartWidth as worldWidth, chartDepth as worldDepth } from '../camera/frame.ts';
 import { bearing, pitchFor, distanceFor } from '../camera/pose.ts';
@@ -139,6 +139,8 @@ export class WorldMap {
   private readonly journeyLayer = new THREE.Group();
   private journeyInk?:THREE.Group;
   private readonly anchorShapes = new THREE.Group();
+  private readonly mobileLayer = new THREE.Group();
+  private mobileLandmarks: {model:string;at:Point;landmark:SceneLandmark}[] = [];
   private readonly waterInk: WaterInk;
   private readonly lifetime = new AbortController();
   private readonly observers: ResizeObserver[] = [];
@@ -214,7 +216,7 @@ export class WorldMap {
     this.lightOverview();
     this.scene.add(
       new THREE.HemisphereLight(0xf3eccf, 0x41626a, 1.45),
-      this.light, this.light.target, this.world, this.stage, this.journeyLayer, this.anchorShapes, this.clouds.mesh,
+      this.light, this.light.target, this.world, this.stage, this.journeyLayer, this.anchorShapes, this.mobileLayer, this.clouds.mesh,
     );
     this.pose = this.fitWorld();
     this.viewport.dataset.view = 'world';
@@ -273,12 +275,13 @@ export class WorldMap {
     this.light.shadow.dispose();
     this.waterInk.dispose();
     dispose(this.scene);
+    this.mobileLandmarks = [];
     this.renderer?.dispose();
     this.renderer?.forceContextLoss();
     this.renderer?.domElement.remove();
     this.viewport.classList.remove('webgl-unavailable');
     this.viewport.style.backgroundImage = '';
-    for(const key of ['view','pitch','yaw','distance','lakeDetail','cityVertices','relief','town','sightline','journey','street','isolated','stop','selection','sheet']) delete this.viewport.dataset[key];
+    for(const key of ['view','pitch','yaw','distance','lakeDetail','cityVertices','relief','town','sightline','journey','street','isolated','stop','selection','sheet','landmark']) delete this.viewport.dataset[key];
   }
 
   get available() {
@@ -314,6 +317,17 @@ export class WorldMap {
     this.state();
     this.clearDetail();
     dispose(this.anchorShapes);
+    dispose(this.mobileLayer);
+    this.mobileLandmarks = [];
+    if(this.renderer && this.profile.buildLandmark){
+      for(const {model,at} of snapshot?.landmarks ?? []){
+        const landmark=this.profile.buildLandmark(model);
+        if(!landmark)continue;
+        landmark.object.position.set(at[0],0,at[1]);
+        this.mobileLayer.add(landmark.object);
+        this.mobileLandmarks.push({model,at,landmark});
+      }
+    }
     this.labels.replaceChildren();
     this.named = '';
     this.lettering.reset(this.labels,snapshot?.names ?? [],new Set(snapshot?.panels.filter(p=>p.charted && !p.geography).map(p=>p.id)));
@@ -1169,6 +1183,7 @@ export class WorldMap {
     this.clouds.mesh.visible = mist > 0;
     this.clouds.strength.value = mist;
     this.viewport.dataset.clouds = mist > 0 ? 'on' : 'off';
+    this.placeMobileLandmarks(mist);
     this.anchorShapes.visible = this.mode === 'region' && !nearby;
     for (const area of this.anchorShapes.children) area.visible = area.userData.panel === this.activePanel?.id;
     this.positionLabels(width, height);
@@ -1506,6 +1521,19 @@ export class WorldMap {
     const height = Math.max(1, this.viewport.clientHeight);
     this.ray.setFromCamera(new THREE.Vector2(2 * point.x / width - 1, 1 - 2 * point.y / height), this.camera);
     return this.ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y), new THREE.Vector3());
+  }
+
+  private placeMobileLandmarks(mist:number) {
+    const visible:string[]=[];
+    for(const {model,at,landmark} of this.mobileLandmarks){
+      landmark.object.visible=this.mode!=='inset' && (mist<.34 || insideDiscovery(at,this.cloudAreas));
+      if(!landmark.object.visible)continue;
+      landmark.placeAbove((x,z)=>this.surfaceHeight(at[0]+x,at[1]+z,this.pose.distance));
+      visible.push(model);
+    }
+    const name=visible.join(' ');
+    if(name && this.viewport.dataset.landmark!==name)this.viewport.dataset.landmark=name;
+    if(!name && this.viewport.dataset.landmark)delete this.viewport.dataset.landmark;
   }
 
   private surfaceHeight(x: number, z: number, distance: number) {

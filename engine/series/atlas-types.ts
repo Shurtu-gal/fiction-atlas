@@ -135,10 +135,17 @@ export interface AtlasEntry {
   references: Reference[];
 }
 
+export interface MapLandmark {
+  model: string;
+  at: Point;
+  source: SourceRef;
+}
+
 export interface Snapshot {
   checkpoint: string;
   panels: readonly Panel[];
   entries: AtlasEntry[];
+  landmarks?: readonly MapLandmark[];
 }
 
 // Only features visible on the source sheet belong here. Narrative changes

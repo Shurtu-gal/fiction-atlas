@@ -17,6 +17,7 @@ import { discoveryAreas, mergeDiscovery, type DiscoveryArea } from '../src/map-d
 import { book } from '../series/malazan/book.ts';
 import { data } from '../series/malazan/facts.ts';
 import { compileStory, type StoryRows } from '../series/malazan/compile-story.ts';
+import { landmarkObservations } from '../series/malazan/scene/landmark-observations.ts';
 import { physicalSheets, storyLayers } from '../series/malazan/physical-sheets.ts';
 import { buildSnapshot } from '../src/snapshots.ts';
 import { isSnapshot } from '../src/checkpoint.ts';
@@ -94,7 +95,9 @@ for (const [index, volume] of library.entries()) {
     reading.coverage = story.coverage;
     reading.names = names;
     reading.index = printed;
-    const layer = storyLayers(buildSnapshot(story.data,id));
+    const snapshot = buildSnapshot(story.data,id);
+    const landmarks = landmarkObservations(volume.id,snapshot);
+    const layer = storyLayers(landmarks.length ? {...snapshot,landmarks} : snapshot);
     if(!isSnapshot(layer,id,positions,volume.id)) throw new Error('Unreadable story for '+volume.id+'/'+id);
     if (!isReading(reading, volume, id, layer.panels)) throw new Error('Invalid reading data for ' + volume.id + '/' + id);
     if (!reading.scenes.every(scene => layer.panels.some(p => p.id === scene.place))) throw new Error('Scene has no matching map');

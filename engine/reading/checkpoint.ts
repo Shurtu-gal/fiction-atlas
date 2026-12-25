@@ -37,6 +37,12 @@ export function validateSnapshot(
     && (volume === undefined || item.volume === volume
       || (item.volume === undefined && volume === legacy?.volume && checkpoints.slice(1,1+checkpoints.findIndex(c=>c.id===legacy.unscopedSourcesThrough)).some(c=>c.completed===item.section)))
     && visible.some((checkpoint) => checkpoint.completed === item.section);
+  const landmarks = value.landmarks;
+  if (landmarks !== undefined && (!Array.isArray(landmarks) || landmarks.length > 12 ||
+      !landmarks.every(item => record(item) && typeof item.model === 'string' && /^[a-z][a-z0-9-]{0,63}$/.test(item.model)
+        && Array.isArray(item.at) && point(item.at) && item.at[0] >= 0 && item.at[0] <= 1000 &&
+        item.at[1] >= 0 && item.at[1] <= 600 && source(item.source) &&
+        item.source.section === checkpoints[limit].completed))) return false;
   const revealed = (checkpoint: unknown) => visible.some(({ id: available }) => available === checkpoint);
   const scope = (value: unknown) => value === undefined || value === 'members' || value === 'remnants';
   function validReferences(refs: unknown, lastSeen: unknown) {

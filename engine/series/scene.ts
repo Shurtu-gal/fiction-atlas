@@ -34,6 +34,11 @@ export interface Framing {
   localBounds?: readonly [number,number,number,number];
   crossings?: Readonly<Record<string,Point>>;
 }
+export interface SceneLandmark {
+  object: THREE.Object3D;
+  placeAbove(ground: Elevation): void;
+}
+
 export interface SceneProfile {
   id: string;
   bounds: readonly number[];
@@ -50,6 +55,7 @@ export interface SceneProfile {
   cityFrame?(radius?:number): Framing;
   waterfront?: { city:string; anchor:Point; scale:number; hill:string; relief:Point };
   alternateLabels?: Readonly<Record<string,string>>;
+  buildLandmark?(model: string): SceneLandmark | undefined;
   createWorldArt(adaptive?:boolean):WorldArt;
   channelCoverage?(point: Point, cut: THREE.Vector4, blend: number, width?: number, localBank?: boolean): number;
   worldMaterial(texture:THREE.Texture,cut:THREE.Vector4):THREE.MeshStandardMaterial;

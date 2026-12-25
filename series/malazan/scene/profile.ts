@@ -1,6 +1,7 @@
 import { spans } from '../malaz-streets.ts';
 import type { SceneProfile } from '../../../engine/series/scene.ts';
 import { preparePlans } from './city-plans.ts';
+import { buildMoonsSpawn } from './moons-spawn.ts';
 import { malazan } from '../series.ts';
 import { createWorldArt } from './world-art.ts';
 import { daruScale, daruWharf, gadrobiRelief, daruRoadHeight } from './daru-art.ts';
@@ -13,6 +14,7 @@ export const profile: SceneProfile = {
     'capustan','kolanse-city','ehrlitan','yghatan']),
   cityPlans:new Set(['darujhistan','genabaris','capustan','letheras','malaz-city','pale','unta','li-heng','coral','aren','saltoan','ehrlitan','hissar','kharkanas']),
   preparePlans,
+  buildLandmark:model=>model==='moons-spawn' ? buildMoonsSpawn() : undefined,
   waterfront:{city:'darujhistan',anchor:daruWharf,scale:daruScale,hill:'gadrobi-hills',relief:gadrobiRelief},
   alternateLabels:{'owndos-sea':'lake-blued'},
   framing:{

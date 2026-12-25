@@ -23,3 +23,16 @@ This review covers events through the end of Chapter 5. I used the local *Garden
 ## Findings applied to the build
 
 The paddy road remains searchable with its source and no world position. The first coastal sighting and the city wharf are marked as approximate areas. The updated chapter snapshots also carry the displayed reveal checkpoint, Paran’s Chapter 3 rank and Talo’s subsequent sighting near the belfry.
+
+## Moon’s Spawn observations
+
+The map shows a static view of the fortress at a directly observed point in a chapter. The **Completed through** checkpoint selects that observation. The illustration does not carry forward to later chapters. Distances, elevation, tower placement and lighting are schematic.
+
+| Volume and checkpoint | Observation | Chart placement |
+| --- | --- | --- |
+| *Gardens of the Moon*, chapter 2 | Scene 3 ¶236. Tattersail sees it pass Pale heading south towards the Tahlyn Mountains. | [700, 213.7], immediately south of Pale. |
+| *Gardens of the Moon*, chapter 23 | Scene 2 ¶59–63. The fortress hangs over Crokus’s street. | [709.2, 234], over Darujhistan at city precision. |
+| *Gardens of the Moon*, chapter 24 | Scene 6 ¶160–165. The fortress lies west of the city walls. | [703.3, 234], west of the city. |
+| *Memories of Ice*, chapter 25 | Scene 25 ¶542–558. Paran and Quick Ben watch it rise over Coral’s harbour. | [742.73, 250.15], aligned to the existing harbour sheet. |
+
+The reports about Lake Azur and the Domin, Darujhistan sightings giving only an observer or destination, the unnamed lakeside view, the Mhybe’s recollection, and the drift beyond Coral leave no charted position in this layer. The glossary for *Gardens of the Moon* establishes the basalt mountain. The dark underside, air gap and lit city in the supplied visual study informed the original geometry. The silver terraces, slate roofs and warm slits are illustrative. [Private visual study](../../research/malazan/field.json)
