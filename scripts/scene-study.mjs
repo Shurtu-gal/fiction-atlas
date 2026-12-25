@@ -1,6 +1,7 @@
 // Local dev reader only. Capture a new immutable run, then validate it against an earlier one.
 // node scripts/scene-study.mjs capture p2-start 4262
 // node scripts/scene-study.mjs compare p2-start p2-final
+// node scripts/scene-study.mjs contrasts p2-biomes 4263
 import assert from 'node:assert/strict';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -12,6 +13,12 @@ const subjects={
   inheritance:['Kirtan',634,116],
   'middle-earth':['Bruinen',487,152],
   asoiaf:['Wolfswood',139,136],
+};
+const contrasts={
+  malazan:[['seven-cities',460,108],['lake-azur',690,218]],
+  inheritance:[['hadarac',617,252],['beors',681,408],['spine',196,156],['kirtan',634,116]],
+  'middle-earth':[['bruinen',487,152],['meadow',438,365],['mordor',674,394]],
+  asoiaf:[['winter',154,27],['jade-sea',790,433],['wolfswood',139,136]],
 };
 function folder(name){
   assert(/^[a-z0-9][a-z0-9-]*$/.test(name),'Use a new review name with letters, digits or hyphens');
@@ -33,7 +40,7 @@ export function matchFrames(before,after){
   });
 }
 
-async function capture(run,port){
+async function capture(run,port,study=false){
   const dir=folder(run), frames=[];
   assert(/^\d+$/.test(port));
   mkdirSync(resolve('.review'),{recursive:true});
@@ -42,13 +49,23 @@ async function capture(run,port){
   const browser=await chromium.launch({channel:process.env.FICTION_ATLAS_BROWSER_CHANNEL||'chrome',
     args:['--enable-precise-memory-info']});
   try{
-    for(const world of Object.keys(areas))for(const width of [1280,680]){
+    for(const world of Object.keys(areas))for(const width of study?[1280]:[1280,680]){
       const [place,x,z]=subjects[world],height=800;
       const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
       const errors=[];
       page.on('pageerror',error=>errors.push(error.message));
       page.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,2000))});
       await page.routeWebSocket(/.*/,()=>{});
+      // Wait for the last decoded scan and a subsequent GPU submission.
+      // A fixed number of milliseconds can capture a first-load fallback.
+      await page.addInitScript(()=>{
+        const decode=window.createImageBitmap;
+        window.decoding=0;
+        window.createImageBitmap=function(...args){
+          window.decoding++;
+          return decode.apply(window,args).finally(()=>{window.decoding--});
+        };
+      });
       // Observe the actual reader, including its default framing and chapter. The
       // layer mask runs after visibility updates, before both shadow and colour.
       await page.route('**/engine/renderer/world-map.ts*',async route=>{
@@ -87,6 +104,10 @@ async function capture(run,port){
       assert.equal(await page.inputValue('#library'),world);
       async function snap(stage,settle=120){
         await page.waitForTimeout(settle);
+        if(study||stage==='close'||stage==='search'){
+          await page.waitForLoadState('networkidle');
+          await page.waitForFunction(()=>window.decoding===0);
+        }
         const name=[world,stage,width].join('-');
         const data=await page.evaluate(async()=>{
           const m=window.readerMap;
@@ -111,9 +132,42 @@ async function capture(run,port){
         frames.push({name,world,stage,place,width,height,...data});
         writeFileSync(dir+'/frames.json',JSON.stringify(frames,null,2));
       }
-      await snap('reader',350);
+      if(!study)await snap('reader',350);
       const styles=await page.addStyleTag({content:'#atlas > :not(#map),#map > :not(canvas){visibility:hidden!important}'});
       await page.evaluate(()=>{window.physical=true});
+      if(study){
+        for(const [site,east,south] of contrasts[world]){
+          await page.evaluate(([x,z])=>{
+            const m=window.readerMap;
+            m.exploreGround(x,z);
+            m.pose={x,z,y:Math.max(0,m.height(x,z)),distance:32,pitch:.71,yaw:-.25};
+            m.queue();
+          },[east,south]);
+          await snap(site,450);
+          if(site==='kirtan'||site==='beors'||site==='lake-azur'||site==='winter'){
+            await page.evaluate(()=>{
+              const m=window.readerMap;
+              window.initialTone=m.renderer.toneMapping;
+              m.renderer.toneMapping=4; // THREE.ACESFilmicToneMapping
+              m.renderer.toneMappingExposure=.84;
+              m.queue();
+            });
+            await snap(site+'-aces',250);
+            await page.evaluate(()=>{
+              const m=window.readerMap;
+              m.renderer.toneMapping=window.initialTone;
+              m.renderer.toneMappingExposure=1;
+              document.documentElement.setAttribute('data-no-textures','');
+              m.queue();
+            });
+            await snap(site+'-paint',230);
+            await page.evaluate(()=>document.documentElement.removeAttribute('data-no-textures'));
+          }
+          console.log(world,site);
+        }
+        await page.close();
+        continue;
+      }
       await snap('world');
       // Deterministic centring, then the same zoom handler as the reader buttons.
       await page.evaluate(([x,z])=>{
@@ -176,7 +230,7 @@ show();</script></html>`;
 
 if(fileURLToPath(import.meta.url)===resolve(process.argv[1])){
   const [action,a,b]=process.argv.slice(2);
-  if(action==='capture')await capture(a,b);
+  if(action==='capture'||action==='contrasts')await capture(a,b,action==='contrasts');
   else if(action==='compare')compare(a,b);
-  else throw Error('Use capture <run> <port> or compare <before> <after>');
+  else throw Error('Use capture or contrasts <run> <port> or compare <before> <after>');
 }
