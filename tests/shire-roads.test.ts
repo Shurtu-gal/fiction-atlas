@@ -76,6 +76,16 @@ test('the East Road, Greenway and High Pass preserve the sheet joins and separat
   assert.deepEqual(waterPoints('hoarwell').at(-1),waterPoints('greyflood')[0]);
 });
 
+test('the Bruinen drains past Rivendell from the mountains and leaves the town on dry ground',()=>{
+  const river=channel('bruinen'),g=river.geometry;
+  assert(g.type==='line');
+  const [x,z]=point('rivendell');
+  assert(g.points[0][0]>x+10 && g.points[0][1]<z);
+  assert(river.distance(x,z)<-.5);
+  assert(river.distance(x,z+1.43)>0);
+  assert(river.distance(...point('ford-bruinen'))>0);
+});
+
 test('standing roads follow their own maps, including rewinds and the repeated sheets',()=>{
   const regional=['great-east-road-eriador','greenway','high-pass-road'];
   const ids=(key:string)=>roadNames(key).map(n=>n.id);
